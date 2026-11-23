@@ -1,0 +1,1 @@
+# One retired term per line. check.sh fails if it reappears in current docs.
