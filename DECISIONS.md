@@ -56,6 +56,8 @@ may be built on them.
 40. 2026-11-25 — Visual intent arrives as references + annotated screenshots
 41. 2026-11-25 — Three passes per screen, then accept or escalate
 42. 2026-11-25 — Founder judges; assistant produces
+43. 2026-11-25 — Feedback is a values sheet + optional grid, never drawing *(supersedes D-40's annotation step)*
+44. 2026-11-25 — Codemagic is the build environment
 
 ## Current truth (read first)
 
@@ -96,6 +98,8 @@ may be built on them.
 | Visual handoff | D-40 — **decided**: references + annotated screenshots |
 | Iteration cap | D-41 — **decided**: 3 passes, then escalate |
 | Roles | D-42 — **decided**: founder judges, assistant produces |
+| Feedback format | D-43 — **decided**: numbered values sheet + grid; no drawing |
+| Build env | D-44 — **decided**: Codemagic (Linux has no SwiftUI) |
 
 ---
 
@@ -896,5 +900,59 @@ when they have them; yes/no at the cap.
 snapshot baselines, and the questions that have specific answers.
 
 **Status:** decided.
+
+---
+
+## 2026-11-25 — Feedback is a values sheet + optional grid, never drawing
+
+**Decision.** The founder does **not** annotate by drawing. Each pass ships three
+things together:
+
+1. **The render** — the actual screen as a PNG.
+2. **A values sheet** — every element numbered, with the value it currently uses:
+   size, weight, colour, position, gap, duration.
+3. **A grid overlay** — the same render with labelled cells (A1–H9), used only
+   when the complaint is about *where* something sits rather than *what* it is.
+
+Feedback is then **numbers plus a direction**: `3 bigger`, `2 duller, it's
+shouting`, `4 and 5 too close, halve`, `the arc should start around C4`.
+
+**Why.** Founder constraint: on Linux, and "i dont want to have to draw arrows,
+circles, etc." The earlier proposal (D-40), which assumed macOS Markup, is not
+available. The *principle* behind it survives: the feedback must be **located and
+specific**, not a paragraph of adjectives. Numbering supplies the location;
+the values sheet supplies the vocabulary the founder does not need to own.
+
+**Supersedes.** The "annotated screenshots" step of D-40. Everything else in
+D-40 (references, build-first, measure the reference) stands.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-25 — Codemagic is the build environment
+
+**Decision.** SwiftUI is built and screenshotted on **Codemagic** (macOS CI).
+Linux remains the environment for everything else: the repository, the documents,
+research, and the agent.
+
+**Why.** Necessity plus founder choice. SwiftUI compiles only on macOS and a
+screen can only be rendered by running the app or its previews on macOS. Linux
+cannot do either.
+
+**Consequences that shape the loop.**
+- Every visual pass costs **machine minutes**, so renders are **batched**: three to
+  six screens per run, not one screenshot per conversation.
+- List price (Oct 2026, check before relying on it): **$0.095/min** on a Mac mini
+  M2, **500 free M2 minutes per month**. That is roughly 100–150 build-and-render
+  runs a month if each takes 3–5 minutes.
+- The screenshot has to be produced **inside CI** — a simulator capture or a
+  snapshot-test PNG — published as a build artifact, and then fetched. It is not
+  a thing that can be done by hand on Linux.
+
+**Not yet built.** The workflow file, the artifact step and the fetch are all
+build-phase work, blocked by D-23.
+
+**Status:** decided by founder.
 
 ---

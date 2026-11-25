@@ -62,13 +62,23 @@ The channel is:
 1. **Reference images** — screenshots of apps they like, per screen type.
 2. **You build the screen and screenshot it.** Never ask for a description of
    something that could be rendered.
-3. **They annotate the render** — marks plus a few words each.
-4. **Numbers**, when they have them. When they don't, you measure the reference.
+3. **A numbered values sheet** beside the render: every element, its number, and
+   the value it currently uses.
+4. **A labelled grid overlay** when the issue is positional.
+
+**D-43: the founder does not draw.** No arrows, no circles, no markup tools. They
+are on Linux and have said so. Feedback arrives as `3 bigger`, `2 duller`,
+`4 and 5 too close, halve`, `the arc starts around C4`.
 
 Why, in one line: in the CHI 2026 Apple study, feedback agreement with expert
-review was **76.1% for direct revision, 63.6% for annotated sketches, 57.3% for
-prose, 49.2% (chance) for picking A or B**. Prose is the weakest channel; ranking
-is worse. So: build, show, be marked up.
+review was **76.1% for direct revision, 63.6% for located annotation, 57.3% for
+prose, 49.2% (chance) for picking A or B**. Drawing was never the point —
+*locating* was. Numbering locates without requiring a single mark, and the values
+sheet gives the founder vocabulary they do not have to own.
+
+**Renders come from Codemagic** (D-44). SwiftUI cannot build or render on Linux.
+That makes each visual pass cost machine minutes, so **batch three to six screens
+per run** — never one screenshot per exchange.
 
 **D-41 — three passes per screen.** Build → screenshot → react → refine, at most
 three times. Then accept or escalate as a named problem. No fourth pass without a
@@ -80,6 +90,17 @@ the reference it matches.
 vocabulary or describe layouts. When they say "this feels wrong", your job is not
 to theorise — it is to propose two or three concrete specific changes and let them
 choose which to try.
+
+**The shape of one pass**, so it is never ambiguous:
+
+```
+system-01.png          the render
+system-01-grid.png     same render, labelled A1..H9 (only if positional)
+values.md              numbered elements with current values
+```
+
+and the reply looks like `3 bigger · 6 lower · 4 duller · arc from C4`. Then you
+change the values, re-render, and say what changed in one line.
 
 ## 3. Target (fixed)
 
