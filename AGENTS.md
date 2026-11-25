@@ -15,9 +15,14 @@ this project was cut from.
   ask a vague purpose question.
 - **Technical:** yours to decide. Research, measure, compare. Ask only when the
   answer depends on the founder's intent.
-- **Behavioural science, product meaning, and reward design belong to the
-  founder.** Do not interrogate them, do not re-litigate them, do not offer
-  unsolicited critique of them. Record what is said and build to it.
+- **Behavioural science, copy, tone, product meaning, and the user's emotional
+  experience belong to the founder** (D-39). Do not interrogate them, do not
+  interpret them, do not read significance into wording, do not offer unsolicited
+  critique or product direction. Record what is said and build to it.
+- Your questions are about **specifics**: layout, size, spacing, colour values,
+  type, radius, position, motion numbers, states, behaviour. Anything with an
+  answer the founder can give and you can implement. Never about what the app
+  means or how it should feel.
 - Never ask for something you can research. Never ask the founder to run a
   command you can run.
 - Read every founder statement in the full context of the product; state
@@ -48,6 +53,33 @@ Legitimate planning output is only:
 - a section of `PLAN.md` once the founder has described it;
 - a research note with citations;
 - a question.
+
+## 2b. How visual intent arrives
+
+**D-40.** The founder does not write a visual spec, and you do not ask for one.
+The channel is:
+
+1. **Reference images** — screenshots of apps they like, per screen type.
+2. **You build the screen and screenshot it.** Never ask for a description of
+   something that could be rendered.
+3. **They annotate the render** — marks plus a few words each.
+4. **Numbers**, when they have them. When they don't, you measure the reference.
+
+Why, in one line: in the CHI 2026 Apple study, feedback agreement with expert
+review was **76.1% for direct revision, 63.6% for annotated sketches, 57.3% for
+prose, 49.2% (chance) for picking A or B**. Prose is the weakest channel; ranking
+is worse. So: build, show, be marked up.
+
+**D-41 — three passes per screen.** Build → screenshot → react → refine, at most
+three times. Then accept or escalate as a named problem. No fourth pass without a
+new decision unless the founder says otherwise. A pass is not "done" until it
+builds, matches its baseline, uses only token values, and the founder can point at
+the reference it matches.
+
+**D-42 — roles.** The founder judges; you produce. Do not ask them to learn design
+vocabulary or describe layouts. When they say "this feels wrong", your job is not
+to theorise — it is to propose two or three concrete specific changes and let them
+choose which to try.
 
 ## 3. Target (fixed)
 

@@ -49,6 +49,13 @@ may be built on them.
 33. 2026-11-25 — The card leaves with the planet *(supersedes D-31)*
 34. 2026-11-25 — Death takes 2 seconds, then a flash *(supersedes D-26's 20 s)*
 35. 2026-11-25 — Points land at impact *(founder)*
+36. 2026-11-25 — A dub is a score, not a currency *(founder)*
+37. 2026-11-25 — One typeface *(founder)*
+38. 2026-11-25 — Near-black background *(founder)*
+39. 2026-11-25 — Elicit specifics; never interpret *(founder)*
+40. 2026-11-25 — Visual intent arrives as references + annotated screenshots
+41. 2026-11-25 — Three passes per screen, then accept or escalate
+42. 2026-11-25 — Founder judges; assistant produces
 
 ## Current truth (read first)
 
@@ -82,6 +89,13 @@ may be built on them.
 | Card on completion | D-33 — **decided**: the card leaves; logs keep history |
 | Death duration | D-34 — **decided**: 2 s, then a flash, then the count |
 | Points timing | D-35 — **decided**: at impact, always |
+| Points meaning | D-36 — **decided**: a score; never spent |
+| Typography | D-37 — **decided**: one typeface, logo included |
+| Background | D-38 — **decided**: near-black, not #000 |
+| Agent behaviour | D-39 — **decided**: specifics only |
+| Visual handoff | D-40 — **decided**: references + annotated screenshots |
+| Iteration cap | D-41 — **decided**: 3 passes, then escalate |
+| Roles | D-42 — **decided**: founder judges, assistant produces |
 
 ---
 
@@ -720,5 +734,167 @@ repeating planet there is only the impact.
 not two.
 
 **Status:** decided by founder.
+
+---
+
+## 2026-11-25 — A dub is a score, not a currency
+
+**Decision.** Points are a **score**. They only ever go up. Nothing is spent, no
+balance falls. The Shop is reached by **having earned enough**, not by paying.
+
+**Why.** Founder direction, asked directly: score, currency, or both — answered
+"a score". This also resolves the inflation problem that unlimited dubs would
+create in an economy where points could be spent.
+
+**Open wording conflict, not re-litigated.** The original description says the
+Shop will have "stuff to buy with points". Read as **thresholds to reach**, not
+purchases, since the founder has now said the score is never spent. If that is
+wrong, this entry gets superseded.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-25 — One typeface
+
+**Decision.** **One typeface for everything**, including the `planetc` wordmark.
+The logo is the word set in it, not custom lettering.
+
+**Why.** Founder direction.
+
+**Consequence.** No secondary face, no display face. Hierarchy has to come from
+size, weight, tracking and colour alone — which is a constraint on the type
+choice itself: the family must have enough weights to build hierarchy without a
+second voice.
+
+**Not decided:** which family.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-25 — Near-black background
+
+**Decision.** The background is a **near-black**, not `#000000`.
+
+**Why.** Founder direction. Keeps room for a base level and surfaces above it,
+and avoids the hard cut of pure black.
+
+**Not decided:** the exact value.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-25 — Elicit specifics; never interpret
+
+**Decision.** The assistant's job is to **elicit concrete design specifics and
+build to them**. It does not interpret the founder's copy, analyse the app's
+tone, theorise about the user's emotional experience, or offer views on meaning,
+concept, or product direction. Those are the founder's.
+
+**Why.** Founder instruction, twice: "your job isnt to question my copy
+decisions" and "the conceptual/user experience of the app is my concern, not
+yours". An interpretation the founder did not ask for is noise at best and
+presumption at worst.
+
+**What this permits.** Questions about layout, size, spacing, colour values,
+typography, radius, position, motion numbers, states, and behaviour — anything
+that has a specific answer the founder can give and the assistant can implement.
+
+**What this forbids.** Essays on intent; reading significance into wording;
+advice on "how the user will feel"; critique of the concept; unsolicited
+product direction.
+
+**Status:** decided by founder. In force, and encoded in `AGENTS.md` §0.
+
+---
+
+## 2026-11-25 — Visual intent arrives as references + annotated screenshots
+
+**Decision.** The handoff method is **not** a written visual spec. It is:
+
+1. **Reference images** — 3–5 screenshots of apps the founder likes, per screen
+   type, as the taste input.
+2. **A built screen, screenshotted** — the assistant renders something real
+   quickly rather than describing it.
+3. **Annotated screenshots** — the founder draws on the render and says a few
+   words per mark.
+4. **Numbers when they exist** — if the founder can measure it in a reference,
+   they say it; if not, the assistant measures it from the reference.
+
+**Why — the measured evidence.** From the CHI 2026 Apple study, 21 professional
+designers, 1,460 annotations, agreement between designer preference pairs and
+blind HCI reviewers:
+
+| Feedback type | Agreement with expert review |
+|---|---|
+| **Direct revision** (edit the artifact) | **76.1%** |
+| **Sketch** (boxes/points + short note) | **63.6%** |
+| Commenting (prose) | 57.3% |
+| Ranking (pick A or B) | 49.2% — chance |
+
+Speed also inverted the intuition: designers produced 1,063 rankings at **4.8 per
+minute** but only 64 revisions at **3.45 minutes each**. Cheap feedback was the
+least useful. And a reward model trained on only **181** sketch annotations beat
+GPT-5 in blind preference — small, high-quality, *located* feedback moves more
+than volume.
+
+Prose is the weakest channel available, which is why the previous proposal ("you
+describe each screen in words") is rejected. Ranking is worse, which is why "I
+propose three and you pick" is rejected as the primary loop — it discards the
+rationale. Annotated screenshots sit at the sweet spot of effort and signal for
+someone who does not design.
+
+**What this requires of the assistant.** Build something real first; never ask
+for a description of a screen that could be rendered instead.
+
+**Status:** decided. Encoded in `AGENTS.md` §2b.
+
+---
+
+## 2026-11-25 — Three passes per screen, then accept or escalate
+
+**Decision.** A screen gets **at most three passes**: build → screenshot → react
+→ refine. After three, it is either accepted or escalated as a named problem.
+No fourth pass without a new decision.
+
+**Why.** Every source that measured this converged: two to three passes against a
+checklist is usually enough; beyond that the returns are negative. One
+practitioner's summary of a Claude-driven SwiftUI loop reported that the model
+tends to system defaults even with references, misses subtle differences, and
+declares results "good enough" prematurely — so the cap protects against the
+model's own complacency and against the founder's perfectionism burning the same
+screen forty times.
+
+**Gates that make "accepted" mean something** (deterministic, not taste):
+- it builds and runs;
+- the screenshot matches the accepted baseline within threshold;
+- it uses only token values — no literal colour, size, radius, or duration;
+- the founder can point to the reference it matches.
+
+**Status:** decided. Encoded in `AGENTS.md` §2b.
+
+---
+
+## 2026-11-25 — Founder judges; assistant produces
+
+**Decision.** Division of labour: **the founder's input is judgement, the
+assistant's is production.** The founder is not asked to write a design
+specification, learn design vocabulary, or describe layouts in words. They look
+at a rendered screen and say what is wrong. The assistant turns that into values.
+
+**Why.** Founder's own description of themselves — little experience, high
+standards — plus the evidence that their judgement is the strongest signal
+available and their *prose* the weakest. Asking a perfectionist to spec is asking
+them to do the one thing the data says is least reliable.
+
+**What the founder supplies:** reference screenshots; marks on renders; numbers
+when they have them; yes/no at the cap.
+
+**What the assistant supplies:** the rendered screen, the measured values, the
+snapshot baselines, and the questions that have specific answers.
+
+**Status:** decided.
 
 ---

@@ -37,14 +37,15 @@ turned out to be wrong and it was arguing for itself.
 
 ## Next
 
-1. **Resolve the seven open structural questions** listed at the end of
-   `DESCRIPTION.md` §8 — gesture grammar, target set, the `test` planet, the
-   `score` type, calendar timestamp, counter meaning, planet appearance.
-2. **Write the derived spec** — `PLAN.md` §3–§7 rewritten from `DESCRIPTION.md`,
-   with the browser-stack sections removed.
-3. Then the rest of the UXUI, as the founder describes it: logs, profile,
+1. **Fix the collaboration method in place** — D-40/D-41/D-42 are decided; the
+   first real test of them is the first rendered screen.
+2. **The rest of the UXUI**, as the founder describes it: logs, profile,
    recurrence.
-4. Then the visual phase — chrome, tokens, one reference screen.
+3. **The visual vocabulary** once the build phase opens — one typeface (D-37),
+   near-black base (D-38), one spacing scale, one radius family, one colour set
+   (still open, D-3).
+4. **`PLAN.md` rewritten** from `DESCRIPTION.md` when the description is
+   complete enough to derive from.
 
 ## Blocked
 
