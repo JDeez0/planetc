@@ -1,254 +1,159 @@
-# Planetc — Plan
+# Planetc — The Product
 
-**Status:** Day 0 — scaffold and tooling only. **The product model below is a
-proposal, not ratified.**
-**Source of truth for:** product, surfaces, data, time, phases.
+**Status: derived, not ratified.** Written from `DESCRIPTION.md`, which records the
+founder's words. Where this file states something the founder said, it is fact;
+where it states something *inferred* to make the description coherent, it is
+marked **(inferred)**. Corrections go to `DECISIONS.md`.
 
-> **Read this first.** D-2 (navigation), D-3 (colour), D-4 (gamification) and D-5
-> (mutations) are open founder decisions, reverted 2026-11-23. §3, §4 and §7 are
-> the assistant's reading of the brief and must not be built until the founder
-> confirms or replaces them. §8–§10 describe tooling that exists and works.
+This replaces the previous `PLAN.md`, which described a browser app with four
+lenses. That product no longer exists.
 
-## 0. What changed recently
+---
 
-- 2026-11-23 — scaffold; Storybook MCP verified; draft tokens and core types.
-- 2026-11-23 — product and visual decisions reverted to open. Nothing built on
-  them.
+## 1. Vocabulary
 
-## 1. Intent
-
-**The loop.** A **dub** is claimed in one tap → it lands on its **local day** in
-the ledger and shows in Today and on the calendar → the record itself is the
-reward (count of dubs today, marks on days) → undo, not confirmation.
-
-**Who.** Young, digitally-hip people who already track things and are tired of
-streak products. Planetc is for the person who wants to see that the week
-happened, not to be managed by a dashboard.
-
-**Non-negotiables.**
-- One tap to log a dub. No form, no category picker gate, no required fields
-  beyond the text.
-- No backend. The ledger is local and survives a reload; export is a file.
-- Dark, rounded, friendly — expressed as token values, never adjectives.
-
-**Anti-goals.**
-- A productivity suite: no projects, no sub-tasks, no dependencies, no teams.
-- Engagement mechanics: no streak shaming, no leaderboards, no notifications
-  engineered to bring you back.
-- A social product: no accounts, no sharing, no profiles.
-
-## 2. Scope
-
-### 2.1 Required
-- Claim a dub in one tap; edit and delete it.
-- Today lens: today's dubs, today's count, the entry control.
-- Calendar lens: month grid, a day mark for every day with ≥1 dub.
-- Goal lens: a goal with a target date and/or target count; dubs can be tagged
-  to it; progress is `dubs tagged / target`.
-- History lens: every dub, newest first, filterable by goal.
-- Undo (one level, 5 s) for every mutation.
-- Export/import the ledger as a versioned JSON file.
-
-### 2.2 Deferred, not cut
-- Recurring goals; multi-goal tagging on one dub; weekly review; the character.
-
-### 2.3 Out
-- Accounts, sync, sharing, notifications, iOS/Android shells, AI suggestions.
-
-## 3. Product model
-
-### 3.1 The object
-
-**The ledger.** One per browser profile. `{ version, dubs[], goals[] }`.
-
-```ts
-type Dub = {
-  id: string;          // crypto.randomUUID()
-  day: string;         // local YYYY-MM-DD, the day it counts for
-  text: string;        // 1..80 chars, trimmed
-  goalId: string | null;
-  createdAt: number;   // epoch ms, for ordering within a day
-}
-
-type Goal = {
-  id: string;
-  title: string;       // 1..60 chars
-  targetDate: string | null;   // local YYYY-MM-DD
-  targetCount: number | null;  // >= 1
-  status: 'active' | 'paused' | 'archived';
-  createdAt: number;
-}
-```
-
-Lifecycle: a dub is created → editable → deletable (undo restores it verbatim).
-A goal is active → paused (keeps dubs, stops appearing in the picker) →
-archived (read-only, hidden from the picker) → restored. Deleting a goal sets
-`goalId: null` on its dubs; it never deletes a dub.
-
-### 3.2 The atom
-
-A dub is the only entry. Completion = the dub exists for its day. It is claimed
-by the user, never derived from a schedule. Nothing about a dub is computed from
-another dub; counts and marks are derived and never stored.
-
-### 3.3 States
-
-- **Day:** empty (no dubs) · some (1..n) · today vs past.
-- **Goal:** active · paused · archived · due · past-due · complete.
-- **Dub:** saved · being edited · deleted (undo window) · restored.
-- **App:** first run (empty ledger) · loaded · write-failed (rolled back).
-
-### 3.4 Invariants
-
-Product truths. Technical test invariants live in `INVARIANTS.md`.
-
-- A dub belongs to exactly one local day, and that day never moves on its own.
-- Deleting a goal never deletes a dub.
-- Every count on screen is derived from the ledger in the same pass.
-- No surface shows a number the ledger cannot reproduce.
-
-## 4. Information architecture
-
-> **§4 is a proposal (D-2 open).** Written as if settled; it is not.
-
-**Navigation model:** *(proposed)* four lenses of one object — Today, Calendar,
-Goals, History — as a persistent bottom tab row. Sheets are in-tab overlays; the
-chrome stays visible. No nested navigation, no drawer, no header stack.
-
-**Chrome pack:** *(proposed)* recorded in `DECISIONS.md` D-3 and expressed in
-`tokens.json` (`chrome` group: tab row 52, pill 44, fade 32).
-
-| Surface | Job |
-|---|---|
-| Today | Claim a dub; see today |
-| Calendar | See which days happened |
-| Goals | Set what counts, see progress |
-| History | Find a past dub |
-
-### 4.1 Today
-
-Header: the date, one line. Then today's count in `display`. Then the list of
-today's dubs (fact rows: text, goal tag). Primary action at the end of the
-content: the "Log a dub" control. Empty state: one line, no illustration.
-
-### 4.2 Calendar
-
-Month grid, 7 columns, cells with tabular numbers; a day with dubs gets a mark;
-today has an outline. Tapping a day opens that day's dubs as a sheet.
-
-### 4.3 Goals
-
-List of goals as cards: title, `n / target` or target date, state. One primary
-action: "New goal". Progress is a string, not a bar, unless a bar is decided.
-
-### 4.4 History
-
-Every dub, grouped by day, newest first. Filter by goal. No search until the
-list is proven.
-
-## 5. Character / agent
-
-None in scope. The `agent` colour token is reserved and unused until a character
-is decided. If one arrives, it is a mark, not a mascot: no idle animation, no
-speech, no encouragement.
-
-## 6. Data model
-
-Single localStorage key `planetc.ledger.v1`. Read order: parse → check
-`version` → migrate if older → validate → hydrate. Any parse or validation
-failure means an empty ledger plus a visible one-line error, never a silent
-reset.
-
-Derived selectors (`src/core/selectors.ts`): `dubsForDay`, `countForDay`,
-`marksForMonth`, `progressForGoal`. All pure; all take the ledger and a day key.
-
-## 7. Time and recurrence
-
-- A day key is the user's local calendar date, `YYYY-MM-DD`.
-- "Today" is computed once per render from `new Date()` in the app layer and
-  passed into the core as a string. **The core never reads the clock.**
-- Dubs can be backdated by opening a past day in Calendar and logging there.
-- No recurrence, no streaks, no time zones beyond the local one.
-
-## 8. Platform and stack
-
-- Vite 8 · React 19 · TypeScript 7 · Tailwind v4 (CSS-first `@theme`) ·
-  Storybook 10 + `@storybook/addon-mcp` · Vitest + Playwright browser mode.
-- `src/core` is pure TypeScript: no React, no DOM, no clock, no storage. It is
-  the unit-tested part.
-- `src/ui` renders the core. `src/app` owns routing, today's date, and storage.
-- Tokens flow one way: `design/tokens.json` → `src/styles/tokens.css`.
-
-## 9. Verification
-
-| Layer | Proof |
-|---|---|
-| Core rules | Vitest unit tests (`npm test`), fixtures for time and state |
-| Components | Storybook stories + `test-run` (a11y included) |
-| Screens | `stories-preview` / `.proof/*.png`, read with eyes |
-| Docs | `make check` |
-
-A claim of "done" needs the row above it. A screenshot the agent did not look at
-is not proof.
-
-## 10. Build sequence
-
-| Phase | Deliverable | Gate |
+| Word | Means | Note |
 |---|---|---|
-| P1 | Core rules + tests, tokens, primitives, one screen | `make check` green, tests green |
-| P2 | Today vertical slice: log → list → undo → count | screenshot read, EC-DATA-001 tested |
-| P3 | Calendar lens + day sheet | month marks correct across DST fixtures |
-| P4 | Goals lens + progress | delete-goal leaves dubs (INV-011) |
-| P5 | History + export/import | round-trip fixture |
+| **dub** | one win. The atom. 1 point. | A `W` diamond when it appears on screen. |
+| **plan / planet** | synonymous. A user-made intention. Appears as an orbiting body and as a card. | |
+| **sun / "me"** | the user's chosen icon. The centre. A throw target. | Also the colourway for every burst. |
+| **throw** | sending a dub to a target | **Not "feed". The word "fed" is banned.** |
+| **take a dub** | the two-swipe act that produces one | |
+| **system** | the whole arrangement: sun, orbits, planets | The centre tab. |
 
-Do not start P3 until P2's slice is done.
+## 2. Objects
 
-## 11. Inheritance
+**Dub** — created by two swipes. Worth 1 point at impact. Carries a photo and/or a
+score when its target demands them. Every dub is written to the log. Nothing else
+about a dub has been specified.
 
-Playbook kit (`~/projects/playbook`) scaffolded with `init-project.sh --lite`,
-then adapted from its SwiftUI reference to the web stack (TD-3). Laws unchanged.
+**Planet** — Title, Description, a day and time, `repeat` (off / daily / weekly),
+`streak` (unavailable until repeat is on), a `photo` gate, a `score` gate, and a
+colour chosen at creation (default: the baby blue of the new-plan button). Shows
+as an orbiting body and as a card in Plans. Consumed on completion unless it
+repeats.
 
-## 12. Deferred layer seam
+**Sun** — the avatar chosen in onboarding, five colourways. Target for undirected
+throws. Source of the burst colour.
 
-The ledger format carries `version` from day one. Sync or a character plugs into
-`src/core` without changing a component.
+**Points** — a score, never a currency. 1 per dub, always, at impact. Lifetime
+total, shown in one place and read in two.
 
-## 13. Guardrails
+**Log** — every dub, with whatever it carried. The only archive; planets leave no
+trace once they die.
 
-- No literal colours/sizes in components (`make check` cannot see this yet;
-  the review checklist can).
-- No new dependency without a TD entry naming what it replaces.
-- No animation that moves a tap target.
-- No copy that scolds, congratulates, or counts down.
+## 3. The loop
 
-## 14. Risks
+The loop lives on **the System tab and nowhere else**. This is the app's centre of
+gravity: taking a dub means going there.
 
-| Risk | Mitigation |
-|---|---|
-| Gamification pulls the product toward badges/streaks and breaks the playbook bar | D-4 is a founder decision; default is record-as-reward |
-| localStorage loss feels like data loss | export in P5; one-line error on write failure |
-| Four lenses is really four apps | one object, shared selectors; no per-surface state |
-| Playbook is iOS-shaped; web needs real a11y (focus, keyboard) | a11y stories + 44px targets; keyboard tested in P2 |
+1. **Swipe up** — a `W` diamond rises from the bottom.
+2. **Swipe up again** — the dub is thrown. Released, it flies to the sun: a burst
+   in the user's colourway, the counter ticks to +1.
+   - **Holding** instead of releasing opens the target arc.
+3. **The arc** — a semicircle above the dub, well below the sun, showing **`me` and
+   the nearest few planets**; it **scrolls round** as the thumb moves. Swiping
+   toward a target selects it.
+4. **On release** the dub flies to that planet — burst, 1 point.
+   - **Unless the planet has a gate.** Then the gate appears, the user satisfies it,
+     it pops away, and a **third swipe** launches the dub. The third swipe exists
+     only for gated planets; ungated targets throw on release. **(inferred from
+     the founder's description of the gated flow.)**
+5. **Completion (one-off planet)** — grey → shrink over **2 seconds** → gone →
+   **tiny flash** → the counter animates and increases. The card leaves Plans.
+6. **Repeating planet** — never completes. Its appearance does not change over
+   time; nothing accumulates, nothing brightens. With `streak` on, throws on
+   consecutive days carry the **1.5×** multiplier.
 
-## 15. Definition of done
+## 4. The System tab
 
-- The vertical slice works from a cold reload: log, undo, re-derive.
-- Every state in §3.3 exists and is proven.
-- `make check` green; `npm test` green.
-- Every count on screen reproduces from the ledger.
+- **Sun** in the upper third of the screen.
+- **Elliptical orbits**, each planet on its own, at differing angles, some passing
+  **in front of the sun and some behind** — depth is part of the composition.
+- **Everything stays.** No scrolling, no culling; the system scales down as planets
+  accrue.
+- **No titles on the rings.** A planet is its colour and its position. A name
+  appears only on touch or aim.
+- **Tap a planet** → a small, minimal card: **title, description**, and small
+  **symbols** standing for its attributes (gates, repeat, streak).
+- **Lifetime points** top right, with a shooting-star glyph.
+- **Tab bar** at the bottom — hidden for all of onboarding.
 
-## 16. Process
+## 5. Surfaces
 
-See `AGENTS.md` and the playbook `METHOD.md`. Budget: ≤5 decisions per session;
-one rule per entry; micro changes batched into one design pass. Invariants live in
-`INVARIANTS.md` and are covered by P2.
+Five tabs, left to right (D-24).
 
-## 17. Glossary
+**Calendar** — a month view and a day view with hours. Plans appear as **scheduled
+slots**; dubs appear at **the time they were thrown**. `new plan` sits bottom left.
 
-| Term | Use | Notes |
-|---|---|---|
-| dub | user | a win. Never "entry", "task", "log item" |
-| ledger | internal | the one stored object |
-| lens | internal | a view of the ledger |
-| claim | user | the verb for adding a dub. Never "submit" |
-| day | user | local calendar date |
+**Plans** — the live planets as 2D cards, ordered by recency. A completed planet's
+card leaves the screen. Nothing describes the card's contents yet.
+
+**System** — §4.
+
+**Shop** — total points; the **logs** at the bottom of the tab, every dub with its
+attachments. What points unlock by threshold is unspecified.
+
+**Profile** — undescribed.
+
+## 6. Onboarding
+
+Nine beats, recorded in full in `DESCRIPTION.md` §Part 1. In outline: launch
+wordmark → the premise → choose a colourway → first dub (counter = 1) → "to focus
+those dubs, make plans" → the plan sheet taught by demonstration → the planet is
+born and orbits → a gated-looking throw at it → "good luck." → the app.
+
+It ends with **zero planets and 2 points**: the `test` planet completes by its one
+dub, dies on screen 2 seconds later, flashes, and the counter takes the point.
+
+## 7. Symbol vocabulary — required, not yet designed
+
+The planet card represents attributes with **small emoji or symbols used
+consistently across the whole app**. This implies a small icon lexicon, at least:
+photo gate, score gate, repeat daily, repeat weekly, streak. Same glyph, same
+meaning, everywhere — card, arc, form, log.
+
+This is a design-system element and it does not exist yet.
+
+## 8. Not yet designed
+
+Ordered roughly by how much the rest depends on them.
+
+1. **The gate panels** — photo is a full-screen camera; score is a keypad. Neither
+   has a layout, a dismissal, or an error state.
+2. **The planet card** — shape, size, how it is dismissed, whether it does anything.
+3. **The Plans cards** — contents, hierarchy, how a repeating planet reads.
+4. **The calendar** — month and day/hours layouts; how a scheduled slot and a thrown
+   dub coexist at the same hour.
+5. **The create-plan form** — the real one, outside the demonstration: validation,
+   the repeat and streak toggles, the colour picker.
+6. **The Shop** — layout, what points unlock by threshold, how the logs are grouped.
+7. **Profile** — entirely.
+8. **The first-launch state** — zero planets, 2 points; what the System shows then.
+9. **Typographic scale, colour values, spacing, radii** — none exist. One typeface
+   (D-37), near-black base (D-38).
+10. **The five colourways** — drawn later, per the founder.
+11. **The sky** — stars, density, whether they move; and what "the galaxy" is (the
+    description mentions it once, in the tab's own description).
+12. **Tapping the sun** — undescribed; presumably nothing, possibly the profile.
+13. **The hold window** — how short "very short" is.
+14. **The log row** — what one entry looks like, with a photo and a score.
+15. **The empty and error states** of every surface above.
+
+## 9. What is fixed
+
+Platform (D-7, D-20, D-21, D-8) · local-date day keys (D-9) · iCloud, no accounts
+(D-10) · exclusions (D-11…D-17) · five tabs (D-24) · economy and multipliers
+(D-25) · the planet lifecycle (D-26, D-30, D-33, D-34, D-35) · free-form throwing,
+swipe-time calendar, plans as slots (D-27) · one counter (D-28) · planet colour
+chosen at creation (D-29) · streak gated by repeat (D-32) · a score, never spent
+(D-36) · one typeface (D-37) · near-black (D-38).
+
+## 10. What is open, and whose it is
+
+The founder owns: recurrence semantics, the logs, Profile, the icons, the phrase
+for the Shop, the colour values, the typeface, and every word on screen.
+
+The assistant owns: which typeface candidates meet "one family with hierarchy",
+the spacing and radius scales, the symbol lexicon, the arc's geometry, the orbit
+maths, the motion values for everything except the 2-second death.

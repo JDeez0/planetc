@@ -124,6 +124,8 @@ watchOS later as a companion. Neither shapes v1 decisions.
 - Free/CC0 assets only; every asset gets a `THIRDPARTY.md` line.
 - The founder owns meaning and feel. Record ideas faithfully.
 - App copy is minimal and plain; longer sentences belong to the character only.
+- **Vocabulary is fixed: dubs are thrown, never "fed".** The founder retired that
+  word. Do not reintroduce it, and do not invent product nouns of your own.
 
 ## 5. Proof ladder (a claim is guilty until proven)
 

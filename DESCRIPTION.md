@@ -181,6 +181,37 @@ Order, left to right:
 
 ---
 
+## 4b — Design behaviours, second session (2026-11-25)
+
+| # | Question | Answer |
+|---|---|---|
+| 14 | Where can a dub be taken | **The System tab only.** The other tabs are for reading. The loop is a place, not a global gesture. |
+| 15 | How planets are arranged at rest | **Each planet has its own oval ring.** Ovals, not circles. Diameters differ but not by much; planets space out to fill the screen width. |
+| 16 | A repeating planet over time | **It stays visually the same.** Nothing accumulates, nothing brightens. |
+| 17 | Midnight | **Nothing visible happens.** The day flips silently; streaks are computed from dates. |
+| 18 | How the rings sit | **In depth, front and behind.** Ovals at different angles, some passing in front of the sun, some behind — the system reads as three-dimensional. |
+| 19 | Many planets | **Everything stays, shrinking.** No scrolling, no culling. The whole system is always on screen and scales down as it fills. |
+| 20 | Planet names on the rings | **Name on touch only** — a floating label for the planet being touched or aimed at. |
+| 21 | Tapping a planet | A **small, minimal card pops up** with the planet's basic info. |
+| 22 | The throw arc with many planets | **Shows the nearest few and scrolls round** as the thumb moves. |
+
+**What follows from 14, recorded because it is structural:** the app has a
+centre of gravity. Adding a dub means going to the System tab. Everything else —
+calendar, plans, shop, profile — is a view of what the System has recorded.
+
+**What follows from 15, 18 and 19, recorded as the composition of the System
+screen:** the sun sits in the upper third; elliptical orbits at differing angles
+pass in front of and behind it; every planet is always on screen; the system
+contracts as planets accumulate. Orbital position also carries meaning — a planet
+in front of the sun reads differently from one behind it — so depth becomes a
+design tool, not only a visual nicety.
+
+**System tab as it now stands.** Sun in the upper third. Elliptical orbits in
+depth, in front of and behind it, contracting as planets accrue. Every planet
+always visible; no titles unless touched, and a minimal card on tap. Lifetime
+points top right. The two-swipe loop lives here and nowhere else. Tab bar below,
+hidden until onboarding ends.
+
 ## 5 — What the description establishes that was previously open
 
 - **D-2 (navigation) is answered**: five tabs, named and ordered as above,
