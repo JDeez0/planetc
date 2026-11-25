@@ -37,6 +37,8 @@ may be built on them.
 21. 2026-11-25 — iOS 26 deployment floor *(founder)*
 22. 2026-11-25 — Delete the web scaffold *(founder)*
 23. 2026-11-25 — No build artifacts during planning *(founder)*
+24. 2026-11-25 — Five tabs, named *(answered by the product description)*
+25. 2026-11-25 — Economy: 1 point, 1.5× on streak planets *(founder)*
 
 ## Current truth (read first)
 
@@ -58,6 +60,8 @@ may be built on them.
 | Deployment floor | D-21 — **decided**: iOS 26 |
 | Scaffold | D-22 — **deleted** |
 | Artifacts during planning | D-23 — **none** |
+| Navigation | D-24 — **decided**: Calendar · Plans · System · Shop · Profile |
+| Economy | D-25 — **decided**: 1 pt/dub, 1.5× on streak planets |
 
 ---
 
@@ -455,5 +459,57 @@ a research note with sources; a question. Nothing executable.
 point a new entry supersedes D-23 and names what may be created first.
 
 **Status:** decided by founder. In force.
+
+---
+
+## 2026-11-25 — Five tabs, named
+
+**Decision.** Navigation is **five tabs**, left to right: **Calendar · Plans ·
+System · Shop · Profile**. The bottom bar is **hidden throughout onboarding** and
+appears when onboarding ends.
+
+**Why.** The founder described the full UXUI for the first time
+(`DESCRIPTION.md` Part 4), and this answers D-2 without ambiguity. Tab counts
+and order are no longer a question.
+
+**What each tab holds, as described.**
+- *Calendar* — dubs land on their date; needs a month view and a day view with
+  hours; `new plan` sits bottom left.
+- *Plans* — the planets as 2D cards, ordered by recency.
+- *System* — centre; the sun, the galaxy, the two-swipe loop.
+- *Shop* — total points now, things to buy later; the dub **logs** sit at the
+  bottom of this tab.
+- *Profile* — undescribed.
+
+**Supersedes.** D-2 (open). This is the founder's answer to it. The four-lens
+proposal (Today/Calendar/Goals/History) is dead.
+
+**Note on *Shop*.** Spending earned points is not monetisation, so this does not
+conflict with D-11. Nothing is bought with money.
+
+**Status:** decided by founder, via the product description.
+
+---
+
+## 2026-11-25 — Economy: 1 point, 1.5× on streak planets
+
+**Decision.** Every dub taken is worth **1 point**, whichever target it is thrown
+at. A planet with **streak** enabled pays a **1.5× multiplier** when dubs are
+submitted to that planet on **consecutive days**, labelled `1.5x points` in the
+create flow.
+
+**Why.** Founder direction (D-4 was open; `DESCRIPTION.md` Part 3 answers it in
+substance).
+
+**Still unspecified — do not invent.**
+- Whether a broken streak costs anything **other than** the multiplier lapsing.
+- How a fractional 1.5 is stored or displayed (integer points plus a bonus,
+  rounding, or true fractions).
+- Whether the multiplier grows beyond 1.5 over time ("a small, gradually
+  increasing multiplier" implies it may).
+- Whether the top-right counter shows lifetime points or today's dubs.
+
+**Status:** decided by founder; sub-questions open and recorded here rather than
+resolved by assumption.
 
 ---

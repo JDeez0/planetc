@@ -5,11 +5,15 @@
 
 ## Where we are
 
-The product is not yet described. What exists is the surrounding apparatus: a
-research corpus with sources, a decision log with twenty-three founder answers,
-and a process plan with gates. The scaffold that was built early has been
-deleted (D-22), because it was written against a stack that turned out to be
-wrong and it was arguing for itself.
+The founder described the app for the first time on 2026-11-25: onboarding in
+nine screens, the core loop, the economy, and the five tabs. That description is
+recorded in `DESCRIPTION.md` and is the first real product truth in this
+repository.
+
+The apparatus around it also exists: a research corpus with sources, a decision
+log with twenty-five founder answers, and a process plan with gates. The scaffold
+built early has been deleted (D-22), because it was written against a stack that
+turned out to be wrong and it was arguing for itself.
 
 ## Fixed and no longer open
 
@@ -33,10 +37,14 @@ wrong and it was arguing for itself.
 
 ## Next
 
-1. **The product model, from the founder** — what a goal is, what a day is, what
-   a dub is. Everything downstream waits on this.
-2. Then: recurrence semantics (D-18 is decided in principle, unspecified).
-3. Then: the visual phase — navigation, chrome, tokens, one reference screen.
+1. **Resolve the seven open structural questions** listed at the end of
+   `DESCRIPTION.md` §8 — gesture grammar, target set, the `test` planet, the
+   `score` type, calendar timestamp, counter meaning, planet appearance.
+2. **Write the derived spec** — `PLAN.md` §3–§7 rewritten from `DESCRIPTION.md`,
+   with the browser-stack sections removed.
+3. Then the rest of the UXUI, as the founder describes it: logs, profile,
+   recurrence.
+4. Then the visual phase — chrome, tokens, one reference screen.
 
 ## Blocked
 
