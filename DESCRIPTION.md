@@ -220,3 +220,42 @@ Gesture grammar after the second swipe; target set when planets exist; whether
 the `test` planet persists; the data type of `score`; which timestamp the
 calendar uses; whether the top-right counter is lifetime or daily; whether plan
 creation picks the planet's appearance; whether a broken streak loses anything.
+
+*(Most of this section was answered the same day — see §9.)*
+
+---
+
+## 9 — Clarifications, 2026-11-25
+
+Answered by the founder in structured questions after the first description.
+
+| # | Question | Answer |
+|---|---|---|
+| 1 | How a thrown dub gets its target | **Two swipes throws it to the sun. Holding during the throw opens the `me`/planet arc instead.** The everyday loop is two gestures. |
+| 2 | Which planets are valid targets | **Any planet, any time.** Throwing is free-form; it is not bound to the plan's scheduled day. |
+| 3 | Calendar timestamp | **The moment the user swiped.** The calendar records what happened, not what was scheduled. |
+| 4 | `score` field type | **A number, one per submission.** No unit. |
+| 5 | Does the `test` planet persist | **Yes — until it is completed**, like any other planet. See the lifecycle below. |
+| 6 | Top-right counter | **Lifetime points.** The same number the Shop shows. |
+| 7 | Planet appearance | **The user picks the colour on creation.** Default is the blue. Not limited to the five sun/icon colourways. Minimalist in nature. |
+| 8 | Does the calendar show plans | **Yes — plans as scheduled slots, plus the separate dubs that land at swipe time.** Two layers: intent and record. |
+
+### The planet lifecycle — new mechanic, stated in answer 5
+
+When a **non-repeating** planet is **completed**, it does not simply disappear:
+
+1. it **goes grey**, then
+2. **slowly becomes smaller over the next 20 seconds**, then
+3. **disappears.**
+
+This is stated as the way *all* planets vanish when completed. A planet with
+`repeat` enabled is not completed by this mechanism.
+
+| 9 | What completes a planet | **One dub.** Create it, throw once, it dies. A plan is a task, not a target. |
+| 10 | The dying planet's card | **The card stays. It does not go grey.** Only the planet on the System screen greys and shrinks. |
+| 11 | `streak?` on a one-off planet | **The toggle is greyed out and unavailable until `repeat` is on.** Streak does not force repeat on; it simply becomes offerable once repeat is enabled. |
+
+**Consequences of answers 9–11**, recorded because they follow rather than being
+chosen: a one-off planet has no progress bar and no `n / target`; its `photo` and
+`score` gates apply to its single submission; and a streak can only exist on a
+repeating planet, which is also the only place D-25's 1.5× multiplier can apply.

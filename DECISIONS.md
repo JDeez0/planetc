@@ -39,6 +39,13 @@ may be built on them.
 23. 2026-11-25 — No build artifacts during planning *(founder)*
 24. 2026-11-25 — Five tabs, named *(answered by the product description)*
 25. 2026-11-25 — Economy: 1 point, 1.5× on streak planets *(founder)*
+26. 2026-11-25 — Planet lifecycle: completion is a death *(founder)*
+27. 2026-11-25 — Time and targeting *(founder)*
+28. 2026-11-25 — Lifetime points, one counter *(founder)*
+29. 2026-11-25 — Planet colour is chosen at creation *(founder)*
+30. 2026-11-25 — One dub completes a planet *(founder)*
+31. 2026-11-25 — The card survives the planet *(founder)*
+32. 2026-11-25 — Streak is gated by repeat *(founder)*
 
 ## Current truth (read first)
 
@@ -62,6 +69,13 @@ may be built on them.
 | Artifacts during planning | D-23 — **none** |
 | Navigation | D-24 — **decided**: Calendar · Plans · System · Shop · Profile |
 | Economy | D-25 — **decided**: 1 pt/dub, 1.5× on streak planets |
+| Planet lifecycle | D-26 — **decided**: completes → grey → shrinks → gone in 20 s |
+| Time & targeting | D-27 — **decided**: free-form throws, swipe-time calendar, plans as slots |
+| Counter | D-28 — **decided**: lifetime points |
+| Planet colour | D-29 — **decided**: user picks, default blue |
+| Completion | D-30 — **decided**: one dub |
+| After death | D-31 — **decided**: card stays, planet greys |
+| Streak availability | D-32 — **decided**: only with repeat on |
 
 ---
 
@@ -511,5 +525,136 @@ substance).
 
 **Status:** decided by founder; sub-questions open and recorded here rather than
 resolved by assumption.
+
+---
+
+## 2026-11-25 — Planet lifecycle: completion is a death
+
+**Decision.** A planet with `repeat` off, once **completed**, **goes grey**, then
+**shrinks over 20 seconds**, then **disappears**. This is the universal way
+planets vanish. Repeating planets are not completed this way.
+
+**Why.** Founder direction, given as the answer to what happens to the `test`
+planet: it vanishes "the same way all other planets vanish when they're
+completed".
+
+**Consequences.**
+- A plan is **consumable**, not a permanent goal. The default plan is a one-off.
+- The 20-second window is a real, named duration — the only timing number in the
+  product so far, and therefore the first motion constant.
+- Whatever a planet's history is, it must survive the planet. The log is the
+  record, not the planet.
+
+**Not settled, deliberately not assumed:** what completes a planet (one dub, or
+an `n`-of-target), what happens to its card in the Plans tab, and whether
+`streak` means anything without `repeat`.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-25 — Time and targeting
+
+**Decision.** Three linked rules about *when* and *at what* a dub is thrown:
+
+1. **Throwing is free-form.** Any planet is a valid target at any time; a plan's
+   scheduled day does not gate it.
+2. **The calendar records the swipe time**, not the plan's scheduled time.
+3. **The calendar shows both layers**: plans as scheduled slots, and dubs as
+   separate marks at the moment they were thrown.
+
+**Why.** Founder direction. Rule 1 makes the loop independent of the schedule;
+rule 2 makes the calendar a record rather than a plan; rule 3 keeps the intent
+visible alongside the truth.
+
+**Consequences.**
+- Streaks count **consecutive days of throws**, not "was the plan due".
+- A plan has a scheduled time that the calendar draws but the loop ignores. The
+  schedule is an *expectation*, entirely advisory.
+- Two timestamps exist per dub worth keeping: when it was scheduled for (if
+  applicable) and when it actually happened.
+
+**Supersedes.** Nothing. Extends D-18's open recurrence question without answering
+the recurrence itself.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-25 — Lifetime points, one counter
+
+**Decision.** The counter at the top right of the System tab is **lifetime
+points** — the same number shown in the Shop. There is no separate daily tally.
+
+**Why.** Founder direction. Avoids two numbers that mean different things and
+drift apart.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-25 — Planet colour is chosen at creation
+
+**Decision.** When creating a planet the user **picks its colour**. The default
+is the baby blue of the `new plan` button. The palette is **not** limited to the
+five sun/icon colourways, and the treatment is **minimalist**.
+
+**Why.** Founder direction. The five colourways belong to the user's identity;
+planets are system objects and get their own choice.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-25 — One dub completes a planet
+
+**Decision.** **A single dub completes a planet.** A non-repeating plan is a
+one-off: create it, throw once, it dies (D-26).
+
+**Why.** Founder direction.
+
+**Consequences — these follow, they are not decisions.**
+- A plan is a **task with proof**, not a goal with progress. There is no
+  `n / target` for a one-off planet.
+- The `photo` and `score` gates therefore apply to that **one** submission.
+- Repeating planets are the only thing that accumulates more than one dub, which
+  makes them the only place a streak can mean anything (see D-32).
+- The System view permanently loses planets; the record is the **card list plus
+  the log**, not the orbit.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-25 — The card survives the planet
+
+**Decision.** When a planet dies, its card in the **Plans tab stays**. The card
+**does not go grey**. Only the planet itself, on the **System screen**, greys out
+and shrinks.
+
+**Why.** Founder direction: "card stays, doesnt need to go grey, only the planet
+on the system screen should go grey."
+
+**Clarifies.** D-26 said "it goes grey" without saying where. The greying is a
+System-screen behaviour only.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-25 — Streak is gated by repeat
+
+**Decision.** The `streak?` toggle is **unavailable (greyed out) until `repeat` is
+turned on**. Enabling streak does **not** turn repeat on by itself, and repeat
+does not turn streak on.
+
+**Why.** Founder direction, chosen over "streak forces repeat on": the two
+toggles stay independent, but streak is only *offerable* once the planet repeats.
+
+**Consequence.** A streak is meaningful only where a planet can receive dubs on
+consecutive days — i.e. only on repeating planets, which matches D-25's 1.5×
+multiplier for consecutive days on that planet.
+
+**Status:** decided by founder.
 
 ---
