@@ -166,3 +166,72 @@ about; they will arrive with the description.
 - **Renders can go stale silently** if a future pass uses Xcode's MCP preview
   renderer rather than snapshot tests — measured at 20–40% for package-based
   views. Another reason to stay on snapshot tests for Tier A.
+
+## 8. Gap register, pass 2 — 26 Nov 2026
+
+Found by asking "what will be wrong, not merely missing". Ordered by what it
+costs to discover late. **Tier A items change behaviour; the rest change work.**
+
+### A. Semantics that produce wrong behaviour if unstated
+
+| # | Gap | What the evidence says | Status |
+|---|---|---|---|
+| A1 | **"Daily" and "weekly" are undefined** | RFC 5545 treats a day as a *calendar unit* whose length varies; a rolling 24 h window is a different model. Things uses template→copy; Streaks uses a start-of-day window (default midnight, settable); Habitica resets at a custom day start; Todoist distinguishes `every` (from the task date) from `every!` (from completion) | **open** — founder |
+| A2 | **Day boundary** | Streaks lets "start of day" be 2am so 1:30am counts as yesterday. We have no such setting and never said midnight | open — founder |
+| A3 | **DST: the hour that does not exist** | `02:30` on spring-forward is not a real time. RFC resolves 2:30→3:30 using the pre-gap offset; `Calendar.nextDate` with `.nextTime` gives 3:00, with `.nextTimePreservingSmallerComponents` gives 3:37 | **decide policy, then test** |
+| A4 | **A repeating planet you did not throw at** | Nothing in the plan says. No notifications (D-13), so nothing prompts. Overdue could mean: vanish at day end, accumulate, or persist until thrown. RFC has no concept of overdue at all | **open — biggest hole after A1** |
+| A5 | **When a streak breaks** | Products differ: at the missed instant, at midnight, at next launch, or after a grace day (Streaks' 2-day rule). With no background push, ours can only be **derived lazily on open** — which resolves the question and becomes an architectural constraint | resolve as derived |
+| A6 | **Device clock manipulation** | Habitica's only defence is procedural. No source documents monotonic-clock checks for habit apps. A user who sets the date back can farm points; there is no server to ask | **open — decide whether to care** |
+| A7 | **Timezone travel** | Day keys are device-local. A throw at 23:50 in Tokyo, landing in LA, changes "today". Trophy's position: evaluate in the device's current IANA zone and accept the date-line anomaly | resolve: device zone at throw time |
+| A8 | **Leap day and month-end** | `BYMONTHDAY=31` skips months without a 31st because invalid instances are ignored; the "last day" idiom is `BYSETPOS=-1` | resolve with the rule engine |
+| A9 | **First day of week** | `firstWeekday` is locale-derived; RFC has `WKST` | known, needs a line |
+
+### B. Undefined behaviour in our own model
+
+| # | Gap | Why it bites |
+|---|---|---|
+| B1 | **Mis-throw is irreversible** | D-30: one dub completes a planet. A wrong throw therefore *destroys* something and pays 1 point. No undo exists anywhere in the description | 
+| B2 | **What spawns tomorrow** | A repeating plan + a planet consumed by one dub ⇒ the next occurrence must produce *something*. A fresh planet of the same name? A planet that re-forms? The same card restored? **This has never been answered and it governs the data model, the System tab, the log and the streak arithmetic** |
+| B3 | **Editing a plan** | Title, colour, day, repeat — what happens to past throws, live planets and logs |
+| B4 | **Deleting a planet** | Points stay? streak resets? D-18 implies repeat semantics but not deletion |
+| B5 | **What the camera gate verifies** | "photo gate" is in the description; whether any photo passes, or the photo is compared to something, is the whole mechanic and is unstated |
+| B6 | **What the score gate records** | A keypad for a number — a number of what, stored where, shown where |
+| B7 | **Where gate photos live** | CloudKit asset storage, size, deletion, camera permission string |
+| B8 | **Two throws at the same planet** | Second one does nothing? errors? adds a point |
+
+### C. OS behaviour that "out of scope" does not switch off
+
+| # | Gap | Fact |
+|---|---|---|
+| C1 | **Dynamic Type still applies** | The user can enlarge system text regardless of our intent. `Body` is 17 pt; AX5 is 53 pt — a 3.1× spread. Either support it or pin sizes deliberately and say so |
+| C2 | **Reduce Motion** | An OS toggle, honoured by expectation. Our entire product is motion |
+| C3 | **Haptics — absent from the plan entirely** | `UIImpactFeedbackGenerator` (5 styles), `UINotificationFeedbackGenerator` (3), `UISelectionFeedbackGenerator`; `prepare()` to hide latency; the throw, the impact, the death all want one. **Cannot be felt in a simulator; needs an iPhone 8 or newer.** There is no way to review this on Linux except by the founder's thumb |
+| C4 | **Sound — also absent** | Mute switch and `AVAudioSession` category behaviour; unverified for our case |
+| C5 | **Light appearance** | Near-black is D-38, but a user in light mode still gets whatever we allow. Needs one line: forced dark |
+| C6 | **Orientation** | Portrait only? unstated |
+| C7 | **Reduce Transparency / Increase Contrast / Bold Text** | Also OS toggles that will apply to our materials and text |
+
+### D. Shipping gates the plan did not have
+
+| # | Gate | Detail |
+|---|---|---|
+| D1 | **Privacy manifest** | `PrivacyInfo.xcprivacy` required; five required-reason categories. We will hit `UserDefaults` → `CA92.1`. If A6 is solved with `systemUptime` we also hit `SystemBootTime` → `35F9.1`. Enforced since 1 May 2024 |
+| D2 | **App privacy label** | Apple defines "collect" as *transmitted off device and retained*. CloudKit data is retained and tied to the Apple ID, which reads as collection — but Apple also says developers need not disclose data collected by Apple frameworks. **Genuinely ambiguous; resolve before submission** |
+| D3 | **Privacy policy URL is mandatory** | Even for an app that collects nothing, and 5.1.1(i) also requires an in-app link |
+| D4 | **Age rating declarations** | New Shared Location and Dating descriptors mandatory by **12 Jan 2027** — two negatives for us, but a dated obligation |
+| D5 | **Launch screen** | `ITMS-90870` if built with the iOS 27 SDK and `Info.plist` lacks `UILaunchScreen`/`UILaunchStoryboardName`. We are on an iOS 26 floor now; this arms itself when the CI Xcode moves |
+| D6 | **Export compliance** | `ITSAppUsesNonExemptEncryption = NO`; the CloudKit exemption is an inference, not a documented statement |
+| D7 | **EU DSA trader status** | Must be declared even if we do not ship in the EU. Founder-owned, legal, not technical |
+| D8 | **Screenshots** | Minimum 1179×2556 (Dynamic Island medium); must show the app in use; no alpha channel |
+| D9 | **App icon variants** | 1024×1024 single size, plus **dark and tinted** variants. A near-black app needs a designed tinted icon — a real design task nobody scheduled |
+| D10 | **TestFlight** | 90-day build expiry; external testers capped at 10,000; first build in a group is reviewed; TestFlight builds talk to **Production** CloudKit |
+| D11 | **No iCloud account** | No Apple source mandates a local-only fallback, but a hang or crash is a 2.1 failure. **The app has no designed state for this** |
+
+### E. Still nobody's job
+
+Content inventory (`COPY.md`) · state matrix · device matrix (15 / 15 Pro Max / 16e) · the five colourway colours and the burst particles as an asset · orbit maths at N planets · Shop thresholds · string catalogue even though v1 is English · name clearance · what the sun's counter shows after a reinstall.
+
+### F. What this pass closed
+
+`CloudKitDatabase.none` exists and is the documented lever for a local-only store; CloudKit schema must be **deployed** to Production manually and `initializeCloudKitSchema` needs the Core Data layer under `#if DEBUG`. Haptics vocabulary, lifecycle and the "simulator cannot play haptics" boundary are now recorded in `research/HAPTICS.md`. Time and recurrence in `research/TIME.md`. Submission gates in `research/SHIPPING.md`.
+
