@@ -75,6 +75,71 @@ Unity-as-a-library, Play Billing, and cross-platform CI.
 **Now out of scope entirely:** monetisation, social, notification, widget,
 EventKit, localisation, accessibility.
 
+## 2c. The design phase
+
+Design happens by **artifact**, not by drawing. Five artifacts, in this order.
+The first three have almost no interpretive slack; the last two do, so they are
+reviewed together.
+
+| # | Artifact | What it is | Slack |
+|---|---|---|---|
+| 1 | **Screen & state inventory** | every surface, every state, one line each | low |
+| 2 | **Box wireframe** | ASCII layout in a fenced block — diffs, renders in a terminal, no tool | low |
+| 3 | **Content inventory** (`COPY.md`) | every literal string, with its screen and state | none |
+| 4 | **State matrix** | each surface × each state × content extremes | medium |
+| 5 | **Token table** | type, colour, space, radius, motion — DTCG-shaped, typed | none |
+
+**The completeness bar** (from Carbon's component checklist and agency handoff
+lists, adapted): a screen is not specified until it has its strings, its states,
+its content extremes (longest title, zero planets, twenty planets), its motion
+values, and its interaction rules. "Empty states, error states and negative
+scenarios are the ones most often missed" — and error copy is the thing builders
+invent when it is absent.
+
+**Every row carries a status**: `todo` · `in review` · `done`. The point is that
+incompleteness stays *visible* rather than being felt. A spec that is 60% done
+should look 60% done at a glance.
+
+**Pass order.** Inventory → flows (zoomed out: activities, not features) →
+per-screen structure → states → tokens → motion. Tokens come *after* structure
+because a token chosen before the layout exists gets re-chosen.
+
+### The elicitation protocol
+
+1. **Set the stage before showing anything.** State the problem, the stage, and
+   the kind of feedback wanted. Designers who show work without framing get
+   taste reactions.
+2. **Sort what comes back into three buckets.** *Problem-focused* ("I couldn't
+   tell what this was") — gold, always dig in, even when the proposed fix is
+   wrong. *Prescriptive* ("make it bolder") — ask why; the problem underneath is
+   usually real and the fix usually isn't. *Subjective* ("I don't like it") —
+   acknowledge, do not act on alone.
+3. **Force binary choices, then ask for the reason.** Two options, genuinely
+   appealing, parallel, specific. The choice is the signal; the reason is the
+   data. (This is the format that has worked in this project.)
+4. **Reverse-demo.** Rather than asking what they want, ask them to walk through
+   apps they already use and narrate what they like and dislike. Produces
+   references and anti-references without needing design vocabulary.
+5. **Play back.** Restate what was said in different words and invite correction.
+
+**Decoder** for the phrases that will arrive: "it needs more pop" = flat or low
+contrast, ask whether globally or in one area. "Make it look like [brand]" = they
+want the *feeling*, ask which part. "Someone didn't get it" = a real clarity
+problem. "I like it, but…" = the "but" is the whole message.
+
+### The perfectionism rule
+
+**Gold plating** is adding detail nobody asked for inside the agreed scope.
+**Scope creep** is expanding scope without retiring anything. Both are the same
+failure at different scales, and the countermeasure is a rule rather than a
+feeling:
+
+> **New detail must either retire something or name what it costs.**
+
+And the cadence: a screen gets statuses updated every pass, and a review every
+third pass — adding anything a builder had to ask about, removing anything
+unused.
+
 ## 3. The canon — one home per fact
 
 | File | Owns | Must never hold |
