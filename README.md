@@ -2,26 +2,26 @@
 
 {{ONE_PARAGRAPH: what it is, who it is for, what the loop is.}}
 
-**Status:** {{PHASE}} — {{one line of current truth}}.
+**Status:** planning — no code. Target: iPhone, SwiftUI, iOS 26 minimum,
+iPhone 15 floor, no accounts, no monetisation, no social, no notifications.
 
 **Playbook:** `~/projects/playbook` — `STANDARD`, `METHOD`, `DESIGN`,
 `ENGINEERING`, `TASTE`, `LESSONS`, `CHECKLISTS`.
 
 ## Start here
 
-1. `AGENTS.md` — working rules, authority, proof ladder.
-2. `PLAN.md` — product and system truth.
-3. `STANDARD.md` (playbook) — what "good" means.
-4. `PROGRESS.md` — current phase, next, blockers.
-5. `DECISIONS.md` — append-only product decisions.
-6. `TECH-DECISIONS.md` — append-only technical decisions.
-7. `EDGE-CASES.md` — behaviour of the cases that break apps.
-8. `QUESTIONS.md` — phase-assigned question backlog.
-9. `INVARIANTS.md` — cross-cutting truths with a test or waiver.
-10. `CRITICAL-REVIEW.md` — the standing skeptical audit.
+1. `DECISIONS.md` — the only place a decision counts. Current-truth table first.
+2. `PROCESS.md` — how work is done: gates, order, artifacts.
+3. `AGENTS.md` — working rules, authority, proof ladder.
+4. `PLAN.md` — the product description (a proposal until the founder speaks).
+5. `research/` — what the evidence says, with sources.
+6. `STANDARD.md` (playbook) — what "good" means.
+7. `PROGRESS.md` — current phase, next, blockers.
+8. `EDGE-CASES.md` / `INVARIANTS.md` — named hard cases and testable truths.
+9. `TECH-DECISIONS.md` — **void**; kept as a record of what was abandoned.
 
-Then: `make check`, `make status`, `make install-hooks`. Machine commands go in
-`local.mk` (ignored).
+There is no build to run. This repository is currently **documents only**
+(D-23): planning happens before code.
 
 ## Canonical documents
 

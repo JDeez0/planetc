@@ -5,3 +5,16 @@ DerivedData/
 xcuserdata/
 .DS_Store
 local.mk
+
+# Node / Vite
+node_modules/
+dist/
+dist-ssr/
+*.local
+logs/
+*.log
+.vite/
+coverage/
+storybook-static/
+
+*storybook.log

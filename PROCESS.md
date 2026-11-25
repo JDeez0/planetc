@@ -1,0 +1,200 @@
+# Planetc — Process Plan
+
+**Status: a plan, not a build.** This supersedes `PLAN.md` where they disagree.
+`PLAN.md` was written against a browser stack; D-7 has since made the target an
+iPhone app, so its stack sections are stale and its product sections remain
+proposals.
+
+Read `DECISIONS.md` first. It now holds nineteen founder answers and is the only
+place a decision counts.
+
+---
+
+## 1. What the founder's answers changed
+
+| Answer | What it removes | What it adds |
+|---|---|---|
+| iPhone v1, Android later, watchOS last | Every Android/Flutter/RN performance finding in `research/` | A single-platform constraint that halves the proof burden |
+| iPhone 15 floor | All legacy-device hedging | **60 Hz display** → the 120 Hz corpus is dormant; budget is 16.6 ms |
+| No monetisation | StoreKit 2, Play Billing, paywalls, review §3.1 | Nothing to verify server-side |
+| No social | Accounts, moderation, reporting, community rules | — |
+| Sync via iCloud, no accounts | Identity, auth, backend | A private DB and a merge rule to design |
+| No notifications | Authorisation, channels, exact alarms, Doze, background scheduling | — |
+| Own calendar view only | EventKit, `CalendarContract`, permission prompt | — |
+| No widget | WidgetKit budgets, timelines, intents | — |
+| English only | ICU, plural rules, RTL, expansion testing | — |
+| No accessibility in v1 | Dynamic Type, VoiceOver, reduced motion, contrast audits | A deliberate exclusion to revisit |
+| Both recurring and dated | — | The largest unspecified product area |
+
+**The single biggest technical consequence:** at a 60 Hz floor, the hardest
+performance constraint in the research disappears. Everything about
+`CADisableMinimumFrameDurationOnPhone`, `preferredFrameRateRange`, 8.3 ms
+budgets, and ProMotion rate ladders is **not a v1 concern**. That is one fewer
+class of bug that can make a first attempt look amateur.
+
+## 2. What the research still answers, and what it no longer needs to
+
+**Live and directly usable — iOS, now:**
+
+- Frame budget and measurement: 16.6 ms; hitch time ratio ≤ 5 ms/s as the gate;
+  Instruments' Animation Hitches; offscreen-pass elimination (shadow paths,
+  masks, squircle masks, blur); `drawingGroup` vs `compositingGroup` and its
+  failure modes; `List` vs `LazyVStack` measured (`5.53 s` vs `52.3 s` for 1000
+  items); `Canvas` vs views (`500 Circles = 12 fps`, in `Canvas` = 60 fps).
+- Motion: the M3 spring tokens and their bezier fallbacks; Carbon's 20 ms
+  stagger and <500 ms total; enter/exit asymmetry (exits 50–100 ms shorter);
+  the spring tier table (tight 0.14 / responsive 0.32 / elastic 0.42 /
+  expressive 0.48 / calm 0.5); Reduce Motion as substitution — kept as reference
+  even though a11y is out of scope, because system settings still exist.
+- SwiftUI APIs and their traps: `matchedGeometryEffect` needs exactly one
+  `isSource`; zoom transitions need `matchedTransitionSource`; content
+  transitions only fire inside an `Animation` transaction; `PhaseAnimator` /
+  `KeyframeAnimator` (don't do work in the content closure); `CustomAnimation`;
+  `Transaction` origin.
+- Colour: CSS Color 4 (Oklab default, gamut volumes sRGB 0.820 / P3 1.233,
+  gamut mapping, ΔEOK JND 0.02) and APCA's Lc scale. **APCA specifically
+  invalidates WCAG 2 ratios as a design tool for dark mode.**
+- Typography: SF Pro tracking per point size, Dynamic Type tables, the
+  prohibition on bundling SF Pro/Compact/Mono/New York, `ScaledMetric`, OFL 1.1's
+  five conditions, `fonttools` subsetting (`--no-hinting` ≈ 30% smaller).
+- Layout: size classes describe *space*, not device; safe areas; tvOS/visionOS
+  specifics (irrelevant now, kept).
+- Icons: SF Symbols (4 render modes, 9 weights, 3 scales, the app-icon
+  prohibition) and Material Symbols (Apache 2.0, subset 295 KB → 1.7 KB).
+- Persistence: SwiftData's two migration cases and the uniqueness gotcha;
+  Data Protection classes; the GRDB benchmark as a prior on object-mapping cost.
+- Time: `Calendar.firstWeekday` is read-write and calendar-dependent; weekday
+  units are one-based with 1 = Sunday for Gregorian/ISO.
+- Release: phased release percentages, the 3-prompts-per-rolling-year ratings
+  cap and the "never from a button" rule, 30-character app name, Xcode 26
+  required for uploads since 28 April 2026, CI cost table.
+
+**Dormant, kept for later phases:** everything Android, Flutter, React Native,
+Unity-as-a-library, Play Billing, and cross-platform CI.
+
+**Now out of scope entirely:** monetisation, social, notification, widget,
+EventKit, localisation, accessibility.
+
+## 3. The canon — one home per fact
+
+| File | Owns | Must never hold |
+|---|---|---|
+| `DECISIONS.md` | Every decision, with date, why, alternatives, status | Aspirations |
+| `PROCESS.md` (this) | How work is done: gates, order, artifacts | Product detail |
+| `PLAN.md` | Product description, revised as the founder explains it | Anything marked decided |
+| `AGENTS.md` | The behaviour contract for the agent, incl. MCP rules | Product choices |
+| `DESIGN.md` | *(not yet created)* Prose: the visual rules and the feel | Raw numbers only |
+| token file | *(not yet created)* The single source of every visual value | Rationale |
+| `research/*.md` | What the evidence says, with sources | Recommendations stated as decisions |
+| `INVARIANTS.md` | Rules that must never break, testable | Wishes |
+| `EDGE-CASES.md` | Named hard cases and their expected behaviour | Guesses |
+
+Rule: if a fact appears twice, one copy is wrong. Generated files carry a header
+and are never hand-edited. No generated files exist yet (D-23).
+
+## 4. The loop
+
+From the playbook, and unchanged by the platform switch:
+
+1. **Freeze order**: navigation → chrome → tokens → primitives → one reference
+   screen → surfaces. Nothing downstream is built on an unfrozen upstream layer.
+2. **≤5 decisions per session.** A session that opens ten questions closes none.
+3. **No "first pass".** A screen is either built against the canon or it is a
+   sketch that is labelled a sketch.
+4. **A mockup is a proposal, not a decision.** The founder's word is the
+   decision; the mockup is evidence for it.
+5. **Proof ladder**: build → test → screenshot → read the screenshot → decision.
+   An unread screenshot is not a proof.
+6. **One tap to act; undo instead of confirmation.**
+
+## 5. What "professional on the first try" means operationally
+
+Not "the first render is perfect". It means: **every defect class has a gate that
+catches it before the founder sees it.**
+
+| Gate | Catches | How |
+|---|---|---|
+| Tokens generate everything | Drift between a value and its use | Build fails if a component hardcodes a colour, radius, or duration |
+| Story/preview per component | A component that only works in one place | One preview per state, colocated |
+| Screenshot read | Layout that is wrong in a way tests cannot see | Render, read the image, state what is wrong |
+| Frame-time trace | Jank on the floor device | Instruments; hitch ratio ≤ 5 ms/s |
+| Day-boundary tests | Time bugs | Fixed clock injected; no `Date()` inside rules |
+| Migration test | Data loss on schema change | Old schema fixture → migrate → assert data survives |
+| Decision log | Silent reversal of a founder answer | Every change cites its D-entry |
+
+The last one exists because of what already happened in this project: product
+decisions were written as settled and had to be reverted. The gate is that a
+build change names the D-entry that authorises it.
+
+## 6. Stack — settled
+
+| | |
+|---|---|
+| Framework | **SwiftUI** (D-20) |
+| Deployment floor | **iOS 26** (D-21) |
+| Device floor | **iPhone 15** — 60 Hz, 16.6 ms (D-8) |
+| Scaffold | **deleted** (D-22) |
+
+**Decided, and it retires D-1.** The web stack (Vite, React, Tailwind,
+Storybook, Vitest) is superseded, and every artifact built on it is gone —
+including the token generator and the draft palette, neither of which was
+authorised.
+
+The architecture that follows from D-7 and D-20, to be recorded as a technical
+decision when the build phase opens: **product rules in a platform-free layer**
+— dates, day keys, streak arithmetic, validation, undo — with no UI and no clock
+of its own. That layer is what a future Android app translates and what a watch
+companion shares. It also means the 16.6 ms budget goes entirely to rendering.
+
+No such code exists. It is a shape to keep in mind while planning, not a task.
+
+## 7. Build sequence (proposal — not ratified)
+
+1. Rules + day model, with tests, no UI. Includes the day-boundary cases.
+2. Tokens: base → semantic, generated, previewed.
+3. App shell: navigation, chrome, one screen that is real.
+4. Primitives: the handful of controls the product actually needs.
+5. One vertical slice, end to end, proven by screenshot and trace.
+6. Surfaces, one at a time, each gated.
+
+Nothing in step 1 is visible, which is why it goes first: it is the only part that
+can be proven without a taste decision.
+
+## 8. Research status — the backlog is now four items
+
+Four passes produced ~2,000 lines across three files. The marginal value of more
+craft research is now low. What remains genuinely open:
+
+1. **Licensing block** — Phosphor / Lucide / Font Awesome / Heroicons terms, and
+   SFX licensing. Cheap, one page each, expensive to get wrong. *(Three passes
+   have failed to return it.)*
+2. **Recurrence, when the model needs it** — RRULE expansion and its edge cases.
+   Deliberately deferred per D-18: do not research an engine before the model.
+3. **Day-boundary correctness** — DST, the 23/25-hour day, device clock changes.
+   A testing problem more than a research problem; belongs in step 1.
+4. **SwiftUI component-catalogue retrieval** — the Storybook-MCP equivalent for
+   a native app. Needs a decision about the tooling before it needs research.
+
+## 9. Known risks
+
+- **Accessibility is excluded, not solved.** Recorded in D-17 as a chosen
+  exclusion. The research stays on file so the cost of adding it later is
+  measurable rather than a surprise.
+- **Recurrence is unspecified**, and it is the part most likely to force a data
+  model change. That is why it is not being pre-designed (D-18).
+- **Sync merge semantics are undesigned.** iCloud with one writer per record is
+  simple; two devices editing the same day offline is not. Small surface, real
+  edge cases.
+- **The plan can outrun the product.** Four research passes produced more craft
+  than the product description currently needs. The corrective is to stop
+  researching and start listening to how the app works, which is founder-owned.
+
+## 10. What I need from you
+
+Nothing is blocking. The three questions that were blocking are answered and
+recorded (D-20, D-21, D-22).
+
+The next input is the product model, whenever you want to start explaining it —
+the shape of a goal, a day, a dub. Until then the correct behaviour is to stay
+in planning: no artifacts, no assumptions about recurrence, no research that the
+product description hasn't asked for.

@@ -6,26 +6,454 @@ Read the current-truth guide before implementing an early entry.
 One rule per entry. A decision bundling several changes cannot be superseded
 cleanly. Micro visual and copy changes go in one daily design pass, as one row.
 
+**Undo record, 2026-11-23.** D-2, D-3, D-4 and D-5 were written by the assistant
+as settled. They are reverted to open questions at the founder's instruction. The
+files they touch (`design/tokens.json`, `src/core/types.ts`, `src/core/day.ts`)
+are drafts, not ratifications. Nothing may claim them as decided, and no screen
+may be built on them.
+
 ## Index
 
 1. 2026-11-23 — Bootstrap the project
+2. 2026-11-23 — Navigation model *(open — founder)*
+3. 2026-11-23 — Colour scheme and chrome numbers *(open — founder)*
+4. 2026-11-23 — Gamification model *(open — founder)*
+5. 2026-11-23 — Mutation model *(open — founder)*
+6. 2026-11-23 — Local ledger, no backend *(founder direction only)*
+7. 2026-11-25 — Platform order *(founder)*
+8. 2026-11-25 — Device floor *(founder)*
+9. 2026-11-25 — Time base *(founder)*
+10. 2026-11-25 — Sync without accounts *(founder asked for simplest + most robust)*
+11. 2026-11-25 — No monetisation *(founder)*
+12. 2026-11-25 — No social features *(founder)*
+13. 2026-11-25 — No notifications *(founder)*
+14. 2026-11-25 — Own calendar view only *(founder)*
+15. 2026-11-25 — No widget *(founder)*
+16. 2026-11-25 — English only *(founder)*
+17. 2026-11-25 — Accessibility out of scope for v1 *(founder)*
+18. 2026-11-25 — Recurring and dated both supported *(founder)*
+19. 2026-11-25 — First milestone is the process plan *(founder)*
+20. 2026-11-25 — SwiftUI *(founder)*
+21. 2026-11-25 — iOS 26 deployment floor *(founder)*
+22. 2026-11-25 — Delete the web scaffold *(founder)*
+23. 2026-11-25 — No build artifacts during planning *(founder)*
 
 ## Current truth (read first)
 
-| Topic | Latest authority |
+| Topic | State |
 |---|---|
-| {{TOPIC}} | {{D# / PLAN §}} |
+| Product loop and scope | PLAN §1 — **proposal, unratified** |
+| Navigation and surfaces | D-2 — **open** |
+| Colour, radius, chrome | D-3 — **open** |
+| Gamification | D-4 — **open** |
+| Mutation model | D-5 — **open** |
+| Persistence (no backend) | D-6 — founder direction; adapter not built |
+| Platform order | D-7 — **decided**: iPhone v1 |
+| Device floor | D-8 — **decided**: iPhone 15 |
+| Time base | D-9 — **decided**: local device date |
+| Sync | D-10 — **decided**: iCloud, no accounts |
+| Exclusions | D-11…D-17 — **decided** |
+| Recurrence + dated | D-18 — **decided in principle**, unspecified |
+| Stack | D-20 — **decided**: SwiftUI |
+| Deployment floor | D-21 — **decided**: iOS 26 |
+| Scaffold | D-22 — **deleted** |
+| Artifacts during planning | D-23 — **none** |
 
 ---
 
 ## 2026-11-23 — Bootstrap the project
 
-**Decision.** {{WHAT}}
+**Decision.** Planetc starts from the playbook kit (`init-project.sh --lite`) on
+a web stack: Vite 8, React 19, TypeScript, Tailwind v4, Storybook 10 with the MCP
+addon, Vitest. The kit's SwiftUI reference generator is replaced by a CSS
+generator reading the same `design/tokens.json`.
 
-**Why.** {{WHY}}
+**Why.** The founder asked for a Storybook-MCP design-to-agent loop; the kit
+already enforces one home per fact, a decision log, and a proof ladder.
+Rebuilding that by hand would spend the first week on process instead of the
+product.
 
-**Alternatives.** {{WHAT WAS REJECTED AND WHY}}
+**Alternatives.** Next.js (rejected: no server; revisit if a backend appears).
+Flutter/Expo (rejected: browser first). Ad-hoc scaffold (rejected: no
+enforcement, so the rules would decay).
 
-**Status:** {{built / decided / deferred}}.
+**Status:** built — infrastructure only. This ratifies tooling, not product.
+
+---
+
+## 2026-11-23 — Navigation model
+
+**Decision (withdrawn as settled).** Proposed: one ledger seen through four flat
+lenses — Today, Calendar, Goals, History — with a persistent bottom tab row and
+in-tab sheets.
+
+**Why.** "Goal setting and time management plus wins" is three products unless it
+is one object. Flat lenses keep every surface derived from the same ledger.
+
+**Alternatives.** Calendar-first with a wins sidebar; goal-first; tabs plus a
+header stack. All still live.
+
+**Status:** open — founder decision (reverted 2026-11-23). No surface may be
+built on this model until confirmed or replaced.
+
+---
+
+## 2026-11-23 — Colour scheme and chrome numbers
+
+**Decision (withdrawn as settled).** Proposed: one dark scheme, no theme menu.
+Values as computed in `design/tokens.json`: base `#121114`, ink `#F3F0E9`
+(16.5:1), inkSecondary `#A9A4B3` (7.8:1), inkMuted `#8A8496` (5.2:1), line
+`#2B2833`, lineStrong `#6A6478` (3.3:1), accent `#C9F75A`, accentDeep `#DDFF8F`,
+danger `#E8735F`, agent `#A78BFA` (reserved). Radii: pill 999, field 16, card 20,
+sheet 28. Chrome: tab row 52, tab pill 44, fade 32, hairline 1, controls 52/44/44.
+
+**Why.** "Dark, rounded, friendly" translates to hue, radius and weight, not to
+new components. Contrast was computed rather than eyeballed.
+
+**Alternatives.** Warm light (the kit default); two schemes; a violet accent.
+
+**Status:** open — founder approval (reverted 2026-11-23). The values are a
+draft that exists and is contrast-checked; they are not the brand.
+
+---
+
+## 2026-11-23 — Gamification model
+
+**Decision (withdrawn as settled).** Proposed: the reward is the record — a mark
+on a day that had a dub, today's count in `display`, a goal's `n / target` as a
+plain number, one 180 ms affirmation. No streaks, badges, levels, leaderboards,
+confetti, loss states or encouragement copy.
+
+**Why.** The playbook's bar rejects badges, counts-as-status, streaks and
+celebration sequences; the founder asked for a "gamified" product for a young
+audience. Both hold only if the game is the ledger itself. This entry records the
+conflict rather than hiding it.
+
+**Alternatives.** Badges + levels; streaks with loss states; confetti on save.
+All are the founder's to choose.
+
+**Status:** open — founder decision (reverted 2026-11-23). This is the single
+blocking product question; PLAN §3 and §7 must not be implemented before it.
+
+---
+
+## 2026-11-23 — Mutation model
+
+**Decision (withdrawn as settled).** Proposed: every mutation applies
+immediately and offers one level of undo for 5 s in place. No confirm dialogs.
+
+**Why.** One tap to act is the loop's promise; a confirmation makes the common
+case two taps.
+
+**Alternatives.** Confirm dialogs for delete; soft-delete with a trash lens.
+
+**Status:** open — founder decision (reverted 2026-11-23). No code exists.
+
+---
+
+## 2026-11-23 — Local ledger, no backend
+
+**Decision.** The ledger is one versioned JSON object in `localStorage` under
+`planetc.ledger.v1`. Version is read before anything else; export/import is a
+file. No accounts.
+
+**Why.** The founder said no backend is needed yet. A local ledger keeps the
+whole product testable without a network, and the version field lets the format
+grow.
+
+**Alternatives.** IndexedDB; a hosted store. Both deferred until the product
+needs them.
+
+**Status:** decided by founder direction. The storage adapter is not built; only
+the ledger type is drafted.
+
+---
+
+## 2026-11-25 — Platform order
+
+**Decision.** iPhone first and exclusively for v1. Android second, after the
+phone app is right. watchOS after that, as a companion to a finished phone app.
+
+**Why.** Founder direction. Two platforms at once doubles every visual proof and
+halves the number of iterations you can afford — which is the opposite of
+"right on the first try."
+
+**Alternatives.** Cross-platform from day one (deferred, not rejected: D-7 makes
+it a later fork, not a v1 constraint).
+
+**Status:** decided by founder. Consequence: every Android-specific finding in
+`research/` is dormant, not wrong. Kept for the Android phase.
+
+---
+
+## 2026-11-25 — Device floor
+
+**Decision.** The oldest supported device is **iPhone 15** (non-Pro).
+
+**Why.** Founder direction. It is a tight, recent floor: it removes almost all
+legacy-hardware hedging.
+
+**Consequences that are easy to miss.** iPhone 15 is a **60 Hz** display — no
+ProMotion. So the entire 120 Hz body of work (frame-rate ranges, 8.3 ms budget,
+`CADisableMinimumFrameDurationOnPhone`) is **not a v1 constraint**. The budget is
+**16.6 ms**. RAM 6 GB, A16. This makes the performance problem materially easier
+than the research assumed.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-25 — Time base
+
+**Decision.** "Today" is the **local device date**. A streak or a day follows
+the phone's current calendar date, not a fixed home timezone.
+
+**Why.** Founder direction, and it is the simpler of the two defensible models.
+
+**Alternatives.** Fixed home timezone (would need a stored zone and a rule for
+travel).
+
+**Status:** decided by founder. Note: this settles the *rule*, not the
+implementation. Day-boundary edge cases (DST, the 23/25-hour day, a device
+clock changed by the user) still need tests, not a decision.
+
+---
+
+## 2026-11-25 — Sync without accounts
+
+**Decision.** No accounts. Sync uses **iCloud (CloudKit private database)**, so
+there is no sign-in screen, no password, and no server. Reinstall and a second
+iPhone restore from the user's existing Apple ID.
+
+**Why.** Founder asked for "most simple and robust". Accounts were only ever
+needed for cross-device sync, surviving reinstall, and ownership. iCloud covers
+all three with zero identity UI. A backend would be the fourth thing to
+maintain.
+
+**Alternatives.** Local-only, no sync (simplest of all, but data dies with the
+app and never reaches an iPad). CloudKit public DB (rejected: that is a social
+feature). A custom backend (rejected: maintenance and privacy surface for no
+user-visible gain).
+
+**Known limit.** iCloud does not sync iPhone↔Android. If D-7's Android phase
+needs shared data, this is the decision that gets revisited — deliberately, then.
+
+**Status:** decided by founder instruction. Not built.
+
+---
+
+## 2026-11-25 — No monetisation
+
+**Decision.** The app is free. No IAP, no subscription, no paywall, no ads, no
+trial.
+
+**Why.** Founder direction.
+
+**Consequence.** The entire monetisation corpus (StoreKit 2 verification, win-back
+offers, Play Billing, paywall placement benchmarks, App Review 3.1.x) is
+**irrelevant to v1**. It also removes the review-risk surface around gated
+functionality.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-25 — No social features
+
+**Decision.** No profiles, no friends, no sharing, no leaderboards, no
+multiplayer, no public content.
+
+**Why.** Founder direction.
+
+**Consequence.** Removes account requirements, community guidelines, moderation,
+reporting, blocking, and the Kids-Category and third-party-data rules that only
+bite when data leaves the device.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-25 — No notifications
+
+**Decision.** The app sends no notifications in v1 — no daily nudge, no
+reminders, no streak warnings.
+
+**Why.** Founder direction.
+
+**Consequence.** Removes the whole notification stack: authorisation flow,
+provisional authorisation, channels, exact alarms, Doze, `BGTaskScheduler`
+scheduling. The data model must not preclude adding it later, but nothing is
+built for it now.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-25 — Own calendar view only
+
+**Decision.** The calendar reads and writes **only the app's own data**. No
+EventKit, no `CalendarContract`, no permission prompt.
+
+**Why.** Founder direction: reading the system calendar is too complex for now.
+
+**Alternatives.** Read-only EventKit later; two-way sync much later.
+
+**Status:** decided by founder. Marked as a known later ambition, not a v1
+requirement.
+
+---
+
+## 2026-11-25 — No widget
+
+**Decision.** No home-screen widget, no Live Activity, no App Clip in v1.
+
+**Why.** Founder direction.
+
+**Status:** decided by founder. (Noted for later: a widget is unusually cheap
+for this app shape, because content is predictable until the day boundary.)
+
+---
+
+## 2026-11-25 — English only
+
+**Decision.** v1 ships in English only.
+
+**Why.** Founder direction.
+
+**Constraint retained anyway.** No user-facing string is built by concatenation,
+and no string is embedded in a view. English-only is a scope decision, not
+permission to write unlocalisable code — that costs nothing now and everything
+later.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-25 — Accessibility out of scope for v1
+
+**Decision.** Accessibility work — Dynamic Type, VoiceOver semantics, reduced
+motion, contrast auditing — is **explicitly excluded** from v1 at the founder's
+instruction. No time is spent on it and no research is pursued for it.
+
+**Why.** Founder direction: "no accessibility concerns right now at all."
+
+**Status:** decided by founder. Recorded here so that its absence later is
+visible as a **chosen exclusion**, not an oversight. The research gathered on it
+stays in `research/` unbuilt, for whenever that changes.
+
+---
+
+## 2026-11-25 — Recurring and dated both supported
+
+**Decision.** The product model must eventually express **both** repeating goals
+and dated, one-off items. The exact semantics will be specified by the founder
+during development, screen by screen.
+
+**Why.** Founder direction: "both will be possible… as we are designing I will
+explain to you how this will work."
+
+**Consequence for now.** Do not over-specify recurrence. Do not build an RRULE
+engine ahead of the model that needs it. Do hold the data model open enough that
+"repeats" and "has a date" are not the same field.
+
+**Status:** decided in principle, unspecified in detail. This is the largest
+remaining product unknown and it is deliberately the founder's to fill.
+
+---
+
+## 2026-11-25 — First milestone is the process plan
+
+**Decision.** The first deliverable is not code. It is a decided research set, a
+canon of documents, and a build process with gates — such that the phone app can
+be built right on the first attempt.
+
+**Why.** Founder direction.
+
+**Status:** decided by founder. Deliverable: `PROCESS.md`.
+
+---
+
+## 2026-11-25 — SwiftUI
+
+**Decision.** The app is built natively in **SwiftUI**. Not Flutter, not React
+Native, not a web app.
+
+**Why.** Founder direction, following the tradeoff stated in the question:
+native controls, native motion, native iCloud, and a direct path to the watchOS
+companion. A cross-platform toolkit would compromise the visual references
+(Venmo, One Medical) and invalidate most of the animation research.
+
+**Consequences.**
+- Android later is a **second app**, not a shared codebase. The rules layer stays
+  platform-free so that work is a translation, not a rewrite.
+- Every web finding in `research/` is dormant. The iOS half is live.
+- The tooling decided in D-1 (Vite, React, Tailwind, Storybook, Vitest) is
+  **superseded**.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-25 — iOS 26 deployment floor
+
+**Decision.** Minimum deployment target is **iOS 26**. No support for earlier
+versions.
+
+**Why.** The device floor is iPhone 15 (D-8), which runs iOS 26 and 27. The
+constraint costs no reach and removes the entire compatibility-and-fallback
+layer: Liquid Glass controls, zoom navigation transitions, `PhaseAnimator`, and
+the current sheet/menu behaviour are all available unconditionally.
+
+**Alternatives.** iOS 18 floor (would need fallback chrome for no added users).
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-25 — Delete the web scaffold
+
+**Decision.** Remove everything in this repository that was built against the
+web stack: `node_modules`, `package.json`, the Vite/TypeScript configs, `src/`,
+`.storybook/`, `public/`, `scripts/`, `design/` (the token draft and preview
+page), `.pi/` (the Storybook MCP config), the `Makefile` and the kit's check
+scripts.
+
+**Why.** Founder direction: "I didn't want you to make these types of things yet
+so we can remove them. We are still planning." The scaffold contradicted D-20
+and could only bias reasoning toward the browser.
+
+**What survives, and why.** `AGENTS.md`, `DECISIONS.md`, `PROCESS.md`, `PLAN.md`,
+the template documents and `research/` — these are the planning output, which is
+the work in progress. The repository keeps its git history, so a deleted file is
+recoverable rather than lost.
+
+**What was lost with it.** The draft palette (D-3 was already open, so nothing
+ratified was discarded) and the generated token pipeline. Both are reproducible;
+neither was authorised yet.
+
+**Status:** done. `TECH-DECISIONS.md` entries TD-1…TD-8 are void as of this
+entry and are kept only as a record.
+
+---
+
+## 2026-11-25 — No build artifacts during planning
+
+**Decision.** While the product is still being planned, the only legitimate
+outputs are **documents**: decisions, the process plan, the product description,
+and research. No scaffold, no tokens, no components, no prototypes, no
+"just to try it" code.
+
+**Why.** Founder direction. Premature artifacts create false settledness — twice
+in this project a thing was built before it was decided and had to be reverted.
+The cost of building early is not the building; it is that the artifact starts
+arguing for itself.
+
+**What counts as planning output.** A decision entry; a section of `PLAN.md`;
+a research note with sources; a question. Nothing executable.
+
+**Exit condition.** This rule lifts when the founder says to build. At that
+point a new entry supersedes D-23 and names what may be created first.
+
+**Status:** decided by founder. In force.
 
 ---
