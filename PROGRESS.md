@@ -37,8 +37,9 @@ turned out to be wrong and it was arguing for itself.
 
 ## Next
 
-1. **Fix the collaboration method in place** — D-40/D-41/D-42 are decided; the
-   first real test of them is the first rendered screen.
+1. **`PLANNING.md`** — the register of what still must be planned, led by the
+   three real dangers: the add-only CloudKit schema versus a product still being
+   described, the render-fidelity split, and the CI device not being an iPhone 15.
 2. **The rest of the UXUI**, as the founder describes it: logs, profile,
    recurrence.
 3. **The visual vocabulary** once the build phase opens — one typeface (D-37),

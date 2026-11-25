@@ -81,6 +81,8 @@ EventKit, localisation, accessibility.
 |---|---|---|
 | `DECISIONS.md` | Every decision, with date, why, alternatives, status | Aspirations |
 | `PROCESS.md` (this) | How work is done: gates, order, artifacts | Product detail |
+| `PLANNING.md` | The register of everything still to be decided, with owners | Decisions themselves |
+| `DESCRIPTION.md` | The founder's words, recorded verbatim | Interpretation |
 | `PLAN.md` | Product description, revised as the founder explains it | Anything marked decided |
 | `AGENTS.md` | The behaviour contract for the agent, incl. MCP rules | Product choices |
 | `DESIGN.md` | *(not yet created)* Prose: the visual rules and the feel | Raw numbers only |
