@@ -46,6 +46,9 @@ may be built on them.
 30. 2026-11-25 — One dub completes a planet *(founder)*
 31. 2026-11-25 — The card survives the planet *(founder)*
 32. 2026-11-25 — Streak is gated by repeat *(founder)*
+33. 2026-11-25 — The card leaves with the planet *(supersedes D-31)*
+34. 2026-11-25 — Death takes 2 seconds, then a flash *(supersedes D-26's 20 s)*
+35. 2026-11-25 — Points land at impact *(founder)*
 
 ## Current truth (read first)
 
@@ -76,6 +79,9 @@ may be built on them.
 | Completion | D-30 — **decided**: one dub |
 | After death | D-31 — **decided**: card stays, planet greys |
 | Streak availability | D-32 — **decided**: only with repeat on |
+| Card on completion | D-33 — **decided**: the card leaves; logs keep history |
+| Death duration | D-34 — **decided**: 2 s, then a flash, then the count |
+| Points timing | D-35 — **decided**: at impact, always |
 
 ---
 
@@ -654,6 +660,64 @@ toggles stay independent, but streak is only *offerable* once the planet repeats
 **Consequence.** A streak is meaningful only where a planet can receive dubs on
 consecutive days — i.e. only on repeating planets, which matches D-25's 1.5×
 multiplier for consecutive days on that planet.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-25 — The card leaves with the planet
+
+**Decision.** When a planet completes, its card **leaves the Plans screen with
+it**. The card does not announce the death and does not stay behind. A planet's
+history survives **only in the logs**.
+
+**Why.** Founder direction: "cards dont really survive the planet except for its
+history in the logs. but when a planet is completed the card leaves that
+screen."
+
+**Supersedes.** D-31, which said the card stays. The earlier answer described the
+card *during* the death animation (it does not grey), not *after* it. Read this
+entry as the correct one.
+
+**Consequence.** Plans is a list of **live** planets only. It shrinks as well as
+grows. The log is the sole archive.
+
+**Status:** decided by founder. Supersedes D-31.
+
+---
+
+## 2026-11-25 — Death takes 2 seconds, then a flash
+
+**Decision.** The completion sequence for a non-repeating planet is: **grey** →
+**shrink over 2 seconds** → **disappear** → **tiny flash**. The 2 seconds applies
+everywhere, not only in onboarding.
+
+**Why.** Founder direction, correcting the 20 seconds first given: "i actually
+want it to die faster than previously stated, only taking 2 seconds of shrinking
+before disappearing, and then there should be a tiny flash after it dissapears."
+
+**Supersedes.** The 20-second figure in D-26. Every other part of D-26 stands.
+
+**Consequence.** 2 s is the second motion constant in the product (after the 1 pt
+value), and the only duration that has been specified by the founder rather than
+inferred. Everything else about feel is still undescribed.
+
+**Status:** decided by founder. Supersedes the 20 s in D-26.
+
+---
+
+## 2026-11-25 — Points land at impact
+
+**Decision.** Points are awarded **the instant a dub hits its target**, on every
+target — sun, repeating planet, one-off planet.
+
+The **flash and counter beat** on a completed one-off planet is therefore the
+**completion announcement**, not the award. On a one-off planet impact and
+completion coincide, which is why the two beats sit together there; on a
+repeating planet there is only the impact.
+
+**Why.** Founder direction. It also keeps the rule singular: one award moment,
+not two.
 
 **Status:** decided by founder.
 

@@ -240,22 +240,39 @@ Answered by the founder in structured questions after the first description.
 | 7 | Planet appearance | **The user picks the colour on creation.** Default is the blue. Not limited to the five sun/icon colourways. Minimalist in nature. |
 | 8 | Does the calendar show plans | **Yes — plans as scheduled slots, plus the separate dubs that land at swipe time.** Two layers: intent and record. |
 
-### The planet lifecycle — new mechanic, stated in answer 5
+### The planet lifecycle — new mechanic, revised by answers 9–13
 
-When a **non-repeating** planet is **completed**, it does not simply disappear:
+When a **non-repeating** planet is **completed** by its single dub:
 
 1. it **goes grey**, then
-2. **slowly becomes smaller over the next 20 seconds**, then
-3. **disappears.**
+2. **shrinks over 2 seconds** (`2 s` supersedes the 20 s first given — "2 seconds
+   everywhere"), then
+3. **disappears**,
+4. then there is a **tiny flash**,
+5. and **at that same moment** the counter at the top right **animates and
+   increases**. That beat is what tells the user what happened — no copy, no
+   explanation.
 
-This is stated as the way *all* planets vanish when completed. A planet with
-`repeat` enabled is not completed by this mechanism.
+A planet with `repeat` enabled is never completed this way.
+
+**Points land at impact**, everywhere. The flash-and-count beat is therefore not
+when points are awarded for a one-off planet — it is when the *completion* is
+announced, because on a one-off planet impact and completion are the same event.
 
 | 9 | What completes a planet | **One dub.** Create it, throw once, it dies. A plan is a task, not a target. |
-| 10 | The dying planet's card | **The card stays. It does not go grey.** Only the planet on the System screen greys and shrinks. |
+| 10 | The dying planet's card | The card **does not grey** and stays while the planet dies, then **the card leaves the screen when the planet is gone**. Its history survives only in the logs. |
 | 11 | `streak?` on a one-off planet | **The toggle is greyed out and unavailable until `repeat` is on.** Streak does not force repeat on; it simply becomes offerable once repeat is enabled. |
 
-**Consequences of answers 9–11**, recorded because they follow rather than being
-chosen: a one-off planet has no progress bar and no `n / target`; its `photo` and
-`score` gates apply to its single submission; and a streak can only exist on a
-repeating planet, which is also the only place D-25's 1.5× multiplier can apply.
+| 12 | Death duration | **2 seconds everywhere** — shrinking, then gone, then a tiny flash. |
+| 13 | When points land | **At impact**, always. The flash and counter beat is the *completion* announcement, not the award. |
+
+**Consequences of answers 9–13**, recorded because they follow rather than being
+chosen:
+
+- A one-off planet has no progress bar and no `n / target`.
+- Its `photo` and `score` gates apply to its single submission.
+- A streak can only exist on a repeating planet — the only place D-25's 1.5×
+  multiplier can apply.
+- **Onboarding ends with zero planets.** The Test planet is completed by its one
+  dub, dies on screen 2 seconds later, flashes, and the counter hands over the
+  point. The user begins the app with the sun, 2 points, and an empty Plans tab.
