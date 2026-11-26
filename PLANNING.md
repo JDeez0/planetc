@@ -179,7 +179,7 @@ costs to discover late. **Tier A items change behaviour; the rest change work.**
 | A1 | **"Daily" and "weekly" are undefined** | RFC 5545 treats a day as a *calendar unit* whose length varies; a rolling 24 h window is a different model. Things uses template→copy; Streaks uses a start-of-day window (default midnight, settable); Habitica resets at a custom day start; Todoist distinguishes `every` (from the task date) from `every!` (from completion) | **open** — founder |
 | A2 | **Day boundary** | Streaks lets "start of day" be 2am so 1:30am counts as yesterday. We have no such setting and never said midnight | open — founder |
 | A3 | **DST: the hour that does not exist** | `02:30` on spring-forward is not a real time. RFC resolves 2:30→3:30 using the pre-gap offset; `Calendar.nextDate` with `.nextTime` gives 3:00, with `.nextTimePreservingSmallerComponents` gives 3:37 | **decide policy, then test** |
-| A4 | **A repeating planet you did not throw at** | Nothing in the plan says. No notifications (D-13), so nothing prompts. Overdue could mean: vanish at day end, accumulate, or persist until thrown. RFC has no concept of overdue at all | **open — biggest hole after A1** |
+| A4 | **A repeating planet you did not throw at** | Nothing in the plan says. No notifications (D-13), so nothing prompts. It cannot vanish (D-45: it survives being hit, so it is a fixture) — but whether a miss is recorded, and whether the streak breaks, is undecided. RFC has no concept of overdue | **open** |
 | A5 | **When a streak breaks** | Products differ: at the missed instant, at midnight, at next launch, or after a grace day (Streaks' 2-day rule). With no background push, ours can only be **derived lazily on open** — which resolves the question and becomes an architectural constraint | resolve as derived |
 | A6 | **Device clock manipulation** | Habitica's only defence is procedural. No source documents monotonic-clock checks for habit apps. A user who sets the date back can farm points; there is no server to ask | **open — decide whether to care** |
 | A7 | **Timezone travel** | Day keys are device-local. A throw at 23:50 in Tokyo, landing in LA, changes "today". Trophy's position: evaluate in the device's current IANA zone and accept the date-line anomaly | resolve: device zone at throw time |
@@ -190,8 +190,8 @@ costs to discover late. **Tier A items change behaviour; the rest change work.**
 
 | # | Gap | Why it bites |
 |---|---|---|
-| B1 | **Mis-throw is irreversible** | D-30: one dub completes a planet. A wrong throw therefore *destroys* something and pays 1 point. No undo exists anywhere in the description | 
-| B2 | **What spawns tomorrow** | A repeating plan + a planet consumed by one dub ⇒ the next occurrence must produce *something*. A fresh planet of the same name? A planet that re-forms? The same card restored? **This has never been answered and it governs the data model, the System tab, the log and the streak arithmetic** |
+| B1 | ~~Mis-throw is irreversible~~ | **Closed as a deferral, D-46.** Not a gap. Do not re-raise. |
+| B2 | ~~What spawns tomorrow~~ | **Closed by D-45.** A repeating planet is not consumed, so nothing spawns. The remaining question is *what a dub does to a repeating planet* |
 | B3 | **Editing a plan** | Title, colour, day, repeat — what happens to past throws, live planets and logs |
 | B4 | **Deleting a planet** | Points stay? streak resets? D-18 implies repeat semantics but not deletion |
 | B5 | **What the camera gate verifies** | "photo gate" is in the description; whether any photo passes, or the photo is compared to something, is the whole mechanic and is unstated |
