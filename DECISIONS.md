@@ -58,6 +58,10 @@ may be built on them.
 42. 2026-11-25 — Founder judges; assistant produces
 43. 2026-11-25 — Feedback is a values sheet + optional grid, never drawing *(supersedes D-40's annotation step)*
 44. 2026-11-25 — Codemagic is the build environment
+45. 2026-11-26 — A repeating planet is not consumed by a dub
+46. 2026-11-26 — Mis-throw irreversibility is deferred
+47. 2026-11-26 — Haptics and sound are in scope; work starts at device testing
+48. 2026-11-26 — Accessibility minimum: respect Reduce Motion, cap text scaling
 
 ## Current truth (read first)
 
@@ -85,7 +89,7 @@ may be built on them.
 | Time & targeting | D-27 — **decided**: free-form throws, swipe-time calendar, plans as slots |
 | Counter | D-28 — **decided**: lifetime points |
 | Planet colour | D-29 — **decided**: user picks, default blue |
-| Completion | D-30 — **decided**: one dub |
+| Completion | D-30 — **decided**: one dub, **one-shot planets only** (see D-45) |
 | After death | D-31 — **decided**: card stays, planet greys |
 | Streak availability | D-32 — **decided**: only with repeat on |
 | Card on completion | D-33 — **decided**: the card leaves; logs keep history |
@@ -100,6 +104,10 @@ may be built on them.
 | Roles | D-42 — **decided**: founder judges, assistant produces |
 | Feedback format | D-43 — **decided**: numbered values sheet + grid; no drawing |
 | Build env | D-44 — **decided**: Codemagic (Linux has no SwiftUI) |
+| Repeating planets | D-45 — **decided**: a dub does not consume them |
+| Mis-throws | D-46 — **deferred**, deliberately |
+| Haptics and sound | D-47 — **in scope**, no work before device testing |
+| Accessibility minimum | D-48 — **decided**: Reduce Motion + capped type |
 
 ---
 
@@ -956,3 +964,87 @@ build-phase work, blocked by D-23.
 **Status:** decided by founder.
 
 ---
+
+---
+
+## 2026-11-26 — A repeating planet is not consumed by a dub
+
+**Decision.** D-30 ("one dub completes a planet") and D-33 ("the card leaves with
+the planet") apply to **one-shot planets only**. A planet made from a plan with
+repeat on **survives** being hit by a dub.
+
+**Why.** Founder correction. The earlier reading — that every planet is consumed —
+was an inference recorded in `PLAN.md` §3, and it was wrong.
+
+**Consequences.**
+- There are **two planet classes**, and they are not the same object:
+  *one-shot* (consumed, card leaves) and *repeating* (persists).
+- D-25's **1.5× on streak planets** now has an obvious referent: streak planets
+  are the repeating ones, the ones that survive.
+- The register's "what spawns tomorrow" question (`PLANNING.md` §8 B2) **dissolves**.
+  Nothing spawns. The planet is already there.
+- What a dub *does* to a repeating planet is still open, and is the question that
+  now blocks the data model.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — Mis-throw irreversibility is deferred
+
+**Decision.** No undo is designed for a dub thrown at the wrong planet. It is
+recorded as a known property, and revisited only if it becomes a problem.
+
+**Why.** Founder: "let's not worry about the miss throw being irreversible right
+now, if this becomes a problem we will deal with it later."
+
+**Consequence.** The absence of undo is a **chosen deferral**, not an oversight. It
+must not be "fixed" by an implementer, and must not be raised again as a gap unless
+the founder does.
+
+**Status:** deferred by founder.
+
+---
+
+## 2026-11-26 — Haptics and sound are in scope; work starts at device testing
+
+**Decision.** Haptics and sound belong in the plan. No work on either until the
+phase where the app is being built to test on the founder's iPhone.
+
+**Why.** Both are unfelt and unheard in a simulator and cannot be reviewed from a
+PNG on Linux, so early work would be speculative. They are worthless without a
+thumb and an ear.
+
+**What is already recorded** (so the plan is not blank when that phase arrives):
+`research/HAPTICS.md` — Apple's generator vocabulary and fixed meanings, the
+intensity/sharpness matching rule, the AHAP authoring format, the engine lifecycle
+and its idle-timeout trap, and the hard boundary that neither simulation nor
+recording can substitute for the device.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — Accessibility minimum: respect Reduce Motion, cap text scaling
+
+**Decision.** D-17 stands — no accessibility programme in v1. The **minimum
+efficient** subset, delegated to the assistant, is:
+
+1. **Reduce Motion is honoured.** When the OS toggle is on, the continuous motions
+   — starfield drift, orbit movement, the burst — are suppressed or replaced with a
+   plain fade. Micro-transitions stay. This is cheap in a Canvas/TimelineView
+   implementation (stop advancing the timeline) and expensive to retrofit.
+2. **Text scaling is capped**, not supported. The type ramp is display-led and the
+   app carries very little running text, so sizes are pinned per token and the
+   system's largest accessibility sizes are not accommodated.
+3. **Nothing else.** No VoiceOver labelling pass, no contrast audit, no
+   `accessibilityLabel` inventory beyond what SwiftUI gives for free.
+
+**Why.** The founder delegated the level. Reduce Motion is the one item where
+ignoring the OS produces motion that some people physically cannot tolerate;
+pinning type is the one item that keeps layouts stable without a design
+programme. Together they are a few lines, not a workstream.
+
+**Recorded as a chosen exclusion**, per D-17.
+
+**Status:** decided by founder (level delegated to assistant).
