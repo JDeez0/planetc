@@ -80,6 +80,9 @@ may be built on them.
 64. 2026-11-26 — The streak number flashes on extension and on touch, never on a break
 65. 2026-11-26 — Undated planets sort above every dated one
 66. 2026-11-26 — Dismissing a gate cancels the whole throw
+67. 2026-11-26 — A later throw at the same planet pays nothing
+68. 2026-11-26 — The Shop holds points and logs, nothing else, in v1
+69. 2026-11-26 — The new-plan form opens on today, and the date can be cleared
 
 ## Current truth (read first)
 
@@ -141,6 +144,9 @@ may be built on them.
 | Streak flash | D-64 — **decided**: on extension and on touch |
 | Undated planets | D-65 — **decided**: above every dated one |
 | Abandoning a gate | D-66 — **decided**: the throw is cancelled |
+| Second throw | D-67 — **decided**: pays nothing |
+| Shop v1 | D-68 — **decided**: points + logs only; no goods |
+| Date required? | D-69 — **decided**: defaults to today, clearable |
 | Streak count | D-60 — **decided**: a number on the card; a flash on the planet |
 | Plans order | D-61 — **decided**: next due time |
 | Score input | D-62 — **decided**: 1–999, never empty |
@@ -1454,5 +1460,71 @@ logged, and the dub is gone. Starting again costs two swipes.
 - Combined with D-57, a doubly-gated throw can be lost on the second panel after
   the photo was already taken. The photo is discarded with it.
 - No undo (D-46). Consistent.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — A later throw at the same planet pays nothing
+
+**Decision.** A planet pays **once per day and that is the whole payment**. Any
+further throw at the same planet on the same day pays **0**.
+
+**Why.** Founder. The economy is "how many planets did you show up for", not "how
+fast can you swipe".
+
+**Consequences.**
+- **Daily maximum score = Σ over that day's hit planets of 1 or 1.5.** Not
+  unbounded. This is the first real constraint the economy has.
+- The dim state (D-49) is literal: a dimmed planet is a spent planet.
+- Points can only come from **first throws**, so every payout must be able to answer
+  "was there an earlier throw at this planet on this day key". If that question is
+  answered from stored throws, the rule is free.
+- Together with D-66, a mis-throw is now doubly costly: it spends the target's only
+  payment, so a valid throw later that day earns nothing. Recorded, not fixed
+  (D-46).
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — The Shop holds points and logs, nothing else, in v1
+
+**Decision.** In v1 the Shop tab contains **the lifetime total** and **the log**. No
+goods, no thresholds, no unlocks.
+
+**Why.** Founder. Points are a score (D-36), so there is nothing to buy them with, and
+the description's "things to buy with points" is not v1.
+
+**Consequences.**
+- The "Shop thresholds" item is **removed from the open list**. The Shop becomes a
+  stats and archive surface, however it is named.
+- The wording conflict between DESCRIPTION ("buy with points") and D-36 is now
+  settled in favour of D-36 for v1, and the description keeps its original text with
+  the flag it already has.
+- Nothing in the app depends on a purchase ever existing, so this is revisitable
+  without breaking anything.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — The new-plan form opens on today, and the date can be cleared
+
+**Decision.** The form is **pre-filled with today's date**. Clearing the date is an
+explicit action, and produces an undated planet, which floats to the top of Plans
+(D-65).
+
+**Why.** Founder. Most plans are for today or soon; undated is the exception and
+should cost a deliberate act.
+
+**Consequences.**
+- One control must exist whose only job is "no date". It is a control the form does
+  not otherwise need.
+- A time with no date is a third state to resolve: is time clearable on its own.
+  Undesigned.
+- The form's default state is itself a design (a form that is valid on open is a
+  form you can submit blind, and the copy flag "skip em for now" suggests exactly
+  that in onboarding).
 
 **Status:** decided by founder.
