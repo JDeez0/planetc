@@ -83,23 +83,25 @@ Shop layout, Profile (deferred, D-89).
 **The founder's** — the copy, in full. Specifically the two that are load-bearing:
 the **cap refusal sentence** (the only refusal in the app, D-79) and the wording
 that must stay **kind-neutral** because D-74 forbids calling a planet a task or a
-goal. Also: how a broken streak looks (D-51), the five icons as drawn objects, and
-what happens when onboarding replays over restored iCloud data (see below).
+goal. Also: how a broken streak looks (D-51) and the five icons as drawn objects.
 
 **The assistant's, to decide when they bite** — the DST skipped-hour policy, the
 timezone-travel rule, the clock-tamper position, the orbit layout for N ≤ 25, the
 hold-window duration, and every motion value except the 2-second death.
 
-**Unconfirmed inference** — `PLAN.md` §3 step 4 says the third swipe exists only
-for gated planets. That was inferred from the founder's description of the gated
-flow and has never been confirmed. Ask before building it.
+**Unconfirmed inference** — `PLAN.md` §3 step 4. The description states that a gated
+planet needs a gate, then a third swipe; and it states that in onboarding a dub flies
+on **release**. It never says where in the sequence the gate opens. The inference is
+that it opens **after the target is chosen**, i.e. after release. Confirm before
+building the gated flow.
 
 ## Known inconsistencies, deliberately kept
 
-- **Onboarding replays over restored data.** The flag is local (D-92) and planets and
-  points come back from iCloud (D-10), so a reinstall teaches the loop to someone with
-  3,000 points while the script announces "2 points". Recommendation recorded: sync the
-  flag. **Needs a yes.**
+- **Onboarding can only be resolved after sync.** The flag travels with the data
+  (D-94), so the app cannot choose its first screen until it knows whether the flag
+  exists — and the D-93 fade must not end before then. A device with no iCloud account
+  therefore replays onboarding on reinstall; that is the only path left, and it
+  follows from D-10.
 - **The tab called `Shop` sells nothing** (D-68, D-90). Deliberate; do not correct.
 - **The avatar can never be changed** — the sun opens nothing (D-88) and Profile is
   deferred (D-89).

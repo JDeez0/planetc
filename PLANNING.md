@@ -146,7 +146,6 @@ Nine items became thirteen; eleven are now answered. What is genuinely left:
 | **The five colourway icons, as drawn objects** | Founder draws them |
 | **The cap refusal sentence** (D-79) | The only refusal in the app, and the only place a limit is ever stated |
 | **All copy** (`COPY.md`, pending) | Every word on screen |
-| **Whether the onboarding flag syncs** (D-92) | A reinstall currently replays onboarding over restored data |
 
 Closed since this list was first written: recurrence (D-50, D-82) · the logs
 (D-53, D-68, D-80, D-84) · Profile (D-89, deferred) · gate validation (D-52, D-56) ·

@@ -107,6 +107,7 @@ may be built on them.
 91. 2026-11-26 — When every planet is spent, nothing happens
 92. 2026-11-26 — Onboarding plays once per install
 93. 2026-11-26 — No assembly sequence: everything fades in quickly *(supersedes D-87)*
+94. 2026-11-26 — Onboarding never replays over restored data *(narrows D-92)*
 
 ## Current truth (read first)
 
@@ -195,6 +196,7 @@ may be built on them.
 | All spent | D-91 — **decided**: nothing |
 | Onboarding | D-92 — **decided**: once per install |
 | Cold launch | D-93 — **decided**: a quick fade; no assembly |
+| Onboarding replay | D-94 — **decided**: never, once complete |
 | Streak count | D-60 — **decided**: a number on the card; a flash on the planet |
 | Plans order | D-61 — **decided**: next due time |
 | Score input | D-62 — **decided**: 1–999, never empty |
@@ -2079,5 +2081,34 @@ quickly** and that is the whole opening.
 - Nothing on launch competes with the first frame of the app, so time-to-first-throw
   is unaffected by anything decorative.
 - Tab switches are **not** faded. The fade belongs to launch only.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — Onboarding never replays over restored data
+
+**Decision.** Onboarding plays **when the app has never been onboarded**, and never
+again — including after a reinstall on the same iCloud account. The "has onboarded"
+flag **travels with the data**, not with the device.
+
+**Why.** Founder. Corrects D-92, which had made the flag local and therefore replayed
+the nine beats on top of restored planets and points.
+
+**Narrows D-92.** D-92's "once per install" is replaced by "once per iCloud identity".
+The flag is stored in the synced store.
+
+**Consequences.**
+- **The first screen cannot be chosen until the sync state is known.** On launch the
+  app must find out whether the flag exists before it can decide between onboarding
+  and the app. With D-93 that means: fade in, resolve, then show one or the other.
+- A restoring user must **never flash onboarding first**. So the resolution has to
+  happen behind the fade, and the fade must not end before it is resolved — or the
+  first frame is a guess.
+- A device with **no iCloud account** has no way to learn it was onboarded before, so
+  a reinstall replays it there. That is now the only replay path, and it follows from
+  D-10 rather than being chosen.
+- Deleting the app and the iCloud data both reset it, which is correct: there is
+  nothing to restore.
 
 **Status:** decided by founder.
