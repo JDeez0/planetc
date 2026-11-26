@@ -90,6 +90,10 @@ may be built on them.
 74. 2026-11-26 — A planet's kind is not asserted by the app
 75. 2026-11-26 — The calendar shows plans, and marks the ones that were hit
 76. 2026-11-26 — Twenty-five planets, maximum
+77. 2026-11-26 — The streak multiplier steps up at milestones *(supersedes D-25's flat 1.5)*
+78. 2026-11-26 — The calendar mark sits on the due day and states when it was hit
+79. 2026-11-26 — At 25 planets, `new plan` asks you to free one first
+80. 2026-11-26 — Sun throws are collapsed into one row per day
 
 ## Current truth (read first)
 
@@ -161,6 +165,10 @@ may be built on them.
 | Planet semantics | D-74 — **decided**: neutral; the copy asserts nothing |
 | Calendar content | D-75 — **decided**: plans, with a hit mark linking to the log |
 | Planet cap | D-76 — **decided**: 25 |
+| Streak multiplier | D-77 — **decided**: steps at milestones; ladder open |
+| Calendar mark | D-78 — **decided**: on the due day, saying when it was hit |
+| At the cap | D-79 — **decided**: the first refusal in the app |
+| Sun throws in the log | D-80 — **decided**: one collapsed row per day |
 | Streak count | D-60 — **decided**: a number on the card; a flash on the planet |
 | Plans order | D-61 — **decided**: next due time |
 | Score input | D-62 — **decided**: 1–999, never empty |
@@ -1695,3 +1703,87 @@ received one, and the mark **links to the log**.
   from planets, plus unlimited sun points.
 
 **Status:** decided by founder.
+
+---
+
+## 2026-11-26 — The streak multiplier steps up at milestones
+
+**Decision.** The streak multiplier is **not flat**. It **steps up at milestones** —
+discrete jumps, not a gradual rise. The description's "gradually increasing" refers
+to this ladder, and its `1.5x points` label shows the **current** value.
+
+**Why.** Founder. It is what the description said all along; D-25 and D-59 had
+flattened it to 1.5.
+
+**Supersedes** D-25's flat 1.5× and D-59's "every dub pays 1.5" (already partly
+superseded by D-63).
+
+**Consequences.**
+- **The ladder itself does not exist yet** — neither the thresholds nor the values.
+  It is the one number in the economy that is still missing.
+- The payout per planet per day is now `1 × current multiplier`, so a planet can pay
+  1.5, 2, 3 and so on. Half-point storage (D-59) still covers every `.0`/`.5` case;
+  a ladder with a `1.25` step would not.
+- The multiplier at the moment of a throw must be **snapshotted into the dub**
+  (D-72), or editing the streak toggle would rewrite history.
+- The label on the card is now **variable text**, not a constant string.
+
+**Status:** decided by founder. Ladder values open.
+
+---
+
+## 2026-11-26 — The calendar mark sits on the due day and states when it was hit
+
+**Decision.** The mark is on the plan's **scheduled day**. It does not merely say
+"hit" — it **says when the dub was actually thrown**, which may be another day.
+
+**Why.** Founder. Resolves D-75's ambiguity without inventing a second marker.
+
+**Consequences.**
+- A late or early throw is legible as **one mark carrying a date**, not two markers.
+- The calendar therefore needs a small piece of text or a date within the mark, which
+  is more than a dot. Its size in a month cell is a layout constraint.
+- The link to the log (D-75) is now a link to a specific dub, not to a day's list.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — At 25 planets, `new plan` asks you to free one first
+
+**Decision.** The cap is enforced at the **button**. Pressing `new plan` at 25 planets
+produces a message asking the user to **complete or delete a planet first**. No sheet
+opens.
+
+**Why.** Founder.
+
+**Consequences.**
+- This is **the first refusal in the entire app.** Every other interaction is
+  permissive (D-70, D-73, D-56). It therefore carries unusual weight and needs copy
+  the founder writes, not the assistant.
+- Nothing else in the app ever explains a limit, so this message is the only place
+  the 25 is ever stated to the user.
+- Once a planet is freed the user starts again from the button; there is no
+  half-open sheet waiting.
+
+**Status:** decided by founder. Copy open.
+
+---
+
+## 2026-11-26 — Sun throws are collapsed into one row per day
+
+**Decision.** The log records **one row per day** summarising that day's sun
+throws, rather than one row per throw. Planet dubs keep individual rows.
+
+**Why.** Founder. Otherwise unlimited sun throws (D-73) would bury the log.
+
+**Consequences.**
+- The log has **two row kinds**: a dub that hit a planet (individual, may carry a
+  photo and a score) and a day's sun throws (aggregated, carries a count).
+- Whether the summary row expands into individual throws is unresolved. If it does
+  not, a sun throw's *time* is lost — only the count survives.
+- Sun dubs carry nothing by definition (no planet, so no gate), so the row has no
+  photo and no score. It is the only row kind with no planet name.
+- The count is per day, so it is another day-keyed fact derived on read (D-50).
+
+**Status:** decided by founder. Expansion behaviour open.
