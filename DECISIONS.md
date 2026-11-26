@@ -72,6 +72,10 @@ may be built on them.
 56. 2026-11-26 — The score gate cannot fail
 57. 2026-11-26 — Two gates run camera first, then score
 58. 2026-11-26 — The Plans card mirrors the planet's day state
+59. 2026-11-26 — Every dub at a streak planet pays 1.5, and totals show halves
+60. 2026-11-26 — The streak count lives on the card; on the planet it only flashes
+61. 2026-11-26 — Plans is ordered by next due time
+62. 2026-11-26 — The score keypad takes 1–999 and cannot be submitted empty
 
 ## Current truth (read first)
 
@@ -128,6 +132,10 @@ may be built on them.
 | Score gate | D-56 — **decided**: cannot fail; any number opens it |
 | Two gates | D-57 — **decided**: camera, then score, then the throw |
 | Card day state | D-58 — **decided**: the card mirrors the planet |
+| Streak payout | D-59 — **decided**: every dub 1.5; totals carry .5 |
+| Streak count | D-60 — **decided**: a number on the card; a flash on the planet |
+| Plans order | D-61 — **decided**: next due time |
+| Score input | D-62 — **decided**: 1–999, never empty |
 
 ---
 
@@ -1269,5 +1277,86 @@ has already been hit today** (D-49), and it shows streak state when `streak` is 
   still open.
 - Cards are listed "in order of recency" (`DESCRIPTION.md`), and it is still open
   what recency means.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — Every dub at a streak planet pays 1.5, and totals show halves
+
+**Decision.** **Every** throw at a planet with `streak` on pays **1.5 points**, not
+just the first of the day. The lifetime total therefore shows halves: 13.5.
+
+**Why.** Founder.
+
+**Consequences.**
+- Points are no longer whole numbers. They must be stored as **integer half-points**
+  (or exact decimals) — never `Float`/`Double` accumulation, or totals drift.
+- Every total can end in `.0` or `.5`. Whether `14.0` renders as `14` is a strict
+  formatting rule that needs to exist. It does not change the value.
+- Every threshold the Shop ever defines must be half-point-aware (D-36: the Shop is
+  thresholds, never spending).
+- **This makes a repeating planet an unlimited source of points** — see the open
+  question recorded under D-61's pass. Nothing currently limits throws per planet
+  per day.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — The streak count lives on the card; on the planet it only flashes
+
+**Decision.** The streak **number** appears on the **Plans card only** — durable,
+readable at rest. On the planet in the system it appears **only briefly, as a
+flash/animation**, and does not persist.
+
+**Why.** Founder. Keeps the system tab free of persistent number chrome.
+
+**Consequences.**
+- The card carries: title, description, attribute symbols, the score-history
+  button, day state (D-58) and now the streak count. That is a crowded small card.
+- The system's streak display is **an event, not a state** — which means the moment
+  it fires has to be defined. Undesigned.
+- D-51 requires a broken streak to be visible on the planet; a flash is a candidate
+  for that, and it is unresolved whether extension and reset share one flash or two.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — Plans is ordered by next due time
+
+**Decision.** Cards are sorted by **next due time**, soonest first.
+
+**Why.** Founder, replacing the undefined word "recency" in the description.
+
+**Consequences.**
+- The order is **derived from time**, so it changes without user action and can
+  reshuffle **while the user is looking at the list** — throwing at the top card may
+  move it down under the thumb. This is now a stated behaviour to design around,
+  not a bug.
+- Putting a dub into a planet changes that planet's next due, so the same throw
+  both pays points and reorders a screen.
+- **Undated objects have no position.** A one-shot planet with no day/time, or a
+  repeating planet whose schedule is exhausted, needs a rule.
+- Nothing limits repeated throws, so D-59 is farmable.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — The score keypad takes 1–999 and cannot be submitted empty
+
+**Decision.** Three digits maximum, **1–999**. Zero is not offered as a value. The
+panel cannot be dismissed by submitting nothing.
+
+**Why.** Founder.
+
+**Consequences.**
+- The keypad omits a `0` key, or `0` produces no input. One of those two, decided at
+  build.
+- No error state is needed (D-56): the only impossible submit is empty, and the
+  affordance for "enter a number" handles it.
+- The recorded score is always ≥ 1, so a zero can never be mistaken for "no score".
 
 **Status:** decided by founder.
