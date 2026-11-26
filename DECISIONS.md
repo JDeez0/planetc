@@ -106,6 +106,7 @@ may be built on them.
 90. 2026-11-26 — The tab keeps the name Shop
 91. 2026-11-26 — When every planet is spent, nothing happens
 92. 2026-11-26 — Onboarding plays once per install
+93. 2026-11-26 — No assembly sequence: everything fades in quickly *(supersedes D-87)*
 
 ## Current truth (read first)
 
@@ -187,12 +188,13 @@ may be built on them.
 | Sun row detail | D-84 — **decided**: expands to individual throws |
 | First day | D-85 — **decided**: 1× always |
 | The arc | D-86 — **decided**: everyone in, spent dimmed |
-| Cold launch | D-87 — **decided**: a short assembly sequence |
+| Cold launch | D-87 — **superseded by D-93** |
 | Tapping the sun | D-88 — **decided**: it reacts; nothing opens |
 | Profile | D-89 — **deferred** |
 | Shop label | D-90 — **decided**: keep the word |
 | All spent | D-91 — **decided**: nothing |
 | Onboarding | D-92 — **decided**: once per install |
+| Cold launch | D-93 — **decided**: a quick fade; no assembly |
 | Streak count | D-60 — **decided**: a number on the card; a flash on the planet |
 | Plans order | D-61 — **decided**: next due time |
 | Score input | D-62 — **decided**: 1–999, never empty |
@@ -2056,3 +2058,26 @@ thing — they are not, and this is the second.
   state.
 
 **Status:** decided by founder. The restore interaction is open.
+
+---
+
+## 2026-11-26 — No assembly sequence: everything fades in quickly
+
+**Decision.** The app has **no assembly sequence**. On launch the screen **fades in
+quickly** and that is the whole opening.
+
+**Why.** Founder. Reverses D-87 the day it was decided.
+
+**Supersedes** D-87 entirely.
+
+**Consequences.**
+- The System tab has **one state, at rest**. Nothing arrives, nothing is constructed,
+  no piece is choreographed. What was a two-state screen is now a single one.
+- The only motion on arrival is a **fade**, which is the cheapest possible motion and
+  the one that survives every later decision about the sky, the orbits and the sun.
+- One duration to choose, in the motion pass: how fast "quickly" is.
+- Nothing on launch competes with the first frame of the app, so time-to-first-throw
+  is unaffected by anything decorative.
+- Tab switches are **not** faded. The fade belongs to launch only.
+
+**Status:** decided by founder.

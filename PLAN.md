@@ -175,6 +175,7 @@ settled (D-52, D-55–D-57, D-62, D-66); what is missing is layout.
    link, credits and a version number could live, which makes it a shipping
    dependency rather than a nice-to-have.
 10. **The first-launch state** — zero planets, 2 points; what the System shows then.
+    The launch itself is a quick fade and nothing more (D-93).
 11. **Typographic scale, colour values, spacing, radii** — none exist. One typeface
     (D-37), near-black base (D-38).
 12. **The five colourways** — drawn later, per the founder.
