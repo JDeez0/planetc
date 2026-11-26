@@ -86,6 +86,10 @@ may be built on them.
 70. 2026-11-26 — A scheduled day never restricts a throw
 71. 2026-11-26 — Deleting a planet keeps its dubs in the log
 72. 2026-11-26 — Plans are editable; recorded history is frozen
+73. 2026-11-26 — Every throw at the sun pays 1, with no daily limit
+74. 2026-11-26 — A planet's kind is not asserted by the app
+75. 2026-11-26 — The calendar shows plans, and marks the ones that were hit
+76. 2026-11-26 — Twenty-five planets, maximum
 
 ## Current truth (read first)
 
@@ -153,6 +157,10 @@ may be built on them.
 | Schedule as gate | D-70 — **decided**: never; display only |
 | Deleting a planet | D-71 — **decided**: card and planet go, log stays |
 | Editing a plan | D-72 — **decided**: editable, history frozen |
+| Sun payout | D-73 — **decided**: every throw pays 1 |
+| Planet semantics | D-74 — **decided**: neutral; the copy asserts nothing |
+| Calendar content | D-75 — **decided**: plans, with a hit mark linking to the log |
+| Planet cap | D-76 — **decided**: 25 |
 | Streak count | D-60 — **decided**: a number on the card; a flash on the planet |
 | Plans order | D-61 — **decided**: next due time |
 | Score input | D-62 — **decided**: 1–999, never empty |
@@ -1599,5 +1607,91 @@ Anything already recorded keeps what it recorded.
 - Colour is editable too, which means a planet can change colour without its past
   dubs changing. Consistent with "history frozen".
 - No edit is destructive, so no edit needs an undo. Consistent with D-46.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — Every throw at the sun pays 1, with no daily limit
+
+**Decision.** The sun pays **1 point per throw, always**. The once-a-day rule
+(D-63, D-67) applies to **planets only**. The sun is never spent and never dims.
+
+**Why.** Founder. It also matches the description's own line — "every dub taken is
+worth 1 point, whether it is thrown at the sun or at a planet" — and the onboarding
+count of 2 (sun throw, then the `test` planet).
+
+**Supersedes.** The description's "every dub is worth 1 point" holds **only** for
+the sun and for the first throw at a planet each day. D-67 is the exception.
+
+**Consequences.**
+- **The sun is an unlimited source of points.** Two swipes, one point, no cap, no
+  cost — as the description says: "infinitely repeatable, no limit and no cost".
+- Therefore the lifetime total measures **activity**, and planet check-ins (1 or
+  1.5) are a minority of it. The 1.5× is worth less the more the sun is used.
+- D-63's "daily maximum = Σ of planets hit" is **false for the total**. It is true
+  only for planet-sourced points. The daily ceiling claim in D-63 is corrected here.
+- The log receives dubs that have **no planet**, forever. That is a layout problem
+  (rows without a name or a photo) and a growth problem (thousands of rows).
+- No refusal, no cap, no error state. Consistent with D-70.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — A planet's kind is not asserted by the app
+
+**Decision.** A one-shot planet is **neither a task nor a goal**. It names whatever
+the user wants, and **the app's copy never asserts either reading**.
+
+**Why.** Founder. The tension between "one dub completes it" and "a goal takes time"
+is resolved by refusing to resolve it.
+
+**Consequences.**
+- Field labels, placeholder text and empty-state copy must all be
+  **kind-agnostic**. No "what do you want to achieve", no "task".
+- `PLAN.md` may not describe a one-shot planet as a goal or a task anywhere.
+- This makes the copy harder, not easier: neutral wording that still reads as
+  written by a person is a constraint on the copy pass.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — The calendar shows plans, and marks the ones that were hit
+
+**Decision.** The calendar shows **scheduled plans only** — not dubs as separate
+entries. When a dub is thrown at a scheduled plan, **that slot is marked** as having
+received one, and the mark **links to the log**.
+
+**Why.** Founder.
+
+**Consequences.**
+- The calendar is a plan of intent with evidence on it, not a diary. Dubs thrown at
+  **undated** planets never appear on the calendar at all.
+- D-70 lets a Tuesday plan be hit on Sunday, so the mark's position and the throw's
+  date can differ. **Which cell carries the mark is unresolved.**
+- A mark that "links to the log" makes the calendar a second entry point to the
+  archive, alongside the Shop's log list.
+- A repeating plan's slot recurs, so "marked" is per occurrence, not per planet.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — Twenty-five planets, maximum
+
+**Decision.** The app holds at most **25 planets**.
+
+**Why.** Founder.
+
+**Consequences.**
+- Orbit layout only ever has to work for N ≤ 25 — a bounded problem, and the reason
+  "orbit maths with many planets" is no longer open-ended.
+- Reaching the cap needs a state: what `new plan` does at 25. Undesigned.
+- The cap counts live planets. One-shots and repeating planets compete for the same
+  25, so completing or deleting is the only way to make room.
+- It also bounds the daily planet-sourced maximum: at most 25 × 1.5 = 37.5 a day
+  from planets, plus unlimited sun points.
 
 **Status:** decided by founder.
