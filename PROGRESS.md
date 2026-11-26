@@ -89,11 +89,9 @@ goal. Also: how a broken streak looks (D-51) and the five icons as drawn objects
 timezone-travel rule, the clock-tamper position, the orbit layout for N ≤ 25, the
 hold-window duration, and every motion value except the 2-second death.
 
-**Unconfirmed inference** — `PLAN.md` §3 step 4. The description states that a gated
-planet needs a gate, then a third swipe; and it states that in onboarding a dub flies
-on **release**. It never says where in the sequence the gate opens. The inference is
-that it opens **after the target is chosen**, i.e. after release. Confirm before
-building the gated flow.
+**No inferences left.** The last one — where in the sequence a gate opens — was
+confirmed by D-95: `swipe · hold · aim · swipe · gate · swipe`. The model is complete
+with nothing marked *(inferred)*.
 
 ## Known consequences and deliberate oddities
 

@@ -108,6 +108,7 @@ may be built on them.
 92. 2026-11-26 — Onboarding plays once per install
 93. 2026-11-26 — No assembly sequence: everything fades in quickly *(supersedes D-87)*
 94. 2026-11-26 — Onboarding never replays over restored data *(narrows D-92)*
+95. 2026-11-26 — The second swipe is the shot; a gate stops the dub until a third
 
 ## Current truth (read first)
 
@@ -197,6 +198,7 @@ may be built on them.
 | Onboarding | D-92 — **decided**: once per install |
 | Cold launch | D-93 — **decided**: a quick fade; no assembly |
 | Onboarding replay | D-94 — **decided**: never, once complete |
+| The gesture | D-95 — **decided**: swipe · hold · aim · swipe · gate · swipe |
 | Streak count | D-60 — **decided**: a number on the card; a flash on the planet |
 | Plans order | D-61 — **decided**: next due time |
 | Score input | D-62 — **decided**: 1–999, never empty |
@@ -2110,5 +2112,47 @@ The flag is stored in the synced store.
   D-10 rather than being chosen.
 - Deleting the app and the iCloud data both reset it, which is correct: there is
   nothing to restore.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — The second swipe is the shot; a gate stops the dub until a third
+
+**Decision.** The throw is completed by a **second upward swipe**, not by lifting a
+held thumb. The full sequence:
+
+1. **Swipe up** — the `W` diamond rises.
+2. **Hold** — the arc opens. The thumb is still down.
+3. **Aim** — slide along the arc; the selection follows the thumb. Nothing is thrown.
+4. **Swipe up again** — the dub is **launched** at the selected target. This is the
+   second swipe, and it is what "two swipe ups" always meant.
+5. **If the target has a gate** — the dub does not arrive. The gate appears, the user
+   satisfies it (camera then score, D-57), it pops away.
+6. **Swipe a third time** — the dub completes its flight and lands. Points at impact
+   (D-35).
+
+Without a gate, step 4 is the landing: the burst, and the point, at once. Without a
+hold, step 4 throws at the **sun**.
+
+**Why.** Founder. It resolves the one inference left in the model, and it makes the
+description's own sentence literal: "after the second swipe the user must satisfy the
+gate, then swipe a third time to launch it and receive the points" (DESCRIPTION Part 2).
+
+**Supersedes** the "on release the dub flies" reading of DESCRIPTION §S6 and the
+**(inferred)** flag in `PLAN.md` §3. "Release" in S6 means *completing the second
+upward swipe*, not lifting the finger.
+
+**Consequences.**
+- **A hold is not a throw.** Holding is a state you can enter and leave, and the
+  aiming happens with the finger down. That is why the arc can "scroll round with the
+  thumb" — the thumb never leaves.
+- Every throw therefore has **exactly two or exactly three** up-swipes. No other
+  counts exist.
+- A gated dub is **in flight and stopped** between steps 4 and 6 — a state the dub has
+  never had before, and one the gate screens have to show.
+- Cancelling at the gate (D-66) cancels a dub that is already launched, not one still
+  in the hand. Nothing lands, nothing is written.
+- The gesture is now fully specified: `swipe · hold · aim · swipe · gate · swipe`.
 
 **Status:** decided by founder.

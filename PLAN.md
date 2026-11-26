@@ -81,25 +81,30 @@ Six rules, and every screen obeys them.
 The loop lives on **the System tab and nowhere else**. This is the app's centre of
 gravity: taking a dub means going there.
 
+**The gesture is fixed (D-95): `swipe · hold · aim · swipe · gate · swipe`.**
+Every throw has exactly two up-swipes, or exactly three if the target is gated.
+
 1. **Swipe up** — a `W` diamond rises from the bottom.
-2. **Swipe up again** — the dub is thrown. Released, it flies to the sun: a burst
-   in the user's colourway, the counter ticks to +1.
-   - **Holding** instead of releasing opens the target arc.
-3. **The arc** — a semicircle above the dub, well below the sun, showing **`me` and
-   the nearest few planets**; it **scrolls round** as the thumb moves. Swiping
-   toward a target selects it.
-4. **On release** the dub flies to that planet — burst, 1 point.
-   - **Unless the planet has a gate.** Then the gate appears, the user satisfies it,
-     it pops away, and a **third swipe** launches the dub. The third swipe exists
-     only for gated planets; ungated targets throw on release. **(inferred from
-     the founder's description of the gated flow.)**
-5. **Completion (one-off planet)** — grey → shrink over **2 seconds** → gone →
+2. **Hold** — the target arc opens. The finger stays down; a hold is a state, not a
+   throw.
+3. **Aim** — the arc is a semicircle above the dub, well below the sun, showing
+   **`me` and the nearest few planets** (a viewport, not a filter — all 25 are in it,
+   and a spent one is dimmed, D-86). It **scrolls round** as the thumb moves and
+   selects what is under it.
+4. **Swipe up again** — the dub is **launched** at the selected planet. Without a
+   hold, this same swipe throws it at the **sun** instead: burst in the user's
+   colourway, +1 at impact.
+5. **If the target has a gate** — the dub does not arrive. The gate appears (camera,
+   then score, D-57), cannot fail (D-52, D-56), and pops away. Cancelling it cancels
+   the throw entirely (D-66).
+6. **Swipe a third time** — the dub lands. Burst, 1 point at impact (D-35).
+7. **Completion (one-off planet)** — grey → shrink over **2 seconds** → gone →
    **tiny flash** → the counter animates and increases. The card leaves Plans.
-6. **Repeating planet** — never completes. The hit plays **the sun's own impact
+8. **Repeating planet** — never completes. The hit plays **the sun's own impact
    animation**, then the planet turns **less saturated and slightly darker** until
    the next day (D-49). Nothing accumulates; no counter, no fill. With `streak` on,
    throws on consecutive days carry the **1.5×** multiplier.
-7. **A missed day on a repeating planet** — nothing, unless `streak` is on, in which
+9. **A missed day on a repeating planet** — nothing, unless `streak` is on, in which
    case the streak resets and the planet shows it. *How* it shows is undesigned.
 
 ## 4. The System tab
