@@ -98,6 +98,10 @@ may be built on them.
 82. 2026-11-26 — Weekly plans have no streak at all *(narrows D-32)*
 83. 2026-11-26 — A break drops the multiplier to 1×, not 1.5×
 84. 2026-11-26 — A collapsed sun row expands into its individual throws
+85. 2026-11-26 — The first day of any streak pays 1×
+86. 2026-11-26 — The targeting arc shows every planet; spent ones are dimmed
+87. 2026-11-26 — A cold launch plays a short assembly sequence
+88. 2026-11-26 — Tapping the sun makes it react and opens nothing
 
 ## Current truth (read first)
 
@@ -177,6 +181,10 @@ may be built on them.
 | Weekly streaks | D-82 — **decided**: none |
 | After a break | D-83 — **decided**: 1×, rebuilding through 1.5 at 2 days |
 | Sun row detail | D-84 — **decided**: expands to individual throws |
+| First day | D-85 — **decided**: 1× always |
+| The arc | D-86 — **decided**: everyone in, spent dimmed |
+| Cold launch | D-87 — **decided**: a short assembly sequence |
+| Tapping the sun | D-88 — **decided**: it reacts; nothing opens |
 | Streak count | D-60 — **decided**: a number on the card; a flash on the planet |
 | Plans order | D-61 — **decided**: next due time |
 | Score input | D-62 — **decided**: 1–999, never empty |
@@ -1875,5 +1883,87 @@ sun throw that day, with its time**.
   day for sun throws. No record is lost anywhere in the app.
 - An expanded day can be very long — 200 swipes is 200 rows. The expansion needs to
   cope with that.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — The first day of any streak pays 1×
+
+**Decision.** **Day one of any streak pays 1×** — a brand-new planet and a planet
+recovering from a break are identical. `1.5×` arrives on day two.
+
+**Why.** Founder. One rule, no exceptions.
+
+**Consequences.**
+- **The effective ladder:** streak **1 → `1×`**; **2–6 → `1.5×`**; **7–29 → `2×`**;
+  **30+ → `3×`**.
+- The `1.5x points` label in the description is the **second** rung. On day one the
+  card must read `1x`, so the label is a variable and the first day of a streak is
+  visibly worth nothing extra.
+- A streak planet on day one pays exactly what a non-streak planet pays. The toggle's
+  entire value is deferred by one day.
+- The multiplier is a pure function of streak length, so it is never stored on the
+  planet — but it must be snapshotted into each dub (D-72).
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — The targeting arc shows every planet; spent ones are dimmed
+
+**Decision.** The arc contains **every planet**, always, in a stable order. A planet
+already paid today is **dimmed**, using the same treatment as the planet itself.
+
+**Why.** Founder. Nothing is ever hidden from targeting.
+
+**Consequences.**
+- The dim treatment (D-49) is now **one token rendered in three places**: the planet,
+  the Plans card (D-58), and the arc segment. That is the strongest argument yet for
+  designing it once, in the visual pass, before any screen is built.
+- The arc can contain 25 entries and must scroll, so "the nearest few" in the
+  description is a viewport, not a filter.
+- Throwing at a dimmed planet is **allowed** — it pays 0 (D-67). So the arc must
+  make a zero-value target selectable without pretending it is worth something.
+- The dimmed planet and the dimmed arc segment must not diverge, because they describe
+  the same fact.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — A cold launch plays a short assembly sequence
+
+**Decision.** Opening the app **cold** plays a **short assembly sequence** on the
+System tab, then settles. Switching tabs does not replay it.
+
+**Why.** Founder. It is the app's opening moment.
+
+**Consequences.**
+- The System tab therefore has two states: **assembling** and **at rest**.
+- Everything on that tab must be expressible as a piece that arrives — the sun, the
+  planets, the stars, the counter.
+- It is a **motion** decision with a cost: it delays first touch on every cold launch,
+  and it happens before the user can throw anything. Its duration is undesigned.
+- It is the one sequence with no predecessor state, so it cannot be a transition
+  between two layouts — it needs its own construction.
+
+**Status:** decided by founder. Content and duration open.
+
+---
+
+## 2026-11-26 — Tapping the sun makes it react and opens nothing
+
+**Decision.** The sun is **tappable but inert**: it plays a small reaction (a burst or
+a wobble) and opens no surface.
+
+**Why.** Founder.
+
+**Consequences.**
+- The avatar chosen in onboarding **cannot be changed** by this route. Whether it can
+  be changed at all is now a Profile question.
+- The sun is a target, a picture and a toy. Three roles, none of them navigation.
+- No card, no sheet, no navigation from the app's most central object — which means
+  the System tab has exactly one way out: the tab bar.
 
 **Status:** decided by founder.
