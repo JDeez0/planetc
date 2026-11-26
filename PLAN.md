@@ -82,9 +82,10 @@ The loop lives on **the System tab and nowhere else**. This is the app's centre 
 gravity: taking a dub means going there.
 
 **The gesture is fixed (D-95): `swipe · hold · aim · swipe · gate · swipe`.**
-Every throw has exactly two up-swipes, or exactly three if the target is gated. A dub
-stopped at a gate is **launched and in flight** — the only moment a dub exists without
-having landed.
+Every throw has exactly two up-swipes, or exactly three when the target **still owes a
+payment and has a gate** (D-96). A dub stopped at a gate is **launched and in flight** —
+the only moment a dub exists without having landed, and it lives in memory only
+(D-97).
 
 1. **Swipe up** — a `W` diamond rises from the bottom.
 2. **Hold** — the target arc opens. The finger stays down; a hold is a state, not a
