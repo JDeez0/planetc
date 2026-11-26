@@ -1374,8 +1374,8 @@ panel cannot be dismissed by submitting nothing.
 ## 2026-11-26 — Only the first throw at a planet each day pays
 
 **Decision.** **The first throw at a given planet on a given day pays.** Further
-throws at the same planet on the same day are **unlimited** but are not paid for
-the same reason.
+throws at the same planet on the same day are **unlimited**, and only the first one
+carries the day's payment.
 
 **Why.** Founder. It answers the farming problem D-59 and D-61 opened: a repeating
 planet survives, so without this rule a minute of swiping is unlimited points.
