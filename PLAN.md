@@ -53,7 +53,21 @@ total, shown in one place and read in two.
 **Log** — every dub, with whatever it carried: nothing, a **photo** (D-53), a
 **score** (D-54), or both. It lives at the bottom of the **Shop** tab. The only
 archive; planets leave no trace once they die. Rows are heterogeneous and always
-name the planet that was hit.
+name the planet that was hit. **Deleting a planet does not delete its dubs
+(D-71)**, so a row must keep the planet's name as it was, not a live reference.
+
+## 2b. Rules
+
+Six rules, and every screen obeys them.
+
+| Rule | Source |
+|---|---|
+| A day is the local calendar date, starting at midnight. No setting. | D-50 |
+| **A planet pays once per day.** The first throw at it that day pays 1, or 1.5 if `streak` is on. Every later throw that day pays 0 — but is still allowed. | D-63, D-67 |
+| Totals are sums of 1s and 1.5s, so they end in `.0` or `.5`. Stored as half-points. | D-59 |
+| A scheduled day/time **never restricts a throw**. It places the planet on the calendar and sorts Plans. | D-70 |
+| A one-shot planet dies on its first throw. A repeating planet survives and dims for the rest of that day. | D-30, D-45, D-49 |
+| Plans is ordered by **next due time**, soonest first; undated planets sit above all of them. | D-61, D-65 |
 
 ## 3. The loop
 
@@ -133,43 +147,62 @@ This is a design-system element and it does not exist yet.
 
 ## 8. Not yet designed
 
-Ordered roughly by how much the rest depends on them.
+Ordered by how much the rest depends on them. Semantics for the gates are now
+settled (D-52, D-55–D-57, D-62, D-66); what is missing is layout.
 
-1. **The gate panels** — photo is a full-screen camera; score is a keypad. Neither
-   has a layout, a dismissal, or an error state.
-2. **The planet card** — shape, size, how it is dismissed, whether it does anything.
-3. **The Plans cards** — contents, hierarchy, how a repeating planet reads.
+1. **The gate panels** — a full-screen camera that cannot fail, and a keypad for
+   1–999. Neither has a layout. Abandoning either cancels the throw.
+2. **The planet card** — shape, size, dismissal. It now carries title, description,
+   attribute symbols, a score-history button, day state and the streak count, which
+   is a lot for a "small minimal card".
+3. **The Plans cards** — the same contents, in list form, ordered by next due, with
+   a dim treatment and a streak number.
 4. **The calendar** — month and day/hours layouts; how a scheduled slot and a thrown
    dub coexist at the same hour.
-5. **The create-plan form** — the real one, outside the demonstration: validation,
-   the repeat and streak toggles, the colour picker.
-6. **The Shop** — layout, what points unlock by threshold, how the logs are grouped.
-7. **Profile** — entirely.
-8. **The first-launch state** — zero planets, 2 points; what the System shows then.
-9. **Typographic scale, colour values, spacing, radii** — none exist. One typeface
-   (D-37), near-black base (D-38).
-10. **The five colourways** — drawn later, per the founder.
-11. **The sky** — stars, density, whether they move; and what "the galaxy" is (the
-    description mentions it once, in the tab's own description).
-12. **Tapping the sun** — undescribed; presumably nothing, possibly the profile.
-13. **The hold window** — how short "very short" is.
-14. **The log row** — what one entry looks like, with a photo and a score.
-15. **The empty and error states** of every surface above.
+5. **The create-plan form** — opens on today, the date is clearable, the repeat and
+   streak toggles, the colour picker.
+6. **The Shop** — the total at the top, the log at the bottom, nothing between
+   (D-68). Layout and how log rows are grouped.
+7. **The log row** — what one entry looks like with a photo, a score, both, or
+   neither; where a photo is opened; how a deleted planet's rows read.
+8. **The score-history button** — what opens, and what the list shows.
+9. **Profile** — entirely.
+10. **The first-launch state** — zero planets, 2 points; what the System shows then.
+11. **Typographic scale, colour values, spacing, radii** — none exist. One typeface
+    (D-37), near-black base (D-38).
+12. **The five colourways** — drawn later, per the founder.
+13. **The sky** — stars, density, whether they move; and what "the galaxy" is.
+14. **Tapping the sun** — undescribed.
+15. **The hold window** — how short "very short" is.
+16. **Deleting a planet and deleting a photo** — the gesture, the confirmation, the
+    copy. Both paths now must exist (D-71, D-52).
+17. **The empty states** of every surface above.
 
 ## 9. What is fixed
 
-Platform (D-7, D-20, D-21, D-8) · local-date day keys (D-9) · iCloud, no accounts
-(D-10) · exclusions (D-11…D-17) · five tabs (D-24) · economy and multipliers
-(D-25) · the planet lifecycle (D-26, D-30, D-33, D-34, D-35) · free-form throwing,
-swipe-time calendar, plans as slots (D-27) · one counter (D-28) · planet colour
-chosen at creation (D-29) · streak gated by repeat (D-32) · a score, never spent
-(D-36) · one typeface (D-37) · near-black (D-38).
+Platform (D-7, D-20, D-21, D-8) · iCloud, no accounts (D-10) · exclusions (D-11…D-17,
+minimum in D-48) · five tabs (D-24) · one counter, lifetime (D-28) · the planet
+lifecycle (D-26, D-30, D-33, D-34, D-35) · free-form throwing and plans as slots
+(D-27, D-70) · planet colour chosen at creation (D-29) · streak gated by repeat
+(D-32) · a score, never spent (D-36) · one typeface (D-37) · near-black (D-38).
+
+**The model, end to end:** two planet classes (D-45) · a day starts at midnight
+(D-50) · one payout per planet per day, 1 or 1.5, halves stored as half-points
+(D-59, D-63, D-67) · a miss costs nothing unless `streak` is on (D-51) · the card
+mirrors the planet and carries the streak number (D-58, D-60) · a photo is kept and
+read in the log (D-52, D-53) · a score belongs to the dub and opens from the card
+(D-54) · both gates are ritual, never validation (D-52, D-56) · camera then score,
+and abandoning either cancels (D-57, D-66) · planets are editable with history
+frozen, and deletable with the log kept (D-71, D-72).
 
 ## 10. What is open, and whose it is
 
-The founder owns: recurrence semantics, the logs, Profile, the icons, the phrase
-for the Shop, the colour values, the typeface, and every word on screen.
+**The founder owns:** how a broken streak looks, what the Profile tab is, the five
+icons as drawn objects, the colour values, the typeface, every word on screen, and
+what a plan does when `repeat` is on but the day has passed.
 
-The assistant owns: which typeface candidates meet "one family with hierarchy",
-the spacing and radius scales, the symbol lexicon, the arc's geometry, the orbit
-maths, the motion values for everything except the 2-second death.
+**The assistant owns:** the DST skipped-hour policy, the timezone-travel rule, the
+month-end and leap-day rules, the clock-tamper position, which typeface candidates
+meet "one family with hierarchy", the spacing and radius scales, the symbol
+lexicon, the arc's geometry, the orbit maths with many planets, and every motion
+value except the 2-second death.
