@@ -93,14 +93,17 @@ having landed.
    **`me` and the nearest few planets** (a viewport, not a filter — all 25 are in it,
    and a spent one is dimmed, D-86). It **scrolls round** as the thumb moves and
    selects what is under it.
-4. **Swipe up again** — the dub is **launched** at the selected planet. Without a
-   hold, this same swipe throws it at the **sun** instead: burst in the user's
-   colourway, +1 at impact.
-5. **If the target has a gate** — the dub does not arrive. The gate appears (camera,
-   then score, D-57), cannot fail (D-52, D-56), and pops away. Cancelling it cancels
-   the throw entirely (D-66).
-6. **Swipe a third time** — the dub lands. Burst, **1 point at impact** (D-35), or
-   **0** if that planet already paid today (D-67).
+4. **Swipe up again** — the dub is **launched** at the selected planet, travelling
+   only **part of the way** and stopping in the air (D-99). Aiming itself never moves
+   it further than the hand. Without a hold, this same swipe throws it at the **sun**
+   instead: burst in the user's colourway, +1 at impact.
+5. **If the target pays and has a gate** — the gate appears where the dub stopped.
+   The **camera is full-screen**, the **score keypad is a sheet over a scrim** (D-98);
+   neither can fail (D-52, D-56). Cancelling, or leaving the app, cancels the whole
+   throw (D-66, D-97). A planet that **already paid today opens no gate at all** — the
+   dub simply lands (D-96).
+6. **Swipe a third time** — the dub flies **from where it stopped**, the remaining
+   distance only (D-99), and lands: burst, **1 point at impact** (D-35).
 
 ### On landing
 

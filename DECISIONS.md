@@ -109,6 +109,10 @@ may be built on them.
 93. 2026-11-26 — No assembly sequence: everything fades in quickly *(supersedes D-87)*
 94. 2026-11-26 — Onboarding never replays over restored data *(narrows D-92)*
 95. 2026-11-26 — The second swipe is the shot; a gate stops the dub until a third
+96. 2026-11-26 — A planet that pays nothing opens no gate
+97. 2026-11-26 — Leaving the app mid-gate cancels the throw
+98. 2026-11-26 — The two gates are not the same kind of panel
+99. 2026-11-26 — The dub stops part-way on the second swipe and resumes from there
 
 ## Current truth (read first)
 
@@ -199,6 +203,10 @@ may be built on them.
 | Cold launch | D-93 — **decided**: a quick fade; no assembly |
 | Onboarding replay | D-94 — **decided**: never, once complete |
 | The gesture | D-95 — **decided**: swipe · hold · aim · swipe · gate · swipe |
+| Gate on a spent planet | D-96 — **decided**: none |
+| Backgrounding mid-gate | D-97 — **decided**: the throw is cancelled |
+| Gate panel shapes | D-98 — **decided**: camera full-screen, keypad a sheet |
+| Where the dub stops | D-99 — **decided**: part-way, and resumes |
 | Streak count | D-60 — **decided**: a number on the card; a flash on the planet |
 | Plans order | D-61 — **decided**: next due time |
 | Score input | D-62 — **decided**: 1–999, never empty |
@@ -2154,5 +2162,95 @@ upward swipe*, not lifting the finger.
 - Cancelling at the gate (D-66) cancels a dub that is already launched, not one still
   in the hand. Nothing lands, nothing is written.
 - The gesture is now fully specified: `swipe · hold · aim · swipe · gate · swipe`.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — A planet that pays nothing opens no gate
+
+**Decision.** If the target planet **already paid today** (so the throw is worth 0,
+D-67), its gate is **skipped entirely**. The dub lands on the second swipe, with no
+camera, no keypad, no third swipe.
+
+**Why.** Founder. Three up-swipes and a camera for zero points is not a thing the app
+should ask.
+
+**Consequences.**
+- A gate is **the price of a payment**, not part of what it means to throw at a
+  planet. No payment, no gate.
+- **Payout is decided at launch, before the dub lands.** The app has to answer "will
+  this pay?" at the moment of the second swipe — which it can, from the day key and
+  the target's throws (INV-001).
+- So a gated planet has **two possible throw lengths**: three swipes while it pays,
+  two swipes once it is spent. Both are legal, and the same gesture produces them.
+- The arc does not need a second kind of dimming: the dim already means "pays 0",
+  and "pays 0" already means "no gate".
+- The camera can therefore be reached at most **once per planet per day**.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — Leaving the app mid-gate cancels the throw
+
+**Decision.** A dub stopped at a gate is **cancelled if the app goes to the
+background** — including an incoming call or a swipe to another app. Same outcome as
+dismissing the panel (D-66).
+
+**Why.** Founder.
+
+**Consequences.**
+- There is **no persisted stalled-dub state.** The in-flight dub lives in memory only
+  and dies with the foreground.
+- Nothing partial is ever written: no dub, no photo, no score, no point, no log row —
+  so the write happens at the landing, not at the launch.
+- A phone call during a camera gate loses the throw. Accepted.
+- This makes the gate a **ten-second commitment with no resume**, which is the same
+  bargain D-66 already struck.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — The two gates are not the same kind of panel
+
+**Decision.** The **camera gate is full-screen** — the scene behind it is gone. The
+**score gate is a sheet over a scrim** — the sun, the counter and the planets stay
+faintly legible behind it.
+
+**Why.** Founder. Two different jobs, two different weights.
+
+**Consequences.**
+- The app has **two gate treatments**, not one component with two contents. They
+  share a purpose and nothing else.
+- The camera hides the stalled dub; the keypad does not. So the "your dub is still in
+  the air" reassurance exists in one gate and not the other — and the sequence camera →
+  score means the user sees the dub again only on the second panel.
+- The visual pass must design **two panels**, and the switch between them is a
+  full-screen panel dismissing onto a sheet. That transition is undesigned.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — The dub stops part-way on the second swipe and resumes from there
+
+**Decision.** Aiming at a planet does **not** send the dub any further than the hand:
+it stays close while the arc is open. The second swipe launches it **part of the way**
+toward the planet, where it **stops** at the gate. The third swipe flies it **from
+where it stopped** — the remaining distance only.
+
+**Why.** Founder. The throw is one flight with a pause in it, not two throws.
+
+**Consequences.**
+- The second-swipe flight is a **short leg**, not the full distance. That distance is
+  a motion value to design.
+- The stalled position is **wherever the dub got to**, which is in the air between the
+  hand and the planet — so the gate's appearance has to be legible against that.
+- Resuming covers **only the remaining distance**, so a fast, close planet has a very
+  short third leg and a far planet a longer one. The third swipe therefore does not
+  look identical for every planet.
+- Nothing about the flight is stored: the whole thing lives in memory (D-97).
 
 **Status:** decided by founder.
