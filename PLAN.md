@@ -24,8 +24,8 @@ lenses. That product no longer exists.
 ## 2. Objects
 
 **Dub** — created by two swipes. Worth 1 point at impact. Carries a **kept photo**
-and/or a score when its target demands them (D-52: the photo gate cannot fail). Every dub is written to the log. Nothing else
-about a dub has been specified.
+and/or a score when its target demands them (D-52: the photo gate cannot fail).
+Every dub is written to the log. Nothing else about a dub has been specified.
 
 **Planet** — Title, Description, a day and time, `repeat` (off / daily / weekly),
 `streak` (unavailable until repeat is on), a `photo` gate, a `score` gate, and a
