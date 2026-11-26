@@ -82,7 +82,9 @@ The loop lives on **the System tab and nowhere else**. This is the app's centre 
 gravity: taking a dub means going there.
 
 **The gesture is fixed (D-95): `swipe · hold · aim · swipe · gate · swipe`.**
-Every throw has exactly two up-swipes, or exactly three if the target is gated.
+Every throw has exactly two up-swipes, or exactly three if the target is gated. A dub
+stopped at a gate is **launched and in flight** — the only moment a dub exists without
+having landed.
 
 1. **Swipe up** — a `W` diamond rises from the bottom.
 2. **Hold** — the target arc opens. The finger stays down; a hold is a state, not a
@@ -97,15 +99,23 @@ Every throw has exactly two up-swipes, or exactly three if the target is gated.
 5. **If the target has a gate** — the dub does not arrive. The gate appears (camera,
    then score, D-57), cannot fail (D-52, D-56), and pops away. Cancelling it cancels
    the throw entirely (D-66).
-6. **Swipe a third time** — the dub lands. Burst, 1 point at impact (D-35).
-7. **Completion (one-off planet)** — grey → shrink over **2 seconds** → gone →
-   **tiny flash** → the counter animates and increases. The card leaves Plans.
-8. **Repeating planet** — never completes. The hit plays **the sun's own impact
-   animation**, then the planet turns **less saturated and slightly darker** until
-   the next day (D-49). Nothing accumulates; no counter, no fill. With `streak` on,
-   throws on consecutive days carry the **1.5×** multiplier.
-9. **A missed day on a repeating planet** — nothing, unless `streak` is on, in which
-   case the streak resets and the planet shows it. *How* it shows is undesigned.
+6. **Swipe a third time** — the dub lands. Burst, **1 point at impact** (D-35), or
+   **0** if that planet already paid today (D-67).
+
+### On landing
+
+- **One-shot planet** — grey → shrink over **2 seconds** → gone → **tiny flash** →
+  the counter animates and increases. The card leaves Plans (D-33, D-34).
+- **Repeating planet, first hit of the day** — plays **the sun's own impact
+  animation**, then turns **less saturated and slightly darker** until tomorrow.
+  Nothing accumulates: no counter, no fill (D-49).
+- **Repeating planet, already hit today** — the impact plays, the planet is already
+  dim, and nothing is added.
+- **The sun** — the burst, +1, no state change. It is never spent and never dims
+  (D-73).
+- **A missed day** on a repeating planet — nothing, unless `streak` is on, in which
+  case the streak resets and the planet shows it, on touch (D-51, D-64). How it shows
+  is undesigned.
 
 ## 4. The System tab
 
