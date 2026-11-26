@@ -94,6 +94,10 @@ may be built on them.
 78. 2026-11-26 — The calendar mark sits on the due day and states when it was hit
 79. 2026-11-26 — At 25 planets, `new plan` asks you to free one first
 80. 2026-11-26 — Sun throws are collapsed into one row per day
+81. 2026-11-26 — The multiplier ladder is 1.5 → 2 at 7 → 3 at 30, and stops at 3
+82. 2026-11-26 — Weekly plans have no streak at all *(narrows D-32)*
+83. 2026-11-26 — A break drops the multiplier to 1×, not 1.5×
+84. 2026-11-26 — A collapsed sun row expands into its individual throws
 
 ## Current truth (read first)
 
@@ -169,6 +173,10 @@ may be built on them.
 | Calendar mark | D-78 — **decided**: on the due day, saying when it was hit |
 | At the cap | D-79 — **decided**: the first refusal in the app |
 | Sun throws in the log | D-80 — **decided**: one collapsed row per day |
+| Ladder | D-81 — **decided**: 1.5 / 2 at 7 / 3 at 30, capped |
+| Weekly streaks | D-82 — **decided**: none |
+| After a break | D-83 — **decided**: 1×, rebuilding through 1.5 at 2 days |
+| Sun row detail | D-84 — **decided**: expands to individual throws |
 | Streak count | D-60 — **decided**: a number on the card; a flash on the planet |
 | Plans order | D-61 — **decided**: next due time |
 | Score input | D-62 — **decided**: 1–999, never empty |
@@ -1787,3 +1795,85 @@ throws, rather than one row per throw. Planet dubs keep individual rows.
 - The count is per day, so it is another day-keyed fact derived on read (D-50).
 
 **Status:** decided by founder. Expansion behaviour open.
+
+---
+
+## 2026-11-26 — The multiplier ladder is 1.5 → 2 at 7 → 3 at 30, and stops at 3
+
+**Decision.** Three rungs. `1.5×` from the start of a streak, **`2×` at a 7-day
+streak**, **`3×` at a 30-day streak**. It **stops at 3×** — nothing beyond 30 days.
+
+**Why.** Founder, choosing the fast ladder: felt inside the first week, ceiling inside
+a month.
+
+**Consequences.**
+- The planet-sourced ceiling is **25 planets × 3 = 75 a day** at the very best case,
+  and only if all 25 are 30-day streaks. Sun points are still unlimited (D-73).
+- The ladder is indexed by **streak length in days**, which is a derived number, so
+  the multiplier is a pure function of `(streak, streakOn)` and never stored.
+- The description's `1.5x points` label is the **first rung only**; the label must be
+  variable (see D-83, which makes the first day `1×`).
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — Weekly plans have no streak at all
+
+**Decision.** The `streak` toggle is **not available to a weekly plan**. A weekly
+planet always pays 1. There is no weekly streak and no multiplier for one.
+
+**Why.** Founder. It removes the question of what a weekly streak would even count.
+
+**Narrows D-32.** Streak is no longer "available when repeat is on" — it is
+available **only when repeat is daily**.
+
+**Consequences.**
+- The new-plan form has a three-state repeat (off / daily / weekly) and the streak
+  toggle is only live in one of them. That is a conditional control, and its
+  disabled appearance has to be designed.
+- A weekly planet's payout is flat 1, forever, and its card never shows a streak
+  number or a multiplier label.
+- The 3× ceiling can only be reached by daily planets.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — A break drops the multiplier to 1×, not 1.5×
+
+**Decision.** A broken streak returns the planet to **`1×`** — no bonus. The ladder
+then rebuilds: **2 consecutive days → `1.5×`**, then the normal rungs at 7 and 30.
+
+**Why.** Founder. A break has to cost something real, and `1×` is below the 1.5× the
+description labels.
+
+**Consequences.**
+- The effective ladder is: **streak 1 → `1×`; 2–6 → `1.5×`; 7–29 → `2×`; 30+ → `3×`.**
+- So a planet pays **exactly what a non-streak planet pays** on the first day of any
+  streak. The streak toggle earns nothing on day one.
+- The `1.5x points` in the description is therefore the **second rung**, not the
+  first. The card's label must be able to read `1x`.
+- Whether a **brand-new** planet behaves the same on its first day (1×, not 1.5×) is
+  not yet stated, and is the next question.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — A collapsed sun row expands into its individual throws
+
+**Decision.** The per-day sun row is collapsed by default and **expands to list every
+sun throw that day, with its time**.
+
+**Why.** Founder.
+
+**Consequences.**
+- Every sun throw **is stored with a timestamp**, despite the collapsed default. The
+  collapse is presentation, not storage.
+- The log therefore contains one row per throw in all cases, plus a grouping rule per
+  day for sun throws. No record is lost anywhere in the app.
+- An expanded day can be very long — 200 swipes is 200 rows. The expansion needs to
+  cope with that.
+
+**Status:** decided by founder.
