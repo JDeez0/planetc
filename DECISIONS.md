@@ -68,6 +68,10 @@ may be built on them.
 52. 2026-11-26 — The camera gate accepts any photo and keeps it
 53. 2026-11-26 — A kept photo is seen in the logs
 54. 2026-11-26 — A score belongs to the dub; its history opens from the planet card
+55. 2026-11-26 — A one-shot planet's score history dies with its card
+56. 2026-11-26 — The score gate cannot fail
+57. 2026-11-26 — Two gates run camera first, then score
+58. 2026-11-26 — The Plans card mirrors the planet's day state
 
 ## Current truth (read first)
 
@@ -120,6 +124,10 @@ may be built on them.
 | Camera gate | D-52 — **decided**: any photo passes and is kept |
 | Where a photo is seen | D-53 — **decided**: the logs, at the bottom of Shop |
 | Scores | D-54 — **decided**: a dub attribute; history opens from the card |
+| One-shot score history | D-55 — **decided**: dies with the card |
+| Score gate | D-56 — **decided**: cannot fail; any number opens it |
+| Two gates | D-57 — **decided**: camera, then score, then the throw |
+| Card day state | D-58 — **decided**: the card mirrors the planet |
 
 ---
 
@@ -1189,5 +1197,77 @@ is stored twice, and the planet never needs its own score record.
   founder says so. At present it is a list.
 - Tension to resolve: D-33 says a one-shot planet's card leaves on completion, so
   its score button leaves with it, while its scores live on in the log. Open.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — A one-shot planet's score history dies with its card
+
+**Decision.** No exception to D-33. When a one-shot planet completes, its card
+leaves and the score button leaves with it.
+
+**Why.** Founder. Confirms that the log is the only durable archive.
+
+**Consequence.** A score is only ever viewable on a card *while that planet is
+alive*. Afterwards the same numbers exist in the log, with no per-planet grouping.
+Accepted, and it is the price of D-36's "the log is the only archive".
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — The score gate cannot fail
+
+**Decision.** Any number opens the score gate. It has no range, no comparison and
+**no refusal state**. Same shape as the camera gate (D-52).
+
+**Why.** Founder. Both gates are ritual, not validation, which means neither needs
+an error state, retry path or failure copy.
+
+**Consequences.**
+- The keypad is a **value picker, not a form**. Nothing shown in red, ever.
+- What the number *means* is never displayed or judged by the app. It is a
+  recorded attribute and a list in the card's history button.
+- Still to be pinned down, and cheap: the keypad's own input rules — how many
+  digits, whether zero is allowed, whether an empty submit passes.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — Two gates run camera first, then score
+
+**Decision.** A plan may have both gates. On a throw at it: **camera first, then the
+score keypad**, then the third swipe launches the dub.
+
+**Why.** Founder. One order has to exist; this is it.
+
+**Consequences.**
+- A doubly-gated throw is **two full-screen panels in sequence**, which is the
+  slowest path in the app. It is meant to be.
+- Both panels need a "back out" answer: what happens if the user dismisses the
+  first. Undesigned.
+- The third swipe is stated only for gated planets (`PLAN.md` §3, still inferred).
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — The Plans card mirrors the planet's day state
+
+**Decision.** The Plans card reflects what the planet looks like: **dimmed when it
+has already been hit today** (D-49), and it shows streak state when `streak` is on
+(D-51).
+
+**Why.** Founder. The card and the system must not disagree about the same fact.
+
+**Consequences.**
+- The dim treatment and the streak treatment are each **one token rendered in two
+  places**, not two designs. Both belong in the visual pass.
+- Whether the card shows the streak **count** (not just a broken/extended state) is
+  still open.
+- Cards are listed "in order of recency" (`DESCRIPTION.md`), and it is still open
+  what recency means.
 
 **Status:** decided by founder.
