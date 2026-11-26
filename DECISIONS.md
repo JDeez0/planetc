@@ -1480,9 +1480,9 @@ fast can you swipe".
 - Points can only come from **first throws**, so every payout must be able to answer
   "was there an earlier throw at this planet on this day key". If that question is
   answered from stored throws, the rule is free.
-- Together with D-66, a mis-throw is now doubly costly: it spends the target's only
-  payment, so a valid throw later that day earns nothing. Recorded, not fixed
-  (D-46).
+- Together with D-46, a mis-throw is now doubly costly: it spends the *wrong*
+  planet's only payment for that day, and a later correct throw at your real target
+  still pays, because that planet is untouched. Nothing here is fixed or undone.
 
 **Status:** decided by founder.
 
