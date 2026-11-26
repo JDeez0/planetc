@@ -23,18 +23,26 @@ lenses. That product no longer exists.
 
 ## 2. Objects
 
-**Dub** — created by two swipes. Worth 1 point at impact. Carries a photo and/or a
-score when its target demands them. Every dub is written to the log. Nothing else
+**Dub** — created by two swipes. Worth 1 point at impact. Carries a **kept photo**
+and/or a score when its target demands them (D-52: the photo gate cannot fail). Every dub is written to the log. Nothing else
 about a dub has been specified.
 
 **Planet** — Title, Description, a day and time, `repeat` (off / daily / weekly),
 `streak` (unavailable until repeat is on), a `photo` gate, a `score` gate, and a
 colour chosen at creation (default: the baby blue of the new-plan button). Shows
-as an orbiting body and as a card in Plans. Consumed on completion unless it
-repeats.
+as an orbiting body and as a card in Plans.
+
+There are **two classes**, and they are not the same object (D-45):
+
+- **One-shot** — consumed by one dub: grey → shrink → flash → gone, card leaves.
+- **Repeating** — never consumed. Being hit dims it until the next day (D-49), and
+  a missed day costs nothing unless `streak` is on (D-51).
 
 **Sun** — the avatar chosen in onboarding, five colourways. Target for undirected
 throws. Source of the burst colour.
+
+**Day** — the local calendar date on the device, starting at **midnight**, with no
+setting (D-50). Day-derived states are computed on read, never flipped by a timer.
 
 **Points** — a score, never a currency. 1 per dub, always, at impact. Lifetime
 total, shown in one place and read in two.
@@ -61,9 +69,12 @@ gravity: taking a dub means going there.
      the founder's description of the gated flow.)**
 5. **Completion (one-off planet)** — grey → shrink over **2 seconds** → gone →
    **tiny flash** → the counter animates and increases. The card leaves Plans.
-6. **Repeating planet** — never completes. Its appearance does not change over
-   time; nothing accumulates, nothing brightens. With `streak` on, throws on
-   consecutive days carry the **1.5×** multiplier.
+6. **Repeating planet** — never completes. The hit plays **the sun's own impact
+   animation**, then the planet turns **less saturated and slightly darker** until
+   the next day (D-49). Nothing accumulates; no counter, no fill. With `streak` on,
+   throws on consecutive days carry the **1.5×** multiplier.
+7. **A missed day on a repeating planet** — nothing, unless `streak` is on, in which
+   case the streak resets and the planet shows it. *How* it shows is undesigned.
 
 ## 4. The System tab
 

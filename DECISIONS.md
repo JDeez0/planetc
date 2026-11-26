@@ -62,6 +62,10 @@ may be built on them.
 46. 2026-11-26 — Mis-throw irreversibility is deferred
 47. 2026-11-26 — Haptics and sound are in scope; work starts at device testing
 48. 2026-11-26 — Accessibility minimum: respect Reduce Motion, cap text scaling
+49. 2026-11-26 — A dub flashes a repeating planet, then dims it until tomorrow
+50. 2026-11-26 — The day begins at midnight, with no setting
+51. 2026-11-26 — A missed repeating planet: nothing, unless streak is on
+52. 2026-11-26 — The camera gate accepts any photo and keeps it
 
 ## Current truth (read first)
 
@@ -108,6 +112,10 @@ may be built on them.
 | Mis-throws | D-46 — **deferred**, deliberately |
 | Haptics and sound | D-47 — **in scope**, no work before device testing |
 | Accessibility minimum | D-48 — **decided**: Reduce Motion + capped type |
+| Dub on a repeating planet | D-49 — **decided**: sun's hit animation, then dimmed until next day |
+| Day boundary | D-50 — **decided**: midnight, no setting |
+| A missed repeating planet | D-51 — **decided**: nothing; streak planets show a reset (visual TBD) |
+| Camera gate | D-52 — **decided**: any photo passes and is kept |
 
 ---
 
@@ -1048,3 +1056,90 @@ programme. Together they are a few lines, not a workstream.
 **Recorded as a chosen exclusion**, per D-17.
 
 **Status:** decided by founder (level delegated to assistant).
+
+---
+
+## 2026-11-26 — A dub flashes a repeating planet, then dims it until tomorrow
+
+**Decision.** A dub hitting a repeating planet plays **the same hit animation the
+sun plays** when a dub hits it. Afterwards the planet becomes **less saturated —
+slightly darker** — and returns to full colour **the next day**.
+
+**Why.** Founder. It is the only thing a repeating planet needs to show: that it
+has been hit today. It also means the planet keeps no accumulating counter, which
+keeps D-45's "nothing accumulates" reading intact.
+
+**Consequences.**
+- The dimmed state is a **derived property of the day key** (D-50), not a stored
+  flag: `lastThrowDay == today`. Nothing needs to un-dim it at midnight.
+- Two new visual values, both still numberless: the dimmed colour (a
+  saturation/brightness offset, not a new swatch) and the shared hit animation.
+- The sun and a planet now share one impact animation. That is a token, not an
+  effect per object.
+
+**Status:** decided by founder. Dim amount and colour to be specified in the visual
+pass.
+
+---
+
+## 2026-11-26 — The day begins at midnight, with no setting
+
+**Decision.** A day is the **local calendar date** on the device. No start-of-day
+preference, no user control. A throw at 00:00:01 belongs to the new day.
+
+**Why.** Founder. Simplest rule that works; one value in the day-key computation.
+
+**Consequences.**
+- The day key is a `yyyy-MM-dd` string in the device's current timezone. Never a
+  UTC date, never a 24-hour window (`research/TIME.md` §6).
+- The DST policy for a plan time that does not exist on spring-forward day is still
+  ours to choose, and is downstream of this, not part of it.
+- Midnight also means the day state of D-49 flips with no code running at midnight,
+  because it is recomputed on read.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — A missed repeating planet: nothing, unless streak is on
+
+**Decision.** When a repeating planet's day passes with no throw:
+
+- **`streak` off:** nothing happens. No miss is recorded, no penalty, no visual
+  change. The planet sits there.
+- **`streak` on:** the streak resets, and the planet **shows** that it reset. How it
+  shows, and how `streak` is displayed at all, is **deliberately unresolved** — it
+  will be designed as the description continues.
+
+**Why.** Founder.
+
+**Consequences.**
+- "Missed" is not a first-class record. Being missed is the *absence* of a throw on
+  that day key, and any consequence is computed from the throws that do exist.
+- The one visible consequence that must exist is the streak display, which is now
+  the oldest undesigned thing attached to a planet.
+
+**Status:** decided by founder. Streak reset visuals open.
+
+---
+
+## 2026-11-26 — The camera gate accepts any photo and keeps it
+
+**Decision.** The photo gate **cannot fail**: any captured photo opens it. The photo
+**is stored** and is visible later.
+
+**Why.** Founder. The gate is a ritual and a record, not a check — which means no
+image comparison, no match threshold, no failure state.
+
+**Consequences.**
+- One system permission (camera), and `NSCameraUsageDescription`. Per 5.1.1(iii) the
+  capture should use the out-of-process picker where the OS allows it.
+- Photos become **data we hold**, which changes the privacy label: "Photos or
+  Videos" under User Content, purpose App Functionality. They also add a deletion
+  path — there is currently no way to remove one.
+- They travel through CloudKit as assets, so they need sizing before upload. The
+  CloudKit record-size limit is still unverified (`PLANNING.md` §7).
+- **Open, and new:** where a kept photo appears, and what happens when a repeating
+  planet accumulates one per day forever.
+
+**Status:** decided by founder.
