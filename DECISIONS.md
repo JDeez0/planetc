@@ -83,6 +83,9 @@ may be built on them.
 67. 2026-11-26 — A later throw at the same planet pays nothing
 68. 2026-11-26 — The Shop holds points and logs, nothing else, in v1
 69. 2026-11-26 — The new-plan form opens on today, and the date can be cleared
+70. 2026-11-26 — A scheduled day never restricts a throw
+71. 2026-11-26 — Deleting a planet keeps its dubs in the log
+72. 2026-11-26 — Plans are editable; recorded history is frozen
 
 ## Current truth (read first)
 
@@ -147,6 +150,9 @@ may be built on them.
 | Second throw | D-67 — **decided**: pays nothing |
 | Shop v1 | D-68 — **decided**: points + logs only; no goods |
 | Date required? | D-69 — **decided**: defaults to today, clearable |
+| Schedule as gate | D-70 — **decided**: never; display only |
+| Deleting a planet | D-71 — **decided**: card and planet go, log stays |
+| Editing a plan | D-72 — **decided**: editable, history frozen |
 | Streak count | D-60 — **decided**: a number on the card; a flash on the planet |
 | Plans order | D-61 — **decided**: next due time |
 | Score input | D-62 — **decided**: 1–999, never empty |
@@ -1526,5 +1532,72 @@ should cost a deliberate act.
 - The form's default state is itself a design (a form that is valid on open is a
   form you can submit blind, and the copy flag "skip em for now" suggests exactly
   that in onboarding).
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — A scheduled day never restricts a throw
+
+**Decision.** A planet's day and time **never** stops a throw. Any planet, any
+time, always.
+
+**Why.** Founder. Confirms D-27 and closes the question of whether the loop gains a
+refusal state.
+
+**Consequences.**
+- The schedule's only jobs are: **place it on the calendar**, **set its position in
+  Plans** (D-61), and nothing else. It is not a lock and not a due gate.
+- A planet scheduled for Tuesday can be paid on Sunday, and again on Monday — the
+  payout rule (D-63) is per day, not per scheduled occurrence, so an unthrown
+  Tuesday costs nothing and a Sunday throw is worth full price.
+- "Overdue" never needs to exist as a state. Nothing is late, because nothing was
+  ever due.
+- The app has **no possible error state for a throw**, which is why no throw needs a
+  refusal design anywhere.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — Deleting a planet keeps its dubs in the log
+
+**Decision.** Deleting a planet removes **the card and the planet**. Its dubs stay
+in the log.
+
+**Why.** Founder. The log is the archive (D-36's own framing: the only place history
+survives).
+
+**Consequences.**
+- **A log row must not depend on the planet still existing.** So the row stores the
+  planet's name (and colour) as it was at the time, or the planet is soft-deleted as
+  a tombstone row. One of those two; the second keeps queries working.
+- The score-history button (D-54) queries by planet; for a deleted planet there is
+  no card to open it from, so the log is the only route. Same shape as D-55.
+- The lifetime total is unaffected. Points were earned; deleting the planet does not
+  take them back.
+- A deletion gesture, a confirmation and its copy must now exist. Undesigned.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — Plans are editable; recorded history is frozen
+
+**Decision.** A plan is **editable after creation**. Edits take effect from then on.
+Anything already recorded keeps what it recorded.
+
+**Why.** Founder.
+
+**Consequences.**
+- Anything the log shows about a planet must be **snapshotted at throw time**, not
+  read live: title, colour, and any gate result. Otherwise renaming a planet silently
+  rewrites history.
+- Repeat, streak, gate flags and schedule can all change mid-life, so payout rules
+  (D-63) must be evaluated against the state at throw time, not today's state. The
+  simplest safe rule: the dub records what it paid.
+- Colour is editable too, which means a planet can change colour without its past
+  dubs changing. Consistent with "history frozen".
+- No edit is destructive, so no edit needs an undo. Consistent with D-46.
 
 **Status:** decided by founder.
