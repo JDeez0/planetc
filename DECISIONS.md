@@ -76,6 +76,10 @@ may be built on them.
 60. 2026-11-26 — The streak count lives on the card; on the planet it only flashes
 61. 2026-11-26 — Plans is ordered by next due time
 62. 2026-11-26 — The score keypad takes 1–999 and cannot be submitted empty
+63. 2026-11-26 — Only the first throw at a planet each day pays *(supersedes D-59's "every dub")*
+64. 2026-11-26 — The streak number flashes on extension and on touch, never on a break
+65. 2026-11-26 — Undated planets sort above every dated one
+66. 2026-11-26 — Dismissing a gate cancels the whole throw
 
 ## Current truth (read first)
 
@@ -132,7 +136,11 @@ may be built on them.
 | Score gate | D-56 — **decided**: cannot fail; any number opens it |
 | Two gates | D-57 — **decided**: camera, then score, then the throw |
 | Card day state | D-58 — **decided**: the card mirrors the planet |
-| Streak payout | D-59 — **decided**: every dub 1.5; totals carry .5 |
+| Streak payout | D-59 — **partly superseded by D-63**; totals still carry .5 |
+| Payout frequency | D-63 — **decided**: first throw per planet per day |
+| Streak flash | D-64 — **decided**: on extension and on touch |
+| Undated planets | D-65 — **decided**: above every dated one |
+| Abandoning a gate | D-66 — **decided**: the throw is cancelled |
 | Streak count | D-60 — **decided**: a number on the card; a flash on the planet |
 | Plans order | D-61 — **decided**: next due time |
 | Score input | D-62 — **decided**: 1–999, never empty |
@@ -1358,5 +1366,93 @@ panel cannot be dismissed by submitting nothing.
 - No error state is needed (D-56): the only impossible submit is empty, and the
   affordance for "enter a number" handles it.
 - The recorded score is always ≥ 1, so a zero can never be mistaken for "no score".
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — Only the first throw at a planet each day pays
+
+**Decision.** **The first throw at a given planet on a given day pays.** Further
+throws at the same planet on the same day are **unlimited** but are not paid for
+the same reason.
+
+**Why.** Founder. It answers the farming problem D-59 and D-61 opened: a repeating
+planet survives, so without this rule a minute of swiping is unlimited points.
+
+**Supersedes.** D-59's "**every** dub at a streak planet pays 1.5". D-59's other
+content stands — totals still carry halves and points are still stored as
+half-points.
+
+**Consequences.**
+- **The dim state (D-49) is now meaningful, not decorative.** A planet is dimmed
+  because it has already paid today.
+- Points per day are bounded by *the number of planets*, not by thumb speed. That is
+  a real economy constraint and the first one the app has.
+- Payout is a **per-planet-per-day fact**, so it must be derivable from stored data:
+  the day key of the first throw at that planet.
+- **Still open: what a later throw pays.** 1 point, or nothing. Both were in the
+  option text and neither was chosen explicitly. Unresolved and next.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — The streak number flashes on extension and on touch, never on a break
+
+**Decision.** The planet shows the streak number in two situations only:
+
+1. **At the throw that extends the streak** — the same beat as the impact.
+2. **When the planet is touched** — a peek, in place.
+
+A broken streak does **not** announce itself on the planet spontaneously.
+
+**Why.** Founder.
+
+**Consequences.**
+- The system has **no persistent streak chrome and no unsolicited bad news**.
+- D-51's requirement that a reset be "visible on the planet" is satisfied **only
+  through touch**, and durably through the card (D-60). That is the resolution.
+- Two display moments, possibly two animations, both undesigned.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — Undated planets sort above every dated one
+
+**Decision.** In the next-due ordering (D-61), a planet with no day/time **floats
+to the top**, above everything scheduled.
+
+**Why.** Founder. An undated planet is always available, so it is always the most
+immediately present thing on the screen.
+
+**Consequences.**
+- Position in Plans no longer reads as "when", because the top of the list is
+  "anytime". That is a deliberate contradiction to design around.
+- The undated group also means a card's position can change the moment a date is
+  added or removed.
+- Undated planets exist, therefore the new-plan form must allow an empty day/time.
+  Whether that is the default or an explicit choice is undesigned.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — Dismissing a gate cancels the whole throw
+
+**Decision.** Abandoning either gate panel **cancels the throw**: no points, nothing
+logged, and the dub is gone. Starting again costs two swipes.
+
+**Why.** Founder.
+
+**Consequences.**
+- A gate is a commitment, not a form. This is a deliberate sink of effort and the
+  first place the app takes something away without any recovery.
+- Nothing partial is ever written: no dub, no photo, no score, no point, no log row.
+  The cancel must therefore happen **before** any write, or be rolled back.
+- Combined with D-57, a doubly-gated throw can be lost on the second panel after
+  the photo was already taken. The photo is discarded with it.
+- No undo (D-46). Consistent.
 
 **Status:** decided by founder.
