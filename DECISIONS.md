@@ -66,6 +66,8 @@ may be built on them.
 50. 2026-11-26 — The day begins at midnight, with no setting
 51. 2026-11-26 — A missed repeating planet: nothing, unless streak is on
 52. 2026-11-26 — The camera gate accepts any photo and keeps it
+53. 2026-11-26 — A kept photo is seen in the logs
+54. 2026-11-26 — A score belongs to the dub; its history opens from the planet card
 
 ## Current truth (read first)
 
@@ -116,6 +118,8 @@ may be built on them.
 | Day boundary | D-50 — **decided**: midnight, no setting |
 | A missed repeating planet | D-51 — **decided**: nothing; streak planets show a reset (visual TBD) |
 | Camera gate | D-52 — **decided**: any photo passes and is kept |
+| Where a photo is seen | D-53 — **decided**: the logs, at the bottom of Shop |
+| Scores | D-54 — **decided**: a dub attribute; history opens from the card |
 
 ---
 
@@ -1141,5 +1145,49 @@ image comparison, no match threshold, no failure state.
   CloudKit record-size limit is still unverified (`PLANNING.md` §7).
 - **Open, and new:** where a kept photo appears, and what happens when a repeating
   planet accumulates one per day forever.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — A kept photo is seen in the logs
+
+**Decision.** A gate photo is viewed **in the logs** — the history at the bottom of
+the **Shop** tab (`DESCRIPTION.md` §4). Not on the planet card, not on the System
+tab.
+
+**Why.** Founder. It also settles the growth question by relocation: a repeating
+planet's one-photo-per-day does not accumulate *on a planet*, it accumulates in a
+chronological history, which is the right shape for an unbounded list.
+
+**Consequences.**
+- The log is **heterogeneous**: rows with no extra, rows with a photo, rows with a
+  score, rows with both. That is a layout design, not a data problem.
+- The log is now the only place a photo is ever seen, so it is the only place that
+  needs a photo view, a full-size view and a deletion path.
+- Log rows must carry the planet a dub hit, or the photo has no caption.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — A score belongs to the dub; its history opens from the planet card
+
+**Decision.** A gate score is **an attribute of the dub**, recorded with it like any
+other carried information. The **planet card** carries a **small openable button**
+that shows that planet's own score history. The same values are also in the log,
+because every dub is in the log.
+
+**Why.** Founder. One source of truth — the dub — with two views over it. Nothing
+is stored twice, and the planet never needs its own score record.
+
+**Consequences.**
+- "That planet's history" is a **query, not a field**: the dubs whose target is this
+  planet, ordered by time. So every dub needs its target's identity, permanently,
+  even after a one-shot planet dies.
+- The score history is not editable and not aggregated into a total unless the
+  founder says so. At present it is a list.
+- Tension to resolve: D-33 says a one-shot planet's card leaves on completion, so
+  its score button leaves with it, while its scores live on in the log. Open.
 
 **Status:** decided by founder.

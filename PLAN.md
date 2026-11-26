@@ -38,6 +38,9 @@ There are **two classes**, and they are not the same object (D-45):
 - **Repeating** — never consumed. Being hit dims it until the next day (D-49), and
   a missed day costs nothing unless `streak` is on (D-51).
 
+Every card carries a **small openable score-history button** (D-54) — a query over
+the dubs that hit that planet, not a stored record.
+
 **Sun** — the avatar chosen in onboarding, five colourways. Target for undirected
 throws. Source of the burst colour.
 
@@ -47,8 +50,10 @@ setting (D-50). Day-derived states are computed on read, never flipped by a time
 **Points** — a score, never a currency. 1 per dub, always, at impact. Lifetime
 total, shown in one place and read in two.
 
-**Log** — every dub, with whatever it carried. The only archive; planets leave no
-trace once they die.
+**Log** — every dub, with whatever it carried: nothing, a **photo** (D-53), a
+**score** (D-54), or both. It lives at the bottom of the **Shop** tab. The only
+archive; planets leave no trace once they die. Rows are heterogeneous and always
+name the planet that was hit.
 
 ## 3. The loop
 
