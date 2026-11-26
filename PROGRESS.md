@@ -95,7 +95,7 @@ on **release**. It never says where in the sequence the gate opens. The inferenc
 that it opens **after the target is chosen**, i.e. after release. Confirm before
 building the gated flow.
 
-## Known inconsistencies, deliberately kept
+## Known consequences and deliberate oddities
 
 - **Onboarding can only be resolved after sync.** The flag travels with the data
   (D-94), so the app cannot choose its first screen until it knows whether the flag
@@ -106,7 +106,8 @@ building the gated flow.
 - **The avatar can never be changed** — the sun opens nothing (D-88) and Profile is
   deferred (D-89).
 - **`DESCRIPTION.md` still says "buy with points"** where D-36/D-68 say points are
-  never spent. The founder's text is not to be edited; the `[sic]` flags carry it.
+  never spent, and it says Plans lists cards "in order of recency" where D-61 says
+  next-due. The founder's text is not to be edited; the decisions carry the meaning.
 - **`TECH-DECISIONS.md` is void** (TD-1…TD-8). It describes a web stack that no longer
   exists. Kept as a record only.
 
