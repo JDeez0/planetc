@@ -102,6 +102,10 @@ may be built on them.
 86. 2026-11-26 — The targeting arc shows every planet; spent ones are dimmed
 87. 2026-11-26 — A cold launch plays a short assembly sequence
 88. 2026-11-26 — Tapping the sun makes it react and opens nothing
+89. 2026-11-26 — Profile is deferred
+90. 2026-11-26 — The tab keeps the name Shop
+91. 2026-11-26 — When every planet is spent, nothing happens
+92. 2026-11-26 — Onboarding plays once per install
 
 ## Current truth (read first)
 
@@ -185,6 +189,10 @@ may be built on them.
 | The arc | D-86 — **decided**: everyone in, spent dimmed |
 | Cold launch | D-87 — **decided**: a short assembly sequence |
 | Tapping the sun | D-88 — **decided**: it reacts; nothing opens |
+| Profile | D-89 — **deferred** |
+| Shop label | D-90 — **decided**: keep the word |
+| All spent | D-91 — **decided**: nothing |
+| Onboarding | D-92 — **decided**: once per install |
 | Streak count | D-60 — **decided**: a number on the card; a flash on the planet |
 | Plans order | D-61 — **decided**: next due time |
 | Score input | D-62 — **decided**: 1–999, never empty |
@@ -1967,3 +1975,84 @@ a wobble) and opens no surface.
   the System tab has exactly one way out: the tab bar.
 
 **Status:** decided by founder.
+
+---
+
+## 2026-11-26 — Profile is deferred
+
+**Decision.** The Profile tab is **not designed now**. It stays in the tab bar and
+its contents are undesigned.
+
+**Why.** Founder. Nothing in the loop depends on it.
+
+**Consequences.**
+- Five tabs, four of them specified. Profile is a shipped empty room until it is
+  described.
+- **The avatar cannot be changed anywhere** (D-88). The colourway chosen in
+  onboarding is permanent for the life of the data. If that is not acceptable, the
+  only place it could live is this tab.
+- Anything that must exist for submission — a privacy-policy link, credits, version —
+  currently has no home either. That is a shipping dependency, not a design one.
+
+**Status:** deferred by founder.
+
+---
+
+## 2026-11-26 — The tab keeps the name Shop
+
+**Decision.** The fifth tab's label stays **`Shop`**, even though it holds the total
+and the log and nothing is for sale.
+
+**Why.** Founder. The label is aspirational; the tab may grow into it.
+
+**Consequences.**
+- The app's navigation promises a thing that does not exist. This is a **deliberate**
+  mismatch and must not be "corrected" by an implementer or a copy pass.
+- The description's original line — "will eventually hold things to buy with points"
+  — remains the only account of the tab, and D-68 remains what v1 does.
+- The other four labels must fit the same rhythm as a four-letter word with a
+  commercial meaning.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — When every planet is spent, nothing happens
+
+**Decision.** With every planet paid for today, the System tab does **nothing**. The
+dim state (D-86) is the entire signal. No message, no reaction, no summary.
+
+**Why.** Founder.
+
+**Consequences.**
+- The app has **no "well done" state and no "nothing left" state.** The dimmed
+  system is the whole vocabulary, which makes the dim treatment the single most
+  important piece of visual state in the app.
+- A user with everything spent still has the sun, which always pays (D-73). So the
+  screen is never inert, only unrewarding.
+- No copy is needed for a completed day. That is one fewer string than planned.
+
+**Status:** decided by founder.
+
+---
+
+## 2026-11-26 — Onboarding plays once per install
+
+**Decision.** Onboarding plays **once per install**. There is **no in-app route** to
+see it again, and no data is wiped by replaying it.
+
+**Why.** Founder. Asked whether "once forever" and "once per install" were the same
+thing — they are not, and this is the second.
+
+**Consequences.**
+- The flag is **local, not synced**. Reinstalling replays onboarding **over restored
+  data**, because planets and points come back from iCloud (D-10). A user with 30
+  planets and a 40-day streak would be taught the loop again.
+- Onboarding's own script assumes a blank slate — it creates a `test` planet and ends
+  with 2 points. On a restore, that is a demonstration **on top of** real data, and
+  the counts it shows would be wrong.
+- **This needs one decision:** whether the flag syncs (never replays) or the replay
+  is tolerated. It is the only place where an onboarding assumption meets restored
+  state.
+
+**Status:** decided by founder. The restore interaction is open.

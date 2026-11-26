@@ -68,6 +68,11 @@ Six rules, and every screen obeys them.
 | A scheduled day/time **never restricts a throw**. It places the planet on the calendar and sorts Plans. | D-70 |
 | A one-shot planet dies on its first throw. A repeating planet survives and dims for the rest of that day. | D-30, D-45, D-49 |
 | Plans is ordered by **next due time**, soonest first; undated planets sit above all of them. | D-61, D-65 |
+| A planet with `streak` on pays `1 × multiplier`, where the multiplier is a pure function of streak length: **1 → 1×**, **2–6 → 1.5×**, **7–29 → 2×**, **30+ → 3×**. | D-77, D-81, D-85 |
+| A break sends the multiplier straight back to 1×. Weekly plans have no streak and pay a flat 1. | D-82, D-83 |
+| **The sun pays 1 per throw, with no limit** — it is never spent and never dims. | D-73 |
+| Twenty-five planets, maximum. At 25, `new plan` asks you to free one first — the only refusal in the app. | D-76, D-79 |
+| The arc contains every planet; spent ones are dimmed. Throwing at a spent planet is allowed and pays 0. | D-86 |
 
 ## 3. The loop
 
@@ -166,7 +171,9 @@ settled (D-52, D-55–D-57, D-62, D-66); what is missing is layout.
 7. **The log row** — what one entry looks like with a photo, a score, both, or
    neither; where a photo is opened; how a deleted planet's rows read.
 8. **The score-history button** — what opens, and what the list shows.
-9. **Profile** — entirely.
+9. **Profile** — deferred by decision (D-89). Also the only place a privacy-policy
+   link, credits and a version number could live, which makes it a shipping
+   dependency rather than a nice-to-have.
 10. **The first-launch state** — zero planets, 2 points; what the System shows then.
 11. **Typographic scale, colour values, spacing, radii** — none exist. One typeface
     (D-37), near-black base (D-38).
