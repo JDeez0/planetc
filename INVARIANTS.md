@@ -1,38 +1,31 @@
 # Invariants
 
-Cross-cutting truths that per-screen tests cannot see. One row per invariant.
-`Status` is `covered` (with a test name) or `waived` (with a reason). A row left
-`open` is a known blind spot; `check.sh` warns and `GATE P2` blocks on it.
+Cross-cutting truths that no single screen can see. Status: `open` · `covered` ·
+`waived`. A `covered` row names its test.
 
-Write a failing test for each row **when the rule it protects is written**, not
-after the audit. Most of these bugs are invisible from a single screen.
-
-Status: `open` · `covered` · `waived`.
-
-A covered row names the test, e.g.
-`| INV-001 | ... | covered | testLedgerReconcilesAfterUndo |`.
+Write the failing test **when the rule is written**, not after. Every one of these is
+invisible from a single screenshot, which is exactly why they are here.
 
 | ID | Invariant | Status | Test or waiver |
 |---|---|---|---|
-| INV-001 | One ledger is the truth; every cache reconciles with it | open | — |
-| INV-002 | Scoped inputs stay isolated (one item's exceptions cannot affect another) | open | — |
-| INV-003 | A derived value is formatted in one place; every surface renders the same string | open | — |
-| INV-004 | Past records keep the values they were given; plan changes apply forward only | open | — |
-| INV-005 | Day boundaries are correct across zones, DST, month ends, leap days, week starts | open | — |
-| INV-006 | A failed save leaves no partial state and no orphan | open | — |
-| INV-007 | Every lifecycle transition is defined (repeating→one-off, pause→resume, archive→restore) | open | — |
-| INV-008 | Every entry point validates through one path and surfaces every issue | open | — |
-| INV-009 | Every domain action has a surface; no surface acts outside its lens | open | — |
-| INV-010 | Every list order is deterministic and documented | open | — |
-| INV-011 | Deleting an object leaves no dangling reference or stale derived count | open | — |
-| INV-012 | A cache that can be lowered has a complete invalidation-trigger list | open | — |
+| INV-001 | **A planet pays at most once per day.** Payout is *derived* from stored throws (is there an earlier throw at this planet with this day key), never from a stored "paid" flag | open | — |
+| INV-002 | **Nothing runs at midnight.** Every day-derived fact — dim state, streak, payout, the sun's daily count — is recomputed on read from timestamps and the current day key | open | — |
+| INV-003 | **Points are integer half-points.** No `Float` accumulation; totals are exact and always end in `.0` or `.5` | open | — |
+| INV-004 | **A dub records what it earned and what it hit.** Multiplier, title and colour are snapshotted at throw time, so editing a planet never rewrites history | open | — |
+| INV-005 | **One dim treatment, three surfaces.** The planet, the Plans card and the arc segment are rendered from one function, so they can never disagree about "already paid today" | open | — |
+| INV-006 | **A cancelled throw writes nothing.** No dub, no photo, no score, no point, no log row — no partial state exists at any moment | open | — |
+| INV-007 | **Deleting a planet leaves no dangling reference.** Log rows keep their name as text; the score-history query never sees a dead planet | open | — |
+| INV-008 | **The log loses nothing.** Every dub is stored with its time; the per-day sun grouping is presentation only and expands to the same set | open | — |
+| INV-009 | **Live planets never exceed 25.** The cap is enforced at creation, and no other path can add one | open | — |
+| INV-010 | **The loop lives on one tab only.** Nothing outside the System tab can create a dub or throw it | open | — |
+| INV-011 | **Streak and multiplier are pure functions** of throw history and the current day — never a running value that could drift out of sync | open | — |
+| INV-012 | **The schedule never gates anything.** No path in the app refuses a throw on the basis of the date (the cap refusal is the only refusal anywhere) | open | — |
+| INV-013 | **Restored data never contradicts a fresh install.** Onboarding, the cap, the streak ladder and the payout rule give the same answers with 0 planets and with 25 | open | — |
 
-## Adding an invariant
+## Adding one
 
-An invariant is worth a row only if it spans more than one screen or more than one
-entry point. If it belongs to one screen, it is an edge case. If it belongs to one
-function, it is a unit test.
+Worth a row only if it spans more than one screen or more than one entry point. One
+screen → `EDGE-CASES.md`. One function → a unit test.
 
-When a defect is found that no screen-level test could see, add the invariant row
-here **and** the regression test in the same change. The row is the guard against
-the next instance.
+When a defect appears that no screen-level test could see, add the row **and** the
+regression test in the same change.

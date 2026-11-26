@@ -27,7 +27,8 @@ this project was cut from.
   command you can run.
 - Read every founder statement in the full context of the product; state
   cross-cutting impacts.
-- The lens set is an open decision (D-2); do not assume four surfaces.
+- The surface set is **five tabs** (D-24): Calendar · Plans · System · Shop · Profile.
+  The loop lives on the System tab and nowhere else.
 
 ## 1. Before any work
 

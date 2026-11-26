@@ -6,7 +6,9 @@ where it states something *inferred* to make the description coherent, it is
 marked **(inferred)**. Corrections go to `DECISIONS.md`.
 
 This replaces the previous `PLAN.md`, which described a browser app with four
-lenses. That product no longer exists.
+lenses; that product no longer exists. **As of 26 Nov 2026 the derived model is
+closed** — 93 decisions, no known semantic gap. What remains is the list in §8, which
+is all design.
 
 ---
 
@@ -106,11 +108,15 @@ gravity: taking a dub means going there.
 - **Elliptical orbits**, each planet on its own, at differing angles, some passing
   **in front of the sun and some behind** — depth is part of the composition.
 - **Everything stays.** No scrolling, no culling; the system scales down as planets
-  accrue.
+  accrue. There are never more than **25** of them (D-76), so the scaling has a
+  known end.
 - **No titles on the rings.** A planet is its colour and its position. A name
   appears only on touch or aim.
-- **Tap a planet** → a small, minimal card: **title, description**, and small
-  **symbols** standing for its attributes (gates, repeat, streak).
+- **Tap a planet** → a small, minimal card carrying **title, description**, small
+  **symbols** for its attributes (gates, repeat, streak), the **streak count** with
+  its variable multiplier label (D-60, D-85), an **openable score-history button**
+  (D-54), and the **dimmed day state** (D-58). That is six things on a card described
+  as "small and minimal" — the obvious unresolved design problem in the app.
 - **Lifetime points** top right, with a shooting-star glyph.
 - **Tab bar** at the bottom — hidden for all of onboarding.
 
@@ -118,18 +124,24 @@ gravity: taking a dub means going there.
 
 Five tabs, left to right (D-24).
 
-**Calendar** — a month view and a day view with hours. Plans appear as **scheduled
-slots**; dubs appear at **the time they were thrown**. `new plan` sits bottom left.
+**Calendar** — a month view and a day view with hours. It shows **scheduled plans
+only**, never dubs as separate entries. A slot that received a dub is **marked**, and
+the mark **states when the dub was actually thrown** — which may be a different day,
+because the schedule never restricts a throw (D-70, D-75, D-78). The mark links to the
+log. `new plan` sits bottom left. A dub thrown at an undated planet never appears here.
 
-**Plans** — the live planets as 2D cards, ordered by recency. A completed planet's
-card leaves the screen. Nothing describes the card's contents yet.
+**Plans** — the live planets as 2D cards, ordered by **next due time**, soonest first;
+**undated planets float above all of them** (D-61, D-65). Each card mirrors the planet:
+dim when it has already paid today, with its streak count (D-58, D-60). A completed
+one-shot planet's card leaves (D-33, D-55).
 
-**System** — §4.
+**System** — §4. The loop lives here and nowhere else.
 
-**Shop** — total points; the **logs** at the bottom of the tab, every dub with its
-attachments. What points unlock by threshold is unspecified.
+**Shop** — total points at the top, the **log** at the bottom. **Nothing in between**
+(D-68). The tab sells nothing and keeps the name (D-90).
 
-**Profile** — undescribed.
+**Profile** — **deferred** (D-89). Undesigned, and the only place a privacy-policy link,
+credits or a version number could live — which makes it a shipping dependency.
 
 ## 6. Onboarding
 
@@ -145,8 +157,9 @@ dub, dies on screen 2 seconds later, flashes, and the counter takes the point.
 
 The planet card represents attributes with **small emoji or symbols used
 consistently across the whole app**. This implies a small icon lexicon, at least:
-photo gate, score gate, repeat daily, repeat weekly, streak. Same glyph, same
-meaning, everywhere — card, arc, form, log.
+photo gate, score gate, repeat daily, repeat weekly, streak, the score-history button,
+and the multiplier label. Same glyph, same meaning, everywhere — card, arc, form, log,
+calendar mark.
 
 This is a design-system element and it does not exist yet.
 

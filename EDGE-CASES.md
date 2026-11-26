@@ -1,28 +1,83 @@
-# Planetc — Edge Cases
+# Edge cases
 
-Every row has an ID. Each row is satisfied by a test or carries an explicit
-waiver. `check.sh` verifies coverage when the harness exists.
+Named hard cases, each with the expected behaviour and the decision that sets it.
+Status: `planned` · `tested` · `waived`. No test harness exists yet (D-23), so every
+row is `planned`.
 
-Status: `planned` · `tested` · `waived`.
+A row here is a **case the code must handle**. A row in `INVARIANTS.md` is a **truth
+no single screen can see**.
 
-| ID | Area | Case | Expected behaviour | Status | Test |
-|---|---|---|---|---|---|
-| EC-{{AREA}}-001 | {{AREA}} | {{CASE}} | {{BEHAVIOUR}} | planned | — |
+## Time — decided
 
-## Time / date
-- EC-TIME-001 — DST spring-forward gap.
-- EC-TIME-002 — DST fall-back repeat.
-- EC-TIME-003 — Month-end clamp.
-- EC-TIME-004 — Leap day.
-- EC-TIME-005 — Week start (Sunday vs Monday).
+| ID | Case | Expected | Source |
+|---|---|---|---|
+| EC-TIME-001 | A throw at 00:00:01 | Counts as the new day. Day = local calendar date, starts at midnight, no setting | D-50 |
+| EC-TIME-002 | A repeating planet hit today, app reopened tomorrow | Not dimmed. The dim is computed from `lastPayoutDay == today`, so nothing runs at midnight | D-49, D-58, D-86 |
+| EC-TIME-003 | Device timezone changes between two throws | The day key changes with it. `today` is always the device's current zone | D-9, D-50 |
+| EC-TIME-004 | Device clock set backwards to re-earn a day | **Undecided.** No server exists; every mitigation is a trade | open |
+| EC-TIME-005 | A streak broke overnight while the app was closed | Nothing is stored to update. The streak is recomputed on read, and the planet stays unflashed until touched | D-51, D-60, D-64 |
 
-## State
-- EC-STATE-001 — double submit.
-- EC-STATE-002 — undo after expiry.
-- EC-STATE-003 — edit while paused.
-- EC-STATE-004 — delete while referenced.
+## Time — policy not yet written
 
-## Persistence
-- EC-DATA-001 — save failure rollback.
-- EC-DATA-002 — import future version.
-- EC-DATA-003 — export → import round-trip.
+| ID | Case | Expected | Status |
+|---|---|---|---|
+| EC-TIME-010 | DST spring-forward: a 02:30 slot does not exist | Policy is the assistant's. RFC resolves 02:30→03:30; `Calendar` resolves 02:37→03:00 or 03:37 depending on matching policy | open |
+| EC-TIME-011 | DST fall-back: 01:30 happens twice | Unwritten | open |
+| EC-TIME-012 | A monthly plan on the 31st, in February | Unwritten; `BYMONTHDAY=31` skips the month rather than clamping | open |
+| EC-TIME-013 | 29 February on a yearly rule | Unwritten; yearly repeat is not in v1, so possibly moot | open |
+| EC-TIME-014 | Locale week start (Sunday vs Monday) | Unwritten; `Calendar.firstWeekday` is locale-derived and read-only in the UI | open |
+
+## Payout — decided
+
+| ID | Case | Expected | Source |
+|---|---|---|---|
+| EC-PAY-001 | Second throw at the same planet, same day | Pays 0. The throw is allowed and still logged | D-63, D-67 |
+| EC-PAY-002 | First throw at a streak planet | Pays 1× on day one of any streak | D-85 |
+| EC-PAY-003 | Streak reaches exactly 7 / 30 days | Steps to 2× / 3× on that day's throw | D-81 |
+| EC-PAY-004 | Streak breaks | Multiplier drops to 1×, not 1.5×; rebuilds through 1.5× at 2 days | D-83 |
+| EC-PAY-005 | Weekly planet | Pays flat 1, forever. No streak, no multiplier | D-82 |
+| EC-PAY-006 | Two hundred throws at the sun in a minute | Pays 200. The sun is never spent and never dims | D-73 |
+| EC-PAY-007 | A lifetime total after many 1.5s | Ends in `.0` or `.5`, never `.25`. Stored as integer half-points | D-59 |
+| EC-PAY-008 | Best case for planet-sourced points in one day | 25 planets × 3 = **75**, and only if all are 30-day streaks | D-76, D-81 |
+| EC-PAY-009 | Streak toggle switched on today for a planet hit yesterday | No streak yet. Streak counts consecutive days with a first throw | derived |
+
+## Planets — decided
+
+| ID | Case | Expected | Source |
+|---|---|---|---|
+| EC-PLAN-001 | One-shot planet receives its dub | Grey → shrink 2 s → gone → flash → counter. Card leaves Plans | D-33, D-34, D-35 |
+| EC-PLAN-002 | Repeating planet receives its dub | Plays the sun's hit animation, then dims until tomorrow. Nothing accumulates | D-49 |
+| EC-PLAN-003 | 26th planet attempted | `new plan` refuses and asks the user to free one. The only refusal in the app | D-76, D-79 |
+| EC-PLAN-004 | Planet deleted after receiving dubs | Card and planet go; log rows stay, with the planet's name as it was | D-71 |
+| EC-PLAN-005 | A repeating planet's repeat switched to off | Becomes one-shot: the next dub completes it. Past dubs unchanged | D-72, derived |
+| EC-PLAN-006 | A planet retitled | Past dubs keep the old title. History is frozen | D-72 |
+| EC-PLAN-007 | An undated planet exists | Sorts above every dated one in Plans | D-65 |
+| EC-PLAN-008 | A plan scheduled Tuesday is hit on Sunday | Allowed. The calendar mark sits on Tuesday and states that it was hit on Sunday | D-70, D-78 |
+
+## Throwing — decided
+
+| ID | Case | Expected | Source |
+|---|---|---|---|
+| EC-THROW-001 | Gate abandoned at the camera | The whole throw is cancelled: no dub, no photo, no score, no point, no log row | D-66 |
+| EC-THROW-002 | Gate abandoned at the keypad, after the photo | Same. The photo is discarded with the throw | D-57, D-66 |
+| EC-THROW-003 | Throw at a planet already spent today | Allowed, selectable in the arc (dimmed), pays 0, still logged | D-86, D-67 |
+| EC-THROW-004 | Throw at the sun without holding | Pays 1. The arc never appears | D-73 |
+| EC-THROW-005 | Score keypad submitted empty | Impossible. 1–999, and zero is not offered | D-62 |
+| EC-THROW-006 | Camera gate with the device camera denied | Unhandled. Camera permission state has no designed screen | open |
+
+## Data
+
+| ID | Case | Expected | Source |
+|---|---|---|---|
+| EC-DATA-001 | Device has no iCloud account | Undesigned. `CKAccountStatus.noAccount` must be handled; a hang is a 2.1 rejection | open |
+| EC-DATA-002 | Reinstall: onboarding replays over restored data | Happens today, and the script's counts are wrong. Recommendation: sync the flag | D-92, open |
+| EC-DATA-003 | Two devices, one offline, both throw | Originals are iCloud records; last writer wins is **unverified** | open |
+| EC-DATA-004 | A log row whose planet was deleted | Renders the snapshotted name. No dangling reference | D-71 |
+
+## Log
+
+| ID | Case | Expected | Source |
+|---|---|---|---|
+| EC-LOG-001 | A day with 200 sun throws | One collapsed row, expandable to 200 individual rows with times | D-80, D-84 |
+| EC-LOG-002 | A dub carrying both a photo and a score | One row, both attachments reachable | D-53, D-54 |
+| EC-LOG-003 | A photo that should be deleted | No path exists yet. Required for submission | D-52, open |

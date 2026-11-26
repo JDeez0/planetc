@@ -91,7 +91,7 @@ them.
 | 2.3 | **Project scaffold** — committed `.xcodeproj` vs XcodeGen vs Tuist | Determines merge pain and reproducibility | assistant | **unverified** — research did not cover it |
 | 2.4 | **Swift version + concurrency mode** (Swift 6.2, default main-actor isolation) | Touches every file; retrofit is a refactor | assistant | recommend latest stable; not locked |
 | 2.5 | **Bundle id, iCloud container id, team** | Needed by entitlements and CI | founder (one line) | open |
-| 2.6 | **`AGENTS.md` rewritten for Swift** — build/test/screenshot commands, no npm | The agent contract still assumes a web project | assistant | pending |
+| 2.6 | **`AGENTS.md` build/test/screenshot commands** | Rewritten for SwiftUI twice (D-20, D-39, D-43 landed). The command block is the only part left, and it cannot be written until a scaffold exists, which D-23 forbids | assistant | blocked by D-23 |
 | 2.7 | **Repo skeleton** — where sources, tests, snapshots, design-notes live | Every later path refers to it | assistant | pending |
 
 ## 3. Needed before the first rendered screen
@@ -136,26 +136,28 @@ them.
 | 5.8 | What happens with **no iCloud account** | Data is device-only and dies with the app. A product risk, not a bug | founder |
 | 5.9 | Crash visibility | No third-party analytics (D-11…D-17); Xcode Organizer and MetricKit are free | assistant |
 
-## 6. Open product questions — founder's, not mine
+## 6. Still the founder's — after 26 Nov
 
-Listed only so the plan is honest about what is not yet known. Not to be asked
-about; they will arrive with the description.
+Nine items became thirteen; eleven are now answered. What is genuinely left:
 
-- Recurrence semantics (D-18: decided in principle, unspecified) — and with it,
-  what a repeating planet does at a day boundary.
-- The logs: where they appear, what they show, how they are grouped.
-- The Profile tab.
-- The five icons, as drawn objects.
-- The gates in use: validation, what a recorded score looks like afterwards.
-- What the Shop unlocks by threshold (D-36: points are a score, never spent).
-- The hold window for the throw (a duration).
-- The System tab with many planets: how orbits arrange.
-- Whether a repeating planet can be deleted manually.
+| Question | Why it is the founder's |
+|---|---|
+| **How a broken streak looks** (D-51, D-64) | The only consequence of a miss, and it is a visual |
+| **The five colourway icons, as drawn objects** | Founder draws them |
+| **The cap refusal sentence** (D-79) | The only refusal in the app, and the only place a limit is ever stated |
+| **All copy** (`COPY.md`, pending) | Every word on screen |
+| **Whether the onboarding flag syncs** (D-92) | A reinstall currently replays onboarding over restored data |
+
+Closed since this list was first written: recurrence (D-50, D-82) · the logs
+(D-53, D-68, D-80, D-84) · Profile (D-89, deferred) · gate validation (D-52, D-56) ·
+what the Shop unlocks (D-68, nothing) · orbits with many planets (D-76, capped at 25) ·
+deleting a repeating planet (D-71) · what a repeated planet does at a day boundary
+(D-49).
 
 ## 7. Risks this register does not fix
 
-- **`PLAN.md` is stale** — it still describes a browser app and four lenses. It
-  will be rewritten from `DESCRIPTION.md` once the description settles.
+- ~~`PLAN.md` is stale~~ — rewritten from `DESCRIPTION.md` and closed on 26 Nov. The
+  old browser version is only in git history.
 - **Scaffold choice is unverified.** No source in the research covered
   `.xcodeproj` vs XcodeGen vs Tuist in 2026. This must be checked, not assumed.
 - **Conflict resolution policy is unverified.** The CloudKit technote (TN3163)
@@ -230,6 +232,35 @@ costs to discover late. **Tier A items change behaviour; the rest change work.**
 ### E. Still nobody's job
 
 Content inventory (`COPY.md`) · state matrix · device matrix (15 / 15 Pro Max / 16e) · the five colourway colours and the burst particles as an asset · orbit maths at N planets · Shop thresholds · string catalogue even though v1 is English · name clearance · what the sun's counter shows after a reinstall.
+
+### G. What the decisions closed (added 26 Nov)
+
+Every Tier A item is now decided; the register below is kept because the reasoning is
+the record, not because the questions are open.
+
+| Was | Closed by |
+|---|---|
+| A1 "daily"/"weekly" undefined | D-50 (midnight, local date) · D-82 (weekly has no streak) |
+| A2 day boundary | **D-50** — midnight, no setting |
+| A4 a missed repeating planet | **D-51** — nothing, unless `streak` is on |
+| A6 clock manipulation | still open; position is the assistant's |
+| A7 timezone travel | position: device zone at throw time — **D-9, D-50**; edge case accepted |
+| B1 mis-throw irreversible | **D-46** — deferred on purpose, not a gap |
+| B2 what spawns tomorrow | **D-45** — nothing; repeating planets survive |
+| B3 editing a plan | **D-72** — editable, history frozen |
+| B4 deleting a planet | **D-71** — log kept, name snapshotted |
+| B5 camera gate | **D-52** — any photo, kept, seen in the log (D-53) |
+| B6 score gate | **D-56, D-62** — cannot fail, 1–999 |
+| B7 gate photos | D-52, D-53; deletion path still missing |
+| B8 two throws, one planet | **D-63, D-67** — allowed, second pays 0 |
+| C1 Dynamic Type | **D-48** — capped, not supported |
+| C2 Reduce Motion | **D-48** — honoured for continuous motion |
+| C3 haptics | **D-47** — in scope, work at device testing |
+| C4 sound | **D-47** |
+| C5 light appearance, C6 orientation, C7 other toggles | assistant, one line each, at build |
+| D1–D11 submission gates | recorded in `research/SHIPPING.md`; D11 (no iCloud) still undesigned |
+| E content inventory | **`COPY.md`** now holds all 33 onboarding and navigation strings |
+| E state matrix, device matrix | still owed, at screen design time |
 
 ### F. What this pass closed
 

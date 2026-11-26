@@ -1,48 +1,59 @@
 # Planetc
 
-{{ONE_PARAGRAPH: what it is, who it is for, what the loop is.}}
+A gamified personal-wins tracker for iPhone. You set plans, you **take dubs** with
+two swipes, and you **throw** them at planets that orbit a sun. Things that happen
+once complete and vanish; things that repeat stay and dim for the rest of the day.
+A lifetime score, a log of everything you threw, and no accounts — the data is
+yours, in your own iCloud.
 
-**Status:** planning — no code. Target: iPhone, SwiftUI, iOS 26 minimum,
-iPhone 15 floor, no accounts, no monetisation, no social, no notifications.
+**Status:** planning. Documents only, no code — that is a decision (D-23), not an
+unfinished job. 93 decisions, the product model closed, zero screens designed.
 
-**Playbook:** `~/projects/playbook` — `STANDARD`, `METHOD`, `DESIGN`,
-`ENGINEERING`, `TASTE`, `LESSONS`, `CHECKLISTS`.
+**Target:** iPhone 15 and later · SwiftUI · iOS 26 minimum · no accounts · no
+monetisation · no social · no notifications.
+
+**Repo:** `github.com/JDeez0/planetc` · **Playbook:** `~/projects/playbook`
 
 ## Start here
 
-1. `DECISIONS.md` — the only place a decision counts. Current-truth table first.
-2. `PROCESS.md` — how work is done: gates, order, artifacts.
-3. `AGENTS.md` — working rules, authority, proof ladder.
-4. `PLAN.md` — the product description (a proposal until the founder speaks).
-5. `research/` — what the evidence says, with sources.
-6. `STANDARD.md` (playbook) — what "good" means.
-7. `PROGRESS.md` — current phase, next, blockers.
-8. `EDGE-CASES.md` / `INVARIANTS.md` — named hard cases and testable truths.
-9. `TECH-DECISIONS.md` — **void**; kept as a record of what was abandoned.
-
-There is no build to run. This repository is currently **documents only**
-(D-23): planning happens before code.
+| Order | File | Why |
+|---|---|---|
+| 1 | `PROGRESS.md` | Where we are, what is next, what is deliberately open |
+| 2 | `DECISIONS.md` | The only place a decision counts — **Current truth table first**, then read forward from D-45 |
+| 3 | `PLAN.md` | The derived product model: objects, rules, loop, surfaces, undesigned list |
+| 4 | `DESCRIPTION.md` | The founder's description, verbatim. The source everything derives from |
+| 5 | `PROCESS.md` | How work is done: gates, artifact set (§2c), the perfectionism rule |
+| 6 | `AGENTS.md` | Rules for assistant sessions; D-39 specificity rule; visual handoff (§2b) |
+| 7 | `PLANNING.md` | The register: the three real dangers, and the gap register (pass 2) |
+| 8 | `research/` | Six files of evidence, with sources |
+| 9 | `INVARIANTS.md` / `EDGE-CASES.md` | Testable truths and named hard cases |
+| 10 | `COPY.md` | Every user-facing string, once the copy pass transcribes it |
 
 ## Canonical documents
 
-| File | Role | Precedence |
+| File | Role | Wins on |
 |---|---|---|
-| `PLAN.md` | Product, IA, data model, phases | Wins on product |
-| `DECISIONS.md` | Append-only product decisions | Newer supersedes older |
-| `TECH-DECISIONS.md` | Append-only technical decisions | Newer supersedes older |
-| `AGENTS.md` | Rules for assistant sessions | Process authority |
-| `EDGE-CASES.md` | Expected behaviour | Behaviour detail |
-| `QUESTIONS.md` | Question backlog | Open work |
-| `USER-FACING.md` | Ledger of visible elements | Principle, not scope |
-| `COPY.md` | Every user-facing string | Wording truth |
-| `INVARIANTS.md` | Cross-cutting truths and their tests | Test coverage |
-| `SURFACES.md` | Surface → action contract | Reachability |
-| `GATES.md` | Phase gates and proofs | Done definition |
-| `CRITICAL-REVIEW.md` | Risks and replan triggers | Audit |
+| `DECISIONS.md` | Append-only product decisions | A specific rule; newest supersedes |
+| `PLAN.md` | The derived model | Anything structural |
+| `DESCRIPTION.md` | The founder's words | Nothing — it is source, never edited |
+| `PROCESS.md` | How work is done | Method |
+| `AGENTS.md` | Session rules | Behaviour |
 | `PROGRESS.md` | Living status | Current state |
-| `SESSIONS.md` + `sessions/` | Conversation records | History |
-| `V2-IDEAS.md` | Parking lot | Not current scope |
-| `design/tokens.json` | The only home for visual values | Generated into app + board |
+| `COPY.md` | Wording | Every string |
+| `INVARIANTS.md` | Cross-cutting truths | Test coverage |
+| `EDGE-CASES.md` | Named hard cases | Behaviour detail |
+| `PLANNING.md` | Risks and gaps | What is unverified |
+| `research/*.md` | Evidence | What the sources say |
+| `TECH-DECISIONS.md` | **Void** — a web stack that was deleted (D-22) | Nothing. Archaeology |
+| `THIRDPARTY.md` | Asset and licence ledger | Licensing |
+| `SESSIONS.md` | One row per working session | History |
 
-If two documents disagree: `PLAN.md` wins for product, the newest decision wins
-for a specific rule, and this file is corrected in the same change.
+If two documents disagree: `DECISIONS.md` wins for a rule, `PLAN.md` wins for
+structure, and the loser is corrected in the same change.
+
+## The one thing to understand before touching anything
+
+There is no code, and there must not be any yet. Every visual decision is currently
+pending, and building a screen now would produce an artifact that argues for
+itself — which has already happened twice in this project and been reverted twice
+(D-22, D-23).

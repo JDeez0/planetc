@@ -1,18 +1,18 @@
 # Sessions
 
-Append-only index. One file per session under `sessions/`. Records are immutable
-after close; corrections go under an `## Amendments` heading.
+Append-only. One row per working session. The **Outcome** column says what changed
+in the repo; the decision range is the durable record.
 
-| Date | Topic | Record | Outcome |
+| Date | Topic | Decisions | Outcome |
 |---|---|---|---|
-<!-- Add one row per session. The Record cell is a markdown link, e.g.
-| 2026-01-02 | demo | [demo](sessions/2026-01-02-demo.md) | open | -->
-
-The Record cell must be a markdown link; `check.sh` reads it to verify every file
-is indexed.
+| 2026-11-23 | Bootstrap, then undo | D-1…D-6 | Web scaffold built, then deleted; all technical decisions voided |
+| 2026-11-25 | Stack, description, feedback protocol | D-7…D-44 | SwiftUI / iOS 26 / Codemagic chosen; founder's 9-screen description recorded; economy, targeting, lifecycle; feedback protocol fixed |
+| 2026-11-26 | Gap hunting, then the model | D-45…D-93 | Two planet classes; day boundary; payout once per day; the 1×/1.5×/2×/3× ladder; gates as ritual; calendar as plans-with-marks; the 25 cap; logs; edition and deletion rules. Model closed |
+| 2026-11-26 | Design phase method | — | `PROCESS.md` §2c: five artifacts, statuses, elicitation protocol. `research/TIME.md`, `HAPTICS.md`, `SHIPPING.md` |
+| 2026-11-26 | Housekeeping | — | Repo published private; `PROGRESS.md`, `README.md`, `COPY.md`, `EDGE-CASES.md`, `INVARIANTS.md`, `THIRDPARTY.md`, `SESSIONS.md` brought in line with 93 decisions |
 
 ## Rule
-- One file per session: `sessions/YYYY-MM-DD-topic.md`.
-- Distilled, not verbatim.
-- Link decisions and files touched.
-- Update `PROGRESS.md` and this table in the same session.
+
+- Add one row per session, in the same commit as the change it describes.
+- The decision range is the record. Do not restate decisions here.
+- `PROGRESS.md` is updated in the same session.
