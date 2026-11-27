@@ -6,9 +6,9 @@ once complete and vanish; things that repeat stay and dim for the rest of the da
 A lifetime score, a log of everything you threw, and no accounts — the data is
 yours, in your own iCloud.
 
-**Status:** planning. Documents only, no code — that is a decision (D-23), not an
-unfinished job. 103 decisions — the product rules plus the four method entries D-100…D-103
-— the loop decided, the language not: zero screens, no tokens, no values.
+**Status:** planning. No product code — that is a decision (D-104, which narrows D-23), not
+an unfinished job. 108 decisions — the product rules plus the eight method entries
+D-100…D-108. The loop is decided; the language is not: zero screens, one locked token.
 
 **Target:** iPhone 15 and later · SwiftUI · iOS 26 minimum · no accounts · no
 monetisation · no social · no notifications.
@@ -23,7 +23,10 @@ monetisation · no social · no notifications.
 | 2 | `DECISIONS.md` | The only place a decision counts — **Current truth table first**, then read forward from D-45. Entry bodies are append-only, so a superseded entry still reads as live: trust the truth table and the Index markers, not an old entry's own status line |
 | 3 | `PLAN.md` | The derived product model: objects, rules, loop, surfaces, undesigned list |
 | 4 | `DESCRIPTION.md` | The founder's description, verbatim. The source everything derives from |
-| 5 | `PROCESS.md` | How work is done: gates, artifact set (§2c), the perfectionism rule, and the design-phase plan (§2d: WP-0…WP-11, the readiness bar, the D-23/D-40 deadlock) |
+| 5 | `PROCESS.md` | How work is done: gates, the seven artifacts (§2c), the perfectionism rule, the readiness bar (§2d) |
+| 5b | `WORKPLAN.md` | **The plan**: seventeen sessions S0…S16, five zoom levels, six instruments, every rule hole and micro-detail assigned |
+| 5c | `USER-FACING.md` | The element ledger: 172 elements and behaviours, each with its states and its session |
+| 5d | `QUESTIONS.md` | One register for every open question, with an owner and a session |
 | 6 | `AGENTS.md` | Rules for assistant sessions; D-39 specificity rule; visual handoff (§2b) |
 | 7 | `PLANNING.md` | The register: the three real dangers, and the gap register (pass 2) |
 | 8 | `research/` | Six files of evidence, with sources |
@@ -41,6 +44,10 @@ monetisation · no social · no notifications.
 | `PROCESS.md` | How work is done | Method |
 | `AGENTS.md` | Session rules | Behaviour |
 | `PROGRESS.md` | Living status | Current state |
+| `WORKPLAN.md` | The design-phase plan | What happens in which session |
+| `USER-FACING.md` | Element ledger | What is unspecified, element by element |
+| `QUESTIONS.md` | Open questions | What is unanswered, and who owes it |
+| `PROCESS-REVIEW.md` | Why the method changed | Method archaeology |
 | `INVENTORY.md` | Artifact 1: surface × state coverage | What is unspecified |
 | `COPY.md` | Wording | Every string |
 | `INVARIANTS.md` | Cross-cutting truths | Test coverage |
@@ -56,7 +63,7 @@ structure, and the loser is corrected in the same change.
 
 ## The one thing to understand before touching anything
 
-There is no code, and there must not be any yet. Every visual decision is currently
-pending, and building a screen now would produce an artifact that argues for
-itself — which has already happened twice in this project and been reverted twice
-(D-22, D-23).
+There is no product code, and there must not be any yet — with two named exceptions
+(D-104): a throwaway spike, deleted on a stated day, and one reference screen (the System)
+built to be judged provisionally. Building a screen unprompted produces an artifact that
+argues for itself, which has already happened twice here and been reverted twice (D-22, D-23).

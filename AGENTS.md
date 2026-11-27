@@ -54,8 +54,11 @@ is true in this repo*.
 
 ## 2. Phase rule — the most important one
 
-**D-23 is in force: no scaffold, tokens, components, prototypes, or "just to try
-it" code while the product is still being planned.**
+**D-104 narrows D-23: no product surface exists before its box wireframe, its ledger rows
+and its strings — with two exceptions.** One throwaway **spike** may be built to answer one
+question (one render run, a stated deletion day, deleted afterwards, never imported by the
+app), and **one reference screen**, the System, may be built as real code and judged
+provisionally, capped at three passes. Everything else is specified before it is built.
 
 A premature artifact is worse than no artifact, because it starts arguing for
 itself. Twice in this project something was built before it was decided and had
@@ -96,9 +99,14 @@ per run** — never one screenshot per exchange.
 
 **D-41 — three passes per screen.** Build → screenshot → react → refine, at most
 three times. Then accept or escalate as a named problem. No fourth pass without a
-new decision unless the founder says otherwise. A pass is not "done" until it
-builds, matches its baseline, uses only token values, and the founder can point at
-the reference it matches.
+new decision unless the founder says otherwise.
+
+**A pass's definition of done differs by phase** (D-105). In the build phase a pass is not
+done until it builds, matches its baseline, uses only token values, and the founder can
+point at the reference it matches. In the planning phase the bar is read, not built: the
+wireframe exists, every element is numbered and in the ledger, the strings are `chosen`, and
+the content extremes were checked. A planning artifact can therefore be finished — which the
+old wording made impossible.
 
 **D-42 — roles.** The founder judges; you produce. Do not ask them to learn design
 vocabulary or describe layouts. When they say "this feels wrong", your job is not

@@ -59,74 +59,60 @@ as plans-with-marks · logs · the 25-planet cap · edition rules · deletion ru
 
 ## Next
 
-**The live method is `PROCESS.md` §2d** — twelve work packages, WP-0…WP-11,
-in order, with owners and exit criteria (D-100). Twelve to thirteen sessions.
+**The plan is `WORKPLAN.md`** (D-106): seventeen sessions, S0…S16. S0 is done — the ledger,
+the register, the scripts and the corrected counts exist. **S1 is next: type, colour, the
+near-blacks and the dim treatment**, decided on boards read in Firefox, with one render to
+confirm what a browser cannot.
 
-The order changed on 27 Nov: the **System surface comes before the gate panels**,
-because D-99's stalled dub sits at a position that only the System composition can
-define.
+| | Session | What it settles | Founder time |
+|---|---|---|---|
+| S1 | Type and colour | family, scale, numerals, base, five colourways, the dim token | ~25 min |
+| S2 | Chrome, spacing, motion | bar height, top air, sheet geometry, hit targets, durations | ~15 min |
+| S3 | System composition | six readings — sun, orbits, sky, counter, at five N values; D-88 decided | ~20 min |
+| S4 | Arc, dub, stall, flight | radius, segments, hold window, stall point, impact; one render | ~20 min |
+| S5 | The two gates | camera and keypad; the `0` key, camera-denied, backspace | ~20 min |
+| S6 | The planet card | the six-things split, at rest versus on tap | ~25 min |
+| S7 | Plans | list, ordering, `new plan`, the cap refusal in place | ~15 min |
+| S8 | Form | field order, colour control, the cleared date, save | ~25 min |
+| S9 | Calendar | month grid, week start, hit marks, the day view | ~20 min |
+| S10 | Shop and log | one row shape for four content cases, sun row, photo deletion | ~20 min |
+| S11 | Score history | the sheet and its empty case | ~10 min |
+| S12 | Onboarding | nine beats; whether the demonstration planet carries both gates | ~25 min |
+| S13 | Launch and cross-cutting | sync states, no iCloud, orientation, type cap, forced dark | ~15 min |
+| S14 | Lexicon | seven attribute glyphs, five tab glyphs, the shooting star | ~15 min |
+| S15 | Copy sweep | the founder's words across every slot | writing time |
+| S16 | Matrix and audit | content extremes, third passes, the readiness bar | none |
 
-| | Package | First action |
-|---|---|---|
-| 0 | WP-0 Method scaffolding | **Started:** `INVENTORY.md` holds artifact 1 (83 rows, 10 states no decision answers). Still owed: the state-matrix template and the device matrix |
-| 1 | WP-1 Inventory | One line per surface per state, including no-iCloud, at-cap, first-launch, camera-denied, reinstall-over-restored-data |
-| 2 | WP-2 Flows | Draw cold launch → onboarding → one dub (all three gate branches) → make a plan → review → delete → reinstall |
-| 3 | WP-3 System | Box wireframe at N = 0, 1, 6, 12, 25; arc radius, viewport and the stall point as numbers; the orbit curve as a formula; the sky's density and whether it moves; D-88's burst-or-wobble decided |
-| 4 | WP-4 Gates | Camera and keypad wireframes against WP-3's stall position, plus the transition between them |
-| 5 | WP-5 Card + Plans | Decide what the card shows **at rest** versus **on tap** — it cannot show six things (D-54, D-58, D-60, D-77, D-85) |
-| 6 | WP-6 Form + Calendar | Field order; a scheduled slot and a hit mark coexisting at the same hour; `new plan` at the cap |
-| 7 | WP-7 Shop, log, score history, empty states | One row shape for photo, score, both, neither, deleted planet, sun day-row; the two deletions and their strings |
-| 8 | WP-8 Tokens | Typeface shortlist with licences; the dim token in its three contexts; the icon lexicon |
-| 9 | WP-9 State matrix + audit | States × content extremes (longest title, 0 planets, 25) |
-| 10 | WP-10 Copy sweep (founder) | One voice across the strings each package already drafted (D-102), plus the four that belong to no surface |
-| 11 | WP-11 Readiness review | Check the seven-item bar in `PROCESS.md` §2d row by row |
+### What each session produces
 
-### Two tracks run through those packages
+A **board** — a throwaway page served at `http://localhost:8765`, many numbered variants,
+deleted when the question is answered — a **wireframe** with numbered values, or one
+**SwiftUI render** where a browser cannot tell the truth (motion, exact type, feel). What
+survives is a value in `design/tokens.md`, a row locked in `USER-FACING.md`, and a line in
+`SESSIONS.md`.
 
-**Strings** are elicited per package, as a forced choice of two (D-102). `COPY.md` now
-enumerates **28 slots covering 31 strings** — 14 tier-A slots holding 17 strings, 8 tier B,
-6 tier C — and only
-**two** of the tier-A slots are blocked on the founder today (the cap refusal, and the one word a
-spent planet carries). The rest need a box to sit in, so they arrive with their
-package.
+### Strings
 
-**The 17 undesigned items are not one list.** `PLAN.md` §8 classifies them: nine
-layout, two state, three value, two rule, one deferred. Only three of the seventeen
-need a render to settle — which means this track is **not** blocked by the question
-below.
+`COPY.md` holds **29 empty slots** (14 tier-A rows carrying 17 strings, 8 tier B, 6 tier C,
+plus the sync slot split out on 27 Nov). **The founder writes every string** (D-107); the
+assistant states only what each slot must communicate, and only when its box exists — except
+the fixed-length labels, whose length is the layout constraint. Nothing is blocked on copy
+today: the first string that needs words arrives with S6's card.
 
-### Blocking, and the founder's to decide
+### What is no longer blocking
 
-**D-23 forbids scaffolds; D-40/D-41/D-43 need a rendered screen to judge.** Under
-D-23 as written, no visual decision in WP-3…WP-9 can be judged. Three exits are in
-`PROCESS.md` §2d; **A is recommended** — a throwaway specimen scaffold (type
-specimen, colour chips, spacing and radius cards, the dim token three ways), no
-app surfaces, deleted after the picks. **Nothing else blocks.**
+The D-23/D-40 deadlock is closed by **D-104**: a throwaway spike settles the values, and the
+System may be built once as real code to be judged provisionally. The specimen scaffold the
+old plan debated is S1–S2's board plus one render.
 
 ## Open questions, by owner
 
-**The founder's** — the copy, in full. Specifically the two that are load-bearing:
-the **cap refusal sentence** (the only refusal in the app, D-79) and the wording
-that must stay **kind-neutral** because D-74 forbids calling a planet a task or a
-goal. Also: how a broken streak looks (D-51), the five icons as drawn objects, and
-**whether the onboarding demonstration planet carries both gates** — D-96 opens a gate
-only when the planet has one *and* still owes a payment, so the script's
-"gated-looking throw" teaches either the three-swipe or the two-swipe path depending
-on two fields nobody has set (D-101).
+**One register: `QUESTIONS.md`** — 26 rows, each with an owner and the session that cannot
+proceed without it. `scripts/status.sh` prints the live counts and the next open session.
 
-**The assistant's, to decide when they bite** — the DST skipped-hour policy (and its
-repeated-hour twin), the clock-tamper position, the orbit layout for N ≤ 25, the
-hold-window duration, and every motion value except the 2-second death. The five
-uncertainty classes are listed as readiness-bar item 5 in `PROCESS.md` §2d.
-
-**Resolved, do not re-open:** timezone travel is the device's zone at throw time
-(D-9, D-50; `PLANNING.md` §G, A7) — the date-line anomaly is accepted. Month-end and
-leap-day rules are moot: `repeat` is `off / daily / weekly` only (D-82), so no
-`BYMONTHDAY` case exists.
-
-**No inferences left in the loop.** The last one — where in the sequence a gate
-opens — was confirmed by D-95: `swipe · hold · aim · swipe · gate · swipe`. Nothing
-in §3 of `PLAN.md` is marked *(inferred)*.
+The founder's are the two load-bearing strings (the cap refusal, Q-01; the one word a spent
+planet carries, Q-02), the broken streak (Q-04), and the onboarding demonstration planet's
+gates (Q-03) — none of them needed before S6.
 
 ## Known consequences and deliberate oddities
 

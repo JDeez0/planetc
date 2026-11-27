@@ -115,8 +115,13 @@ may be built on them.
 99. 2026-11-26 — The dub stops part-way on the second swipe and resumes from there
 100. 2026-11-27 — Design structure runs in a fixed surface order, the System first
 101. 2026-11-27 — Onboarding runs on the System composition, without chrome
-102. 2026-11-27 — Copy is elicited inside each structure package, in three tiers
+102. 2026-11-27 — Copy is elicited inside each structure package, in three tiers *(superseded by D-107)*
 103. 2026-11-27 — The founder writes the copy and takes the design decisions
+104. 2026-11-27 — D-23 is narrowed: no surface before its wireframe, one built reference screen
+105. 2026-11-27 — Seven artifacts, and each one's definition of done
+106. 2026-11-27 — The order: language first, frozen on one rendered screen
+107. 2026-11-27 — Copy splits by length-determinacy, and the founder writes every word *(supersedes D-102)*
+108. 2026-11-27 — One questions register, and the canon checks itself
 
 ## Current truth (read first)
 
@@ -137,7 +142,10 @@ may be built on them.
 | Stack | D-20 — **decided**: SwiftUI |
 | Deployment floor | D-21 — **decided**: iOS 26 |
 | Scaffold | D-22 — **deleted** |
-| Artifacts during planning | D-23 — **none** |
+| Artifacts during planning | D-104 — **decided**: no surface before its wireframe; one built reference screen (the System); throwaway spikes allowed and deleted (narrows D-23) |
+| Artifact set and `done` | D-105 — **decided**: seven artifacts, each checked by reading |
+| Design order | D-106 — **decided**: language first, frozen on one rendered screen; D-100's surface order nested inside it |
+| Open questions | D-108 — **decided**: one register, and the counts are scripted |
 | Economy | D-63, D-67, D-77, D-81, D-85 — **decided**: one payout per planet per day; the 1×/1.5×/2×/3× ladder; the sun pays every throw |
 | Planet lifecycle | D-34 — **decided**: grey → shrink over **2 s** → flash → gone (supersedes the 20 s in D-26) |
 | Time & targeting | D-27 — **decided**: free-form throws, swipe-time calendar, plans as slots |
@@ -212,7 +220,7 @@ may be built on them.
 | Where the dub stops | D-99 — **decided**: part-way, and resumes |
 | Design order | D-100 — **decided**: System before the gates; inventory and flows first |
 | Onboarding's surface | D-101 — **decided**: the System composition, without chrome |
-| Copy method | D-102 — **decided**: per package, three tiers; the words are the founder's (D-103) |
+| Copy method | D-107 — **decided**: split by length-determinacy; the founder writes every word, the assistant states the minimum each slot must say (supersedes D-102) |
 | Design authority | D-103 — **decided**: the founder takes the design decisions and writes the copy; D-42 and D-39 stand |
 | Streak count | D-60 — **decided**: a number on the card; a flash on the planet |
 | Plans order | D-61 — **decided**: next due time |
@@ -2396,3 +2404,126 @@ slots, the token structure — and records each decision when it is made.
   simply not the default, and nothing is settled without the founder's word.
 
 **Status:** decided by founder.
+
+## 2026-11-27 — D-23 is narrowed: no surface before its wireframe, one built reference screen
+
+**Decision.** No product surface exists before its box wireframe, its element-ledger rows
+and its strings. One exception: the **System** surface may be built as real code and judged
+provisionally, capped at three passes (D-41), and is not settled until the founder says so.
+Throwaway **spikes** are permitted — one question, one render run, a stated deletion day,
+one note surviving — and are deleted, never imported by the app.
+
+**Why.** D-23's purpose is that no artifact argues for itself. A total ban also removed the
+only way a visual decision can be judged (D-40, D-41, D-43, D-44): it produced a plan where
+fourteen sessions of visual work could produce nothing the founder could look at. Of the
+three exits written into `PROCESS.md` §2d, A (throwaway specimen) and B (one provisional
+built screen) answer different questions at different scopes, so neither alone was right.
+The playbook has carried a throwaway tier since the beginning (±2 days, decisions for rules
+only), and Extreme Programming named the spike in 1999.
+
+**Alternatives.** Keep D-23 as written (no artifact exists, no judgement happens — this is
+where the project stalled). Lift D-23 wholesale (the D-22 failure: a built screen becomes the
+decision). Design blind and judge at the end (every visual decision made twice).
+
+**Consequences.**
+- `PROCESS.md` §2c gains a seventh artifact: the Spike.
+- One built screen exists before the build phase: the System reference screen.
+- Everything else is still specified before it is built.
+- Supersedes the "no artifact, ever" reading of D-23. D-22 stands.
+
+**Status:** decided by founder (adoption delegated, 27 Nov).
+
+## 2026-11-27 — Seven artifacts, and each one's definition of done
+
+**Decision.** The design phase produces seven artifacts, each with a `done` that is checked
+by reading, never by building:
+
+| # | Artifact | Home | `done` |
+|---|---|---|---|
+| 0 | Element ledger | `USER-FACING.md` | every visible element listed and marked L/P/O/X |
+| 1 | Screen & state inventory | `INVENTORY.md` | row has a wireframe, its strings, and an owner for every gap |
+| 1b | Flows | `FLOWS.md` | every path drawn, no dangling arrow |
+| 2 | Box wireframe + values sheet | per session | every element numbered, every value a number |
+| 3 | Content inventory | `COPY.md` | every slot `chosen`, no two strings share a meaning |
+| 4 | State matrix | `INVENTORY.md` | content extremes checked per surface |
+| 5 | Token table | `design/tokens.md` | every value typed and `L` with a source |
+| 6 | Spike | `samples/`, gitignored | one question answered, deleted on its stated day |
+
+**Why.** The old bar was imported from the build phase ("builds, matches its baseline, uses
+only token values"), which D-23 forbade — so no artifact could reach `done` and every status
+was permanently `todo`. A phase needs a definition it can actually satisfy.
+
+**Consequences.** `AGENTS.md` §2b's pass rule is re-scoped to the build phase. The
+completeness bar in `PROCESS.md` §2c is unchanged and now checkable.
+
+**Status:** decided by founder (adoption delegated, 27 Nov).
+
+## 2026-11-27 — The order: language first, frozen on one rendered screen
+
+**Decision.** Sessions run S0…S16 (`WORKPLAN.md`). Type, colour, space, radius, motion and
+the chrome pack are decided **first**, on boards and one render, and are frozen before the
+second surface exists. After that, no later session may introduce a new value — it may only
+copy one from `design/tokens.md`. D-100's surface order is unchanged and is nested inside
+this one: System first, then the gates, the card, Plans, the form, the Calendar, the Shop.
+
+**Why.** The playbook's costliest measured failure is chrome decided after six surfaces
+existed. The playbook's own freeze order says tokens before surfaces; `PROCESS.md` §2c said
+the opposite; the token literature (DTCG 2025.10) is unanimous that the palette and the
+semantic layer are fixed before components. All three agree once the question is stated
+properly: tokens are chosen *against one rendered screen*, not before it and not after the
+seventh.
+
+**Alternatives.** Tokens last (as WP-8 had it — seven surfaces redrawn). Tokens first in the
+abstract, without a render (values chosen by prose, re-chosen later).
+
+**Consequences.** `PROCESS.md` §2d becomes a pointer to `WORKPLAN.md`. The eleven packages
+survive as content inside the sessions, not as the order.
+
+**Status:** decided by founder (adoption delegated, 27 Nov).
+
+## 2026-11-27 — Copy splits by length-determinacy, and the founder writes every word
+
+**Decision.** Copy has two classes, split by whether its length is knowable before the
+layout exists:
+
+- **Fixed-length labels** — tab names, gate verbs, save/cancel, calendar headers — are
+  settled before the box that holds them, because their length *is* a layout constraint.
+- **Sentences judged in place** — the cap refusal, the delete confirmation, the broken
+  streak, every empty state — are settled with the box on screen, in the session that draws
+  it.
+
+The founder writes every string. The assistant does not draft wording: it states the **bare
+minimum each slot must communicate**, in one line, and records the founder's words when they
+arrive.
+
+**Why.** Founder direction, 27 Nov, restating D-103 and correcting D-102. D-102's insight
+holds — a card that fits a four-word title does not fit a fourteen-word refusal — but its
+method (author every sentence before its box, as a forced choice of two) asked for the
+hardest string in the app in the dark. D-102's estimate of six sittings was written when the
+assistant could draft; it no longer applies.
+
+**Alternatives.** Keep D-102 as written (the refusal authored blind). Assistant drafts two
+options (founder declined: the words are his).
+
+**Consequences.** `COPY.md` gains a `Must say` column, filled per session, never a draft.
+D-102 is superseded; the tiering survives, restated by length rather than by letter.
+
+**Status:** decided by founder.
+
+## 2026-11-27 — One questions register, and the canon checks itself
+
+**Decision.** Every open question lives in `QUESTIONS.md` with an owner column and the
+session that cannot proceed without it. `PROGRESS.md`, `PLANNING.md` §8 and the `gap` rows of
+`INVENTORY.md` point there and keep no copy. The canon's counts and invariants are computed
+by `scripts/check.sh` (fails the commit) and handed off by `scripts/status.sh`; no count in
+this repo is maintained by hand.
+
+**Why.** Open questions had three homes and no owners, and eight quoted counts had already
+drifted from the files they described (101 vs 103 decisions, eleven packages for twelve,
+17 tier-A slots for 14 rows). Every drift was invisible; a script makes it visible in one
+run, and a docs-only repo needs no toolchain to have one.
+
+**Consequences.** `check.sh` runs clean today. A question that survives its session becomes
+a named debt in `PROGRESS.md` with an owner and a cost.
+
+**Status:** decided by founder (adoption delegated, 27 Nov).

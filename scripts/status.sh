@@ -47,10 +47,12 @@ grep -E '^\| Q-[0-9]{2}' QUESTIONS.md | grep -E '\| open \|' |
 echo
 
 echo "next"
-nxt=$(grep -E '^\| Q-[0-9]{2}' QUESTIONS.md | grep -E '\| open \|' |
-      awk -F'|' '{gsub(/ /,"",$4); print $4}' | grep -E '^S[0-9]+$' |
-      sort -t S -k2 -n | head -1)
-row "  first open session" "${nxt:-none}"
+# the next session is the first one whose ledger rows are not all locked
+nxt=$(grep -E '^\| [A-Z]{2}-[0-9]{2}' USER-FACING.md | grep -v '| L |' |
+      grep -oE '\| S[0-9]+ \|' | tr -d '| ' | sort -t S -k2 -n | head -1)
+row "  next session" "${nxt:-none}"
+oq=$(grep -E "^\| Q-[0-9]{2}" QUESTIONS.md | grep -E "\| $nxt \|" | grep -c 'open')
+row "  open questions there" "$oq"
 row "  decisions" "$(grep -cE '^## 20[0-9]{2}-[0-9]{2}' DECISIONS.md)"
 row "  last decision" "$(grep -E '^## 20[0-9]{2}-[0-9]{2}' DECISIONS.md | tail -1 | cut -c4-40)"
 echo

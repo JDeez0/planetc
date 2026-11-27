@@ -76,7 +76,7 @@ EventKit, localisation, accessibility.
 
 ## 2c. The design phase
 
-Design happens by **artifact**, not by drawing. Five artifacts, in this order.
+Design happens by **artifact**, not by drawing. Seven artifacts (D-105), in this order.
 The first three have almost no interpretive slack; the last two do, so they are
 reviewed together.
 
@@ -86,7 +86,8 @@ reviewed together.
 | 2 | **Box wireframe** | ASCII layout in a fenced block — diffs, renders in a terminal, no tool | low |
 | 3 | **Content inventory** (`COPY.md`) | every literal string, with its screen and state | none |
 | 4 | **State matrix** | each surface × each state × content extremes | medium |
-| 5 | **Token table** | type, colour, space, radius, motion — DTCG-shaped, typed | none |
+| 5 | **Token table** (`design/tokens.md`) | type, colour, space, radius, motion — DTCG-shaped, typed | none |
+| 6 | **Spike** (`samples/`, gitignored) | a throwaway built to answer one question: one render run, a stated deletion day, one note surviving | n/a |
 
 **The completeness bar** (from Carbon's component checklist and agency handoff
 lists, adapted): a screen is not specified until it has its strings, its states,
@@ -139,89 +140,51 @@ And the cadence: a screen gets statuses updated every pass, and a review every
 third pass — adding anything a builder had to ask about, removing anything
 unused.
 
-## 2d. The design phase plan — the work packages
+## 2d. The design phase plan
 
-**What this is.** The order that turns the product decisions into a specified app
-with no code (D-100 is this plan itself, not a product rule). Each package names its artifact, its owner, its exit criterion, and the
-number of sessions it is expected to take. All packages are `todo`.
+**The plan is `WORKPLAN.md`** (D-106). Seventeen sessions, S0…S16, over five zoom levels and
+six instruments; `USER-FACING.md` carries the element ledger that a session edits; `QUESTIONS.md`
+carries every open item. This section keeps only what belongs to method, and the history of
+why the eleven work packages were replaced is in `PROCESS-REVIEW.md`.
 
-Method and order are decision **D-100**. Product content is not.
+**The order inside the sessions is still D-100's**: System first, then the two gate panels, the
+planet card and the Plans cards, the create/edit form and the Calendar, the Shop with its log,
+score history and the two deletions, then tokens, the state matrix and the copy sweep. What
+changed on 27 Nov is what surrounds it:
 
-| # | Package | Artifact | Owner | Exit criterion | Sessions |
-|---|---|---|---|---|---|
-| WP-0 | **Method scaffolding** — this section, the artifact registry, the state-matrix template, the device matrix | registry table, all rows `todo` | assistant | every surface × state has a row and a status; the device matrix names a render device | 0.5 |
-| WP-1 | **Screen & state inventory** | artifact 1 | assistant | one line per surface per state, including **no-iCloud**, **at the cap**, **first launch**, **camera denied**, and **reinstall over restored data** | 1 |
-| WP-2 | **Flows**, activity level, not feature level | artifact 1b | assistant | cold launch → onboarding → one dub (all three gate branches) → make a plan → review → delete → reinstall; every abandon and cancel edge drawn | 1 |
-| WP-3 | **The System surface** — sun, orbits, **the sky**, counter, tab bar, the touch card, the aim viewport | artifact 2 + 3 | assistant | box wireframe at **N = 0, 1, 6, 12, 25**; the arc radius, the viewport size and the **dub's stall point** are numbers; the orbit curve is a formula; the sky has a density and a rule for whether it moves | 1–2 |
-| WP-4 | **The two gate panels** and the transition between them | artifact 2 | assistant | camera (full-screen) and keypad (sheet over scrim) wired against WP-3's stall position; both abandon paths drawn | 1 |
-| WP-5 | **The planet card and the Plans cards** — the six-things problem | artifact 2 | assistant | what the card shows **at rest** versus **on tap**, decided once; the list form mirrors it | 1 |
-| WP-6 | **The create-plan form and the Calendar** — month grid and day/hours | artifact 2 | assistant | field order on the sheet; a scheduled slot and a hit mark coexist at the same hour; `new plan` at the cap drawn | 1 |
-| WP-7 | **Shop, log rows, score history, empty states, and the two deletions** — a planet and a photo | artifact 2 + 3 | assistant | one row shape each for photo, score, both, neither, deleted planet, sun day-row; the score-history sheet and its empty case; the deletion gesture, its confirmation and its strings | 1–2 |
-| WP-8 | **Tokens** — type, colour, space, radius, motion | artifact 5 | assistant proposes; founder picks typeface and colour | every value typed; the **dim token specified once for three surfaces** (D-86); the shared impact animation specified once (D-49); the icon lexicon of seven glyphs; all motion except the 2 s death | 2 |
-| WP-9 | **The state matrix** and the third-pass audit | artifact 4 | assistant | each surface × each state × content extremes (longest title, 0 planets, 25 planets); every third pass reviewed | 1 |
-| WP-10 | **The copy sweep** — the strings every package drafted, reviewed as one voice, plus the four that belong to no surface | artifact 3 | founder | `COPY.md` has a string for every state in the matrix, no two strings share a meaning, and the cap refusal, the multiplier labels and the broken-streak wording are final | 1 |
-| WP-11 | **Readiness review** — the bar below, checked row by row | this section | assistant | every bar item is met or has a named owner and cost | 1 |
-
-**Expected total: thirteen and a half to fourteen and a half sessions.** Four of the twelve packages need
-founder input — WP-8's two picks, WP-10's sweep, WP-1's states only the founder
-knows, and the **copy elicited inside WP-3…WP-7** (D-102).
-
-### Strings are elicited inside each package, not saved for the end
-
-D-102. Copy is artifact 3 and it travels with artifact 2: every structure package
-above drafts its own strings into `COPY.md` in the same change as its wireframe,
-and the founder picks between drafted options at that point. Three tiers:
-
-| Tier | What it is | When | Why then |
-|---|---|---|---|
-| **A — structural** | strings whose length or count decides layout: tab names, form labels, the gate panels' verbs, the cap refusal, the multiplier labels, the delete confirmation | before the wireframe of the screen that holds them | A card that fits a 4-word title does not fit a 14-word refusal discovered later |
-| **B — state** | one line per state in the matrix: empty, capped, dimmed, broken streak, camera denied | with the matrix (WP-9) | The state list is not known until the inventory exists |
-| **C — incidental** | notices, sheet titles, button verbs with one obvious wording | drafted by the assistant, confirmed in a batch | Cheap to change, expensive to discuss one at a time |
-
-**Every tier-A and tier-B string is a forced choice of two**, differing in exactly
-one dimension — length, tense, case, or warmth — with what each choice costs stated
-beside it (PROCESS §2c, elicitation protocol items 3 and 5). Never "what should this
-say". The founder's words remain the decision (D-39); nothing here lets the
-assistant invent a voice.
+1. **Language before surfaces** — type, colour, space, radius, motion and the chrome pack are
+   decided on boards and one render in S1–S2, and are frozen before the second surface exists.
+   After that, no session may introduce a value that is not in `design/tokens.md`.
+2. **One reference screen** — the System may be built as real code and judged provisionally,
+   capped at three passes. It is the screen that proves the pack and the tokens; every later
+   surface copies it rather than inventing a value (D-104).
+3. **Throwaway spikes are legal** — one question, one render run, a deletion day (D-104).
 
 ### The readiness bar — what must be true before the founder can lift D-23
 
-D-23's own exit condition is "when the founder says to build", and names no
-prerequisites. This is the list that should make that answer safe to give:
+1. Every surface in the ledger has a box wireframe and every element marked `L` or `P`.
+2. Every string in every state of the matrix is in `COPY.md`, `chosen`.
+3. The token table is complete and typed — the dim token, the impact animation, the seven
+   icons, the spacing scale.
+4. Every flow in `FLOWS.md` is drawn, with every abandon and cancel path.
+5. The five uncertainty classes are answered or named as debts with an owner: the DST pair,
+   the clock-tamper position, the orbit formula, the hold window, and every motion value
+   except the 2 s death.
+6. Every third pass has been reviewed (D-41).
+7. Every rule hole in `QUESTIONS.md` is `answered`, `deferred` or `waived` — no row may be
+   left `open` without a named owner and a cost.
 
-1. Every surface in the registry has a box wireframe and a state-matrix row, both
-   `done`.
-2. Every string in every state of the matrix is in `COPY.md`.
-3. The token table is complete and typed — including the dim token, the impact
-   animation, the seven icons, and the spacing scale.
-4. The data model is drafted against the add-only constraint (§1.1 of
-   `PLANNING.md`), and its invariants are rows in `INVARIANTS.md`.
-5. The five uncertainty classes are decided: DST, the clock-tamper position, the
-   hold window, the orbit maths at N ≤ 25, the arc geometry.
-6. The build-phase blockers in `PLANNING.md` §2 are ratified: scaffold, Swift
-   version and concurrency mode, repo skeleton, bundle id.
-7. The new entry that supersedes D-23 names **what is created first**.
+**Item 7 used to require the entry that supersedes D-23, which only exists after the lift —
+so the bar could never be met. It is replaced by the sentence above. The lift itself is a
+separate act: the founder says build, and D-104's successor records what is created first.**
 
-### The deadlock this plan cannot resolve on its own
+### The deadlock, and how it was closed
 
-**D-23 forbids scaffolds; D-40, D-41 and D-43 require a rendered screen for the
-founder to judge anything.** D-40: "build something real first; never ask for a
-description of a screen that could be rendered." Renders come from Codemagic
-(D-44) and a render needs a scaffold. So under D-23 as written, **not one visual
-decision in WP-3…WP-9 can be judged by the founder** — box wireframes are the
-assistant's own opinion, and the typeface and colour picks cannot be seen.
-
-Three exits, and only the founder can pick one:
-
-| | Exit | What it costs | What it risks |
-|---|---|---|---|
-| **A** | A narrow, throwaway **specimen scaffold**: one screen carrying a type specimen, colour chips, the spacing and radius cards, and the dim token in its three contexts. No app surfaces. Deleted after the picks | 1–2 Codemagic runs | The artifact argues for a palette before a screen exists |
-| **B** | Lift D-23 **once**, and build each screen as it is designed, judging it while it is still provisional | the full build loop, early | The original failure mode: a built screen becoming the decision (D-22, D-23) |
-| **C** | Design blind. No visual is judged until WP-11, then judge inside the build phase | nothing now | Every visual decision is made twice; WP-9 becomes guesswork |
-
-**Recommendation: A**, because it is the only exit that produces a judgeable
-artifact while keeping D-23's actual purpose intact — no product screen exists to
-argue for itself.
+D-23 forbade scaffolds; D-40/D-41/D-43 required a rendered screen to judge anything. Three
+exits were written (A: a throwaway specimen; B: build each screen as it is designed; C: design
+blind and judge at the end). **D-104 closes it as A then B-for-one-screen**: A settles the
+values, B settles only the System's composition and feel. The reasoning and the evidence are
+in `PROCESS-REVIEW.md` §6.
 
 ### What this plan deliberately leaves out
 

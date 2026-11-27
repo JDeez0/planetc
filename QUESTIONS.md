@@ -16,6 +16,9 @@ never presented as a blank page.
 
 ## The founder's — meaning, wording, and what the app says
 
+**The voice is not asked about** (D-39, founder: 27 Nov). Nothing here asks the founder to
+describe tone, and no draft is produced to react to.
+
 | ID | Question | Session | Status | Recommendation |
 |---|---|---|---|---|
 | Q-01 | The cap refusal: one sentence, plus its two buttons | S7 | open | Two options at the board, with the cost of each. It is the only refusal in the app |
@@ -23,8 +26,7 @@ never presented as a blank page.
 | Q-03 | Whether the demonstration planet in onboarding carries both gates | S12 | open | Both: the script's throw is described as gated-looking, and three swipes is the harder thing to learn |
 | Q-04 | How a broken streak looks, if it is said at all | S6 | open | The multiplier label drops to `1×` and nothing else is said. No "you lost it" |
 | Q-05 | Whether a spent planet says anything on a whole spent day | S6 | open | Nothing. D-91 already decided silence; this row only confirms it |
-| Q-06 | The voice guide: three apps whose wording you like, three you cannot stand | S15 | open | Ask once, in one message, before any string is drafted |
-| Q-07 | Whether the assistant may draft two options per string | S1 | open | Yes — you pick, so the words stay yours. Without it, 28 slots are authored from nothing |
+| Q-07 | Who drafts the strings | S1 | **answered** | The founder writes every string (D-107). The assistant states only what each slot must communicate — never a draft |
 
 ## The rules the decisions do not answer
 

@@ -73,10 +73,19 @@ From the S5 demonstration table. These are the only field labels that exist.
 
 ## Pending — nothing below exists yet
 
-Strings are drafted **per surface, inside its structure package** (D-102), as a
-forced choice of two wordings. Status: `none` · `draft` · `chosen`. A tier-A slot is
-filled **before** its wireframe; a tier-B slot with the matrix; a tier-C slot is
-drafted and confirmed in a batch.
+**The founder writes every string** (D-103, D-107). The assistant never drafts wording: it
+states, in one line, **the bare minimum that slot must communicate**, and records the
+founder's words when they arrive. Status: `none` · `briefed` · `chosen`.
+
+Timing follows **length-determinacy**, not the tier letter (D-107):
+
+- **Fixed-length labels** (tab names, gate verbs, save/cancel, calendar headers) are settled
+  **before** the box that holds them — their length is the layout constraint.
+- **Sentences judged in place** (the cap refusal, delete confirmations, broken streak, every
+  empty state) are settled **with the box on screen**, in the session that draws it.
+
+A tier-B slot still lands with the state matrix; a tier-C slot is briefed and confirmed in a
+batch, because its wording is one obvious line.
 
 ### Tier A — structural. Length decides layout.
 
@@ -126,12 +135,16 @@ drafted and confirmed in a batch.
 (C-018, C-019) and the counter — there are no titles on the rings (`PLAN.md` §4), which
 is why the busiest screen owes the copy the least.
 
-## One voice, and how it is found
+## The `Must say` column
 
-Before any of the above is drafted, one question does most of the work: **three apps
-whose wording you like and three whose wording you cannot stand**, with one line
-each on why (`PROCESS.md` §2c, reverse-demo — item 4). That produces a voice guide
-the drafts are written against, instead of a guess dressed as a house style.
+Each slot, when its session arrives, gains a `Must say` line: what the string has to
+communicate, with no wording attached. It exists so the founder is never handed a blank page —
+and it is never a draft. The founder's words replace it when they land.
+
+## One voice
+
+The voice is the founder's and is not inferred here. Nothing in this file attempts to describe
+it (`AGENTS.md` §0, D-39).
 
 ## Retired
 
