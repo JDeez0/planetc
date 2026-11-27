@@ -124,14 +124,9 @@ material and there is **no separate orientation paragraph at the top** — whate
 opens the answer sits at the bottom, where it is met first. Every section must
 therefore stand alone, because any of them may be the one landed on.
 
-**Shape.** A judgement about the content, not a fixed count. **One to three
-headlined sections** suits a single idea developed properly; **four or five** suits a
-full explanation; six has been rejected twice; a short or simple reply carries no
-headings and runs conventionally top-down.
-
-The mapping degrades as the count falls — with three sections it is a plain reversal,
-with one the question does not arise — so the fewer the sections, the less the
-ordering rule buys you and the more the old rule applies: put the main thing first.
+**Shape.** Four or five sections for a full explanation. Six has been rejected
+twice; three collapses the mapping into a plain reversal. Short replies carry fewer
+sections or none, and run conventionally top-down.
 
 **Section size.** Four to six sentences, occasionally split into two short
 paragraphs. Longer sections have come back as too much text.
@@ -146,10 +141,6 @@ sequence, and one or two sections in five at most.
 
 **Length.** A full explanation lands around 450–550 words. Both extremes have been
 rejected — the very long version and the short over-correction.
-
-**Stay inside the prompt.** Decide what the answer does not need and leave it out.
-Covering everything the project knows is not thoroughness, it is scope failure; the
-prompt names the subject and the register, and both bound the reply.
 
 **Voice.** Plain prose, no jargon, no marketing register. Sentences must carry
 weight differently: some are the point, some are an aside, rather than every claim
