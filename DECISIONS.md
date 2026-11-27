@@ -116,6 +116,7 @@ may be built on them.
 100. 2026-11-27 — Design structure runs in a fixed surface order, the System first
 101. 2026-11-27 — Onboarding runs on the System composition, without chrome
 102. 2026-11-27 — Copy is elicited inside each structure package, in three tiers
+103. 2026-11-27 — The founder makes every design decision and writes every string
 
 ## Current truth (read first)
 
@@ -211,7 +212,8 @@ may be built on them.
 | Where the dub stops | D-99 — **decided**: part-way, and resumes |
 | Design order | D-100 — **decided**: System before the gates; inventory and flows first |
 | Onboarding's surface | D-101 — **decided**: the System composition, without chrome |
-| Copy method | D-102 — **decided**: per package, three tiers, forced pairs |
+| Copy method | D-102 — **decided**: per package, three tiers; the words are the founder's (D-103) |
+| Design authority | D-103 — **decided**: every design decision and every string is the founder's; the assistant records and covers |
 | Streak count | D-60 — **decided**: a number on the card; a flash on the planet |
 | Plans order | D-61 — **decided**: next due time |
 | Score input | D-62 — **decided**: 1–999, never empty |
@@ -2373,3 +2375,39 @@ in the first place (D-77, D-81).
 
 **Status:** decided by the assistant. Method only; every literal remains the
 founder's (D-39).
+
+---
+
+## 2026-11-27 — The founder makes every design decision and writes every string
+
+**Decision.** All design decisions are the founder's: layout, colour, typeface, the
+five colourways, motion and feel, the sky, the card, the gates, every surface — and
+every literal string. The assistant does not propose a layout or choose a value as a
+default. It produces the artifacts that make deciding possible (the inventory, the
+box wireframe as a scaffold, the counted string slots, the token structure), records
+each decision verbatim, keeps the canon consistent, and flags what a decision
+contradicts or leaves uncovered.
+
+**Why.** Founder direction, 27 Nov. It supersedes D-42's division ("the founder
+judges; the assistant produces") for *design*, and it narrows D-39's "Design: propose
+one best idea, or a forced choice" — an offered pair is still available on request,
+but never as the default path.
+
+**Alternatives.** Keep D-42 — rejected by the founder. The assistant deciding
+engineering only, and the founder deciding design *and* engineering — not claimed;
+`PLANNING.md` §2's scaffold, concurrency and schema items stay with the assistant
+until said otherwise.
+
+**Consequences.**
+- The inventoried states (`PROCESS.md` §2d, WP-1) stop being a design brief and
+  become a **list of decisions the founder still has to make**, in dependency order.
+  Coverage is now the assistant's main value: a state nobody thought of is a decision
+  nobody was asked for.
+- `AGENTS.md` §0 says the opposite of this and is corrected in the same change.
+- D-40 and D-43 still govern *handoff* — numbered values sheets, no drawing, renders
+  from Codemagic — because those are about how a decision travels, not who makes it.
+- D-41's three-pass cap still applies to any screen the founder revises.
+- The 31 string slots in `COPY.md` are now filled by the founder, not drafted by the
+  assistant. The slots are the assistant's; the words are not.
+
+**Status:** decided by founder.
