@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-11-26
+**Last updated:** 2026-11-27
 **Phase:** planning — documents only, no code (D-23)
 **Repo:** `github.com/JDeez0/planetc` (private), branch `master`
 
@@ -8,7 +8,7 @@
 
 **The product model is closed.** As of D-93 there is no known semantic hole left in
 the product: every object, every rule and every state a screen must obey has a
-decision behind it. 93 decisions, contiguous, none missing.
+decision behind it. 100 decisions, contiguous, none missing.
 
 What does **not** exist: a single designed screen. No layout, no typeface, no
 colour values, no spacing scale, no copy beyond the onboarding script the founder
@@ -44,7 +44,7 @@ and kept only as archaeology.
 perfectionism rule), `AGENTS.md` (planning-phase contract, D-39 specificity rule,
 §2b visual handoff).
 
-**Product** — the description, the derived model, and 93 decisions covering:
+**Product** — the description, the derived model, and 99 product decisions covering:
 the loop · two planet classes · the economy (payout once per day, the 1×/1.5×/2×/3×
 ladder, unlimited sun points, halves) · targeting · gates as ritual · the calendar
 as plans-with-marks · logs · the 25-planet cap · edition rules · deletion rules.
@@ -53,30 +53,35 @@ as plans-with-marks · logs · the 25-planet cap · edition rules · deletion ru
 
 ## Next
 
-In order. Each has a named first action, so a session can start without thinking.
+**The design-phase plan is `PROCESS.md` §2d** — eleven work packages, WP-0…WP-11,
+in order, with owners and exit criteria (D-100). Twelve to thirteen sessions.
 
-**1. Design the first screen — the gate panels.**
-The last undefined interaction in the loop. Semantics are complete (D-52, D-56,
-D-57, D-62, D-66); only layout, type and values are missing. Two panels: a
-full-screen camera that cannot fail, and a keypad for 1–999 that cannot fail.
-First action: write the box-wireframe for both plus a content inventory, as
-artifacts `todo` in `PLAN.md` §8.
+The order changed on 27 Nov: the **System surface comes before the gate panels**,
+because D-99's stalled dub sits at a position that only the System composition can
+define.
 
-**2. The planet card.**
-Now the most crowded object in the app: title, description, attribute symbols, the
-score-history button (D-54), day state (D-58) and the streak count with its
-variable multiplier label (D-60, D-77, D-85). First action: decide what the card
-must show *at rest* versus after a tap, since it cannot show six things.
+| | Package | First action |
+|---|---|---|
+| 0 | WP-0 Method scaffolding | Write the artifact registry (13 surfaces × states, all `todo`), the state-matrix template, the device matrix |
+| 1 | WP-1 Inventory | One line per surface per state, including no-iCloud, at-cap, first-launch, camera-denied, reinstall-over-restored-data |
+| 2 | WP-2 Flows | Draw cold launch → onboarding → one dub (all three gate branches) → make a plan → review → delete → reinstall |
+| 3 | WP-3 System | Box wireframe at N = 0, 1, 6, 12, 25; arc radius, viewport and the stall point as numbers; the orbit curve as a formula |
+| 4 | WP-4 Gates | Camera and keypad wireframes against WP-3's stall position, plus the transition between them |
+| 5 | WP-5 Card + Plans | Decide what the card shows **at rest** versus **on tap** — it cannot show six things (D-54, D-58, D-60, D-77, D-85) |
+| 6 | WP-6 Form + Calendar | Field order; a scheduled slot and a hit mark coexisting at the same hour; `new plan` at the cap |
+| 7 | WP-7 Shop, log, score history, empty states | One row shape for photo, score, both, neither, deleted planet, sun day-row |
+| 8 | WP-8 Tokens | Typeface shortlist with licences; the dim token in its three contexts; the icon lexicon |
+| 9 | WP-9 State matrix + audit | States × content extremes (longest title, 0 planets, 25) |
+| 10 | WP-10 Copy pass (founder) | The cap refusal, the multiplier labels, the broken-streak wording, then everything else |
+| 11 | WP-11 Readiness review | Check the seven-item bar in `PROCESS.md` §2d row by row |
 
-**3. The visual system, before any screen is built twice.**
-The dim treatment is one token rendered in **three** places — planet, card, arc
-segment (D-86). It must be designed once. Same for the shared impact animation
-(the sun's, reused on every planet hit, D-49). Needs: typeface family and licence,
-colour values, 8 px spacing scale, radius family, the five colourways.
+### Blocking, and the founder's to decide
 
-**4. The rest of the surfaces** — Plans list, calendar month and day, create-plan
-form (opens on today, clearable date per D-69), log rows, score-history sheet,
-Shop layout, Profile (deferred, D-89).
+**D-23 forbids scaffolds; D-40/D-41/D-43 need a rendered screen to judge.** Under
+D-23 as written, no visual decision in WP-3…WP-9 can be judged. Three exits are in
+`PROCESS.md` §2d; **A is recommended** — a throwaway specimen scaffold (type
+specimen, colour chips, spacing and radius cards, the dim token three ways), no
+app surfaces, deleted after the picks. **Nothing else blocks.**
 
 ## Open questions, by owner
 
@@ -120,4 +125,5 @@ testing (D-47) · recurrence semantics beyond daily/weekly · every word of copy
 2. `PLAN.md` §2, §2b, §3 — objects, six rules, the loop.
 3. `PLANNING.md` §8 — the gap register and what it cost to find.
 4. `PROCESS.md` §2c — how a screen gets specified (five artifacts, three statuses).
-5. This file's **Next**, item 1.
+5. `PROCESS.md` §2d — the eleven work packages and the readiness bar. The first is
+   WP-0.

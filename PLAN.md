@@ -1,13 +1,15 @@
 # Planetc — The Product
 
-**Status: derived, not ratified.** Written from `DESCRIPTION.md`, which records the
-founder's words. Where this file states something the founder said, it is fact;
-where it states something *inferred* to make the description coherent, it is
-marked **(inferred)**. Corrections go to `DECISIONS.md`.
+**Status: derived, then ratified rule by rule.** Written from `DESCRIPTION.md`,
+which records the founder's words. Every rule this file states now has a decision
+behind it; nothing is marked **(inferred)** any more (D-95 was the last). Where
+this file states something the founder said, it is fact. Corrections go to
+`DECISIONS.md`, and where the two disagree `DECISIONS.md` wins on a rule and this
+file wins on structure.
 
 This replaces the previous `PLAN.md`, which described a browser app with four
-lenses; that product no longer exists. **As of 26 Nov 2026 the derived model is
-closed** — 93 decisions, no known semantic gap. What remains is the list in §8, which
+lenses; that product no longer exists. **As of 27 Nov 2026 the derived model is
+closed** — 100 decisions, no known semantic gap. What remains is the list in §8, which
 is all design.
 
 ---

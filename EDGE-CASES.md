@@ -70,7 +70,7 @@ no single screen can see**.
 | ID | Case | Expected | Source |
 |---|---|---|---|
 | EC-DATA-001 | Device has no iCloud account | Undesigned. `CKAccountStatus.noAccount` must be handled; a hang is a 2.1 rejection | open |
-| EC-DATA-002 | Reinstall: onboarding replays over restored data | Happens today, and the script's counts are wrong. Recommendation: sync the flag | D-92, open |
+| EC-DATA-002 | Reinstall: onboarding replays over restored data | **Closed.** The flag travels with the data, so a reinstall over restored data skips onboarding; a device with no iCloud account replays it, which is the only remaining path | D-92, D-94 |
 | EC-DATA-003 | Two devices, one offline, both throw | Originals are iCloud records; last writer wins is **unverified** | open |
 | EC-DATA-004 | A log row whose planet was deleted | Renders the snapshotted name. No dangling reference | D-71 |
 

@@ -113,12 +113,13 @@ may be built on them.
 97. 2026-11-26 — Leaving the app mid-gate cancels the throw
 98. 2026-11-26 — The two gates are not the same kind of panel
 99. 2026-11-26 — The dub stops part-way on the second swipe and resumes from there
+100. 2026-11-27 — Design structure runs in a fixed surface order, the System first
 
 ## Current truth (read first)
 
 | Topic | State |
 |---|---|
-| Product loop and scope | PLAN §1 — **proposal, unratified** |
+| The loop and the gesture | D-95 — **decided**: swipe · hold · aim · swipe · gate · swipe |
 | Navigation and surfaces | D-2 — **open** |
 | Colour, radius, chrome | D-3 — **open** |
 | Gamification | D-4 — **open** |
@@ -207,6 +208,7 @@ may be built on them.
 | Backgrounding mid-gate | D-97 — **decided**: the throw is cancelled |
 | Gate panel shapes | D-98 — **decided**: camera full-screen, keypad a sheet |
 | Where the dub stops | D-99 — **decided**: part-way, and resumes |
+| Design order | D-100 — **decided**: System before the gates; inventory and flows first |
 | Streak count | D-60 — **decided**: a number on the card; a flash on the planet |
 | Plans order | D-61 — **decided**: next due time |
 | Score input | D-62 — **decided**: 1–999, never empty |
@@ -2254,3 +2256,41 @@ where it stopped** — the remaining distance only.
 - Nothing about the flight is stored: the whole thing lives in memory (D-97).
 
 **Status:** decided by founder.
+
+---
+
+## 2026-11-27 — Design structure runs in a fixed surface order, the System first
+
+**Decision.** The structure pass (artifact 2, box wireframes) runs in one fixed
+order: **System → the two gate panels → the planet card → the Plans cards → the
+create-plan form → Calendar month and day → Shop and the log row → the
+score-history sheet → the empty, capped, no-iCloud and first-launch states → the
+Profile placeholder.** The System surface is planned **before** the gate panels,
+reversing `PROGRESS.md`'s previous ordering. Inventory (artifact 1) and flows
+(artifact 1b) precede all of it, per `PROCESS.md` §2c. The packages, owners and
+exit criteria are `PROCESS.md` §2d (WP-0…WP-11).
+
+**Why.** The gate panels hang off the System composition. D-99 puts the stalled
+dub "wherever it got to", which is meaningless until the arc's radius, the sun's
+position and the screen's thirds are fixed — so planning a panel first designs
+against a composition that does not exist, and the panel then argues for one.
+That is precisely the failure D-23 was written for. The previous ordering also
+inverted §2c, which puts inventory and flows before per-screen structure.
+
+**Consequences.**
+- The **System wireframe is the gating artifact** for WP-4 onward: arc geometry,
+  sun position, counter position, tab bar and the stall point all land there.
+- The two gate panels are designed **together in one pass**, because D-98 makes
+  them two treatments of one purpose and the transition between them is undesigned.
+- The surface order applies **only** to the structure pass. The inventory, flows,
+  tokens, state matrix and copy passes remain whole-app, in §2c's order.
+- Changing this order now needs a new entry, not a preference.
+- It makes the D-23 / D-40 deadlock explicit (`PROCESS.md` §2d): nothing in
+  WP-3…WP-9 can be judged by the founder until something renders.
+
+**Alternatives.** Gates first, as `PROGRESS.md` had it — rejected, for the reason
+above. Tokens first — rejected, because a token chosen before the layout exists
+gets re-chosen (§2c). All surfaces in parallel — rejected: one writer, one order.
+
+**Status:** decided by the assistant. Method, not product; no founder sign-off
+needed. The `PROGRESS.md` "Next" list is rewritten to match in the same change.

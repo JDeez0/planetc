@@ -9,7 +9,9 @@ in the repo; the decision range is the durable record.
 | 2026-11-25 | Stack, description, feedback protocol | D-7…D-44 | SwiftUI / iOS 26 / Codemagic chosen; founder's 9-screen description recorded; economy, targeting, lifecycle; feedback protocol fixed |
 | 2026-11-26 | Gap hunting, then the model | D-45…D-93 | Two planet classes; day boundary; payout once per day; the 1×/1.5×/2×/3× ladder; gates as ritual; calendar as plans-with-marks; the 25 cap; logs; edition and deletion rules. Model closed |
 | 2026-11-26 | Design phase method | — | `PROCESS.md` §2c: five artifacts, statuses, elicitation protocol. `research/TIME.md`, `HAPTICS.md`, `SHIPPING.md` |
+| 2026-11-26 | The gesture | D-94…D-99 | Onboarding never replays over restored data; the gesture is swipe · hold · aim · swipe · gate · swipe; a gate opens only when payment is still owed; backgrounding cancels the throw; camera full-screen vs keypad sheet; the dub stalls part-way and resumes |
 | 2026-11-26 | Housekeeping | — | Repo published private; `PROGRESS.md`, `README.md`, `COPY.md`, `EDGE-CASES.md`, `INVARIANTS.md`, `THIRDPARTY.md`, `SESSIONS.md` brought in line with 93 decisions |
+| 2026-11-27 | The design-phase plan, and an audit of the canon | D-100 | `PROCESS.md` §2d: eleven work packages, the readiness bar for lifting D-23, and the D-23/D-40 deadlock with three exits. Audit findings: stale decision counts, stale statuses, no schema invariants, no state or device matrix, `COPY.md` at 33 strings. `PROGRESS.md` Next rewritten to the package order |
 
 ## Rule
 

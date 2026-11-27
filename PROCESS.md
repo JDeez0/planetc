@@ -140,6 +140,82 @@ And the cadence: a screen gets statuses updated every pass, and a review every
 third pass — adding anything a builder had to ask about, removing anything
 unused.
 
+## 2d. The design phase plan — the work packages
+
+**What this is.** The order that turns 99 product decisions into a specified app
+with no code (D-100 is this plan itself, not a product rule). Each package names its artifact, its owner, its exit criterion, and the
+number of sessions it is expected to take. All packages are `todo`.
+
+Method and order are decision **D-100**. Product content is not.
+
+| # | Package | Artifact | Owner | Exit criterion | Sessions |
+|---|---|---|---|---|---|
+| WP-0 | **Method scaffolding** — this section, the artifact registry, the state-matrix template, the device matrix | registry table, all rows `todo` | assistant | every surface × state has a row and a status; the device matrix names a render device | 0.5 |
+| WP-1 | **Screen & state inventory** | artifact 1 | assistant | one line per surface per state, including **no-iCloud**, **at the cap**, **first launch**, **camera denied**, and **reinstall over restored data** | 1 |
+| WP-2 | **Flows**, activity level, not feature level | artifact 1b | assistant | cold launch → onboarding → one dub (all three gate branches) → make a plan → review → delete → reinstall; every abandon and cancel edge drawn | 1 |
+| WP-3 | **The System surface** — sun, orbits, counter, tab bar, the touch card, the aim viewport | artifact 2 | assistant | box wireframe at **N = 0, 1, 6, 12, 25**; the arc radius, the viewport size and the **dub's stall point** are numbers, and the orbit curve is a formula | 1–2 |
+| WP-4 | **The two gate panels** and the transition between them | artifact 2 | assistant | camera (full-screen) and keypad (sheet over scrim) wired against WP-3's stall position; both abandon paths drawn | 1 |
+| WP-5 | **The planet card and the Plans cards** — the six-things problem | artifact 2 | assistant | what the card shows **at rest** versus **on tap**, decided once; the list form mirrors it | 1 |
+| WP-6 | **The create-plan form and the Calendar** — month grid and day/hours | artifact 2 | assistant | field order on the sheet; a scheduled slot and a hit mark coexist at the same hour; `new plan` at the cap drawn | 1 |
+| WP-7 | **Shop, log rows, score history, and every empty state** | artifact 2 | assistant | one row shape each for photo, score, both, neither, deleted planet, sun day-row; the score-history sheet and its empty case | 1 |
+| WP-8 | **Tokens** — type, colour, space, radius, motion | artifact 5 | assistant proposes; founder picks typeface and colour | every value typed; the **dim token specified once for three surfaces** (D-86); the shared impact animation specified once (D-49); the icon lexicon of seven glyphs; all motion except the 2 s death | 2 |
+| WP-9 | **The state matrix** and the third-pass audit | artifact 4 | assistant | each surface × each state × content extremes (longest title, 0 planets, 25 planets); every third pass reviewed | 1 |
+| WP-10 | **The copy pass** | artifact 3 | founder | `COPY.md` has a string for every state in the matrix; the cap refusal, the multiplier labels and the broken-streak wording exist | 1 |
+| WP-11 | **Readiness review** — the bar below, checked row by row | this section | assistant | every bar item is met or has a named owner and cost | 1 |
+
+**Expected total: twelve to thirteen sessions.** Three of the eleven packages need
+founder input — WP-8's two picks, WP-10 in full, and WP-1's states only the founder
+knows.
+
+### The readiness bar — what must be true before the founder can lift D-23
+
+D-23's own exit condition is "when the founder says to build", and names no
+prerequisites. This is the list that should make that answer safe to give:
+
+1. Every surface in the registry has a box wireframe and a state-matrix row, both
+   `done`.
+2. Every string in every state of the matrix is in `COPY.md`.
+3. The token table is complete and typed — including the dim token, the impact
+   animation, the seven icons, and the spacing scale.
+4. The data model is drafted against the add-only constraint (§1.1 of
+   `PLANNING.md`), and its invariants are rows in `INVARIANTS.md`.
+5. The five uncertainty classes are decided: DST, the clock-tamper position, the
+   hold window, the orbit maths at N ≤ 25, the arc geometry.
+6. The build-phase blockers in `PLANNING.md` §2 are ratified: scaffold, Swift
+   version and concurrency mode, repo skeleton, bundle id.
+7. The new entry that supersedes D-23 names **what is created first**.
+
+### The deadlock this plan cannot resolve on its own
+
+**D-23 forbids scaffolds; D-40, D-41 and D-43 require a rendered screen for the
+founder to judge anything.** D-40: "build something real first; never ask for a
+description of a screen that could be rendered." Renders come from Codemagic
+(D-44) and a render needs a scaffold. So under D-23 as written, **not one visual
+decision in WP-3…WP-9 can be judged by the founder** — box wireframes are the
+assistant's own opinion, and the typeface and colour picks cannot be seen.
+
+Three exits, and only the founder can pick one:
+
+| | Exit | What it costs | What it risks |
+|---|---|---|---|
+| **A** | A narrow, throwaway **specimen scaffold**: one screen carrying a type specimen, colour chips, the spacing and radius cards, and the dim token in its three contexts. No app surfaces. Deleted after the picks | 1–2 Codemagic runs | The artifact argues for a palette before a screen exists |
+| **B** | Lift D-23 **once**, and build each screen as it is designed, judging it while it is still provisional | the full build loop, early | The original failure mode: a built screen becoming the decision (D-22, D-23) |
+| **C** | Design blind. No visual is judged until WP-11, then judge inside the build phase | nothing now | Every visual decision is made twice; WP-9 becomes guesswork |
+
+**Recommendation: A**, because it is the only exit that produces a judgeable
+artifact while keeping D-23's actual purpose intact — no product screen exists to
+argue for itself.
+
+### What this plan deliberately leaves out
+
+- **No more craft research.** `research/` is ~3,000 lines; its marginal value is
+  low. The one exception is the **licensing block** (PROCESS §8 item 1), which
+  WP-8 needs and which three passes have failed to return.
+- **No recurrence engine, no sync merge policy, no schema deployment** — all
+  build-phase, all blocked by D-23.
+- **No Profile design** — deferred (D-89), and WP-11 carries it as a named debt
+  rather than a screen.
+
 ## 3. The canon — one home per fact
 
 | File | Owns | Must never hold |

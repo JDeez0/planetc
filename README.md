@@ -7,7 +7,7 @@ A lifetime score, a log of everything you threw, and no accounts — the data is
 yours, in your own iCloud.
 
 **Status:** planning. Documents only, no code — that is a decision (D-23), not an
-unfinished job. 93 decisions, the product model closed, zero screens designed.
+unfinished job. 100 decisions, the product model closed, zero screens designed.
 
 **Target:** iPhone 15 and later · SwiftUI · iOS 26 minimum · no accounts · no
 monetisation · no social · no notifications.
