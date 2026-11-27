@@ -80,22 +80,18 @@ define.
 | 10 | WP-10 Copy sweep (founder) | One voice across the strings each package already drafted (D-102), plus the four that belong to no surface |
 | 11 | WP-11 Readiness review | Check the seven-item bar in `PROCESS.md` §2d row by row |
 
-### Who decides what, after D-103
+### Two tracks run through those packages
 
-**Every design decision and every string is the founder's.** The assistant produces
-the artifact, records the decision verbatim, and names what it leaves uncovered or
-what it contradicts. It does not propose a layout or fill a string slot unless asked
-for options. So the two tracks through those packages are:
+**Strings** are elicited per package, as a forced choice of two (D-102). `COPY.md` now
+enumerates **28 slots covering 31 strings** — 17 tier A, 8 tier B, 6 tier C — and only
+**two** of the tier-A slots are blocked on the founder today (the cap refusal, and the one word a
+spent planet carries). The rest need a box to sit in, so they arrive with their
+package.
 
-**The inventory (WP-1) is now a list of decisions the founder has to make**, in
-dependency order — a surface, then a state, then the slots that state needs filled.
-Coverage is the assistant's deliverable: a state nobody thought of is a decision
-nobody was asked for.
-
-**The 31 string slots are the assistant's map and the founder's words.** `COPY.md`
-enumerates them (17 tier A whose length decides layout, 8 tier B that follow the
-matrix, 6 tier C). Tier A must be written before its wireframe, for the reason in
-D-102.
+**The 17 undesigned items are not one list.** `PLAN.md` §8 classifies them: nine
+layout, two state, three value, two rule, one deferred. Only three of the seventeen
+need a render to settle — which means this track is **not** blocked by the question
+below.
 
 ### Blocking, and the founder's to decide
 
