@@ -1,0 +1,67 @@
+# Questions — one register, one home
+
+Every open question in the project, in one table. `PROGRESS.md`, `PLANNING.md` §8 and the
+`gap` rows in `INVENTORY.md` point here; none of them keeps its own copy.
+
+**Status:** `open` · `answered` · `deferred` · `waived`. Nothing is `answered` without a
+`DECISIONS.md` entry or a value in `design/tokens.md` — a verbal answer is not an answer.
+
+**Session** is the one that cannot proceed without it (`WORKPLAN.md`). A question with no
+session is a question nobody owns.
+
+The recommendation column is the assistant's, not a decision. It exists so the question is
+never presented as a blank page.
+
+---
+
+## The founder's — meaning, wording, and what the app says
+
+| ID | Question | Session | Status | Recommendation |
+|---|---|---|---|---|
+| Q-01 | The cap refusal: one sentence, plus its two buttons | S7 | open | Two options at the board, with the cost of each. It is the only refusal in the app |
+| Q-02 | The one word a spent planet carries — or nothing at all | S6 | open | Nothing at rest; the dim does the talking. The word exists only in the card |
+| Q-03 | Whether the demonstration planet in onboarding carries both gates | S12 | open | Both: the script's throw is described as gated-looking, and three swipes is the harder thing to learn |
+| Q-04 | How a broken streak looks, if it is said at all | S6 | open | The multiplier label drops to `1×` and nothing else is said. No "you lost it" |
+| Q-05 | Whether a spent planet says anything on a whole spent day | S6 | open | Nothing. D-91 already decided silence; this row only confirms it |
+| Q-06 | The voice guide: three apps whose wording you like, three you cannot stand | S15 | open | Ask once, in one message, before any string is drafted |
+| Q-07 | Whether the assistant may draft two options per string | S1 | open | Yes — you pick, so the words stay yours. Without it, 28 slots are authored from nothing |
+
+## The rules the decisions do not answer
+
+| ID | Question | Session | Status | Recommendation |
+|---|---|---|---|---|
+| Q-08 | `0` on the score keypad: offered, disabled, or absent | S5 | open | Absent. 1–999 with no zero key means an empty submit is impossible (EC-THROW-005) |
+| Q-09 | The sun's reaction to a tap: burst, or wobble | S3 | open | Burst — it is the payout moment and it already pays on every throw |
+| Q-10 | Does the sky move | S3 | open | Static, with one slow parallax drift. A moving sky competes with 25 orbiting bodies |
+| Q-11 | The orbit layout: distribution and scale-down for N = 1…25 | S3 | open | One ellipse per planet, angle from a golden-angle sequence, radius band scaled by √N |
+| Q-12 | The hold window — how short "very short" is | S4 | open | 120 ms to open the arc; below 90 ms it fires on a scroll |
+| Q-13 | The stall point: where a stopped dub sits | S4 | open | 55% of the flight path — past the hand, short of the planet |
+| Q-14 | After the camera shutter: straight to the keypad, or look first | S5 | open | Straight to the keypad. A look-first step is a retake decision nobody has made |
+| Q-15 | Camera permission denied: what the screen is | S5 | open | A full-screen line and one button to Settings. It is the only blocking state in the app |
+| Q-16 | Backspace at one digit | S5 | open | Nothing happens. The key stays enabled, the value stays |
+| Q-17 | Is a title required, and what does save do without one | S8 | open | Required. Save is disabled until one character exists, no error message |
+| Q-18 | A time set with the date cleared (D-69) | S8 | open | The time clears with the date. A time with no date has no meaning in a day-keyed app |
+| Q-19 | Calendar week start: device locale, or pinned | S9 | open | Pinned Monday. The grid is a design object; a moving first column is a different design |
+| Q-20 | DST: the skipped hour and the repeated hour | S9 | open | `Calendar` matching policy for both, and the slot is shown at the shifted hour. No warning |
+| Q-21 | Failed or slow sync resolution (D-94) | S13 | open | Wait up to 3 s behind the fade, then open on local data with no message. Sync is invisible by design |
+| Q-22 | No iCloud account: what the app is | S13 | open | The app works; one line in the log's empty state says the data is on this phone only |
+| Q-23 | Clock tampering (EC-TIME-004) | S13 | deferred | Accepted risk. No server exists, and every mitigation costs the honest user |
+| Q-24 | Two devices, one offline (EC-DATA-003) | build | deferred | Last writer wins, unverified. Needs a fixture, not a screen |
+| Q-25 | Orientation lock | S13 | open | Portrait only. The orbit field is composed for one aspect |
+| Q-26 | The Dynamic Type cap value (D-48) | S13 | open | `.large` through `.accessibility1`. Enough to be generous, not enough to break the arc |
+| Q-27 | Forced dark, stated as a rule (XC-04) | S13 | open | Forced dark, no light appearance in v1 |
+
+## Copy slots the founder has not yet worded
+
+Every `none` row in `COPY.md` is a question, tracked there rather than duplicated here.
+The two that are also structural are Q-01 and Q-02.
+
+---
+
+## Rule
+
+- One row per question. No question lives in prose anywhere else.
+- A question that survives its session becomes a **named debt** in `PROGRESS.md` with an
+  owner and a cost — not a line in a backlog.
+- `waived` means the question was proved meaningless (see EC-TIME-012/013: no monthly or
+  yearly rule exists, so no month-end case does either).

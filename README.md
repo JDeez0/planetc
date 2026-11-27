@@ -7,8 +7,8 @@ A lifetime score, a log of everything you threw, and no accounts — the data is
 yours, in your own iCloud.
 
 **Status:** planning. Documents only, no code — that is a decision (D-23), not an
-unfinished job. 101 decisions — 100 product rules and D-100, the design order — the
-product model closed, zero screens designed.
+unfinished job. 103 decisions — the product rules plus the four method entries D-100…D-103
+— the loop decided, the language not: zero screens, no tokens, no values.
 
 **Target:** iPhone 15 and later · SwiftUI · iOS 26 minimum · no accounts · no
 monetisation · no social · no notifications.

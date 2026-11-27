@@ -7,8 +7,9 @@
 ## Where we are
 
 **The product model is closed.** Every object, every rule of the loop, the economy
-and the object set has a decision behind it: 101 entries, contiguous, none missing —
-**100 product rules plus D-100**, which is the design order rather than a rule.
+and the object set has a decision behind it: 103 entries, contiguous, none missing —
+the product rules plus **D-100…D-103**, the four method entries (design order, the
+onboarding composition, the copy protocol, the roles).
 
 Four entries still defer a *rule* rather than a value, and they are named debt, not
 closure: D-62's `0` key, D-88's burst-or-wobble, D-69's time-with-no-date state,
@@ -49,7 +50,7 @@ and kept only as archaeology.
 perfectionism rule), `AGENTS.md` (planning-phase contract, D-39 specificity rule,
 §2b visual handoff).
 
-**Product** — the description, the derived model, and 99 product decisions covering:
+**Product** — the description, the derived model, and the product decisions covering:
 the loop · two planet classes · the economy (payout once per day, the 1×/1.5×/2×/3×
 ladder, unlimited sun points, halves) · targeting · gates as ritual · the calendar
 as plans-with-marks · logs · the 25-planet cap · edition rules · deletion rules.
@@ -58,7 +59,7 @@ as plans-with-marks · logs · the 25-planet cap · edition rules · deletion ru
 
 ## Next
 
-**The design-phase plan is `PROCESS.md` §2d** — eleven work packages, WP-0…WP-11,
+**The live method is `PROCESS.md` §2d** — twelve work packages, WP-0…WP-11,
 in order, with owners and exit criteria (D-100). Twelve to thirteen sessions.
 
 The order changed on 27 Nov: the **System surface comes before the gate panels**,
@@ -83,7 +84,8 @@ define.
 ### Two tracks run through those packages
 
 **Strings** are elicited per package, as a forced choice of two (D-102). `COPY.md` now
-enumerates **28 slots covering 31 strings** — 17 tier A, 8 tier B, 6 tier C — and only
+enumerates **28 slots covering 31 strings** — 14 tier-A slots holding 17 strings, 8 tier B,
+6 tier C — and only
 **two** of the tier-A slots are blocked on the founder today (the cap refusal, and the one word a
 spent planet carries). The rest need a box to sit in, so they arrive with their
 package.
@@ -153,5 +155,5 @@ testing (D-47) · recurrence semantics beyond daily/weekly · every word of copy
 2. `PLAN.md` §2, §2b, §3 — objects, the rules, the loop.
 3. `PLANNING.md` §8 — the gap register and what it cost to find.
 4. `PROCESS.md` §2c — how a screen gets specified (five artifacts, three statuses).
-5. `PROCESS.md` §2d — the eleven work packages and the readiness bar. The first is
+5. `PROCESS.md` §2d — the twelve work packages and the readiness bar. The first is
    WP-0.

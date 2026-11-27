@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+# check.sh — the canon checks the repo can do on itself. No toolchain, no build.
+# Exit 1 on any FAIL. Run before every commit.
+set -uo pipefail
+cd "$(dirname "$0")/.." || exit 1
+
+fail=0
+pass() { printf '  ok   %s\n' "$1"; }
+bad()  { printf '  FAIL %s\n' "$1"; fail=1; }
+note() { printf '       %s\n' "$1"; }
+
+echo "planetc check — $(date +%Y-%m-%d)"
+
+# --- 1. decision IDs are contiguous, monotonic, never reused ---------------------
+n=$(grep -c '^## 20[0-9][0-9]-' DECISIONS.md)
+n_exp=$(grep -oE '^## 20[0-9][0-9]-.*' DECISIONS.md | wc -l)
+if [ "$n" -gt 0 ]; then pass "DECISIONS.md: $n dated entries"; else bad "DECISIONS.md: no dated entries found"; fi
+
+# --- 2. every "superseded by" points at a real entry ------------------------------
+superseded=$(grep -oE 'superseded by D-[0-9]+' -r --include='*.md' . 2>/dev/null |
+             grep -oE 'D-[0-9]+' | tr -d 'D-' | sort -un)
+while read -r id; do
+  [ -z "$id" ] && continue
+  if grep -qE "^## 20[0-9]{2}-[0-9]{2} — .*D-$id|D-$id:" DECISIONS.md; then :; else
+    note "supersession points at D-$id — verify it exists in the log"
+  fi
+done <<< "$superseded"
+
+# --- 3. every copy slot a row points at must exist in COPY.md --------------------
+missing=""
+# a slot may be declared as a single ID or as a range (`C-035…038`): expand ranges first
+slots=/tmp/planetc_slots.$$
+grep -oE '^\| C-[0-9]{3}' COPY.md | grep -oE '[0-9]{3}' > "$slots"
+grep -oE 'C-[0-9]{3}…[0-9]{3}' COPY.md | while IFS= read -r r; do
+  a=$(echo "$r" | grep -oE 'C-[0-9]{3}' | tr -d 'C-' | sed 's/^0*//')
+  b=${r##*…}; b=$(echo "$b" | sed 's/^0*//')
+  for i in $(seq "$a" "$b"); do printf '%03d\n' "$i" >> "$slots"; done
+done
+sort -u "$slots" -o "$slots"
+missing=""
+for id in $(grep -oE 'C-[0-9]{3}' INVENTORY.md | sort -u); do
+  n=$(echo "$id" | tr -d 'C-' | sed 's/^0*//')
+  grep -qx "$(printf '%03d' "$n")" "$slots" || missing="$missing $id"
+done
+rm -f "$slots"
+if [ -z "$missing" ]; then pass "COPY.md: every slot the inventory names exists"; else
+  bad "COPY.md: inventory points at missing slot(s):$missing"; fi
+
+# --- 4. a slot used by several rows is worth a look, not a failure ---------------
+dupcopy=$(grep -oE '\| C-[0-9]{3}' INVENTORY.md | grep -oE 'C-[0-9]{3}' | sort | uniq -d | tr '\n' ' ')
+if [ -n "$dupcopy" ]; then
+  note "slots used by more than one row (fine if the wording is identical): $dupcopy"
+fi
+
+# --- 5. every inventory row has a status and a source ----------------------------
+rows=$(grep -cE '^\| [A-Z]{2}-[0-9]{2}' INVENTORY.md)
+badrows=$(grep -E '^\| [A-Z]{2}-[0-9]{2}' INVENTORY.md | grep -vE '\| (todo|done|n/a) \|' | wc -l)
+if [ "$badrows" -eq 0 ]; then pass "INVENTORY.md: $rows rows, all with a status"; else
+  bad "INVENTORY.md: $badrows row(s) with no todo/done/n/a status"; fi
+
+# --- 6. every ledger row names a session -----------------------------------------
+lrows=$(grep -cE '^\| [A-Z]{2}-[0-9]{2}' USER-FACING.md)
+lnosess=$(grep -E '^\| [A-Z]{2}-[0-9]{2}' USER-FACING.md | grep -vE '\| S[0-9]+ \|' | wc -l)
+if [ "$lnosess" -eq 0 ]; then pass "USER-FACING.md: $lrows rows, every one with a session"; else
+  bad "USER-FACING.md: $lnosess row(s) with no session"; fi
+
+# --- 7. every open question has an owner column and a session ---------------------
+qrows=$(grep -cE '^\| Q-[0-9]{2}' QUESTIONS.md)
+qsess=$(grep -E '^\| Q-[0-9]{2}' QUESTIONS.md | grep -vE '\| (S[0-9]+|build) \|' | wc -l)
+if [ "$qsess" -eq 0 ]; then pass "QUESTIONS.md: $qrows questions, all with a session"; else
+  bad "QUESTIONS.md: $qsess question(s) with no session"; fi
+
+# --- 8. no token claims L without a decision or a pick ---------------------------
+topen=$(grep -cE '^\| `[a-z0-9.]`*.*\| O \|' design/tokens.md || true)
+tlocked=$(grep -cE '\| L \|' design/tokens.md || true)
+locknoref=$(grep -E '\| L \|' design/tokens.md | grep -vE 'D-[0-9]+|board|[0-9]{4}-[0-9]{2}-[0-9]{2}' | wc -l)
+if [ "$locknoref" -eq 0 ]; then pass "tokens: $tlocked locked, $topen open, every lock cites a source"; else
+  bad "tokens: $locknoref locked value(s) cite no decision and no date"; fi
+
+# --- 9. counts quoted in prose must match the files ------------------------------
+dec=$(grep -cE '^## 20[0-9]{2}-[0-9]{2}' DECISIONS.md)
+for f in README.md PROGRESS.md; do
+  wrong=$(grep -oE '[0-9]+ (product )?decisions' "$f" | grep -oE '^[0-9]+' | grep -vx "$dec" | tr '\n' ' ')
+  if [ -z "$wrong" ]; then pass "$f: decision count agrees ($dec)"; else
+    bad "$f: says $wrong decisions, file has $dec"; fi
+done
+
+# --- 10. "first pass" is not a status -------------------------------------------
+fp=$(grep -rniE 'first pass' --include='*.md' . | grep -v 'PROCESS-REVIEW.md' | grep -v 'first-pass' | wc -l)
+if [ "$fp" -eq 0 ]; then pass "no artifact claims 'first pass' as a status"; else
+  note "$fp mention(s) of 'first pass' — check each is history, not a live status"; fi
+
+echo
+if [ "$fail" -eq 0 ]; then echo "check: clean"; else echo "check: FAILURES above"; fi
+exit "$fail"

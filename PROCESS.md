@@ -5,8 +5,7 @@
 iPhone app, so its stack sections are stale and its product sections remain
 proposals.
 
-Read `DECISIONS.md` first. It now holds nineteen founder answers and is the only
-place a decision counts.
+Read `DECISIONS.md` first. It holds 103 entries and is the only place a decision counts.
 
 ---
 
@@ -142,7 +141,7 @@ unused.
 
 ## 2d. The design phase plan — the work packages
 
-**What this is.** The order that turns 99 product decisions into a specified app
+**What this is.** The order that turns the product decisions into a specified app
 with no code (D-100 is this plan itself, not a product rule). Each package names its artifact, its owner, its exit criterion, and the
 number of sessions it is expected to take. All packages are `todo`.
 
@@ -163,7 +162,7 @@ Method and order are decision **D-100**. Product content is not.
 | WP-10 | **The copy sweep** — the strings every package drafted, reviewed as one voice, plus the four that belong to no surface | artifact 3 | founder | `COPY.md` has a string for every state in the matrix, no two strings share a meaning, and the cap refusal, the multiplier labels and the broken-streak wording are final | 1 |
 | WP-11 | **Readiness review** — the bar below, checked row by row | this section | assistant | every bar item is met or has a named owner and cost | 1 |
 
-**Expected total: twelve to thirteen sessions.** Four of the eleven packages need
+**Expected total: thirteen and a half to fourteen and a half sessions.** Four of the twelve packages need
 founder input — WP-8's two picks, WP-10's sweep, WP-1's states only the founder
 knows, and the **copy elicited inside WP-3…WP-7** (D-102).
 

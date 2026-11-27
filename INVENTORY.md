@@ -24,7 +24,7 @@ has checked it against the content extremes: longest title, 0 planets, 25 planet
 |---|---|---|---|---|---|
 | SH-01 | Launch | Cold launch, data already resolved — a quick fade, no assembly | todo | — | D-93 |
 | SH-02 | Launch | Cold launch, sync not yet resolved — the fade does not end until the flag is known | todo | — | D-94 |
-| SH-03 | Launch | **gap** Sync resolution fails or never returns | todo | C-056 | D-94 names no behaviour |
+| SH-03 | Launch | **gap** Sync resolution fails or never returns | todo | C-065 | D-94 names no behaviour |
 | SH-04 | Shell | Five tabs, System centre, nothing pushed on top | todo | C-029…C-033 | D-24 |
 | SH-05 | Shell | Tab bar hidden — all of onboarding | todo | — | D-24, D-101 |
 

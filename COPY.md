@@ -106,7 +106,8 @@ drafted and confirmed in a batch.
 | C-053 | Empty log | Shop | none |
 | C-054 | Empty score history | Score-history sheet | none |
 | C-055 | Camera permission denied | Gate | none |
-| C-056 | No iCloud account — device-only data | Launch or Shop (D-10, D-94) | none |
+| C-056 | No iCloud account — device-only data | Shop, log empty state (D-10, D-94) | none |
+| C-065 | Sync did not resolve — the app opened on this phone's data | Launch (D-94, Q-21) | none |
 | C-057 | A broken streak, if it is said at all (D-51) | Planet card | none |
 | C-058 | At the cap, in the form rather than before it | Create-plan form | none |
 
