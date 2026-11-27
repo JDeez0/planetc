@@ -110,6 +110,21 @@ values.md              numbered elements with current values
 and the reply looks like `3 bigger · 6 lower · 4 duller · arc from C4`. Then you
 change the values, re-render, and say what changed in one line.
 
+## 2c. How a reply is written
+
+**The rules live in the global directive**, `~/.pi/agent/AGENTS.md` § *Write replies
+for the way they are actually read*, and that is the only home for them. They are
+personal communication preferences rather than properties of this project, so they
+belong where every session loads them.
+
+Look there for: the bottom-up scan order and its rank-to-position mapping, the one-to-five section judgement, claim-carrying headings, prose-by-default, the 450–550 word
+band, the three prohibitions, and the scope discipline.
+
+Two things this file still owns. Repo documents — this one, `PLAN.md`,
+`DECISIONS.md`, `README.md`, `PROGRESS.md`, `research/*.md` — keep conventional order
+and conventional headings; the mapping is for chat replies only. And if the two ever
+disagree, the global file wins, because it is the file a session cannot miss.
+
 ## 3. Target (fixed)
 
 | | |
@@ -204,5 +219,5 @@ Canonical: playbook `METHOD.md` §2–3 and `STANDARD.md` §8.
 | How do I run a session? | playbook `METHOD.md`, `CHECKLISTS.md` |
 | What is the visual law? | playbook `DESIGN.md`, `TASTE.md` |
 | Why a rule exists | playbook `LESSONS.md` |
-| How do I write a reply? | `~/.pi/agent/AGENTS.md` § *Write replies for the way they are actually read* — a global directive, not a project one |
+| How do I write a reply? | `~/.pi/agent/AGENTS.md` (see §2c) |
 | What is currently true? | `PROGRESS.md` |
