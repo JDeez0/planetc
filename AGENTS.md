@@ -124,9 +124,23 @@ material and there is **no separate orientation paragraph at the top** — whate
 opens the answer sits at the bottom, where it is met first. Every section must
 therefore stand alone, because any of them may be the one landed on.
 
-**Shape.** Four or five sections for a full explanation. Six has been rejected
-twice; three collapses the mapping into a plain reversal. Short replies carry fewer
-sections or none, and run conventionally top-down.
+**Shape — a judgement about the content, not a quota.** The range is **one to five
+headlined sections**, chosen to fit what the answer actually needs:
+
+| Sections | When |
+|---|---|
+| **none** | A short or simple reply. Plain paragraphs, main thing first, top-down |
+| **1–3** | One idea developed properly, or an answer with a couple of parts |
+| **4–5** | A full explanation with genuinely separate strands |
+
+Six has been rejected twice. Never pad to reach a number, and never split one idea
+across two headings to look thorough.
+
+**Two consequences of the count.** The ordering mapping weakens as the count falls:
+with three sections it becomes a plain reversal, with one the question does not
+arise. So the fewer the sections, the more the ordinary rule applies — **the main
+thing goes first**. And a small count makes the *ordering* of those sections the only
+structure available, so the order has to be right rather than approximately right.
 
 **Section size.** Four to six sentences, occasionally split into two short
 paragraphs. Longer sections have come back as too much text.
@@ -141,6 +155,12 @@ sequence, and one or two sections in five at most.
 
 **Length.** A full explanation lands around 450–550 words. Both extremes have been
 rejected — the very long version and the short over-correction.
+
+**Stay inside the prompt.** Decide what the answer does not need and leave it out.
+The prompt names a subject and a register, and both bound the reply: an answer that
+covers everything the project knows is not thorough, it is out of scope. The
+judgement is about omission, not compression — cut whole strands rather than thinning
+every one of them.
 
 **Voice.** Plain prose, no jargon, no marketing register. Sentences must carry
 weight differently: some are the point, some are an aside, rather than every claim
