@@ -111,20 +111,21 @@ may be built on them.
 95. 2026-11-26 — The second swipe is the shot; a gate stops the dub until a third
 96. 2026-11-26 — A planet that pays nothing opens no gate
 97. 2026-11-26 — Leaving the app mid-gate cancels the throw
-98. 2026-11-26 — The two gates are not the same kind of panel
+98. 2026-11-26 — The two gates are not the same kind of panel (supersedes D-57's "two full-screen panels")
 99. 2026-11-26 — The dub stops part-way on the second swipe and resumes from there
 100. 2026-11-27 — Design structure runs in a fixed surface order, the System first
+101. 2026-11-27 — Onboarding runs on the System composition, without chrome
 
 ## Current truth (read first)
 
 | Topic | State |
 |---|---|
 | The loop and the gesture | D-95 — **decided**: swipe · hold · aim · swipe · gate · swipe |
-| Navigation and surfaces | D-2 — **open** |
-| Colour, radius, chrome | D-3 — **open** |
-| Gamification | D-4 — **open** |
-| Mutation model | D-5 — **open** |
-| Persistence (no backend) | D-6 — founder direction; adapter not built |
+| Navigation and surfaces | D-24 — **decided**: five tabs (supersedes D-2) |
+| Colour, radius, chrome | **open** — D-3's draft values are void with D-20/D-22; near-black (D-38) and one typeface (D-37) stand; values are WP-8 |
+| Gamification | D-25 → D-63, D-67, D-77, D-81, D-85 — **decided** (supersedes D-4) |
+| Mutation model | D-26, D-30, D-34 — **decided**: no undo, mis-throw deferred (D-46) (supersedes D-5) |
+| Persistence | D-10 — **decided**: iCloud private DB; D-6's `localStorage` key is void with D-20/D-22 |
 | Platform order | D-7 — **decided**: iPhone v1 |
 | Device floor | D-8 — **decided**: iPhone 15 |
 | Time base | D-9 — **decided**: local device date |
@@ -135,15 +136,14 @@ may be built on them.
 | Deployment floor | D-21 — **decided**: iOS 26 |
 | Scaffold | D-22 — **deleted** |
 | Artifacts during planning | D-23 — **none** |
-| Navigation | D-24 — **decided**: Calendar · Plans · System · Shop · Profile |
-| Economy | D-25 — **decided**: 1 pt/dub, 1.5× on streak planets |
-| Planet lifecycle | D-26 — **decided**: completes → grey → shrinks → gone in 20 s |
+| Economy | D-63, D-67, D-77, D-81, D-85 — **decided**: one payout per planet per day; the 1×/1.5×/2×/3× ladder; the sun pays every throw |
+| Planet lifecycle | D-34 — **decided**: grey → shrink over **2 s** → flash → gone (supersedes the 20 s in D-26) |
 | Time & targeting | D-27 — **decided**: free-form throws, swipe-time calendar, plans as slots |
 | Counter | D-28 — **decided**: lifetime points |
 | Planet colour | D-29 — **decided**: user picks, default blue |
 | Completion | D-30 — **decided**: one dub, **one-shot planets only** (see D-45) |
 | After death | D-31 — **decided**: card stays, planet greys |
-| Streak availability | D-32 — **decided**: only with repeat on |
+| Streak availability | D-82 — **decided**: only with **daily** repeat; weekly has none (narrows D-32) |
 | Card on completion | D-33 — **decided**: the card leaves; logs keep history |
 | Death duration | D-34 — **decided**: 2 s, then a flash, then the count |
 | Points timing | D-35 — **decided**: at impact, always |
@@ -189,7 +189,7 @@ may be built on them.
 | Calendar mark | D-78 — **decided**: on the due day, saying when it was hit |
 | At the cap | D-79 — **decided**: the first refusal in the app |
 | Sun throws in the log | D-80 — **decided**: one collapsed row per day |
-| Ladder | D-81 — **decided**: 1.5 / 2 at 7 / 3 at 30, capped |
+| Ladder | D-81 — **decided**: 1.5 / 2 at 7 / 3 at 30, capped (supersedes D-76's `25 × 1.5 = 37.5` ceiling; the real ceiling is 75) |
 | Weekly streaks | D-82 — **decided**: none |
 | After a break | D-83 — **decided**: 1×, rebuilding through 1.5 at 2 days |
 | Sun row detail | D-84 — **decided**: expands to individual throws |
@@ -209,6 +209,7 @@ may be built on them.
 | Gate panel shapes | D-98 — **decided**: camera full-screen, keypad a sheet |
 | Where the dub stops | D-99 — **decided**: part-way, and resumes |
 | Design order | D-100 — **decided**: System before the gates; inventory and flows first |
+| Onboarding's surface | D-101 — **decided**: the System composition, without chrome |
 | Streak count | D-60 — **decided**: a number on the card; a flash on the planet |
 | Plans order | D-61 — **decided**: next due time |
 | Score input | D-62 — **decided**: 1–999, never empty |
@@ -2294,3 +2295,39 @@ gets re-chosen (§2c). All surfaces in parallel — rejected: one writer, one or
 
 **Status:** decided by the assistant. Method, not product; no founder sign-off
 needed. The `PROGRESS.md` "Next" list is rewritten to match in the same change.
+
+---
+
+## 2026-11-27 — Onboarding runs on the System composition, without chrome
+
+**Decision.** The nine onboarding beats take their two dubs on **the System
+composition itself** — the same sun, arc, planet and burst the loop uses — with the
+tab bar hidden and no navigation. Onboarding is not a separate loop, a separate
+surface, or a second implementation of the throw.
+
+**Why.** `PLAN.md` §6 has the script taking a dub on S3 and a throw at the born
+planet on S6, with the arc showing `me` and `Test` segments (C-018, C-019), and
+`PLAN.md` §4 already hides the tab bar for all of onboarding. So the script already
+describes the System surface. INV-010 ("nothing outside the System tab can create a
+dub") contradicted it in writing, which made a builder's first question — *where
+does this screen live?* — unanswerable.
+
+**Alternatives.** A separate, simplified onboarding gesture — rejected: two throw
+implementations is the drift `PROCESS.md` §5's token gate exists to prevent, and the
+founder's script shows the real arc. Onboarding inside the tab bar with the chrome
+hidden per-screen — rejected: D-24's tab bar is a shell, not a per-screen flag.
+
+**Consequences.**
+- The System surface must therefore be buildable with **zero planets** and with the
+  counter at 1, and it must render with the tab bar absent (the register's "first
+  launch" state, `PLAN.md` §8 #10, is the same code path).
+- INV-010 is restated as the System *composition*, not the System *tab*.
+- Whatever the onboarding planet carries — gates or none — is now a question about
+  one planet's fields, not about a separate screen. **Open, founder's:** the script
+  says "a gated-looking throw", but D-96 opens a gate only when the target still owes
+  a payment *and* has a gate, so the beats differ depending on the demonstration
+  planet's toggles. Two readings: both gates on (the three-swipe path is taught), or
+  no gates (only the two-swipe path is taught, and "gated-looking" is visual).
+
+**Status:** decided by the assistant — structural, following from D-24, D-95 and the
+founder's own script. The demonstration planet's gate fields remain the founder's.

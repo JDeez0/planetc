@@ -7,7 +7,8 @@ A lifetime score, a log of everything you threw, and no accounts — the data is
 yours, in your own iCloud.
 
 **Status:** planning. Documents only, no code — that is a decision (D-23), not an
-unfinished job. 100 decisions, the product model closed, zero screens designed.
+unfinished job. 101 decisions — 100 product rules and D-100, the design order — the
+product model closed, zero screens designed.
 
 **Target:** iPhone 15 and later · SwiftUI · iOS 26 minimum · no accounts · no
 monetisation · no social · no notifications.
@@ -19,10 +20,10 @@ monetisation · no social · no notifications.
 | Order | File | Why |
 |---|---|---|
 | 1 | `PROGRESS.md` | Where we are, what is next, what is deliberately open |
-| 2 | `DECISIONS.md` | The only place a decision counts — **Current truth table first**, then read forward from D-45 |
+| 2 | `DECISIONS.md` | The only place a decision counts — **Current truth table first**, then read forward from D-45. Entry bodies are append-only, so a superseded entry still reads as live: trust the truth table and the Index markers, not an old entry's own status line |
 | 3 | `PLAN.md` | The derived product model: objects, rules, loop, surfaces, undesigned list |
 | 4 | `DESCRIPTION.md` | The founder's description, verbatim. The source everything derives from |
-| 5 | `PROCESS.md` | How work is done: gates, artifact set (§2c), the perfectionism rule |
+| 5 | `PROCESS.md` | How work is done: gates, artifact set (§2c), the perfectionism rule, and the design-phase plan (§2d: WP-0…WP-11, the readiness bar, the D-23/D-40 deadlock) |
 | 6 | `AGENTS.md` | Rules for assistant sessions; D-39 specificity rule; visual handoff (§2b) |
 | 7 | `PLANNING.md` | The register: the three real dangers, and the gap register (pass 2) |
 | 8 | `research/` | Six files of evidence, with sources |

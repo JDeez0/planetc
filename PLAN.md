@@ -9,7 +9,8 @@ file wins on structure.
 
 This replaces the previous `PLAN.md`, which described a browser app with four
 lenses; that product no longer exists. **As of 27 Nov 2026 the derived model is
-closed** — 100 decisions, no known semantic gap. What remains is the list in §8, which
+closed** — 100 product decisions and one method decision (D-100, the design order),
+no known semantic gap in the loop, the economy or the object set. What remains is the list in §8, which
 is all design.
 
 ---
@@ -22,17 +23,17 @@ is all design.
 | **plan / planet** | synonymous. A user-made intention. Appears as an orbiting body and as a card. | |
 | **sun / "me"** | the user's chosen icon. The centre. A throw target. | Also the colourway for every burst. |
 | **throw** | sending a dub to a target | **Not "feed". The word "fed" is banned.** |
-| **take a dub** | the two-swipe act that produces one | |
+| **take a dub** | the gesture that produces one: two swipes, or three when the target still owes a payment and has a gate (D-95, D-96) | |
 | **system** | the whole arrangement: sun, orbits, planets | The centre tab. |
 
 ## 2. Objects
 
-**Dub** — created by two swipes. Worth 1 point at impact. Carries a **kept photo**
+**Dub** — created by the gesture in §3 (two swipes, or three when the target still owes a payment and has a gate — D-96). Worth 1 × the ladder at impact. Carries a **kept photo**
 and/or a score when its target demands them (D-52: the photo gate cannot fail).
 Every dub is written to the log. Nothing else about a dub has been specified.
 
 **Planet** — Title, Description, a day and time, `repeat` (off / daily / weekly),
-`streak` (unavailable until repeat is on), a `photo` gate, a `score` gate, and a
+`streak` (unavailable until **daily** repeat is on; weekly has none — D-82), a `photo` gate, a `score` gate, and a
 colour chosen at creation (default: the baby blue of the new-plan button). Shows
 as an orbiting body and as a card in Plans.
 
@@ -51,24 +52,28 @@ throws. Source of the burst colour.
 **Day** — the local calendar date on the device, starting at **midnight**, with no
 setting (D-50). Day-derived states are computed on read, never flipped by a timer.
 
-**Points** — a score, never a currency. 1 per dub, always, at impact. Lifetime
-total, shown in one place and read in two.
+**Points** — a score, never a currency. **A planet pays once per day** and every
+later throw at it pays 0 (D-63, D-67); that one payment is `1 × multiplier` by the
+ladder in §2b (D-77, D-81, D-85). **The sun pays 1 on every throw and never dims**
+(D-73). Points land at impact (D-35). Lifetime total, shown in one place and read
+in two.
 
 **Log** — every dub, with whatever it carried: nothing, a **photo** (D-53), a
 **score** (D-54), or both. It lives at the bottom of the **Shop** tab. The only
-archive; planets leave no trace once they die. Rows are heterogeneous and always
-name the planet that was hit. **Deleting a planet does not delete its dubs
+archive; planets leave no trace once they die. Rows are heterogeneous and name the
+planet that was hit — except the sun's collapsed day row, which has no planet name
+and expands to the individual throws (D-80, D-84). **Deleting a planet does not delete its dubs
 (D-71)**, so a row must keep the planet's name as it was, not a live reference.
 
 ## 2b. Rules
 
-Six rules, and every screen obeys them.
+Every screen obeys these.
 
 | Rule | Source |
 |---|---|
 | A day is the local calendar date, starting at midnight. No setting. | D-50 |
-| **A planet pays once per day.** The first throw at it that day pays 1, or 1.5 if `streak` is on. Every later throw that day pays 0 — but is still allowed. | D-63, D-67 |
-| Totals are sums of 1s and 1.5s, so they end in `.0` or `.5`. Stored as half-points. | D-59 |
+| **A planet pays once per day.** The first throw at it that day pays `1 × multiplier` (see the ladder row); every later throw that day pays 0 — but is still allowed. | D-63, D-67 |
+| Totals are sums of whole points and halves, so they end in `.0` or `.5`. Stored as half-points. | D-59, D-81 |
 | A scheduled day/time **never restricts a throw**. It places the planet on the calendar and sorts Plans. | D-70 |
 | A one-shot planet dies on its first throw. A repeating planet survives and dims for the rest of that day. | D-30, D-45, D-49 |
 | Plans is ordered by **next due time**, soonest first; undated planets sit above all of them. | D-61, D-65 |
@@ -233,8 +238,8 @@ lifecycle (D-26, D-30, D-33, D-34, D-35) · free-form throwing and plans as slot
 (D-32) · a score, never spent (D-36) · one typeface (D-37) · near-black (D-38).
 
 **The model, end to end:** two planet classes (D-45) · a day starts at midnight
-(D-50) · one payout per planet per day, 1 or 1.5, halves stored as half-points
-(D-59, D-63, D-67) · a miss costs nothing unless `streak` is on (D-51) · the card
+(D-50) · one payout per planet per day, `1 × ladder`, halves stored as half-points
+(D-59, D-63, D-67, D-81) · a miss costs nothing unless `streak` is on (D-51) · the card
 mirrors the planet and carries the streak number (D-58, D-60) · a photo is kept and
 read in the log (D-52, D-53) · a score belongs to the dub and opens from the card
 (D-54) · both gates are ritual, never validation (D-52, D-56) · camera then score,
@@ -244,11 +249,12 @@ frozen, and deletable with the log kept (D-71, D-72).
 ## 10. What is open, and whose it is
 
 **The founder owns:** how a broken streak looks, what the Profile tab is, the five
-icons as drawn objects, the colour values, the typeface, every word on screen, and
-what a plan does when `repeat` is on but the day has passed.
+icons as drawn objects, the colour values, the typeface, and every word on screen.
 
-**The assistant owns:** the DST skipped-hour policy, the timezone-travel rule, the
-month-end and leap-day rules, the clock-tamper position, which typeface candidates
-meet "one family with hierarchy", the spacing and radius scales, the symbol
+**The assistant owns:** the DST skipped-hour policy, the clock-tamper position,
+the state of a plan whose time is set but whose date is cleared (D-69), what
+happens behind the launch fade when sync resolution is slow or fails (D-94), the
+keypad's `0` rule (D-62), the sun's reaction — burst or wobble (D-88), which
+typeface candidates meet "one family with hierarchy", the spacing and radius scales, the symbol
 lexicon, the arc's geometry, the orbit maths with many planets, and every motion
 value except the 2-second death.

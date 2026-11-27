@@ -6,16 +6,21 @@
 
 ## Where we are
 
-**The product model is closed.** As of D-93 there is no known semantic hole left in
-the product: every object, every rule and every state a screen must obey has a
-decision behind it. 100 decisions, contiguous, none missing.
+**The product model is closed.** Every object, every rule of the loop, the economy
+and the object set has a decision behind it: 101 entries, contiguous, none missing —
+**100 product rules plus D-100**, which is the design order rather than a rule.
+
+Four entries still defer a *rule* rather than a value, and they are named debt, not
+closure: D-62's `0` key, D-88's burst-or-wobble, D-69's time-with-no-date state,
+and D-94's slow-or-failed sync resolution. None blocks a wireframe; all four must
+be decided before the loop is built.
 
 What does **not** exist: a single designed screen. No layout, no typeface, no
 colour values, no spacing scale, no copy beyond the onboarding script the founder
-wrote. That is the next phase's entire job.
+wrote. That is the next phase's entire job — `PROCESS.md` §2d, WP-0…WP-11.
 
 The description itself is `DESCRIPTION.md` — the founder's words, verbatim, with
-`[sic]` flags left intact. `PLAN.md` is the derived model: objects, six rules, the
+`[sic]` flags left intact. `PLAN.md` is the derived model: objects, the rules, the
 loop, the five surfaces, and the list of what is still undesigned.
 
 An earlier web scaffold was deleted (D-22); `TECH-DECISIONS.md` is stamped **void**
@@ -88,15 +93,25 @@ app surfaces, deleted after the picks. **Nothing else blocks.**
 **The founder's** — the copy, in full. Specifically the two that are load-bearing:
 the **cap refusal sentence** (the only refusal in the app, D-79) and the wording
 that must stay **kind-neutral** because D-74 forbids calling a planet a task or a
-goal. Also: how a broken streak looks (D-51) and the five icons as drawn objects.
+goal. Also: how a broken streak looks (D-51), the five icons as drawn objects, and
+**whether the onboarding demonstration planet carries both gates** — D-96 opens a gate
+only when the planet has one *and* still owes a payment, so the script's
+"gated-looking throw" teaches either the three-swipe or the two-swipe path depending
+on two fields nobody has set (D-101).
 
-**The assistant's, to decide when they bite** — the DST skipped-hour policy, the
-timezone-travel rule, the clock-tamper position, the orbit layout for N ≤ 25, the
-hold-window duration, and every motion value except the 2-second death.
+**The assistant's, to decide when they bite** — the DST skipped-hour policy (and its
+repeated-hour twin), the clock-tamper position, the orbit layout for N ≤ 25, the
+hold-window duration, and every motion value except the 2-second death. The five
+uncertainty classes are listed as readiness-bar item 5 in `PROCESS.md` §2d.
 
-**No inferences left.** The last one — where in the sequence a gate opens — was
-confirmed by D-95: `swipe · hold · aim · swipe · gate · swipe`. The model is complete
-with nothing marked *(inferred)*.
+**Resolved, do not re-open:** timezone travel is the device's zone at throw time
+(D-9, D-50; `PLANNING.md` §G, A7) — the date-line anomaly is accepted. Month-end and
+leap-day rules are moot: `repeat` is `off / daily / weekly` only (D-82), so no
+`BYMONTHDAY` case exists.
+
+**No inferences left in the loop.** The last one — where in the sequence a gate
+opens — was confirmed by D-95: `swipe · hold · aim · swipe · gate · swipe`. Nothing
+in §3 of `PLAN.md` is marked *(inferred)*.
 
 ## Known consequences and deliberate oddities
 
@@ -122,7 +137,7 @@ testing (D-47) · recurrence semantics beyond daily/weekly · every word of copy
 ## How to resume in one minute
 
 1. `DECISIONS.md` — read the **Current truth** table, then D-45 onward.
-2. `PLAN.md` §2, §2b, §3 — objects, six rules, the loop.
+2. `PLAN.md` §2, §2b, §3 — objects, the rules, the loop.
 3. `PLANNING.md` §8 — the gap register and what it cost to find.
 4. `PROCESS.md` §2c — how a screen gets specified (five artifacts, three statuses).
 5. `PROCESS.md` §2d — the eleven work packages and the readiness bar. The first is

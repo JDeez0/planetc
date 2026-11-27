@@ -1,8 +1,9 @@
 # Edge cases
 
 Named hard cases, each with the expected behaviour and the decision that sets it.
-Status: `planned` · `tested` · `waived`. No test harness exists yet (D-23), so every
-row is `planned`.
+Status: `planned` · `tested` · `waived`, plus `open` where no decision exists yet.
+No test harness exists yet (D-23), so no row is `tested`; a row left `open` is a
+question, not a case.
 
 A row here is a **case the code must handle**. A row in `INVARIANTS.md` is a **truth
 no single screen can see**.
@@ -23,9 +24,9 @@ no single screen can see**.
 |---|---|---|---|
 | EC-TIME-010 | DST spring-forward: a 02:30 slot does not exist | Policy is the assistant's. RFC resolves 02:30→03:30; `Calendar` resolves 02:37→03:00 or 03:37 depending on matching policy | open |
 | EC-TIME-011 | DST fall-back: 01:30 happens twice | Unwritten | open |
-| EC-TIME-012 | A monthly plan on the 31st, in February | Unwritten; `BYMONTHDAY=31` skips the month rather than clamping | open |
-| EC-TIME-013 | 29 February on a yearly rule | Unwritten; yearly repeat is not in v1, so possibly moot | open |
-| EC-TIME-014 | Locale week start (Sunday vs Monday) | Unwritten; `Calendar.firstWeekday` is locale-derived and read-only in the UI | open |
+| EC-TIME-012 | A monthly plan on the 31st, in February | **Waived — moot.** `repeat` is `off / daily / weekly` only (D-82); no monthly rule exists, so there is no `BYMONTHDAY` case | waived |
+| EC-TIME-013 | 29 February on a yearly rule | **Waived — moot.** No yearly repeat in v1 (D-82) | waived |
+| EC-TIME-014 | Locale week start (Sunday vs Monday) | **Open for the month grid**, not for the rule engine: `Calendar.firstWeekday` is locale-derived and **settable** (`PROCESS.md` §2, `research/TIME.md` §weekdays), so the question is whether the Calendar grid follows the device locale or is pinned. Decided in WP-6 | open |
 
 ## Payout — decided
 
