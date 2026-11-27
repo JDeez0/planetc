@@ -153,19 +153,37 @@ Method and order are decision **D-100**. Product content is not.
 | WP-0 | **Method scaffolding** — this section, the artifact registry, the state-matrix template, the device matrix | registry table, all rows `todo` | assistant | every surface × state has a row and a status; the device matrix names a render device | 0.5 |
 | WP-1 | **Screen & state inventory** | artifact 1 | assistant | one line per surface per state, including **no-iCloud**, **at the cap**, **first launch**, **camera denied**, and **reinstall over restored data** | 1 |
 | WP-2 | **Flows**, activity level, not feature level | artifact 1b | assistant | cold launch → onboarding → one dub (all three gate branches) → make a plan → review → delete → reinstall; every abandon and cancel edge drawn | 1 |
-| WP-3 | **The System surface** — sun, orbits, counter, tab bar, the touch card, the aim viewport | artifact 2 | assistant | box wireframe at **N = 0, 1, 6, 12, 25**; the arc radius, the viewport size and the **dub's stall point** are numbers, and the orbit curve is a formula | 1–2 |
+| WP-3 | **The System surface** — sun, orbits, **the sky**, counter, tab bar, the touch card, the aim viewport | artifact 2 + 3 | assistant | box wireframe at **N = 0, 1, 6, 12, 25**; the arc radius, the viewport size and the **dub's stall point** are numbers; the orbit curve is a formula; the sky has a density and a rule for whether it moves | 1–2 |
 | WP-4 | **The two gate panels** and the transition between them | artifact 2 | assistant | camera (full-screen) and keypad (sheet over scrim) wired against WP-3's stall position; both abandon paths drawn | 1 |
 | WP-5 | **The planet card and the Plans cards** — the six-things problem | artifact 2 | assistant | what the card shows **at rest** versus **on tap**, decided once; the list form mirrors it | 1 |
 | WP-6 | **The create-plan form and the Calendar** — month grid and day/hours | artifact 2 | assistant | field order on the sheet; a scheduled slot and a hit mark coexist at the same hour; `new plan` at the cap drawn | 1 |
-| WP-7 | **Shop, log rows, score history, and every empty state** | artifact 2 | assistant | one row shape each for photo, score, both, neither, deleted planet, sun day-row; the score-history sheet and its empty case | 1 |
+| WP-7 | **Shop, log rows, score history, empty states, and the two deletions** — a planet and a photo | artifact 2 + 3 | assistant | one row shape each for photo, score, both, neither, deleted planet, sun day-row; the score-history sheet and its empty case; the deletion gesture, its confirmation and its strings | 1–2 |
 | WP-8 | **Tokens** — type, colour, space, radius, motion | artifact 5 | assistant proposes; founder picks typeface and colour | every value typed; the **dim token specified once for three surfaces** (D-86); the shared impact animation specified once (D-49); the icon lexicon of seven glyphs; all motion except the 2 s death | 2 |
 | WP-9 | **The state matrix** and the third-pass audit | artifact 4 | assistant | each surface × each state × content extremes (longest title, 0 planets, 25 planets); every third pass reviewed | 1 |
-| WP-10 | **The copy pass** | artifact 3 | founder | `COPY.md` has a string for every state in the matrix; the cap refusal, the multiplier labels and the broken-streak wording exist | 1 |
+| WP-10 | **The copy sweep** — the strings every package drafted, reviewed as one voice, plus the four that belong to no surface | artifact 3 | founder | `COPY.md` has a string for every state in the matrix, no two strings share a meaning, and the cap refusal, the multiplier labels and the broken-streak wording are final | 1 |
 | WP-11 | **Readiness review** — the bar below, checked row by row | this section | assistant | every bar item is met or has a named owner and cost | 1 |
 
-**Expected total: twelve to thirteen sessions.** Three of the eleven packages need
-founder input — WP-8's two picks, WP-10 in full, and WP-1's states only the founder
-knows.
+**Expected total: twelve to thirteen sessions.** Four of the eleven packages need
+founder input — WP-8's two picks, WP-10's sweep, WP-1's states only the founder
+knows, and the **copy elicited inside WP-3…WP-7** (D-102).
+
+### Strings are elicited inside each package, not saved for the end
+
+D-102. Copy is artifact 3 and it travels with artifact 2: every structure package
+above drafts its own strings into `COPY.md` in the same change as its wireframe,
+and the founder picks between drafted options at that point. Three tiers:
+
+| Tier | What it is | When | Why then |
+|---|---|---|---|
+| **A — structural** | strings whose length or count decides layout: tab names, form labels, the gate panels' verbs, the cap refusal, the multiplier labels, the delete confirmation | before the wireframe of the screen that holds them | A card that fits a 4-word title does not fit a 14-word refusal discovered later |
+| **B — state** | one line per state in the matrix: empty, capped, dimmed, broken streak, camera denied | with the matrix (WP-9) | The state list is not known until the inventory exists |
+| **C — incidental** | notices, sheet titles, button verbs with one obvious wording | drafted by the assistant, confirmed in a batch | Cheap to change, expensive to discuss one at a time |
+
+**Every tier-A and tier-B string is a forced choice of two**, differing in exactly
+one dimension — length, tense, case, or warmth — with what each choice costs stated
+beside it (PROCESS §2c, elicitation protocol items 3 and 5). Never "what should this
+say". The founder's words remain the decision (D-39); nothing here lets the
+assistant invent a voice.
 
 ### The readiness bar — what must be true before the founder can lift D-23
 

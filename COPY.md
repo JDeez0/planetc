@@ -73,16 +73,64 @@ From the S5 demonstration table. These are the only field labels that exist.
 
 ## Pending — nothing below exists yet
 
-| What | Blocked by |
-|---|---|
-| The cap refusal sentence | Founder (D-79) |
-| The multiplier label at each rung, e.g. `1x`, `1.5x`, `2x`, `3x` | Formatting only (D-85) |
-| Gate panel strings: shutter, keypad, back/close, "enter a number" | Gate layout |
-| Log row strings: the sun's day summary, an expanded throw, a deleted planet's name | Log layout |
-| Score-history sheet title and its empty state | Card design |
-| Every empty state: no planets, no dubs, no log, no score history | Screen design |
-| The 25-planet message's buttons | Founder |
-| Privacy-policy link and credits | Profile is deferred (D-89), so these have no home |
+Strings are drafted **per surface, inside its structure package** (D-102), as a
+forced choice of two wordings. Status: `none` · `draft` · `chosen`. A tier-A slot is
+filled **before** its wireframe; a tier-B slot with the matrix; a tier-C slot is
+drafted and confirmed in a batch.
+
+### Tier A — structural. Length decides layout.
+
+| ID | Slot | Screen | Needs | Status |
+|---|---|---|---|---|
+| C-034 | The cap refusal: one sentence, plus its two buttons | Plans / form, at 25 planets | Founder (D-79) | none |
+| C-035…038 | The multiplier label at each rung — `1x`, `1.5x`, `2x`, `3x` — and its format when it is a streak count plus a rate | Planet card, Plans card, form (replaces C-026) | Formatting, founder confirms | none |
+| C-039 | The streak count's format — bare number, or number plus a unit | Planet card, Plans card | Founder (D-60) | none |
+| C-040 | Camera gate: the shutter's verb | Gate, full-screen | Layout (WP-4) | none |
+| C-041 | Camera gate: the way out | Gate, full-screen | Founder — D-66 cancels the whole throw, so this word carries a lot | none |
+| C-042 | Keypad gate: its one instruction line | Gate, sheet | Layout (WP-4) | none |
+| C-043 | Keypad gate: confirm's verb | Gate, sheet | Layout (WP-4) | none |
+| C-044 | The form's save verb | Create-plan form | Layout (WP-6) | none |
+| C-045 | The date-cleared state — what `Day and time` reads when cleared | Create-plan form (D-69) | Layout (WP-6) | none |
+| C-046 | Delete a planet: the confirmation, its verb and its way out | Card, Plans | Layout (WP-7) | none |
+| C-047 | Delete a photo: the same three | Log, full-size view | Layout (WP-7) | none |
+| C-048 | Calendar month header format and the weekday initials | Calendar month | Layout (WP-6) | none |
+| C-049 | The hit mark's date string — it states when the dub was actually thrown (D-78), which may not be the due day | Calendar, month and day | Layout (WP-6) | none |
+| C-050 | The day-state word on a spent planet — one word, or nothing at all (D-91 says nothing is said for a whole spent day) | Planet card, Plans card | Founder | none |
+
+### Tier B — state. One line per row of the matrix.
+
+| ID | Slot | Screen | Status |
+|---|---|---|---|
+| C-051 | No planets yet | System, Plans | none |
+| C-052 | No dubs today | System | none |
+| C-053 | Empty log | Shop | none |
+| C-054 | Empty score history | Score-history sheet | none |
+| C-055 | Camera permission denied | Gate | none |
+| C-056 | No iCloud account — device-only data | Launch or Shop (D-10, D-94) | none |
+| C-057 | A broken streak, if it is said at all (D-51) | Planet card | none |
+| C-058 | At the cap, in the form rather than before it | Create-plan form | none |
+
+### Tier C — incidental, drafted by the assistant, confirmed in a batch.
+
+| ID | Slot | Screen | Status |
+|---|---|---|---|
+| C-059 | Score-history sheet title | Sheet | none |
+| C-060 | The sun's collapsed day row summary (D-80) | Shop, log | none |
+| C-061 | An expanded throw inside that row (D-84) | Shop, log | none |
+| C-062 | A deleted planet's name as it reads in a log row (D-71) | Shop, log | none |
+| C-063 | Photo and score indicators inside a row | Shop, log | none |
+| C-064 | Privacy-policy link, credits, version number | Profile — deferred (D-89), so no home yet | none |
+
+**No strings are needed on the System surface itself** beyond the arc's two labels
+(C-018, C-019) and the counter — there are no titles on the rings (`PLAN.md` §4), which
+is why the busiest screen owes the copy the least.
+
+## One voice, and how it is found
+
+Before any of the above is drafted, one question does most of the work: **three apps
+whose wording you like and three whose wording you cannot stand**, with one line
+each on why (`PROCESS.md` §2c, reverse-demo — item 4). That produces a voice guide
+the drafts are written against, instead of a guess dressed as a house style.
 
 ## Retired
 

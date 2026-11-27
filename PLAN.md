@@ -195,6 +195,22 @@ This is a design-system element and it does not exist yet.
 
 ## 8. Not yet designed
 
+**Four kinds of thing live in this list, and they need four different artifacts.**
+Read the number as a classification, not a ranking:
+
+| Kind | What it needs | Artifact | Owner | Items |
+|---|---|---|---|---|
+| **Layout** | a box wireframe + its strings | artifact 2 + 3 | assistant, strings founder | 1–8, 13 |
+| **State** | a row in the inventory and the matrix | artifact 1 + 4 | assistant | 10, 17 |
+| **Value** | a token or a motion number | artifact 5 | assistant, colourways founder | 11, 12, 15 |
+| **Rule** | a decision entry, because behaviour is undefined | `DECISIONS.md` | assistant or founder | 14, and half of 16 |
+| **Deferred** | nothing until the build phase | — | founder | 9 |
+
+Two items — **13 the sky** and **16 deleting a planet and a photo** — were absent
+from the work packages in `PROCESS.md` §2d entirely; they are now in WP-3 and WP-7.
+Everything except 11, 12 and 15 can be specified **without a render**, which means
+this list is not blocked by the D-23/D-40 question in §2d.
+
 Ordered by how much the rest depends on them. Semantics for the gates are now
 settled (D-52, D-55–D-57, D-62, D-66); what is missing is layout.
 

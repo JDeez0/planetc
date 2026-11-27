@@ -70,15 +70,28 @@ define.
 | 0 | WP-0 Method scaffolding | Write the artifact registry (13 surfaces × states, all `todo`), the state-matrix template, the device matrix |
 | 1 | WP-1 Inventory | One line per surface per state, including no-iCloud, at-cap, first-launch, camera-denied, reinstall-over-restored-data |
 | 2 | WP-2 Flows | Draw cold launch → onboarding → one dub (all three gate branches) → make a plan → review → delete → reinstall |
-| 3 | WP-3 System | Box wireframe at N = 0, 1, 6, 12, 25; arc radius, viewport and the stall point as numbers; the orbit curve as a formula |
+| 3 | WP-3 System | Box wireframe at N = 0, 1, 6, 12, 25; arc radius, viewport and the stall point as numbers; the orbit curve as a formula; the sky's density and whether it moves; D-88's burst-or-wobble decided |
 | 4 | WP-4 Gates | Camera and keypad wireframes against WP-3's stall position, plus the transition between them |
 | 5 | WP-5 Card + Plans | Decide what the card shows **at rest** versus **on tap** — it cannot show six things (D-54, D-58, D-60, D-77, D-85) |
 | 6 | WP-6 Form + Calendar | Field order; a scheduled slot and a hit mark coexisting at the same hour; `new plan` at the cap |
-| 7 | WP-7 Shop, log, score history, empty states | One row shape for photo, score, both, neither, deleted planet, sun day-row |
+| 7 | WP-7 Shop, log, score history, empty states | One row shape for photo, score, both, neither, deleted planet, sun day-row; the two deletions and their strings |
 | 8 | WP-8 Tokens | Typeface shortlist with licences; the dim token in its three contexts; the icon lexicon |
 | 9 | WP-9 State matrix + audit | States × content extremes (longest title, 0 planets, 25) |
-| 10 | WP-10 Copy pass (founder) | The cap refusal, the multiplier labels, the broken-streak wording, then everything else |
+| 10 | WP-10 Copy sweep (founder) | One voice across the strings each package already drafted (D-102), plus the four that belong to no surface |
 | 11 | WP-11 Readiness review | Check the seven-item bar in `PROCESS.md` §2d row by row |
+
+### Two tracks run through those packages
+
+**Strings** are elicited per package, as a forced choice of two (D-102). Tier A —
+the slots whose length decides layout — is enumerated in `COPY.md`: 21 of them, and
+only **two** are blocked on the founder today (the cap refusal, and the one word a
+spent planet carries). The rest need a box to sit in, so they arrive with their
+package.
+
+**The 17 undesigned items are not one list.** `PLAN.md` §8 classifies them: nine
+layout, two state, three value, two rule, one deferred. Only three of the seventeen
+need a render to settle — which means this track is **not** blocked by the question
+below.
 
 ### Blocking, and the founder's to decide
 

@@ -115,6 +115,7 @@ may be built on them.
 99. 2026-11-26 — The dub stops part-way on the second swipe and resumes from there
 100. 2026-11-27 — Design structure runs in a fixed surface order, the System first
 101. 2026-11-27 — Onboarding runs on the System composition, without chrome
+102. 2026-11-27 — Copy is elicited inside each structure package, in three tiers
 
 ## Current truth (read first)
 
@@ -210,6 +211,7 @@ may be built on them.
 | Where the dub stops | D-99 — **decided**: part-way, and resumes |
 | Design order | D-100 — **decided**: System before the gates; inventory and flows first |
 | Onboarding's surface | D-101 — **decided**: the System composition, without chrome |
+| Copy method | D-102 — **decided**: per package, three tiers, forced pairs |
 | Streak count | D-60 — **decided**: a number on the card; a flash on the planet |
 | Plans order | D-61 — **decided**: next due time |
 | Score input | D-62 — **decided**: 1–999, never empty |
@@ -2331,3 +2333,43 @@ hidden per-screen — rejected: D-24's tab bar is a shell, not a per-screen flag
 
 **Status:** decided by the assistant — structural, following from D-24, D-95 and the
 founder's own script. The demonstration planet's gate fields remain the founder's.
+
+---
+
+## 2026-11-27 — Copy is elicited inside each structure package, in three tiers
+
+**Decision.** The strings for a surface are drafted **in the same package and the
+same change as its wireframe**, not in a final pass. `PROCESS.md` §2d lists the
+tiers. Every string is drafted as a **forced choice of two** wordings that differ in
+one dimension, with the cost of each option stated beside it. Tier A strings — the
+ones whose length or count decides layout — must exist **before** the wireframe of
+the screen that holds them: tab names, form labels, the gate panels' verbs, the cap
+refusal, the multiplier labels, the delete confirmation.
+
+**Why.** Layout is a function of string length. Scheduling copy last (WP-10) means
+every string arrives after its box is frozen, leaving two bad outcomes: the layout
+reopens, or the wording is bent to fit a box nobody chose for it. The cap refusal is
+the clearest case — D-79 makes it the only refusal in the app, and it must fit
+`new plan` at the cap in WP-6 without re-cutting the form. Founder wording also gets
+more specific when it is elicited against a named box than against a blanket "write
+all the copy" ask.
+
+**Alternatives.** One final copy pass — rejected for the reason above; it was
+`PROCESS.md` §2d's WP-10 before this entry. Assistant writes all copy — rejected by
+D-39. Founder writes all copy up front, blind — rejected: without the screens it
+produces strings that fit nothing, which is how the `1.5x points` label went stale
+in the first place (D-77, D-81).
+
+**Consequences.**
+- WP-10 becomes a **sweep**: one voice across strings already drafted, plus the four
+  that belong to no surface (the cap refusal's buttons, the privacy link, credits,
+  the version number).
+- The founder is asked for copy **six times instead of once**, ~15 minutes each.
+  That is the whole cost, and it is paid to avoid six layout reopenings.
+- `COPY.md` gains a status per string (`none` · `draft` · `chosen`), and the pending
+  table is worked from **per package**, not top to bottom.
+- The cap refusal and the four multiplier labels must be final **before WP-5 and
+  WP-6**, not at the end of the plan.
+
+**Status:** decided by the assistant. Method only; every literal remains the
+founder's (D-39).
