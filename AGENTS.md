@@ -112,86 +112,19 @@ change the values, re-render, and say what changed in one line.
 
 ## 2c. How a reply is written
 
-The founder is the only reader of a chat reply, and they read from the bottom up.
+**The rules live in the global directive**, `~/.pi/agent/AGENTS.md` § *Write replies
+for the way they are actually read*, and that is the only home for them. They are
+personal communication preferences rather than properties of this project, so they
+belong where every session loads them.
 
-**Scan order.** Last paragraph, then second-to-last, then the top, then the second,
-then downward — with the **third-from-bottom as the final thing read.** Importance
-therefore runs against the page:
+Look there for: the bottom-up scan order and its rank-to-position mapping, the one-to
+-five section judgement, claim-carrying headings, prose-by-default, the 450–550 word
+band, the three prohibitions, and the scope discipline.
 
-```
-rank 1 (most important) → last section
-rank 2                  → second-to-last
-rank 3                  → top
-rank 4                  → second
-rank 5                  → third
-```
-
-The head of the answer is at its foot, so the top carries the least important
-material and there is **no separate orientation paragraph at the top** — whatever
-opens the answer sits at the bottom, where it is met first. Every section must
-therefore stand alone, because any of them may be the one landed on.
-
-**Shape — a judgement about the content, not a quota.** The range is **one to five
-headlined sections**, chosen to fit what the answer actually needs:
-
-| Sections | When |
-|---|---|
-| **none** | A short or simple reply. Plain paragraphs, main thing first, top-down |
-| **1–3** | One idea developed properly, or an answer with a couple of parts |
-| **4–5** | A full explanation with genuinely separate strands |
-
-Six has been rejected twice. Never pad to reach a number, and never split one idea
-across two headings to look thorough.
-
-**Two consequences of the count.** The ordering mapping weakens as the count falls:
-with three sections it becomes a plain reversal, with one the question does not
-arise. So the fewer the sections, the more the ordinary rule applies — **the main
-thing goes first**. And a small count makes the *ordering* of those sections the only
-structure available, so the order has to be right rather than approximately right.
-
-**Section size.** Four to six sentences, occasionally split into two short
-paragraphs. Longer sections have come back as too much text.
-
-**Headings carry the claim.** A heading states what the section says — "The score
-counts plans touched, not effort", not "The arithmetic". A heading that would fit
-any document is not doing its job.
-
-**Prose by default.** Bullets only where the content genuinely lists: exclusions, a
-data model, five screens, a set of rules. Never for anything needing reasoning or
-sequence, and one or two sections in five at most.
-
-**Length.** A full explanation lands around 450–550 words. Both extremes have been
-rejected — the very long version and the short over-correction.
-
-**Stay inside the prompt.** Decide what the answer does not need and leave it out.
-The prompt names a subject and a register, and both bound the reply: an answer that
-covers everything the project knows is not thorough, it is out of scope. The
-judgement is about omission, not compression — cut whole strands rather than thinning
-every one of them.
-
-**Voice.** Plain prose, no jargon, no marketing register. Sentences must carry
-weight differently: some are the point, some are an aside, rather than every claim
-arriving at the same size. Skip implementation detail the reader does not need; do
-not explain the obvious for symmetry.
-
-**Three prohibitions, all learned the hard way.**
-
-1. **Never reference these instructions.** No "in plain terms", no "stripping the
-   vocabulary back", no announcing a register.
-2. **Never open with a definite reference to something not yet given.** "The
-   infrastructure is close to nothing" fails when nothing has been introduced. The
-   cost is measurable — Haviland & Clark (1974): 137–181 ms per missing antecedent.
-3. **Never park a fragment at the top.** The top is rank 3 at best, and it is still
-   read third.
-
-**Scope — this is the part that is easy to get wrong.** These are rules for
-conversation with the founder. `PLAN.md`, `README.md`, `DECISIONS.md`, `PROGRESS.md`
-and `research/*.md` keep conventional order and conventional headings: they are read
-by future sessions, not by this eye.
-
-**Still open, and judgement rather than rule:** whether headings are part of the
-scan; what "don't over-signify" actually measures; whether the mapping applies to
-recommendations and option-lists as well as explanations.
+Two things this file still owns. Repo documents — this one, `PLAN.md`,
+`DECISIONS.md`, `README.md`, `PROGRESS.md`, `research/*.md` — keep conventional order
+and conventional headings; the mapping is for chat replies only. And if the two ever
+disagree, the global file wins, because it is the file a session cannot miss.
 
 ## 3. Target (fixed)
 
@@ -287,5 +220,5 @@ Canonical: playbook `METHOD.md` §2–3 and `STANDARD.md` §8.
 | How do I run a session? | playbook `METHOD.md`, `CHECKLISTS.md` |
 | What is the visual law? | playbook `DESIGN.md`, `TASTE.md` |
 | Why a rule exists | playbook `LESSONS.md` |
-| How do I write a reply? | §2c of this file |
+| How do I write a reply? | `~/.pi/agent/AGENTS.md` (see §2c) |
 | What is currently true? | `PROGRESS.md` |
