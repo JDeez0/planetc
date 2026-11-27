@@ -82,9 +82,9 @@ define.
 
 ### Two tracks run through those packages
 
-**Strings** are elicited per package, as a forced choice of two (D-102). Tier A —
-the slots whose length decides layout — is enumerated in `COPY.md`: 21 of them, and
-only **two** are blocked on the founder today (the cap refusal, and the one word a
+**Strings** are elicited per package, as a forced choice of two (D-102). `COPY.md` now
+enumerates **28 slots covering 31 strings** — 17 tier A, 8 tier B, 6 tier C — and only
+**two** of the tier-A slots are blocked on the founder today (the cap refusal, and the one word a
 spent planet carries). The rest need a box to sit in, so they arrive with their
 package.
 
