@@ -28,6 +28,7 @@ monetisation · no social · no notifications.
 | 7 | `PLANNING.md` | The register: the three real dangers, and the gap register (pass 2) |
 | 8 | `research/` | Six files of evidence, with sources |
 | 9 | `INVARIANTS.md` / `EDGE-CASES.md` | Testable truths and named hard cases |
+| 9b | `INVENTORY.md` | Every surface × every state, and the states no decision answers yet |
 | 10 | `COPY.md` | Every user-facing string, once the copy pass transcribes it |
 
 ## Canonical documents
@@ -40,6 +41,7 @@ monetisation · no social · no notifications.
 | `PROCESS.md` | How work is done | Method |
 | `AGENTS.md` | Session rules | Behaviour |
 | `PROGRESS.md` | Living status | Current state |
+| `INVENTORY.md` | Artifact 1: surface × state coverage | What is unspecified |
 | `COPY.md` | Wording | Every string |
 | `INVARIANTS.md` | Cross-cutting truths | Test coverage |
 | `EDGE-CASES.md` | Named hard cases | Behaviour detail |

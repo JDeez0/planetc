@@ -67,7 +67,7 @@ define.
 
 | | Package | First action |
 |---|---|---|
-| 0 | WP-0 Method scaffolding | Write the artifact registry (13 surfaces × states, all `todo`), the state-matrix template, the device matrix |
+| 0 | WP-0 Method scaffolding | **Started:** `INVENTORY.md` holds artifact 1 (83 rows, 10 states no decision answers). Still owed: the state-matrix template and the device matrix |
 | 1 | WP-1 Inventory | One line per surface per state, including no-iCloud, at-cap, first-launch, camera-denied, reinstall-over-restored-data |
 | 2 | WP-2 Flows | Draw cold launch → onboarding → one dub (all three gate branches) → make a plan → review → delete → reinstall |
 | 3 | WP-3 System | Box wireframe at N = 0, 1, 6, 12, 25; arc radius, viewport and the stall point as numbers; the orbit curve as a formula; the sky's density and whether it moves; D-88's burst-or-wobble decided |

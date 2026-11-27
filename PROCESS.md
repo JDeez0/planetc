@@ -240,6 +240,7 @@ argue for itself.
 |---|---|---|
 | `DECISIONS.md` | Every decision, with date, why, alternatives, status | Aspirations |
 | `PROCESS.md` (this) | How work is done: gates, order, artifacts | Product detail |
+| `INVENTORY.md` | Artifact 1: every surface × every state, with its status | Design decisions, copy |
 | `PLANNING.md` | The register of everything still to be decided, with owners | Decisions themselves |
 | `DESCRIPTION.md` | The founder's words, recorded verbatim | Interpretation |
 | `PLAN.md` | Product description, revised as the founder explains it | Anything marked decided |
