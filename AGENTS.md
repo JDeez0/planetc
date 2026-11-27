@@ -117,8 +117,7 @@ for the way they are actually read*, and that is the only home for them. They ar
 personal communication preferences rather than properties of this project, so they
 belong where every session loads them.
 
-Look there for: the bottom-up scan order and its rank-to-position mapping, the one-to
--five section judgement, claim-carrying headings, prose-by-default, the 450–550 word
+Look there for: the bottom-up scan order and its rank-to-position mapping, the one-to-five section judgement, claim-carrying headings, prose-by-default, the 450–550 word
 band, the three prohibitions, and the scope discipline.
 
 Two things this file still owns. Repo documents — this one, `PLAN.md`,
