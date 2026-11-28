@@ -19,8 +19,6 @@ workflows:
         # iPhone 15. The floor we support and the device we screenshot are different problems.
         RENDER_DEVICE: iPhone 17
         RENDER_SCHEME: Planetc
-    triggering:
-      events: []
     scripts:
       - name: Toolchain
         script: |

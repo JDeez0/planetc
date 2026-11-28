@@ -15,7 +15,7 @@ import XCTest
 ///
 /// Output: `RENDER_OUT` from the environment (the Codemagic workflow sets it); otherwise the
 /// system temporary directory.
-final class RenderTests: XCTestCase {
+nonisolated final class RenderTests: XCTestCase {
     /// iPhone 17's logical size, and 1206 × 2622 at scale 3 — the App Store's screenshot size
     /// for a Dynamic Island iPhone (research/SHIPPING.md §3). Pinned per PLANNING.md §1.3:
     /// never compare a render from another device against this one.
@@ -45,7 +45,7 @@ final class RenderTests: XCTestCase {
                 try write(
                     SystemScreen(variant: variant),
                     name: name,
-                    size: ProposedViewSize(canvas),
+                    size: ProposedViewSize(width: canvas.width, height: canvas.height),
                     to: directory
                 )
             )
