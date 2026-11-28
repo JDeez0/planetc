@@ -5,8 +5,9 @@ The single home for values. A screen may not introduce a value that is not in th
 value here is already typed: `color` · `dimension` · `fontFamily` · `fontWeight` · `duration`
 · `cubicBezier` · `number`.
 
-**Status:** `O` open · `P` proposed (a board variant exists) · `L` locked (the founder
-picked it, or a decision fixed it). No value is `L` without a pick or a `D-nnn`.
+**Status:** `O` open · `P` proposed (a value exists — the assistant's provisional choice, or a
+board variant — and something judges it) · `L` locked (the founder accepted it, overruled it, or
+a decision fixed it). No value is `L` without a pick, a rendered judgement, or a `D-nnn`.
 
 **Units:** dimensions are points (pt) — the same unit SwiftUI uses. Durations in ms.
 
@@ -88,11 +89,23 @@ picked it, or a decision fixed it). No value is `L` without a pick or a `D-nnn`.
 
 ## How a value is locked
 
-1. A board proposes variants (`P` beside each candidate in the board, not in this file).
-2. The founder picks — `A7`, `B2`, `3 bigger`.
-3. The picked value is written here with status `L` and the date.
-4. Any value a screen needs that is not here is a bug in the plan, not a decision for the
-   screen to make.
+Two paths, and they are not interchangeable (D-109).
+
+**A · instrument values — the assistant proposes, the screen decides.** Typeface, scale,
+numerals, colour, space, radius, motion. The assistant writes one coherent provisional set at
+`P` and cites the session; it is judged **in place**, inside a rendered screen at real values,
+not as a line-up of candidates. `L` when the founder says yes or overrules — an overrule is
+written straight in, with the founder's reason beside it. A `P` that survives two renders
+unchanged is `L` on the third, so nothing stays provisional by neglect.
+
+**B · authored values — the founder decides, and the reason survives.** Anything whose answer
+carries meaning: the words, the objects, the sequence, the refusal, the order of a list. Here
+the founder's sentence goes in beside the value, verbatim, and no unattended default is ever `L`.
+
+1. A value a screen needs that is not in this table is a bug in the plan, not a decision for
+the screen to make.
+2. No value is introduced after S1; a later session may only copy one from here.
+3. The date, the session, and — for authored values — the founder's words are the citation.
 
 ## Retired
 

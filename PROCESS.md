@@ -76,13 +76,22 @@ EventKit, localisation, accessibility.
 
 ## 2c. The design phase
 
-Design happens by **artifact**, not by drawing. Seven artifacts (D-105), in this order.
-The first three have almost no interpretive slack; the last two do, so they are
-reviewed together.
+Design happens by **artifact**, not by drawing. Seven artifacts (D-105), in this order — and
+the one source they are all compiled from, which D-109 makes explicit. The first three have
+almost no interpretive slack; the last two do, so they are reviewed together.
+
+**Before any artifact: the stories (D-109).** The founder writes four tellings of one dub — an
+ordinary evening, the evening the streak broke, the evening at 25 planets, and the first one
+ever (`FLOWS.md`). They are not an artifact; they are the source the artifacts are compiled
+from. Artifact 1 is therefore a **compile**, not an elicitation, and the assistant hands back
+only the cells the four tellings never reached. Artifact 4 is the cross-check on the stories
+and may never be the first time a hole is noticed.
 
 | # | Artifact | What it is | Slack |
 |---|---|---|---|
-| 1 | **Screen & state inventory** | every surface, every state, one line each | low |
+| 0 | **Element ledger** (`USER-FACING.md`) | every visible element and behaviour, its states, its session | low |
+| 1 | **Screen & state inventory** (`INVENTORY.md`) | every surface, every state, one line each — compiled from the stories, never elicited | low |
+| 1b | **Flows** (`FLOWS.md`) | the founder's four tellings; the transitions, carriers and per-surface content lists compiled from them | none on the source, medium on the compile |
 | 2 | **Box wireframe** | ASCII layout in a fenced block — diffs, renders in a terminal, no tool | low |
 | 3 | **Content inventory** (`COPY.md`) | every literal string, with its screen and state | none |
 | 4 | **State matrix** | each surface × each state × content extremes | medium |
@@ -100,9 +109,10 @@ invent when it is absent.
 incompleteness stays *visible* rather than being felt. A spec that is 60% done
 should look 60% done at a glance.
 
-**Pass order.** Inventory → flows (zoomed out: activities, not features) →
-per-screen structure → states → tokens → motion. Tokens come *after* structure
-because a token chosen before the layout exists gets re-chosen.
+**Pass order.** Story → flows (zoomed out: activities, not features) → per-screen structure
+→ states → tokens → motion. Tokens come *after* structure because a token chosen before the
+layout exists gets re-chosen — and, since D-109, tokens are the assistant's to propose, marked
+`P`, judged inside a rendered screen.
 
 ### The elicitation protocol
 
@@ -114,9 +124,11 @@ because a token chosen before the layout exists gets re-chosen.
    wrong. *Prescriptive* ("make it bolder") — ask why; the problem underneath is
    usually real and the fix usually isn't. *Subjective* ("I don't like it") —
    acknowledge, do not act on alone.
-3. **Force binary choices, then ask for the reason.** Two options, genuinely
-   appealing, parallel, specific. The choice is the signal; the reason is the
-   data. (This is the format that has worked in this project.)
+3. **Force a binary choice only where the answer is genuinely binary.** Two options, both
+   appealing, parallel, specific — the choice is the signal, the reason is the data. It is the
+   right instrument for wording and for a value with two credible answers (D-109). It is the
+   wrong instrument for composition, atmosphere, or anything the founder must originate: those
+   get a whole to argue with, or a prompt and a blank page.
 4. **Reverse-demo.** Rather than asking what they want, ask them to walk through
    apps they already use and narrate what they like and dislike. Produces
    references and anti-references without needing design vocabulary.
@@ -126,6 +138,23 @@ because a token chosen before the layout exists gets re-chosen.
 contrast, ask whether globally or in one area. "Make it look like [brand]" = they
 want the *feeling*, ask which part. "Someone didn't get it" = a real clarity
 problem. "I like it, but…" = the "but" is the whole message.
+
+### The compile protocol
+
+What the assistant does with a story, and what it must not do.
+
+1. **Transcribe before interpreting.** The founder's sentences go into `FLOWS.md` in their own
+   words, numbered, before anything is derived from them.
+2. **Compile three things**: the transitions (from → to, trigger, what carries, what persists,
+   what is recomputed), one content list per surface, and the open cells — every state the four
+   tellings never reached, each with the surface it belongs to.
+3. **Ask only about the open cells, and only in the founder's terms** — "in the third story,
+   when the throw is cancelled, what is on the screen after?" Never about a matrix coordinate.
+4. **Never enshrine a rule the founder did not say.** A compiled transition is `proposed` until
+   it is confirmed in the founder's words; a correction arrives as more story, and the compile
+   is re-run rather than patched.
+5. **Keep the count.** A compile that produces more open cells than the last one has lost
+   ground, and says so.
 
 ### The perfectionism rule
 
@@ -143,7 +172,8 @@ unused.
 ## 2d. The design phase plan
 
 **The plan is `WORKPLAN.md`** (D-106). Seventeen sessions, S0…S16, over five zoom levels and
-six instruments; `USER-FACING.md` carries the element ledger that a session edits; `QUESTIONS.md`
+seven instruments; `USER-FACING.md` carries the element ledger that a session edits; `FLOWS.md`
+carries the founder's four stories and the transitions compiled from them; `QUESTIONS.md`
 carries every open item. This section keeps only what belongs to method, and the history of
 why the eleven work packages were replaced is in `PROCESS-REVIEW.md`.
 
@@ -152,13 +182,17 @@ planet card and the Plans cards, the create/edit form and the Calendar, the Shop
 score history and the two deletions, then tokens, the state matrix and the copy sweep. What
 changed on 27 Nov is what surrounds it:
 
-1. **Language before surfaces** — type, colour, space, radius, motion and the chrome pack are
-   decided on boards and one render in S1–S2, and are frozen before the second surface exists.
-   After that, no session may introduce a value that is not in `design/tokens.md`.
-2. **One reference screen** — the System may be built as real code and judged provisionally,
+1. **Stories before structure** — the founder tells one dub's life four times, and the flows,
+   the transitions and the per-surface content lists are compiled from those tellings (D-109).
+   The matrix checks the stories; it never replaces them.
+2. **The atmosphere is chosen, not elicited** — typeface, scale, numerals, colour, spacing and
+   motion are the assistant's provisional set, marked `P`, judged whole inside one rendered
+   screen and frozen when the founder accepts or overrules them. No session after S1 may
+   introduce a value that is not in `design/tokens.md`.
+3. **One reference screen** — the System may be built as real code and judged provisionally,
    capped at three passes. It is the screen that proves the pack and the tokens; every later
    surface copies it rather than inventing a value (D-104).
-3. **Throwaway spikes are legal** — one question, one render run, a deletion day (D-104).
+4. **Throwaway spikes are legal** — one question, one render run, a deletion day (D-104).
 
 ### The readiness bar — what must be true before the founder can lift D-23
 

@@ -87,6 +87,10 @@ Timing follows **length-determinacy**, not the tier letter (D-107):
 A tier-B slot still lands with the state matrix; a tier-C slot is briefed and confirmed in a
 batch, because its wording is one obvious line.
 
+**The first words arrive in S1**, with the four stories (`FLOWS.md`). Every string a telling
+contains is transcribed here against its screen, marked `draft` — the founder's prose, not a
+finished slot. S15 is therefore a gap-check, not the first writing (D-109).
+
 ### Tier A — structural. Length decides layout.
 
 | ID | Slot | Screen | Needs | Status |

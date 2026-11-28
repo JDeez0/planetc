@@ -122,6 +122,7 @@ may be built on them.
 106. 2026-11-27 — The order: language first, frozen on one rendered screen
 107. 2026-11-27 — Copy splits by length-determinacy, and the founder writes every word *(supersedes D-102)*
 108. 2026-11-27 — One questions register, and the canon checks itself
+109. 2026-11-27 — The founder originates; the assistant compiles
 
 ## Current truth (read first)
 
@@ -144,7 +145,8 @@ may be built on them.
 | Scaffold | D-22 — **deleted** |
 | Artifacts during planning | D-104 — **decided**: no surface before its wireframe; one built reference screen (the System); throwaway spikes allowed and deleted (narrows D-23) |
 | Artifact set and `done` | D-105 — **decided**: seven artifacts, each checked by reading |
-| Design order | D-106 — **decided**: language first, frozen on one rendered screen; D-100's surface order nested inside it |
+| Design order | D-106 → D-109 — **decided**: language chosen, not elicited; stories before structure; S1 is the stories, the atmosphere and one render |
+| Authorship | D-109 — **decided**: the founder originates objects, sequence, wording and feel; the assistant compiles, and picks instrument values provisionally |
 | Open questions | D-108 — **decided**: one register, and the counts are scripted |
 | Economy | D-63, D-67, D-77, D-81, D-85 — **decided**: one payout per planet per day; the 1×/1.5×/2×/3× ladder; the sun pays every throw |
 | Planet lifecycle | D-34 — **decided**: grey → shrink over **2 s** → flash → gone (supersedes the 20 s in D-26) |
@@ -2527,3 +2529,53 @@ run, and a docs-only repo needs no toolchain to have one.
 a named debt in `PROGRESS.md` with an owner and a cost.
 
 **Status:** decided by founder (adoption delegated, 27 Nov).
+
+## 2026-11-27 — The founder originates; the assistant compiles
+
+**Decision.** The design phase is aimed at the founder's *generation*, not at the founder's
+approval. Four rules follow.
+
+1. **The run-throughs come first.** Before any per-screen work, the founder tells the app
+   being used — the way one would describe last night. The prods are in `FLOWS.md` §1: a
+   warm-up, four evenings (one that goes right; the day the dub was missed; the evening the
+   System was full; the very first time), the long view, and the asides for the small
+   disasters. From those tellings the assistant compiles the flows, the transitions (what each
+   carries, what persists, what is recomputed) and one content list per surface — then reports
+   back only the cells the tellings never reached. The state matrix survives as the
+   **cross-check on the tellings**, never as their substitute.
+2. **A correction arrives as another telling, not as a strike-through.** A compiled artifact is
+   the assistant's to get wrong; the founder's reply is prose — "that's wrong, what actually
+   happens is…" — and the compile is redone.
+3. **Instrument values are not questions.** Typeface, scale, numerals, colour, spacing, radius,
+   motion values and the shape of every artifact are the assistant's: one coherent provisional
+   set (`P` in `design/tokens.md`), judged whole inside a rendered screen, overturned only by a
+   composition that fails. The founder authors the **atmosphere** — a judgement about a whole —
+   and does not rank twelve candidates two percent apart.
+4. **A board shows wholes to argue with.** Two or three coherent readings of one screen at real
+   values, one axis between them, plus an open slot that asks what is missing. Numbered
+   candidate line-ups are retired for anything the founder must *author*; they survive only
+   where the answer is genuinely one of two — wording, and a value with two credible answers.
+
+**The metric.** Not founder minutes, which are the product. **Originating decisions per founder
+minute.** The cost worth removing is *dead* founder time: minutes whose answer is arbitrary,
+already the assistant's to make, or predetermined by the frame the assistant chose.
+
+**Why.** Founder direction, 27 Nov: "whatever prioritizes me and my generation of ideas rather
+than correction; authorship is the goal." Before this entry the plan had the founder ranking 47
+token values before a screen existed, and placed the project's most authorship-dense artifact —
+the 29 empty copy slots — last. D-106's "language first" also inverted cost: values that are
+cheap and late-changeable were being decided before the structure that is expensive and early.
+
+**Alternatives.** Drafts for the founder to strike out (rejected — it makes the assistant the
+author of the frame and the founder its editor). Twelve-candidate boards everywhere (retired as
+an authoring instrument). Tokens by founder pick (superseded for instruments; the founder may
+still overrule any value, which is the point of judging it in place).
+
+**Consequences.** `WORKPLAN.md` S1 becomes the stories, the provisional atmosphere and one
+render; `FLOWS.md` is new and holds the four prompts and the compiled transitions;
+`PROCESS.md` §2c gains the compile protocol and its pass order becomes story → flows →
+structure → states → tokens → motion; `design/tokens.md` gains the assistant-`P` path; the copy
+sweep shrinks to a gap-check, because sentences land with their boxes. Session numbering S0…S16
+is unchanged, so every session reference in `USER-FACING.md` stands.
+
+**Status:** decided by founder (27 Nov).

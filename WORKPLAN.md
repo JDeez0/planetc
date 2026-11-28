@@ -1,8 +1,9 @@
 # Workplan — every element, and the session it is decided in
 
-**Status: proposal, 27 Nov 2026. Not canon.** The live plan is still `PROCESS.md` §2d
-until this is adopted; then this file *becomes* the plan and `PROCESS.md` keeps only the
-method. Companion: `PROCESS-REVIEW.md` (why the old plan is replaced).
+**Status: the plan.** Adopted 27 Nov 2026 as D-106 and amended the same day by D-109: the
+founder originates, the assistant compiles, and the instrument values are the assistant's to
+choose provisionally. `PROCESS.md` keeps only the method. Companion: `PROCESS-REVIEW.md` (why
+the eleven-package plan was replaced).
 
 **The rule this file exists to enforce.** No element of the app may be decided by
 accident. Every region, element, micro-part, state and behaviour gets a row, a session,
@@ -28,27 +29,33 @@ have four L5 holes: what the tap does at the cap, what a cancelled throw leaves 
 what the row says when the planet is gone, what happens when the phone is rotated. Those
 are not polish. They are the behaviour.
 
-## 2. Six instruments
+## 2. Seven instruments
 
-Each row in the session tables names one. Nothing gets decided by prose alone.
+Each row in the session tables names one. Nothing gets decided by prose alone — a story's output
+is a compiled transition with a carrier, not a paragraph.
 
 | | Instrument | What it produces | Used for |
 |---|---|---|---|
+| **St** | Story | the founder's own telling of one dub, intention to planet, told four times | everything that connects: flows, transitions, what each surface must carry. **First, and once** |
 | **R** | Rule entry | a `DECISIONS.md` entry, one rule | behaviour that exists nowhere yet |
-| **B** | Board | an HTML page in Firefox, many numbered variants, one axis varied per group | interpretation, ranking, and my reading of what you described |
-| **Q** | Forced choice | two wordings or two values, each with its cost stated | copy, and any value with exactly two credible answers |
+| **B** | Board | an HTML page in Firefox — two or three coherent *wholes*, one axis between them, plus an open slot | atmosphere, composition, and any structural question with more than two credible answers |
+| **Q** | Forced choice | two wordings or two values, each with its cost stated | wording, and a value with exactly two credible answers |
 | **W** | Wireframe | ASCII boxes + a numbered values sheet | structure before anything is drawn |
 | **T** | Token value | one typed value in the token table | anything the whole app reads from |
 | **S** | SwiftUI sample | one Codemagic render, batched 3–6 screens | final confirmation of a value, and anything about feel or motion |
 
+**St is new (D-109), and it is the only instrument the founder fully authors.** The assistant
+compiles its output and hands back the gaps; a correction comes back as more story.
+
 **How a board session actually runs.** I build `samples/NN-topic/index.html` (gitignored,
-never imported by the app), serve it at `http://localhost:8765`, and tell you what the board
-is asking. Every variant carries a number. You reply in the project's existing format —
-`4 · 9 · nothing below 7 · 11's spacing with 6's size` — and I change the values and
-rebuild. **The board is deleted when the question is answered**; what survives is the
-picked value in `design/tokens.md`, the chosen structure in the wireframe, and one line in
-`SESSIONS.md`. A sample is a probe, never a prototype, and never a thing to point at later
-as if it were the app.
+never imported by the app), serve it at `http://localhost:8765`, and say what the board is
+asking. A board shows **wholes**: two or three readings of the same screen at real values, one
+axis between them, each tagged, plus a slot that asks what is missing rather than inviting a
+rank among my options. You reply in the project's established way — `B2, but the counter is
+A4's` — or in prose, or with an idea the board did not contain, which is the point. **The board
+is deleted when the question is answered**; what survives is the picked value in
+`design/tokens.md`, the chosen structure in the wireframe, and one line in `SESSIONS.md`. A
+sample is a probe, never a prototype, and never a thing to point at later as if it were the app.
 
 Boards are free and instant. Renders are not: Codemagic's free tier is 500 M2 minutes a
 month, so **one S per batch of three to six screens**, and S is used only where a browser
@@ -71,21 +78,35 @@ the canon: the six arithmetic defects, the two copy protocols (D-102/D-103), `PR
 stale precedence claim, `C-056` split in two, the readiness bar's circular item.
 
 **Exit:** every L3 element has a ledger row; every open item has exactly one home; the
-scripts run clean. **Canon:** D-105…D-108.
+scripts run clean. **Canon:** D-105…D-109.
 
-### S1 · Type and colour — board, many options · 1 session · your pick: ~25 min
+### S1 · The run-throughs, one atmosphere, one render — 1 session · your writing, then ~25 min
 
-| L3 | Board asks | Instrument |
-|---|---|---|
-| Typeface | 3 families (one must be an SF-adjacent grotesque), each rendered at title / body / caption / numeral in the actual app's proportions | B → T |
-| Type scale | 4–6 steps, each board showing the two extremes: a 14-word refusal and a one-word state | B → T |
-| Near-black | 12 candidates around D-38's "near-black, not #000", shown against the sun and the planet edge | B → T |
-| Planet colourways | the five, as bodies on the near-black, plus the dim treatment at three levels | B → T |
-| Dim treatment | one dim token in three places at once (planet, Plans card, arc segment — INV-005) | B → T |
-| Numerals | the counter and the multiplier, at every rung: `1× 1.5× 2× 3×`, and 37.5 | B → T |
+**You tell me the app being used.** `FLOWS.md` §1 holds the prods: a warm-up, then four
+evenings — one that goes right, the day the dub was missed, the evening the System was full, and
+the very first time — then the long view (a month, then six) and a handful of asides for the
+small disasters. Any order, any subset, a voice memo transcribed, no tidying. What each evening
+is for:
 
-**Exit:** `design/tokens.md` holds typeface, scale, base, five colourways, one dim token.
-**This is the session that unblocks everything else**, because every later board uses it.
+| Evening | What it opens up |
+|---|---|
+| It all goes right | the whole loop once, calmly — what you see, touch, hear, and what is left behind |
+| The day you didn't | the missed day, the spent planet, the multiplier, and whether anything is said (D-91) |
+| The System is full | the only refusal in the app, in place, with what you do instead |
+| The very first time | nine beats, the demonstration planet's throw, and where the introduction ends |
+| The long view | week one against week four, and what would make you keep it or delete it |
+
+| Then | What, and whose |
+|---|---|
+| Compile | flows, every transition with what it carries, what persists and what is recomputed, one content list per surface, and **the cells the four tellings never reached** — reported as questions about *your* story, not as a matrix. Mine; you correct in prose |
+| Atmosphere | typeface, weights, five scale steps with line-height and tracking, numerals, base, three text alphas, the sun, five colourways, one dim — **one coherent set, every value `P`, provisional**, chosen by me (D-109) |
+| One render | the System at N=0 and N=6 with the arc mid-flight — three screens, one Codemagic run. **The only honest test of type, colour and feel**, and the S1 exit |
+
+Instruments: **St** → **T** (provisional) → **S**. No board unless a whole is genuinely in doubt.
+
+**Exit:** `FLOWS.md` §2 compiled and corrected once; `design/tokens.md` complete at `P`; one
+render judged; the cells the run-throughs missed named with an owner and a cost.
+**This is the session that unblocks everything else**, because every later surface copies it.
 
 ### S2 · Chrome, spacing, motion — wireframe + values · 1 session · ~15 min
 
@@ -96,7 +117,8 @@ scroll-edge behaviour, and the motion vocabulary — durations and easings for e
 impact, dim, death (the 2 s is fixed by D-34), with the Reduce Motion collapse for each.
 
 **Exit:** chrome pack + spacing + motion in the token table; the seven-icon lexicon
-sketched as shapes to be drawn in S14.
+sketched as shapes to be drawn in S14. Every value here is mine at `P` and yours to overrule
+(D-109): you judge them as numbers in a wireframe, then in S1's render, not as a line-up.
 
 ### S3 · The System composition — six readings · 1–2 sessions · your pick: ~20 min each
 
@@ -317,18 +339,20 @@ The list that makes this session-based rather than screen-based. Each lands once
 ## 7. What "done" means for a session
 
 A session is done when, for every row it claimed: the ledger row is `L`, the token or rule
-carries a value, the wireframe or board exists, the strings exist, and the content extremes
-were checked. Not when it looks good, and not when it builds — building is a later phase
-with its own bar (`PROCESS.md` §5).
+carries a value, the wireframe or board exists, the strings exist, the content extremes were
+checked, and **the story or the render that covered it said so** — a compiled transition in
+`FLOWS.md` is `confirmed` by the founder's own words, not by the assistant's reading. Not when
+it looks good, and not when it builds — building is a later phase with its own bar
+(`PROCESS.md` §5).
 
 ## 8. Cost
 
 | | |
 |---|---|
 | Sessions | 17 (S0–S16), of which S0 and S16 are mine alone |
-| Your time | ~5 hours total: eleven board sessions at 15–25 minutes, one copy sweep |
+| Your time | your writing for S1's four stories, ~14 one-pass corrections on the surfaces, your words wherever a sentence lands, and your hand on the render that judges feel |
 | Render runs | ~8, batched 3–6 screens |
-| First thing you can judge | end of S1 — type, colour and the dim treatment on a board |
+| First thing you can judge | end of S1 — the atmosphere inside the real System, at N=0 and N=6 |
 
 ## 9. What this plan does not do
 

@@ -268,10 +268,12 @@ answers them.
 
 ## How this file is used
 
-A session changes a row from `O` to `P` when a proposal exists (a board variant, a
-wireframe, a drafted string) and to `L` only when the founder's pick or the founder's words
-have landed and the value is in the token table or a decision entry. `scripts/status.sh`
-prints the counts by status; no count in this repo is maintained by hand.
+A session changes a row from `O` to `P` when a proposal exists — a wireframe, a compiled
+transition in `FLOWS.md`, or the assistant's provisional value — and to `L` in one of two ways
+(D-109): **instrument** rows when the value is in the token table at `L`, judged in place and
+accepted or overruled by the founder; **authored** rows when the founder's own words have
+landed and are quoted beside the value. `scripts/status.sh` prints the counts by status; no
+count in this repo is maintained by hand.
 
 **A row that is `X` is out of v1 on purpose** and carries its decision number — Profile
 (D-89), monetisation, social, notifications, widgets, EventKit, localisation (D-11…D-17).

@@ -7,8 +7,9 @@ A lifetime score, a log of everything you threw, and no accounts — the data is
 yours, in your own iCloud.
 
 **Status:** planning. No product code — that is a decision (D-104, which narrows D-23), not
-an unfinished job. 108 decisions — the product rules plus the eight method entries
-D-100…D-108. The loop is decided; the language is not: zero screens, one locked token.
+an unfinished job. 109 decisions — the product rules plus the ten method entries
+D-100…D-109. The loop is decided; the language is not: zero screens, one locked token. What
+is next is four stories in the founder's own words, and the screens they compile into.
 
 **Target:** iPhone 15 and later · SwiftUI · iOS 26 minimum · no accounts · no
 monetisation · no social · no notifications.
@@ -24,7 +25,8 @@ monetisation · no social · no notifications.
 | 3 | `PLAN.md` | The derived product model: objects, rules, loop, surfaces, undesigned list |
 | 4 | `DESCRIPTION.md` | The founder's description, verbatim. The source everything derives from |
 | 5 | `PROCESS.md` | How work is done: gates, the seven artifacts (§2c), the perfectionism rule, the readiness bar (§2d) |
-| 5b | `WORKPLAN.md` | **The plan**: seventeen sessions S0…S16, five zoom levels, six instruments, every rule hole and micro-detail assigned |
+| 5b | `WORKPLAN.md` | **The plan**: seventeen sessions S0…S16, five zoom levels, seven instruments, every rule hole and micro-detail assigned |
+| 5c | `FLOWS.md` | The founder's run-throughs of the app in use — four evenings, the long view — and every transition and content list compiled from them (D-109) |
 | 5c | `USER-FACING.md` | The element ledger: 172 elements and behaviours, each with its states and its session |
 | 5d | `QUESTIONS.md` | One register for every open question, with an owner and a session |
 | 6 | `AGENTS.md` | Rules for assistant sessions; D-39 specificity rule; visual handoff (§2b) |
@@ -45,6 +47,7 @@ monetisation · no social · no notifications.
 | `AGENTS.md` | Session rules | Behaviour |
 | `PROGRESS.md` | Living status | Current state |
 | `WORKPLAN.md` | The design-phase plan | What happens in which session |
+| `FLOWS.md` | The founder's stories and the compiled transitions | What connects, and what each surface must carry |
 | `USER-FACING.md` | Element ledger | What is unspecified, element by element |
 | `QUESTIONS.md` | Open questions | What is unanswered, and who owes it |
 | `PROCESS-REVIEW.md` | Why the method changed | Method archaeology |

@@ -63,6 +63,11 @@ The two that are also structural are Q-01 and Q-02.
 ## Rule
 
 - One row per question. No question lives in prose anywhere else.
+- **An instrument value is not a question** (D-109). Typeface, scale, numerals, colour,
+  spacing, radius and motion are the assistant's provisional set, judged inside a rendered
+  screen and overruled by the founder — they never occupy a row here. A row here must be
+  something only the founder can answer: meaning, wording, sequence, or a rule the decisions
+  left open.
 - A question that survives its session becomes a **named debt** in `PROGRESS.md` with an
   owner and a cost — not a line in a backlog.
 - `waived` means the question was proved meaningless (see EC-TIME-012/013: no monthly or

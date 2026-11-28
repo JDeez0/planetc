@@ -7,9 +7,10 @@
 ## Where we are
 
 **The product model is closed.** Every object, every rule of the loop, the economy
-and the object set has a decision behind it: 103 entries, contiguous, none missing —
-the product rules plus **D-100…D-103**, the four method entries (design order, the
-onboarding composition, the copy protocol, the roles).
+and the object set has a decision behind it: 109 entries, contiguous, none missing —
+the product rules plus **D-100…D-109**, the method entries (design order, the
+onboarding composition, the copy protocol, the roles, the artifacts, the register, and
+who authors).
 
 Four entries still defer a *rule* rather than a value, and they are named debt, not
 closure: D-62's `0` key, D-88's burst-or-wobble, D-69's time-with-no-date state,
@@ -18,7 +19,8 @@ be decided before the loop is built.
 
 What does **not** exist: a single designed screen. No layout, no typeface, no
 colour values, no spacing scale, no copy beyond the onboarding script the founder
-wrote. That is the next phase's entire job — `PROCESS.md` §2d, WP-0…WP-11.
+wrote. That is the next phase's entire job — `WORKPLAN.md`, seventeen sessions S0…S16,
+with `FLOWS.md` as the source everything is compiled from.
 
 The description itself is `DESCRIPTION.md` — the founder's words, verbatim, with
 `[sic]` flags left intact. `PLAN.md` is the derived model: objects, the rules, the
@@ -46,9 +48,10 @@ and kept only as archaeology.
 **Research** — `research/SYSTEMS.md`, `MOTION.md`, `2D-ANIMATION.md`, `TIME.md`,
 `HAPTICS.md`, `SHIPPING.md`. Roughly 3,000 lines with sources.
 
-**Process** — `PROCESS.md` (gates, artifact set, elicitation protocol, the
-perfectionism rule), `AGENTS.md` (planning-phase contract, D-39 specificity rule,
-§2b visual handoff).
+**Process** — `PROCESS.md` (gates, artifact set, the compile and elicitation protocols,
+the perfectionism rule), `AGENTS.md` (planning-phase contract, D-39 specificity rule,
+§2b visual handoff), `FLOWS.md` (the founder's run-throughs of the app in use, and the transitions compiled
+from them — empty until S1).
 
 **Product** — the description, the derived model, and the product decisions covering:
 the loop · two planet classes · the economy (payout once per day, the 1×/1.5×/2×/3×
@@ -59,14 +62,16 @@ as plans-with-marks · logs · the 25-planet cap · edition rules · deletion ru
 
 ## Next
 
-**The plan is `WORKPLAN.md`** (D-106): seventeen sessions, S0…S16. S0 is done — the ledger,
-the register, the scripts and the corrected counts exist. **S1 is next: type, colour, the
-near-blacks and the dim treatment**, decided on boards read in Firefox, with one render to
-confirm what a browser cannot.
+**The plan is `WORKPLAN.md`** (D-106, amended by D-109): seventeen sessions, S0…S16. S0 is
+done — the ledger, the register, the scripts and the corrected counts exist. **S1 is next: four
+stories, one atmosphere, one render.** You write one dub's evening four times (`FLOWS.md`); I
+compile the flows, the transitions and the per-surface content lists from them and hand back
+only the cells your tellings never reached; I choose the type, colour and numerals as one
+provisional set; three screens of the real System are rendered and you judge them there.
 
 | | Session | What it settles | Founder time |
 |---|---|---|---|
-| S1 | Type and colour | family, scale, numerals, base, five colourways, the dim token | ~25 min |
+| S1 | Four stories, one atmosphere, one render | the flows and transitions; family, scale, numerals, base, five colourways, the dim (provisional); the first three rendered screens | your writing, then ~25 min |
 | S2 | Chrome, spacing, motion | bar height, top air, sheet geometry, hit targets, durations | ~15 min |
 | S3 | System composition | six readings — sun, orbits, sky, counter, at five N values; D-88 decided | ~20 min |
 | S4 | Arc, dub, stall, flight | radius, segments, hold window, stall point, impact; one render | ~20 min |
@@ -85,25 +90,27 @@ confirm what a browser cannot.
 
 ### What each session produces
 
-A **board** — a throwaway page served at `http://localhost:8765`, many numbered variants,
-deleted when the question is answered — a **wireframe** with numbered values, or one
-**SwiftUI render** where a browser cannot tell the truth (motion, exact type, feel). What
-survives is a value in `design/tokens.md`, a row locked in `USER-FACING.md`, and a line in
-`SESSIONS.md`.
+A **story** in your own words, compiled into `FLOWS.md`; a **board** of two or three wholes to
+argue with, served at `http://localhost:8765` and deleted when the question is answered; a
+**wireframe** with numbered values; or one **SwiftUI render** where a browser cannot tell the
+truth (motion, exact type, feel). What survives is a value in `design/tokens.md`, a row locked
+in `USER-FACING.md`, and a line in `SESSIONS.md`.
 
 ### Strings
 
 `COPY.md` holds **29 empty slots** (14 tier-A rows carrying 17 strings, 8 tier B, 6 tier C,
 plus the sync slot split out on 27 Nov). **The founder writes every string** (D-107); the
 assistant states only what each slot must communicate, and only when its box exists — except
-the fixed-length labels, whose length is the layout constraint. Nothing is blocked on copy
-today: the first string that needs words arrives with S6's card.
+the fixed-length labels, whose length is the layout constraint. **The first place words arrive
+is S1**: the run-throughs are prose, and every sentence inside them is transcribed into
+`COPY.md` against its screen (D-109). The copy sweep at S15 is therefore a gap-check, not the
+first time you write.
 
 ### What is no longer blocking
 
 The D-23/D-40 deadlock is closed by **D-104**: a throwaway spike settles the values, and the
-System may be built once as real code to be judged provisionally. The specimen scaffold the
-old plan debated is S1–S2's board plus one render.
+System may be built once as real code to be judged provisionally. What the old plan debated as
+a specimen scaffold is now S1's one render of three System screens (D-109).
 
 ## Open questions, by owner
 
@@ -112,7 +119,8 @@ proceed without it. `scripts/status.sh` prints the live counts and the next open
 
 The founder's are the two load-bearing strings (the cap refusal, Q-01; the one word a spent
 planet carries, Q-02), the broken streak (Q-04), and the onboarding demonstration planet's
-gates (Q-03) — none of them needed before S6.
+gates (Q-03) — none of them needed before S6, and all four are answered by a run-through
+rather than by a choice between options.
 
 ## Known consequences and deliberate oddities
 
@@ -137,9 +145,10 @@ testing (D-47) · recurrence semantics beyond daily/weekly · every word of copy
 
 ## How to resume in one minute
 
-1. `DECISIONS.md` — read the **Current truth** table, then D-45 onward.
-2. `PLAN.md` §2, §2b, §3 — objects, the rules, the loop.
-3. `PLANNING.md` §8 — the gap register and what it cost to find.
-4. `PROCESS.md` §2c — how a screen gets specified (five artifacts, three statuses).
-5. `PROCESS.md` §2d — the twelve work packages and the readiness bar. The first is
-   WP-0.
+1. `DECISIONS.md` — read the **Current truth** table, then D-45 onward, and D-109 last.
+2. `FLOWS.md` §1 — the founder's run-throughs; the compile below them is where every
+   transition, every content list and every open cell is derived from.
+3. `PLAN.md` §2, §2b, §3 — objects, the rules, the loop.
+4. `PLANNING.md` §8 — the gap register and what it cost to find.
+5. `PROCESS.md` §2c — how a screen gets specified (seven artifacts, the compile protocol).
+6. `PROCESS.md` §2d — the readiness bar. `WORKPLAN.md` is the plan itself.
