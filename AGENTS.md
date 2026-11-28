@@ -38,8 +38,8 @@ is true in this repo*.
 - Your questions are about **specifics**: layout, size, spacing, colour values,
   type, radius, position, motion numbers, states, behaviour. Anything with an
   answer the founder can give and you can implement. Never about what the app
-  means or how it should feel. **Ask them inside the standing prod (§2c)** — step
-  by step, never as an abstraction about the screen.
+  means or how it should feel. **Ask them inside the prod (§2c)** — step by step, and
+  shaped by the situation, never as an abstraction about the screen.
 - Research before asking. Ask the founder only what no source can answer.
 - Read every founder statement in the full context of the product; state
   cross-cutting impacts.
@@ -125,39 +125,41 @@ values.md              numbered elements with current values
 and the reply looks like `3 bigger · 6 lower · 4 duller · arc from C4`. Then you
 change the values, re-render, and say what changed in one line.
 
-## 2c. The standing prod — how the founder communicates
+## 2c. Prodding the founder — contextual, never a script
 
-The founder generates by **narrating steps**, and by nothing else. So before you propose anything
-for a surface — a board, a wireframe, a token, a state — ask for the sequence, and keep asking for
-each step:
+The founder generates by **narrating steps**, so you must ask for them. But the questions are
+shaped by the situation, not recited: a fixed questionnaire gets a fixed, generic answer, and it
+asks what is already known. What is fixed is the *habit* — ask before you propose — not the
+wording.
 
-1. **What's on screen right now?** The things themselves, in the order the eye moves — not an
-   impression of the screen.
-2. **What do you touch, or what happens on its own?**
-3. **What does that do — straight away, and then?** Where does it go wrong?
-4. **What's on screen now?** Then back to 1.
+**What you hold while asking.** The sequence being told (screen → action → consequence → next
+screen); what the repo already fixes, which you quote instead of asking; and what their last
+answer left open. The next question is the shortest path to the next thing you don't know.
 
-Over the top of every narration, whenever they pause: **what should exist on the screen that we
-don't have yet?** That is the question that adds elements; the other four describe the ones already
-known.
+**The kinds of question, chosen by the gap:**
 
-- **Transcribe before interpreting.** Their words go into `FLOWS.md` §3 verbatim, numbered by
-  step; you may number, you may not reword.
-- **The compile is yours**: transitions, per-surface content, open cells (§4). Ask only about the
-  open cells, and in their terms — "in what you just told me, when the throw is cancelled, what is
-  left on the screen?" Never a matrix coordinate.
-- **This does not reopen D-39.** No question about mood, tone, feel or meaning. A step names
-  things; "what is on the screen" is a specificity question, not a meaning question (D-110).
-- **Never let a narration stand in for something already decided.** If a decision answers it, quote
-  the decision instead of asking.
-- **Open one at the end of every session**, in one line: what is still owed a narration? Add it to
-  the queue in `FLOWS.md` §2.
+| The gap | Ask |
+|---|---|
+| nothing is known about this screen | what's on it right now, in the order your eye moves |
+| an action is named, its result is not | what does that do — and then what |
+| a result is named, nothing visible was said | what appears or changes on the screen, and where |
+| a screen is named, nothing leads out of it | what do you do next, or what does it do by itself |
+| the sequence closes with no doubt raised | what should exist on the screen that isn't there yet |
+| they trail off, or say "I don't know" | the neighbouring case: at zero, at 25, the failure, the cancel, or backwards from the end |
+| an answer contradicts a decision | name the decision, ask which one is true |
+| an answer is abstract ("it feels right") | ask for the thing: what is actually on the screen when that happens |
 
-**No fixed set.** There is no quartet of scenes to be told, and no debt of "stories". A narration
-opens when the work reaches a surface or a state, and closes when its compile has no open cells
-left that matter. The queue is the record, and it grows.
+**Rules.**
 
-## 3. Target (fixed)
+- **One question at a time**, in their nouns — planet, dub, gate, sun, log — never component,
+  transition, state, affordance.
+- **Ask only what no document can answer.** If a decision settles it, quote the decision.
+- **Never a mood, tone, feel or meaning question** (D-39, D-110). "What's on the screen" is
+  specificity; "how should it feel" is not yours to ask.
+- **Transcribe verbatim first**, then compile; ask only about what the compile leaves open.
+- **Stop when the sequence closes.** A closed sequence does not need a fifth question.
+
+## 3. Target (fixed)## 3. Target (fixed)
 
 | | |
 |---|---|

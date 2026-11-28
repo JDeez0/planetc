@@ -124,6 +124,7 @@ may be built on them.
 108. 2026-11-27 — One questions register, and the canon checks itself
 109. 2026-11-27 — The founder originates; the assistant compiles
 110. 2026-11-27 — The standing prod: step-based narration, no fixed set
+111. 2026-11-27 — The prod is contextual: the question is chosen, not recited
 
 ## Current truth (read first)
 
@@ -148,7 +149,7 @@ may be built on them.
 | Artifact set and `done` | D-105 — **decided**: seven artifacts, each checked by reading |
 | Design order | D-106 → D-109 → D-110 — **decided**: language chosen, not elicited; narration before structure; S1 is the loop narration, the atmosphere and one render |
 | Authorship | D-109 — **decided**: the founder originates objects, sequence, wording and feel; the assistant compiles, and picks instrument values provisionally |
-| How the founder communicates | D-110 — **decided**: step-based narration, asked by the standing prod before any board or wireframe; no fixed set of "stories" |
+| How the founder communicates | D-110, D-111 — **decided**: step-based narration, prodded contextually before any board or wireframe; no fixed set of "stories" |
 | Open questions | D-108 — **decided**: one register, and the counts are scripted |
 | Economy | D-63, D-67, D-77, D-81, D-85 — **decided**: one payout per planet per day; the 1×/1.5×/2×/3× ladder; the sun pays every throw |
 | Planet lifecycle | D-34 — **decided**: grey → shrink over **2 s** → flash → gone (supersedes the 20 s in D-26) |
@@ -2615,5 +2616,43 @@ states instead of a sequence, and asks the founder to answer in the abstract).
 loop told step by step — as its input; every later session opens with its narration before any
 other instrument. `AGENTS.md` gains §2c, *the standing prod*, so the habit is a session rule and
 not a good intention.
+
+**Status:** decided by founder (27 Nov).
+
+## 2026-11-27 — The prod is contextual: the question is chosen, not recited
+
+**Decision.** D-110's prod keeps its habit and loses its wording. **The habit is fixed — ask before
+you propose. The question is not.** Every question is chosen from what the last answer left open,
+along the sequence screen → action → consequence → next screen:
+
+| The gap | The question |
+|---|---|
+| nothing known about this screen | what's on it right now, in the order the eye moves |
+| an action named, its result not | what does that do — and then what |
+| a result named, nothing visible said | what appears or changes, and where |
+| a screen named, nothing leads out | what do you do next, or what does it do by itself |
+| the sequence closes with no doubt raised | what should exist on the screen that isn't there yet |
+| the founder trails off, or says "I don't know" | the neighbouring case — at zero, at 25, the failure, the cancel, backwards from the end |
+| an answer contradicts a decision | name the decision, ask which is true |
+| an answer is abstract | ask for the thing: what is on the screen when that happens |
+
+**Rules.** One question at a time, in the founder's nouns (planet, dub, gate, sun, log), never in
+design vocabulary. Never ask what a document already answers — quote the decision. Never a mood,
+tone, feel or meaning question (D-39). Stop when the sequence closes: a closed sequence does not
+need a fifth question.
+
+**Why.** Founder direction, 27 Nov: "your method of prodding should be more contextual not static
+but right idea." A recited template gets a recited answer, asks what the repo already knows, and
+spends the founder's attention on the assistant's checklist rather than on the screen in front of
+them.
+
+**Alternatives.** The fixed four-question shape (superseded as a script; kept as the four *kinds*
+of gap it covers). A per-surface questionnaire (rejected: same failure, longer). Open prompts with
+no shape (rejected: D-110's reason — nothing gets compiled from an invitation to free-associate).
+
+**Consequences.** `AGENTS.md` §2c becomes a table of gaps and a rule for choosing, not a script;
+`FLOWS.md` §1 becomes "how I ask", with the sequence and the gap table; `WORKPLAN.md` S1 asks one
+question at a time and closes with the existential one. D-110's queue, transcription and compile
+rules stand.
 
 **Status:** decided by founder (27 Nov).

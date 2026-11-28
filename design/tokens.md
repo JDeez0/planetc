@@ -11,6 +11,12 @@ a decision fixed it). No value is `L` without a pick, a rendered judgement, or a
 
 **Units:** dimensions are points (pt) — the same unit SwiftUI uses. Durations in ms.
 
+**Two homes, checked against each other.** The machine-readable source is `design/tokens.json`;
+this table is its human view. `scripts/gen-tokens.py` generates
+`apps/ios/Sources/Design/Tokens.generated.swift` and `design-notes/values.md` from the JSON, and
+`scripts/check.sh` fails if a JSON token has no row here, if a `P` row here has no value in the
+JSON, or if the generated Swift is stale. Neither file is edited to match the other by hand.
+
 ---
 
 ## Colour
@@ -81,13 +87,17 @@ a decision fixed it). No value is `L` without a pick, a rendered judgement, or a
 
 | Token | Type | Value | Status | Session | Note |
 |---|---|---|---|---|---|
-| `orbit.radiusBand` | dimension | — | O | S3 | inner and outer radius of the field |
-| `orbit.angle` | number | — | O | S3 | distribution rule (Q-11) |
-| `orbit.scale` | number | — | O | S3 | the N = 1…25 scale-down law |
-| `arc.radius` | dimension | — | O | S4 | |
-| `arc.sweep` | number | — | O | S4 | degrees of the semicircle |
-| `arc.segment.width` | dimension | — | O | S4 | |
-| `sky.density` | number | — | O | S3 | stars per area |
+| `orbit.radius.inner` | dimension | `120pt` | P | S1→S3 | the innermost orbit's radius; S3 re-reads it against six compositions |
+| `orbit.radius.outer` | dimension | `330pt` | P | S1→S3 | the outermost orbit's radius |
+| `orbit.angle` | number | — | O | S3 | the distribution rule (Q-11); the render spreads evenly at `360/N` and adds the jitter below |
+| `orbit.scale` | number | `0.55` | P | S1→S3 | the N = 1…25 scale-down law: the outermost planet's diameter as a fraction of `planet.diameter` |
+| `orbit.angle.jitter` | number | `7` | P | S1→S3 | degrees of deterministic offset per index, so the field is not a clock face |
+| `sun.diameter` | dimension | `132pt` | P | S1→S3 | the sun's body; the highlight sits at 32% / 28% of it |
+| `planet.diameter` | dimension | `64pt` | P | S1→S3 | the largest planet; smaller ones follow `orbit.scale` |
+| `arc.radius` | dimension | `150pt` | P | S1→S4 | provisional so the mid-flight screen can be rendered; S4 decides it |
+| `arc.sweep` | number | `180` | P | S1→S4 | degrees of the semicircle |
+| `arc.segment.width` | dimension | `22pt` | P | S1→S4 | the band the aiming arc is drawn in |
+| `sky.stars` | number | `160` | P | S1→S3 | stars on one 402 × 874 screen; the field is seeded, so it is the same every render |
 
 ---
 

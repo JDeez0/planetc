@@ -44,11 +44,12 @@ output is a compiled transition with a carrier, not a paragraph.
 | **T** | Token value | one typed value in the token table | anything the whole app reads from |
 | **S** | SwiftUI sample | one Codemagic render, batched 3–6 screens | final confirmation of a value, and anything about feel or motion |
 
-**Nn is the founder's instrument (D-110), and the only one they author.** The shape is fixed —
-four questions per step plus *what should exist on screen that isn't there yet* (`AGENTS.md` §2c) —
-and there is no fixed set of narrations to be got through: the queue in `FLOWS.md` §2 grows, and a
-narration opens whenever the work reaches a surface or a state. The assistant compiles it and hands
-back only the gaps; a correction comes back as more narration.
+**Nn is the founder's instrument (D-110, D-111), and the only one they author.** The habit is
+fixed, not the wording: every question is chosen from what the last answer left open
+(`AGENTS.md` §2c), so it asks about *this* screen rather than everything in general. There is no
+fixed set of narrations to be got through — the queue in `FLOWS.md` §2 grows, and one opens
+whenever the work reaches a surface or a state. The assistant compiles it and hands back only the
+gaps; a correction comes back as more narration.
 
 **How a board session actually runs.** I build `samples/NN-topic/index.html` (gitignored,
 never imported by the app), serve it at `http://localhost:8765`, and say what the board is
@@ -89,11 +90,11 @@ scripts run clean. **Canon:** D-105…D-110.
 
 ### S1 · The loop, step by step — one atmosphere, one render — 1 session · your narration, then ~25 min
 
-**S1 opens with N-01**: the whole loop, once, told step by step with the standing prod
-(`AGENTS.md` §2c). Not a scene and not prose — what's on screen, what you touch, what that does,
-what's on screen next — plus the one question over the top: *what should exist on the screen that
-isn't there yet?* That narration is this session's input, because the render has to contain the
-screen it describes.
+**S1 opens with N-01**: the whole loop, once, told step by step. I ask one question at a time,
+chosen from what your last answer left open (`AGENTS.md` §2c) — never a recited list — and when
+the sequence closes with nothing in doubt I ask the only remaining question: *what should exist on
+the screen that isn't there yet?* That narration is this session's input, because the render has to
+contain the screen it describes.
 
 | Then | What, and whose |
 |---|---|

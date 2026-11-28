@@ -2,31 +2,39 @@
 
 **Status:** living. §2 is the queue, §3 holds your words, §4 is my compile.
 
-**The method, in one line.** You tell what happens as a sequence of steps; I ask for the next
-step; what you say is written down verbatim before anything is interpreted. No fixed set of narrations exists, and none is owed: there is no quartet to get through, only
-the queue in §2. A narration is opened when the work reaches a
-surface or a state, and one is open whenever a question turns out to be about what happens
-rather than what is chosen.
+**The method, in one line.** You tell what happens as a sequence of steps; I ask for the next step
+that your last answer left open — contextually, never from a template — and what you say is written
+down verbatim before anything is interpreted.
+
+**No fixed set.** No quartet to get through and nothing owed: the queue in §2 is the record, and a
+narration opens when the work reaches a surface or a state — or whenever a question turns out to be
+about what happens rather than what is chosen.
 
 **Why steps and not a list.** A list of elements asks you to remember everything at once, and
 what comes back is what you can recall in the abstract. A walk asks only for the next thing,
 and the requirement arrives as "and then this shows up" — which is the only way an element gets
 found before it is missing. It is also how you generate: you narrate, I compile.
 
-**The standing prod.** Four questions, per step, always the same shape:
+**How I ask.** Not a script. The sequence is screen → action → consequence → next screen, and the
+next question is whichever of these the last answer left open — the shortest path to the next thing
+I don't know:
 
-1. **What's on screen right now?** The things themselves — this, this, this — in the order your
-   eye moves, not an impression of the screen.
-2. **What do you touch, or what happens on its own?**
-3. **What does that do — straight away, and then?** If it goes wrong, say where it goes wrong.
-4. **What's on screen now?** Then back to 1.
+| The gap | The question |
+|---|---|
+| nothing known about this screen | what's on it right now, in the order your eye moves |
+| an action named, its result not | what does that do — and then what |
+| a result named, nothing visible said | what appears or changes, and where |
+| a screen named, nothing leads out | what do you do next, or what does it do by itself |
+| the sequence closes with no doubt raised | what should exist on the screen that isn't there yet |
+| you trail off or say "I don't know" | the neighbouring case: at zero, at 25, the failure, the cancel, backwards from the end |
+| something you said contradicts a decision | I name the decision and ask which is true |
+| something comes out abstract | I ask for the thing: what is actually on the screen when that happens |
 
-And one question over the top of every narration, asked whenever you pause: **what should exist
-on the screen that I don't have yet?** That is the question that adds elements; the other four
-only describe the ones already known.
+Two questions are always mine to avoid: anything a decision already settles (I quote the decision
+instead), and anything about mood, tone or how it should feel (D-39).
 
-**The shape of an answer.** Any format, any length. A step is normally one to three sentences,
-and it names things rather than describing a mood:
+**The shape of an answer.** Any format, any length. A step is normally one to three sentences, and
+it names things rather than setting a scene:
 
 ```
 step 1 — System, at rest: what's there, what's moving, what the light does
@@ -35,7 +43,7 @@ step 3 — aiming: what's visible, what tells me I've got the right planet
 step 4 — the gate: what covers the screen, what it wants from me
 ```
 
-You don't have to number them. If you write it as a paragraph, I number it and read it back.
+You don't have to number them. If you write a paragraph, I number it and read it back.
 
 ---
 
