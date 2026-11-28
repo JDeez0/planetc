@@ -37,8 +37,11 @@ bakes the same grid, rulers included, into a `-grid.png` when a run sets `RENDER
 **S0–S2 now sit on named lines** (D-118): the wordmark's baseline on line 10, S1's three phrases on
 5, 8 and 10 with `continue` on 16 justified to cell 9.5, and S2 repeating that rhythm. The copy is
 placed by `OnGrid`/`Placed` in `Support.swift`, which offsets by the font's own ascender so the
-*baseline*, not the text's box, lands on the line. Untested until the next render: the offset is
-arithmetic on `UIFont.ascender`, and only a PNG proves SwiftUI agrees with it.
+*baseline*, not the text's box, lands on the line. **Pass 3 rendered 28 Nov** (`design-notes/renders/20261128-153637/`): the baselines land where the
+grid says — S0's wordmark at 400 pt, S1's three phrases at 200/320/400, `continue` at 640 with its
+right edge at 378 pt — and the two sizes are in the pictures. One defect found and fixed: a wrapped
+paragraph's second baseline sat 32.4 pt down, not 28, because `lineSpacing` is added to the font's
+line height rather than the type size (`Support.swift`). That fix needs the next run to show.
 
 What does **not** exist: a judged screen, and a single word of copy outside onboarding. S1's
 loop narration (**N-01**) is still owed, and the plan is `WORKPLAN.md` S2…S16 after it.

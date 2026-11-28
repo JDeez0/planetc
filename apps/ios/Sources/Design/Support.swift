@@ -22,7 +22,14 @@ extension Tokens.TypeScale.Step {
     }
 
     /// A size step's line-height multiplier expressed as the extra points SwiftUI wants.
-    var extraLineSpacing: CGFloat { max(0, (lineHeight - 1) * size) }
+    ///
+    /// SwiftUI adds `lineSpacing` to the font's *own* line height, not to the type size — SF Pro
+    /// at 22 pt already sets 26.4 pt — so the subtraction is against `UIFont.lineHeight`. Measured
+    /// on the 28 Nov render: with `(lineHeight - 1) * size`, a wrapped paragraph's second baseline
+    /// fell 32.4 pt below the first, not the 28 pt the grid names (D-118).
+    var extraLineSpacing: CGFloat {
+        max(0, lineHeight * size - UIFont.systemFont(ofSize: size).lineHeight)
+    }
 
     /// The distance from the top of the type's line box to its first baseline. Placing *this*,
     /// not the box's top, is what puts a baseline on a grid line (D-118).
