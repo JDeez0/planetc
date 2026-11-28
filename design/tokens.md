@@ -66,8 +66,10 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `radius.segment` | dimension | — | O | S4 | arc segment |
 | `stroke.hairline` | dimension | — | O | S2 | |
 | `size.hitTarget` | dimension | — | O | S2 | 44 pt minimum; exceptions named (XC-05) |
+| `chrome.topAir` | dimension | `64pt` | P | S1→S2 | air above the counter; S2 owns the chrome pack and may overrule |
+| `chrome.gutter` | dimension | `24pt` | P | S1→S2 | the left and right inset every surface shares |
+| `chrome.bottomAir` | dimension | `48pt` | P | S1→S2 | air below the lowest content, above the tab bar's floor |
 | `chrome.tabBar.height` | dimension | — | O | S2 | |
-| `chrome.topAir` | dimension | — | O | S2 | |
 | `chrome.sheet.padding` | dimension | — | O | S2 | |
 
 ## Motion

@@ -1,0 +1,65 @@
+# Codemagic — one workflow, one job: build the reference screen and render it to PNGs.
+#
+# Linux cannot build SwiftUI (D-44), so every visual pass is a machine minute. That is why this
+# file batches: one run renders the whole set (D-43 / AGENTS.md §2b), and nothing is triggered
+# per screenshot. Free tier: 500 macOS M2 minutes a month (PLANNING.md §3.4).
+#
+# Trigger from Linux with `scripts/render.sh`; the artifacts come back as short-lived URLs.
+
+workflows:
+  ios-render:
+    name: Planetc — atmosphere and System render
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    environment:
+      xcode: latest
+      vars:
+        RENDER_OUT: "$CM_BUILD_DIR/artifacts"
+        # Pinned render device (PLANNING.md §1.3): the iOS 26 image offers iPhone 17, not
+        # iPhone 15. The floor we support and the device we screenshot are different problems.
+        RENDER_DEVICE: iPhone 17
+        RENDER_SCHEME: Planetc
+    triggering:
+      events: []
+    scripts:
+      - name: Toolchain
+        script: |
+          set -euxo pipefail
+          xcodebuild -version
+          xcrun simctl list devices available | sed -n '1,40p'
+          command -v xcodegen >/dev/null 2>&1 || brew install xcodegen
+          xcodegen --version
+
+      - name: Tokens agree with the documents
+        script: |
+          set -euxo pipefail
+          cd "$CM_BUILD_DIR"
+          python3 scripts/gen-tokens.py --check
+
+      - name: Generate the Xcode project
+        script: |
+          set -euxo pipefail
+          cd "$CM_BUILD_DIR/apps/ios"
+          xcodegen generate --spec project.yml
+          xcodebuild -list -project Planetc.xcodeproj
+
+      - name: Render
+        script: |
+          set -euxo pipefail
+          cd "$CM_BUILD_DIR/apps/ios"
+          mkdir -p "$RENDER_OUT"
+          xcodebuild test \
+            -project Planetc.xcodeproj \
+            -scheme "$RENDER_SCHEME" \
+            -destination "platform=iOS Simulator,name=$RENDER_DEVICE" \
+            -resultBundlePath "$CM_BUILD_DIR/artifacts/render-$(date +%Y%m%d-%H%M%S).xcresult" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            TEST_RUNNER_RENDER_OUT="$RENDER_OUT" \
+            | tee "$CM_BUILD_DIR/artifacts/xcodebuild.log"
+          ls -la "$RENDER_OUT"
+
+    artifacts:
+      - $CM_BUILD_DIR/artifacts/**/*.png
+      - $CM_BUILD_DIR/artifacts/**/*.xcresult
+      - $CM_BUILD_DIR/artifacts/*.log

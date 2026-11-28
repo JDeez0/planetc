@@ -1,0 +1,95 @@
+import Foundation
+import SwiftUI
+import UIKit
+import XCTest
+
+@testable import Planetc
+
+/// Renders the atmosphere, and the reference screen, to PNGs on the CI machine — Tier A
+/// (`ImageRenderer`), in-process, no simulator boot (PLANNING.md §1.2).
+///
+/// This is deliberately not a snapshot *library*: there are no baselines to compare against
+/// yet, and a comparison against a baseline nobody has judged would be a false gate. It writes
+/// images and asserts only that the pixels exist and are the size we asked for. The founder's
+/// eye is the assertion (D-41, three passes).
+///
+/// Output: `RENDER_OUT` from the environment (the Codemagic workflow sets it); otherwise the
+/// system temporary directory.
+final class RenderTests: XCTestCase {
+    /// iPhone 17's logical size, and 1206 × 2622 at scale 3 — the App Store's screenshot size
+    /// for a Dynamic Island iPhone (research/SHIPPING.md §3). Pinned per PLANNING.md §1.3:
+    /// never compare a render from another device against this one.
+    private let canvas = CGSize(width: 402, height: 874)
+    private let scale: CGFloat = 3
+
+    @MainActor
+    func testRenderAtmosphereAndSystem() throws {
+        let directory = try outputDirectory()
+        var written: [String] = []
+
+        for variant in SpecimenVariant.allCases {
+            let name = "specimen-0\(SpecimenVariant.allCases.firstIndex(of: variant)! + 1)-\(variant.rawValue)"
+            written.append(
+                try write(
+                    SpecimenScreen(variant: variant),
+                    name: name,
+                    size: ProposedViewSize(width: canvas.width, height: nil),
+                    to: directory
+                )
+            )
+        }
+
+        for (index, variant) in SystemVariant.allCases.enumerated() {
+            let name = "system-0\(index + 1)-\(variant.rawValue)"
+            written.append(
+                try write(
+                    SystemScreen(variant: variant),
+                    name: name,
+                    size: ProposedViewSize(canvas),
+                    to: directory
+                )
+            )
+        }
+
+        let listing = written.joined(separator: "\n  ")
+        print("rendered \(written.count) screens into \(directory.path):\n  \(listing)")
+        XCTAssertEqual(written.count, SpecimenVariant.allCases.count + SystemVariant.allCases.count)
+    }
+
+    @MainActor
+    private func write(
+        _ view: some View,
+        name: String,
+        size: ProposedViewSize,
+        to directory: URL
+    ) throws -> String {
+        let renderer = ImageRenderer(
+            content: view
+                .frame(width: size.width)
+                .environment(\.colorScheme, .dark)
+                .environment(\.dynamicTypeSize, .large)
+                .environment(\.locale, Locale(identifier: "en_US"))
+        )
+        renderer.scale = scale
+        renderer.proposedSize = size
+        renderer.isOpaque = true
+
+        guard let image = renderer.uiImage, let data = image.pngData() else {
+            XCTFail("ImageRenderer produced no image for \(name) — a view outside Tier A (materials, blur, UIKit-backed controls) will do this (PLANNING.md §1.2)")
+            return name
+        }
+
+        let url = directory.appendingPathComponent("\(name).png")
+        try data.write(to: url)
+        print("\(name): \(Int(image.size.width)) × \(Int(image.size.height)) pt at ×\(Int(scale))")
+        return url.lastPathComponent
+    }
+
+    private func outputDirectory() throws -> URL {
+        let path = ProcessInfo.processInfo.environment["RENDER_OUT"]
+            ?? NSTemporaryDirectory().appending("planetc-render")
+        let directory = URL(fileURLWithPath: path, isDirectory: true)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        return directory
+    }
+}

@@ -7,9 +7,10 @@ A lifetime score, a log of everything you threw, and no accounts — the data is
 yours, in your own iCloud.
 
 **Status:** planning. No product code — that is a decision (D-104, which narrows D-23), not
-an unfinished job. 111 decisions: the product rules plus twelve method entries,
-D-100…D-111. The loop is decided; the language is not: zero screens, one locked token. What
-is next is the loop told step by step in the founder's own words, and the screens it compiles into.
+an unfinished job. 116 decisions: the product rules plus the method entries and the render
+pipeline, D-100…D-116. The loop is decided; the language is not: one reference screen and no
+judged render, one locked token. What is next is the loop told step by step in the founder's own
+words, the screens it compiles into, and one Codemagic run to judge the atmosphere in.
 
 **Target:** iPhone 15 and later · SwiftUI · iOS 26 minimum · no accounts · no
 monetisation · no social · no notifications.

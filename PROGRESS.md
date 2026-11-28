@@ -1,26 +1,30 @@
 # Progress
 
 **Last updated:** 2026-11-27
-**Phase:** planning — documents only, no code (D-23)
+**Phase:** planning — documents only, plus the one reference screen and its render pipeline (D-23, D-104)
 **Repo:** `github.com/JDeez0/planetc` (private), branch `master`
 
 ## Where we are
 
 **The product model is closed.** Every object, every rule of the loop, the economy
-and the object set has a decision behind it: 109 entries, contiguous, none missing —
-the product rules plus **D-100…D-109**, the method entries (design order, the
-onboarding composition, the copy protocol, the roles, the artifacts, the register, and
-who authors).
+and the object set has a decision behind it: 116 entries, contiguous, none missing —
+the product rules plus **D-100…D-116**, the method entries (design order, the
+onboarding composition, the copy protocol, the roles, the artifacts, the register,
+who authors, how the founder is prodded) and the render pipeline's five (D-112…D-116).
 
 Four entries still defer a *rule* rather than a value, and they are named debt, not
 closure: D-62's `0` key, D-88's burst-or-wobble, D-69's time-with-no-date state,
 and D-94's slow-or-failed sync resolution. None blocks a wireframe; all four must
 be decided before the loop is built.
 
-What does **not** exist: a single designed screen. No layout, no typeface, no
-colour values, no spacing scale, no copy beyond the onboarding script the founder
-wrote. That is the next phase's entire job — `WORKPLAN.md`, seventeen sessions S0…S16,
-with `FLOWS.md` as the source everything is compiled from.
+What does **not** exist: a designed screen. No layout, no copy beyond the onboarding
+script the founder wrote. What does exist, provisionally: **one atmosphere** (48 tokens,
+47 at `P`, one locked), and **the pipeline that renders it** — the Xcode project, the
+Codemagic workflow, the token generator and the render test (D-112…D-116). One run
+renders the atmosphere and the System at N=0, N=6 and mid-flight; nothing has been
+rendered yet, because no run has been triggered. That is the next phase's entire job —
+`WORKPLAN.md`, seventeen sessions S0…S16, with `FLOWS.md` as the source everything is
+compiled from.
 
 The description itself is `DESCRIPTION.md` — the founder's words, verbatim, with
 `[sic]` flags left intact. `PLAN.md` is the derived model: objects, the rules, the
@@ -60,16 +64,25 @@ as plans-with-marks · logs · the 25-planet cap · edition rules · deletion ru
 
 **Register** — `PLANNING.md` §8 gap register, pass 2, closed against the decisions.
 
+**Render pipeline** (D-112…D-116, PLANNING §2.6, §3.1–3.9, §4.1) — `apps/ios/project.yml`
+(XcodeGen; the `.xcodeproj` is never committed) · `codemagic.yaml` (one `ios-render` job,
+`mac_mini_m2`, unsigned simulator build) · `scripts/render.sh` (trigger, poll, download the
+PNGs to `design-notes/renders/`) · `design/tokens.json` → `Tokens.generated.swift` +
+`design-notes/values.md` via `scripts/gen-tokens.py`, with `check.sh` failing on drift ·
+the reference screen (`SystemScreen.swift`) and the atmosphere specimen, rendered by
+`ImageRenderer` in a hosted test at 402 × 874 × 3 on iPhone 17. What is **not** done:
+no run has been triggered, so nothing has been compiled or seen.
+
 ## Next
 
-**The plan is `WORKPLAN.md`** (D-106, amended by D-109): seventeen sessions, S0…S16. S0 is
-done — the ledger, the register, the scripts and the corrected counts exist. **S1 is next: the
-loop told step by step, one atmosphere, one render.** You narrate N-01 — what's on screen, what
-you touch, what that does, what's on screen next — and I compile the transitions, the per-surface
-content lists and the states it never reached (`FLOWS.md`); I choose the type, colour and numerals
-as one provisional set; three screens of the real System are rendered and you judge them there.
-**Every later session opens with its surface's narration; nothing gets proposed before you have
-been prodded.**
+**The plan is `WORKPLAN.md`** (D-106, amended by D-109 and D-110): seventeen sessions, S0…S16.
+S0 is done — the ledger, the register, the scripts and the corrected counts exist. **S1 is next:
+the loop told step by step, one atmosphere, one render.** The atmosphere and its pipeline now
+exist; **N-01 is owed**: you narrate the loop — what's on screen, what you touch, what that does,
+what's on screen next — and I compile the transitions, the per-surface content lists and the
+states it never reached (`FLOWS.md`). Then the one render goes out, and you judge type, colour
+and feel there. **Every later session opens with its surface's narration; nothing gets proposed
+before you have been prodded.**
 
 | | Session | What it settles | Founder time |
 |---|---|---|---|

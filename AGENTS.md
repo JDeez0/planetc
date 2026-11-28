@@ -159,7 +159,30 @@ answer left open. The next question is the shortest path to the next thing you d
 - **Transcribe verbatim first**, then compile; ask only about what the compile leaves open.
 - **Stop when the sequence closes.** A closed sequence does not need a fifth question.
 
-## 3. Target (fixed)## 3. Target (fixed)
+## 2d. Build, render, check
+
+The project is generated, the render is one CI job, and the checks are local (D-112…D-115).
+
+```bash
+scripts/check.sh                      # the canon checks itself; run before every commit
+python3 scripts/gen-tokens.py         # tokens.json → Tokens.generated.swift + values.md
+python3 scripts/gen-tokens.py --check # the table, the JSON and the Swift agree
+
+# the render, from Linux (needs CODEMAGIC_API_TOKEN and CODEMAGIC_APP_ID)
+scripts/render.sh                     # triggers codemagic.yaml `ios-render`, pulls the PNGs
+```
+
+- **Never commit `*.xcodeproj`** and never edit `Tokens.generated.swift` by hand (D-112, D-115).
+- **One run, several screens.** A visual pass is a batch of three to six screens in one Codemagic
+  job, never one screenshot per exchange (D-43, D-44).
+- **Tier A only, for now.** A view that needs a material, a blur or a UIKit control fails the
+  render test rather than lie about it; that is a Tier B screen and a cost to name (D-113).
+- A render arrives beside `design-notes/values.md` — the numbers, generated from the tokens — so
+  the founder answers with located changes (`3 bigger · 6 lower`) and not with prose.
+- The Swift only **parses** on Linux; it is compiled and rendered on Codemagic. A local `check.sh`
+  pass is not a build, and never claim one as proof.
+
+## 3. Target (fixed)
 
 | | |
 |---|---|

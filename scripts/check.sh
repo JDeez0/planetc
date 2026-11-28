@@ -90,6 +90,33 @@ fp=$(grep -rniE 'first pass' --include='*.md' . | grep -v 'PROCESS-REVIEW.md' | 
 if [ "$fp" -eq 0 ]; then pass "no artifact claims 'first pass' as a status"; else
   note "$fp mention(s) of 'first pass' — check each is history, not a live status"; fi
 
+# --- 11. the tokens have one machine home, and the generated code is not stale -------
+tokout=$(python3 scripts/gen-tokens.py --check 2>&1)
+if [ "$?" -eq 0 ]; then
+  printf '%s\n' "$tokout" | grep -E '^\s+ok' | sed 's/^  /  /'
+else
+  bad "tokens: JSON, design/tokens.md and the generated Swift disagree"
+  printf '%s\n' "$tokout" | grep -E 'FAIL' | sed 's/^ *//'
+fi
+
+# --- 12. the Swift parses (SwiftUI cannot typecheck on Linux, so this is syntax only) ---
+if command -v swiftc >/dev/null 2>&1; then
+  broken=""
+  for f in $(find apps/ios/Sources apps/ios/Tests -name '*.swift' 2>/dev/null); do
+    if ! swiftc -parse "$f" >/dev/null 2>&1; then broken="$broken $f"; fi
+  done
+  if [ -z "$broken" ]; then pass "swift: every file parses"; else bad "swift: does not parse:$broken"; fi
+else
+  note "swiftc absent — syntax check skipped"
+fi
+
+# --- 13. no value lives in a view that is not a token ---------------------------
+# A number in a `frame(width:)` or `padding()` is a value the app reads from the code, which
+# design/tokens.md rule 1 forbids. The values sheet names the few the render still invents.
+magic=$(grep -rnE '\.(frame|padding|cornerRadius)\((width|height)?:? *[0-9]' apps/ios/Sources --include='*.swift' | wc -l)
+if [ "$magic" -eq 0 ]; then pass "swift: no literal layout values outside the tokens"; else
+  note "$magic literal layout value(s) in the Swift — each must be a token or a named stand-in"; fi
+
 echo
 if [ "$fail" -eq 0 ]; then echo "check: clean"; else echo "check: FAILURES above"; fi
 exit "$fail"

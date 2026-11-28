@@ -52,6 +52,7 @@ describe tone, and no draft is produced to react to.
 | Q-25 | Orientation lock | S13 | open | Portrait only. The orbit field is composed for one aspect |
 | Q-26 | The Dynamic Type cap value (D-48) | S13 | open | `.large` through `.accessibility1`. Enough to be generous, not enough to break the arc |
 | Q-27 | Forced dark, stated as a rule (XC-04) | S13 | open | Forced dark, no light appearance in v1 |
+| Q-28 | Bundle identifier, iCloud container id, and team (PLANNING §2.5) | build | open | One line from the founder. `com.jdeez0.planetc` is in `project.yml` as a placeholder; a render does not need it, signing and sync do |
 
 ## Copy slots the founder has not yet worded
 

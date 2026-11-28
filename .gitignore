@@ -21,3 +21,7 @@ storybook-static/
 
 # Throwaway sample boards — probes, never prototypes (WORKPLAN.md S0)
 samples/
+
+# generated
+apps/ios/Planetc.xcodeproj/
+apps/ios/Resources/Info.plist

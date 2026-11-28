@@ -125,6 +125,11 @@ may be built on them.
 109. 2026-11-27 — The founder originates; the assistant compiles
 110. 2026-11-27 — The standing prod: step-based narration, no fixed set
 111. 2026-11-27 — The prod is contextual: the question is chosen, not recited
+112. 2026-11-27 — The Xcode project is generated, never committed
+113. 2026-11-27 — The render is Tier A: `ImageRenderer` in a hosted test, no snapshot library
+114. 2026-11-27 — The render device is iPhone 17, pinned, at 402 × 874 × 3
+115. 2026-11-27 — Tokens have one machine home; the Markdown is its human view
+116. 2026-11-27 — Swift 6.2, main-actor by default, strict concurrency
 
 ## Current truth (read first)
 
@@ -230,6 +235,11 @@ may be built on them.
 | Streak count | D-60 — **decided**: a number on the card; a flash on the planet |
 | Plans order | D-61 — **decided**: next due time |
 | Score input | D-62 — **decided**: 1–999, never empty |
+| Project file | D-112 — **decided**: XcodeGen from `apps/ios/project.yml`; `*.xcodeproj` is generated and git-ignored |
+| Render mechanism | D-113 — **decided**: Tier A `ImageRenderer` inside a hosted unit test, PNGs as build artifacts; no snapshot library, no baselines until one is judged |
+| Render device | D-114 — **decided**: iPhone 17 simulator, 402 × 874 pt at ×3 (1206 × 2622), dark, large type, `en_US`, seeded stars |
+| Token homes | D-115 — **decided**: `design/tokens.json` generates the Swift and the values sheet; `design/tokens.md` is the human view; drift fails `check.sh` |
+| Swift | D-116 — **decided**: Swift 6.2, default main-actor isolation, strict concurrency, iOS 26 floor |
 
 ---
 
@@ -2656,3 +2666,113 @@ question at a time and closes with the existential one. D-110's queue, transcrip
 rules stand.
 
 **Status:** decided by founder (27 Nov).
+
+## 2026-11-27 — The Xcode project is generated, never committed
+
+**Decision.** The Xcode project is produced by **XcodeGen** from `apps/ios/project.yml`. The
+`.xcodeproj` is generated on the CI machine and never committed; `.gitignore` already excludes it.
+
+**Why.** A `.pbxproj` is a merge-conflict generator, and this repo is edited from three sides
+(the founder, an assistant on Linux, CI on macOS). One declarative file that names the targets,
+the sources and the settings is reviewable in a diff; the thing XcodeGen emits is not. It also
+keeps the repo's rule that nothing is authored by a tool that only runs on one of the three
+sides.
+
+**Alternatives.** A committed `.pbxproj` (rejected: conflicts, and unreadable in review). Tuist
+(rejected: heavier, needs its own manifest tooling, no gain at one target). Swift Package only
+(rejected: an app bundle cannot be built from a package alone).
+
+**Consequences.** `xcodegen generate` is a build step, so CI installs XcodeGen if the image does
+not carry it. Settings that Xcode normally writes into the project live in `project.yml`
+instead, and changing a build setting is a one-line diff.
+
+**Status:** decided by assistant (27 Nov); technical.
+
+## 2026-11-27 — The render is Tier A: `ImageRenderer` in a hosted test, no snapshot library
+
+**Decision.** A render is produced by **Tier A** — SwiftUI's `ImageRenderer`, called from a
+unit test hosted in the app, writing PNGs to `$RENDER_OUT` and publishing them as build
+artifacts. No snapshot-testing library, and no stored baselines until a baseline has been judged.
+
+**Why.** PLANNING.md §1.2: `ImageRenderer` draws text, shapes, gradients and their composites in
+process, in seconds, with no simulator boot, and that covers everything this app is made of so
+far. A snapshot library would add a dependency, a baseline directory and a pass/fail gate whose
+authority nobody has granted — a render is judged by the founder (D-41), not by a diff. The test
+asserts only that an image exists and is the size asked for, and it fails loudly if a view has
+drifted out of Tier A (a material or a UIKit-backed control renders as a placeholder).
+
+**Alternatives.** `swift-snapshot-testing` (deferred, not refused: it is the right tool once
+baselines exist and a pass means something). Tier B simulator capture (needed only when a screen
+uses materials or blur; nothing does yet). Screenshotting every screen per exchange (rejected:
+machine minutes, D-44).
+
+**Consequences.** Every screen that needs a blur, a material or a UIKit control moves to Tier B
+and costs a simulator boot; that cost is now a reason to prefer shapes. `design-notes/values.md`
+is generated from the tokens so the numbers beside a render are never typed by hand.
+
+**Status:** decided by assistant (27 Nov); technical.
+
+## 2026-11-27 — The render device is iPhone 17, pinned, at 402 × 874 × 3
+
+**Decision.** Every render is captured at **402 × 874 pt, scale 3** — 1206 × 2622 px, iPhone 17 —
+on the simulator named **iPhone 17**, in dark appearance, large dynamic type, `en_US`, with the
+star field seeded so the picture is identical on every run.
+
+**Why.** PLANNING §1.3: the iOS 26 image Codemagic offers has no iPhone 15, so the device we
+*render* and the device we *support* are different problems (D-8 still stands). A pinned size
+also makes a render comparable with the last one, and 1206 × 2622 is one of the App Store's
+required screenshot sizes, so a good render is already usable as store art.
+
+**Alternatives.** iPhone 16e (smaller, wrong for the size the App Store wants). Resizable
+simulator windows (rejected: a render that changes size between runs cannot be compared with the
+last one). Both a small and a large device per pass (deferred: doubles the cost of every pass for
+a floor device that cannot be rendered anyway).
+
+**Consequences.** The values sheet records the canvas. A layout that only works at 402 × 874 is
+not yet proven at 390 × 844 (iPhone 15); that check waits for a device pass, and is named debt
+rather than assumed.
+
+**Status:** decided by assistant (27 Nov); technical.
+
+## 2026-11-27 — Tokens have one machine home; the Markdown is its human view
+
+**Decision.** `design/tokens.json` (DTCG) is the machine-readable truth. `scripts/gen-tokens.py`
+generates `apps/ios/Sources/Design/Tokens.generated.swift` and `design-notes/values.md` from it.
+`design/tokens.md` stays the human table, and `scripts/check.sh` fails when a JSON token has no
+row there, when a `P` row there has no value in the JSON, or when the generated Swift is stale.
+
+**Why.** Two homes for one value is the failure this project keeps naming; three (table, JSON,
+Swift) would be worse. The table is what the founder reads and what the values sheet quotes, the
+JSON is what the compiler reads, and the check is what stops them parting. It also kills hand-typed
+values in the values sheet, which was `PLANNING.md` §3.9.
+
+**Alternatives.** Tokens only in Markdown, parsed by script (rejected: a table is not a format;
+the parser breaks on a note). Tokens only in JSON, table generated (rejected: the founder's review
+surface would be generated prose with no room for the note or the decision that justifies a value).
+Style Dictionary (rejected: a Node dependency for one file and five target groups).
+
+**Consequences.** Adding a token is two edits, JSON then table, and the check names which one is
+missing. A value that is not in the JSON does not reach the app; the render's few invented numbers
+are listed as invented in `design-notes/values.md`.
+
+**Status:** decided by assistant (27 Nov); technical.
+
+## 2026-11-27 — Swift 6.2, main-actor by default, strict concurrency
+
+**Decision.** `SWIFT_VERSION 6.2`, `SWIFT_DEFAULT_ACTOR_ISOLATION MainActor`,
+`SWIFT_STRICT_CONCURRENCY complete`, deployment floor iOS 26 (D-21).
+
+**Why.** PLANNING §2.4: default main-actor isolation is the setting that makes a SwiftUI app's
+concurrency story legible, because nearly every type in a SwiftUI app is main-actor by nature.
+Retrofitting isolation after the data layer exists is a refactor; setting it before the second
+file costs nothing. Strict concurrency is on from the start for the same reason.
+
+**Alternatives.** Swift 5 language mode with warnings (rejected: the warnings never get fixed).
+Nonisolated default with explicit `@MainActor` everywhere (rejected: noise, and the wrong default
+for this app).
+
+**Consequences.** The persistence layer (SwiftData, PLANNING §2.1) will be the first place the
+rule bites; it is written with an explicit actor boundary rather than being allowed to leak. Any
+later file that wants to be off the main actor says so, once, in its type declaration.
+
+**Status:** decided by assistant (27 Nov); technical.
