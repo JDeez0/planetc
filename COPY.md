@@ -14,12 +14,12 @@ Verbatim. Flags are the founder's own text, not errors to fix.
 |---|---|---|---|
 | C-001 | `planetc.` | S0 launch | The wordmark, light grey, header weight, left-justified, baseline on grid line 10. Same typeface as everything (D-37); the period is the founder's (28 Nov) |
 | C-002 | `Once upon a timeline...` | S1 premise | Fades in |
-| C-003 | `we all spent 30 years of our lives looking at our phones` | S1 premise | Fades in |
-| C-004 | `Lets use it to take dubs` | S1 premise | **No apostrophe in "Lets"** — verbatim, uncorrected |
+| C-003 | `We all spend 30 years of our lives looking at our phones` | S1 premise | Fades in. Capitalised, `spend` not `spent` — the founder's wording (28 Nov) |
+| C-004 | `Let's use that time to take dubs` | S1 premise | Rewritten by the founder (28 Nov) — the apostrophe is now intended. Baseline on grid line 12 |
 | C-005 | `continue` | S1 premise | Button, mid-bottom right. Lowercase |
-| C-006 | `At planetc, we have a system.` | S2 star | Right-justified |
-| C-007 | `You're the star.` | S2 star | |
-| C-008 | `What's your color?` | S2 star | American spelling |
+| C-006 | `Here at planetc, we have a system.` | S2 star | |
+| C-007 | `And you're the star.` | S2 star | |
+| C-008 | `What's your color?` | S2 star | American spelling. Baseline on grid line 12, swatches on line 13 |
 | C-009 | `To take a dub, swipe up twice` | S3 taking a dub | |
 | C-010 | `You deserve it. j using this app counts` | S3 taking a dub | **Stray `j`** — verbatim, uncorrected |
 | C-011 | `To focus those dubs, make plans.` | S4 plans | Right-justified |

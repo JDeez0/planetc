@@ -133,7 +133,7 @@ struct OnboardingScreen: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
 
         case .premise:
-            // S1: three phrases on lines 5, 8 and 10, `continue` on 16 justified to cell 9.5.
+            // S1: phrases on lines 5, 8 and 12, `continue` on 16 justified to cell 9.5.
             ZStack(alignment: .topLeading) {
                 OnGrid(text: "Once upon a timeline...", line: 5, canvasWidth: canvas.width)
                 OnGrid(
@@ -141,7 +141,7 @@ struct OnboardingScreen: View {
                     line: 8,
                     canvasWidth: canvas.width
                 )
-                OnGrid(text: "Lets use it to take dubs", line: 10, canvasWidth: canvas.width)
+                OnGrid(text: "Let's use that time to take dubs", line: 12, canvasWidth: canvas.width)
                 Placed(
                     line: 16,
                     baseline: Tokens.TypeScale.body.firstBaseline,
@@ -152,14 +152,14 @@ struct OnboardingScreen: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
 
         case .star:
-            // S2 repeats S1's rhythm: phrases on 5, 8 and 10, `continue` on 16 at cell 9.5. The
+            // S2: phrases on 5, 8 and 12, swatches on 13, `continue` on 16 at cell 9.5. The
             // colourways are placed, not stacked, so the lines above stay where the grid says.
             ZStack(alignment: .topLeading) {
-                OnGrid(text: "At planetc, we have a system.", line: 5, canvasWidth: canvas.width)
-                OnGrid(text: "You're the star.", line: 8, canvasWidth: canvas.width)
-                OnGrid(text: "What's your color?", line: 10, canvasWidth: canvas.width)
+                OnGrid(text: "Here at planetc, we have a system.", line: 5, canvasWidth: canvas.width)
+                OnGrid(text: "And you're the star.", line: 8, canvasWidth: canvas.width)
+                OnGrid(text: "What's your color?", line: 12, canvasWidth: canvas.width)
                 colourways
-                    .offset(x: Tokens.Chrome.gutter, y: 11 * Tokens.Grid.cell)
+                    .offset(x: Tokens.Chrome.gutter, y: 13 * Tokens.Grid.cell)
                 Placed(
                     line: 16,
                     baseline: Tokens.TypeScale.body.firstBaseline,
