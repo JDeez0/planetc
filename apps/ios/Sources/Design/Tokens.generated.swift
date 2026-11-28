@@ -24,6 +24,8 @@ enum Tokens {
             x: 0.32,
             y: 0.28)
         static let diameter: CGFloat = 132
+        /// the sun's centre, as a fraction of screen height: the upper third (DESCRIPTION §4b)
+        static let y: CGFloat = 0.34
     }
 
     /// `saturate(s) brightness(b)`: SwiftUI's `.saturation()` matches the first;

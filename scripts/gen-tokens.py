@@ -135,6 +135,8 @@ def swift(tokens):
         f"            x: {dimension(by_path['color.sun.highlight.x'][2])},",
         f"            y: {dimension(by_path['color.sun.highlight.y'][2])})",
         f"        static let diameter: CGFloat = {dimension(by_path['sun.diameter'][2])}",
+        f"        /// the sun's centre, as a fraction of screen height: the upper third (DESCRIPTION §4b)",
+        f"        static let y: CGFloat = {dimension(by_path['sun.y'][2])}",
         "    }",
         "",
         "    /// `saturate(s) brightness(b)`: SwiftUI's `.saturation()` matches the first;",
