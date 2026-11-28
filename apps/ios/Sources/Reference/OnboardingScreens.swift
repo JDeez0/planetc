@@ -548,7 +548,21 @@ struct Lozenge: Shape {
         }
 
         path.closeSubpath()
-        return path
+
+        // Rounded corners pull the extremes inward — a quad curve reaching a corner only gets
+        // three quarters of the way there — so the shape is normalised onto its own bounding box.
+        // Without this a 200 × 120 frame draws 177 × 106, which is measurably not what was asked
+        // for (D-120).
+        let box = path.boundingRect
+        guard box.width > 0, box.height > 0 else { return path }
+        let normalise = CGAffineTransform(translationX: -box.minX, y: -box.minY)
+            .concatenating(
+                CGAffineTransform(
+                    scaleX: rect.width / box.width,
+                    y: rect.height / box.height
+                )
+            )
+        return path.applying(normalise)
     }
 
     private func shortened(_ point: CGPoint, toward target: CGPoint, by distance: CGFloat) -> CGPoint {
