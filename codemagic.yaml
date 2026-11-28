@@ -19,6 +19,10 @@ workflows:
         # iPhone 15. The floor we support and the device we screenshot are different problems.
         RENDER_DEVICE: iPhone 17
         RENDER_SCHEME: Planetc
+        # 1 also renders every screen with the 40 pt labelled grid baked in (`system-01-grid.png`,
+        # AGENTS.md §2b, D-43). Off by default: the founder's page draws the same grid live,
+        # toggleable, with no machine minute spent — flip to "1" only when an image must leave the page.
+        RENDER_GRID: "0"
     scripts:
       - name: Toolchain
         script: |
@@ -57,6 +61,7 @@ workflows:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             RENDER_OUT="$ARTIFACTS" \
+            RENDER_GRID="$RENDER_GRID" \
             | tee "$CM_BUILD_DIR/artifacts/xcodebuild.log"
           # The simulator sandboxes the test process: the PNGs are written inside the app's
           # container, not onto a host path. Copy them out where the artifacts glob can see them.

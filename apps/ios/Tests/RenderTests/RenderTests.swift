@@ -73,6 +73,9 @@ nonisolated final class RenderTests: XCTestCase {
         )
     }
 
+    /// One render, and — when `RENDER_GRID=1` — the same render with the labelled grid baked in
+    /// (`system-01-grid.png`, AGENTS.md §2b). The grid is D-43's locator: it is what lets the
+    /// founder say "the arc starts around C4" without drawing anything.
     @MainActor
     private func write(
         _ view: some View,
@@ -80,6 +83,26 @@ nonisolated final class RenderTests: XCTestCase {
         size: ProposedViewSize,
         to directory: URL
     ) throws -> String {
+        try png(view, name: name, size: size, in: directory)
+
+        if ProcessInfo.processInfo.environment["RENDER_GRID"] == "1" {
+            // The rulers sit outside the screen, so the baked image is `lead` wider, `head` taller.
+            let gridSize = ProposedViewSize(
+                width: (size.width ?? canvas.width) + GridOverlay.lead,
+                height: size.height.map { $0 + GridOverlay.head }
+            )
+            try png(view.gridded(), name: "\(name)-grid", size: gridSize, in: directory)
+        }
+        return "\(name).png"
+    }
+
+    @MainActor
+    private func png(
+        _ view: some View,
+        name: String,
+        size: ProposedViewSize,
+        in directory: URL
+    ) throws {
         let renderer = ImageRenderer(
             content: view
                 .frame(width: size.width)
@@ -93,13 +116,12 @@ nonisolated final class RenderTests: XCTestCase {
 
         guard let image = renderer.uiImage, let data = image.pngData() else {
             XCTFail("ImageRenderer produced no image for \(name) — a view outside Tier A (materials, blur, UIKit-backed controls) will do this (PLANNING.md §1.2)")
-            return name
+            return
         }
 
         let url = directory.appendingPathComponent("\(name).png")
         try data.write(to: url)
         print("\(name): \(Int(image.size.width)) × \(Int(image.size.height)) pt at ×\(Int(scale))")
-        return url.lastPathComponent
     }
 
     private func outputDirectory() throws -> URL {
