@@ -67,6 +67,28 @@ def hex_of(value):
     return int(text, 16)
 
 
+def weight_literal(value):
+    """A numeric weight to SwiftUI's named case, so the token never invents a weight."""
+    names = {
+        100: ".ultraLight",
+        200: ".thin",
+        300: ".light",
+        400: ".regular",
+        500: ".medium",
+        600: ".semibold",
+        700: ".bold",
+        800: ".heavy",
+        900: ".black",
+    }
+    weight = int(float(value))
+    if weight not in names:
+        raise SystemExit(
+            f"tokens.json: weight {weight} is not one of SwiftUI's named weights "
+            f"{sorted(names)} — pick the nearest rather than adding one"
+        )
+    return names[weight]
+
+
 # --- emitting the Swift -----------------------------------------------------------------
 
 def swift(tokens):
@@ -131,9 +153,9 @@ def swift(tokens):
         f"        static let family = \"{by_path['type.family'][2]}\"",
         "",
         "        enum Weight {",
-        f"            static let regular: Font.Weight = .init(rawValue: {dimension(by_path['type.weight.regular'][2])})",
-        f"            static let medium: Font.Weight = .init(rawValue: {dimension(by_path['type.weight.medium'][2])})",
-        f"            static let semibold: Font.Weight = .init(rawValue: {dimension(by_path['type.weight.semibold'][2])})",
+        f"            static let regular: Font.Weight = {weight_literal(by_path['type.weight.regular'][2])}",
+        f"            static let medium: Font.Weight = {weight_literal(by_path['type.weight.medium'][2])}",
+        f"            static let semibold: Font.Weight = {weight_literal(by_path['type.weight.semibold'][2])}",
         "        }",
         "",
     ]
