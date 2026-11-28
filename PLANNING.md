@@ -63,7 +63,12 @@ text and gradients — which is what the description suggests — the more Tier 
 covers, and the cheaper every visual pass becomes. Every real material or UIKit
 control moves a screen to Tier B.
 
-**Owner:** assistant. **Status:** mechanism verified; pipeline not built.
+**Observed, 27 Nov (first render run).** `.blur(radius:)` on a SwiftUI view **does** rasterise —
+the blurred form sheet and the blurred close both came back blurred at full size, so text-level
+blur stays in Tier A. Materials, UIKit-backed controls (a real `TextField`, a `Picker`, the
+system sheet) remain untested and are assumed to be Tier B until a run says otherwise.
+
+**Owner:** assistant. **Status:** mechanism verified; pipeline built and used (D-113).
 
 ### 1.3 The CI device may not be an iPhone 15
 
