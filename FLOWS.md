@@ -1,134 +1,105 @@
-# How the app gets used — the founder's run-throughs
+# Flows — narrated, step by step
 
-**Status:** empty, waiting on you. Everything you write lands in §1. Everything below it is my
-compile, and nothing in the compile is confirmed until your own words say so.
+**Status:** living. §2 is the queue, §3 holds your words, §4 is my compile.
 
-**What this is.** Not a spec and not a form. I want you to tell me the app being used — the way
-you'd tell someone about a thing that happened last night. Four evenings, then the long view,
-then whatever asides occur to you.
+**The method, in one line.** You tell what happens as a sequence of steps; I ask for the next
+step; what you say is written down verbatim before anything is interpreted. No fixed set of narrations exists, and none is owed: there is no quartet to get through, only
+the queue in §2. A narration is opened when the work reaches a
+surface or a state, and one is open whenever a question turns out to be about what happens
+rather than what is chosen.
 
-**What I do with it.** I turn your sentences into three things: the **transitions** (every move
-from one screen or state to the next, and what has to travel with it), a **content list per
-screen** (everything your telling says is there, in the order it appears), and a list of the
-**states your tellings never reached**, which I bring back as questions phrased the way you'd
-ask them. That is the whole compile. It exists because the things that break a design are
-almost never missing from a list of elements — they are missing because nobody described the
-evening.
+**Why steps and not a list.** A list of elements asks you to remember everything at once, and
+what comes back is what you can recall in the abstract. A walk asks only for the next thing,
+and the requirement arrives as "and then this shows up" — which is the only way an element gets
+found before it is missing. It is also how you generate: you narrate, I compile.
 
-**Why your telling and not my questionnaire.** A question about a state gets an opinion. A
-description of an evening gets the state, plus the thing you actually care about, plus three
-details I would never have thought to ask for. And you generate in narrative — so this is the
-one instrument where the raw material is yours rather than a choice between my options.
+**The standing prod.** Four questions, per step, always the same shape:
 
----
+1. **What's on screen right now?** The things themselves — this, this, this — in the order your
+   eye moves, not an impression of the screen.
+2. **What do you touch, or what happens on its own?**
+3. **What does that do — straight away, and then?** If it goes wrong, say where it goes wrong.
+4. **What's on screen now?** Then back to 1.
 
-## 1. The prods
+And one question over the top of every narration, asked whenever you pause: **what should exist
+on the screen that I don't have yet?** That is the question that adds elements; the other four
+only describe the ones already known.
 
-Answer in any order, any subset, any length. Skip anything that produces nothing — say "nothing
-here" and move on; a skipped prod is not a debt. A voice memo transcribed is fine. Don't tidy
-the writing up: the rambling part is usually the part that carries the detail.
+**The shape of an answer.** Any format, any length. A step is normally one to three sentences,
+and it names things rather than describing a mood:
 
-### Warm-up — one paragraph
+```
+step 1 — System, at rest: what's there, what's moving, what the light does
+step 2 — me, deciding to take a dub: what my thumb does first, what appears
+step 3 — aiming: what's visible, what tells me I've got the right planet
+step 4 — the gate: what covers the screen, what it wants from me
+```
 
-> Someone in a pub asks what you've been building. You've got ninety seconds and no slides.
-> What do you say it does, and what do you say it's *for*?
-
-### Evening one · it all goes right
-
-> It's 9pm, you're on the couch, and there's a plan you've been meaning to take care of. Walk me
-> through it from picking the phone up to putting it down. Everything you see, everything you
-> touch, everything that moves, everything that happens because of what you did — in the order
-> it happens.
-
-Prods if you get stuck, not a checklist:
-
-- What time is it, where are you, and what made you open it — the plan, the habit, the icon?
-- The screen the instant it opens: describe it to someone who can't see it.
-- You decide to take the dub. What does your thumb do, in order, and what happens after each move?
-- While you're aiming: what can you see, and how do you know you've got the right planet?
-- The gate. What comes over the screen, and what are you supposed to do about it?
-- The throw and the landing. What happens, what do you hear, what do you feel in your hand?
-- The payout. What changes, and is there a moment where you'd smile? Then what is on the screen a
-  second later — and a minute later?
-- Do you stay in the app or put it down? Do you tell anyone?
-
-### Evening two · the day you didn't
-
-> Same plan, but yesterday you didn't take the dub. Today you open the app. What's different,
-> and what do you think when you see it?
-
-- Do you notice because the app tells you, or do you have to look?
-- What did the planet look like yesterday, and what does it look like now?
-- Does the app say anything at all? If it does, say what it says; if it doesn't, "nothing" is
-  a perfectly good answer and the silence may be the point.
-- What do you do next, and how do you feel about it?
-
-### Evening three · the System is full
-
-> Twenty-five planets, and you want one more. Take me from wanting it to being done with the
-> whole business.
-
-- When do you find out there's a limit — before you start, or at the end?
-- What's on the screen at that moment, and what are you choosing between?
-- What happens to the planet you get rid of — its card, its history, the dubs you threw at it?
-- Afterwards: did you do the right thing, or did you feel cheated?
-
-### Evening four · the very first time
-
-> You've just installed it. The next two minutes, start to finish, in the order it happens.
-
-- What was going on in your life that made you download it?
-- The first thirty seconds. What do you see, in order, and what do you have to do to keep going?
-- The demonstration planet: what are you asked to do, and what do you actually do?
-- The first dub you take for real — which plan, and why that one?
-- At what moment does it stop being an introduction and start being the app?
-- What would have made you close it and never come back?
-
-### The long view
-
-> Not one evening. A month, then six. What does this thing become in your life?
-
-- Week one versus week four: what's different about how you use it?
-- What do you look at that you didn't expect to? What do you never look at?
-- What would make you keep it for a year? What would make you delete it?
-- If someone asked you in month three whether it was worth it, what's the honest answer?
-
-### Asides — the small disasters
-
-Answer only the ones that pull something out of you:
-
-- The throw you cancelled halfway. What made you cancel, and what was left on the screen?
-- A call came in mid-gate. What did you find when you came back?
-- The camera asked for permission and you said no. Now what?
-- It's 00:01 and you're still up. Does the app care?
-- You've got it on two phones. Which one is right?
+You don't have to number them. If you write it as a paragraph, I number it and read it back.
 
 ---
 
-## 2. What I compile from your words
+## 2. The queue
+
+Not a checklist and not a debt: the list of narrations this project will need, the session that
+opens each, and where each one stands. It grows. Anything can be narrated out of order, and a
+narration can be re-opened when a later answer contradicts it.
+
+| ID | Subject | Opened by | Status |
+|---|---|---|---|
+| N-01 | the whole loop, once, step by step — the skeleton everything hangs on | S1 | queued |
+| N-02 | the System at rest: what exists on screen at N=0, N=6, N=25 | S3 | queued |
+| N-03 | aiming: the arc, the segments, what tells you you've got the right planet | S4 | queued |
+| N-04 | the hold, the stall, the flight, the impact — and where it feels wrong | S4 | queued |
+| N-05 | the camera gate, including the permission asked and refused | S5 | queued |
+| N-06 | the keypad gate, down to the first digit and the backspace | S5 | queued |
+| N-07 | the planet card at rest, on tap, and after death | S6 | queued |
+| N-08 | Plans, the ordering, and the refusal at 25 in place | S7 | queued |
+| N-09 | the create/edit form, field by field, and what save does with nothing typed | S8 | queued |
+| N-10 | the calendar, the month grid and the day view | S9 | queued |
+| N-11 | the Shop: the total, one log row, a photo opened and deleted | S10 | queued |
+| N-12 | score history, sheet and empty case | S11 | queued |
+| N-13 | the very first time: install to the app just being itself | S12 | queued |
+| N-14 | launch, the fade, sync waiting, no iCloud, reinstall | S13 | queued |
+| N-15 | the asides: a cancelled throw, a call mid-gate, 00:01, two phones | S13 | queued |
+| N-16 | the long view: week one against week four, and what would make you delete it | any | queued |
+
+## 3. Transcribed
+
+Your words, verbatim, numbered by step, with the "what should exist" list beside each narration.
+Never paraphrased, never tidied.
+
+### N-00 · (none yet)
+
+---
+
+## 4. Compile
+
+My work, from your words. `proposed` until your own sentence confirms it; a correction comes
+back as more narration and the compile is re-run rather than patched.
 
 ### Transitions — one row per edge
 
 `Carries` is what the next screen needs to know; `Persists` is what outlives the throw;
 `Receives` is what the app could not do next if it were lost.
 
-| # | From → To | Trigger | Carries | Persists | Receives | From your telling | Status |
+| # | From → To | Trigger | Carries | Persists | Receives | From | Status |
 |---|---|---|---|---|---|---|---|
 | — | | | | | | | |
 
-### Content per surface — what your tellings put there
+### Content per surface — what your narration put there
 
-This is what the `USER-FACING.md` rows get checked against, and where an element that exists in
-your evening but in no ledger row gets caught.
+Checked against the `USER-FACING.md` rows; this is where an element that exists in your telling
+but in no ledger row gets caught.
 
 | Surface | Elements, in the order your telling put them | From | Open |
 |---|---|---|---|
 | — | | | |
 
-### Open — the states your tellings never reached
+### Open — the states no narration has reached
 
-Each with the surface it belongs to and a question phrased in your terms, never as a matrix
-coordinate. This is the only place I'm allowed to ask.
+Each with the surface it belongs to, and asked in your terms — never as a matrix coordinate.
+This is the only place I'm allowed to ask.
 
 | # | Surface | State nobody told | Ask it as | Status |
 |---|---|---|---|---|
@@ -138,7 +109,6 @@ coordinate. This is the only place I'm allowed to ask.
 
 ## Rule
 
-- §1 is your text, transcribed, never paraphrased by me.
-- §2 is my compile: `proposed` until confirmed in your words. A correction comes back as more
-  telling, and the compile is re-run rather than patched.
+- §3 is your text, transcribed. I may number it; I may not reword it.
+- §4 is my compile. Nothing is `confirmed` until your words say so.
 - A compile that ends with more open cells than the last one has lost ground, and says so.

@@ -38,7 +38,8 @@ is true in this repo*.
 - Your questions are about **specifics**: layout, size, spacing, colour values,
   type, radius, position, motion numbers, states, behaviour. Anything with an
   answer the founder can give and you can implement. Never about what the app
-  means or how it should feel.
+  means or how it should feel. **Ask them inside the standing prod (§2c)** — step
+  by step, never as an abstraction about the screen.
 - Research before asking. Ask the founder only what no source can answer.
 - Read every founder statement in the full context of the product; state
   cross-cutting impacts.
@@ -123,6 +124,38 @@ values.md              numbered elements with current values
 
 and the reply looks like `3 bigger · 6 lower · 4 duller · arc from C4`. Then you
 change the values, re-render, and say what changed in one line.
+
+## 2c. The standing prod — how the founder communicates
+
+The founder generates by **narrating steps**, and by nothing else. So before you propose anything
+for a surface — a board, a wireframe, a token, a state — ask for the sequence, and keep asking for
+each step:
+
+1. **What's on screen right now?** The things themselves, in the order the eye moves — not an
+   impression of the screen.
+2. **What do you touch, or what happens on its own?**
+3. **What does that do — straight away, and then?** Where does it go wrong?
+4. **What's on screen now?** Then back to 1.
+
+Over the top of every narration, whenever they pause: **what should exist on the screen that we
+don't have yet?** That is the question that adds elements; the other four describe the ones already
+known.
+
+- **Transcribe before interpreting.** Their words go into `FLOWS.md` §3 verbatim, numbered by
+  step; you may number, you may not reword.
+- **The compile is yours**: transitions, per-surface content, open cells (§4). Ask only about the
+  open cells, and in their terms — "in what you just told me, when the throw is cancelled, what is
+  left on the screen?" Never a matrix coordinate.
+- **This does not reopen D-39.** No question about mood, tone, feel or meaning. A step names
+  things; "what is on the screen" is a specificity question, not a meaning question (D-110).
+- **Never let a narration stand in for something already decided.** If a decision answers it, quote
+  the decision instead of asking.
+- **Open one at the end of every session**, in one line: what is still owed a narration? Add it to
+  the queue in `FLOWS.md` §2.
+
+**No fixed set.** There is no quartet of scenes to be told, and no debt of "stories". A narration
+opens when the work reaches a surface or a state, and closes when its compile has no open cells
+left that matter. The queue is the record, and it grows.
 
 ## 3. Target (fixed)
 
@@ -212,6 +245,7 @@ Canonical: playbook `METHOD.md` §2–3 and `STANDARD.md` §8.
 | How is work done? | `PROCESS.md` |
 | What is the product? | `PLAN.md` |
 | What does the evidence say? | `research/*.md` |
+| What happens, and what belongs on each screen? | `FLOWS.md` |
 | What does "good" mean? | playbook `STANDARD.md` |
 | How do I run a session? | playbook `METHOD.md`, `CHECKLISTS.md` |
 | What is the visual law? | playbook `DESIGN.md`, `TASTE.md` |

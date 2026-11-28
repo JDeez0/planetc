@@ -7,9 +7,9 @@ A lifetime score, a log of everything you threw, and no accounts — the data is
 yours, in your own iCloud.
 
 **Status:** planning. No product code — that is a decision (D-104, which narrows D-23), not
-an unfinished job. 109 decisions — the product rules plus the ten method entries
-D-100…D-109. The loop is decided; the language is not: zero screens, one locked token. What
-is next is four stories in the founder's own words, and the screens they compile into.
+an unfinished job. 110 decisions: the product rules plus eleven method entries,
+D-100…D-110. The loop is decided; the language is not: zero screens, one locked token. What
+is next is the loop told step by step in the founder's own words, and the screens it compiles into.
 
 **Target:** iPhone 15 and later · SwiftUI · iOS 26 minimum · no accounts · no
 monetisation · no social · no notifications.
@@ -26,7 +26,7 @@ monetisation · no social · no notifications.
 | 4 | `DESCRIPTION.md` | The founder's description, verbatim. The source everything derives from |
 | 5 | `PROCESS.md` | How work is done: gates, the seven artifacts (§2c), the perfectionism rule, the readiness bar (§2d) |
 | 5b | `WORKPLAN.md` | **The plan**: seventeen sessions S0…S16, five zoom levels, seven instruments, every rule hole and micro-detail assigned |
-| 5c | `FLOWS.md` | The founder's run-throughs of the app in use — four evenings, the long view — and every transition and content list compiled from them (D-109) |
+| 5c | `FLOWS.md` | The queue of narrations, the founder's step-by-step words, and every transition and content list compiled from them (D-110) |
 | 5c | `USER-FACING.md` | The element ledger: 172 elements and behaviours, each with its states and its session |
 | 5d | `QUESTIONS.md` | One register for every open question, with an owner and a session |
 | 6 | `AGENTS.md` | Rules for assistant sessions; D-39 specificity rule; visual handoff (§2b) |

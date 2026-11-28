@@ -123,6 +123,7 @@ may be built on them.
 107. 2026-11-27 — Copy splits by length-determinacy, and the founder writes every word *(supersedes D-102)*
 108. 2026-11-27 — One questions register, and the canon checks itself
 109. 2026-11-27 — The founder originates; the assistant compiles
+110. 2026-11-27 — The standing prod: step-based narration, no fixed set
 
 ## Current truth (read first)
 
@@ -145,8 +146,9 @@ may be built on them.
 | Scaffold | D-22 — **deleted** |
 | Artifacts during planning | D-104 — **decided**: no surface before its wireframe; one built reference screen (the System); throwaway spikes allowed and deleted (narrows D-23) |
 | Artifact set and `done` | D-105 — **decided**: seven artifacts, each checked by reading |
-| Design order | D-106 → D-109 — **decided**: language chosen, not elicited; stories before structure; S1 is the stories, the atmosphere and one render |
+| Design order | D-106 → D-109 → D-110 — **decided**: language chosen, not elicited; narration before structure; S1 is the loop narration, the atmosphere and one render |
 | Authorship | D-109 — **decided**: the founder originates objects, sequence, wording and feel; the assistant compiles, and picks instrument values provisionally |
+| How the founder communicates | D-110 — **decided**: step-based narration, asked by the standing prod before any board or wireframe; no fixed set of "stories" |
 | Open questions | D-108 — **decided**: one register, and the counts are scripted |
 | Economy | D-63, D-67, D-77, D-81, D-85 — **decided**: one payout per planet per day; the 1×/1.5×/2×/3× ladder; the sun pays every throw |
 | Planet lifecycle | D-34 — **decided**: grey → shrink over **2 s** → flash → gone (supersedes the 20 s in D-26) |
@@ -2577,5 +2579,41 @@ render; `FLOWS.md` is new and holds the four prompts and the compiled transition
 structure → states → tokens → motion; `design/tokens.md` gains the assistant-`P` path; the copy
 sweep shrinks to a gap-check, because sentences land with their boxes. Session numbering S0…S16
 is unchanged, so every session reference in `USER-FACING.md` stands.
+
+**Status:** decided by founder (27 Nov).
+
+## 2026-11-27 — The standing prod: step-based narration, no fixed set
+
+**Decision.** The founder communicates by **step-based narration**: what is on the screen, what
+is touched, what happens, what is on the screen next — repeated until the sequence ends — plus
+one question over the top of every narration: *what should exist on the screen that isn't there
+yet?* This replaces D-109's "four tellings", which was an arbitrary fixed set, presented as if
+the app could be told in exactly four evenings.
+
+- **No fixed number of narrations, and no set anyone owes.** A narration is opened when the work
+  reaches a surface or a state; the queue lives in `FLOWS.md` §2 and grows.
+- **The assistant asks it, always, in the same shape**, before any board, wireframe or token is
+  proposed for that surface — and at any point a question turns out to be about what *happens*
+  rather than what is *chosen*.
+- **The answer is transcribed verbatim before it is interpreted** (`FLOWS.md` §3), then compiled
+  into transitions, per-surface content and open cells (§4).
+- **Not literature.** No scene-setting, no mood, no tone, no prose is asked for. A step names
+  things: this is on the screen, you press that, this appears.
+
+**Why.** Founder direction, 27 Nov: "the whole '4 stories' thing is arbitrary, pls remove, but
+still keep the same ideas about the way I will be most effectively able to communicate, which is
+with step-based narration ... update the way you work with me to always prod me for everything
+that should be going on." A fixed quartet also implied the app could be told once, at S1, when in
+fact most states only become tellable once the surface in front of us exists.
+
+**Alternatives.** The four fixed evenings (removed). A written spec from the founder (rejected:
+it is not how they generate). A per-surface questionnaire (rejected: it yields opinions about
+states instead of a sequence, and asks the founder to answer in the abstract).
+
+**Consequences.** `FLOWS.md` becomes a living queue rather than a one-off prompt; D-109's rules
+2–4 and its metric stand. `WORKPLAN.md` S1 becomes the atmosphere and one render, with N-01 — the
+loop told step by step — as its input; every later session opens with its narration before any
+other instrument. `AGENTS.md` gains §2c, *the standing prod*, so the habit is a session rule and
+not a good intention.
 
 **Status:** decided by founder (27 Nov).

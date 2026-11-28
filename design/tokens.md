@@ -17,14 +17,18 @@ a decision fixed it). No value is `L` without a pick, a rendered judgement, or a
 
 | Token | Type | Value | Status | Session | Note |
 |---|---|---|---|---|---|
-| `color.base` | color | — | O | S1 | near-black, not `#000` (D-38) |
-| `color.text` | color | — | O | S1 | primary text on base |
-| `color.text.muted` | color | — | O | S1 | secondary |
-| `color.text.faint` | color | — | O | S1 | the spent state's word, if it exists (Q-02) |
-| `color.sun` | color | — | O | S1 | the sun body; a gradient, so a composite colour pair |
+| `color.base` | color | `#0B0B10` | P | S1 | near-black with a faint blue-violet cast, not `#000` (D-38); dark enough for stars, lifted enough for a 1 pt hairline to read |
+| `color.text` | color | `#F2F2F5` | P | S1 | primary text on base |
+| `color.text.muted` | color | `#9C9CA8` | P | S1 | secondary |
+| `color.text.faint` | color | `#5F5F6C` | P | S1 | the spent state's word, if it exists (Q-02) |
+| `color.sun` | color | core `#FFE3A3` · limb `#FF8A2B` | P | S1 | radial gradient, highlight at 32%/28%; the only warm light in the app |
 | `color.hairline` | color | — | O | S2 | 1 pt separators |
-| `color.planet.1` … `color.planet.5` | color | — | O | S1 | the five colourways (D-29) |
-| `color.dim` | (filter) | — | O | S1 | one treatment, three surfaces (D-86, INV-005) |
+| `color.planet.1` | color | `#5B8DEF` | P | S1 | the default blue (D-29) |
+| `color.planet.2` | color | `#38BDB2` | P | S1 | teal |
+| `color.planet.3` | color | `#A8CE5A` | P | S1 | lichen |
+| `color.planet.4` | color | `#F0B44C` | P | S1 | amber |
+| `color.planet.5` | color | `#E5739B` | P | S1 | rose |
+| `color.dim` | (filter) | `saturate(0.46) brightness(0.72)` | P | S1 | one treatment, three surfaces (D-86, INV-005); between board 02's B1 and B2, nearer B2 |
 | `color.arc.segment` | color | — | O | S4 | the aiming arc's ground |
 | `color.arc.me` | color | — | O | S4 | the `me` segment |
 
@@ -32,18 +36,18 @@ a decision fixed it). No value is `L` without a pick, a rendered judgement, or a
 
 | Token | Type | Value | Status | Session | Note |
 |---|---|---|---|---|---|
-| `type.family` | fontFamily | — | O | S1 | one family, logo included (D-37) |
-| `type.weight.regular` | fontWeight | — | O | S1 | |
-| `type.weight.medium` | fontWeight | — | O | S1 | |
-| `type.weight.semibold` | fontWeight | — | O | S1 | |
-| `type.size.title` | dimension | — | O | S1 | planet title, card title |
-| `type.size.body` | dimension | — | O | S1 | description, refusal sentence |
-| `type.size.label` | dimension | — | O | S1 | arc label, state word |
-| `type.size.caption` | dimension | — | O | S1 | secondary rows in the log |
-| `type.size.counter` | dimension | — | O | S1 | the lifetime number |
-| `type.lineHeight.*` | number | — | O | S1 | multipliers, per size step |
-| `type.tracking.*` | dimension | — | O | S1 | per size step |
-| `type.numerals` | (feature) | — | O | S1 | tabular or proportional (board 01 · B) |
+| `type.family` | fontFamily | `SF Pro Display` / `SF Pro Text` (system) | P | S1 | one family, logo included (D-37); free, hinted for iOS, and the only family the browser cannot draw — which is why S1 renders it |
+| `type.weight.regular` | fontWeight | `400` | P | S1 | |
+| `type.weight.medium` | fontWeight | `500` | P | S1 | |
+| `type.weight.semibold` | fontWeight | `600` | P | S1 | |
+| `type.size.title` | dimension | `28pt` / `1.15` / `-0.5pt` | P | S1 | planet title, card title |
+| `type.size.body` | dimension | `16pt` / `1.50` / `0` | P | S1 | description, refusal sentence |
+| `type.size.label` | dimension | `13pt` / `1.10` / `+0.6pt` | P | S1 | arc label, state word; tracked open because it is set in caps |
+| `type.size.caption` | dimension | `12pt` / `1.40` / `+0.1pt` | P | S1 | secondary rows in the log |
+| `type.size.counter` | dimension | `64pt` / `1.05` / `-1.5pt` | P | S1 | the lifetime number; its multiplier line is drawn at 0.62 × this size (≈40 pt), so the pair is one block |
+| `type.lineHeight.*` | number | `1.15` title · `1.50` body · `1.10` label · `1.40` caption · `1.05` counter | P | S1 | multipliers, per size step |
+| `type.tracking.*` | dimension | `-0.5pt` title · `0` body · `+0.6pt` label · `+0.1pt` caption · `-1.5pt` counter | P | S1 | per size step |
+| `type.numerals` | (feature) | `tabular` | P | S1 | one rule everywhere a number is compared: counter, multiplier, log counts, calendar marks. No proportional figures |
 
 ## Space, radius, stroke
 

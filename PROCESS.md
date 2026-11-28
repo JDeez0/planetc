@@ -80,18 +80,20 @@ Design happens by **artifact**, not by drawing. Seven artifacts (D-105), in this
 the one source they are all compiled from, which D-109 makes explicit. The first three have
 almost no interpretive slack; the last two do, so they are reviewed together.
 
-**Before any artifact: the stories (D-109).** The founder writes four tellings of one dub — an
-ordinary evening, the evening the streak broke, the evening at 25 planets, and the first one
-ever (`FLOWS.md`). They are not an artifact; they are the source the artifacts are compiled
-from. Artifact 1 is therefore a **compile**, not an elicitation, and the assistant hands back
-only the cells the four tellings never reached. Artifact 4 is the cross-check on the stories
-and may never be the first time a hole is noticed.
+**Before any artifact: the narration (D-110).** The founder tells a surface or a flow as a
+sequence of steps — what is on screen, what is touched, what that does, what is on screen next —
+and the assistant asks for each step with one fixed shape (`AGENTS.md` §2c). There is no fixed set
+of narrations: one is opened when the work reaches a surface or a state, and the queue lives in
+`FLOWS.md` §2. The telling is not an artifact; it is the source the artifacts are compiled from.
+Artifact 1 is therefore a **compile**, not an elicitation, and the assistant hands back only the
+cells the narration never reached. Artifact 4 is the cross-check on the narration and may never be
+the first time a hole is noticed.
 
 | # | Artifact | What it is | Slack |
 |---|---|---|---|
 | 0 | **Element ledger** (`USER-FACING.md`) | every visible element and behaviour, its states, its session | low |
-| 1 | **Screen & state inventory** (`INVENTORY.md`) | every surface, every state, one line each — compiled from the stories, never elicited | low |
-| 1b | **Flows** (`FLOWS.md`) | the founder's four tellings; the transitions, carriers and per-surface content lists compiled from them | none on the source, medium on the compile |
+| 1 | **Screen & state inventory** (`INVENTORY.md`) | every surface, every state, one line each — compiled from the narration, never elicited | low |
+| 1b | **Flows** (`FLOWS.md`) | the queue of narrations and the founder's words, verbatim; the transitions, carriers and per-surface content lists compiled from them | none on the source, medium on the compile |
 | 2 | **Box wireframe** | ASCII layout in a fenced block — diffs, renders in a terminal, no tool | low |
 | 3 | **Content inventory** (`COPY.md`) | every literal string, with its screen and state | none |
 | 4 | **State matrix** | each surface × each state × content extremes | medium |
@@ -109,7 +111,7 @@ invent when it is absent.
 incompleteness stays *visible* rather than being felt. A spec that is 60% done
 should look 60% done at a glance.
 
-**Pass order.** Story → flows (zoomed out: activities, not features) → per-screen structure
+**Pass order.** Narration → flows (zoomed out: activities, not features) → per-screen structure
 → states → tokens → motion. Tokens come *after* structure because a token chosen before the
 layout exists gets re-chosen — and, since D-109, tokens are the assistant's to propose, marked
 `P`, judged inside a rendered screen.
@@ -173,7 +175,7 @@ unused.
 
 **The plan is `WORKPLAN.md`** (D-106). Seventeen sessions, S0…S16, over five zoom levels and
 seven instruments; `USER-FACING.md` carries the element ledger that a session edits; `FLOWS.md`
-carries the founder's four stories and the transitions compiled from them; `QUESTIONS.md`
+carries the queue of narrations, the founder's words and the transitions compiled from them; `QUESTIONS.md`
 carries every open item. This section keeps only what belongs to method, and the history of
 why the eleven work packages were replaced is in `PROCESS-REVIEW.md`.
 
@@ -182,9 +184,10 @@ planet card and the Plans cards, the create/edit form and the Calendar, the Shop
 score history and the two deletions, then tokens, the state matrix and the copy sweep. What
 changed on 27 Nov is what surrounds it:
 
-1. **Stories before structure** — the founder tells one dub's life four times, and the flows,
-   the transitions and the per-surface content lists are compiled from those tellings (D-109).
-   The matrix checks the stories; it never replaces them.
+1. **Narration before structure** — the founder tells a surface step by step, and the flows, the
+   transitions and the per-surface content lists are compiled from the telling (D-110). Every
+   session that touches a surface opens with its narration; the matrix checks the narration, it
+   never replaces it.
 2. **The atmosphere is chosen, not elicited** — typeface, scale, numerals, colour, spacing and
    motion are the assistant's provisional set, marked `P`, judged whole inside one rendered
    screen and frozen when the founder accepts or overrules them. No session after S1 may

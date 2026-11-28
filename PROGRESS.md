@@ -50,7 +50,7 @@ and kept only as archaeology.
 
 **Process** — `PROCESS.md` (gates, artifact set, the compile and elicitation protocols,
 the perfectionism rule), `AGENTS.md` (planning-phase contract, D-39 specificity rule,
-§2b visual handoff), `FLOWS.md` (the founder's run-throughs of the app in use, and the transitions compiled
+§2b visual handoff), `FLOWS.md` (the queue of narrations, the founder's step-by-step words, and the transitions compiled
 from them — empty until S1).
 
 **Product** — the description, the derived model, and the product decisions covering:
@@ -63,15 +63,17 @@ as plans-with-marks · logs · the 25-planet cap · edition rules · deletion ru
 ## Next
 
 **The plan is `WORKPLAN.md`** (D-106, amended by D-109): seventeen sessions, S0…S16. S0 is
-done — the ledger, the register, the scripts and the corrected counts exist. **S1 is next: four
-stories, one atmosphere, one render.** You write one dub's evening four times (`FLOWS.md`); I
-compile the flows, the transitions and the per-surface content lists from them and hand back
-only the cells your tellings never reached; I choose the type, colour and numerals as one
-provisional set; three screens of the real System are rendered and you judge them there.
+done — the ledger, the register, the scripts and the corrected counts exist. **S1 is next: the
+loop told step by step, one atmosphere, one render.** You narrate N-01 — what's on screen, what
+you touch, what that does, what's on screen next — and I compile the transitions, the per-surface
+content lists and the states it never reached (`FLOWS.md`); I choose the type, colour and numerals
+as one provisional set; three screens of the real System are rendered and you judge them there.
+**Every later session opens with its surface's narration; nothing gets proposed before you have
+been prodded.**
 
 | | Session | What it settles | Founder time |
 |---|---|---|---|
-| S1 | Four stories, one atmosphere, one render | the flows and transitions; family, scale, numerals, base, five colourways, the dim (provisional); the first three rendered screens | your writing, then ~25 min |
+| S1 | The loop (N-01), one atmosphere, one render | the flows and transitions; family, scale, numerals, base, five colourways, the dim (provisional); the first three rendered screens | your narration, then ~25 min |
 | S2 | Chrome, spacing, motion | bar height, top air, sheet geometry, hit targets, durations | ~15 min |
 | S3 | System composition | six readings — sun, orbits, sky, counter, at five N values; D-88 decided | ~20 min |
 | S4 | Arc, dub, stall, flight | radius, segments, hold window, stall point, impact; one render | ~20 min |
@@ -102,7 +104,7 @@ in `USER-FACING.md`, and a line in `SESSIONS.md`.
 plus the sync slot split out on 27 Nov). **The founder writes every string** (D-107); the
 assistant states only what each slot must communicate, and only when its box exists — except
 the fixed-length labels, whose length is the layout constraint. **The first place words arrive
-is S1**: the run-throughs are prose, and every sentence inside them is transcribed into
+is S1**: a narration is prose, and every sentence inside one is transcribed into
 `COPY.md` against its screen (D-109). The copy sweep at S15 is therefore a gap-check, not the
 first time you write.
 
@@ -119,7 +121,7 @@ proceed without it. `scripts/status.sh` prints the live counts and the next open
 
 The founder's are the two load-bearing strings (the cap refusal, Q-01; the one word a spent
 planet carries, Q-02), the broken streak (Q-04), and the onboarding demonstration planet's
-gates (Q-03) — none of them needed before S6, and all four are answered by a run-through
+gates (Q-03) — none of them needed before S6, and all four are answered by a narration
 rather than by a choice between options.
 
 ## Known consequences and deliberate oddities
@@ -146,7 +148,7 @@ testing (D-47) · recurrence semantics beyond daily/weekly · every word of copy
 ## How to resume in one minute
 
 1. `DECISIONS.md` — read the **Current truth** table, then D-45 onward, and D-109 last.
-2. `FLOWS.md` §1 — the founder's run-throughs; the compile below them is where every
+2. `FLOWS.md` — the queue, the founder's words, and the compile below them where every
    transition, every content list and every open cell is derived from.
 3. `PLAN.md` §2, §2b, §3 — objects, the rules, the loop.
 4. `PLANNING.md` §8 — the gap register and what it cost to find.

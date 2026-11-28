@@ -31,12 +31,12 @@ are not polish. They are the behaviour.
 
 ## 2. Seven instruments
 
-Each row in the session tables names one. Nothing gets decided by prose alone — a story's output
-is a compiled transition with a carrier, not a paragraph.
+Each row in the session tables names one. Nothing gets decided by prose alone — a narration's
+output is a compiled transition with a carrier, not a paragraph.
 
 | | Instrument | What it produces | Used for |
 |---|---|---|---|
-| **St** | Story | the founder's own telling of one dub, intention to planet, told four times | everything that connects: flows, transitions, what each surface must carry. **First, and once** |
+| **Nn** | Narration | the founder's step-by-step account: what is on screen, what is touched, what happens, what is on screen next | everything that connects: flows, transitions, what each surface must carry. **Opened before any other instrument, for every surface** |
 | **R** | Rule entry | a `DECISIONS.md` entry, one rule | behaviour that exists nowhere yet |
 | **B** | Board | an HTML page in Firefox — two or three coherent *wholes*, one axis between them, plus an open slot | atmosphere, composition, and any structural question with more than two credible answers |
 | **Q** | Forced choice | two wordings or two values, each with its cost stated | wording, and a value with exactly two credible answers |
@@ -44,8 +44,11 @@ is a compiled transition with a carrier, not a paragraph.
 | **T** | Token value | one typed value in the token table | anything the whole app reads from |
 | **S** | SwiftUI sample | one Codemagic render, batched 3–6 screens | final confirmation of a value, and anything about feel or motion |
 
-**St is new (D-109), and it is the only instrument the founder fully authors.** The assistant
-compiles its output and hands back the gaps; a correction comes back as more story.
+**Nn is the founder's instrument (D-110), and the only one they author.** The shape is fixed —
+four questions per step plus *what should exist on screen that isn't there yet* (`AGENTS.md` §2c) —
+and there is no fixed set of narrations to be got through: the queue in `FLOWS.md` §2 grows, and a
+narration opens whenever the work reaches a surface or a state. The assistant compiles it and hands
+back only the gaps; a correction comes back as more narration.
 
 **How a board session actually runs.** I build `samples/NN-topic/index.html` (gitignored,
 never imported by the app), serve it at `http://localhost:8765`, and say what the board is
@@ -65,8 +68,12 @@ cannot tell the truth — motion, exact type rendering, and feel.
 
 ## 3. The sessions
 
-Seventeen. Two need none of your time. Every other founder moment is a board, a pick, or a
-sentence — never a spec.
+Seventeen. Two need none of your time. Every other founder moment is a narration, a board, a
+pick, or a sentence — never a spec.
+
+**Every session that touches a surface opens with that surface's narration** (`FLOWS.md` §2) before
+any other instrument is used; the rest of the session fills what the narration implies. A session
+that produces a screen without one is a session that invented content.
 
 ### S0 · Instrument, canon repair, ledger — no founder input · ~0.5 session
 
@@ -78,34 +85,26 @@ the canon: the six arithmetic defects, the two copy protocols (D-102/D-103), `PR
 stale precedence claim, `C-056` split in two, the readiness bar's circular item.
 
 **Exit:** every L3 element has a ledger row; every open item has exactly one home; the
-scripts run clean. **Canon:** D-105…D-109.
+scripts run clean. **Canon:** D-105…D-110.
 
-### S1 · The run-throughs, one atmosphere, one render — 1 session · your writing, then ~25 min
+### S1 · The loop, step by step — one atmosphere, one render — 1 session · your narration, then ~25 min
 
-**You tell me the app being used.** `FLOWS.md` §1 holds the prods: a warm-up, then four
-evenings — one that goes right, the day the dub was missed, the evening the System was full, and
-the very first time — then the long view (a month, then six) and a handful of asides for the
-small disasters. Any order, any subset, a voice memo transcribed, no tidying. What each evening
-is for:
-
-| Evening | What it opens up |
-|---|---|
-| It all goes right | the whole loop once, calmly — what you see, touch, hear, and what is left behind |
-| The day you didn't | the missed day, the spent planet, the multiplier, and whether anything is said (D-91) |
-| The System is full | the only refusal in the app, in place, with what you do instead |
-| The very first time | nine beats, the demonstration planet's throw, and where the introduction ends |
-| The long view | week one against week four, and what would make you keep it or delete it |
+**S1 opens with N-01**: the whole loop, once, told step by step with the standing prod
+(`AGENTS.md` §2c). Not a scene and not prose — what's on screen, what you touch, what that does,
+what's on screen next — plus the one question over the top: *what should exist on the screen that
+isn't there yet?* That narration is this session's input, because the render has to contain the
+screen it describes.
 
 | Then | What, and whose |
 |---|---|
-| Compile | flows, every transition with what it carries, what persists and what is recomputed, one content list per surface, and **the cells the four tellings never reached** — reported as questions about *your* story, not as a matrix. Mine; you correct in prose |
+| Compile | every transition with what it carries, what persists and what is recomputed; one content list per surface; and **the states your telling never reached**, asked back in your terms. Mine; you correct in prose |
 | Atmosphere | typeface, weights, five scale steps with line-height and tracking, numerals, base, three text alphas, the sun, five colourways, one dim — **one coherent set, every value `P`, provisional**, chosen by me (D-109) |
 | One render | the System at N=0 and N=6 with the arc mid-flight — three screens, one Codemagic run. **The only honest test of type, colour and feel**, and the S1 exit |
 
-Instruments: **St** → **T** (provisional) → **S**. No board unless a whole is genuinely in doubt.
+Instruments: **Nn** → **T** (provisional) → **S**. No board unless a whole is genuinely in doubt.
 
-**Exit:** `FLOWS.md` §2 compiled and corrected once; `design/tokens.md` complete at `P`; one
-render judged; the cells the run-throughs missed named with an owner and a cost.
+**Exit:** N-01 transcribed and compiled, corrected once; `design/tokens.md` complete at `P`; one
+render judged; every open cell named with an owner and a cost.
 **This is the session that unblocks everything else**, because every later surface copies it.
 
 ### S2 · Chrome, spacing, motion — wireframe + values · 1 session · ~15 min
@@ -340,7 +339,7 @@ The list that makes this session-based rather than screen-based. Each lands once
 
 A session is done when, for every row it claimed: the ledger row is `L`, the token or rule
 carries a value, the wireframe or board exists, the strings exist, the content extremes were
-checked, and **the story or the render that covered it said so** — a compiled transition in
+checked, and **the narration or the render that covered it said so** — a compiled transition in
 `FLOWS.md` is `confirmed` by the founder's own words, not by the assistant's reading. Not when
 it looks good, and not when it builds — building is a later phase with its own bar
 (`PROCESS.md` §5).
@@ -350,7 +349,7 @@ it looks good, and not when it builds — building is a later phase with its own
 | | |
 |---|---|
 | Sessions | 17 (S0–S16), of which S0 and S16 are mine alone |
-| Your time | your writing for S1's four stories, ~14 one-pass corrections on the surfaces, your words wherever a sentence lands, and your hand on the render that judges feel |
+| Your time | your narrations, one per surface as the work reaches it (~16, most of them a few minutes each), ~14 one-pass corrections, your words wherever a sentence lands, and your hand on the render that judges feel |
 | Render runs | ~8, batched 3–6 screens |
 | First thing you can judge | end of S1 — the atmosphere inside the real System, at N=0 and N=6 |
 
