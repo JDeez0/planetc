@@ -172,51 +172,80 @@ struct OnboardingScreen: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
 
         case .dubFirst, .dubSecond:
-            VStack(alignment: .trailing, spacing: 14) {
-                Spacer(minLength: 0)
-                Text("To take a dub, swipe up twice")
-                if beat == .dubSecond {
-                    Text("You deserve it. j using this app counts")
-                        .foregroundStyle(Tokens.Palette.textMuted)
+            // Above the sun, which is on line 10: the first line on 5, and the second — when the
+            // beat adds it — on 8, the same pair S2's first two phrases use. `dubFirst` shows
+            // line 5 alone, so the second line appears *below* the first rather than pushing it.
+            ZStack(alignment: .topLeading) {
+                Placed(
+                    line: 5,
+                    baseline: Tokens.TypeScale.statement.firstBaseline,
+                    right: 9.5,
+                    canvasWidth: canvas.width
+                ) {
+                    Text("To take a dub, swipe up twice")
+                        .typeStyle(Tokens.TypeScale.statement)
+                        .multilineTextAlignment(.trailing)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
-                Spacer(minLength: 0)
+
+                if beat == .dubSecond {
+                    Placed(
+                        line: 8,
+                        baseline: Tokens.TypeScale.statement.firstBaseline,
+                        right: 9.5,
+                        canvasWidth: canvas.width
+                    ) {
+                        Text("You deserve it. j using this app counts")
+                            .typeStyle(Tokens.TypeScale.statement, color: Tokens.Palette.textMuted)
+                            .multilineTextAlignment(.trailing)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+
+                // The dub itself: still travelling, still below the sun it is aimed at.
                 Diamond(width: Tokens.TypeScale.counter.size * 0.9)
                     .offset(y: beat == .dubSecond ? -canvas.height * 0.14 : 0)
                     .padding(.trailing, 60)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+                    .padding(.bottom, Tokens.Chrome.topAir)
             }
-            .typeStyle(Tokens.TypeScale.statement, weight: Tokens.TypeScale.Weight.regular)
-            .multilineTextAlignment(.trailing)
-            .padding(.horizontal, Tokens.Chrome.gutter)
-            .padding(.bottom, Tokens.Chrome.topAir)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .trailing)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
 
         case .dubThrown:
-            VStack(alignment: .trailing, spacing: 0) {
-                Spacer(minLength: 0)
-                continueAffordance
-                Spacer(minLength: 0).frame(height: canvas.height * 0.22)
+            // The counter says 1. `continue` sits where it sits on S1 and S2: line 16, cell 9.5.
+            ZStack(alignment: .topLeading) {
+                Placed(
+                    line: 16,
+                    baseline: Tokens.TypeScale.body.firstBaseline,
+                    right: 9.5,
+                    canvasWidth: canvas.width
+                ) { continueAffordance }
             }
-            .padding(.horizontal, Tokens.Chrome.gutter)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
 
         case .plans:
-            VStack(alignment: .trailing, spacing: 22) {
-                Spacer(minLength: 0)
-                Text("To focus those dubs, make plans.")
-                    .typeStyle(Tokens.TypeScale.statement, weight: Tokens.TypeScale.Weight.regular)
-                Text("new plan")
-                    .typeStyle(Tokens.TypeScale.body, weight: Tokens.TypeScale.Weight.medium, color: Tokens.Palette.base)
-                    .padding(.horizontal, 26)
-                    .padding(.vertical, 14)
-                    .background(
-                        RoundedRectangle(cornerRadius: 14, style: .continuous)
-                            .fill(Tokens.Palette.accent)
-                    )
-                Spacer(minLength: 0).frame(height: canvas.height * 0.14)
+            // S4 repeats the rhythm: the sentence on 5, the `new plan` pill's label on 8 — both
+            // above the sun on line 10, both right-justified to cell 9.5.
+            ZStack(alignment: .topLeading) {
+                Placed(
+                    line: 5,
+                    baseline: Tokens.TypeScale.statement.firstBaseline,
+                    right: 9.5,
+                    canvasWidth: canvas.width
+                ) {
+                    Text("To focus those dubs, make plans.")
+                        .typeStyle(Tokens.TypeScale.statement)
+                        .multilineTextAlignment(.trailing)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Placed(
+                    line: 8,
+                    baseline: Tokens.Chrome.pillPadY + Tokens.TypeScale.body.firstBaseline,
+                    right: 9.5,
+                    canvasWidth: canvas.width
+                ) { newPlanButton }
             }
-            .multilineTextAlignment(.trailing)
-            .padding(.horizontal, Tokens.Chrome.gutter)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
 
         case .sheet, .sheetSkipped:
             VStack(alignment: .leading, spacing: 0) {
@@ -263,6 +292,17 @@ struct OnboardingScreen: View {
         case .open:
             EmptyView()
         }
+    }
+
+    private var newPlanButton: some View {
+        Text("new plan")
+            .typeStyle(Tokens.TypeScale.body, weight: Tokens.TypeScale.Weight.medium, color: Tokens.Palette.base)
+            .padding(.horizontal, Tokens.Chrome.pillPadX)
+            .padding(.vertical, Tokens.Chrome.pillPadY)
+            .background(
+                RoundedRectangle(cornerRadius: Tokens.Chrome.pillRadius, style: .continuous)
+                    .fill(Tokens.Palette.accent)
+            )
     }
 
     private var continueAffordance: some View {

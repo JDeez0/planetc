@@ -55,6 +55,9 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `chrome.bottomAir` | `48 pt` | P | S1→S2 |
 | `chrome.tabBar.height` | `84 pt` | P | S1→S2 |
 | `chrome.tabGlyph` | `22 pt` | P | S1→S2 |
+| `chrome.pillPadX` | `26 pt` | P | S1 |
+| `chrome.pillPadY` | `14 pt` | P | S1 |
+| `chrome.pillRadius` | `14 pt` | P | S1 |
 | `avatar.diameter` | `56 pt` | P | S1→S12 |
 | `grid.cell` | `40 pt` | P | S1 |
 

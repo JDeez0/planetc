@@ -72,6 +72,9 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `chrome.bottomAir` | dimension | `48pt` | P | S1→S2 | air below the lowest content, above the tab bar's floor |
 | `chrome.tabBar.height` | dimension | `84pt` | P | S1→S2 | includes the home-indicator inset; S2 owns the chrome pack |
 | `chrome.tabGlyph` | dimension | `22pt` | P | S1→S2 | the tab glyph's box; the glyphs themselves are S14's lexicon |
+| `chrome.pillPadX` | dimension | `26pt` | P | S1 | the `new plan` pill's horizontal padding |
+| `chrome.pillPadY` | dimension | `14pt` | P | S1 | the pill's vertical padding; its label's baseline is placed through it |
+| `chrome.pillRadius` | dimension | `14pt` | P | S1 | the pill's corner radius |
 | `avatar.diameter` | dimension | `56pt` | P | S1→S12 | the five circles offered in onboarding S2, and the sun's avatar thereafter |
 | `chrome.sheet.padding` | dimension | — | O | S2 | |
 
