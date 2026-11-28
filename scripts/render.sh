@@ -15,6 +15,13 @@
 # one run (AGENTS.md §2b) — this script sends one build, not one per screenshot.
 set -euo pipefail
 
+# The two secrets live in one file, outside the repo, readable only by you:
+#   ~/.config/planetc/codemagic.env
+if [[ -f "$HOME/.config/planetc/codemagic.env" ]]; then
+  # shellcheck disable=SC1091
+  source "$HOME/.config/planetc/codemagic.env"
+fi
+
 : "${CODEMAGIC_API_TOKEN:?set CODEMAGIC_API_TOKEN (Codemagic → personal access token)}"
 : "${CODEMAGIC_APP_ID:?set CODEMAGIC_APP_ID (the app id in the Codemagic URL)}"
 
@@ -71,7 +78,11 @@ mkdir -p "$DEST"
 while read -r url; do
   [[ -z "$url" || "$url" == "null" ]] && continue
   name="$(basename "${url%%\?*}")"
-  curl -sSL "$url" -o "$DEST/$name"
+  curl -sSL "$url" -H "x-auth-token: $CODEMAGIC_API_TOKEN" -o "$DEST/$name"
+  # Codemagic zips a set of artifacts; unpack so the PNGs sit where you can look at them.
+  if [[ "$name" == *.zip ]]; then
+    ( cd "$DEST" && unzip -o -q "$name" && find . -name '*.png' -print )
+  fi
   echo "   $DEST/$name"
 done <<<"$urls"
 

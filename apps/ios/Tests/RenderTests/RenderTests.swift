@@ -13,8 +13,10 @@ import XCTest
 /// images and asserts only that the pixels exist and are the size we asked for. The founder's
 /// eye is the assertion (D-41, three passes).
 ///
-/// Output: `RENDER_OUT` from the environment (the Codemagic workflow sets it); otherwise the
-/// system temporary directory.
+/// Output: `RENDER_OUT` if it is *readable from inside the sandbox the test runs in*, otherwise
+/// the app's own `tmp/planetc-render`. The simulator sandboxes the test process, so a host path
+/// such as `/Users/builder/clone/artifacts` is not writable from in here — the workflow copies the
+/// images out of the app container with `simctl` after the run (see `codemagic.yaml`).
 nonisolated final class RenderTests: XCTestCase {
     /// iPhone 17's logical size, and 1206 × 2622 at scale 3 — the App Store's screenshot size
     /// for a Dynamic Island iPhone (research/SHIPPING.md §3). Pinned per PLANNING.md §1.3:
@@ -86,10 +88,23 @@ nonisolated final class RenderTests: XCTestCase {
     }
 
     private func outputDirectory() throws -> URL {
-        let path = ProcessInfo.processInfo.environment["RENDER_OUT"]
-            ?? NSTemporaryDirectory().appending("planetc-render")
-        let directory = URL(fileURLWithPath: path, isDirectory: true)
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        return directory
+        let fallback = URL(fileURLWithPath: NSTemporaryDirectory(), isDirectory: true)
+            .appendingPathComponent("planetc-render", isDirectory: true)
+
+        var candidates: [URL] = []
+        if let requested = ProcessInfo.processInfo.environment["RENDER_OUT"] {
+            candidates.append(URL(fileURLWithPath: requested, isDirectory: true))
+        }
+        candidates.append(fallback)
+
+        for candidate in candidates {
+            do {
+                try FileManager.default.createDirectory(at: candidate, withIntermediateDirectories: true)
+                return candidate
+            } catch {
+                print("cannot write to \(candidate.path): \(error.localizedDescription)")
+            }
+        }
+        throw CocoaError(.fileWriteNoPermission)
     }
 }

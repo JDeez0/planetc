@@ -14,7 +14,7 @@ workflows:
     environment:
       xcode: latest
       vars:
-        RENDER_OUT: "$CM_BUILD_DIR/artifacts"
+        ARTIFACTS: "$CM_BUILD_DIR/artifacts"
         # Pinned render device (PLANNING.md §1.3): the iOS 26 image offers iPhone 17, not
         # iPhone 15. The floor we support and the device we screenshot are different problems.
         RENDER_DEVICE: iPhone 17
@@ -45,7 +45,7 @@ workflows:
         script: |
           set -euxo pipefail
           cd "$CM_BUILD_DIR/apps/ios"
-          mkdir -p "$RENDER_OUT"
+          mkdir -p "$ARTIFACTS"
           xcodebuild test \
             -project Planetc.xcodeproj \
             -scheme "$RENDER_SCHEME" \
@@ -53,9 +53,27 @@ workflows:
             -resultBundlePath "$CM_BUILD_DIR/artifacts/render-$(date +%Y%m%d-%H%M%S).xcresult" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
-            TEST_RUNNER_RENDER_OUT="$RENDER_OUT" \
+            RENDER_OUT="$ARTIFACTS" \
             | tee "$CM_BUILD_DIR/artifacts/xcodebuild.log"
-          ls -la "$RENDER_OUT"
+          # The simulator sandboxes the test process: the PNGs are written inside the app's
+          # container, not onto a host path. Copy them out where the artifacts glob can see them.
+          udid="$(xcrun simctl list devices available -j | python3 -c "
+import json, sys
+devices = json.load(sys.stdin)['devices']
+for runtime in devices.values():
+    for device in runtime:
+        if device['name'] == '$RENDER_DEVICE':
+            print(device['udid']); raise SystemExit
+raise SystemExit('no device named $RENDER_DEVICE')
+")"
+          echo "device $udid"
+          container="$(xcrun simctl get_app_container "$udid" com.jdeez0.planetc data)"
+          mkdir -p "$ARTIFACTS"
+          cp -v "$container/tmp/planetc-render/"*.png "$ARTIFACTS"/ || {
+            echo "no PNGs in $container/tmp/planetc-render — read the log above for the real path"
+            exit 1
+          }
+          ls -la "$ARTIFACTS"
 
     artifacts:
       - $CM_BUILD_DIR/artifacts/**/*.png
