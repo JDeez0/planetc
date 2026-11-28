@@ -108,6 +108,11 @@ Instruments: **Nn** → **T** (provisional) → **S**. No board unless a whole i
 render judged; every open cell named with an owner and a cost.
 **This is the session that unblocks everything else**, because every later surface copies it.
 
+**Status, 27 Nov:** half done. The atmosphere is one set at `P` (58 tokens), the pipeline is built
+and used (D-112…D-116), and **pass 2 is rendered** — the System at four N values and onboarding
+S0–S8 as thirteen beats (`design-notes/index.html`). Outstanding: the founder's judgement on
+pass 2, **N-01**, and pass 3's seven named faults (listed in `PROGRESS.md`).
+
 ### S2 · Chrome, spacing, motion — wireframe + values · 1 session · ~15 min
 
 The chrome pack decided once, as numbers, before the first real screen: tab bar height and
