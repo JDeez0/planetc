@@ -68,7 +68,7 @@ struct OnboardingScreen: View {
 
         case .planetBorn, .arc:
             StarField(size: canvas).opacity(0.5)
-            SystemScreen(variant: .empty, canvas: canvas, showsChrome: false)
+            SystemScreen(variant: .empty, canvas: canvas, showsChrome: false, sunColour: chosen)
                 .overlay(alignment: .topLeading) {
                     PlanetBody(radius: 22, colour: chosen, isSpent: false)
                         .position(x: 300, y: 330)
@@ -76,11 +76,11 @@ struct OnboardingScreen: View {
             if beat == .arc { arcPicker }
 
         case .close:
-            SystemScreen(variant: .six, canvas: canvas, showsChrome: false)
+            SystemScreen(variant: .six, canvas: canvas, showsChrome: false, sunColour: chosen)
                 .blur(radius: 14)
 
         case .open:
-            SystemScreen(variant: .six, canvas: canvas, showsChrome: true)
+            SystemScreen(variant: .six, canvas: canvas, showsChrome: true, sunColour: chosen)
         }
     }
 

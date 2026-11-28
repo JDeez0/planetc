@@ -21,7 +21,7 @@ is all design.
 |---|---|---|
 | **dub** | one win. The atom. 1 point. | A `W` diamond when it appears on screen. |
 | **plan / planet** | synonymous. A user-made intention. Appears as an orbiting body and as a card. | |
-| **sun / "me"** | the user's chosen icon. The centre. A throw target. | Also the colourway for every burst. |
+| **sun / "me"** | **the user's own icon** — their colourway — at the centre of the System. A throw target. | **Never a literal sun** (D-119): no amber, no star, no sky. It is drawn in the colour they picked, and it is the colourway for every burst. |
 | **throw** | sending a dub to a target | **Not "feed". The word "fed" is banned.** |
 | **take a dub** | the gesture that produces one: two swipes, or three when the target still owes a payment and has a gate (D-95, D-96) | |
 | **system** | the whole arrangement: sun, orbits, planets | The centre tab. |

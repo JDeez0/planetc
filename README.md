@@ -7,8 +7,8 @@ A lifetime score, a log of everything you threw, and no accounts — the data is
 yours, in your own iCloud.
 
 **Status:** planning. No product code — that is a decision (D-104, which narrows D-23), not
-an unfinished job. 118 decisions: the product rules plus the method entries and the render
-pipeline, D-100…D-116, plus the type scale and the baseline grid (D-117, D-118). The loop is decided; the language is not: one reference screen and no
+an unfinished job. 119 decisions: the product rules plus the method entries and the render
+pipeline, D-100…D-116, plus the type scale, the baseline grid and what the sun is (D-117…D-119). The loop is decided; the language is not: one reference screen and no
 judged render, one locked token. What is next is the loop told step by step in the founder's own
 words, the screens it compiles into, and one Codemagic run to judge the atmosphere in.
 

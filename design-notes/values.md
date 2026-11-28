@@ -15,8 +15,6 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `color.planet.3` | `#A8CE5A` | P | S1 |
 | `color.planet.4` | `#F0B44C` | P | S1 |
 | `color.planet.5` | `#E5739B` | P | S1 |
-| `color.sun.core` | `#FFE3A3` | P | S1 |
-| `color.sun.limb` | `#FF8A2B` | P | S1 |
 | `color.sun.highlight.x` | `0.32` | P | S1 |
 | `color.sun.highlight.y` | `0.28` | P | S1 |
 | `color.dim.saturation` | `0.46` | P | S1 |

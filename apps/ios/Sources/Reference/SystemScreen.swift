@@ -24,6 +24,9 @@ struct SystemScreen: View {
     var canvas: CGSize = CGSize(width: 402, height: 874)
     /// Onboarding hides the tab bar; the app shows it (DESCRIPTION Part 1, S8).
     var showsChrome: Bool = false
+    /// The colourway the user picked. The sun is their icon, so this is also the sun's colour
+    /// (D-29, D-119) — blue until they choose otherwise.
+    var sunColour: Color = Tokens.Palette.planet1
 
     private var planetCount: Int {
         switch variant {
@@ -57,7 +60,7 @@ struct SystemScreen: View {
                 .position(entry.element.point)
             }
 
-            SunBody().position(centre)
+            SunBody(colour: sunColour).position(centre)
 
             // In front of the sun.
             ForEach(Array(field.filter(\.inFront).enumerated()), id: \.offset) { entry in
@@ -232,10 +235,15 @@ struct PlanetBody: View {
     }
 }
 
-/// The sun. Its glow is a shape, not a shadow: a Core Animation shadow would be a placeholder
-/// in an ImageRenderer capture (PLANNING.md §1.2). Pass 1's glow was a brown haze; this one is
-/// tighter and fainter.
+/// **The sun is the user's icon, not a star** (D-119, PLAN.md §V). It is drawn in the colourway
+/// they picked — the same `PlanetBody` treatment every planet gets, at `Sun.diameter` — so the
+/// thing at the centre of the System is *them*, and the burst it gives off is their colour. There
+/// is deliberately no amber here: a literal sun would say the app has a sky, and it does not.
+///
+/// Its glow is a shape, not a shadow: a Core Animation shadow would be a placeholder in an
+/// ImageRenderer capture (PLANNING.md §1.2).
 struct SunBody: View {
+    var colour: Color = Tokens.Palette.planet1
     var diameter: CGFloat = Tokens.Sun.diameter
 
     var body: some View {
@@ -244,8 +252,8 @@ struct SunBody: View {
                 .fill(
                     RadialGradient(
                         gradient: Gradient(colors: [
-                            Tokens.Sun.limb.opacity(0.16),
-                            Tokens.Sun.limb.opacity(0),
+                            colour.opacity(0.22),
+                            colour.opacity(0),
                         ]),
                         center: .center,
                         startRadius: diameter * 0.5,
@@ -254,14 +262,17 @@ struct SunBody: View {
                 )
                 .frame(width: diameter * 2.9, height: diameter * 2.9)
 
-            Circle()
-                .fill(
-                    RadialGradient(
-                        gradient: Gradient(colors: [Tokens.Sun.core, Tokens.Sun.limb]),
-                        center: Tokens.Sun.highlight,
-                        startRadius: diameter * 0.04,
-                        endRadius: diameter * 0.5
-                    )
+            PlanetBody(radius: diameter / 2, colour: colour, isSpent: false)
+                .overlay(
+                    Circle()
+                        .fill(
+                            RadialGradient(
+                                gradient: Gradient(colors: [.white.opacity(0.18), .clear]),
+                                center: Tokens.Sun.highlight,
+                                startRadius: diameter * 0.02,
+                                endRadius: diameter * 0.34
+                            )
+                        )
                 )
                 .frame(width: diameter, height: diameter)
         }

@@ -132,6 +132,7 @@ may be built on them.
 116. 2026-11-27 — Swift 6.2, main-actor by default, strict concurrency
 117. 2026-11-28 — Two text sizes, and only two
 118. 2026-11-28 — Text baselines sit on the 4 pt lines inside the 40 pt cell
+119. 2026-11-28 — The sun is the user's icon, drawn in their colour
 
 ## Current truth (read first)
 
@@ -244,6 +245,7 @@ may be built on them.
 | Swift | D-116 — **decided**: Swift 6.2, default main-actor isolation, strict concurrency, iOS 26 floor |
 | Type scale | D-117 — **decided**: 17 pt body and 22 pt statement for all copy; 28 pt wordmark, 64 pt counter; the 13/12 pt steps are gone |
 | Baseline grid | D-118 — **decided**: baselines only on 4 pt lines; cell lines at every tenth are the strong ones |
+| The sun | D-119 — **decided**: it is the user's icon in their colourway, never a literal sun; it has no colour token of its own |
 
 ---
 
@@ -2829,3 +2831,27 @@ height is not a 4 pt multiple cannot be added without superseding this entry. Th
 argued about.
 
 **Status:** decided by founder (28 Nov); assistant picked the step.
+
+## 2026-11-28 — The sun is the user's icon, drawn in their colour
+
+**Decision.** The word **sun** in this project always means *the user* — their chosen icon, the
+colourway they picked (D-29), standing at the centre of the System. It is **never a literal sun**:
+no amber, no yellow, no star, no sky. Every drawing of it uses the chosen colour and the same body
+treatment a planet gets, at `Sun.diameter`. It therefore has no colour token of its own — `Sun`
+holds only its highlight, diameter and position — and `color.sun.core` / `color.sun.limb` are
+deleted. Read "sun" in the plan, the copy, the code or a screen name as "me".
+
+**Why.** The founder, 28 Nov: *"on screen s6 the object in the middle of the screen visually changes
+to a larger orange blob, but it should still be the blue sphere in (or whatever color the user chose
+earlier) in the middle of the screen as the 'sun', not a literal sun"*. An orange disc says the app
+has a sky and a star in it; a sphere in the user's own colour says the thing at the centre is them.
+
+**Alternatives.** Keep an amber halo behind the user's sphere (rejected: any warm light reads as a
+star, which is the reading being removed). Put the avatar glyph inside the sphere now (deferred:
+there is no photo until the camera gate exists, D-52).
+
+**Consequences.** S6 changes from an orange blob to the blue default sphere; the sun's burst is the
+colourway, which D-29 already implied. The tab bar's `sun.max` glyph is a **placeholder** (S14 owns
+the lexicon) but it is a literal sun on screen and will have to go when the glyphs are chosen.
+
+**Status:** decided by founder (28 Nov); assistant carried it into the tokens and the render.

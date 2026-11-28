@@ -17,9 +17,9 @@ enum Tokens {
         static let planets: [SwiftUI.Color] = [planet1, planet2, planet3, planet4, planet5]
     }
 
+    /// The sun is the user's icon (D-119), so it has no colour of its own: it is drawn in
+    /// the colourway they picked. Only its geometry lives here.
     enum Sun {
-        static let core = SwiftUI.Color(hex: 0xFFE3A3)
-        static let limb = SwiftUI.Color(hex: 0xFF8A2B)
         static let highlight = UnitPoint(
             x: 0.32,
             y: 0.28)

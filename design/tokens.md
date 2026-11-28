@@ -27,7 +27,7 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `color.text` | color | `#F2F2F5` | P | S1 | primary text on base |
 | `color.text.muted` | color | `#9C9CA8` | P | S1 | secondary |
 | `color.text.faint` | color | `#5F5F6C` | P | S1 | the spent state's word, if it exists (Q-02) |
-| `color.sun` | color | core `#FFE3A3` · limb `#FF8A2B` | P | S1 | radial gradient, highlight at 32%/28%; the only warm light in the app |
+| `color.sun.highlight` | number | `0.32` / `0.28` | P | S1 | where the sun's highlight sits. The sun has **no colour token**: it is the user's icon, so it is drawn in the colourway they picked (D-119) |
 | `color.accent` | color | `#BFD9FF` | P | S1→S5 | the `new plan` button's "very light / baby blue" (DESCRIPTION Part 1, S4) |
 | `color.hairline` | color | — | O | S2 | 1 pt separators |
 | `color.planet.1` | color | `#5B8DEF` | P | S1 | the default blue (D-29) |
