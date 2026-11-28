@@ -54,10 +54,12 @@ struct OnboardingScreen: View {
             StarField(size: canvas).opacity(0.5)
 
         case .dubFirst, .dubSecond, .dubThrown, .plans:
-            // "Very faint stars fade into the background" (S3).
+            // "Very faint stars fade into the background" (S3). The sun is the user's own icon
+            // (D-119) and sits on grid line 10 in S3 and S4, not in the upper third it takes when
+            // the orbits are around it.
             StarField(size: canvas).opacity(0.55)
             Avatar(colour: chosen, diameter: Tokens.Chrome.avatarDiameter * 1.35)
-                .position(x: canvas.width / 2, y: canvas.height * 0.24)
+                .position(x: canvas.width / 2, y: 10 * Tokens.Grid.cell)
             if beat != .dubFirst {
                 counter(shownAt: canvas.width - Tokens.Chrome.gutter)
             }
