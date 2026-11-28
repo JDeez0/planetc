@@ -202,11 +202,11 @@ struct OnboardingScreen: View {
                     }
                 }
 
-                // The dub itself: still travelling, still below the sun it is aimed at.
-                Diamond(width: Tokens.TypeScale.counter.size * 0.9)
+                // The dub itself: horizontal middle, low on the bottom, still below the sun it is
+                // aimed at. It rises by 0.14 of the height when the second line arrives.
+                Diamond()
                     .offset(y: beat == .dubSecond ? -canvas.height * 0.14 : 0)
-                    .padding(.trailing, 60)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
                     .padding(.bottom, Tokens.Chrome.topAir)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -277,7 +277,7 @@ struct OnboardingScreen: View {
                 Text("hold it and focus on the plan. now take the dub")
                     .typeStyle(Tokens.TypeScale.body, weight: Tokens.TypeScale.Weight.regular)
                     .multilineTextAlignment(.trailing)
-                Diamond(width: Tokens.TypeScale.counter.size * 0.9)
+                Diamond()
                     .padding(.trailing, 60)
             }
             .padding(.horizontal, Tokens.Chrome.gutter)
@@ -494,11 +494,15 @@ struct Avatar: View {
 }
 
 /// "A diamond with a `W` on it" (DESCRIPTION Part 1, S3) — the dub itself.
+/// The dub, as it appears in the hand and in flight: a **wide** lozenge, 200 × 120 pt, with the
+/// `W` upright inside it. Not a rotated square — a square turned 45° is always as tall as it is
+/// wide, and the founder's dub is wider than it is tall (D-120).
 struct Diamond: View {
-    var width: CGFloat = 58
+    var width: CGFloat = Tokens.Dub.width
+    var height: CGFloat = Tokens.Dub.height
 
     var body: some View {
-        RoundedRectangle(cornerRadius: width * 0.22, style: .continuous)
+        Lozenge()
             .fill(
                 LinearGradient(
                     colors: [Tokens.Palette.text, Tokens.Palette.textMuted],
@@ -506,12 +510,50 @@ struct Diamond: View {
                     endPoint: .bottomTrailing
                 )
             )
-            .frame(width: width, height: width)
-            .rotationEffect(.degrees(45))
+            .frame(width: width, height: height)
             .overlay {
                 Text("W")
-                    .font(.system(size: width * 0.42, weight: .semibold))
+                    .font(.system(size: height * 0.34, weight: .semibold))
                     .foregroundStyle(Tokens.Palette.base)
             }
+    }
+}
+
+/// A rhombus with rounded corners, sized to whatever frame it is given — so 200 × 120 is a
+/// lozenge and 58 × 58 would be the old rotated square. The corners are cut back by `rounding`
+/// along each edge and joined with a quad curve through the vertex.
+struct Lozenge: Shape {
+    var rounding: CGFloat = 0.22
+
+    func path(in rect: CGRect) -> Path {
+        let points = [
+            CGPoint(x: rect.midX, y: rect.minY),
+            CGPoint(x: rect.maxX, y: rect.midY),
+            CGPoint(x: rect.midX, y: rect.maxY),
+            CGPoint(x: rect.minX, y: rect.midY),
+        ]
+        let cut = min(rect.width, rect.height) * rounding
+        var path = Path()
+
+        for index in 0..<4 {
+            let previous = points[(index + 3) % 4]
+            let corner = points[index]
+            let next = points[(index + 1) % 4]
+
+            let incoming = shortened(corner, toward: previous, by: cut)
+            let outgoing = shortened(corner, toward: next, by: cut)
+
+            if index == 0 { path.move(to: incoming) } else { path.addLine(to: incoming) }
+            path.addQuadCurve(to: outgoing, control: corner)
+        }
+
+        path.closeSubpath()
+        return path
+    }
+
+    private func shortened(_ point: CGPoint, toward target: CGPoint, by distance: CGFloat) -> CGPoint {
+        let dx = target.x - point.x, dy = target.y - point.y
+        let length = max(0.001, CGFloat((Double(dx * dx + dy * dy)).squareRoot()))
+        return CGPoint(x: point.x + dx / length * distance, y: point.y + dy / length * distance)
     }
 }

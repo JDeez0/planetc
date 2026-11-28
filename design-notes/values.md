@@ -60,6 +60,8 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `chrome.pillRadius` | `14 pt` | P | S1 |
 | `avatar.diameter` | `56 pt` | P | S1→S12 |
 | `grid.cell` | `40 pt` | P | S1 |
+| `dub.width` | `200 pt` | P | S1 |
+| `dub.height` | `120 pt` | P | S1 |
 
 **Not tokens, held in the render code until S2/S3 name them** — an inset, a star's
 opacity ramp, a planet's inner shading: each is a value the render invents, and each is

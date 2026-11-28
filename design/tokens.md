@@ -66,6 +66,8 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `radius.segment` | dimension | — | O | S4 | arc segment |
 | `stroke.hairline` | dimension | — | O | S2 | |
 | `grid.cell` | dimension | `40pt` | P | S1 | the cell the page draws and a baseline may sit inside; ten 4 pt lines to a cell (D-118) |
+| `dub.width` | dimension | `200pt` | P | S1 | the dub's W lozenge, wide: 200 × 120, not a rotated square |
+| `dub.height` | dimension | `120pt` | P | S1 | the lozenge's height; the W is set at 0.34 of it |
 | `size.hitTarget` | dimension | — | O | S2 | 44 pt minimum; exceptions named (XC-05) |
 | `chrome.topAir` | dimension | `64pt` | P | S1→S2 | air above the counter; S2 owns the chrome pack and may overrule |
 | `chrome.gutter` | dimension | `24pt` | P | S1→S2 | the left and right inset every surface shares |

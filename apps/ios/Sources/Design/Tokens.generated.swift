@@ -91,6 +91,11 @@ enum Tokens {
         static let pillRadius: CGFloat = 14
     }
 
+    enum Dub {
+        static let width: CGFloat = 200
+        static let height: CGFloat = 120
+    }
+
     enum Grid {
         /// the cell the founder's page draws; every baseline sits inside one (D-118)
         static let cell: CGFloat = 40

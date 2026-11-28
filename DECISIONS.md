@@ -133,6 +133,7 @@ may be built on them.
 117. 2026-11-28 — Two text sizes, and only two
 118. 2026-11-28 — Text baselines sit on the 4 pt lines inside the 40 pt cell
 119. 2026-11-28 — The sun is the user's icon, drawn in their colour
+120. 2026-11-28 — The dub is a wide lozenge: 200 × 120 pt
 
 ## Current truth (read first)
 
@@ -246,6 +247,7 @@ may be built on them.
 | Type scale | D-117 — **decided**: 17 pt body and 22 pt statement for all copy; 28 pt wordmark, 64 pt counter; the 13/12 pt steps are gone |
 | Baseline grid | D-118 — **decided**: baselines only on 4 pt lines; cell lines at every tenth are the strong ones |
 | The sun | D-119 — **decided**: it is the user's icon in their colourway, never a literal sun; it has no colour token of its own |
+| The dub's shape | D-120 — **decided**: a 200 × 120 pt lozenge with the `W` upright, not a rotated square |
 
 ---
 
@@ -2855,3 +2857,26 @@ colourway, which D-29 already implied. The tab bar's `sun.max` glyph is a **plac
 the lexicon) but it is a literal sun on screen and will have to go when the glyphs are chosen.
 
 **Status:** decided by founder (28 Nov); assistant carried it into the tokens and the render.
+
+## 2026-11-28 — The dub is a wide lozenge: 200 × 120 pt
+
+**Decision.** The `W` dub is **200 pt wide and 120 pt tall** — a lozenge, not a square turned 45°,
+with the `W` upright. On S3 and S4 it sits in the horizontal middle of the screen, low on the
+bottom, its foot `chrome.topAir` above the edge. Same object, same size, everywhere it appears,
+including mid-flight on the arc (S6b).
+
+**Why.** The founder, 28 Nov: *"the diamond holding the W needs to be 200px wide and 120 px tall,
+placed in the horizontal middle of the screen but positioned low on the bottom"*. Read in the unit
+the page is measured in — 1 px to the pt at life size — that is half the screen's width and just
+under a seventh of its height. A square rotated 45° can only ever be as tall as it is wide, which
+is why the shape had to become a rhombus with rounded corners rather than a rotated rectangle.
+
+**Alternatives.** 200 × 120 device pixels (rejected: a third of the intended size, and no way for
+the founder to have measured it that way on a life-size page). Keep the rotated square at 200 × 200
+(rejected: too tall, and not what was asked).
+
+**Consequences.** `dub.width` and `dub.height` are tokens; the `W` is set at 0.34 of the height.
+On S6b the object is now much larger than it was, so the arc's composition needs its own look in
+the next render — the dub may no longer read as *in flight* at that size.
+
+**Status:** decided by founder (28 Nov); assistant carried the shape and the placement.
