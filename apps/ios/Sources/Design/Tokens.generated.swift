@@ -8,6 +8,7 @@ enum Tokens {
         static let text = SwiftUI.Color(hex: 0xF2F2F5)
         static let textMuted = SwiftUI.Color(hex: 0x9C9CA8)
         static let textFaint = SwiftUI.Color(hex: 0x5F5F6C)
+        static let accent = SwiftUI.Color(hex: 0xBFD9FF)
         static let planet1 = SwiftUI.Color(hex: 0x5B8DEF)
         static let planet2 = SwiftUI.Color(hex: 0x38BDB2)
         static let planet3 = SwiftUI.Color(hex: 0xA8CE5A)
@@ -59,10 +60,12 @@ enum Tokens {
     }
 
     enum Orbit {
-        static let radiusInner: CGFloat = 120
-        static let radiusOuter: CGFloat = 330
+        static let radiusInner: CGFloat = 96
+        static let radiusOuter: CGFloat = 178
         static let scale: CGFloat = 0.55
         static let angleJitter: CGFloat = 7
+        static let aspect: CGFloat = 0.42
+        static let tilt: CGFloat = 18
     }
 
     enum Sky {
@@ -76,9 +79,12 @@ enum Tokens {
     }
 
     enum Chrome {
+        static let avatarDiameter: CGFloat = 56
         static let topAir: CGFloat = 64
         static let gutter: CGFloat = 24
         static let bottomAir: CGFloat = 48
+        static let tabBarHeight: CGFloat = 84
+        static let tabGlyph: CGFloat = 22
     }
 
     enum Motion {

@@ -21,6 +21,7 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `color.sun.highlight.y` | `0.28` | P | S1 |
 | `color.dim.saturation` | `0.46` | P | S1 |
 | `color.dim.brightness` | `0.72` | P | S1 |
+| `color.accent` | `#BFD9FF` | P | S1→S5 |
 | `type.family` | `SF Pro` | P | S1 |
 | `type.weight.regular` | `400` | P | S1 |
 | `type.weight.medium` | `500` | P | S1 |
@@ -41,19 +42,25 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `type.size.counter.lineHeight` | `1.05` | P | S1 |
 | `type.size.counter.tracking` | `-1.5 pt` | P | S1 |
 | `planet.diameter` | `64 pt` | P | S1 |
-| `orbit.radius.inner` | `120 pt` | P | S1 |
-| `orbit.radius.outer` | `330 pt` | P | S1 |
+| `orbit.radius.inner` | `96 pt` | P | S1→S3 |
+| `orbit.radius.outer` | `178 pt` | P | S1→S3 |
 | `orbit.scale` | `0.55` | P | S1 |
 | `orbit.angle.jitter` | `7` | P | S1 |
+| `orbit.aspect` | `0.42` | P | S1→S3 |
+| `orbit.tilt` | `18` | P | S1→S3 |
 | `sky.stars` | `160` | P | S1 |
 | `arc.radius` | `150 pt` | P | S1 |
 | `arc.sweep` | `180` | P | S1 |
 | `arc.segment.width` | `22 pt` | P | S1 |
 | `motion.duration.death` | `2000 ms` | L | D-34 |
 | `sun.diameter` | `132 pt` | P | S1 |
+| `sun.y` | `0.34` | P | S1→S3 |
 | `chrome.topAir` | `64 pt` | P | S1→S2 |
 | `chrome.gutter` | `24 pt` | P | S1→S2 |
 | `chrome.bottomAir` | `48 pt` | P | S1→S2 |
+| `chrome.tabBar.height` | `84 pt` | P | S1→S2 |
+| `chrome.tabGlyph` | `22 pt` | P | S1→S2 |
+| `avatar.diameter` | `56 pt` | P | S1→S12 |
 
 **Not tokens, held in the render code until S2/S3 name them** — an inset, a star's
 opacity ramp, a planet's inner shading: each is a value the render invents, and each is

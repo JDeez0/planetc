@@ -3,45 +3,52 @@ import SwiftUI
 /// The System, as a reference screen.
 ///
 /// Two things are true of this file and must stay true. It is the **one** screen the phase
-/// allows to exist as real code (D-23, narrowed by D-104), and it is a **first pass**: it
-/// exists so type, colour and feel can be judged at real values on a real device render, not
-/// so its layout can be argued about in the abstract (D-109). Its content is provisional until
-/// N-01 says what the System actually holds (FLOWS.md §2).
+/// allows to exist as real code (D-23, narrowed by D-104), and it is a **pass**: it exists so
+/// type, colour, composition and feel can be judged at real values on a real device render
+/// (D-109), not so its layout can be argued about in the abstract.
+///
+/// Pass 2 obeys the founder's description rather than my first reading of it
+/// (DESCRIPTION.md §4b): the sun sits in the **upper third**, orbits are **ovals at differing
+/// angles**, some planets pass **behind** the sun and some in front, every planet is **always on
+/// screen** and the whole system **contracts** as planets accrue, and the lifetime counter sits
+/// **top right**.
 enum SystemVariant: String, CaseIterable, Sendable {
-    /// Nothing thrown yet: the sun, the sky, no orbits.
     case empty
-    /// Six planets in the field.
     case six
-    /// Six planets, and a throw in flight along the arc.
+    case twentyFive
     case arcMidFlight
 }
 
-/// One 402 × 874 pt screen — iPhone 17's logical size, which is also App Store's 1206 × 2622
-/// at scale 3 (research/SHIPPING.md §3).
 struct SystemScreen: View {
     var variant: SystemVariant
     var canvas: CGSize = CGSize(width: 402, height: 874)
+    /// Onboarding hides the tab bar; the app shows it (DESCRIPTION Part 1, S8).
+    var showsChrome: Bool = false
 
     private var planetCount: Int {
         switch variant {
         case .empty: 0
         case .six, .arcMidFlight: 6
+        case .twentyFive: 25
         }
     }
 
     private var centre: CGPoint {
-        CGPoint(x: canvas.width / 2, y: canvas.height * 0.52)
+        CGPoint(x: canvas.width / 2, y: canvas.height * Tokens.Sun.y)
     }
 
     var body: some View {
         let field = PlanetField.placements(count: planetCount, centre: centre)
+        let behind = field.filter { !$0.inFront }
 
         ZStack {
             Tokens.Palette.base
             StarField(size: canvas)
-            OrbitField(placements: field, centre: centre)
 
-            ForEach(Array(field.enumerated()), id: \.offset) { entry in
+            // Behind the sun: the orbit's far side. Depth is a design tool, not a nicety
+            // (DESCRIPTION §4b, #18).
+            OrbitRing(planet: behind.first, centre: centre)
+            ForEach(Array(behind.enumerated()), id: \.offset) { entry in
                 PlanetBody(
                     radius: entry.element.radius,
                     colour: entry.element.colour,
@@ -52,18 +59,39 @@ struct SystemScreen: View {
 
             SunBody().position(centre)
 
-            if variant == .arcMidFlight, let target = field.first {
-                FlightArc(from: target.point, to: centre)
+            // In front of the sun.
+            ForEach(Array(field.filter(\.inFront).enumerated()), id: \.offset) { entry in
+                PlanetBody(
+                    radius: entry.element.radius,
+                    colour: entry.element.colour,
+                    isSpent: entry.element.isSpent
+                )
+                .position(entry.element.point)
+            }
+            ForEach(Array(field.filter(\.inFront).enumerated()), id: \.offset) { entry in
+                OrbitRing(planet: entry.element, centre: centre)
+            }
+
+            if variant == .arcMidFlight, let target = field.first(where: \.inFront) {
+                FlightArc(from: target.point, to: centre, radius: target.radius)
             }
 
             counter
+
+            if showsChrome {
+                VStack {
+                    Spacer()
+                    TabBar()
+                }
+            }
         }
         .frame(width: canvas.width, height: canvas.height)
         .clipped()
     }
 
+    /// Lifetime points, top right (DESCRIPTION §9 #6).
     private var counter: some View {
-        VStack(alignment: .leading, spacing: 0) {
+        VStack(alignment: .trailing, spacing: 0) {
             Text("1,284")
                 .typeStyle(Tokens.TypeScale.counter, weight: Tokens.TypeScale.Weight.semibold)
             Text("2×")
@@ -72,18 +100,10 @@ struct SystemScreen: View {
                     weight: Tokens.TypeScale.Weight.medium,
                     color: Tokens.Palette.textMuted
                 )
-            Spacer(minLength: 0)
-            Text("6")
-                .typeStyle(
-                    Tokens.TypeScale.label,
-                    weight: Tokens.TypeScale.Weight.medium,
-                    color: Tokens.Palette.textFaint
-                )
         }
         .padding(.horizontal, Tokens.Chrome.gutter)
         .padding(.top, Tokens.Chrome.topAir)
-        .padding(.bottom, Tokens.Chrome.bottomAir)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
     }
 }
 
@@ -94,42 +114,80 @@ struct PlanetPlacement: Sendable {
     let radius: CGFloat
     let colour: Color
     let isSpent: Bool
+    /// Front of the sun or behind it (DESCRIPTION §4b, #18).
+    let inFront: Bool
+    /// The orbit this planet rides, for drawing its ring.
+    let rx: CGFloat
+    let ry: CGFloat
+    let tilt: CGFloat
 }
 
 enum PlanetField {
-    /// Evenly spread, with a seeded jitter so the field is not a clock face. `orbit.angle` is
-    /// still open (S3, Q-11); this is the render's stand-in, named here rather than pretended to
-    /// be decided.
+    /// Every planet is always on screen and the system contracts as it fills (DESCRIPTION §4b,
+    /// #19). `orbit.aspect` and `orbit.tilt` are still open (S3); this is their first reading.
     static func placements(count: Int, centre: CGPoint) -> [PlanetPlacement] {
         guard count > 0 else { return [] }
         var rng = Seeded(seed: 20_261_127)
 
+        let contract = 1 - 0.30 * max(0, CGFloat(count - 1) / 24)
+
         return (0..<count).map { index in
             let t = count == 1 ? 0 : CGFloat(index) / CGFloat(count - 1)
-            let orbit = Tokens.Orbit.radiusInner
-                + (Tokens.Orbit.radiusOuter - Tokens.Orbit.radiusInner) * t
+            let rx = (Tokens.Orbit.radiusInner
+                + (Tokens.Orbit.radiusOuter - Tokens.Orbit.radiusInner) * t) * contract
+            let ry = rx * Tokens.Orbit.aspect
+            let tilt = rng.inRange(-Tokens.Orbit.tilt, Tokens.Orbit.tilt)
+
             let jitter = rng.inRange(-Tokens.Orbit.angleJitter, Tokens.Orbit.angleJitter)
             let degrees = -90 + CGFloat(index) * (360 / CGFloat(count)) + jitter
             let radians = Double(degrees) * .pi / 180
 
+            let tilted = rotate(
+                CGPoint(x: rx * CGFloat(cos(radians)), y: ry * CGFloat(sin(radians))),
+                byDegrees: tilt
+            )
             let diameter = Tokens.Planet.diameter
                 * (1 - (1 - Tokens.Orbit.scale) * t)
+                * contract
 
             return PlanetPlacement(
-                point: CGPoint(
-                    x: centre.x + orbit * CGFloat(cos(radians)),
-                    y: centre.y + orbit * CGFloat(sin(radians))
-                ),
+                point: CGPoint(x: centre.x + tilted.x, y: centre.y + tilted.y),
                 radius: diameter / 2,
                 colour: Tokens.Palette.planets[index % Tokens.Palette.planets.count],
-                // Two spent planets, so the dim is judged in place rather than on a chip.
-                isSpent: index == 1 || index == 4
+                isSpent: index == 1 || index == 4,
+                inFront: tilted.y >= 0,
+                rx: rx,
+                ry: ry,
+                tilt: tilt
             )
         }
+    }
+
+    static func rotate(_ point: CGPoint, byDegrees degrees: CGFloat) -> CGPoint {
+        let r = Double(degrees) * .pi / 180
+        return CGPoint(
+            x: point.x * CGFloat(cos(r)) - point.y * CGFloat(sin(r)),
+            y: point.x * CGFloat(sin(r)) + point.y * CGFloat(cos(r))
+        )
     }
 }
 
 // MARK: - parts
+
+struct OrbitRing: View {
+    let planet: PlanetPlacement?
+    let centre: CGPoint
+
+    var body: some View {
+        if let planet {
+            Ellipse()
+                .strokeBorder(Tokens.Palette.textFaint.opacity(0.16), lineWidth: 1)
+                .frame(width: planet.rx * 2, height: planet.ry * 2)
+                .rotationEffect(.degrees(Double(planet.tilt)))
+                .position(centre)
+        }
+    }
+}
 
 struct StarField: View {
     let size: CGSize
@@ -154,23 +212,6 @@ struct StarField: View {
     }
 }
 
-struct OrbitField: View {
-    let placements: [PlanetPlacement]
-    let centre: CGPoint
-
-    var body: some View {
-        ForEach(Array(placements.enumerated()), id: \.offset) { entry in
-            let dx = Double(entry.element.point.x - centre.x)
-            let dy = Double(entry.element.point.y - centre.y)
-            let orbit = CGFloat((dx * dx + dy * dy).squareRoot())
-            Circle()
-                .strokeBorder(Tokens.Palette.textFaint.opacity(0.16), lineWidth: 1)
-                .frame(width: orbit * 2, height: orbit * 2)
-                .position(centre)
-        }
-    }
-}
-
 struct PlanetBody: View {
     let radius: CGFloat
     let colour: Color
@@ -191,57 +232,63 @@ struct PlanetBody: View {
     }
 }
 
+/// The sun. Its glow is a shape, not a shadow: a Core Animation shadow would be a placeholder
+/// in an ImageRenderer capture (PLANNING.md §1.2). Pass 1's glow was a brown haze; this one is
+/// tighter and fainter.
 struct SunBody: View {
+    var diameter: CGFloat = Tokens.Sun.diameter
+
     var body: some View {
         ZStack {
-            // The glow is a shape, not a shadow: a Core Animation shadow would be a
-            // placeholder in an ImageRenderer capture (PLANNING.md §1.2).
             Circle()
                 .fill(
                     RadialGradient(
                         gradient: Gradient(colors: [
-                            Tokens.Sun.limb.opacity(0.24),
+                            Tokens.Sun.limb.opacity(0.16),
                             Tokens.Sun.limb.opacity(0),
                         ]),
                         center: .center,
-                        startRadius: Tokens.Sun.diameter * 0.5,
-                        endRadius: Tokens.Sun.diameter * 1.9
+                        startRadius: diameter * 0.5,
+                        endRadius: diameter * 1.45
                     )
                 )
-                .frame(width: Tokens.Sun.diameter * 3.8, height: Tokens.Sun.diameter * 3.8)
+                .frame(width: diameter * 2.9, height: diameter * 2.9)
 
             Circle()
                 .fill(
                     RadialGradient(
                         gradient: Gradient(colors: [Tokens.Sun.core, Tokens.Sun.limb]),
                         center: Tokens.Sun.highlight,
-                        startRadius: Tokens.Sun.diameter * 0.05,
-                        endRadius: Tokens.Sun.diameter * 0.5
+                        startRadius: diameter * 0.04,
+                        endRadius: diameter * 0.5
                     )
                 )
-                .frame(width: Tokens.Sun.diameter, height: Tokens.Sun.diameter)
+                .frame(width: diameter, height: diameter)
         }
     }
 }
 
+/// A dub in flight: the arc starts off the planet's edge and stops short of the sun, so it reads
+/// as travelling between them rather than through them.
 struct FlightArc: View {
     let from: CGPoint
     let to: CGPoint
+    var radius: CGFloat = 20
 
-    /// Where the dub has got to: the stall point is Q-13 and open, so this is the render's
-    /// stand-in — the arc shows its travelled portion and a head.
     private let progress: CGFloat = 0.55
 
     private var control: CGPoint {
-        CGPoint(x: (from.x + to.x) / 2 + 60, y: (from.y + to.y) / 2 - 70)
+        CGPoint(x: (from.x + to.x) / 2 + 48, y: (from.y + to.y) / 2 - 64)
     }
 
+    private var start: CGPoint { offset(from, toward: control, by: radius + 6) }
+    private var end: CGPoint { offset(to, toward: control, by: Tokens.Sun.diameter / 2 + 10) }
+
     private var head: CGPoint {
-        let t = progress
-        let one = 1 - t
+        let t = progress, one = 1 - t
         return CGPoint(
-            x: one * one * from.x + 2 * one * t * control.x + t * t * to.x,
-            y: one * one * from.y + 2 * one * t * control.y + t * t * to.y
+            x: one * one * start.x + 2 * one * t * control.x + t * t * end.x,
+            y: one * one * start.y + 2 * one * t * control.y + t * t * end.y
         )
     }
 
@@ -249,25 +296,53 @@ struct FlightArc: View {
         ZStack {
             arc(trimmed: false)
                 .stroke(
-                    Tokens.Palette.textFaint.opacity(0.22),
+                    Tokens.Palette.textFaint.opacity(0.18),
                     style: StrokeStyle(lineWidth: Tokens.Arc.width, lineCap: .round)
                 )
             arc(trimmed: true)
                 .stroke(
-                    Tokens.Palette.planet1.opacity(0.85),
+                    Tokens.Palette.planet1.opacity(0.9),
                     style: StrokeStyle(lineWidth: Tokens.Arc.width, lineCap: .round)
                 )
             Circle()
                 .fill(Tokens.Palette.text)
-                .frame(width: 10, height: 10)
+                .frame(width: 12, height: 12)
                 .position(head)
         }
     }
 
     private func arc(trimmed: Bool) -> Path {
         var path = Path()
-        path.move(to: from)
-        path.addQuadCurve(to: to, control: control)
+        path.move(to: start)
+        path.addQuadCurve(to: end, control: control)
         return trimmed ? path.trimmedPath(from: 0, to: progress) : path
+    }
+
+    private func offset(_ point: CGPoint, toward target: CGPoint, by distance: CGFloat) -> CGPoint {
+        let dx = target.x - point.x, dy = target.y - point.y
+        let length = max(0.001, CGFloat((Double(dx * dx + dy * dy)).squareRoot()))
+        return CGPoint(x: point.x + dx / length * distance, y: point.y + dy / length * distance)
+    }
+}
+
+/// Five tabs; hidden until onboarding ends (DESCRIPTION Part 1). The glyphs are SF Symbols
+/// **placeholders** — the lexicon is S14's, and nothing here is a decision.
+struct TabBar: View {
+    private let glyphs = ["calendar", "list.bullet", "sun.max", "bag", "person"]
+
+    var body: some View {
+        HStack(spacing: 0) {
+            ForEach(Array(glyphs.enumerated()), id: \.offset) { entry in
+                Image(systemName: entry.element)
+                    .font(.system(size: Tokens.Chrome.tabGlyph, weight: .regular))
+                    .foregroundStyle(
+                        entry.offset == 2 ? Tokens.Palette.text : Tokens.Palette.textFaint
+                    )
+                    .frame(maxWidth: .infinity)
+            }
+        }
+        .frame(height: Tokens.Chrome.tabBarHeight, alignment: .top)
+        .padding(.top, 12)
+        .background(Tokens.Palette.base.opacity(0.92))
     }
 }

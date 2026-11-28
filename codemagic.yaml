@@ -41,6 +41,9 @@ workflows:
           xcodegen generate --spec project.yml
           xcodebuild -list -project Planetc.xcodeproj
 
+      # One run carries the whole pass. The "three to six screens" rule in AGENTS.md §2b is about
+      # *exchanges* — never make the founder wait on one screenshot — and a Tier A render costs a
+      # third of a second, so the whole set goes in one job (D-113).
       - name: Render
         script: |
           set -euxo pipefail

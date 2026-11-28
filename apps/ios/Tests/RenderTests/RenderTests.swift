@@ -53,9 +53,24 @@ nonisolated final class RenderTests: XCTestCase {
             )
         }
 
+        for (index, beat) in OnboardingBeat.allCases.enumerated() {
+            let name = String(format: "onboarding-%02d-%@", index + 1, beat.rawValue)
+            written.append(
+                try write(
+                    OnboardingScreen(beat: beat),
+                    name: name,
+                    size: ProposedViewSize(width: canvas.width, height: canvas.height),
+                    to: directory
+                )
+            )
+        }
+
         let listing = written.joined(separator: "\n  ")
         print("rendered \(written.count) screens into \(directory.path):\n  \(listing)")
-        XCTAssertEqual(written.count, SpecimenVariant.allCases.count + SystemVariant.allCases.count)
+        XCTAssertEqual(
+            written.count,
+            SpecimenVariant.allCases.count + SystemVariant.allCases.count + OnboardingBeat.allCases.count
+        )
     }
 
     @MainActor

@@ -28,6 +28,7 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `color.text.muted` | color | `#9C9CA8` | P | S1 | secondary |
 | `color.text.faint` | color | `#5F5F6C` | P | S1 | the spent state's word, if it exists (Q-02) |
 | `color.sun` | color | core `#FFE3A3` · limb `#FF8A2B` | P | S1 | radial gradient, highlight at 32%/28%; the only warm light in the app |
+| `color.accent` | color | `#BFD9FF` | P | S1→S5 | the `new plan` button's "very light / baby blue" (DESCRIPTION Part 1, S4) |
 | `color.hairline` | color | — | O | S2 | 1 pt separators |
 | `color.planet.1` | color | `#5B8DEF` | P | S1 | the default blue (D-29) |
 | `color.planet.2` | color | `#38BDB2` | P | S1 | teal |
@@ -69,7 +70,9 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `chrome.topAir` | dimension | `64pt` | P | S1→S2 | air above the counter; S2 owns the chrome pack and may overrule |
 | `chrome.gutter` | dimension | `24pt` | P | S1→S2 | the left and right inset every surface shares |
 | `chrome.bottomAir` | dimension | `48pt` | P | S1→S2 | air below the lowest content, above the tab bar's floor |
-| `chrome.tabBar.height` | dimension | — | O | S2 | |
+| `chrome.tabBar.height` | dimension | `84pt` | P | S1→S2 | includes the home-indicator inset; S2 owns the chrome pack |
+| `chrome.tabGlyph` | dimension | `22pt` | P | S1→S2 | the tab glyph's box; the glyphs themselves are S14's lexicon |
+| `avatar.diameter` | dimension | `56pt` | P | S1→S12 | the five circles offered in onboarding S2, and the sun's avatar thereafter |
 | `chrome.sheet.padding` | dimension | — | O | S2 | |
 
 ## Motion
@@ -89,11 +92,14 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 
 | Token | Type | Value | Status | Session | Note |
 |---|---|---|---|---|---|
-| `orbit.radius.inner` | dimension | `120pt` | P | S1→S3 | the innermost orbit's radius; S3 re-reads it against six compositions |
-| `orbit.radius.outer` | dimension | `330pt` | P | S1→S3 | the outermost orbit's radius |
+| `orbit.radius.inner` | dimension | `96pt` | P | S1→S3 | the innermost orbit's radius; S3 re-reads it against six compositions |
+| `orbit.radius.outer` | dimension | `178pt` | P | S1→S3 | the outermost orbit's radius — **within** the screen: every planet is always visible (DESCRIPTION 4b, #19) |
 | `orbit.angle` | number | — | O | S3 | the distribution rule (Q-11); the render spreads evenly at `360/N` and adds the jitter below |
 | `orbit.scale` | number | `0.55` | P | S1→S3 | the N = 1…25 scale-down law: the outermost planet's diameter as a fraction of `planet.diameter` |
 | `orbit.angle.jitter` | number | `7` | P | S1→S3 | degrees of deterministic offset per index, so the field is not a clock face |
+| `orbit.aspect` | number | `0.42` | P | S1→S3 | an orbit's height as a fraction of its width: **ovals, not circles** (DESCRIPTION 4b, #15) |
+| `orbit.tilt` | number | `18` | P | S1→S3 | degrees of tilt either side of level; differing angles put some orbits in front of the sun and some behind (#18) |
+| `sun.y` | number | `0.34` | P | S1→S3 | the sun's centre as a fraction of screen height: the upper third (DESCRIPTION 4b) |
 | `sun.diameter` | dimension | `132pt` | P | S1→S3 | the sun's body; the highlight sits at 32% / 28% of it |
 | `planet.diameter` | dimension | `64pt` | P | S1→S3 | the largest planet; smaller ones follow `orbit.scale` |
 | `arc.radius` | dimension | `150pt` | P | S1→S4 | provisional so the mid-flight screen can be rendered; S4 decides it |
