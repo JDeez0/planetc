@@ -47,13 +47,12 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `type.weight.regular` | fontWeight | `400` | P | S1 | |
 | `type.weight.medium` | fontWeight | `500` | P | S1 | |
 | `type.weight.semibold` | fontWeight | `600` | P | S1 | |
-| `type.size.title` | dimension | `28pt` / `1.15` / `-0.5pt` | P | S1 | planet title, card title |
-| `type.size.body` | dimension | `16pt` / `1.50` / `0` | P | S1 | description, refusal sentence |
-| `type.size.label` | dimension | `13pt` / `1.10` / `+0.6pt` | P | S1 | arc label, state word; tracked open because it is set in caps |
-| `type.size.caption` | dimension | `12pt` / `1.40` / `+0.1pt` | P | S1 | secondary rows in the log |
-| `type.size.counter` | dimension | `64pt` / `1.05` / `-1.5pt` | P | S1 | the lifetime number; its multiplier line is drawn at 0.62 × this size (≈40 pt), so the pair is one block |
-| `type.lineHeight.*` | number | `1.15` title · `1.50` body · `1.10` label · `1.40` caption · `1.05` counter | P | S1 | multipliers, per size step |
-| `type.tracking.*` | dimension | `-0.5pt` title · `0` body · `+0.6pt` label · `+0.1pt` caption · `-1.5pt` counter | P | S1 | per size step |
+| `type.size.body` | dimension | `17pt` / `1.4118` / `0` | P | S1 | the only size for copy: descriptions, `continue`, plan titles, the sheet's field labels, log rows (D-117) |
+| `type.size.statement` | dimension | `22pt` / `1.2727` / `-0.2pt` | P | S1 | the narration lines — "To take a dub, swipe up twice" — and a card's title: one step up from body, never a jump (D-117) |
+| `type.size.wordmark` | dimension | `28pt` / `1.1429` / `-0.5pt` | P | S1 | the logo only; a mark is not a text size (D-117) |
+| `type.size.counter` | dimension | `64pt` / `1.0625` / `-1.5pt` | P | S1 | the lifetime number; its multiplier line is drawn at 0.62 × this size (≈40 pt), so the pair is one block |
+| `type.lineHeight.*` | number | `1.4118` body · `1.2727` statement · `1.1429` wordmark · `1.0625` counter | P | S1 | multipliers chosen so each line box is an exact 4 pt multiple: 24, 28, 32, 68 pt (D-118) |
+| `type.tracking.*` | dimension | `0` body · `-0.2pt` statement · `-0.5pt` wordmark · `-1.5pt` counter | P | S1 | per size step |
 | `type.numerals` | (feature) | `tabular` | P | S1 | one rule everywhere a number is compared: counter, multiplier, log counts, calendar marks. No proportional figures |
 
 ## Space, radius, stroke
@@ -66,6 +65,7 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `radius.sheet` | dimension | — | O | S2 | keypad, form, history |
 | `radius.segment` | dimension | — | O | S4 | arc segment |
 | `stroke.hairline` | dimension | — | O | S2 | |
+| `grid.cell` | dimension | `40pt` | P | S1 | the cell the page draws and a baseline may sit inside; ten 4 pt lines to a cell (D-118) |
 | `size.hitTarget` | dimension | — | O | S2 | 44 pt minimum; exceptions named (XC-05) |
 | `chrome.topAir` | dimension | `64pt` | P | S1→S2 | air above the counter; S2 owns the chrome pack and may overrule |
 | `chrome.gutter` | dimension | `24pt` | P | S1→S2 | the left and right inset every surface shares |

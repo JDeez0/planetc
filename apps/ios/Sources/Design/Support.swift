@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 extension Color {
     /// `0xRRGGBB` — the form the tokens are written in.
@@ -23,9 +24,53 @@ extension Tokens.TypeScale.Step {
     /// A size step's line-height multiplier expressed as the extra points SwiftUI wants.
     var extraLineSpacing: CGFloat { max(0, (lineHeight - 1) * size) }
 
+    /// The distance from the top of the type's line box to its first baseline. Placing *this*,
+    /// not the box's top, is what puts a baseline on a grid line (D-118).
+    var firstBaseline: CGFloat { UIFont.systemFont(ofSize: size).ascender }
+
     /// A step at another size, keeping its rhythm — the counter's multiplier line is this.
     func scaled(_ factor: CGFloat) -> Self {
         .init(size: size * factor, lineHeight: lineHeight, tracking: tracking * factor)
+    }
+}
+
+/// Copy or chrome placed against the grid: the first baseline on a named line, the left edge on
+/// the gutter, and — when `right` is given — the right edge on a named cell, `9.5` being 380 pt on
+/// a 402 pt screen (D-118). Lines and cells are in `Tokens.Grid.cell` units, halves allowed.
+struct Placed<Content: View>: View {
+    let line: CGFloat
+    let baseline: CGFloat
+    var left: CGFloat = Tokens.Chrome.gutter
+    var right: CGFloat? = nil
+    let canvasWidth: CGFloat
+    @ViewBuilder let content: () -> Content
+
+    var body: some View {
+        let rightEdge = right.map { $0 * Tokens.Grid.cell } ?? (canvasWidth - Tokens.Chrome.gutter)
+        content()
+            .frame(width: max(0, rightEdge - left), alignment: right == nil ? .leading : .trailing)
+            .offset(x: left, y: line * Tokens.Grid.cell - baseline)
+    }
+}
+
+/// One run of copy with its first baseline on a grid line. `line` 10 is 400 pt, because a cell is
+/// `Tokens.Grid.cell`. Nothing here invents a spacing: the line number is the spacing (D-118).
+struct OnGrid: View {
+    let text: String
+    var step: Tokens.TypeScale.Step = Tokens.TypeScale.statement
+    var weight: Font.Weight = Tokens.TypeScale.Weight.regular
+    var color: Color = Tokens.Palette.textMuted
+    let line: CGFloat
+    var right: CGFloat? = nil
+    let canvasWidth: CGFloat
+
+    var body: some View {
+        Placed(line: line, baseline: step.firstBaseline, right: right, canvasWidth: canvasWidth) {
+            Text(text)
+                .typeStyle(step, weight: weight, color: color)
+                .multilineTextAlignment(right == nil ? .leading : .trailing)
+                .fixedSize(horizontal: false, vertical: true)
+        }
     }
 }
 

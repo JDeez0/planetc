@@ -39,17 +39,20 @@ struct SpecimenScreen: View {
             row("counter × 0.62", Tokens.TypeScale.counter.scaled(0.62), Tokens.TypeScale.Weight.medium) {
                 Text("2×")
             }
-            row("title", Tokens.TypeScale.title, Tokens.TypeScale.Weight.semibold) {
-                Text("Read twenty pages")
+            row("statement", Tokens.TypeScale.statement, Tokens.TypeScale.Weight.regular) {
+                Text("To take a dub, swipe up twice")
             }
             row("body", Tokens.TypeScale.body, Tokens.TypeScale.Weight.regular) {
                 Text("Every dub you throw at this planet pays once a day. The sun pays every time, whatever you throw at it.")
             }
-            row("label", Tokens.TypeScale.label, Tokens.TypeScale.Weight.medium, color: Tokens.Palette.textMuted) {
+            row("body · the old label", Tokens.TypeScale.body, Tokens.TypeScale.Weight.medium, color: Tokens.Palette.textMuted) {
                 Text("DIM UNTIL TOMORROW")
             }
-            row("caption", Tokens.TypeScale.caption, Tokens.TypeScale.Weight.regular, color: Tokens.Palette.textFaint) {
+            row("body · the old caption", Tokens.TypeScale.body, Tokens.TypeScale.Weight.regular, color: Tokens.Palette.textFaint) {
                 Text("Thu 27 Nov · 1 dub · 2 points")
+            }
+            row("wordmark", Tokens.TypeScale.wordmark, Tokens.TypeScale.Weight.semibold, color: Tokens.Palette.textMuted) {
+                Text("planetc")
             }
             row("numerals", Tokens.TypeScale.body, Tokens.TypeScale.Weight.regular) {
                 Text("1111111111")
@@ -69,7 +72,7 @@ struct SpecimenScreen: View {
     ) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text("\(name) · \(Int(step.size)) · \(String(format: "%.2f", step.lineHeight)) · \(String(format: "%+.1f", step.tracking))")
-                .typeStyle(Tokens.TypeScale.caption, color: Tokens.Palette.textFaint)
+                .typeStyle(Tokens.TypeScale.body, color: Tokens.Palette.textFaint)
             content().typeStyle(step, weight: weight, color: color)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -79,7 +82,7 @@ struct SpecimenScreen: View {
 
     private var colourSheet: some View {
         VStack(alignment: .leading, spacing: 24) {
-            Text("the dark").typeStyle(Tokens.TypeScale.caption, color: Tokens.Palette.textFaint)
+            Text("the dark").typeStyle(Tokens.TypeScale.body, color: Tokens.Palette.textFaint)
 
             VStack(spacing: 0) {
                 Text("1,284")
@@ -91,12 +94,12 @@ struct SpecimenScreen: View {
                         color: Tokens.Palette.textMuted
                     )
                 Text("DIM UNTIL TOMORROW")
-                    .typeStyle(Tokens.TypeScale.label, weight: Tokens.TypeScale.Weight.medium, color: Tokens.Palette.textFaint)
+                    .typeStyle(Tokens.TypeScale.body, weight: Tokens.TypeScale.Weight.medium, color: Tokens.Palette.textFaint)
                     .padding(.top, 8)
             }
 
             Text("the five colourways, fresh over spent").typeStyle(
-                Tokens.TypeScale.caption,
+                Tokens.TypeScale.body,
                 color: Tokens.Palette.textFaint
             )
 
@@ -128,7 +131,7 @@ struct SpecimenScreen: View {
                 }
             }
 
-            Text("the sun, at 132").typeStyle(Tokens.TypeScale.caption, color: Tokens.Palette.textFaint)
+            Text("the sun, at 132").typeStyle(Tokens.TypeScale.body, color: Tokens.Palette.textFaint)
 
             // The glow reaches 1.9 × the diameter, so it is clipped to the column rather than
             // widening the sheet. The body itself is judged unclipped.
@@ -138,7 +141,7 @@ struct SpecimenScreen: View {
             .frame(width: width - Tokens.Chrome.gutter * 2, height: 300)
             .clipped()
 
-            Text("the arc's two weights").typeStyle(Tokens.TypeScale.caption, color: Tokens.Palette.textFaint)
+            Text("the arc's two weights").typeStyle(Tokens.TypeScale.body, color: Tokens.Palette.textFaint)
 
             HStack(spacing: 0) {
                 Capsule()

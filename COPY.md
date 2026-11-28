@@ -12,7 +12,7 @@ Verbatim. Flags are the founder's own text, not errors to fix.
 
 | ID | String | Screen | Notes |
 |---|---|---|---|
-| C-001 | `planetc` | S0 launch | The wordmark, light grey, header weight, left-justified. Same typeface as everything (D-37) |
+| C-001 | `planetc.` | S0 launch | The wordmark, light grey, header weight, left-justified, baseline on grid line 10. Same typeface as everything (D-37); the period is the founder's (28 Nov) |
 | C-002 | `Once upon a timeline...` | S1 premise | Fades in |
 | C-003 | `we all spent 30 years of our lives looking at our phones` | S1 premise | Fades in |
 | C-004 | `Lets use it to take dubs` | S1 premise | **No apostrophe in "Lets"** — verbatim, uncorrected |

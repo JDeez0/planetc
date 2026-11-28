@@ -84,10 +84,30 @@ struct OnboardingScreen: View {
         }
     }
 
+    /// S2's five colourways with the chosen one ringed. Placed by the case, not stacked.
+    private var colourways: some View {
+        HStack(spacing: 18) {
+            ForEach(Array(Tokens.Palette.planets.enumerated()), id: \.offset) { entry in
+                Avatar(colour: entry.element, diameter: Tokens.Chrome.avatarDiameter)
+                    .overlay(
+                        Circle()
+                            .strokeBorder(
+                                entry.offset == 0 ? Tokens.Palette.text.opacity(0.9) : .clear,
+                                lineWidth: 2
+                            )
+                            .frame(
+                                width: Tokens.Chrome.avatarDiameter + 12,
+                                height: Tokens.Chrome.avatarDiameter + 12
+                            )
+                    )
+            }
+        }
+    }
+
     private func counter(shownAt x: CGFloat) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
-            Text("🌠").typeStyle(Tokens.TypeScale.title.scaled(0.8))
-            Text("1").typeStyle(Tokens.TypeScale.title, weight: Tokens.TypeScale.Weight.semibold)
+            Text("🌠").typeStyle(Tokens.TypeScale.statement)
+            Text("1").typeStyle(Tokens.TypeScale.statement, weight: Tokens.TypeScale.Weight.semibold)
         }
         .padding(.horizontal, Tokens.Chrome.gutter)
         .padding(.top, Tokens.Chrome.topAir)
@@ -100,64 +120,53 @@ struct OnboardingScreen: View {
     private var content: some View {
         switch beat {
         case .launch:
-            VStack(alignment: .leading, spacing: 0) {
-                Text("planetc")
-                    .typeStyle(
-                        Tokens.TypeScale.title,
-                        weight: Tokens.TypeScale.Weight.semibold,
-                        color: Tokens.Palette.textMuted
-                    )
-                Spacer(minLength: 0)
+            // "planetc." — the founder's period — baseline on grid line 10 (D-118).
+            ZStack(alignment: .topLeading) {
+                OnGrid(
+                    text: "planetc.",
+                    step: Tokens.TypeScale.wordmark,
+                    weight: Tokens.TypeScale.Weight.semibold,
+                    line: 10,
+                    canvasWidth: canvas.width
+                )
             }
-            .padding(.horizontal, Tokens.Chrome.gutter)
-            .padding(.top, Tokens.Chrome.topAir)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
 
         case .premise:
-            VStack(alignment: .leading, spacing: 22) {
-                Text("Once upon a timeline...")
-                Text("we all spent 30 years of our lives looking at our phones")
-                Text("Lets use it to take dubs")
-                continueAffordance.padding(.top, 18)
-                Spacer(minLength: 0)
+            // S1: three phrases on lines 5, 8 and 10, `continue` on 16 justified to cell 9.5.
+            ZStack(alignment: .topLeading) {
+                OnGrid(text: "Once upon a timeline...", line: 5, canvasWidth: canvas.width)
+                OnGrid(
+                    text: "we all spent 30 years of our lives looking at our phones",
+                    line: 8,
+                    canvasWidth: canvas.width
+                )
+                OnGrid(text: "Lets use it to take dubs", line: 10, canvasWidth: canvas.width)
+                Placed(
+                    line: 16,
+                    baseline: Tokens.TypeScale.body.firstBaseline,
+                    right: 9.5,
+                    canvasWidth: canvas.width
+                ) { continueAffordance }
             }
-            .typeStyle(Tokens.TypeScale.title, weight: Tokens.TypeScale.Weight.regular, color: Tokens.Palette.textMuted)
-            .padding(.horizontal, Tokens.Chrome.gutter)
-            .padding(.top, Tokens.Chrome.topAir * 1.6)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
 
         case .star:
-            VStack(alignment: .leading, spacing: 0) {
-                VStack(alignment: .leading, spacing: 18) {
-                    Text("At planetc, we have a system.")
-                    Text("You're the star.")
-                    Text("What's your color?")
-                }
-                .typeStyle(Tokens.TypeScale.title, weight: Tokens.TypeScale.Weight.regular, color: Tokens.Palette.textMuted)
-
-                HStack(spacing: 18) {
-                    ForEach(Array(Tokens.Palette.planets.enumerated()), id: \.offset) { entry in
-                        Avatar(colour: entry.element, diameter: Tokens.Chrome.avatarDiameter)
-                            .overlay(
-                                Circle()
-                                    .strokeBorder(
-                                        entry.offset == 0 ? Tokens.Palette.text.opacity(0.9) : .clear,
-                                        lineWidth: 2
-                                    )
-                                    .frame(
-                                        width: Tokens.Chrome.avatarDiameter + 12,
-                                        height: Tokens.Chrome.avatarDiameter + 12
-                                    )
-                            )
-                    }
-                }
-                .padding(.top, 44)
-
-                continueAffordance.padding(.top, 40)
-                Spacer(minLength: 0)
+            // S2 repeats S1's rhythm: phrases on 5, 8 and 10, `continue` on 16 at cell 9.5. The
+            // colourways are placed, not stacked, so the lines above stay where the grid says.
+            ZStack(alignment: .topLeading) {
+                OnGrid(text: "At planetc, we have a system.", line: 5, canvasWidth: canvas.width)
+                OnGrid(text: "You're the star.", line: 8, canvasWidth: canvas.width)
+                OnGrid(text: "What's your color?", line: 10, canvasWidth: canvas.width)
+                colourways
+                    .offset(x: Tokens.Chrome.gutter, y: 11 * Tokens.Grid.cell)
+                Placed(
+                    line: 16,
+                    baseline: Tokens.TypeScale.body.firstBaseline,
+                    right: 9.5,
+                    canvasWidth: canvas.width
+                ) { continueAffordance }
             }
-            .padding(.horizontal, Tokens.Chrome.gutter)
-            .padding(.top, Tokens.Chrome.topAir * 1.4)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
 
         case .dubFirst, .dubSecond:
@@ -173,7 +182,7 @@ struct OnboardingScreen: View {
                     .offset(y: beat == .dubSecond ? -canvas.height * 0.14 : 0)
                     .padding(.trailing, 60)
             }
-            .typeStyle(Tokens.TypeScale.title, weight: Tokens.TypeScale.Weight.regular)
+            .typeStyle(Tokens.TypeScale.statement, weight: Tokens.TypeScale.Weight.regular)
             .multilineTextAlignment(.trailing)
             .padding(.horizontal, Tokens.Chrome.gutter)
             .padding(.bottom, Tokens.Chrome.topAir)
@@ -192,7 +201,7 @@ struct OnboardingScreen: View {
             VStack(alignment: .trailing, spacing: 22) {
                 Spacer(minLength: 0)
                 Text("To focus those dubs, make plans.")
-                    .typeStyle(Tokens.TypeScale.title, weight: Tokens.TypeScale.Weight.regular)
+                    .typeStyle(Tokens.TypeScale.statement, weight: Tokens.TypeScale.Weight.regular)
                 Text("new plan")
                     .typeStyle(Tokens.TypeScale.body, weight: Tokens.TypeScale.Weight.medium, color: Tokens.Palette.base)
                     .padding(.horizontal, 26)
@@ -225,7 +234,7 @@ struct OnboardingScreen: View {
             VStack(alignment: .trailing, spacing: 0) {
                 Spacer(minLength: 0)
                 Text("swipe up again")
-                    .typeStyle(Tokens.TypeScale.title, weight: Tokens.TypeScale.Weight.regular)
+                    .typeStyle(Tokens.TypeScale.statement, weight: Tokens.TypeScale.Weight.regular)
                 Spacer(minLength: 0)
             }
             .padding(.horizontal, Tokens.Chrome.gutter)
@@ -246,7 +255,7 @@ struct OnboardingScreen: View {
 
         case .close:
             Text("good luck.")
-                .typeStyle(Tokens.TypeScale.title, weight: Tokens.TypeScale.Weight.regular)
+                .typeStyle(Tokens.TypeScale.statement, weight: Tokens.TypeScale.Weight.regular)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
 
         case .open:
@@ -362,7 +371,7 @@ struct OnboardingScreen: View {
                     .offset(y: -Tokens.Arc.radius)
                     .overlay {
                         Text("me")
-                            .typeStyle(Tokens.TypeScale.label, color: Tokens.Palette.textMuted)
+                            .typeStyle(Tokens.TypeScale.body, color: Tokens.Palette.textMuted)
                             .offset(y: -Tokens.Arc.radius - 24)
                     }
 
@@ -370,7 +379,7 @@ struct OnboardingScreen: View {
                     .offset(x: Tokens.Arc.radius, y: 0)
                     .overlay {
                         Text("Test")
-                            .typeStyle(Tokens.TypeScale.label, color: Tokens.Palette.textMuted)
+                            .typeStyle(Tokens.TypeScale.body, color: Tokens.Palette.textMuted)
                             .offset(x: Tokens.Arc.radius + 30)
                     }
             }

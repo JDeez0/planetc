@@ -26,20 +26,17 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `type.weight.regular` | `400` | P | S1 |
 | `type.weight.medium` | `500` | P | S1 |
 | `type.weight.semibold` | `600` | P | S1 |
-| `type.size.title.size` | `28 pt` | P | S1 |
-| `type.size.title.lineHeight` | `1.15` | P | S1 |
-| `type.size.title.tracking` | `-0.5 pt` | P | S1 |
-| `type.size.body.size` | `16 pt` | P | S1 |
-| `type.size.body.lineHeight` | `1.5` | P | S1 |
+| `type.size.body.size` | `17 pt` | P | S1 |
+| `type.size.body.lineHeight` | `1.4118` | P | S1 |
 | `type.size.body.tracking` | `0 pt` | P | S1 |
-| `type.size.label.size` | `13 pt` | P | S1 |
-| `type.size.label.lineHeight` | `1.1` | P | S1 |
-| `type.size.label.tracking` | `0.6 pt` | P | S1 |
-| `type.size.caption.size` | `12 pt` | P | S1 |
-| `type.size.caption.lineHeight` | `1.4` | P | S1 |
-| `type.size.caption.tracking` | `0.1 pt` | P | S1 |
+| `type.size.statement.size` | `22 pt` | P | S1 |
+| `type.size.statement.lineHeight` | `1.2727` | P | S1 |
+| `type.size.statement.tracking` | `-0.2 pt` | P | S1 |
+| `type.size.wordmark.size` | `28 pt` | P | S1 |
+| `type.size.wordmark.lineHeight` | `1.1429` | P | S1 |
+| `type.size.wordmark.tracking` | `-0.5 pt` | P | S1 |
 | `type.size.counter.size` | `64 pt` | P | S1 |
-| `type.size.counter.lineHeight` | `1.05` | P | S1 |
+| `type.size.counter.lineHeight` | `1.0625` | P | S1 |
 | `type.size.counter.tracking` | `-1.5 pt` | P | S1 |
 | `planet.diameter` | `64 pt` | P | S1 |
 | `orbit.radius.inner` | `96 pt` | P | S1→S3 |
@@ -61,6 +58,7 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `chrome.tabBar.height` | `84 pt` | P | S1→S2 |
 | `chrome.tabGlyph` | `22 pt` | P | S1→S2 |
 | `avatar.diameter` | `56 pt` | P | S1→S12 |
+| `grid.cell` | `40 pt` | P | S1 |
 
 **Not tokens, held in the render code until S2/S3 name them** — an inset, a star's
 opacity ramp, a planet's inner shading: each is a value the render invents, and each is

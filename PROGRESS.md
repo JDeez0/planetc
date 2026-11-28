@@ -7,7 +7,7 @@
 ## Where we are
 
 **The product model is closed.** Every object, every rule of the loop, the economy
-and the object set has a decision behind it: 116 entries, contiguous, none missing —
+and the object set has a decision behind it: 118 entries, contiguous, none missing —
 the product rules plus **D-100…D-116**, the method entries (design order, the
 onboarding composition, the copy protocol, the roles, the artifacts, the register,
 who authors, how the founder is prodded) and the render pipeline's five (D-112…D-116).
@@ -24,6 +24,21 @@ onboarding S0–S8 as thirteen beats, all rendered on a real device by CI from r
 Nineteen PNGs sit in `design-notes/renders/20261127-201515/`, the page is
 `design-notes/index.html`, and `design-notes/wireframes.html` holds box wireframes for Calendar,
 Plans, Shop and the planet card — the four surfaces Part 4 names and gives no words for.
+
+**The grid is live on the page** (D-43). Renders are shown **life size** — 402 × 874 CSS px, one
+px to the pt — with numbered rulers *outside* the screen, columns 1…10 across and rows 1…21 down.
+Cells are square and 40 pt (120 px at ×3), the finer step 20 pt; both are 4 pt multiples, so any
+edge is a value you could type into the app. `G` cycles off → 40 → 20 pt, `L` hides the numbers,
+the hover readout gives the cell's `pt` and `px` range, and clicking copies the cell name. It is
+drawn over the PNG, so it costs no render and works on renders already made. `GridOverlay.swift`
+bakes the same grid, rulers included, into a `-grid.png` when a run sets `RENDER_GRID=1`
+(`codemagic.yaml`, currently `0`), for an image that has to leave the page.
+
+**S0–S2 now sit on named lines** (D-118): the wordmark's baseline on line 10, S1's three phrases on
+5, 8 and 10 with `continue` on 16 justified to cell 9.5, and S2 repeating that rhythm. The copy is
+placed by `OnGrid`/`Placed` in `Support.swift`, which offsets by the font's own ascender so the
+*baseline*, not the text's box, lands on the line. Untested until the next render: the offset is
+arithmetic on `UIFont.ascender`, and only a PNG proves SwiftUI agrees with it.
 
 What does **not** exist: a judged screen, and a single word of copy outside onboarding. S1's
 loop narration (**N-01**) is still owed, and the plan is `WORKPLAN.md` S2…S16 after it.

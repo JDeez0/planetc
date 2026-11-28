@@ -107,10 +107,9 @@ def swift(tokens):
         ("planet5", "color.planet.5"),
     ]
     steps = [
-        ("title", "type.size.title"),
         ("body", "type.size.body"),
-        ("label", "type.size.label"),
-        ("caption", "type.size.caption"),
+        ("statement", "type.size.statement"),
+        ("wordmark", "type.size.wordmark"),
         ("counter", "type.size.counter"),
     ]
 
@@ -202,6 +201,11 @@ def swift(tokens):
         f"        static let bottomAir: CGFloat = {dimension(by_path['chrome.bottomAir'][2])}",
         f"        static let tabBarHeight: CGFloat = {dimension(by_path['chrome.tabBar.height'][2])}",
         f"        static let tabGlyph: CGFloat = {dimension(by_path['chrome.tabGlyph'][2])}",
+        "    }",
+        "",
+        "    enum Grid {",
+        f"        /// the cell the founder's page draws; every baseline sits inside one (D-118)",
+        f"        static let cell: CGFloat = {dimension(by_path['grid.cell'][2])}",
         "    }",
         "",
         "    enum Motion {",

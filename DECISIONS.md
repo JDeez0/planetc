@@ -130,6 +130,8 @@ may be built on them.
 114. 2026-11-27 — The render device is iPhone 17, pinned, at 402 × 874 × 3
 115. 2026-11-27 — Tokens have one machine home; the Markdown is its human view
 116. 2026-11-27 — Swift 6.2, main-actor by default, strict concurrency
+117. 2026-11-28 — Two text sizes, and only two
+118. 2026-11-28 — Text baselines sit on the 4 pt lines inside the 40 pt cell
 
 ## Current truth (read first)
 
@@ -240,6 +242,8 @@ may be built on them.
 | Render device | D-114 — **decided**: iPhone 17 simulator, 402 × 874 pt at ×3 (1206 × 2622), dark, large type, `en_US`, seeded stars |
 | Token homes | D-115 — **decided**: `design/tokens.json` generates the Swift and the values sheet; `design/tokens.md` is the human view; drift fails `check.sh` |
 | Swift | D-116 — **decided**: Swift 6.2, default main-actor isolation, strict concurrency, iOS 26 floor |
+| Type scale | D-117 — **decided**: 17 pt body and 22 pt statement for all copy; 28 pt wordmark, 64 pt counter; the 13/12 pt steps are gone |
+| Baseline grid | D-118 — **decided**: baselines only on 4 pt lines; cell lines at every tenth are the strong ones |
 
 ---
 
@@ -2776,3 +2780,52 @@ rule bites; it is written with an explicit actor boundary rather than being allo
 later file that wants to be off the main actor says so, once, in its type declaration.
 
 **Status:** decided by assistant (27 Nov); technical.
+
+## 2026-11-28 — Two text sizes, and only two
+
+**Decision.** Copy is set at **17 pt body** or **22 pt statement**, and nothing else. Everything
+that is not the wordmark or the counter uses one of the two: `continue`, plan titles, plan
+descriptions, the sheet's field labels, state words, log rows, calendar marks, buttons — all
+body 17. The narration lines ("To take a dub, swipe up twice") and a card's title are statement
+22. The wordmark keeps its own size (28 pt), because a mark is not a text size; the counter keeps
+64 pt, because a number read from arm's length is not copy. The 13 pt label and 12 pt caption
+steps are deleted from the tokens.
+
+**Why.** The founder, 28 Nov: *"the small text size for continue etc is way too small, sizes should
+be almost totally consistent, just a normal text size (whatever is normal for copy/content in all
+consumer apps) and the slightly larger size being used right now for statements"*. 17 pt is iOS's
+own body size — the size Messages, Notes and Settings set a sentence at — so "normal" is not a
+taste call. Five sizes on screens that carry one sentence was the fault: it made `continue` a
+footnote, which is a hierarchy nobody asked for.
+
+**Alternatives.** Keep 13 pt and adjust tracking (rejected: the complaint was the size). A third
+size at 20 pt for secondary rows (rejected: "almost totally consistent" is two). Fold the counter
+into body (rejected: the lifetime number is the one value read from a distance).
+
+**Consequences.** The type specimen re-renders. Copy that only fitted at 13 pt now needs more room
+or fewer words — that is a copy problem and goes to the inventory, not back into the scale.
+
+**Status:** decided by founder (28 Nov); assistant picked the two values.
+
+## 2026-11-28 — Text baselines sit on the 4 pt lines inside the 40 pt cell
+
+**Decision.** A text baseline may only sit on a multiple of **4 pt**. The 40 pt cell lines are the
+strong ones: ten 4 pt lines to a cell, every tenth landing on a cell line, and no baseline between
+two of them. Line boxes are therefore exact 4 pt multiples — body 17/24, statement 22/28, wordmark
+28/32, counter 64/68.
+
+**Why.** The founder, 28 Nov: *"the grid heights should be the only possible baselines for text,
+across the app"*. A strict 40 pt step forces 17/40 (a hole under every sentence) or 17/20 (1.18,
+too tight); 4 pt is the step that lets the two sizes exist at their natural line heights while
+every baseline stays a named position. It also makes every value a whole number of pixels at ×3.
+
+**Alternatives.** Strict 40 pt (rejected: small text floats, and the founder's own 0.5-unit grid
+labels imply halves are real). 20 pt half-step (rejected: 17/20 tight, 22/40 loose). Free line
+heights (rejected: that is the thing being ruled out).
+
+**Consequences.** A new type size must arrive with a 4 pt line box; a size whose natural line
+height is not a 4 pt multiple cannot be added without superseding this entry. The page draws the
+4 pt lines (`design-notes/index.html`, `B`), so a baseline out of place is visible rather than
+argued about.
+
+**Status:** decided by founder (28 Nov); assistant picked the step.

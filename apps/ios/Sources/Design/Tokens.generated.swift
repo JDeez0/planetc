@@ -50,11 +50,10 @@ enum Tokens {
             static let semibold: Font.Weight = .semibold
         }
 
-        static let title = Step(size: 28, lineHeight: 1.15, tracking: -0.5)
-        static let body = Step(size: 16, lineHeight: 1.5, tracking: 0)
-        static let label = Step(size: 13, lineHeight: 1.1, tracking: 0.6)
-        static let caption = Step(size: 12, lineHeight: 1.4, tracking: 0.1)
-        static let counter = Step(size: 64, lineHeight: 1.05, tracking: -1.5)
+        static let body = Step(size: 17, lineHeight: 1.4118, tracking: 0)
+        static let statement = Step(size: 22, lineHeight: 1.2727, tracking: -0.2)
+        static let wordmark = Step(size: 28, lineHeight: 1.1429, tracking: -0.5)
+        static let counter = Step(size: 64, lineHeight: 1.0625, tracking: -1.5)
     }
 
     enum Planet {
@@ -87,6 +86,11 @@ enum Tokens {
         static let bottomAir: CGFloat = 48
         static let tabBarHeight: CGFloat = 84
         static let tabGlyph: CGFloat = 22
+    }
+
+    enum Grid {
+        /// the cell the founder's page draws; every baseline sits inside one (D-118)
+        static let cell: CGFloat = 40
     }
 
     enum Motion {
