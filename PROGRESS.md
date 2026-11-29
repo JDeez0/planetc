@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-11-27
+**Last updated:** 2026-11-28
 **Phase:** planning — documents only, plus the one reference screen and its render pipeline (D-23, D-104)
 **Repo:** `github.com/JDeez0/planetc` (private), branch `master`
 
@@ -10,41 +10,64 @@
 and the object set has a decision behind it: 120 entries, contiguous, none missing —
 the product rules plus **D-100…D-116**, the method entries (design order, the
 onboarding composition, the copy protocol, the roles, the artifacts, the register,
-who authors, how the founder is prodded) and the render pipeline's five (D-112…D-116).
+who authors, how the founder is prodded), the render pipeline's five (D-112…D-116),
+and the four that came out of the founder's first feedback passes: **D-117** two text
+sizes, **D-118** baselines on the 4 pt lines, **D-119** the sun is the user's icon, and
+**D-120** the dub's 200 × 120 lozenge.
 
 Four entries still defer a *rule* rather than a value, and they are named debt, not
 closure: D-62's `0` key, D-88's burst-or-wobble, D-69's time-with-no-date state,
 and D-94's slow-or-failed sync resolution. None blocks a wireframe; all four must
 be decided before the loop is built.
 
-What exists, provisionally: **one atmosphere** (58 tokens, 57 at `P`, one locked), **the
+What exists, provisionally: **one atmosphere** (54 tokens, 53 at `P`, one locked), **the
 pipeline that renders it** — the Xcode project, the Codemagic workflow, the token generator and
-the render test (D-112…D-116) — and **pass 2 of the screens**: the System at four N values and
+the render test (D-112…D-116) — and **three passes of the screens**: the System at four N values and
 onboarding S0–S8 as thirteen beats, all rendered on a real device by CI from real SwiftUI.
-Nineteen PNGs sit in `design-notes/renders/20261127-201515/`, the page is
+The latest nineteen PNGs are in `design-notes/renders/20261128-165852/`, the page is
 `design-notes/index.html`, and `design-notes/wireframes.html` holds box wireframes for Calendar,
 Plans, Shop and the planet card — the four surfaces Part 4 names and gives no words for.
 
 **The grid is live on the page** (D-43). Renders are shown **life size** — 402 × 874 CSS px, one
-px to the pt — with numbered rulers *outside* the screen, columns 1…10 across and rows 1…21 down.
-Cells are square and 40 pt (120 px at ×3), the finer step 20 pt; both are 4 pt multiples, so any
-edge is a value you could type into the app. `G` cycles off → 40 → 20 pt, `L` hides the numbers,
-the hover readout gives the cell's `pt` and `px` range, and clicking copies the cell name. It is
-drawn over the PNG, so it costs no render and works on renders already made. `GridOverlay.swift`
-bakes the same grid, rulers included, into a `-grid.png` when a run sets `RENDER_GRID=1`
-(`codemagic.yaml`, currently `0`), for an image that has to leave the page.
+px to the pt — with numbered rulers *outside* the screen, and the numbers are **distances in units
+of 40 pt**: the 40 pt grid reads 1 · 2 · 3 …, the 20 pt grid reads 0.5 · 1 · 1.5 …, so the same
+number means the same place on either. A cell is addressed by where it starts (`2,4` = 80 pt across,
+160 pt down). `G` cycles the grid, `B` draws the 4 pt baseline lines, `L` hides the numbers; clicking
+a cell copies its address. It is drawn over the PNG, so it costs no render.
 
-**S0–S2 now sit on named lines** (D-118): the wordmark's baseline on line 10, S1's three phrases on
-5, 8 and 10 with `continue` on 16 justified to cell 9.5, and S2 repeating that rhythm. The copy is
-placed by `OnGrid`/`Placed` in `Support.swift`, which offsets by the font's own ascender so the
-*baseline*, not the text's box, lands on the line. **Pass 3 rendered 28 Nov** (`design-notes/renders/20261128-153637/`): the baselines land where the
-grid says — S0's wordmark at 400 pt, S1's three phrases at 200/320/400, `continue` at 640 with its
-right edge at 378 pt — and the two sizes are in the pictures. One defect found and fixed: a wrapped
-paragraph's second baseline sat 32.4 pt down, not 28, because `lineSpacing` is added to the font's
-line height rather than the type size (`Support.swift`). That fix needs the next run to show.
+**Type is two sizes** (D-117): 17 pt body for every word that is not a mark or a number, 22 pt
+statement for the narration lines and card titles, 28 pt wordmark, 64 pt counter. **Baselines sit
+only on 4 pt lines** (D-118), so line boxes are 24 / 28 / 32 / 68 pt; `OnGrid` and `Placed` in
+`Support.swift` offset by the font's ascender so the baseline lands on the line, and every screen
+now places copy by line number rather than by stack spacing.
+
+**Pass 3, measured.** S0's wordmark on line 10 (400 pt), S1's phrases on 5, 8 and 12, S2's on 5, 8
+and 12 with its swatches on 13, `continue` on 16 with its right edge at 378–380 pt, S3's copy on 5
+(and 8 when the second line arrives), S4's sentence on 5 with the pill's label on 8, the sun on
+line 10 wherever it stands alone, and the dub at 199.3 × 119.7 pt centred at 201 with its foot 64 pt
+off the floor. Two defects found and fixed by measurement: a wrapped paragraph's second baseline sat
+32.4 pt down instead of 28 (`lineSpacing` is added to the font's line height, not the type size), and
+the rounded lozenge drew 177 × 106 inside a 200 × 120 frame until it was normalised onto its bounds.
 
 What does **not** exist: a judged screen, and a single word of copy outside onboarding. S1's
 loop narration (**N-01**) is still owed, and the plan is `WORKPLAN.md` S2…S16 after it.
+
+### Pass 3 — what the founder has to judge, and what I owe
+
+| # | Item | Owner |
+|---|---|---|
+| 1 | S3b (`dubSecond`): the second line at line 8 and the sun at 10 — 42 pt of air, tight or right? | founder, at the render |
+| 2 | S4: the `new plan` pill now sits 24 pt above the sun. Crowded or intentional? | founder, at the render |
+| 3 | S6b: the dub is the same 200 × 120 object and no longer reads as *in flight* under the arc | assistant — needs a composition proposal |
+| 4 | S2's statements: `COPY.md` says right-justified, the screens draw them left (Q-29) | founder, one word |
+| 5 | The tab bar still shows `sun.max`, a literal sun, against D-119 — placeholder, S14's lexicon | assistant, at S14 |
+| 6 | The pass-2 debt table below is still open (sun vs inner orbit, two planets colliding, arc weight, `Te…` truncation) | assistant, S3/S4 |
+
+**Open research request, unstarted:** the founder asked (28 Nov) for an ultra-depth survey of a
+*light and versatile graphics library* — everything about it relevant to this app. The request did
+not name the library, so it starts with the field: native SwiftUI drawing and Metal against the
+2D-animation libraries (Rive, Lottie, Spine), judged on App Store size, 60 Hz on an iPhone 15,
+determinism under `ImageRenderer` (Tier A), and whether any of it can be judged on Linux.
 
 The description itself is `DESCRIPTION.md` — the founder's words, verbatim, with
 `[sic]` flags left intact. `PLAN.md` is the derived model: objects, the rules, the
@@ -97,11 +120,15 @@ no run has been triggered, so nothing has been compiled or seen.
 
 **The plan is `WORKPLAN.md`** (D-106, amended by D-109 and D-110): seventeen sessions, S0…S16.
 S0 is done; S1 is half-done — the atmosphere and the render exist, the narration does not.
-**Two things pick up next session, in this order:**
+**Three things pick up next session, in this order:**
 
-1. **The founder's judgement on pass 2** (`design-notes/index.html`), in located form. Pass 3 is
-   the last one without a new decision (D-41). The named faults are below.
-2. **N-01**, the loop told step by step — what's on screen, what you touch, what that does, what's
+1. **The founder's judgement on pass 3** (`design-notes/index.html`, `renders/20261128-165852/`).
+   Pass 3 is the last of the three D-41 allows, so what it says now is either accepted as the
+   atmosphere or escalated as a method problem. The four items that need one word each are in
+   *Pass 3* above.
+2. **The research the founder asked for** — a light, versatile graphics library, in ultra depth.
+   Unstarted, and it starts by naming the field rather than guessing a product: see *Pass 3* §6.
+3. **N-01**, the loop told step by step — what's on screen, what you touch, what that does, what's
    on screen next — compiled into `FLOWS.md` (§3 verbatim, §4 transitions, content lists, open
    cells). Everything above is composition and the founder's own copy; the transitions are the
    gap only the founder can close.
