@@ -15,9 +15,8 @@ a multiple of 4 and a whole cell is a multiple of 40.
 | `left.line3` | S1, S2 | left 24 | baseline **360** | 514 | the third left-justified phrase |
 | `left.swatches` | S2 | left 24 | top **360** | 514 | the five colourways, below S2's third phrase |
 | `right.line1` | S3, S3b, S4 | right 380 | baseline **680** | 194 | the phrase above the sun, right edge at cell 9.5 |
-| `continueButton` | S1, S2, S3 | right 360 | baseline **200** | 674 | `continue` on S1 and S2 — right edge on the x = 9 line |
+| `continueButton` | S1, S2, S3c | right 360 | baseline **200** | 674 | `continue` — one place on every screen that shows it, right edge on the x = 9 line |
 | `plan.sheet` | S5, S5b | left 0 | top **832** | 42 | the sheet's frame: its top edge and its horizon arc across the full width; the seven fields hang from a stack inside, and its height is still a fraction |
-| `continueButton.thrown` | S3c | right 360 | baseline **240** | 634 | `continue` after the throw — right edge on the x = 9 line |
 | `s2.line3` | S2 | left 24 | baseline **400** | 474 | `What's your color?` — S2 only, 20 pt above S1's third line |
 | `s3.line1` | S3, S3b | centre 201 | baseline **680** | 194 | the phrase above the sun, centred on the screen's middle |
 | `sun` | S3, S3b, S3c, S4 | centre 201 | centre **520** | 354 | the user's icon — one place on every screen that shows it (D-139); 13 cells above the page's edge |

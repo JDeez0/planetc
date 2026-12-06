@@ -159,6 +159,7 @@ may be built on them.
 137. 2026-12-06 — S3's sun rises another 20 pt
 138. 2026-12-06 — S3b loses its second line; S3's three states share one sun
 139. 2026-12-06 — S4 is one sentence and the sun; the sun is one row everywhere
+140. 2026-12-06 — `continue` is one row again, on every screen that shows it
 
 ## Current truth (read first)
 
@@ -3435,3 +3436,21 @@ the view code later. `chrome.pillPadX`, `pillPadY` and `pillRadius` are now unus
 become debt for S14, where the lexicon decides whether a pill exists at all.
 
 **Status:** decided by founder (6 Dec); assistant carried the removals and the single row.
+
+## 2026-12-06 — `continue` is one row again, on every screen that shows it
+
+**Decision.** `continueButton` serves **S1, S2 and S3c** from one row at baseline 200, and
+`continueButton.thrown` is deleted. The button now sits in the same place on all three screens.
+
+**Why.** The founder, 6 Dec: *"the cntinue button on s3c shoudl be at the sam eposition as it is on s2
+and s1."* The split was made the day before (D-130) to stop S3c following S1 and S2 down a cell — a
+correct call at the time, and now reversed by the screen's owner, which is the normal life of a row.
+
+**Alternatives.** Keep two rows with identical values (rejected: two rows with one value is how they
+drift, and it is what the founder has now asked twice to stop — see `sun`, D-139).
+
+**Consequences.** All three `continue` sites read `continueButton`, so the capsule cannot move on one
+screen without moving on the others. S1, S2 and S3c now agree on the sun and on the button, and S3c
+differs from S3 only by having the counter in the corner. The shoot list is unchanged.
+
+**Status:** decided by founder (6 Dec); assistant carried the merge.

@@ -39,12 +39,10 @@ enum Layout {
     static let left_swatches = Element(x: .left(24), y: .top(360), note: "the five colourways, below S2's third phrase")
     /// S3, S3b, S4 — the phrase above the sun, right edge at cell 9.5
     static let right_line1 = Element(x: .right(380), y: .baseline(680), note: "the phrase above the sun, right edge at cell 9.5")
-    /// S1, S2, S3 — `continue` on S1 and S2 — right edge on the x = 9 line
-    static let continueButton = Element(x: .right(360), y: .baseline(200), note: "`continue` on S1 and S2 — right edge on the x = 9 line")
+    /// S1, S2, S3c — `continue` — one place on every screen that shows it, right edge on the x = 9 line
+    static let continueButton = Element(x: .right(360), y: .baseline(200), note: "`continue` — one place on every screen that shows it, right edge on the x = 9 line")
     /// S5, S5b — the sheet's frame: its top edge and its horizon arc across the full width; the seven fields hang from a stack inside, and its height is still a fraction
     static let plan_sheet = Element(x: .left(0), y: .top(832), note: "the sheet's frame: its top edge and its horizon arc across the full width; the seven fields hang from a stack inside, and its height is still a fraction")
-    /// S3c — `continue` after the throw — right edge on the x = 9 line
-    static let continueButton_thrown = Element(x: .right(360), y: .baseline(240), note: "`continue` after the throw — right edge on the x = 9 line")
     /// S2 — `What's your color?` — S2 only, 20 pt above S1's third line
     static let s2_line3 = Element(x: .left(24), y: .baseline(400), note: "`What's your color?` — S2 only, 20 pt above S1's third line")
     /// S3, S3b — the phrase above the sun, centred on the screen's middle

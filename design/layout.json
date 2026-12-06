@@ -74,8 +74,8 @@
       "y": {
         "baseline": 200
       },
-      "screen": "S1, S2, S3",
-      "note": "`continue` on S1 and S2 — right edge on the x = 9 line"
+      "screen": "S1, S2, S3c",
+      "note": "`continue` — one place on every screen that shows it, right edge on the x = 9 line"
     },
     "plan.sheet": {
       "x": {
@@ -86,16 +86,6 @@
       },
       "screen": "S5, S5b",
       "note": "the sheet's frame: its top edge and its horizon arc across the full width; the seven fields hang from a stack inside, and its height is still a fraction"
-    },
-    "continueButton.thrown": {
-      "x": {
-        "right": 360
-      },
-      "y": {
-        "baseline": 240
-      },
-      "screen": "S3c",
-      "note": "`continue` after the throw — right edge on the x = 9 line"
     },
     "s2.line3": {
       "x": {

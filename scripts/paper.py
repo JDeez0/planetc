@@ -60,7 +60,7 @@ BEATS = [
     ]),
     ("S3c", "dubThrown", [
         ("sun", "sun"),
-        ("button", "continueButton.thrown", "C-005"),
+        ("button", "continueButton", "C-005"),
         ("counter", None),
     ]),
     ("S4", "plans", [
