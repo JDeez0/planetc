@@ -138,6 +138,8 @@ may be built on them.
 122. 2026-11-29 — Pass 3 is judged: both crowdings stand
 123. 2026-11-29 — No third-party graphics runtime: the drawing stays native
 124. 2026-11-29 — The ledger is not compressed: thoroughness over throughput
+125. 2026-11-29 — Rows count up from the foot: the grid's origin is the bottom left
+126. 2026-11-29 — S0's wordmark is centred on the screen
 
 ## Current truth (read first)
 
@@ -2980,5 +2982,62 @@ carries, what persists and what is recomputed, one content list per surface, and
 telling never reached asked back in the founder's terms. Motion stays parked (D-47): animated things
 are not judged as fixed-time frames this phase, so the survey's method gain is not taken up now.
 This entry exists so the compression is not re-proposed in a later session.
+
+**Status:** decided by founder (29 Nov).
+
+## 2026-11-29 — Rows count up from the foot: the grid's origin is the bottom left
+
+**Decision.** The grid's **rows count upward**. The bottom-most cell line is row **1**, the 34 pt band
+below it — the home-indicator area — is row **0**, and the screen's top edge is row **22**. Columns
+are unchanged: they count across from the left edge, 1…10. In code `Tokens.Grid.lines` is 22 and
+`Tokens.Grid.y(line)` converts a row number to a distance from the top; nothing is placed by
+multiplying a row by `cell` any more.
+
+**Why.** The founder, 29 Nov: *"make the order of the line numbers start at the bottom left rather
+than the top left so that the vertical numbers are increasing up the screen rather than down"*.
+Read upward, a row number agrees with the eye: things higher on the screen have bigger numbers, and
+the origin is the corner nearest the thumb.
+
+**Why the lattice did not move.** The screen is 874 pt, which is 21 cells and a 34 pt remainder, so a
+lattice anchored at the true bottom edge would put every line 34 pt from where the content sits — or,
+re-phased, 2 pt off the 4 pt baseline rhythm (D-118), moving every rendered screen. So this is a
+**renumbering of the same lines**, not a new lattice: not one point of content moved, and the pass-3
+renders stay valid without being re-shot.
+
+**Mapping.** Every earlier reference in this log, in `COPY.md` and on the page used the old top-down
+numbering; convert with **new = 22 − old** — so old 5 → **17**, old 8 → **14**, old 10 → **12**,
+old 12 → **10**, old 13 → **9**, old 16 → **6**. D-118's "line 10 is 400 pt" is still the same
+*physical* line, now called row 12.
+
+**Alternatives.** Measure from the true bottom edge and accept fractional labels (21.85 … 0.85 on
+every line) — rejected, because a row number that cannot be read as an integer is not addressable.
+Re-anchor the lattice at the foot and re-place all content — rejected, it buys nothing and costs
+every render.
+
+**Consequences.** The page's left ruler, the baked `RENDER_GRID=1` overlay and `Placed`/`OnGrid` all
+agree again. The 20 pt grid prints the same number at the same height as the 40 pt grid (the 20 pt
+line at 40 pt is row 21), so cross-grid addresses still line up.
+
+**Status:** decided by founder (29 Nov); assistant carried the instrument.
+
+---
+
+## 2026-11-29 — S0's wordmark is centred on the screen
+
+**Decision.** `planetc.` on S0 is **horizontally centred** on the screen, its optical middle on the
+402 pt axis at 201 pt. Its vertical position is unchanged: first baseline on row 12, 400 pt down.
+
+**Why.** The founder, 29 Nov: *"move the planetc text on S0 to be centered on the screen rather than
+left justified, still keeping it sitting on the same vertical position it is now."* S0 is the launch
+beat and has nothing else on it; a wordmark alone at the gutter reads as the start of a column, where
+the screen has no column to start.
+
+**Alternatives.** Keep it left on the gutter for consistency with every other screen's one margin
+(rejected by the founder — S0 carries no copy, so there is no margin for it to align to).
+
+**Consequences.** `OnGrid`/`Placed` gained a `centered` flag: the run is centred inside the frame
+between the two gutters, which is the screen's middle, and the baseline arithmetic is untouched.
+`COPY.md` C-001 recorded the old left justification and now records the centring. **Not yet seen**:
+centring is a code change with no render behind it, so it stays unverified until the next render.
 
 **Status:** decided by founder (29 Nov).

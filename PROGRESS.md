@@ -7,7 +7,7 @@
 ## Where we are
 
 **The product model is closed.** Every object, every rule of the loop, the economy
-and the object set has a decision behind it: 124 entries, contiguous, none missing —
+and the object set has a decision behind it: 126 entries, contiguous, none missing —
 the product rules plus **D-100…D-116**, the method entries (design order, the
 onboarding composition, the copy protocol, the roles, the artifacts, the register,
 who authors, how the founder is prodded), the render pipeline's five (D-112…D-116),
@@ -16,7 +16,8 @@ sizes, **D-118** baselines on the 4 pt lines, **D-119** the sun is the user's ic
 **D-120** the dub's 200 × 120 lozenge. Then the founder judged pass 3 on 29 Nov: **D-121**
 S2's statements hang left on the one margin, and **D-122** both crowdings stand as drawn.
 The graphics survey closed the same day: **D-123** no third-party runtime, and **D-124** the
-ledger is not compressed — thoroughness over throughput, motion still parked.
+ledger is not compressed — thoroughness over throughput, motion still parked. Then the grid's
+rows turned to count up from the foot (**D-125**) and S0's wordmark was centred (**D-126**).
 
 Four entries still defer a *rule* rather than a value, and they are named debt, not
 closure: D-62's `0` key, D-88's burst-or-wobble, D-69's time-with-no-date state,
@@ -34,8 +35,10 @@ Plans, Shop and the planet card — the four surfaces Part 4 names and gives no 
 **The grid is live on the page** (D-43). Renders are shown **life size** — 402 × 874 CSS px, one
 px to the pt — with numbered rulers *outside* the screen, and the numbers are **distances in units
 of 40 pt**: the 40 pt grid reads 1 · 2 · 3 …, the 20 pt grid reads 0.5 · 1 · 1.5 …, so the same
-number means the same place on either. A cell is addressed by where it starts (`2,4` = 80 pt across,
-160 pt down). `G` cycles the grid, `B` draws the 4 pt baseline lines, `L` hides the numbers; clicking
+number means the same place on either. Columns count across from the left edge; **rows count up from
+the foot** (D-125) — the bottom-most line is 1, the 34 pt band below it is 0, and the top edge is 22
+— so a row number grows as the eye goes up. A cell is addressed by where it starts (`2,14` = 80 pt
+across, its top line the 15th row up). `G` cycles the grid, `B` draws the 4 pt baseline lines, `L` hides the numbers; clicking
 a cell copies its address. It is drawn over the PNG, so it costs no render.
 
 **Type is two sizes** (D-117): 17 pt body for every word that is not a mark or a number, 22 pt
@@ -44,10 +47,10 @@ only on 4 pt lines** (D-118), so line boxes are 24 / 28 / 32 / 68 pt; `OnGrid` a
 `Support.swift` offset by the font's ascender so the baseline lands on the line, and every screen
 now places copy by line number rather than by stack spacing.
 
-**Pass 3, measured.** S0's wordmark on line 10 (400 pt), S1's phrases on 5, 8 and 12, S2's on 5, 8
-and 12 with its swatches on 13, `continue` on 16 with its right edge at 378–380 pt, S3's copy on 5
-(and 8 when the second line arrives), S4's sentence on 5 with the pill's label on 8, the sun on
-line 10 wherever it stands alone, and the dub at 199.3 × 119.7 pt centred at 201 with its foot 64 pt
+**Pass 3, measured.** S0's wordmark on row 12 (400 pt), S1's phrases on 17, 14 and 10, S2's on 17, 14
+and 10 with its swatches below on 9, `continue` on 6 with its right edge at 378–380 pt, S3's copy on
+17 (and 14 when the second line arrives), S4's sentence on 17 with the pill's label on 14, the sun on
+row 12 wherever it stands alone, and the dub at 199.3 × 119.7 pt centred at 201 with its foot 64 pt
 off the floor. Two defects found and fixed by measurement: a wrapped paragraph's second baseline sat
 32.4 pt down instead of 28 (`lineSpacing` is added to the font's line height, not the type size), and
 the rounded lozenge drew 177 × 106 inside a 200 × 120 frame until it was normalised onto its bounds.

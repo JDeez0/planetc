@@ -2,8 +2,9 @@ import SwiftUI
 
 /// The labelled grid D-43 asks for, in the app's own unit: **square cells of 40 pt**, so every edge
 /// in the picture is a number that could be typed into the app. Columns are numbered 1…10 across
-/// and rows 1…21 down, in rulers *outside* the screen — the lines sit over the render, the numbers
-/// never do.
+/// from the left edge and rows count **up** from the foot (D-125) — the bottom-most full cell is 2,
+/// the band below it is row 0 and the top edge is 22 — in rulers *outside* the screen: the lines sit
+/// over the render, the numbers never do.
 ///
 /// This is debug chrome, not product — so it lives in the test target, never in `Sources`, and the
 /// app cannot compile it in, let alone show it. Its colours and sizes are fixed and deliberately
@@ -82,8 +83,9 @@ private struct GridLines: View {
     }
 }
 
-/// The numbers: columns across the head, rows down the lead, each on its cell's centre line. They
-/// sit in the padding the modifier adds, never over the screen.
+/// The numbers: columns across the head, rows up the lead — the lead is numbered from its foot, so
+/// the bottom of the ruler is row 2 and the top of the screen is 22 (D-125). Each sits on its
+/// cell's centre line, in the padding the modifier adds, never over the screen.
 private struct Rulers: View {
     var cell: CGFloat
 
@@ -101,7 +103,8 @@ private struct Rulers: View {
                         .offset(x: GridOverlay.lead + CGFloat(column) * cell, y: 2)
                 }
                 ForEach(0..<max(0, rows), id: \.self) { row in
-                    Text("\(row + 1)")
+                    // A cell carries the number of its *top* line, which is how the page names it.
+                    Text("\(rows + 1 - row)")
                         .font(.system(size: 8.5, weight: .semibold, design: .monospaced))
                         .foregroundStyle(GridOverlay.number)
                         .frame(width: GridOverlay.lead - 5, alignment: .trailing)

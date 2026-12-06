@@ -118,7 +118,7 @@ choose which to try.
 
 ```
 system-01.png          the render
-system-01-grid.png     same render, labelled A1..H9 (only if positional)
+system-01-grid.png     same render, labelled 1…10 across and 1…22 up (only if positional)
 values.md              numbered elements with current values
 ```
 

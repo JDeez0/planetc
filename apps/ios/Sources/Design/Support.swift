@@ -41,27 +41,47 @@ extension Tokens.TypeScale.Step {
     }
 }
 
+extension Tokens.Grid {
+    /// The screen's top edge in row numbers. There are 21 full cells above the foot band and the
+    /// band itself is row 0, so the bottom-most line is 1 and the top edge is 22 (D-125).
+    ///
+    /// Rows count **up** from the foot: the number is how far up the screen the line is, so it
+    /// grows as the eye goes up, and the bottom-left corner is the origin. Columns still count
+    /// across from the left edge as 1…10 (D-43).
+    static let lines: CGFloat = 22
+
+    /// Where a row's line falls, measured from the top of the screen. Row 22 is the top edge.
+    static func y(_ line: CGFloat) -> CGFloat { (lines - line) * cell }
+}
+
 /// Copy or chrome placed against the grid: the first baseline on a named line, the left edge on
 /// the gutter, and — when `right` is given — the right edge on a named cell, `9.5` being 380 pt on
-/// a 402 pt screen (D-118). Lines and cells are in `Tokens.Grid.cell` units, halves allowed.
+/// a 402 pt screen (D-118). `centered` puts the run in the middle of the column between the two
+/// gutters, which is the middle of the screen, without moving its baseline. Lines and cells are in
+/// `Tokens.Grid.cell` units, halves allowed.
 struct Placed<Content: View>: View {
     let line: CGFloat
     let baseline: CGFloat
     var left: CGFloat = Tokens.Chrome.gutter
     var right: CGFloat? = nil
+    var centered: Bool = false
     let canvasWidth: CGFloat
     @ViewBuilder let content: () -> Content
 
     var body: some View {
         let rightEdge = right.map { $0 * Tokens.Grid.cell } ?? (canvasWidth - Tokens.Chrome.gutter)
         content()
-            .frame(width: max(0, rightEdge - left), alignment: right == nil ? .leading : .trailing)
-            .offset(x: left, y: line * Tokens.Grid.cell - baseline)
+            .frame(
+                width: max(0, rightEdge - left),
+                alignment: centered ? .center : (right == nil ? .leading : .trailing)
+            )
+            .offset(x: left, y: Tokens.Grid.y(line) - baseline)
     }
 }
 
-/// One run of copy with its first baseline on a grid line. `line` 10 is 400 pt, because a cell is
-/// `Tokens.Grid.cell`. Nothing here invents a spacing: the line number is the spacing (D-118).
+/// One run of copy with its first baseline on a grid line. `line` 12 is 400 pt, because rows count
+/// up from the foot and a cell is `Tokens.Grid.cell` (D-125). Nothing here invents a spacing: the
+/// line number is the spacing (D-118).
 struct OnGrid: View {
     let text: String
     var step: Tokens.TypeScale.Step = Tokens.TypeScale.statement
@@ -69,13 +89,20 @@ struct OnGrid: View {
     var color: Color = Tokens.Palette.textMuted
     let line: CGFloat
     var right: CGFloat? = nil
+    var centered: Bool = false
     let canvasWidth: CGFloat
 
     var body: some View {
-        Placed(line: line, baseline: step.firstBaseline, right: right, canvasWidth: canvasWidth) {
+        Placed(
+            line: line,
+            baseline: step.firstBaseline,
+            right: right,
+            centered: centered,
+            canvasWidth: canvasWidth
+        ) {
             Text(text)
                 .typeStyle(step, weight: weight, color: color)
-                .multilineTextAlignment(right == nil ? .leading : .trailing)
+                .multilineTextAlignment(centered ? .center : (right == nil ? .leading : .trailing))
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
