@@ -158,6 +158,7 @@ may be built on them.
 136. 2026-12-06 — The `continue` capsule: 44 pt, a 1 pt outline, a muted tint
 137. 2026-12-06 — S3's sun rises another 20 pt
 138. 2026-12-06 — S3b loses its second line; S3's three states share one sun
+139. 2026-12-06 — S4 is one sentence and the sun; the sun is one row everywhere
 
 ## Current truth (read first)
 
@@ -3401,3 +3402,36 @@ there and it is 0.14 of the height higher than it rests. The shoot list for the 
 by S3c.
 
 **Status:** decided by founder (6 Dec); assistant carried the removal, the row deletion and the sheet.
+
+## 2026-12-06 — S4 is one sentence and the sun; the sun is one row everywhere
+
+**Decision.** Three things:
+
+1. **The dub is not on S4.** It never was in the app — the white `W` the founder saw on S4 was the
+   paper sheet drawing it, because `scripts/paper.py` listed it for that beat. The sheet is corrected
+   and the app needed no change.
+2. **S4's copy is one sentence**: `Swipe down to plan your dubs and earn more points` (C-011,
+   rewritten by the founder), right-justified as before. The **`new plan` pill is gone** — its
+   manifest row `plan.pill` is deleted and the Swift view with it — and `new plan` (C-012) stays in
+   the register marked **no longer placed**.
+3. **The sun is one element, `sun`, at centre 520**, on every screen that shows it: S3, S3b, S3c and
+   S4. `s3.sun` and `sun.alone` are both deleted, so no screen can hold it anywhere else.
+
+**Why.** The founder, 6 Dec: *"on s4, remove the big white element with the W in it. chang ethe text
+to say 'Swipe down to plan your dubs and earn more points' and then remove the 'new plan' text and
+capsule we currently have on that screen. make sure the sun/circle is on the same position on every
+screen that it is on right now."*
+
+**Alternatives.** Keep `sun.alone` for S4 as a separate row (rejected — it is exactly the drift the
+instruction names, and two rows for one icon is how it happened). Leave `plan.pill` declared
+(rejected: `check.sh` fails on an element nothing places, and the pill no longer exists).
+
+**Consequences.** The scene switch keeps S4 with its star field and its sun; only its content
+changed. Two rows were deleted and one added, so `design/layout.json` is the record of what the
+screens actually hold rather than what they once held. The **board was wrong about S4 and the app was
+right** — the honest reading of this is that `paper.py` had invented a dub for a beat that never drew
+one, which is the failure mode a hand-written sheet invites and a reason to derive more of it from
+the view code later. `chrome.pillPadX`, `pillPadY` and `pillRadius` are now unused by any screen and
+become debt for S14, where the lexicon decides whether a pill exists at all.
+
+**Status:** decided by founder (6 Dec); assistant carried the removals and the single row.

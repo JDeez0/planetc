@@ -41,10 +41,6 @@ enum Layout {
     static let right_line1 = Element(x: .right(380), y: .baseline(680), note: "the phrase above the sun, right edge at cell 9.5")
     /// S1, S2, S3 — `continue` on S1 and S2 — right edge on the x = 9 line
     static let continueButton = Element(x: .right(360), y: .baseline(200), note: "`continue` on S1 and S2 — right edge on the x = 9 line")
-    /// S3, S3b, S4 — the user's icon, centred on the screen (D-119)
-    static let sun_alone = Element(x: .centre(201), y: .centre(480), note: "the user's icon, centred on the screen (D-119)")
-    /// S4 — the `new plan` pill's top edge; its label sits on the body baseline inside it
-    static let plan_pill = Element(x: .right(380), y: .top(560), note: "the `new plan` pill's top edge; its label sits on the body baseline inside it")
     /// S5, S5b — the sheet's frame: its top edge and its horizon arc across the full width; the seven fields hang from a stack inside, and its height is still a fraction
     static let plan_sheet = Element(x: .left(0), y: .top(832), note: "the sheet's frame: its top edge and its horizon arc across the full width; the seven fields hang from a stack inside, and its height is still a fraction")
     /// S3c — `continue` after the throw — right edge on the x = 9 line
@@ -53,6 +49,6 @@ enum Layout {
     static let s2_line3 = Element(x: .left(24), y: .baseline(400), note: "`What's your color?` — S2 only, 20 pt above S1's third line")
     /// S3, S3b — the phrase above the sun, centred on the screen's middle
     static let s3_line1 = Element(x: .centre(201), y: .baseline(680), note: "the phrase above the sun, centred on the screen's middle")
-    /// S3, S3b — the user's icon on S3, 20 pt higher than where S3c and S4 keep it
-    static let s3_sun = Element(x: .centre(201), y: .centre(520), note: "the user's icon on S3, 20 pt higher than where S3c and S4 keep it")
+    /// S3, S3b, S3c, S4 — the user's icon — one place on every screen that shows it (D-139); 13 cells above the page's edge
+    static let sun = Element(x: .centre(201), y: .centre(520), note: "the user's icon — one place on every screen that shows it (D-139); 13 cells above the page's edge")
 }

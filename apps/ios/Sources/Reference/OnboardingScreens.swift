@@ -60,7 +60,7 @@ struct OnboardingScreen: View {
             StarField(size: canvas).opacity(0.55)
             Avatar(colour: chosen, diameter: Tokens.Chrome.avatarDiameter * 1.35)
                 .position(
-                    sunElement.point(
+                    Layout.sun.point(
                         size: CGSize(
                             width: Tokens.Chrome.avatarDiameter * 1.35,
                             height: Tokens.Chrome.avatarDiameter * 1.35
@@ -121,15 +121,6 @@ struct OnboardingScreen: View {
         .padding(.horizontal, Tokens.Chrome.gutter)
         .padding(.top, Tokens.Chrome.topAir)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
-    }
-
-    /// One sun for every state of S3 — S3, S3b and S3c — so the icon does not shift between beats
-    /// (founder, 6 Dec). S4 is the only screen that still uses `sun.alone`.
-    private var sunElement: Layout.Element {
-        switch beat {
-        case .dubFirst, .dubSecond, .dubThrown: return Layout.s3_sun
-        default: return Layout.sun_alone
-        }
     }
 
     // MARK: - the copy
@@ -231,8 +222,8 @@ struct OnboardingScreen: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
 
         case .plans:
-            // S4 repeats the rhythm: the sentence on `right.line1`, the pill on `plan.pill` — both
-            // above the sun, which is `sun.alone`.
+            // S4 is one sentence above the sun. The `new plan` pill and the dub were removed by
+            // the founder on 6 Dec (D-139); the words are the register's, C-011.
             ZStack(alignment: .topLeading) {
                 Placed(
                     element: Layout.right_line1,
@@ -244,11 +235,6 @@ struct OnboardingScreen: View {
                         .multilineTextAlignment(alignment)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                Placed(
-                    element: Layout.plan_pill,
-                    baseline: Tokens.Chrome.pillPadY + Tokens.TypeScale.body.firstBaseline,
-                    canvasWidth: canvas.width
-                ) { alignment in newPlanButton.multilineTextAlignment(alignment) }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
 
@@ -299,21 +285,6 @@ struct OnboardingScreen: View {
         }
     }
 
-    private var newPlanButton: some View {
-        Text(Copy.c012)
-            .typeStyle(Tokens.TypeScale.body, weight: Tokens.TypeScale.Weight.medium, color: Tokens.Palette.base)
-            .padding(.horizontal, Tokens.Chrome.pillPadX)
-            .padding(.vertical, Tokens.Chrome.pillPadY)
-            .background(
-                RoundedRectangle(cornerRadius: Tokens.Chrome.pillRadius, style: .continuous)
-                    .fill(Tokens.Palette.accent)
-            )
-    }
-
-    /// The `continue` button: a capsule 44 pt tall and fully rounded, **outline only** — no fill,
-    /// a 1 pt stroke, both it and the label in the muted accent (founder, 6 Dec) — the label at the
-    /// statement size in regular weight, with the arrow the same size as the word. Its right edge sits on the x = 9 line (360 pt), so the
-    /// element's anchor is `right: 360`, not the old cell 9.5.
     private var continueAffordance: some View {
         HStack(spacing: 8) {
             Text(Copy.c005)

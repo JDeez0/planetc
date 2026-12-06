@@ -77,26 +77,6 @@
       "screen": "S1, S2, S3",
       "note": "`continue` on S1 and S2 — right edge on the x = 9 line"
     },
-    "sun.alone": {
-      "x": {
-        "centre": 201
-      },
-      "y": {
-        "centre": 480
-      },
-      "screen": "S3, S3b, S4",
-      "note": "the user's icon, centred on the screen (D-119)"
-    },
-    "plan.pill": {
-      "x": {
-        "right": 380
-      },
-      "y": {
-        "top": 560
-      },
-      "screen": "S4",
-      "note": "the `new plan` pill's top edge; its label sits on the body baseline inside it"
-    },
     "plan.sheet": {
       "x": {
         "left": 0
@@ -137,15 +117,15 @@
       "screen": "S3, S3b",
       "note": "the phrase above the sun, centred on the screen's middle"
     },
-    "s3.sun": {
+    "sun": {
       "x": {
         "centre": 201
       },
       "y": {
         "centre": 520
       },
-      "screen": "S3, S3b",
-      "note": "the user's icon on S3, 20 pt higher than where S3c and S4 keep it"
+      "screen": "S3, S3b, S3c, S4",
+      "note": "the user's icon — one place on every screen that shows it (D-139); 13 cells above the page's edge"
     }
   }
 }

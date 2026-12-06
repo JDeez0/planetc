@@ -51,23 +51,21 @@ BEATS = [
     ]),
     ("S3", "dubFirst", [
         ("copy", "s3.line1", "C-009"),
-        ("sun", "s3.sun"),
+        ("sun", "sun"),
     ]),
     ("S3b", "dubSecond", [
         ("copy", "s3.line1", "C-009"),
-        ("sun", "s3.sun"),
+        ("sun", "sun"),
         ("dub", None),
     ]),
     ("S3c", "dubThrown", [
-        ("sun", "s3.sun"),
+        ("sun", "sun"),
         ("button", "continueButton.thrown", "C-005"),
         ("counter", None),
     ]),
     ("S4", "plans", [
         ("copy", "right.line1", "C-011"),
-        ("pill", "plan.pill", "C-012"),
-        ("sun", "sun.alone"),
-        ("dub", None),
+        ("sun", "sun"),
     ]),
     ("S5", "sheet", [("sheet", "plan.sheet", "C-013"), ("marker", None, "the seven fields are a stack")]),
     ("S5b", "sheetSkipped", [("sheet", "plan.sheet", "C-014"), ("marker", None, "blurred — Tier B, the render's")]),
