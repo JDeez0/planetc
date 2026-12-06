@@ -1,4 +1,4 @@
-# The graphics library question, asked again — 29 Nov 2026
+# The graphics library question, asked again — 6 Dec 2026
 
 **Status: research only. Nothing here is a ratified decision.**
 
@@ -26,7 +26,7 @@ draw shapes the app already draws, so its cost is **entirely additive**. Apple's
 own `Canvas` documentation makes the matching case — immediate-mode drawing
 "might provide better performance for a complex drawing that involves dynamic
 data", and a `Canvas` exported through `ImageRenderer` is a blessed path
-(`developer.apple.com/documentation/swiftui/canvas.md`, retrieved 29 Nov).
+(`developer.apple.com/documentation/swiftui/canvas.md`, retrieved 6 Dec).
 `ImageRenderer` is the only rasteriser in the app's CI, and on the founder's own
 first mechanical review it costs nothing to keep native.
 
@@ -73,7 +73,7 @@ and tracing on device rather than trusting a category.
 iOS 27: from early 2027 App Store Connect "will no longer accept uploads
 containing On-Demand Resources from new apps or apps that have never used this
 feature" (`developer.apple.com/help/app-store-connect/.../on-demand-resources-size-limits`,
-retrieved 29 Nov). A runtime cannot be deferred behind an ODR tag.
+retrieved 6 Dec). A runtime cannot be deferred behind an ODR tag.
 
 ## 4. What the evidence does not say
 
@@ -104,7 +104,7 @@ Three questions, in the order they bind:
 
 ## Sources
 
-Retrieved 29 Nov 2026. `canvas.md` · `imagerenderer.md` · `uigraphicsimagerenderer.md`
+Retrieved 6 Dec 2026. `canvas.md` · `imagerenderer.md` · `uigraphicsimagerenderer.md`
 · WWDC26 session 322 "Compose advanced graphics effects with SwiftUI" ·
 `github.com/rive-app/rive-ios/releases` (6.25.0–6.31.0) · `rive.app/docs/cli/{overview,getting-started}`
 · `rive.app/pricing` · `github.com/airbnb/lottie-ios/{releases,README}` ·

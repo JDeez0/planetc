@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-11-29
+**Last updated:** 2026-12-06
 **Phase:** planning — documents only, plus the one reference screen and its render pipeline (D-23, D-104)
 **Repo:** `github.com/JDeez0/planetc` (private), branch `master`
 
@@ -13,7 +13,7 @@ onboarding composition, the copy protocol, the roles, the artifacts, the registe
 who authors, how the founder is prodded), the render pipeline's five (D-112…D-116),
 and the four that came out of the founder's first feedback passes: **D-117** two text
 sizes, **D-118** baselines on the 4 pt lines, **D-119** the sun is the user's icon, and
-**D-120** the dub's 200 × 120 lozenge. Then the founder judged pass 3 on 29 Nov: **D-121**
+**D-120** the dub's 200 × 120 lozenge. Then the founder judged pass 3 on 6 Dec: **D-121**
 S2's statements hang left on the one margin, and **D-122** both crowdings stand as drawn.
 The graphics survey closed the same day: **D-123** no third-party runtime, and **D-124** the
 ledger is not compressed — thoroughness over throughput, motion still parked. Then the grid's
@@ -58,7 +58,7 @@ the rounded lozenge drew 177 × 106 inside a 200 × 120 frame until it was norma
 What does **not** exist: a judged screen, and a single word of copy outside onboarding. S1's
 loop narration (**N-01**) is still owed, and the plan is `WORKPLAN.md` S2…S16 after it.
 
-### Pass 3 — judged 29 Nov, and what I still owe
+### Pass 3 — judged 6 Dec, and what I still owe
 
 **Judged (D-122, D-121), nothing to redraw:** S3b's 42 pt of air is right; S4's pill 24 pt above the
 sun is intentional; S2's statements hang left and `COPY.md` C-006 was the file that was wrong.
@@ -69,7 +69,7 @@ sun is intentional; S2's statements hang left and `COPY.md` C-006 was the file t
 | 2 | The tab bar still shows `sun.max`, a literal sun, against D-119 — placeholder, S14's lexicon | assistant, at S14 |
 | 3 | The pass-2 debt table below is still open (sun vs inner orbit, two planets colliding, arc weight, `Te…` truncation) | assistant, S3/S4 |
 
-**Research request, answered 29 Nov** — `research/RENDER-PATH.md`. The founder asked (28 Nov) for an
+**Research request, answered 6 Dec** — `research/RENDER-PATH.md`. The founder asked (28 Nov) for an
 ultra-depth survey of a *light and versatile graphics library*. The field was judged on the axis that
 now binds everything: can it be rasterised under `ImageRenderer` (Tier A) at all? Only the native
 path, ThorVG and Spine pass cleanly; Lottie needs its main-thread engine, Rive's offscreen path is

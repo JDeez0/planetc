@@ -12,7 +12,7 @@ Verbatim. Flags are the founder's own text, not errors to fix.
 
 | ID | String | Screen | Notes |
 |---|---|---|---|
-| C-001 | `planetc.` | S0 launch | The wordmark, light grey, header weight, **centred** on the screen's middle (founder, 29 Nov) with its baseline on row 12, 400 pt down. Same typeface as everything (D-37); the period is the founder's (28 Nov) |
+| C-001 | `planetc.` | S0 launch | The wordmark, light grey, header weight, **centred** on the screen's middle (founder, 6 Dec) with its baseline on row 12, 400 pt down. Same typeface as everything (D-37); the period is the founder's (28 Nov) |
 | C-002 | `Once upon a timeline...` | S1 premise | Fades in |
 | C-003 | `We all spend 30 years of our lives looking at our phones` | S1 premise | Fades in. Capitalised, `spend` not `spent` — the founder's wording (28 Nov) |
 | C-004 | `Let's use that time to take dubs` | S1 premise | Rewritten by the founder (28 Nov) — the apostrophe is now intended. Baseline on row 10 |

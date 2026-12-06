@@ -6,6 +6,12 @@ Read the current-truth guide before implementing an early entry.
 One rule per entry. A decision bundling several changes cannot be superseded
 cleanly. Micro visual and copy changes go in one daily design pass, as one row.
 
+**Date correction, 2026-12-06.** D-121…D-126 and the four session rows were first written
+dated 2026-11-29. The work happened on **6 Dec**, eight days after the previous session, as the
+commit dates show. The dates are corrected in place and no decision's content changed. References
+to **28 Nov** are untouched: that is the day pass 3 was rendered and the graphics survey was
+requested, not the day anything here was decided.
+
 **Undo record, 2026-11-23.** D-2, D-3, D-4 and D-5 were written by the assistant
 as settled. They are reverted to open questions at the founder's instruction. The
 files they touch (`design/tokens.json`, `src/core/types.ts`, `src/core/day.ts`)
@@ -134,12 +140,12 @@ may be built on them.
 118. 2026-11-28 — Text baselines sit on the 4 pt lines inside the 40 pt cell
 119. 2026-11-28 — The sun is the user's icon, drawn in their colour
 120. 2026-11-28 — The dub is a wide lozenge: 200 × 120 pt
-121. 2026-11-29 — S2's statements hang left, on the one margin
-122. 2026-11-29 — Pass 3 is judged: both crowdings stand
-123. 2026-11-29 — No third-party graphics runtime: the drawing stays native
-124. 2026-11-29 — The ledger is not compressed: thoroughness over throughput
-125. 2026-11-29 — Rows count up from the foot: the grid's origin is the bottom left
-126. 2026-11-29 — S0's wordmark is centred on the screen
+121. 2026-12-06 — S2's statements hang left, on the one margin
+122. 2026-12-06 — Pass 3 is judged: both crowdings stand
+123. 2026-12-06 — No third-party graphics runtime: the drawing stays native
+124. 2026-12-06 — The ledger is not compressed: thoroughness over throughput
+125. 2026-12-06 — Rows count up from the foot: the grid's origin is the bottom left
+126. 2026-12-06 — S0's wordmark is centred on the screen
 
 ## Current truth (read first)
 
@@ -2887,12 +2893,12 @@ the next render — the dub may no longer read as *in flight* at that size.
 
 **Status:** decided by founder (28 Nov); assistant carried the shape and the placement.
 
-## 2026-11-29 — S2's statements hang left, on the one margin
+## 2026-12-06 — S2's statements hang left, on the one margin
 
 **Decision.** S2's three statements are **left-justified at the gutter**, like every other screen in
 onboarding. `COPY.md` C-006 said right-justified; that note was wrong and is corrected.
 
-**Why.** The founder, 29 Nov, judging the render: *left*. Three separate sentences set flush right
+**Why.** The founder, 6 Dec, judging the render: *left*. Three separate sentences set flush right
 give a ragged left edge with nothing to hang from, and S2 would be the only screen in the app whose
 text runs to a right margin. The composition has one margin and it is the left one.
 
@@ -2902,17 +2908,17 @@ re-render and make S2 an exception with no column of its own).
 **Consequences.** Q-29 closes. `COPY.md` C-006 loses the claim. No redraw: the renders were already
 left, so pass 3 stands as drawn.
 
-**Status:** decided by founder (29 Nov).
+**Status:** decided by founder (6 Dec).
 
 ---
 
-## 2026-11-29 — Pass 3 is judged: both crowdings stand
+## 2026-12-06 — Pass 3 is judged: both crowdings stand
 
 **Decision.** The two compositions the founder was asked about are **kept exactly as drawn**. On
 S3b the second line's baseline stays on line 8 with the sun's top on line 10 — 42 pt of air. On S4
 the `new plan` pill's bottom stays 24 pt above the sun's top.
 
-**Why.** The founder, 29 Nov, one word each: the 42 pt of air is *right*, and the pill's 24 pt is
+**Why.** The founder, 6 Dec, one word each: the 42 pt of air is *right*, and the pill's 24 pt is
 *intentional*. The 42 pt is the same copy-to-object gap the other beats use, so the vertical rhythm
 stays single; the pill is right-aligned while the sun is centred, so the 24 pt reads as one layer
 standing behind another rather than as a collision. Both are now the number to hold, not a question
@@ -2925,9 +2931,9 @@ render).
 `PROGRESS.md`'s pass-3 table are closed; items 3, 5 and 6 remain the assistant's, at S3/S4/S14.
 D-41's three-pass cap stays consumed and honoured.
 
-**Status:** decided by founder (29 Nov).
+**Status:** decided by founder (6 Dec).
 
-## 2026-11-29 — No third-party graphics runtime: the drawing stays native
+## 2026-12-06 — No third-party graphics runtime: the drawing stays native
 
 **Decision.** Planetc ships **no third-party graphics or animation runtime**. The star field, the
 orbits, the spheres, the arc and every onboarding beat are drawn in SwiftUI `Canvas`, `Path`,
@@ -2955,11 +2961,11 @@ iOS 27 (uploads rejected from early 2027), so this also keeps the binary free of
 that must ship eagerly. D-40's handoff is unaffected — the reference screen remains the spec, in
 Swift. This decision is re-openable only by a new entry naming the task a library removes.
 
-**Status:** decided by founder (29 Nov).
+**Status:** decided by founder (6 Dec).
 
 ---
 
-## 2026-11-29 — The ledger is not compressed: thoroughness over throughput
+## 2026-12-06 — The ledger is not compressed: thoroughness over throughput
 
 **Decision.** The plan runs **as written**: `WORKPLAN.md`'s seventeen sessions S0–S16 across five
 zoom levels (L1 surface · L2 region · L3 element · L4 micro-part · L5 state and behaviour), the
@@ -2967,7 +2973,7 @@ zoom levels (L1 surface · L2 region · L3 element · L4 micro-part · L5 state 
 Shop, Profile — are **not** replaced by "render it once and specify what the render missed".
 D-104 and D-105 stand unamended.
 
-**Why.** The founder, 29 Nov: *"we need to prioritize thoroughness and perfectionism"*. The proposal
+**Why.** The founder, 6 Dec: *"we need to prioritize thoroughness and perfectionism"*. The proposal
 to compress came from the assistant, on the observation that the ledger is sized for an asset-heavy
 app while this one has no assets. The founder's answer accepts the observation and rejects the
 conclusion: the row count is the price of not finding a hole later, and a render answers only what
@@ -2983,9 +2989,9 @@ telling never reached asked back in the founder's terms. Motion stays parked (D-
 are not judged as fixed-time frames this phase, so the survey's method gain is not taken up now.
 This entry exists so the compression is not re-proposed in a later session.
 
-**Status:** decided by founder (29 Nov).
+**Status:** decided by founder (6 Dec).
 
-## 2026-11-29 — Rows count up from the foot: the grid's origin is the bottom left
+## 2026-12-06 — Rows count up from the foot: the grid's origin is the bottom left
 
 **Decision.** The grid's **rows count upward**. The bottom-most cell line is row **1**, the 34 pt band
 below it — the home-indicator area — is row **0**, and the screen's top edge is row **22**. Columns
@@ -2993,7 +2999,7 @@ are unchanged: they count across from the left edge, 1…10. In code `Tokens.Gri
 `Tokens.Grid.y(line)` converts a row number to a distance from the top; nothing is placed by
 multiplying a row by `cell` any more.
 
-**Why.** The founder, 29 Nov: *"make the order of the line numbers start at the bottom left rather
+**Why.** The founder, 6 Dec: *"make the order of the line numbers start at the bottom left rather
 than the top left so that the vertical numbers are increasing up the screen rather than down"*.
 Read upward, a row number agrees with the eye: things higher on the screen have bigger numbers, and
 the origin is the corner nearest the thumb.
@@ -3018,16 +3024,16 @@ every render.
 agree again. The 20 pt grid prints the same number at the same height as the 40 pt grid (the 20 pt
 line at 40 pt is row 21), so cross-grid addresses still line up.
 
-**Status:** decided by founder (29 Nov); assistant carried the instrument.
+**Status:** decided by founder (6 Dec); assistant carried the instrument.
 
 ---
 
-## 2026-11-29 — S0's wordmark is centred on the screen
+## 2026-12-06 — S0's wordmark is centred on the screen
 
 **Decision.** `planetc.` on S0 is **horizontally centred** on the screen, its optical middle on the
 402 pt axis at 201 pt. Its vertical position is unchanged: first baseline on row 12, 400 pt down.
 
-**Why.** The founder, 29 Nov: *"move the planetc text on S0 to be centered on the screen rather than
+**Why.** The founder, 6 Dec: *"move the planetc text on S0 to be centered on the screen rather than
 left justified, still keeping it sitting on the same vertical position it is now."* S0 is the launch
 beat and has nothing else on it; a wordmark alone at the gutter reads as the start of a column, where
 the screen has no column to start.
@@ -3040,4 +3046,4 @@ between the two gutters, which is the screen's middle, and the baseline arithmet
 `COPY.md` C-001 recorded the old left justification and now records the centring. **Not yet seen**:
 centring is a code change with no render behind it, so it stays unverified until the next render.
 
-**Status:** decided by founder (29 Nov).
+**Status:** decided by founder (6 Dec).
