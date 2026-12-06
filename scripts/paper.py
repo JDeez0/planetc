@@ -61,7 +61,7 @@ BEATS = [
         ("dub", None),
     ]),
     ("S3c", "dubThrown", [
-        ("copy", "continueButton", "C-005"),
+        ("copy", "continueButton.thrown", "C-005"),
         ("counter", None),
     ]),
     ("S4", "plans", [
@@ -83,40 +83,59 @@ PAGE = """<!doctype html>
 <title>paper · every beat</title>
 <style>
   body {{ margin:0; background:#0B0B10; color:#F2F2F5;
-         font:14px/1.6 -apple-system,system-ui,Segoe UI,sans-serif; padding:30px 34px 80px }}
+         font:14px/1.6 -apple-system,system-ui,Segoe UI,sans-serif; padding:26px 34px 80px }}
   h1 {{ font-size:17px; font-weight:600; margin:0 0 3px }}
-  p.sub {{ color:#9C9CA8; margin:0 0 22px; max-width:660px }}
+  p.sub {{ color:#9C9CA8; margin:0 0 18px; max-width:680px }}
   b {{ color:#F2F2F5 }}
-  .bar {{ position:sticky; top:0; z-index:20; display:flex; gap:8px; align-items:center;
-         padding:10px 0 12px; margin:0 0 20px; background:#0B0B10ee; border-bottom:1px solid #1E1E27 }}
+  code {{ color:#9C9CA8 }}
+  .bar {{ position:sticky; top:0; z-index:20; display:flex; gap:6px; align-items:center;
+         padding:10px 0 12px; margin:0 0 20px; background:#0B0B10ee; border-bottom:1px solid #1E1E27;
+         color:#6E6E7A; flex-wrap:wrap }}
   .bar button {{ font:inherit; color:#9C9CA8; background:#17171F; border:1px solid #26262F;
                 border-radius:6px; padding:3px 10px; cursor:pointer }}
   .bar button.on {{ color:#0B0B10; background:#DCEBFF; border-color:#DCEBFF }}
-  .wrap {{ display:flex; flex-wrap:wrap; gap:26px; align-items:flex-start }}
-  figure {{ margin:0 }}
+  .bar .lbl {{ margin-left:12px }}
+  .wrap {{ display:flex; flex-wrap:wrap; gap:30px; align-items:flex-start }}
+
+  /* one screen = a 22 pt lead of numbers, a 16 pt head of numbers, then the 402 × 874 screen.
+     The rulers sit *outside* the screen so no label ever covers the picture (D-43). */
+  .shot {{ display:grid; grid-template-columns:22px 402px; grid-template-rows:16px 874px }}
+  .rt {{ grid-column:2; grid-row:1; position:relative }}
+  .rl {{ grid-column:1; grid-row:2; position:relative }}
+  .panel {{ grid-column:2; grid-row:2; position:relative; width:402px; height:874px;
+           border-radius:11px; overflow:hidden; background:{base}; box-shadow:0 6px 28px #000a }}
+  .rt i, .rl i {{ position:absolute; font:9.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+                 color:#7C8AA0; font-style:normal; white-space:nowrap }}
+  .rt i {{ top:2px; transform:translateX(-50%) }}
+  .rl i {{ right:4px; transform:translateY(-50%) }}
+  body[data-labels="off"] .rt i, body[data-labels="off"] .rl i {{ visibility:hidden }}
+
+  .grid {{ position:absolute; inset:0; pointer-events:none; opacity:0;
+          background-image:linear-gradient(to right,#6FB6FF2E 1px,transparent 1px),
+                           linear-gradient(to bottom,#6FB6FF2E 1px,transparent 1px);
+          background-size:var(--cell, 40px) var(--cell, 40px) }}
+  body[data-grid="on"] .grid {{ opacity:1 }}
+  .origin {{ position:absolute; left:0; right:0; height:1px; background:#6FB6FF55; opacity:0 }}
+  body[data-grid="on"] .origin {{ opacity:1 }}
+
   figcaption {{ color:#9C9CA8; font-size:12px; margin-top:8px; max-width:402px; line-height:1.55 }}
   figcaption b {{ color:#F2F2F5; font:600 12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace }}
-  .panel {{ position:relative; width:402px; height:874px; border-radius:11px; overflow:hidden;
-           background:{base}; box-shadow:0 6px 28px #000a }}
-  .panel svg {{ display:block }}
-  .grid {{ position:absolute; inset:0; pointer-events:none; opacity:0;
-          background-image:linear-gradient(to right,#6FB6FF33 1px,transparent 1px),
-                           linear-gradient(to bottom,#6FB6FF33 1px,transparent 1px);
-          background-size:40px 40px }}
-  .edge {{ position:absolute; left:0; right:0; height:1px; background:#6FB6FF55 }}
-  body[data-grid="on"] .grid {{ opacity:1 }}
-  body[data-grid="on"] .edge {{ opacity:1 }}
-  .edge {{ opacity:0 }}
-  .small {{ color:#6E6E7A; font-size:12px; margin-top:14px; max-width:660px }}
-  code {{ color:#9C9CA8 }}
+  .small {{ color:#6E6E7A; font-size:12px; margin-top:16px; max-width:680px }}
 </style>
-<body data-grid="off">
+<body data-grid="off" data-labels="on">
 <h1>paper · every beat, from the data</h1>
 <p class="sub">Words from <code>COPY.md</code>, anchors from <code>design/layout.json</code>, sizes from
-<code>design/tokens.json</code> — 1:1, SVG baselines, no render. The browser's font is not SF Pro:
-positions are exact, glyph widths are not.</p>
+<code>design/tokens.json</code> — 1:1, SVG baselines, no render. Numbers run <b>across from the left</b>
+and <b>up from the bottom left</b>: 0 is the top of the foot band, so a number grows as the eye goes up.
+The browser's font is not SF Pro: positions are exact, glyph widths are not.</p>
 <div class="bar">
-  <span style="color:#6E6E7A">grid</span><button id="gridBtn">G</button>
+  <span class="lbl">grid</span>
+  <button data-cell="off" class="on">off</button>
+  <button data-cell="40">40 pt</button>
+  <button data-cell="20">20 pt</button>
+  <span class="lbl">labels</span>
+  <button id="unitBtn" class="on">units</button>
+  <button id="labelBtn" class="on">on</button>
   <a href="move.html" style="margin-left:14px;color:#6FB6FF;text-decoration:none">one move at a time →</a>
 </div>
 <div class="wrap">
@@ -124,15 +143,65 @@ positions are exact, glyph widths are not.</p>
 </div>
 <p class="small">{unstaged}</p>
 <script>
+  const CANVAS = {{ w: {w}, h: {h}, foot: {foot} }};
+  const ORIGIN = CANVAS.h - CANVAS.foot;      // y = 0: the top of the foot band
+  const CELLS = {{ off: 0, '40': 40, '20': 20 }};
   const body = document.body;
-  const toggle = () => {{
-    body.dataset.grid = body.dataset.grid === 'on' ? 'off' : 'on';
-    document.getElementById('gridBtn').classList.toggle('on', body.dataset.grid === 'on');
-  }};
-  document.getElementById('gridBtn').addEventListener('click', toggle);
-  addEventListener('keydown', e => {{ if (e.key === 'g' || e.key === 'G') toggle(); }});
+  let cell = 0, units = true;
+
+  const fmt = n => String(Math.round(n * 100) / 100).replace(/\\.0$/, '');
+
+  function paint() {{
+    body.dataset.grid = cell ? 'on' : 'off';
+    body.dataset.labels = labelsOn ? 'on' : 'off';
+    document.querySelectorAll('.bar button[data-cell]').forEach(b =>
+      b.classList.toggle('on', CELLS[b.dataset.cell] === cell));
+    document.getElementById('unitBtn').classList.toggle('on', units);
+    document.getElementById('unitBtn').textContent = units ? 'units' : 'points';
+
+    document.querySelectorAll('.shot').forEach(shot => {{
+      const panel = shot.querySelector('.panel');
+      const head = shot.querySelector('.rt');
+      const left = shot.querySelector('.rl');
+      panel.style.setProperty('--cell', (cell || 40) + 'px');
+      head.replaceChildren();
+      left.replaceChildren();
+      if (!cell) return;
+      // down the lead: every cell line from the origin upward, so the numbers climb with the eye
+      for (let h = cell; h <= ORIGIN; h += cell) {{
+        const el = document.createElement('i');
+        el.style.top = (ORIGIN - h) + 'px';
+        el.textContent = units ? fmt(h / 40) : h;
+        left.append(el);
+      }}
+      // across the head: every cell line from the left edge
+      for (let x = cell; x < CANVAS.w; x += cell) {{
+        const el = document.createElement('i');
+        el.style.left = x + 'px';
+        el.textContent = units ? fmt(x / 40) : x;
+        head.append(el);
+      }}
+    }});
+  }}
+
+  let labelsOn = true;
+  document.querySelectorAll('.bar button[data-cell]').forEach(b =>
+    b.addEventListener('click', () => {{ cell = CELLS[b.dataset.cell]; paint(); }}));
+  document.getElementById('unitBtn').addEventListener('click', () => {{ units = !units; paint(); }});
+  document.getElementById('labelBtn').addEventListener('click', function () {{
+    labelsOn = !labelsOn;
+    this.classList.toggle('on', labelsOn);
+    paint();
+  }});
+  addEventListener('keydown', e => {{
+    const k = e.key.toLowerCase();
+    if (k === 'g') {{ cell = cell === 0 ? 40 : (cell === 40 ? 20 : 0); paint(); }}
+    if (k === 'u') {{ units = !units; paint(); }}
+    if (k === 'l') {{ labelsOn = !labelsOn; paint(); }}
+  }});
   const want = new URLSearchParams(location.search).get('beat');
   if (want) document.querySelector(`[data-beat="${{want}}"]`)?.scrollIntoView({{ block: 'start' }});
+  paint();
 </script>
 """
 
@@ -291,15 +360,17 @@ def main(argv):
                 )
                 notes.append(item[2])
 
-        # the two lines that make a panel readable: the origin band and the screen's edge
+        # the ruler cells are filled by the script, so one markup serves both grids
         panel = (
             f'<figure data-beat="{beat_id}">'
+            f'<div class="shot">'
+            f'<div class="rt"></div><div class="rl"></div>'
             f'<div class="panel"><svg width="{canvas["width"]}" height="{canvas["height"]}" '
             f'viewBox="0 0 {canvas["width"]} {canvas["height"]}">'
             f'<rect width="100%" height="100%" fill="{base}"/>'
             + "".join(body) +
             f'</svg><div class="grid"></div>'
-            f'<div class="edge" style="top:{down(0)}px"></div></div>'
+            f'<div class="origin" style="top:{down(0)}px"></div></div></div>'
             f'<figcaption><b>{beat_id}</b> · {beat}<br>{"<br>".join(html.escape(n) for n in notes)}</figcaption>'
             f'</figure>'
         )
@@ -313,7 +384,16 @@ def main(argv):
     )
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(PAGE.format(base=base, panels="\n".join(panels), unstaged=unstaged))
+    OUT.write_text(
+        PAGE.format(
+            base=base,
+            panels="\n".join(panels),
+            unstaged=unstaged,
+            w=int(canvas["width"]),
+            h=int(canvas["height"]),
+            foot=int(canvas["foot"]),
+        )
+    )
 
     print(f"paper: {len(panels)} beats → {OUT.relative_to(ROOT)}")
     if missing:

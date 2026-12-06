@@ -12,14 +12,14 @@ Verbatim. Flags are the founder's own text, not errors to fix.
 
 | ID | String | Screen | Notes |
 |---|---|---|---|
-| C-001 | `planetc.` | S0 launch | The wordmark, light grey, header weight, **centred** on the screen's middle (founder, 6 Dec) with its baseline on row 12, 400 pt down. Same typeface as everything (D-37); the period is the founder's (28 Nov) |
+| C-001 | `planetc.` | S0 launch | The wordmark, light grey, header weight, **centred** on the screen's middle (founder, 6 Dec) with its baseline 400 pt down. Same typeface as everything (D-37); the period is the founder's (28 Nov) |
 | C-002 | `Once upon a timeline...` | S1 premise | Fades in |
 | C-003 | `We all spend 30 years of our lives looking at our phones` | S1 premise | Fades in. Capitalised, `spend` not `spent` — the founder's wording (28 Nov) |
-| C-004 | `Let's use that time to take dubs` | S1 premise | Rewritten by the founder (28 Nov) — the apostrophe is now intended. Baseline on row 10 |
+| C-004 | `Let's use that time to take dubs` | S1 premise | Rewritten by the founder (28 Nov) — the apostrophe is now intended. Baseline 520 pt down |
 | C-005 | `continue` | S1 premise | Button, mid-bottom right. Lowercase |
 | C-006 | `Here at planetc, we have a system.` | S2 star | Left-justified at the gutter (D-121), with C-007 and C-008 |
 | C-007 | `And you're the star.` | S2 star | Left-justified at the gutter (D-121) |
-| C-008 | `What's your color?` | S2 star | American spelling. Baseline on row 10, swatches below it on row 9 |
+| C-008 | `What's your color?` | S2 star | American spelling. Baseline 520 pt down, swatches below it at 560 pt down (S1 and S2 dropped a unit on 6 Dec, D-130) |
 | C-009 | `To take a dub, swipe up twice` | S3 taking a dub | |
 | C-010 | `You deserve it. j using this app counts` | S3 taking a dub | **Stray `j`** — verbatim, uncorrected |
 | C-011 | `To focus those dubs, make plans.` | S4 plans | Right-justified |

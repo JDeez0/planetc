@@ -219,10 +219,11 @@ struct OnboardingScreen: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
 
         case .dubThrown:
-            // The counter says 1. `continue` sits where it sits on S1 and S2: the `continue` element.
+            // The counter says 1. This `continue` has its own row: S1 and S2's moved down a unit
+            // on 6 Dec and this one did not.
             ZStack(alignment: .topLeading) {
                 Placed(
-                    element: Layout.continueButton,
+                    element: Layout.continueButton_thrown,
                     baseline: Tokens.TypeScale.body.firstBaseline,
                     canvasWidth: canvas.width
                 ) { alignment in continueAffordance.multilineTextAlignment(alignment) }

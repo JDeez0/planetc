@@ -22,40 +22,40 @@
         "left": 24
       },
       "y": {
-        "baseline": 640
+        "baseline": 600
       },
       "screen": "S1, S2",
-      "note": "the first left-justified phrase; 200 pt down"
+      "note": "the first left-justified phrase; 240 pt down"
     },
     "left.line2": {
       "x": {
         "left": 24
       },
       "y": {
-        "baseline": 520
+        "baseline": 480
       },
       "screen": "S1, S2",
-      "note": "the second left-justified phrase; 320 pt down"
+      "note": "the second left-justified phrase; 360 pt down"
     },
     "left.line3": {
       "x": {
         "left": 24
       },
       "y": {
-        "baseline": 360
+        "baseline": 320
       },
       "screen": "S1, S2",
-      "note": "the third left-justified phrase; 480 pt down"
+      "note": "the third left-justified phrase; 520 pt down"
     },
     "left.swatches": {
       "x": {
         "left": 24
       },
       "y": {
-        "top": 320
+        "top": 280
       },
       "screen": "S2",
-      "note": "the five colourways, below the third phrase; 520 pt down"
+      "note": "the five colourways, below the third phrase; 560 pt down"
     },
     "right.line1": {
       "x": {
@@ -82,10 +82,10 @@
         "right": 380
       },
       "y": {
-        "baseline": 200
+        "baseline": 160
       },
       "screen": "S1, S2, S3",
-      "note": "`continue` — right edge at cell 9.5; 640 pt down"
+      "note": "`continue` on S1 and S2 — right edge at cell 9.5; 680 pt down"
     },
     "sun.alone": {
       "x": {
@@ -116,6 +116,16 @@
       },
       "screen": "S5, S5b",
       "note": "the sheet's frame: its top edge 48 pt down and its horizon arc across the full width; the seven fields hang from a stack inside, and its height is still a fraction"
+    },
+    "continueButton.thrown": {
+      "x": {
+        "right": 380
+      },
+      "y": {
+        "baseline": 200
+      },
+      "screen": "S3c",
+      "note": "`continue` after the throw — right edge at cell 9.5; 640 pt down, where S1 and S2 used to sit"
     }
   }
 }

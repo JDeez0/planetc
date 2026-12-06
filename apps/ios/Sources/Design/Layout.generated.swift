@@ -26,24 +26,26 @@ enum Layout {
 
     /// S0 — `planetc.` — centred on the screen's middle (D-126), 400 pt down
     static let wordmark = Element(x: .centre(201), y: .baseline(440), note: "`planetc.` — centred on the screen's middle (D-126), 400 pt down")
-    /// S1, S2 — the first left-justified phrase; 200 pt down
-    static let left_line1 = Element(x: .left(24), y: .baseline(640), note: "the first left-justified phrase; 200 pt down")
-    /// S1, S2 — the second left-justified phrase; 320 pt down
-    static let left_line2 = Element(x: .left(24), y: .baseline(520), note: "the second left-justified phrase; 320 pt down")
-    /// S1, S2 — the third left-justified phrase; 480 pt down
-    static let left_line3 = Element(x: .left(24), y: .baseline(360), note: "the third left-justified phrase; 480 pt down")
-    /// S2 — the five colourways, below the third phrase; 520 pt down
-    static let left_swatches = Element(x: .left(24), y: .top(320), note: "the five colourways, below the third phrase; 520 pt down")
+    /// S1, S2 — the first left-justified phrase; 240 pt down
+    static let left_line1 = Element(x: .left(24), y: .baseline(600), note: "the first left-justified phrase; 240 pt down")
+    /// S1, S2 — the second left-justified phrase; 360 pt down
+    static let left_line2 = Element(x: .left(24), y: .baseline(480), note: "the second left-justified phrase; 360 pt down")
+    /// S1, S2 — the third left-justified phrase; 520 pt down
+    static let left_line3 = Element(x: .left(24), y: .baseline(320), note: "the third left-justified phrase; 520 pt down")
+    /// S2 — the five colourways, below the third phrase; 560 pt down
+    static let left_swatches = Element(x: .left(24), y: .top(280), note: "the five colourways, below the third phrase; 560 pt down")
     /// S3, S3b, S4 — the phrase above the sun, right edge at cell 9.5; 200 pt down
     static let right_line1 = Element(x: .right(380), y: .baseline(640), note: "the phrase above the sun, right edge at cell 9.5; 200 pt down")
     /// S3b — the second line, when it arrives; 320 pt down
     static let right_line2 = Element(x: .right(380), y: .baseline(520), note: "the second line, when it arrives; 320 pt down")
-    /// S1, S2, S3 — `continue` — right edge at cell 9.5; 640 pt down
-    static let continueButton = Element(x: .right(380), y: .baseline(200), note: "`continue` — right edge at cell 9.5; 640 pt down")
+    /// S1, S2, S3 — `continue` on S1 and S2 — right edge at cell 9.5; 680 pt down
+    static let continueButton = Element(x: .right(380), y: .baseline(160), note: "`continue` on S1 and S2 — right edge at cell 9.5; 680 pt down")
     /// S3, S3b, S4 — the user's icon, centred on the screen, 400 pt down (D-119)
     static let sun_alone = Element(x: .centre(201), y: .centre(440), note: "the user's icon, centred on the screen, 400 pt down (D-119)")
     /// S4 — the `new plan` pill's top edge, 320 pt down; its label sits on the body baseline inside it
     static let plan_pill = Element(x: .right(380), y: .top(520), note: "the `new plan` pill's top edge, 320 pt down; its label sits on the body baseline inside it")
     /// S5, S5b — the sheet's frame: its top edge 48 pt down and its horizon arc across the full width; the seven fields hang from a stack inside, and its height is still a fraction
     static let plan_sheet = Element(x: .left(0), y: .top(792), note: "the sheet's frame: its top edge 48 pt down and its horizon arc across the full width; the seven fields hang from a stack inside, and its height is still a fraction")
+    /// S3c — `continue` after the throw — right edge at cell 9.5; 640 pt down, where S1 and S2 used to sit
+    static let continueButton_thrown = Element(x: .right(380), y: .baseline(200), note: "`continue` after the throw — right edge at cell 9.5; 640 pt down, where S1 and S2 used to sit")
 }

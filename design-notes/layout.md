@@ -9,15 +9,16 @@ y = 840. `pt down` below is the same line read from the top: `840 − y`.
 | Element | Screen | x | y | pt down | note |
 |---|---|---|---|---|---|
 | `wordmark` | S0 | centre 201 | baseline **440** | 400 | `planetc.` — centred on the screen's middle (D-126), 400 pt down |
-| `left.line1` | S1, S2 | left 24 | baseline **640** | 200 | the first left-justified phrase; 200 pt down |
-| `left.line2` | S1, S2 | left 24 | baseline **520** | 320 | the second left-justified phrase; 320 pt down |
-| `left.line3` | S1, S2 | left 24 | baseline **360** | 480 | the third left-justified phrase; 480 pt down |
-| `left.swatches` | S2 | left 24 | top **320** | 520 | the five colourways, below the third phrase; 520 pt down |
+| `left.line1` | S1, S2 | left 24 | baseline **600** | 240 | the first left-justified phrase; 240 pt down |
+| `left.line2` | S1, S2 | left 24 | baseline **480** | 360 | the second left-justified phrase; 360 pt down |
+| `left.line3` | S1, S2 | left 24 | baseline **320** | 520 | the third left-justified phrase; 520 pt down |
+| `left.swatches` | S2 | left 24 | top **280** | 560 | the five colourways, below the third phrase; 560 pt down |
 | `right.line1` | S3, S3b, S4 | right 380 | baseline **640** | 200 | the phrase above the sun, right edge at cell 9.5; 200 pt down |
 | `right.line2` | S3b | right 380 | baseline **520** | 320 | the second line, when it arrives; 320 pt down |
-| `continueButton` | S1, S2, S3 | right 380 | baseline **200** | 640 | `continue` — right edge at cell 9.5; 640 pt down |
+| `continueButton` | S1, S2, S3 | right 380 | baseline **160** | 680 | `continue` on S1 and S2 — right edge at cell 9.5; 680 pt down |
 | `sun.alone` | S3, S3b, S4 | centre 201 | centre **440** | 400 | the user's icon, centred on the screen, 400 pt down (D-119) |
 | `plan.pill` | S4 | right 380 | top **520** | 320 | the `new plan` pill's top edge, 320 pt down; its label sits on the body baseline inside it |
 | `plan.sheet` | S5, S5b | left 0 | top **792** | 48 | the sheet's frame: its top edge 48 pt down and its horizon arc across the full width; the seven fields hang from a stack inside, and its height is still a fraction |
+| `continueButton.thrown` | S3c | right 380 | baseline **200** | 640 | `continue` after the throw — right edge at cell 9.5; 640 pt down, where S1 and S2 used to sit |
 
 An element with no call site is dead; `scripts/check.sh` fails on one.

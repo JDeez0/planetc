@@ -178,7 +178,10 @@ scripts/ghost.py wordmark 440 --says="planetc." --step=wordmark
                                       # one move drawn at the real baseline: a layout change
                                       # with NO render. `w` / `n` cards mark committed vs proposed
 # both write into samples/ghost/ (gitignored); serve the repo root on :8766 and open
-#   http://localhost:8766/samples/ghost/          the sheet
+#   http://localhost:8766/samples/ghost/          the sheet — G cycles 40 / 20 / off cells,
+#                                                 U switches labels between 40 pt units and points,
+#                                                 L hides them; both rulers run up from the
+#                                                 bottom left, 0 at the top of the foot band
 #   http://localhost:8766/samples/ghost/move.html one move
 cd . && python3 -m http.server 8766   # then open http://localhost:8766/samples/ghost/
 

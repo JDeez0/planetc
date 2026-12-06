@@ -149,6 +149,7 @@ may be built on them.
 127. 2026-12-06 — A position is one row in one manifest, in points, from the bottom left
 128. 2026-12-06 — The words have one home: COPY.md, generated into the app
 129. 2026-12-06 — The plan sheet's frame is a manifest element
+130. 2026-12-06 — S1 and S2 drop one cell
 
 ## Current truth (read first)
 
@@ -3147,3 +3148,29 @@ real words, so the sheet is no longer silent there. Its height (0.75 of the canv
 fraction in onboarding and is named as debt for S10, when the sheet is designed rather than framed.
 
 **Status:** decided by founder (6 Dec); assistant carried the mechanism.
+
+## 2026-12-06 — S1 and S2 drop one cell
+
+**Decision.** Every element of text and content on **S1** and **S2** moves **one cell (40 pt) down**.
+So `left.line1`, `left.line2` and `left.line3` put their baselines 240, 360 and 520 pt from the top;
+`left.swatches` sits at 560 pt down; and `continue` on those two screens reads 680 pt down.
+
+**Why.** The founder, 6 Dec: *"move every element of text and content on s1 and s2 down 1 unit"*.
+Read on the paper sheet, the block sat too high on an otherwise empty screen; one cell is the grid's
+own unit, so the block keeps its internal rhythm and only its place changes.
+
+**The split this forced.** `continue` appeared on S1, S2 **and** S3c as one element. Moving it for S1
+and S2 would have dragged S3c's copy down with it — a change the founder did not ask for and would
+not have seen until the render. The row is now two: `continueButton` (S1, S2 — 680 pt down) and
+`continueButton.thrown` (S3c — 640 pt down). An affordance that two screens must be able to place
+differently is two elements, and the manifest says so instead of hiding it behind a shared row.
+
+**Alternatives.** Move the shared element and let S3c follow (rejected: silently changes a screen
+nobody was talking about). Leave all three alone (rejected: it is what was asked).
+
+**Consequences.** `design/layout.json` carries it, `Layout.generated.swift` and `layout.md` follow,
+and `scripts/paper.py` redraws S1 and S2 with the block a cell lower — so this was judged and
+corrected with no render. The pass-3 PNGs still show the old place, so **the next render batch must
+carry S1 and S2** or the screenshots and the manifest will disagree. S0's wordmark did not move.
+
+**Status:** decided by founder (6 Dec); assistant carried the manifest change and split the row.
