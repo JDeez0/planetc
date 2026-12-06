@@ -171,7 +171,9 @@ scripts/gen-layout.py                 # layout.json → Layout.generated.swift +
 scripts/gen-layout.py --check         # the manifest, the Swift and the sheet agree
 
 # moving an element: no render needed to see where it would land
-scripts/ghost.py wordmark 452         # proposed y over the last PNG, committed vs proposed
+scripts/ghost.py wordmark 440 --says="planetc." --step=wordmark
+                                      # proposed y drawn at the real baseline, in the browser:
+                                      # a layout move with NO render. `w` / `n` cards mark the two
 cd . && python3 -m http.server 8766   # then open http://localhost:8766/samples/ghost/
 
 # the render, from Linux (needs CODEMAGIC_API_TOKEN and CODEMAGIC_APP_ID)

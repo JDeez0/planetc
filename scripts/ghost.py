@@ -1,17 +1,26 @@
 #!/usr/bin/env python3
-"""Draw a proposed move over the last render, so a number can be checked in a second.
+"""Check a proposed move without a render.
 
-    scripts/ghost.py wordmark 452              propose y = 452 for the wordmark
-    scripts/ghost.py wordmark 452 190          …and x = 190
-    scripts/ghost.py wordmark 452 --image system-02-six.png
+    scripts/ghost.py wordmark 452                       move the anchor, see where it lands
+    scripts/ghost.py wordmark 452 --says="planetc."     …and draw the words at that baseline
+    scripts/ghost.py wordmark 452 --says="planetc." --step=wordmark --weight=600
+    scripts/ghost.py left.line1 640 --image=onboarding-02-premise.png
 
-Writes `samples/ghost/index.html` (gitignored, deleted when answered — WORKPLAN §2) and prints
-the URL. The committed position comes from `design/layout.json`; the proposal is drawn beside it
-in a second colour, with the delta in points. Nothing is re-rendered: the board only marks where
-an anchor *would* land on the picture that already exists (D-43's rule — the grid is a locator).
+Two layers, one page (`samples/ghost/index.html`, gitignored, deleted when answered):
 
-y is the manifest's unit: points up from the origin at the top of the foot band. So y = 452 is
-840 − 452 = 388 pt down from the top edge. x is points across from the left edge.
+- **paper** (default when `--says` is given) — the screen's own colour with the words drawn at the
+  manifest's anchor, in an SVG `<text>` whose baseline sits exactly where `Placed` puts it, using
+  the type step from `design/tokens.json`. This is how a *layout* change is seen with **no CI run**.
+  It is a mock in the browser's font, not SF Pro: positions and baselines are exact, glyph widths
+  and line wrapping are not.
+- **render** (default otherwise) — the last PNG with both anchors marked, so the move is read
+  against the picture that exists.
+
+Either way the committed position comes from `design/layout.json` and the proposal is drawn beside
+it, with the delta in points. Nothing is re-rendered (D-43: the grid is a locator).
+
+y is the manifest's unit: points up from the origin at the top of the foot band, so y = 452 is
+840 − 452 = 388 pt down from the top. x is points across from the left edge.
 """
 
 import html
@@ -21,6 +30,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LAYOUT = ROOT / "design/layout.json"
+TOKENS = ROOT / "design/tokens.json"
 RENDERS = ROOT / "design-notes/renders"
 OUT = ROOT / "samples/ghost/index.html"
 
@@ -29,49 +39,134 @@ PAGE = """<!doctype html>
 <title>ghost · {element}</title>
 <style>
   body {{ margin:0; background:#0B0B10; color:#F2F2F5;
-         font:14px/1.6 -apple-system,system-ui,Segoe UI,sans-serif; padding:28px 34px 70px }}
-  h1 {{ font-size:16px; font-weight:600; margin:0 0 4px }}
-  p  {{ color:#9C9CA8; margin:0 0 18px; max-width:560px }}
-  b  {{ color:#F2F2F5 }}
+         font:14px/1.6 -apple-system,system-ui,Segoe UI,sans-serif; padding:26px 34px 70px }}
+  h1 {{ font-size:15px; font-weight:600; margin:0 0 2px }}
+  p.sub {{ color:#9C9CA8; margin:0 0 14px; max-width:600px }}
+  .bar {{ margin:0 0 16px; display:flex; gap:6px; align-items:center; color:#6E6E7A }}
+  .bar button {{ font:inherit; color:#9C9CA8; background:#17171F; border:1px solid #26262F;
+                border-radius:6px; padding:3px 10px; cursor:pointer }}
+  .bar button.on {{ color:#0B0B10; background:#DCEBFF; border-color:#DCEBFF }}
   .shot {{ position:relative; width:402px; height:874px; border-radius:11px; overflow:hidden;
-          box-shadow:0 6px 28px #000a; background:#111 }}
+          box-shadow:0 6px 28px #000a; background:{base} }}
   .shot img {{ width:402px; display:block }}
-  .rule {{ position:absolute; left:0; right:0; height:1px }}
-  .tick {{ position:absolute; width:1px; top:0; bottom:0 }}
-  .tag {{ position:absolute; font:10.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;
-         padding:1px 5px; border-radius:4px; white-space:nowrap }}
-  .was  {{ background:#6FB6FF; opacity:.85 }}
-  .will {{ background:#F5C26B; opacity:.95 }}
-  .grid {{ position:absolute; inset:0; pointer-events:none;
-          background-image:linear-gradient(to right,#6FB6FF26 1px,transparent 1px),
-                           linear-gradient(to bottom,#6FB6FF26 1px,transparent 1px);
+  .paper, .pngwrap {{ position:absolute; inset:0 }}
+  .paper {{ background:{base} }}
+  body[data-mode="paper"] .pngwrap {{ display:none }}
+  body[data-mode="render"] .paper {{ display:none }}
+
+  .grid {{ position:absolute; inset:0; pointer-events:none; opacity:0;
+          background-image:linear-gradient(to right,#6FB6FF33 1px,transparent 1px),
+                           linear-gradient(to bottom,#6FB6FF33 1px,transparent 1px);
           background-size:40px 40px }}
-  .readout {{ font:12px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace; color:#9C9CA8; margin-top:12px }}
+  body[data-grid="on"] .grid {{ opacity:1 }}
+  .origin {{ position:absolute; left:0; right:0; height:1px; background:#6FB6FF55 }}
+
+  /* the anchors: a small card you can hover, never a label across the picture */
+  .card {{ position:absolute; width:17px; height:17px; border-radius:5px; cursor:default;
+          display:flex; align-items:center; justify-content:center;
+          font:600 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace; color:#0B0B10;
+          box-shadow:0 1px 6px #0008 }}
+  .card.was  {{ background:#6FB6FF }}
+  .card.will {{ background:#F5C26B }}
+  .card .detail {{ display:none; position:absolute; left:22px; top:-4px; z-index:9;
+                  background:#15151C; border:1px solid #2B2B36; border-radius:7px;
+                  padding:7px 10px; white-space:nowrap; color:#DCEBFF;
+                  font:11.5px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;
+                  box-shadow:0 8px 26px #000b }}
+  .card .detail b {{ color:#F5C26B }}
+  .card:hover {{ outline:1px solid #fff6 }}
+  .card:hover .detail {{ display:block }}
+  .rule {{ position:absolute; left:0; right:0; height:1px; pointer-events:none }}
+  .rule.was {{ background:#6FB6FF66 }}
+  .rule.will {{ background:#F5C26B99 }}
+  .tick {{ position:absolute; width:1px; top:0; bottom:0; pointer-events:none }}
+  .tick.was {{ background:#6FB6FF33 }}
+  .tick.will {{ background:#F5C26B55 }}
+
+  .readout {{ font:12px/1.8 ui-monospace,SFMono-Regular,Menlo,monospace; color:#9C9CA8;
+             margin-top:14px }}
   .readout b {{ color:#F5C26B }}
+  .note {{ color:#6E6E7A; font-size:12px; margin-top:10px; max-width:600px }}
 </style>
+
 <h1>ghost · <b>{element}</b></h1>
-<p>{note} — over <b>{image}</b>. Blue is where the manifest puts it today; amber is the proposal.
-Nothing has been re-rendered: this is the last picture with two anchors marked.</p>
+<p class="sub">{note}{says_note}</p>
+
+<div class="bar">
+  <button data-mode="paper">paper</button><button data-mode="render">render</button>
+  <span style="margin-left:10px">grid</span><button id="gridBtn">G</button>
+  <span style="margin-left:10px">over {stamp} · {image}</span>
+</div>
+
 <div class="shot">
-  <img src="../../design-notes/renders/{stamp}/{image}" alt="{image}">
+  <div class="paper">
+    {svg}
+  </div>
+  <div class="pngwrap">
+    <img src="../../design-notes/renders/{stamp}/{image}" alt="{image}">
+  </div>
   <div class="grid"></div>
+  <div class="origin" style="top:{origin_px}px"></div>
+
   <div class="rule was"  style="top:{was_top}px"></div>
   <div class="rule will" style="top:{will_top}px"></div>
   <div class="tick was"  style="left:{was_x}px"></div>
   <div class="tick will" style="left:{will_x}px"></div>
-  <span class="tag was"  style="top:{was_tag}px;left:6px">was · y {was_y} · x {was_x} · {was_down} down</span>
-  <span class="tag will" style="top:{will_tag}px;left:6px">now · y {will_y} · x {will_x} · {will_down} down</span>
+
+  <div class="card was"  style="top:{was_top}px; left:{was_card}px">w
+    <span class="detail">w · committed<br>y {was_y} · x {was_x_label} · {was_down} pt down</span>
+  </div>
+  <div class="card will" style="top:{will_top}px; left:{will_card}px">n
+    <span class="detail">n · proposed<br>y <b>{will_y}</b> · x <b>{will_x_label}</b> · {will_down} pt down</span>
+  </div>
 </div>
+
 <div class="readout">
-  y <b>{delta}</b> pt &nbsp;·&nbsp; horizontal <b>{delta_x}</b> pt<br>
-  commit in <code>design/layout.json</code>, then <code>scripts/gen-layout.py</code>
+  y <b>{delta}</b> pt &nbsp;·&nbsp; x <b>{delta_x}</b> pt
 </div>
+<p class="note">Edit <code>design/layout.json</code>, then <code>scripts/gen-layout.py</code>.
+`paper` is drawn in the browser's font: baselines and anchors are exact, glyph widths are not.</p>
+
+<script>
+  const body = document.body;
+  const params = new URLSearchParams(location.search);
+  const setMode = m => {{
+    body.dataset.mode = m;
+    document.querySelectorAll('.bar button[data-mode]').forEach(b =>
+      b.classList.toggle('on', b.dataset.mode === m));
+  }};
+  setMode(params.get('mode') || '{mode}');
+  const toggleGrid = () => {{
+    body.dataset.grid = body.dataset.grid === 'on' ? 'off' : 'on';
+    document.getElementById('gridBtn').classList.toggle('on', body.dataset.grid === 'on');
+  }};
+  document.querySelectorAll('.bar button[data-mode]').forEach(b =>
+    b.addEventListener('click', () => setMode(b.dataset.mode)));
+  document.getElementById('gridBtn').addEventListener('click', toggleGrid);
+  addEventListener('keydown', e => {{
+    if (e.key === 'p' || e.key === 'P') setMode('paper');
+    if (e.key === 'r' || e.key === 'R') setMode('render');
+    if (e.key === 'g' || e.key === 'G') toggleGrid();
+  }});
+</script>
 """
+
+
+def token_path(node, path):
+    for part in path.split("."):
+        node = node.get(part, {})
+    return node.get("$value")
+
+
+def pt(value):
+    return value["value"] if isinstance(value, dict) else value
 
 
 def main(argv):
     args = [a for a in argv[1:] if not a.startswith("--")]
-    image_arg = next((a.split("=", 1)[1] for a in argv[1:] if a.startswith("--image=")), None)
+    opts = dict(
+        a.split("=", 1) for a in argv[1:] if a.startswith("--") and "=" in a
+    )
     if len(args) < 2:
         print(__doc__)
         return 2
@@ -79,6 +174,7 @@ def main(argv):
     x = float(args[2]) if len(args) > 2 else None
 
     layout = json.loads(LAYOUT.read_text())
+    tokens = json.loads(TOKENS.read_text())
     rows = layout["elements"]
     if element not in rows:
         print(f"no element `{element}` — one of: {', '.join(rows)}")
@@ -88,32 +184,60 @@ def main(argv):
     (xa, xv), = [(k, v) for k, v in row["x"].items()]
 
     stamp = sorted(p.name for p in RENDERS.iterdir() if p.is_dir())[-1]
-    image = image_arg or sorted(p.name for p in (RENDERS / stamp).glob("*.png"))[0]
+    image = opts.get("--image") or sorted(p.name for p in (RENDERS / stamp).glob("*.png"))[0]
 
     origin = layout["canvas"]["height"] - layout["canvas"]["foot"]
-    top = lambda value: origin - value          # points above the origin → pt down from the top
-    was_x = xv if x is None else xv
+    down = lambda value: origin - value          # points above the origin → pt down from the top
     will_x = xv if x is None else x
-    delta = y - yv
-    sign = lambda v: f"{v:+g}" if v else "0"
+    says = opts.get("--says")
+    step = opts.get("--step", "wordmark")
+    weight = int(opts.get("--weight", 600))
+    size = float(opts.get("--size") or pt(token_path(tokens, f"type.size.{step}.size")) or 28)
+    tracking = pt(token_path(tokens, f"type.size.{step}.tracking")) or 0
+    base = token_path(tokens, "color.base") or "#0B0B10"
+    ink = token_path(tokens, "color.text") or "#F2F2F5"
+
+    # The paper layer: an SVG text at the anchor the manifest names, so the baseline is exact.
+    svg = ""
+    if says:
+        anchor = {"left": "start", "centre": "middle", "right": "end"}[xa]
+        tx = {"left": 0, "centre": xv, "right": xv}[xa]
+        ty = {"baseline": down(y), "top": down(y) + size * 0.75,
+              "centre": down(y) + size * 0.35, "bottom": down(y) - size * 0.25}[ya]
+        svg = (
+            f'<svg width="402" height="874" viewBox="0 0 402 874" '
+            f'style="position:absolute;inset:0">'
+            f'<text x="{tx:g}" y="{ty:g}" text-anchor="{anchor}" fill="{ink}" '
+            f'font-family="-apple-system, system-ui, Segoe UI, sans-serif" '
+            f'font-size="{size:g}" font-weight="{weight}" '
+            f'letter-spacing="{tracking:g}">{html.escape(says)}</text></svg>'
+        )
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(
         PAGE.format(
             element=html.escape(element),
             note=html.escape(row.get("note", "")),
-            image=html.escape(image),
+            says_note="" if says else " — pass <code>--says=\"…\"</code> to draw the words too",
             stamp=html.escape(stamp),
-            was_top=top(yv), will_top=top(y),
-            was_x=was_x, will_x=will_x,
-            was_tag=max(0, top(yv) - 18), will_tag=max(0, top(y) - 18),
-            was_y=f"{yv:g}", will_y=f"{y:g}", was_x_label=f"{xv:g}",
-            will_down=f"{top(y):g}", was_down=f"{top(yv):g}",
-            delta=sign(delta), delta_x=sign(will_x - was_x),
+            image=html.escape(image),
+            base=base,
+            svg=svg,
+            mode="paper" if says else "render",
+            origin_px=down(0),
+            was_top=down(yv), will_top=down(y),
+            was_x=xv if xa != "right" else xv, will_x=will_x if xa != "right" else will_x,
+            was_card=(xv if xa != "left" else xv) - 8 if xa != "left" else xv,
+            will_card=(will_x if xa != "left" else will_x) - 8 if xa != "left" else will_x,
+            was_y=f"{yv:g}", will_y=f"{y:g}",
+            was_x_label=f"{xv:g}", will_x_label=f"{will_x:g}",
+            was_down=f"{down(yv):g}", will_down=f"{down(y):g}",
+            delta=f"{(y - yv):+g}" if y != yv else "0",
+            delta_x=f"{(will_x - xv):+g}" if will_x != xv else "0",
         )
     )
-    print(f"ghost: {element}  y {yv:g} → {y:g}  ({sign(delta)} pt), x {was_x:g} → {will_x:g}")
-    print("open http://localhost:8766/samples/ghost/  (serve the repo root:)")
+    print(f"ghost: {element}  y {yv:g} → {y:g}  ({(y - yv):+g} pt), x {xv:g} → {will_x:g}")
+    print("open http://localhost:8766/samples/ghost/   (serve the repo root:)")
     print("  cd /home/jasper/projects/planetc && python3 -m http.server 8766 &")
     return 0
 
