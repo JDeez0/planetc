@@ -136,6 +136,8 @@ may be built on them.
 120. 2026-11-28 — The dub is a wide lozenge: 200 × 120 pt
 121. 2026-11-29 — S2's statements hang left, on the one margin
 122. 2026-11-29 — Pass 3 is judged: both crowdings stand
+123. 2026-11-29 — No third-party graphics runtime: the drawing stays native
+124. 2026-11-29 — The ledger is not compressed: thoroughness over throughput
 
 ## Current truth (read first)
 
@@ -2920,5 +2922,63 @@ render).
 **Consequences.** Pass 3 needs no fourth pass for these two cells. Three of the six items on
 `PROGRESS.md`'s pass-3 table are closed; items 3, 5 and 6 remain the assistant's, at S3/S4/S14.
 D-41's three-pass cap stays consumed and honoured.
+
+**Status:** decided by founder (29 Nov).
+
+## 2026-11-29 — No third-party graphics runtime: the drawing stays native
+
+**Decision.** Planetc ships **no third-party graphics or animation runtime**. The star field, the
+orbits, the spheres, the arc and every onboarding beat are drawn in SwiftUI `Canvas`, `Path`,
+`Shape` and gradients, plus SwiftUI shader effects if a still ever needs one. `research/RENDER-PATH.md`
+is the record of why.
+
+**Why.** The survey found no task this app has that a library performs. There is no rigged
+character, no After Effects composition, no texture atlas and no artist in the loop — the whole
+graphical surface is Swift that already exists and already renders. Against zero dependency cost,
+Rive is +1.88 MiB download / +4.76 MiB installed (measured on a device-thinned app after its 6.27.0
+release, 15 Sep 2026) and Lottie ships an ~8 MB XCFramework. More decisively, Tier A decides it:
+`ImageRenderer` rasterises only "views that SwiftUI rasterizes directly", so Core Animation-composited
+players snapshot as placeholders — Lottie survives only on its main-thread engine with 4.6.1's
+`staticRendering` mode, and **Rive has no documented offscreen render path at all**, which means a
+Rive screen could not be judged within D-41's three passes. A stack that cannot be reviewed is not a
+light and versatile library; it is a blind spot.
+
+**Alternatives.** Rive, on its Linux CLI (a text project, built offline and signed out) — the only
+genuinely attractive option, and the one to revisit if hand-authored motion ever becomes a task with
+no Swift answer. Spine, whose editor also runs on Linux and whose `renderToImage` is deterministic,
+but whose licence is $69/$379 per named person with a $500K revenue cliff.
+
+**Consequences.** No runtime can be deferred behind On-Demand Resources, which are deprecated as of
+iOS 27 (uploads rejected from early 2027), so this also keeps the binary free of a large framework
+that must ship eagerly. D-40's handoff is unaffected — the reference screen remains the spec, in
+Swift. This decision is re-openable only by a new entry naming the task a library removes.
+
+**Status:** decided by founder (29 Nov).
+
+---
+
+## 2026-11-29 — The ledger is not compressed: thoroughness over throughput
+
+**Decision.** The plan runs **as written**: `WORKPLAN.md`'s seventeen sessions S0–S16 across five
+zoom levels (L1 surface · L2 region · L3 element · L4 micro-part · L5 state and behaviour), the
+83-row `INVENTORY.md` and the 172-row `USER-FACING.md`. The four list surfaces — Calendar, Plans,
+Shop, Profile — are **not** replaced by "render it once and specify what the render missed".
+D-104 and D-105 stand unamended.
+
+**Why.** The founder, 29 Nov: *"we need to prioritize thoroughness and perfectionism"*. The proposal
+to compress came from the assistant, on the observation that the ledger is sized for an asset-heavy
+app while this one has no assets. The founder's answer accepts the observation and rejects the
+conclusion: the row count is the price of not finding a hole later, and a render answers only what
+the render happens to show. Nothing in the ledger is dropped for being expensive.
+
+**Alternatives.** Compress the four list surfaces to one render each and specify only unanswered
+cells (rejected). Do N-01 first and decide the ledger afterwards (rejected: the question was
+answered rather than deferred).
+
+**Consequences.** S1's exit is reached through the full compile — every transition with what it
+carries, what persists and what is recomputed, one content list per surface, and the states the
+telling never reached asked back in the founder's terms. Motion stays parked (D-47): animated things
+are not judged as fixed-time frames this phase, so the survey's method gain is not taken up now.
+This entry exists so the compression is not re-proposed in a later session.
 
 **Status:** decided by founder (29 Nov).
