@@ -20,6 +20,7 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `color.dim.saturation` | `0.46` | P | S1 |
 | `color.dim.brightness` | `0.72` | P | S1 |
 | `color.accent` | `#BFD9FF` | P | S1→S5 |
+| `color.accentMuted` | `#92A6C2` | P | S1 |
 | `type.family` | `SF Pro` | P | S1 |
 | `type.weight.regular` | `400` | P | S1 |
 | `type.weight.medium` | `500` | P | S1 |
@@ -58,9 +59,9 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `chrome.pillPadX` | `26 pt` | P | S1 |
 | `chrome.pillPadY` | `14 pt` | P | S1 |
 | `chrome.pillRadius` | `14 pt` | P | S1 |
-| `chrome.button.height` | `50 pt` | P | S1 |
+| `chrome.button.height` | `44 pt` | P | S1 |
 | `chrome.button.padX` | `14 pt` | P | S1 |
-| `chrome.button.stroke` | `1.5 pt` | P | S1 |
+| `chrome.button.stroke` | `1 pt` | P | S1 |
 | `avatar.diameter` | `56 pt` | P | S1→S12 |
 | `grid.cell` | `40 pt` | P | S1 |
 | `dub.width` | `200 pt` | P | S1 |

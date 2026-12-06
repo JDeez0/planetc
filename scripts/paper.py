@@ -125,7 +125,7 @@ PAGE = """<!doctype html>
   body[data-base="on"] .hair {{ display:block }}
   /* the continue button, drawn at life size: a capsule the height the token says, outline only */
   .cap {{ position:absolute; display:flex; align-items:center; gap:8px; border-radius:999px;
-         border:1.5px solid {accent}; color:{accent};
+         border:{stroke}px solid {tint}; color:{tint};
          font-family:-apple-system, system-ui, Segoe UI, sans-serif; font-weight:400;
          white-space:nowrap }}
   .cap span {{ opacity:.85 }}
@@ -275,6 +275,8 @@ def main(argv):
     muted = token(tokens, "color.text.muted", "#9C9CA8")
     faint = token(tokens, "color.text.faint", "#5F5F6C")
     accent = token(tokens, "color.accent", "#BFD9FF")
+    tint = token(tokens, "color.accentMuted", "#92A6C2")      # the continue capsule (D-136)
+    stroke = token(tokens, "chrome.button.stroke", 1)
     planet = token(tokens, "color.planet.1", "#5B8DEF")
     dub_w = token(tokens, "dub.width", 200)
     dub_h = token(tokens, "dub.height", 120)
@@ -454,6 +456,8 @@ def main(argv):
     OUT.write_text(
         PAGE.format(
             accent=accent,
+            tint=tint,
+            stroke=stroke,
             base=base,
             panels="\n".join(panels),
             unstaged=unstaged,

@@ -316,9 +316,9 @@ struct OnboardingScreen: View {
             )
     }
 
-    /// The `continue` button: a capsule 50 pt tall and fully rounded, **outline only** — no fill
-    /// (founder, 6 Dec) — the label at the statement size in regular weight, with the arrow the same
-    /// size as the word. Its right edge sits on the x = 9 line (360 pt), so the
+    /// The `continue` button: a capsule 44 pt tall and fully rounded, **outline only** — no fill,
+    /// a 1 pt stroke, both it and the label in the muted accent (founder, 6 Dec) — the label at the
+    /// statement size in regular weight, with the arrow the same size as the word. Its right edge sits on the x = 9 line (360 pt), so the
     /// element's anchor is `right: 360`, not the old cell 9.5.
     private var continueAffordance: some View {
         HStack(spacing: 8) {
@@ -326,16 +326,16 @@ struct OnboardingScreen: View {
                 .typeStyle(
                     Tokens.TypeScale.statement,
                     weight: Tokens.TypeScale.Weight.regular,
-                    color: Tokens.Palette.accent
+                    color: Tokens.Palette.accentMuted
                 )
             Image(systemName: "arrow.right")
                 .font(.system(size: Tokens.TypeScale.statement.size, weight: .regular))
-                .foregroundStyle(Tokens.Palette.accent)
+                .foregroundStyle(Tokens.Palette.accentMuted)
         }
         .padding(.horizontal, Tokens.Chrome.button.padX)
         .frame(height: Tokens.Chrome.button.height)
         .background(
-            Capsule().strokeBorder(Tokens.Palette.accent, lineWidth: Tokens.Chrome.button.stroke)
+            Capsule().strokeBorder(Tokens.Palette.accentMuted, lineWidth: Tokens.Chrome.button.stroke)
         )
     }
 

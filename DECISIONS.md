@@ -155,6 +155,7 @@ may be built on them.
 133. 2026-12-06 — `continue` is a capsule on the x = 9 line
 134. 2026-12-06 — The lattice is anchored at the page's bottom edge; the composition moved with it
 135. 2026-12-06 — S2's third line and its colourways rise another 20 pt
+136. 2026-12-06 — The `continue` capsule: 44 pt, a 1 pt outline, a muted tint
 
 ## Current truth (read first)
 
@@ -3328,3 +3329,26 @@ half-cell positions — a half cell is a 4 pt line — so they read on the 20 pt
 40 pt one.
 
 **Status:** decided by founder (6 Dec).
+
+## 2026-12-06 — The `continue` capsule: 44 pt, a 1 pt outline, a muted tint
+
+**Decision.** The `continue` capsule is **44 pt tall** with a **1 pt** outline, and both its outline
+and its label are drawn in **`color.accentMuted`** (`#92A6C2`) — the accent hue dimmed toward the
+base — instead of the full accent. It supersedes D-133's 50 pt and 1.5 pt, and its filled form
+already gone.
+
+**Why.** The founder, 6 Dec: *"make the outline of the continue capsule a bit thinner and only 44
+points high. the continue text color and capusle color should be a bit more muted than they are
+right now."* At 50 pt with a 1.5 pt line and the full baby blue, the button read louder than the
+copy above it, which is the thing the screen is about.
+
+**Alternatives.** Outline and label in `color.text.muted` (rejected: it loses the hue, and the accent
+is what marks a control). Accent at reduced opacity (rejected: an opacity is a value that has no
+home; a named colour can be judged, diffed and replaced in one place).
+
+**Consequences.** A new colour token, `color.accentMuted`, is at `P` with everything else: it was
+picked by dimming `#BFD9FF` a quarter of the way toward the base, and it is the value to move if it
+lands too grey or too blue on the render. The sheet draws the capsule from the same three tokens, so
+the button in the board and the button in the app cannot drift.
+
+**Status:** decided by founder (6 Dec); assistant picked the tint.
