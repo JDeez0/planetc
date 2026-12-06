@@ -55,12 +55,13 @@ struct OnboardingScreen: View {
 
         case .dubFirst, .dubSecond, .dubThrown, .plans:
             // "Very faint stars fade into the background" (S3). The sun is the user's own icon
-            // (D-119) and sits on row 12 in S3 and S4, not in the upper third it takes when
-            // the orbits are around it.
+            // (D-119). S3 and S3b hold it a step higher (`s3.sun`) than the screens that follow,
+            // which keep `sun.alone`; neither is in the upper third it takes once the orbits
+            // are around it.
             StarField(size: canvas).opacity(0.55)
             Avatar(colour: chosen, diameter: Tokens.Chrome.avatarDiameter * 1.35)
                 .position(
-                    Layout.sun_alone.point(
+                    (beat == .dubFirst || beat == .dubSecond ? Layout.s3_sun : Layout.sun_alone).point(
                         size: CGSize(
                             width: Tokens.Chrome.avatarDiameter * 1.35,
                             height: Tokens.Chrome.avatarDiameter * 1.35
@@ -162,12 +163,13 @@ struct OnboardingScreen: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
 
         case .star:
-            // S2: the same three lines as S1, so the same three elements; the swatches below them
-            // on `left.swatches`. Placed, not stacked, so nothing above moves.
+            // S2: the first two lines are S1's, on the same rows; the third is S2's own
+            // (`s2.line3`, 20 pt above S1's third line) and the swatches follow it on
+            // `left.swatches`. Placed, not stacked, so nothing above moves.
             ZStack(alignment: .topLeading) {
                 OnGrid(text: Copy.c006, element: Layout.left_line1, canvasWidth: canvas.width)
                 OnGrid(text: Copy.c007, element: Layout.left_line2, canvasWidth: canvas.width)
-                OnGrid(text: Copy.c008, element: Layout.left_line3, canvasWidth: canvas.width)
+                OnGrid(text: Copy.c008, element: Layout.s2_line3, canvasWidth: canvas.width)
                 colourways
                     .offset(
                         x: Layout.left_swatches.box(width: canvas.width).x,
@@ -182,11 +184,12 @@ struct OnboardingScreen: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
 
         case .dubFirst, .dubSecond:
-            // Above the sun: `right.line1`, and — when the beat adds it — `right.line2` below it,
-            // so the second line appears *under* the first rather than pushing it down.
+            // Above the sun: `s3.line1` centred on the screen's middle, and — when the beat adds
+            // it — `right.line2` below it, so the second line appears *under* the first rather
+            // than pushing it down.
             ZStack(alignment: .topLeading) {
                 Placed(
-                    element: Layout.right_line1,
+                    element: Layout.s3_line1,
                     baseline: Tokens.TypeScale.statement.firstBaseline,
                     canvasWidth: canvas.width
                 ) { alignment in
@@ -210,11 +213,14 @@ struct OnboardingScreen: View {
                 }
 
                 // The dub itself: horizontal middle, low on the bottom, still below the sun it is
-                // aimed at. It rises by 0.14 of the height when the second line arrives.
-                Diamond()
-                    .offset(y: beat == .dubSecond ? -canvas.height * 0.14 : 0)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
-                    .padding(.bottom, Tokens.Chrome.topAir)
+                // aimed at. S3 does not show it — it arrives with the second swipe (6 Dec) — and
+                // on S3b it sits 0.14 of the height higher than it will rest.
+                if beat == .dubSecond {
+                    Diamond()
+                        .offset(y: -canvas.height * 0.14)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+                        .padding(.bottom, Tokens.Chrome.topAir)
+                }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
 

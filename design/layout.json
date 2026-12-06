@@ -52,10 +52,10 @@
         "left": 24
       },
       "y": {
-        "top": 280
+        "top": 300
       },
       "screen": "S2",
-      "note": "the five colourways, below the third phrase; 560 pt down"
+      "note": "the five colourways, below S2's third phrase; 540 pt down"
     },
     "right.line1": {
       "x": {
@@ -126,6 +126,36 @@
       },
       "screen": "S3c",
       "note": "`continue` after the throw — right edge at cell 9.5; 640 pt down, where S1 and S2 used to sit"
+    },
+    "s2.line3": {
+      "x": {
+        "left": 24
+      },
+      "y": {
+        "baseline": 340
+      },
+      "screen": "S2",
+      "note": "`What's your color?` — S2 only, 20 pt above S1's third line; 500 pt down"
+    },
+    "s3.line1": {
+      "x": {
+        "centre": 201
+      },
+      "y": {
+        "baseline": 640
+      },
+      "screen": "S3, S3b",
+      "note": "the phrase above the sun, centred on the screen's middle; 200 pt down"
+    },
+    "s3.sun": {
+      "x": {
+        "centre": 201
+      },
+      "y": {
+        "centre": 460
+      },
+      "screen": "S3, S3b",
+      "note": "the user's icon on S3, 20 pt higher than where S3c and S4 keep it; 380 pt down"
     }
   }
 }

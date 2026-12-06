@@ -12,7 +12,7 @@ y = 840. `pt down` below is the same line read from the top: `840 − y`.
 | `left.line1` | S1, S2 | left 24 | baseline **600** | 240 | the first left-justified phrase; 240 pt down |
 | `left.line2` | S1, S2 | left 24 | baseline **480** | 360 | the second left-justified phrase; 360 pt down |
 | `left.line3` | S1, S2 | left 24 | baseline **320** | 520 | the third left-justified phrase; 520 pt down |
-| `left.swatches` | S2 | left 24 | top **280** | 560 | the five colourways, below the third phrase; 560 pt down |
+| `left.swatches` | S2 | left 24 | top **300** | 540 | the five colourways, below S2's third phrase; 540 pt down |
 | `right.line1` | S3, S3b, S4 | right 380 | baseline **640** | 200 | the phrase above the sun, right edge at cell 9.5; 200 pt down |
 | `right.line2` | S3b | right 380 | baseline **520** | 320 | the second line, when it arrives; 320 pt down |
 | `continueButton` | S1, S2, S3 | right 380 | baseline **160** | 680 | `continue` on S1 and S2 — right edge at cell 9.5; 680 pt down |
@@ -20,5 +20,8 @@ y = 840. `pt down` below is the same line read from the top: `840 − y`.
 | `plan.pill` | S4 | right 380 | top **520** | 320 | the `new plan` pill's top edge, 320 pt down; its label sits on the body baseline inside it |
 | `plan.sheet` | S5, S5b | left 0 | top **792** | 48 | the sheet's frame: its top edge 48 pt down and its horizon arc across the full width; the seven fields hang from a stack inside, and its height is still a fraction |
 | `continueButton.thrown` | S3c | right 380 | baseline **200** | 640 | `continue` after the throw — right edge at cell 9.5; 640 pt down, where S1 and S2 used to sit |
+| `s2.line3` | S2 | left 24 | baseline **340** | 500 | `What's your color?` — S2 only, 20 pt above S1's third line; 500 pt down |
+| `s3.line1` | S3, S3b | centre 201 | baseline **640** | 200 | the phrase above the sun, centred on the screen's middle; 200 pt down |
+| `s3.sun` | S3, S3b | centre 201 | centre **460** | 380 | the user's icon on S3, 20 pt higher than where S3c and S4 keep it; 380 pt down |
 
 An element with no call site is dead; `scripts/check.sh` fails on one.

@@ -32,8 +32,8 @@ enum Layout {
     static let left_line2 = Element(x: .left(24), y: .baseline(480), note: "the second left-justified phrase; 360 pt down")
     /// S1, S2 — the third left-justified phrase; 520 pt down
     static let left_line3 = Element(x: .left(24), y: .baseline(320), note: "the third left-justified phrase; 520 pt down")
-    /// S2 — the five colourways, below the third phrase; 560 pt down
-    static let left_swatches = Element(x: .left(24), y: .top(280), note: "the five colourways, below the third phrase; 560 pt down")
+    /// S2 — the five colourways, below S2's third phrase; 540 pt down
+    static let left_swatches = Element(x: .left(24), y: .top(300), note: "the five colourways, below S2's third phrase; 540 pt down")
     /// S3, S3b, S4 — the phrase above the sun, right edge at cell 9.5; 200 pt down
     static let right_line1 = Element(x: .right(380), y: .baseline(640), note: "the phrase above the sun, right edge at cell 9.5; 200 pt down")
     /// S3b — the second line, when it arrives; 320 pt down
@@ -48,4 +48,10 @@ enum Layout {
     static let plan_sheet = Element(x: .left(0), y: .top(792), note: "the sheet's frame: its top edge 48 pt down and its horizon arc across the full width; the seven fields hang from a stack inside, and its height is still a fraction")
     /// S3c — `continue` after the throw — right edge at cell 9.5; 640 pt down, where S1 and S2 used to sit
     static let continueButton_thrown = Element(x: .right(380), y: .baseline(200), note: "`continue` after the throw — right edge at cell 9.5; 640 pt down, where S1 and S2 used to sit")
+    /// S2 — `What's your color?` — S2 only, 20 pt above S1's third line; 500 pt down
+    static let s2_line3 = Element(x: .left(24), y: .baseline(340), note: "`What's your color?` — S2 only, 20 pt above S1's third line; 500 pt down")
+    /// S3, S3b — the phrase above the sun, centred on the screen's middle; 200 pt down
+    static let s3_line1 = Element(x: .centre(201), y: .baseline(640), note: "the phrase above the sun, centred on the screen's middle; 200 pt down")
+    /// S3, S3b — the user's icon on S3, 20 pt higher than where S3c and S4 keep it; 380 pt down
+    static let s3_sun = Element(x: .centre(201), y: .centre(460), note: "the user's icon on S3, 20 pt higher than where S3c and S4 keep it; 380 pt down")
 }

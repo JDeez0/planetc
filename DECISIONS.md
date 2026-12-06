@@ -150,6 +150,7 @@ may be built on them.
 128. 2026-12-06 — The words have one home: COPY.md, generated into the app
 129. 2026-12-06 — The plan sheet's frame is a manifest element
 130. 2026-12-06 — S1 and S2 drop one cell
+131. 2026-12-06 — S2's third line and S3's arrangement are their own
 
 ## Current truth (read first)
 
@@ -3174,3 +3175,41 @@ corrected with no render. The pass-3 PNGs still show the old place, so **the nex
 carry S1 and S2** or the screenshots and the manifest will disagree. S0's wordmark did not move.
 
 **Status:** decided by founder (6 Dec); assistant carried the manifest change and split the row.
+
+## 2026-12-06 — S2's third line and S3's arrangement are their own
+
+**Decision.** Four changes, all judged on the paper sheet and none of them rendered yet:
+
+1. On **S2**, `What's your color?` rises **20 pt** and the five colourways rise **20 pt** with it.
+   Every other line on the screen stays.
+2. On **S3**, the phrase `To take a dub, swipe up twice` is **horizontally centred** on the screen's
+   middle instead of right-justified to cell 9.5.
+3. On **S3**, the sun rises **20 pt**.
+4. **S3 shows no dub.** The white `W` lozenge is gone from that beat and appears on S3b.
+
+**Why.** The founder, 6 Dec, judging the sheet: *"lets move the 'whats your color' and the five
+circles on s2 up 20 points… keep other text elements on that page the same"*, *"lets also
+horizontally center the 'to take a dub, swipe up twice' element on S3 and move the circle/sun on s3
+up 20pts"*, *"lets also remove the white element with the 'w' in it on s3"*.
+
+**The three rows this needed.** Every one of these elements was shared, so moving it would have
+silently changed a screen the founder was not talking about:
+
+| New row | Was part of | Why it had to be separate |
+|---|---|---|
+| `s2.line3` (340) | `left.line3` (320) | S1 keeps its third line where it was |
+| `s3.line1` (centre 201) | `right.line1` (right 380) | S4's sentence stays right-justified |
+| `s3.sun` (460) | `sun.alone` (440) | S3c and S4 keep the sun where they had it |
+
+**Alternatives.** Move the shared rows and let the other screens follow (rejected: three screens
+would have changed without being asked). Centre every S3 line (rejected: only the first was named).
+
+**Consequences.** S3 and S3b move together, because they are one screen with a second line arriving
+— so S3b's sun is also 20 pt higher, and its first line is also centred. Two asymmetries survive on
+purpose, both flagged rather than fixed: **S3b's second line is still right-justified**, under a
+centred first line, and **S3b still shows the dub**, which is the point of that beat — but with no
+dub on S3 the "risen by 0.14 of the height" is no longer visible as a change from anything. Both are
+one word away from being resolved. The 20 pt steps land on the 4 pt lines and not on the 40 pt
+cells, so the 20 pt grid is the one to read them on.
+
+**Status:** decided by founder (6 Dec); assistant carried the rows and the split.

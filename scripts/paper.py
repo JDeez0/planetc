@@ -45,19 +45,18 @@ BEATS = [
     ("S2", "star", [
         ("copy", "left.line1", "C-006"),
         ("copy", "left.line2", "C-007"),
-        ("copy", "left.line3", "C-008"),
+        ("copy", "s2.line3", "C-008"),
         ("swatches", "left.swatches"),
         ("copy", "continueButton", "C-005"),
     ]),
     ("S3", "dubFirst", [
-        ("copy", "right.line1", "C-009"),
-        ("sun", "sun.alone"),
-        ("dub", None),
+        ("copy", "s3.line1", "C-009"),
+        ("sun", "s3.sun"),
     ]),
     ("S3b", "dubSecond", [
-        ("copy", "right.line1", "C-009"),
+        ("copy", "s3.line1", "C-009"),
         ("copy", "right.line2", "C-010"),
-        ("sun", "sun.alone"),
+        ("sun", "s3.sun"),
         ("dub", None),
     ]),
     ("S3c", "dubThrown", [
