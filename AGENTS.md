@@ -169,6 +169,8 @@ python3 scripts/gen-tokens.py         # tokens.json → Tokens.generated.swift +
 python3 scripts/gen-tokens.py --check # the table, the JSON and the Swift agree
 scripts/gen-layout.py                 # layout.json → Layout.generated.swift + layout.md
 scripts/gen-layout.py --check         # the manifest, the Swift and the sheet agree
+scripts/gen-copy.py                   # COPY.md → Copy.generated.swift (the words' one home)
+scripts/gen-copy.py --check           # the register and the Swift agree
 
 # moving an element: no render needed to see where it would land
 scripts/paper.py                       # every beat, 1:1, from COPY.md + layout.json + tokens

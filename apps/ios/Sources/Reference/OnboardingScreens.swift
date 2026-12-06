@@ -133,7 +133,7 @@ struct OnboardingScreen: View {
             // `design/layout.json` calls `wordmark` (D-126).
             ZStack(alignment: .topLeading) {
                 OnGrid(
-                    text: "planetc.",
+                    text: Copy.c001,
                     step: Tokens.TypeScale.wordmark,
                     weight: Tokens.TypeScale.Weight.semibold,
                     element: Layout.wordmark,
@@ -146,13 +146,13 @@ struct OnboardingScreen: View {
             // S1: three phrases on `left.line1…3`, `continue` on `continue` — all named in
             // `design/layout.json`, none of them numbered here.
             ZStack(alignment: .topLeading) {
-                OnGrid(text: "Once upon a timeline...", element: Layout.left_line1, canvasWidth: canvas.width)
+                OnGrid(text: Copy.c002, element: Layout.left_line1, canvasWidth: canvas.width)
                 OnGrid(
-                    text: "we all spent 30 years of our lives looking at our phones",
+                    text: Copy.c003,
                     element: Layout.left_line2,
                     canvasWidth: canvas.width
                 )
-                OnGrid(text: "Let's use that time to take dubs", element: Layout.left_line3, canvasWidth: canvas.width)
+                OnGrid(text: Copy.c004, element: Layout.left_line3, canvasWidth: canvas.width)
                 Placed(
                     element: Layout.continueButton,
                     baseline: Tokens.TypeScale.body.firstBaseline,
@@ -165,9 +165,9 @@ struct OnboardingScreen: View {
             // S2: the same three lines as S1, so the same three elements; the swatches below them
             // on `left.swatches`. Placed, not stacked, so nothing above moves.
             ZStack(alignment: .topLeading) {
-                OnGrid(text: "Here at planetc, we have a system.", element: Layout.left_line1, canvasWidth: canvas.width)
-                OnGrid(text: "And you're the star.", element: Layout.left_line2, canvasWidth: canvas.width)
-                OnGrid(text: "What's your color?", element: Layout.left_line3, canvasWidth: canvas.width)
+                OnGrid(text: Copy.c006, element: Layout.left_line1, canvasWidth: canvas.width)
+                OnGrid(text: Copy.c007, element: Layout.left_line2, canvasWidth: canvas.width)
+                OnGrid(text: Copy.c008, element: Layout.left_line3, canvasWidth: canvas.width)
                 colourways
                     .offset(
                         x: Layout.left_swatches.box(width: canvas.width).x,
@@ -190,7 +190,7 @@ struct OnboardingScreen: View {
                     baseline: Tokens.TypeScale.statement.firstBaseline,
                     canvasWidth: canvas.width
                 ) { alignment in
-                    Text("To take a dub, swipe up twice")
+                    Text(Copy.c009)
                         .typeStyle(Tokens.TypeScale.statement)
                         .multilineTextAlignment(alignment)
                         .fixedSize(horizontal: false, vertical: true)
@@ -202,7 +202,7 @@ struct OnboardingScreen: View {
                         baseline: Tokens.TypeScale.statement.firstBaseline,
                         canvasWidth: canvas.width
                     ) { alignment in
-                        Text("You deserve it. j using this app counts")
+                        Text(Copy.c010)
                             .typeStyle(Tokens.TypeScale.statement, color: Tokens.Palette.textMuted)
                             .multilineTextAlignment(alignment)
                             .fixedSize(horizontal: false, vertical: true)
@@ -238,7 +238,7 @@ struct OnboardingScreen: View {
                     baseline: Tokens.TypeScale.statement.firstBaseline,
                     canvasWidth: canvas.width
                 ) { alignment in
-                    Text("To focus those dubs, make plans.")
+                    Text(Copy.c011)
                         .typeStyle(Tokens.TypeScale.statement)
                         .multilineTextAlignment(alignment)
                         .fixedSize(horizontal: false, vertical: true)
@@ -255,12 +255,12 @@ struct OnboardingScreen: View {
             VStack(alignment: .leading, spacing: 0) {
                 Text(
                     beat == .sheet
-                        ? "want deadlines, consistency, or improvement? Plans have fields."
-                        : "skip em for now. swipe up to confirm"
+                        ? Copy.c013
+                        : Copy.c014
                 )
                 .typeStyle(Tokens.TypeScale.body, weight: Tokens.TypeScale.Weight.regular, color: Tokens.Palette.textMuted)
                 .padding(.horizontal, Tokens.Chrome.gutter)
-                .padding(.top, canvas.height * 0.055)
+                .padding(.top, Layout.plan_sheet.top(inside: 0))
                 Spacer(minLength: 0)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -268,7 +268,7 @@ struct OnboardingScreen: View {
         case .planetBorn:
             VStack(alignment: .trailing, spacing: 0) {
                 Spacer(minLength: 0)
-                Text("swipe up again")
+                Text(Copy.c016)
                     .typeStyle(Tokens.TypeScale.statement, weight: Tokens.TypeScale.Weight.regular)
                 Spacer(minLength: 0)
             }
@@ -278,7 +278,7 @@ struct OnboardingScreen: View {
         case .arc:
             VStack(alignment: .trailing, spacing: 14) {
                 Spacer(minLength: 0)
-                Text("hold it and focus on the plan. now take the dub")
+                Text(Copy.c017)
                     .typeStyle(Tokens.TypeScale.body, weight: Tokens.TypeScale.Weight.regular)
                     .multilineTextAlignment(.trailing)
                 Diamond()
@@ -289,7 +289,7 @@ struct OnboardingScreen: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
 
         case .close:
-            Text("good luck.")
+            Text(Copy.c020)
                 .typeStyle(Tokens.TypeScale.statement, weight: Tokens.TypeScale.Weight.regular)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
 
@@ -299,7 +299,7 @@ struct OnboardingScreen: View {
     }
 
     private var newPlanButton: some View {
-        Text("new plan")
+        Text(Copy.c012)
             .typeStyle(Tokens.TypeScale.body, weight: Tokens.TypeScale.Weight.medium, color: Tokens.Palette.base)
             .padding(.horizontal, Tokens.Chrome.pillPadX)
             .padding(.vertical, Tokens.Chrome.pillPadY)
@@ -311,7 +311,7 @@ struct OnboardingScreen: View {
 
     private var continueAffordance: some View {
         HStack(spacing: 8) {
-            Text("continue")
+            Text(Copy.c005)
                 .typeStyle(Tokens.TypeScale.body, weight: Tokens.TypeScale.Weight.medium, color: Tokens.Palette.textMuted)
             Image(systemName: "arrow.right")
                 .font(.system(size: 14, weight: .medium))
@@ -324,6 +324,8 @@ struct OnboardingScreen: View {
     /// S5: a blue region that covers most of the screen, its top edge a minimal angled arc like a
     /// horizon line, filled with the seven fields the description names.
     private var sheet: some View {
+        // The frame's top edge is `plan.sheet` in the manifest (D-129); its height is still a
+        // fraction of the canvas, because the sheet's interior is a stack rather than positions.
         VStack(spacing: 0) {
             Spacer(minLength: 0)
             ZStack(alignment: .top) {
@@ -332,13 +334,13 @@ struct OnboardingScreen: View {
                     .frame(height: canvas.height * 0.75)
                     .overlay(alignment: .top) {
                         VStack(spacing: 0) {
-                            placeholderField("Title")
-                            placeholderField("Description")
-                            placeholderField("Day and time")
-                            toggleField("repeat")
-                            toggleField("streak?  ·  1.5x points")
-                            toggleField("photo")
-                            toggleField("score")
+                            placeholderField(Copy.c021)
+                            placeholderField(Copy.c022)
+                            placeholderField(Copy.c023)
+                            toggleField(Copy.c024)
+                            toggleField(Copy.c025 + "  ·  " + Copy.c026)
+                            toggleField(Copy.c027)
+                            toggleField(Copy.c028)
                             Spacer(minLength: 0)
                         }
                         .padding(.horizontal, Tokens.Chrome.gutter)
@@ -352,7 +354,7 @@ struct OnboardingScreen: View {
                     }
                     .overlay(alignment: .top) {
                         if beat == .sheetSkipped {
-                            Text("test")
+                            Text(Copy.c015)
                                 .typeStyle(
                                     Tokens.TypeScale.counter,
                                     weight: Tokens.TypeScale.Weight.semibold,
@@ -416,7 +418,7 @@ struct OnboardingScreen: View {
                 Avatar(colour: chosen, diameter: 26)
                     .offset(y: -Tokens.Arc.radius)
                     .overlay {
-                        Text("me")
+                        Text(Copy.c018)
                             .typeStyle(Tokens.TypeScale.body, color: Tokens.Palette.textMuted)
                             .offset(y: -Tokens.Arc.radius - 24)
                     }
@@ -424,7 +426,7 @@ struct OnboardingScreen: View {
                 PlanetBody(radius: 13, colour: chosen, isSpent: false)
                     .offset(x: Tokens.Arc.radius, y: 0)
                     .overlay {
-                        Text("Test")
+                        Text(Copy.c019)
                             .typeStyle(Tokens.TypeScale.body, color: Tokens.Palette.textMuted)
                             .offset(x: Tokens.Arc.radius + 30)
                     }

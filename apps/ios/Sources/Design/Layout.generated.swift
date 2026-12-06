@@ -44,4 +44,6 @@ enum Layout {
     static let sun_alone = Element(x: .centre(201), y: .centre(440), note: "the user's icon, centred on the screen, 400 pt down (D-119)")
     /// S4 — the `new plan` pill's top edge, 320 pt down; its label sits on the body baseline inside it
     static let plan_pill = Element(x: .right(380), y: .top(520), note: "the `new plan` pill's top edge, 320 pt down; its label sits on the body baseline inside it")
+    /// S5, S5b — the sheet's frame: its top edge 48 pt down and its horizon arc across the full width; the seven fields hang from a stack inside, and its height is still a fraction
+    static let plan_sheet = Element(x: .left(0), y: .top(792), note: "the sheet's frame: its top edge 48 pt down and its horizon arc across the full width; the seven fields hang from a stack inside, and its height is still a fraction")
 }

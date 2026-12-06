@@ -18,5 +18,6 @@ y = 840. `pt down` below is the same line read from the top: `840 − y`.
 | `continueButton` | S1, S2, S3 | right 380 | baseline **200** | 640 | `continue` — right edge at cell 9.5; 640 pt down |
 | `sun.alone` | S3, S3b, S4 | centre 201 | centre **440** | 400 | the user's icon, centred on the screen, 400 pt down (D-119) |
 | `plan.pill` | S4 | right 380 | top **520** | 320 | the `new plan` pill's top edge, 320 pt down; its label sits on the body baseline inside it |
+| `plan.sheet` | S5, S5b | left 0 | top **792** | 48 | the sheet's frame: its top edge 48 pt down and its horizon arc across the full width; the seven fields hang from a stack inside, and its height is still a fraction |
 
 An element with no call site is dead; `scripts/check.sh` fails on one.

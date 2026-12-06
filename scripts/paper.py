@@ -70,8 +70,8 @@ BEATS = [
         ("sun", "sun.alone"),
         ("dub", None),
     ]),
-    ("S5", "sheet", [("marker", None, "the plan sheet — a stack of fields, not yet in the manifest")]),
-    ("S5b", "sheetSkipped", [("marker", None, "the plan sheet, blurred — Tier B, drawn by the render")]),
+    ("S5", "sheet", [("sheet", "plan.sheet", "C-013"), ("marker", None, "the seven fields are a stack")]),
+    ("S5b", "sheetSkipped", [("sheet", "plan.sheet", "C-014"), ("marker", None, "blurred — Tier B, the render's")]),
     ("S6", "planetBorn", [("marker", None, "the new planet over the System — planets are derived, not placed")]),
     ("S6b", "arc", [("arc", None, None), ("marker", None, "C-016 … C-019 sit in the arc's own picker")]),
     ("S7", "close", [("marker", None, "S7 closes on a blurred System — the blur is the render's")]),
@@ -151,7 +151,7 @@ def copies():
     """`COPY.md`'s table → {id: string}, backticks stripped, nothing interpreted."""
     found = {}
     for line in COPY.read_text().splitlines():
-        m = re.match(r"^\|\s*(C-\d+)\s*\|\s*`(.*)`\s*\|", line)
+        m = re.match(r"^\|\s*(C-\d+)\s*\|\s*`(.*?)`\s*\|", line)
         if m:
             found[m.group(1)] = m.group(2)
     return found
@@ -262,6 +262,19 @@ def main(argv):
                 body.append(svg_text("1", canvas["width"] - gutter, top_air + 52,
                                      64, 600, ink, "end"))
                 notes.append("the counter · chrome")
+            elif kind == "sheet":
+                _, element, copy_id = item
+                row = layout["elements"][element]
+                (xa, xv), = [(k, v) for k, v in row["x"].items()]
+                (ya, yv), = [(k, v) for k, v in row["y"].items()]
+                top = down(yv)
+                body.append(
+                    f'<path d="M 0 {top + 20:g} Q {canvas["width"] / 2:g} {top - 12:g} '
+                    f'{canvas["width"]:g} {top + 20:g} L {canvas["width"]} {canvas["height"]} '
+                    f'L 0 {canvas["height"]} Z" fill="{planet}"/>'
+                    + svg_text(words.get(copy_id, "?"), gutter, top + 70, 17, 400, "#14141A")
+                )
+                notes.append(f"{copy_id} · {element} (the frame only)")
             elif kind == "arc":
                 r = token(tokens, "arc.radius", 150)
                 cx, cy = canvas["width"] / 2, canvas["height"] * 0.62

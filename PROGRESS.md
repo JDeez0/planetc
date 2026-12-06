@@ -7,7 +7,7 @@
 ## Where we are
 
 **The product model is closed.** Every object, every rule of the loop, the economy
-and the object set has a decision behind it: 127 entries, contiguous, none missing —
+and the object set has a decision behind it: 129 entries, contiguous, none missing —
 the product rules plus **D-100…D-116**, the method entries (design order, the
 onboarding composition, the copy protocol, the roles, the artifacts, the register,
 who authors, how the founder is prodded), the render pipeline's five (D-112…D-116),
@@ -17,8 +17,9 @@ sizes, **D-118** baselines on the 4 pt lines, **D-119** the sun is the user's ic
 S2's statements hang left on the one margin, and **D-122** both crowdings stand as drawn.
 The graphics survey closed the same day: **D-123** no third-party runtime, and **D-124** the
 ledger is not compressed — thoroughness over throughput, motion still parked. Then the grid's
-rows turned to count up from the foot (**D-125**), S0's wordmark was centred (**D-126**), and every
-hand-placed position moved into one manifest (**D-127**).
+rows turned to count up from the foot (**D-125**), S0's wordmark was centred (**D-126**), every
+hand-placed position moved into one manifest (**D-127**), the words moved into one home (**D-128**),
+and the plan sheet's frame joined the manifest (**D-129**).
 
 Four entries still defer a *rule* rather than a value, and they are named debt, not
 closure: D-62's `0` key, D-88's burst-or-wobble, D-69's time-with-no-date state,

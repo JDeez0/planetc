@@ -40,7 +40,7 @@ struct SpecimenScreen: View {
                 Text("2×")
             }
             row("statement", Tokens.TypeScale.statement, Tokens.TypeScale.Weight.regular) {
-                Text("To take a dub, swipe up twice")
+                Text(Copy.c009)
             }
             row("body", Tokens.TypeScale.body, Tokens.TypeScale.Weight.regular) {
                 Text("Every dub you throw at this planet pays once a day. The sun pays every time, whatever you throw at it.")

@@ -148,6 +148,53 @@ if [ -z "$orphans$ghosts" ]; then pass "layout: every element is used, every use
   [ -n "$ghosts" ] && bad "layout: placed but not in the manifest:$ghosts"
 fi
 
+# --- 15. the words have one home too (D-128) ------------------------------------
+copyout=$(python3 scripts/gen-copy.py --check 2>&1)
+if [ "$?" -eq 0 ]; then pass "copy: COPY.md and Copy.generated.swift agree"; else
+  bad "copy: the register and the generated Swift disagree"
+  printf '%s\n' "$copyout" | grep -E 'FAIL' | sed 's/^ *//'
+fi
+
+# A word written back into a view is the drift this rule exists to stop: if a literal in the
+# reference sources is a string the register already holds, it is a duplicate, not a glyph.
+dup=$(python3 - <<'PY2'
+import re, pathlib
+def literals(src):
+    out, i, n = [], 0, len(src)
+    while i < n:
+        c = src[i]
+        if c == "/" and i + 1 < n and src[i + 1] == "/":
+            i = src.find("\n", i); i = n if i < 0 else i
+        elif c == '"':
+            j, buf = i + 1, []
+            while j < n and src[j] != '"':
+                if src[j] == "\\":
+                    buf.append(src[j:j + 2]); j += 2
+                else:
+                    buf.append(src[j]); j += 1
+            out.append("".join(buf)); i = j + 1
+        else:
+            i += 1
+    return out
+words = set()
+for line in pathlib.Path("COPY.md").read_text().splitlines():
+    m = re.match(r"^\|\s*(C-\d+)\s*\|\s*`(.*?)`\s*\|", line)
+    if m:
+        words.add(m.group(2).replace("*", ""))
+found = []
+for path in pathlib.Path("apps/ios/Sources").rglob("*.swift"):
+    if path.name.endswith(".generated.swift"):
+        continue
+    for literal in literals(path.read_text()):
+        if literal in words:
+            found.append(f"{path.name}: {literal[:40]}")
+print("\n".join(found))
+PY2
+)
+if [ -z "$dup" ]; then pass "copy: no register string is written back into a view"; else
+  bad "copy: a string in COPY.md is hard-coded again — name the row instead"
+  printf '%s\n' "$dup" | sed 's/^/       /'; fi
+
 echo
 if [ "$fail" -eq 0 ]; then echo "check: clean"; else echo "check: FAILURES above"; fi
 exit "$fail"

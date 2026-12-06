@@ -147,6 +147,8 @@ may be built on them.
 125. 2026-12-06 — Rows count up from the foot: the grid's origin is the bottom left
 126. 2026-12-06 — S0's wordmark is centred on the screen
 127. 2026-12-06 — A position is one row in one manifest, in points, from the bottom left
+128. 2026-12-06 — The words have one home: COPY.md, generated into the app
+129. 2026-12-06 — The plan sheet's frame is a manifest element
 
 ## Current truth (read first)
 
@@ -3092,3 +3094,56 @@ consequence instant to see, and it cannot say a position is right. Width adaptat
 sizes remains open and becomes an `LF` row at S13.
 
 **Status:** decided by the founder's origin ruling (6 Dec); assistant carried the mechanism.
+
+## 2026-12-06 — The words have one home: COPY.md, generated into the app
+
+**Decision.** `COPY.md` is the **only** place a string is written. `scripts/gen-copy.py` reads its
+table and emits `apps/ios/Sources/Design/Copy.generated.swift`, and a view names a row —
+`Text(Copy.c009)` — never a literal. `scripts/check.sh` fails if the register and the generated
+Swift disagree, and fails again if a string that exists in `COPY.md` reappears as a literal in any
+view.
+
+**Why.** The words were stored twice: the register, and hand-copied literals in the Swift. That is
+how `C-003` had drifted — the register says *"We all **spend** 30 years of our lives looking at our
+phones"*, the render said *"we all spent…"* — and it is what made the paper sheet unable to be
+trusted, since the sheet reads the register and the app reads the literals. A check comparing the
+two was tried first and does not hold: Swift string literals cannot be reliably extracted by a
+line-oriented rule, and the attempt matched clean across forty lines of code. Generating from one
+home removes the comparison instead of automating it.
+
+**Alternatives.** A `copy.json` as the machine home, generating both the Swift and `COPY.md`
+(rejected: it turns the register the founder actually writes in into a generated file). Leave the
+two homes and accept that the sheet can lie (rejected by the founder, 6 Dec).
+
+**Consequences.** The register keeps its light emphasis — `Plans have *fields*` — and the generator
+drops the asterisks, because the app has no markdown rendering yet and dropping them is what the
+screens showed before. `C-003`'s wording now follows the register, so one line of S1 changes on the
+next render; the flags, `[sic]`s and empty slots stay untouched, since a row with no backticked
+string is a slot with no words yet and is skipped. What this does **not** cover is copy that is
+*composed* rather than quoted: the streak label is `Copy.c025 + "  ·  " + Copy.c026`, and the
+separator is a literal in the view, which is honest — a separator is not a word.
+
+**Status:** decided by founder (6 Dec); assistant carried the generator.
+
+---
+
+## 2026-12-06 — The plan sheet's frame is a manifest element
+
+**Decision.** The plan sheet's frame — its top edge and the horizon arc across the full width — is
+the element `plan.sheet` in `design/layout.json`, at `y` 792 (48 pt down from the top). The seven
+fields inside it remain a stack, and the sheet's height remains a fraction of the canvas.
+
+**Why.** S5 and S5b were the largest surfaces still placed by canvas fractions, so they were the
+places where a move cost a render. Positioning the frame makes the sheet's *place* checkable like
+everything else, while leaving its interior alone: a column of fields is a stack, and inventing a
+position for each row before the sheet is designed would be deciding it by accident.
+
+**Alternatives.** Manifest the frame, the seven fields and the arc picker now (rejected as
+premature — the fields are a stack and their order is not yet judged). Leave S5 out of the manifest
+until its session (rejected: it is the surface a founder is most likely to want moved).
+
+**Consequences.** `S5` and `S5b` now appear on the paper sheet with their real frame and their
+real words, so the sheet is no longer silent there. Its height (0.75 of the canvas) is the last
+fraction in onboarding and is named as debt for S10, when the sheet is designed rather than framed.
+
+**Status:** decided by founder (6 Dec); assistant carried the mechanism.
