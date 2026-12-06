@@ -64,11 +64,14 @@ sun is intentional; S2's statements hang left and `COPY.md` C-006 was the file t
 | 2 | The tab bar still shows `sun.max`, a literal sun, against D-119 — placeholder, S14's lexicon | assistant, at S14 |
 | 3 | The pass-2 debt table below is still open (sun vs inner orbit, two planets colliding, arc weight, `Te…` truncation) | assistant, S3/S4 |
 
-**Open research request, started 29 Nov:** the founder asked (28 Nov) for an ultra-depth survey of a
-*light and versatile graphics library* — everything about it relevant to this app. The request did
-not name the library, so it starts with the field: native SwiftUI drawing and Metal against the
-2D-animation libraries (Rive, Lottie, Spine), judged on App Store size, 60 Hz on an iPhone 15,
-determinism under `ImageRenderer` (Tier A), and whether any of it can be judged on Linux.
+**Research request, answered 29 Nov** — `research/RENDER-PATH.md`. The founder asked (28 Nov) for an
+ultra-depth survey of a *light and versatile graphics library*. The field was judged on the axis that
+now binds everything: can it be rasterised under `ImageRenderer` (Tier A) at all? Only the native
+path, ThorVG and Spine pass cleanly; Lottie needs its main-thread engine, Rive's offscreen path is
+undocumented, and Core Animation-backed players snapshot as placeholders. Rive's Linux CLI (text
+project, offline, signed out) is the one genuinely new fact; its measured cost is +1.88 MiB download.
+On-Demand Resources are deprecated as of iOS 27, so no runtime can be lazily deferred. The verdict is
+the founder's: nothing in the survey removes a task this app actually has.
 
 The description itself is `DESCRIPTION.md` — the founder's words, verbatim, with
 `[sic]` flags left intact. `PLAN.md` is the derived model: objects, the rules, the
