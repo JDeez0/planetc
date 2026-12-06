@@ -3085,7 +3085,7 @@ that genuinely move together — the sun, the arc and the dub — are chrome and
 
 **Consequences.** Chrome stays out: the dub's foot, the counter and the tab bar are placed by a
 token, and the internals of a stack keep their spacing — the manifest is for hand-placed content, so
-eleven elements, not eighty. A move is now one number, one generator run, and — before any render —
+ten elements cover the fifteen placement sites in onboarding, not eighty. A move is now one number, one generator run, and — before any render —
 `scripts/ghost.py`, which draws the proposed anchor over the last PNG so the change is visible at no
 cost. What none of this supplies is judgement: it makes a position cheap to change and its
 consequence instant to see, and it cannot say a position is right. Width adaptation across screen
