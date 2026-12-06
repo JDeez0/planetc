@@ -456,7 +456,10 @@ struct OnboardingScreen: View {
 /// A "very light / baby blue" region whose top edge is "a very minimal angled arc — like a
 /// horizon line" (DESCRIPTION Part 1, S5).
 struct HorizonShape: Shape {
-    func path(in rect: CGRect) -> Path {
+    /// `nonisolated` because `Shape` is not a main-actor protocol: under `-default-isolation=MainActor`
+    /// (D-116) a plain conformance crosses isolation boundaries, which Swift 6 errors on from Xcode 27
+    /// (D-146). A path is pure geometry and needs no actor.
+    nonisolated func path(in rect: CGRect) -> Path {
         var path = Path()
         let rise = rect.width * 0.09
         path.move(to: CGPoint(x: 0, y: rise))
@@ -544,7 +547,10 @@ struct Diamond: View {
 struct Lozenge: Shape {
     var rounding: CGFloat = 0.22
 
-    func path(in rect: CGRect) -> Path {
+    /// `nonisolated` because `Shape` is not a main-actor protocol: under `-default-isolation=MainActor`
+    /// (D-116) a plain conformance crosses isolation boundaries, which Swift 6 errors on from Xcode 27
+    /// (D-146). A path is pure geometry and needs no actor.
+    nonisolated func path(in rect: CGRect) -> Path {
         let points = [
             CGPoint(x: rect.midX, y: rect.minY),
             CGPoint(x: rect.maxX, y: rect.midY),

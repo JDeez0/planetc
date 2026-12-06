@@ -12,7 +12,10 @@ workflows:
     instance_type: mac_mini_m2
     max_build_duration: 45
     environment:
-      xcode: latest
+      # Pinned, not `latest` (D-146). `latest` moved from Xcode 26.6 to 27.2 on its own and the same
+      # source stopped compiling — a pipeline that changes compiler under you invalidates every
+      # render ever judged against it. Move this line deliberately, with a render to prove it.
+      xcode: 26.6
       vars:
         ARTIFACTS: "$CM_BUILD_DIR/artifacts"
         # Pinned render device (PLANNING.md §1.3): the iOS 26 image offers iPhone 17, not
