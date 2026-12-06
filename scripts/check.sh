@@ -117,6 +117,37 @@ magic=$(grep -rnE '\.(frame|padding|cornerRadius)\((width|height)?:? *[0-9]' app
 if [ "$magic" -eq 0 ]; then pass "swift: no literal layout values outside the tokens"; else
   note "$magic literal layout value(s) in the Swift — each must be a token or a named stand-in"; fi
 
+# --- 14. the elements have one machine home, and every one is alive (D-127) ----------
+lay=$(python3 scripts/gen-layout.py --check 2>&1)
+if [ "$?" -eq 0 ]; then pass "layout: design/layout.json, the Swift and layout.md agree"; else
+  bad "layout: the manifest, the generated Swift and the sheet disagree"
+  printf '%s\n' "$lay" | grep -E 'FAIL' | sed 's/^ *//'
+fi
+
+# An element in the manifest with no call site is dead weight; a `Layout.x` in the Swift with no
+# row is a typo the compiler will catch only on a Mac — so catch it here, on every commit.
+declared=$(python3 -c "
+import json, sys
+d = json.load(open('design/layout.json'))['elements']
+print(' '.join(n.replace('.', '_').replace('-', '_') for n in d))
+" 2>/dev/null)
+used=$(grep -rhoE 'Layout\.[A-Za-z_][A-Za-z0-9_]*' apps/ios/Sources --include='*.swift' \
+        | grep -vE 'Layout\.(Element|width|height|foot|origin|X|Y)\b' \
+        | grep -vE 'Layout\.(left|centre|right|top|bottom|baseline|point|box)\(|Layout\.(left|centre|right|top|bottom|baseline|point|box)$' \
+        | sed 's/^Layout\.//' | sort -u | tr '\n' ' ')
+orphans=""
+for name in $declared; do
+  case " $used " in *" $name "*) ;; *) orphans="$orphans $name" ;; esac
+done
+ghosts=""
+for name in $used; do
+  case " $declared " in *" $name "*) ;; *) ghosts="$ghosts $name" ;; esac
+done
+if [ -z "$orphans$ghosts" ]; then pass "layout: every element is used, every use is an element"; else
+  [ -n "$orphans" ] && bad "layout: declared but never placed:$orphans"
+  [ -n "$ghosts" ] && bad "layout: placed but not in the manifest:$ghosts"
+fi
+
 echo
 if [ "$fail" -eq 0 ]; then echo "check: clean"; else echo "check: FAILURES above"; fi
 exit "$fail"

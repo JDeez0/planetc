@@ -7,7 +7,7 @@
 ## Where we are
 
 **The product model is closed.** Every object, every rule of the loop, the economy
-and the object set has a decision behind it: 126 entries, contiguous, none missing —
+and the object set has a decision behind it: 127 entries, contiguous, none missing —
 the product rules plus **D-100…D-116**, the method entries (design order, the
 onboarding composition, the copy protocol, the roles, the artifacts, the register,
 who authors, how the founder is prodded), the render pipeline's five (D-112…D-116),
@@ -17,7 +17,8 @@ sizes, **D-118** baselines on the 4 pt lines, **D-119** the sun is the user's ic
 S2's statements hang left on the one margin, and **D-122** both crowdings stand as drawn.
 The graphics survey closed the same day: **D-123** no third-party runtime, and **D-124** the
 ledger is not compressed — thoroughness over throughput, motion still parked. Then the grid's
-rows turned to count up from the foot (**D-125**) and S0's wordmark was centred (**D-126**).
+rows turned to count up from the foot (**D-125**), S0's wordmark was centred (**D-126**), and every
+hand-placed position moved into one manifest (**D-127**).
 
 Four entries still defer a *rule* rather than a value, and they are named debt, not
 closure: D-62's `0` key, D-88's burst-or-wobble, D-69's time-with-no-date state,
@@ -35,10 +36,11 @@ Plans, Shop and the planet card — the four surfaces Part 4 names and gives no 
 **The grid is live on the page** (D-43). Renders are shown **life size** — 402 × 874 CSS px, one
 px to the pt — with numbered rulers *outside* the screen, and the numbers are **distances in units
 of 40 pt**: the 40 pt grid reads 1 · 2 · 3 …, the 20 pt grid reads 0.5 · 1 · 1.5 …, so the same
-number means the same place on either. Columns count across from the left edge; **rows count up from
-the foot** (D-125) — the bottom-most line is 1, the 34 pt band below it is 0, and the top edge is 22
-— so a row number grows as the eye goes up. A cell is addressed by where it starts (`2,14` = 80 pt
-across, its top line the 15th row up). `G` cycles the grid, `B` draws the 4 pt baseline lines, `L` hides the numbers; clicking
+number means the same place on either. The rulers now print **points**, not rows (D-127): across
+from the left edge, and **up** from y = 0 at the top of the 34 pt foot band, so the bottom of the
+screen is 0, the numbers grow as the eye goes up, and the top edge is 840. A cell is addressed by
+its top-left corner in those same points — `80,640` — which is the number `design/layout.json`
+stores. `G` cycles the grid, `B` draws the 4 pt baseline lines, `L` hides the numbers; clicking
 a cell copies its address. It is drawn over the PNG, so it costs no render.
 
 **Type is two sizes** (D-117): 17 pt body for every word that is not a mark or a number, 22 pt

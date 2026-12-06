@@ -89,7 +89,7 @@
 
 <h1>Planetc — pass 2</h1>
 <p class="sub">The System corrected against the founder's own description, then onboarding S0–S8 rendered on it, bar hidden. Real SwiftUI from Codemagic: iPhone 17, 402 × 874 × 3, Tier A.</p>
-<p class="note">Every value is in <code>design-notes/values.md</code>, generated from the tokens. The four other surfaces the description names are box wireframes, because they have no words yet: <a href="wireframes.html">wireframes.html</a>. Cells are square and named in the app's own unit: 40 pt is 10 across × 21 up (a 2 pt sliver at the right; a 34 pt band at the foot, which is row 0 — the home-indicator area; the top edge is row 22), 20 pt is 20 × 43. Both are 4 pt multiples, so any edge is a value you could type into the app. Text baselines may only sit on the 4 pt lines inside those cells (<b>B</b>) — ten to a cell, every tenth one a cell line (D-118).</p>
+<p class="note">Every value is in <code>design-notes/values.md</code>, generated from the tokens. The four other surfaces the description names are box wireframes, because they have no words yet: <a href="wireframes.html">wireframes.html</a>. Cells are square and named in the app's own unit: 40 pt is 10 across × 21 up, with the numbers printed in points — across from the left edge, up from y = 0 at the top of the 34 pt foot band (the home indicator; the top edge is y = 840), 20 pt is 20 × 43. Both are 4 pt multiples, so any edge is a value you could type into the app. Text baselines may only sit on the 4 pt lines inside those cells (<b>B</b>) — ten to a cell, every tenth one a cell line (D-118).</p>
 <h2>Onboarding</h2>
 <p class="note">Every word is from DESCRIPTION.md Part 1, verbatim — including "Lets" without an apostrophe and the stray "j".</p>
 <div class="strip"><figure><div class="shot"><img src="renders/20261128-165852/onboarding-01-launch.png"></div><figcaption>S0 · launch — the wordmark</figcaption></figure><figure><div class="shot"><img src="renders/20261128-165852/onboarding-02-premise.png"></div><figcaption>S1 · the premise</figcaption></figure><figure><div class="shot"><img src="renders/20261128-165852/onboarding-03-star.png"></div><figcaption>S2 · the star — five colourways</figcaption></figure><figure><div class="shot"><img src="renders/20261128-165852/onboarding-04-dubFirst.png"></div><figcaption>S3 · first swipe up</figcaption></figure><figure><div class="shot"><img src="renders/20261128-165852/onboarding-05-dubSecond.png"></div><figcaption>S3b · second swipe, the diamond risen</figcaption></figure><figure><div class="shot"><img src="renders/20261128-165852/onboarding-06-dubThrown.png"></div><figcaption>S3c · taken — the counter says 1</figcaption></figure><figure><div class="shot"><img src="renders/20261128-165852/onboarding-07-plans.png"></div><figcaption>S4 · plans</figcaption></figure><figure><div class="shot"><img src="renders/20261128-165852/onboarding-08-sheet.png"></div><figcaption>S5 · the sheet, opened by demonstration</figcaption></figure><figure><div class="shot"><img src="renders/20261128-165852/onboarding-09-sheetSkipped.png"></div><figcaption>S5b · blurred, "skip em for now"</figcaption></figure><figure><div class="shot"><img src="renders/20261128-165852/onboarding-10-planetBorn.png"></div><figcaption>S6 · the planet is born</figcaption></figure><figure><div class="shot"><img src="renders/20261128-165852/onboarding-11-arc.png"></div><figcaption>S6b · the me / Test arc</figcaption></figure><figure><div class="shot"><img src="renders/20261128-165852/onboarding-12-close.png"></div><figcaption>S7 · good luck.</figcaption></figure><figure><div class="shot"><img src="renders/20261128-165852/onboarding-13-open.png"></div><figcaption>S8 · the bar appears</figcaption></figure></div>
@@ -105,7 +105,8 @@
 // already made can be read against it without a machine-minute. Cells are square and sized in the
 // app's own unit — 40 pt (120 px at ×3) or 20 pt — so any cell edge is a number you could type
 // into the app. A cell name plus its pt and px range is the whole vocabulary feedback needs.
-const CANVAS = { w: 402, h: 874, scale: 3 };   // 402 × 874 pt = 1206 × 2622 px, RenderTests.swift
+const CANVAS = { w: 402, h: 874, foot: 34, scale: 3 };   // 402 × 874 pt = 1206 × 2622 px (D-114)
+const ORIGIN = CANVAS.h - CANVAS.foot;  // y = 0: the top of the foot band — the bottom-left of the canvas (D-127)
 const MODES = { off: 0, '40': 40, '20': 20 };  // pt per cell
 const CYCLE = ['off', '40', '20'];
 const params = new URLSearchParams(location.search);
@@ -118,11 +119,11 @@ let baselines = (params.get('baselines') ?? localStorage.getItem('planetc.baseli
 // Distances are measured in units of 40 pt — one grid cell of the coarse grid — so a label says
 // how far along the screen the line is, not how many lines have been counted. The 20 pt grid is
 // therefore labelled .5, 1, 1.5, 2 … and lands on the same numbers wherever the 40 pt grid does.
-// Columns count across from the left edge. Rows count *up* from the foot (D-125): the bottom-most
-// line is 1, the 34 pt band below it is 0, and the screen's top edge is 22 — so a row number grows
-// as the eye goes up, and the bottom-left corner is the origin.
-const UNIT = 40;
-const unit = n => String(Math.round((n / UNIT) * 100) / 100).replace(/\.0$/, '');
+// One unit, one origin (D-127): the rulers print **points**. Across, from the left edge. Up, from
+// y = 0 at the top of the foot band — so the bottom of the screen is 0, the numbers grow as the eye
+// goes up, and the number on the ruler is the number in design/layout.json. The 34 pt band below
+// the origin is the home indicator: chrome, not canvas.
+const unit = n => String(Math.round(n * 100) / 100).replace(/\.0$/, '');
 
 const shots = [...document.querySelectorAll('.shot')];
 const detail = document.getElementById('detail');
@@ -157,17 +158,17 @@ shots.forEach(shot => {
     const { cols, rows } = metrics(cell);
     const col = Math.min(Math.floor(fx * CANVAS.w / cell), cols - 1);
     const row = Math.min(Math.floor(fy * CANVAS.h / cell), rows - 1);
-    // A cell is addressed by where it starts: across from the left edge, then up from the foot.
-    // `2,14` is 80 pt across and the row starting 14 rows up (its top line is the 15th). The same
-    // address means the same place on the 40 and the 20 pt grid (D-125).
-    const name = `${unit(col * cell)},${unit(rows * cell - row * cell + cell)}`;
+    // A cell is addressed by where it starts (its top-left corner), in the same points the manifest
+    // uses: across from the left edge, then up from the origin. `80,640` is 80 pt across and the
+    // line 640 pt above the foot band. The same address means the same place on either grid (D-127).
+    const name = `${unit(col * cell)},${unit(ORIGIN - row * cell)}`;
     readout.dataset.cell = name;
     readout.textContent = name;
     const x0 = col * cell, x1 = x0 + cell, y0 = row * cell, y1 = y0 + cell;
     detail.innerHTML =
       `<b>${name}</b> <i>·</i> ` +
       `x ${pt(x0)}–${pt(x1)} pt (${px(x0)}–${px(x1)} px) <i>·</i> ` +
-      `y ${pt(y0)}–${pt(y1)} pt (${px(y0)}–${px(y1)} px) <i>·</i> ` +
+      `y ${pt(ORIGIN - y0)}–${pt(ORIGIN - y1)} pt up from the origin (${px(y0)}–${px(y1)} px from the top) <i>·</i> ` +
       `${pt(cell)} pt cell`;
   });
 
@@ -209,22 +210,21 @@ function draw() {
       el.textContent = unit(i * cell);
       top.append(el);
     }
-    // Rows: every interior line, labelled with how far *up* it is from the foot (D-125). The
-    // bottom-most full line is 1 at `rows * cell`, the top edge — left unlabelled, like the left
-    // edge of the columns — is one row above it, and both grids print the same number at the same
-    // height: the 20 pt line at 40 pt is the 40 pt line 21.
+    // Rows: every interior line, labelled with its height above the origin (D-127). So the line at
+    // the top of the foot band reads 0 and the screen's top edge — unlabelled, like the columns'
+    // left edge — reads 840. Both grids print the same number at the same height.
     for (let i = 1; i <= rows; i++) {
       const el = document.createElement('i');
       el.style.top = `${i * cell}px`;
-      el.textContent = unit(rows * cell - i * cell + cell);
+      el.textContent = unit(ORIGIN - i * cell);
       left.append(el);
     }
-    if (tail > 1) {                     // the band at the foot is the origin: row 0
+    if (tail > 1) {                     // the band below the origin is the home indicator
       const el = document.createElement('i');
       el.className = 'tail';
       el.style.top = `${rows * cell + tail / 2}px`;
-      el.textContent = '0';
-      el.title = `the foot band is ${pt(tail)} pt tall and is row 0 — the screen's foot is ${pt(CANVAS.h)} pt from the top`;
+      el.textContent = '—';
+      el.title = `the ${pt(tail)} pt foot band sits below the origin: the home indicator, not canvas`;
       left.append(el);
     }
   });

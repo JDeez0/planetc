@@ -21,7 +21,7 @@ enum SystemVariant: String, CaseIterable, Sendable {
 
 struct SystemScreen: View {
     var variant: SystemVariant
-    var canvas: CGSize = CGSize(width: 402, height: 874)
+    var canvas: CGSize = CGSize(width: Layout.width, height: Layout.height)
     /// Onboarding hides the tab bar; the app shows it (DESCRIPTION Part 1, S8).
     var showsChrome: Bool = false
     /// The colourway the user picked. The sun is their icon, so this is also the sun's colour

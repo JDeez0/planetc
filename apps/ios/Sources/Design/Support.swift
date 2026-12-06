@@ -41,68 +41,80 @@ extension Tokens.TypeScale.Step {
     }
 }
 
-extension Tokens.Grid {
-    /// The screen's top edge in row numbers. There are 21 full cells above the foot band and the
-    /// band itself is row 0, so the bottom-most line is 1 and the top edge is 22 (D-125).
-    ///
-    /// Rows count **up** from the foot: the number is how far up the screen the line is, so it
-    /// grows as the eye goes up, and the bottom-left corner is the origin. Columns still count
-    /// across from the left edge as 1…10 (D-43).
-    static let lines: CGFloat = 22
+extension Layout.Element {
+    /// The box an anchored run occupies, in SwiftUI's top-left space: where the frame starts, how
+    /// wide it may run, and which edge the words hang from. A `centre` runs the full width, so the
+    /// middle it centres on is the screen's own middle, not the middle of the gutters.
+    func box(width canvasWidth: CGFloat) -> (x: CGFloat, width: CGFloat, alignment: Alignment) {
+        switch x {
+        case .left(let v): return (v, max(0, canvasWidth - v), .leading)
+        case .right(let v): return (0, max(0, v), .trailing)
+        case .centre: return (0, canvasWidth, .center)
+        }
+    }
 
-    /// Where a row's line falls, measured from the top of the screen. Row 22 is the top edge.
-    static func y(_ line: CGFloat) -> CGFloat { (lines - line) * cell }
-}
+    /// The distance from the screen's top edge to the element's top, given what the anchor means
+    /// for that kind of thing: a text run's first baseline inside the box, or half a shape's height.
+    func top(inside offset: CGFloat) -> CGFloat {
+        switch y {
+        case .top(let v): return Layout.origin - v
+        case .baseline(let v): return Layout.origin - v - offset
+        case .centre(let v): return Layout.origin - v - offset
+        case .bottom(let v): return Layout.origin - v - offset
+        }
+    }
 
-/// Copy or chrome placed against the grid: the first baseline on a named line, the left edge on
-/// the gutter, and — when `right` is given — the right edge on a named cell, `9.5` being 380 pt on
-/// a 402 pt screen (D-118). `centered` puts the run in the middle of the column between the two
-/// gutters, which is the middle of the screen, without moving its baseline. Lines and cells are in
-/// `Tokens.Grid.cell` units, halves allowed.
-struct Placed<Content: View>: View {
-    let line: CGFloat
-    let baseline: CGFloat
-    var left: CGFloat = Tokens.Chrome.gutter
-    var right: CGFloat? = nil
-    var centered: Bool = false
-    let canvasWidth: CGFloat
-    @ViewBuilder let content: () -> Content
-
-    var body: some View {
-        let rightEdge = right.map { $0 * Tokens.Grid.cell } ?? (canvasWidth - Tokens.Chrome.gutter)
-        content()
-            .frame(
-                width: max(0, rightEdge - left),
-                alignment: centered ? .center : (right == nil ? .leading : .trailing)
-            )
-            .offset(x: left, y: Tokens.Grid.y(line) - baseline)
+    /// The centre point for a shape of this size — what `.position` wants.
+    func point(size: CGSize) -> CGPoint {
+        let cx: CGFloat
+        switch x {
+        case .left(let v): cx = v + size.width / 2
+        case .centre(let v): cx = v
+        case .right(let v): cx = v - size.width / 2
+        }
+        let cy: CGFloat
+        switch y {
+        case .top(let v): cy = Layout.origin - v + size.height / 2
+        case .centre(let v): cy = Layout.origin - v
+        case .bottom(let v): cy = Layout.origin - v - size.height / 2
+        case .baseline(let v): cy = Layout.origin - v + size.height / 2
+        }
+        return CGPoint(x: cx, y: cy)
     }
 }
 
-/// One run of copy with its first baseline on a grid line. `line` 12 is 400 pt, because rows count
-/// up from the foot and a cell is `Tokens.Grid.cell` (D-125). Nothing here invents a spacing: the
-/// line number is the spacing (D-118).
+/// A run of copy at a named element of `design/layout.json` (D-127). The element says where it
+/// hangs — x, and y measured *up* from the bottom-left of the canvas — and `baseline` is only how
+/// far the words' first baseline sits inside their own box. Nothing here invents a spacing: the
+/// element is the spacing.
+struct Placed<Content: View>: View {
+    let element: Layout.Element
+    let baseline: CGFloat
+    let canvasWidth: CGFloat
+    @ViewBuilder let content: (_ alignment: TextAlignment) -> Content
+
+    var body: some View {
+        let box = element.box(width: canvasWidth)
+        content(box.alignment == .trailing ? .trailing : (box.alignment == .center ? .center : .leading))
+            .frame(width: box.width, alignment: box.alignment)
+            .offset(x: box.x, y: element.top(inside: baseline))
+    }
+}
+
+/// One run of copy at a named element — `OnGrid(text: "planetc.", step: ..., at: .wordmark)`.
 struct OnGrid: View {
     let text: String
     var step: Tokens.TypeScale.Step = Tokens.TypeScale.statement
     var weight: Font.Weight = Tokens.TypeScale.Weight.regular
     var color: Color = Tokens.Palette.textMuted
-    let line: CGFloat
-    var right: CGFloat? = nil
-    var centered: Bool = false
+    let element: Layout.Element
     let canvasWidth: CGFloat
 
     var body: some View {
-        Placed(
-            line: line,
-            baseline: step.firstBaseline,
-            right: right,
-            centered: centered,
-            canvasWidth: canvasWidth
-        ) {
+        Placed(element: element, baseline: step.firstBaseline, canvasWidth: canvasWidth) { alignment in
             Text(text)
                 .typeStyle(step, weight: weight, color: color)
-                .multilineTextAlignment(centered ? .center : (right == nil ? .leading : .trailing))
+                .multilineTextAlignment(alignment)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }

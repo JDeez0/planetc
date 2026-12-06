@@ -28,7 +28,7 @@ enum OnboardingBeat: String, CaseIterable, Sendable {
 
 struct OnboardingScreen: View {
     var beat: OnboardingBeat
-    var canvas: CGSize = CGSize(width: 402, height: 874)
+    var canvas: CGSize = CGSize(width: Layout.width, height: Layout.height)
     /// The colourway picked in S2; the default blue until the founder says otherwise.
     private let chosen = Tokens.Palette.planet1
 
@@ -59,7 +59,14 @@ struct OnboardingScreen: View {
             // the orbits are around it.
             StarField(size: canvas).opacity(0.55)
             Avatar(colour: chosen, diameter: Tokens.Chrome.avatarDiameter * 1.35)
-                .position(x: canvas.width / 2, y: Tokens.Grid.y(12))
+                .position(
+                    Layout.sun_alone.point(
+                        size: CGSize(
+                            width: Tokens.Chrome.avatarDiameter * 1.35,
+                            height: Tokens.Chrome.avatarDiameter * 1.35
+                        )
+                    )
+                )
             if beat != .dubFirst {
                 counter(shownAt: canvas.width - Tokens.Chrome.gutter)
             }
@@ -122,84 +129,82 @@ struct OnboardingScreen: View {
     private var content: some View {
         switch beat {
         case .launch:
-            // "planetc." — the founder's period — baseline on row 12 (D-118), centred so the
-            // wordmark's own width straddles the screen's middle.
+            // "planetc." — the founder's period — centred on the screen's middle, on the line
+            // `design/layout.json` calls `wordmark` (D-126).
             ZStack(alignment: .topLeading) {
                 OnGrid(
                     text: "planetc.",
                     step: Tokens.TypeScale.wordmark,
                     weight: Tokens.TypeScale.Weight.semibold,
-                    line: 12,
-                    centered: true,
+                    element: Layout.wordmark,
                     canvasWidth: canvas.width
                 )
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
 
         case .premise:
-            // S1: phrases on rows 17, 14 and 10, `continue` on 6 justified to cell 9.5.
+            // S1: three phrases on `left.line1…3`, `continue` on `continue` — all named in
+            // `design/layout.json`, none of them numbered here.
             ZStack(alignment: .topLeading) {
-                OnGrid(text: "Once upon a timeline...", line: 17, canvasWidth: canvas.width)
+                OnGrid(text: "Once upon a timeline...", element: Layout.left_line1, canvasWidth: canvas.width)
                 OnGrid(
                     text: "we all spent 30 years of our lives looking at our phones",
-                    line: 14,
+                    element: Layout.left_line2,
                     canvasWidth: canvas.width
                 )
-                OnGrid(text: "Let's use that time to take dubs", line: 10, canvasWidth: canvas.width)
+                OnGrid(text: "Let's use that time to take dubs", element: Layout.left_line3, canvasWidth: canvas.width)
                 Placed(
-                    line: 6,
+                    element: Layout.continueButton,
                     baseline: Tokens.TypeScale.body.firstBaseline,
-                    right: 9.5,
                     canvasWidth: canvas.width
-                ) { continueAffordance }
+                ) { alignment in continueAffordance.multilineTextAlignment(alignment) }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
 
         case .star:
-            // S2: phrases on 17, 14 and 10, swatches on 9, `continue` on 6 at cell 9.5. The
-            // colourways are placed, not stacked, so the lines above stay where the grid says.
+            // S2: the same three lines as S1, so the same three elements; the swatches below them
+            // on `left.swatches`. Placed, not stacked, so nothing above moves.
             ZStack(alignment: .topLeading) {
-                OnGrid(text: "Here at planetc, we have a system.", line: 17, canvasWidth: canvas.width)
-                OnGrid(text: "And you're the star.", line: 14, canvasWidth: canvas.width)
-                OnGrid(text: "What's your color?", line: 10, canvasWidth: canvas.width)
+                OnGrid(text: "Here at planetc, we have a system.", element: Layout.left_line1, canvasWidth: canvas.width)
+                OnGrid(text: "And you're the star.", element: Layout.left_line2, canvasWidth: canvas.width)
+                OnGrid(text: "What's your color?", element: Layout.left_line3, canvasWidth: canvas.width)
                 colourways
-                    .offset(x: Tokens.Chrome.gutter, y: Tokens.Grid.y(9))
+                    .offset(
+                        x: Layout.left_swatches.box(width: canvas.width).x,
+                        y: Layout.left_swatches.top(inside: 0)
+                    )
                 Placed(
-                    line: 6,
+                    element: Layout.continueButton,
                     baseline: Tokens.TypeScale.body.firstBaseline,
-                    right: 9.5,
                     canvasWidth: canvas.width
-                ) { continueAffordance }
+                ) { alignment in continueAffordance.multilineTextAlignment(alignment) }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
 
         case .dubFirst, .dubSecond:
-            // Above the sun, which is on row 12: the first line on 17, and the second — when the
-            // beat adds it — on 14, the same pair S2's first two phrases use. `dubFirst` shows
-            // row 17 alone, so the second line appears *below* the first rather than pushing it.
+            // Above the sun: `right.line1`, and — when the beat adds it — `right.line2` below it,
+            // so the second line appears *under* the first rather than pushing it down.
             ZStack(alignment: .topLeading) {
                 Placed(
-                    line: 17,
+                    element: Layout.right_line1,
                     baseline: Tokens.TypeScale.statement.firstBaseline,
-                    right: 9.5,
                     canvasWidth: canvas.width
-                ) {
+                ) { alignment in
                     Text("To take a dub, swipe up twice")
                         .typeStyle(Tokens.TypeScale.statement)
-                        .multilineTextAlignment(.trailing)
+                        .multilineTextAlignment(alignment)
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
                 if beat == .dubSecond {
                     Placed(
-                        line: 14,
+                        element: Layout.right_line2,
                         baseline: Tokens.TypeScale.statement.firstBaseline,
-                        right: 9.5,
                         canvasWidth: canvas.width
-                    ) {
+                    ) { alignment in
                         Text("You deserve it. j using this app counts")
                             .typeStyle(Tokens.TypeScale.statement, color: Tokens.Palette.textMuted)
-                            .multilineTextAlignment(.trailing)
+                            .multilineTextAlignment(alignment)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -214,38 +219,35 @@ struct OnboardingScreen: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
 
         case .dubThrown:
-            // The counter says 1. `continue` sits where it sits on S1 and S2: row 6, cell 9.5.
+            // The counter says 1. `continue` sits where it sits on S1 and S2: the `continue` element.
             ZStack(alignment: .topLeading) {
                 Placed(
-                    line: 6,
+                    element: Layout.continueButton,
                     baseline: Tokens.TypeScale.body.firstBaseline,
-                    right: 9.5,
                     canvasWidth: canvas.width
-                ) { continueAffordance }
+                ) { alignment in continueAffordance.multilineTextAlignment(alignment) }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
 
         case .plans:
-            // S4 repeats the rhythm: the sentence on 17, the `new plan` pill's label on 14 — both
-            // above the sun on row 12, both right-justified to cell 9.5.
+            // S4 repeats the rhythm: the sentence on `right.line1`, the pill on `plan.pill` — both
+            // above the sun, which is `sun.alone`.
             ZStack(alignment: .topLeading) {
                 Placed(
-                    line: 17,
+                    element: Layout.right_line1,
                     baseline: Tokens.TypeScale.statement.firstBaseline,
-                    right: 9.5,
                     canvasWidth: canvas.width
-                ) {
+                ) { alignment in
                     Text("To focus those dubs, make plans.")
                         .typeStyle(Tokens.TypeScale.statement)
-                        .multilineTextAlignment(.trailing)
+                        .multilineTextAlignment(alignment)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Placed(
-                    line: 14,
+                    element: Layout.plan_pill,
                     baseline: Tokens.Chrome.pillPadY + Tokens.TypeScale.body.firstBaseline,
-                    right: 9.5,
                     canvasWidth: canvas.width
-                ) { newPlanButton }
+                ) { alignment in newPlanButton.multilineTextAlignment(alignment) }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
 

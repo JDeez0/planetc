@@ -1,0 +1,77 @@
+{
+  "$description": "Every hand-placed content element on the reference screens. One row per element, one unit (pt), one origin: the bottom-left of the canvas — x to the right from the left edge, y upward from the top of the 34 pt foot band (D-127). Chrome placed by a token (the dub's foot, the counter, the tab bar) and the internals of a stack are not here: they are already rules, not positions.",
+  "canvas": {
+    "width": 402,
+    "height": 874,
+    "foot": 34,
+    "$description": "402 × 874 pt is the pinned render (D-114). The foot is the home-indicator band; y = 0 is its top edge, so the origin is the bottom-left of the part of the screen you can put things on."
+  },
+
+  "elements": {
+    "wordmark": {
+      "x": { "centre": 201 },
+      "y": { "baseline": 440 },
+      "screen": "S0",
+      "note": "`planetc.` — centred on the screen's middle (D-126), 400 pt down"
+    },
+
+    "left.line1": {
+      "x": { "left": 24 },
+      "y": { "baseline": 640 },
+      "screen": "S1, S2",
+      "note": "the first left-justified phrase; 200 pt down"
+    },
+    "left.line2": {
+      "x": { "left": 24 },
+      "y": { "baseline": 520 },
+      "screen": "S1, S2",
+      "note": "the second left-justified phrase; 320 pt down"
+    },
+    "left.line3": {
+      "x": { "left": 24 },
+      "y": { "baseline": 360 },
+      "screen": "S1, S2",
+      "note": "the third left-justified phrase; 480 pt down"
+    },
+    "left.swatches": {
+      "x": { "left": 24 },
+      "y": { "top": 320 },
+      "screen": "S2",
+      "note": "the five colourways, below the third phrase; 520 pt down"
+    },
+
+    "right.line1": {
+      "x": { "right": 380 },
+      "y": { "baseline": 640 },
+      "screen": "S3, S3b, S4",
+      "note": "the phrase above the sun, right edge at cell 9.5; 200 pt down"
+    },
+    "right.line2": {
+      "x": { "right": 380 },
+      "y": { "baseline": 520 },
+      "screen": "S3b",
+      "note": "the second line, when it arrives; 320 pt down"
+    },
+
+    "continueButton": {
+      "x": { "right": 380 },
+      "y": { "baseline": 200 },
+      "screen": "S1, S2, S3",
+      "note": "`continue` — right edge at cell 9.5; 640 pt down"
+    },
+
+    "sun.alone": {
+      "x": { "centre": 201 },
+      "y": { "centre": 440 },
+      "screen": "S3, S3b, S4",
+      "note": "the user's icon, centred on the screen, 400 pt down (D-119)"
+    },
+
+    "plan.pill": {
+      "x": { "right": 380 },
+      "y": { "top": 520 },
+      "screen": "S4",
+      "note": "the `new plan` pill's top edge, 320 pt down; its label sits on the body baseline inside it"
+    }
+  }
+}

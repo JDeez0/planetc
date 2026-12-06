@@ -146,6 +146,7 @@ may be built on them.
 124. 2026-12-06 — The ledger is not compressed: thoroughness over throughput
 125. 2026-12-06 — Rows count up from the foot: the grid's origin is the bottom left
 126. 2026-12-06 — S0's wordmark is centred on the screen
+127. 2026-12-06 — A position is one row in one manifest, in points, from the bottom left
 
 ## Current truth (read first)
 
@@ -3047,3 +3048,47 @@ between the two gutters, which is the screen's middle, and the baseline arithmet
 centring is a code change with no render behind it, so it stays unverified until the next render.
 
 **Status:** decided by founder (6 Dec).
+
+## 2026-12-06 — A position is one row in one manifest, in points, from the bottom left
+
+**Decision.** Every hand-placed content element has **one row in `design/layout.json`**, and a view
+names that row instead of carrying a number. One unit — **points**. One origin — the **bottom-left
+of the canvas**: x from the left edge, y **upward** from the top of the 34 pt foot band. An element
+declares two anchors, `x` as `left` / `centre` / `right` and `y` as `top` / `baseline` / `centre` /
+`bottom`, each with a single point value. `scripts/gen-layout.py` emits
+`apps/ios/Sources/Design/Layout.generated.swift` and `design-notes/layout.md`, and `--check` refuses
+drift; `scripts/check.sh` runs it and additionally fails on an element with no call site and on a
+`Layout.x` with no row.
+
+**Why.** The founder, 6 Dec, asked for "a robust and simple way of moving these elements around…
+without so much overthinking", and specified only the origin: *"i want my graph/number system
+starting from the bottom left not top left"*. The rest of the choice is the assistant's (D-109).
+The diagnosis was that a position could be expressed five ways — `Placed`/`OnGrid`, `.position`,
+`.offset`, `.padding` with a computed value, or a fraction of the canvas — in three units, with two
+copies of the same arithmetic (Swift and the page's JavaScript) and nine numbers living nowhere but
+inside a view. That is where the overthinking came from: not the care taken over a position, but
+having to work out which of five idioms owns it before the edit can start.
+
+**Why points and not rows.** A row number is an indirection: it must be multiplied by the cell, and
+it must be renumbered whenever the origin moves — which is exactly what D-125 cost (fourteen call
+sites and every reference in `COPY.md`, `PROGRESS.md` and this log). A point value is the measurement
+itself, so it survives any change of origin or lattice. D-118's rhythm does not disappear: the
+generator refuses a y that is not on a 4 pt line, so the discipline moved from the vocabulary to the
+machine. This retires the row vocabulary of D-125; its origin ruling stands and is what the unit
+measures from.
+
+**Alternatives.** Keep rows and cells as the vocabulary (rejected: the renumbering is the cost the
+founder asked to remove). Express every position as a fractional position of the canvas (rejected:
+0–1 values are unreadable against a render and hide the point). Use a constraint/relationship model,
+each element placed relative to another (rejected: it makes most moves indirect, and the elements
+that genuinely move together — the sun, the arc and the dub — are chrome and already tokenised).
+
+**Consequences.** Chrome stays out: the dub's foot, the counter and the tab bar are placed by a
+token, and the internals of a stack keep their spacing — the manifest is for hand-placed content, so
+eleven elements, not eighty. A move is now one number, one generator run, and — before any render —
+`scripts/ghost.py`, which draws the proposed anchor over the last PNG so the change is visible at no
+cost. What none of this supplies is judgement: it makes a position cheap to change and its
+consequence instant to see, and it cannot say a position is right. Width adaptation across screen
+sizes remains open and becomes an `LF` row at S13.
+
+**Status:** decided by the founder's origin ruling (6 Dec); assistant carried the mechanism.

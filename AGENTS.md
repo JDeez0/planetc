@@ -167,12 +167,22 @@ The project is generated, the render is one CI job, and the checks are local (D-
 scripts/check.sh                      # the canon checks itself; run before every commit
 python3 scripts/gen-tokens.py         # tokens.json → Tokens.generated.swift + values.md
 python3 scripts/gen-tokens.py --check # the table, the JSON and the Swift agree
+scripts/gen-layout.py                 # layout.json → Layout.generated.swift + layout.md
+scripts/gen-layout.py --check         # the manifest, the Swift and the sheet agree
+
+# moving an element: no render needed to see where it would land
+scripts/ghost.py wordmark 452         # proposed y over the last PNG, committed vs proposed
+cd . && python3 -m http.server 8766   # then open http://localhost:8766/samples/ghost/
 
 # the render, from Linux (needs CODEMAGIC_API_TOKEN and CODEMAGIC_APP_ID)
 scripts/render.sh                     # triggers codemagic.yaml `ios-render`, pulls the PNGs
 ```
 
-- **Never commit `*.xcodeproj`** and never edit `Tokens.generated.swift` by hand (D-112, D-115).
+- **Never commit `*.xcodeproj`** and never edit `Tokens.generated.swift` or `Layout.generated.swift`
+  by hand (D-112, D-115, D-127).
+- **A view holds no position.** It names an element of `design/layout.json`; one unit (pt), one
+  origin (the bottom-left of the canvas — x from the left edge, y *up* from the top of the foot
+  band). A move is one number in that file, then `scripts/gen-layout.py` (D-127).
 - **One run, several screens.** A visual pass is a batch of three to six screens in one Codemagic
   job, never one screenshot per exchange (D-43, D-44).
 - **Tier A only, for now.** A view that needs a material, a blur or a UIKit control fails the
