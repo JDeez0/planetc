@@ -120,7 +120,9 @@ PAGE = """<!doctype html>
      exact baseline; the glyphs sit on it to within the browser font's own metrics. */
   .copy {{ position:absolute; font-family:-apple-system, system-ui, Segoe UI, sans-serif;
           white-space:normal; overflow-wrap:break-word }}
-  .hair {{ position:absolute; height:1px; background:#F2F2F522 }}
+  /* the baseline guide: hidden unless asked for with B, because at rest it reads as an underline */
+  .hair {{ position:absolute; height:1px; background:#F2F2F530; display:none }}
+  body[data-base="on"] .hair {{ display:block }}
   /* the continue button, drawn at life size: a capsule the height the token says, outline only */
   .cap {{ position:absolute; display:flex; align-items:center; gap:8px; border-radius:999px;
          border:1.5px solid {accent}; color:{accent};
@@ -147,6 +149,8 @@ The browser's font is not SF Pro: positions are exact, glyph widths are not.</p>
   <span class="lbl">labels</span>
   <button id="unitBtn" class="on">units</button>
   <button id="labelBtn" class="on">on</button>
+  <span class="lbl">baselines</span>
+  <button id="baseBtn" title="a hairline at every text baseline — off by default">B</button>
   <a href="move.html" style="margin-left:14px;color:#6FB6FF;text-decoration:none">one move at a time →</a>
 </div>
 <div class="wrap">
@@ -204,6 +208,10 @@ The browser's font is not SF Pro: positions are exact, glyph widths are not.</p>
   document.querySelectorAll('.bar button[data-cell]').forEach(b =>
     b.addEventListener('click', () => {{ cell = CELLS[b.dataset.cell]; paint(); }}));
   document.getElementById('unitBtn').addEventListener('click', () => {{ units = !units; paint(); }});
+  document.getElementById('baseBtn').addEventListener('click', function () {{
+    body.dataset.base = body.dataset.base === 'on' ? 'off' : 'on';
+    this.classList.toggle('on', body.dataset.base === 'on');
+  }});
   document.getElementById('labelBtn').addEventListener('click', function () {{
     labelsOn = !labelsOn;
     this.classList.toggle('on', labelsOn);
@@ -214,6 +222,10 @@ The browser's font is not SF Pro: positions are exact, glyph widths are not.</p>
     if (k === 'g') {{ cell = cell === 0 ? 40 : (cell === 40 ? 20 : 0); paint(); }}
     if (k === 'u') {{ units = !units; paint(); }}
     if (k === 'l') {{ labelsOn = !labelsOn; paint(); }}
+    if (k === 'b') {{
+      body.dataset.base = body.dataset.base === 'on' ? 'off' : 'on';
+      document.getElementById('baseBtn').classList.toggle('on', body.dataset.base === 'on');
+    }}
   }});
   const want = new URLSearchParams(location.search).get('beat');
   if (want) document.querySelector(`[data-beat="${{want}}"]`)?.scrollIntoView({{ block: 'start' }});
