@@ -43,13 +43,16 @@ extension Tokens.TypeScale.Step {
 
 extension Layout.Element {
     /// The box an anchored run occupies, in SwiftUI's top-left space: where the frame starts, how
-    /// wide it may run, and which edge the words hang from. A `centre` runs the full width, so the
-    /// middle it centres on is the screen's own middle, not the middle of the gutters.
+    /// wide it may run, and which edge the words hang from. Every box keeps the far gutter, so a
+    /// long line **wraps inside the margins** instead of running to the screen edge — the width is
+    /// what makes `we all spend 30 years…` break in two. A `centre` box is the two gutters, whose
+    /// middle is the screen's own middle.
     func box(width canvasWidth: CGFloat) -> (x: CGFloat, width: CGFloat, alignment: Alignment) {
+        let gutter = Tokens.Chrome.gutter
         switch x {
-        case .left(let v): return (v, max(0, canvasWidth - v), .leading)
-        case .right(let v): return (0, max(0, v), .trailing)
-        case .centre: return (0, canvasWidth, .center)
+        case .left(let v): return (v, max(0, canvasWidth - v - gutter), .leading)
+        case .right(let v): return (gutter, max(0, v - gutter), .trailing)
+        case .centre: return (gutter, max(0, canvasWidth - 2 * gutter), .center)
         }
     }
 

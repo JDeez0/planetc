@@ -213,10 +213,14 @@ function draw() {
     // Rows: every interior line, labelled with its height above the origin (D-127). So the line at
     // the top of the foot band reads 0 and the screen's top edge — unlabelled, like the columns'
     // left edge — reads 840. Both grids print the same number at the same height.
-    for (let i = 1; i <= rows; i++) {
+    // rows are anchored at the page's own bottom edge (D-134): 0 is the very bottom, and the
+    // top edge lands wherever the cells finish — 874 is not a multiple of 40, and that is fine
+    for (let i = 0; i <= rows; i++) {
+      const y = i * cell;
+      if (y >= CANVAS.h) break;
       const el = document.createElement('i');
-      el.style.top = `${i * cell}px`;
-      el.textContent = unit(ORIGIN - i * cell);
+      el.style.top = `${ORIGIN - y}px`;
+      el.textContent = unit(y);
       left.append(el);
     }
   });

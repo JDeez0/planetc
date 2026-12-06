@@ -316,9 +316,9 @@ struct OnboardingScreen: View {
             )
     }
 
-    /// The `continue` button: a capsule 30 pt tall and fully rounded, the label at the statement
-    /// size in regular weight — bigger than it was and no longer bold (founder, 6 Dec) — with the
-    /// arrow the same size as the word. Its right edge sits on the x = 9 line (360 pt), so the
+    /// The `continue` button: a capsule 50 pt tall and fully rounded, **outline only** — no fill
+    /// (founder, 6 Dec) — the label at the statement size in regular weight, with the arrow the same
+    /// size as the word. Its right edge sits on the x = 9 line (360 pt), so the
     /// element's anchor is `right: 360`, not the old cell 9.5.
     private var continueAffordance: some View {
         HStack(spacing: 8) {
@@ -326,15 +326,17 @@ struct OnboardingScreen: View {
                 .typeStyle(
                     Tokens.TypeScale.statement,
                     weight: Tokens.TypeScale.Weight.regular,
-                    color: Tokens.Palette.base
+                    color: Tokens.Palette.accent
                 )
             Image(systemName: "arrow.right")
                 .font(.system(size: Tokens.TypeScale.statement.size, weight: .regular))
-                .foregroundStyle(Tokens.Palette.base)
+                .foregroundStyle(Tokens.Palette.accent)
         }
         .padding(.horizontal, Tokens.Chrome.button.padX)
         .frame(height: Tokens.Chrome.button.height)
-        .background(Capsule().fill(Tokens.Palette.accent))
+        .background(
+            Capsule().strokeBorder(Tokens.Palette.accent, lineWidth: Tokens.Chrome.button.stroke)
+        )
     }
 
     // MARK: - the plan sheet, and the hold arc

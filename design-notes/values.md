@@ -58,8 +58,9 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `chrome.pillPadX` | `26 pt` | P | S1 |
 | `chrome.pillPadY` | `14 pt` | P | S1 |
 | `chrome.pillRadius` | `14 pt` | P | S1 |
-| `chrome.button.height` | `30 pt` | P | S1 |
+| `chrome.button.height` | `50 pt` | P | S1 |
 | `chrome.button.padX` | `14 pt` | P | S1 |
+| `chrome.button.stroke` | `1.5 pt` | P | S1 |
 | `avatar.diameter` | `56 pt` | P | S1→S12 |
 | `grid.cell` | `40 pt` | P | S1 |
 | `dub.width` | `200 pt` | P | S1 |

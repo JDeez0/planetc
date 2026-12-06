@@ -112,12 +112,18 @@ PAGE = """<!doctype html>
   .grid {{ position:absolute; inset:0; pointer-events:none; opacity:0;
           background-image:linear-gradient(to right,#6FB6FF2E 1px,transparent 1px),
                            linear-gradient(to bottom,#6FB6FF2E 1px,transparent 1px);
-          background-size:var(--cell, 40px) var(--cell, 40px) }}
+          background-size:var(--cell, 40px) var(--cell, 40px);
+          background-position:0 var(--off, 0px) }}
   body[data-grid="on"] .grid {{ opacity:1 }}
   .origin {{ position:absolute; left:0; right:0; height:1px; background:#6FB6FF55; opacity:0 }}
-  /* the continue button, drawn at life size: a capsule the height the token says (D-132) */
+  /* copy, wrapped by the browser inside the same gutters the app keeps. The hairline is the
+     exact baseline; the glyphs sit on it to within the browser font's own metrics. */
+  .copy {{ position:absolute; font-family:-apple-system, system-ui, Segoe UI, sans-serif;
+          white-space:normal; overflow-wrap:break-word }}
+  .hair {{ position:absolute; height:1px; background:#F2F2F522 }}
+  /* the continue button, drawn at life size: a capsule the height the token says, outline only */
   .cap {{ position:absolute; display:flex; align-items:center; gap:8px; border-radius:999px;
-         background:{accent}; color:#0B0B10;
+         border:1.5px solid {accent}; color:{accent};
          font-family:-apple-system, system-ui, Segoe UI, sans-serif; font-weight:400;
          white-space:nowrap }}
   .cap span {{ opacity:.85 }}
@@ -149,8 +155,8 @@ The browser's font is not SF Pro: positions are exact, glyph widths are not.</p>
 <p class="small">{unstaged}</p>
 <script>
   const CANVAS = {{ w: {w}, h: {h}, foot: {foot} }};
-  const TOP = CANVAS.h;                      // y = 0 is the page's bottom edge (D-132)
-  const START = CANVAS.foot;                 // the canvas, and the 4 pt rhythm, start here
+  const TOP = CANVAS.h;                      // y = 0 is the page's own bottom edge (D-132)
+  const START = 0;                           // the cells are counted from that edge (D-134)
   const CELLS = {{ off: 0, '40': 40, '20': 20 }};
   const body = document.body;
   let cell = 0, units = true;
@@ -170,16 +176,18 @@ The browser's font is not SF Pro: positions are exact, glyph widths are not.</p>
       const head = shot.querySelector('.rt');
       const left = shot.querySelector('.rl');
       panel.style.setProperty('--cell', (cell || 40) + 'px');
+      // the lines are anchored at the bottom, so the lattice is offset by the remainder
+      panel.style.setProperty('--off', ((CANVAS.h % (cell || 40)) - (cell || 40)) + 'px');
       head.replaceChildren();
       left.replaceChildren();
       if (!cell) return;
-      // down the lead: every cell line, counted from the page's bottom edge, so a number grows as
-      // the eye climbs. In points it is the manifest's own y; in units it is the cell count from
-      // the top of the foot band, where the rhythm is anchored (0 = the first line).
-      for (let y = START; y < TOP; y += cell) {{
+      // down the lead: every cell line, counted from the page's own bottom edge — so 0 is the very
+      // bottom of the screen, a number grows as the eye climbs, and the top edge lands wherever the
+      // cells happen to finish (874 is not a multiple of 40, and that is fine: D-134).
+      for (let y = 0; y < TOP; y += cell) {{
         const el = document.createElement('i');
         el.style.top = (TOP - y) + 'px';
-        el.textContent = units ? fmt((y - START) / 40) : y;
+        el.textContent = units ? fmt(y / 40) : y;
         left.append(el);
       }}
       // across the head: every cell line from the left edge
@@ -265,7 +273,7 @@ def main(argv):
 
     panels = []
     for beat_id, beat, items in BEATS:
-        body, notes, buttons = [], [], []
+        body, notes, buttons, texts = [], [], [], []
         for item in items:
             kind = item[0]
             if kind == "copy":
@@ -281,13 +289,27 @@ def main(argv):
                     "body" if "continue" in element or "pill" in element else "statement")
                 size = token(tokens, f"type.size.{step}.size", 22)
                 track = token(tokens, f"type.size.{step}.tracking", 0)
-                weight = 600 if element in ("wordmark",) else (600 if "Button" in element else 400)
-                colour = ink if element in ("wordmark",) else muted
-                if element in ("continueButton", "plan"):
-                    colour = ink
-                anchor = {"left": "start", "centre": "middle", "right": "end"}[xa]
-                ty = down(yv) if ya == "baseline" else down(yv) + size * 0.75
-                body.append(svg_text(text, xv, ty, size, weight, colour, anchor, track))
+                weight = 600 if element in ("wordmark",) else 400
+                colour = ink if element in ("wordmark", "continueButton", "continueButton.thrown") else muted
+                # the same box the app gives the run: the far gutter is always kept, so the line
+                # wraps where the render would wrap it
+                if xa == "left":
+                    left, width, align = xv, canvas["width"] - xv - gutter, "left"
+                elif xa == "right":
+                    left, width, align = gutter, xv - gutter, "right"
+                else:
+                    left, width, align = gutter, canvas["width"] - 2 * gutter, "center"
+                baseline = down(yv) if ya == "baseline" else down(yv) + size * 0.75
+                # the hairline is exact; the glyphs sit on it to within the browser font's metrics
+                texts.append(
+                    f'<div class="hair" style="top:{baseline:g}px; left:{left:g}px; width:{width:g}px"></div>'
+                )
+                texts.append(
+                    f'<div class="copy" style="top:{baseline - size * 0.945:g}px; left:{left:g}px;'
+                    f' width:{width:g}px; font-size:{size:g}px; line-height:{(size * 1.27):g}px;'
+                    f' font-weight:{weight}; letter-spacing:{track:g}px; color:{colour};'
+                    f' text-align:{align}">{html.escape(text)}</div>'
+                )
                 notes.append(f"{copy_id} · {element}")
             elif kind == "sun":
                 _, element = item
@@ -342,7 +364,8 @@ def main(argv):
                 size = token(tokens, "type.size.statement.size", 22)
                 height = token(tokens, "chrome.button.height", 30)
                 padx = token(tokens, "chrome.button.padX", 14)
-                top = down(yv) - size * 0.75          # the label's baseline, less its ascender
+                inside = (height - size * 1.27) / 2 + size * 0.945   # baseline inside the capsule
+                top = down(yv) - inside
                 buttons.append(
                     f'<div class="cap" style="top:{top:g}px; right:{canvas["width"] - xv:g}px;'
                     f' height:{height:g}px; padding:0 {padx:g}px; font-size:{size:g}px">'
@@ -393,7 +416,7 @@ def main(argv):
             + "".join(body) +
             f'</svg><div class="grid"></div>'
             f'<div class="origin" style="top:{down(0)}px"></div>'
-            + "".join(buttons) + '</div></div>'
+            + "".join(buttons) + "".join(texts) + '</div></div>'
             f'<figcaption><b>{beat_id}</b> · {beat}<br>{"<br>".join(html.escape(n) for n in notes)}</figcaption>'
             f'</figure>'
         )
