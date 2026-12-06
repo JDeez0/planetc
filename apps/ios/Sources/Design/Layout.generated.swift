@@ -56,5 +56,5 @@ enum Layout {
     /// S3, S3b — the phrase above the sun, centred on the screen's middle
     static let s3_line1 = Element(x: .centre(201), y: .baseline(680), note: "the phrase above the sun, centred on the screen's middle")
     /// S3, S3b — the user's icon on S3, 20 pt higher than where S3c and S4 keep it
-    static let s3_sun = Element(x: .centre(201), y: .centre(500), note: "the user's icon on S3, 20 pt higher than where S3c and S4 keep it")
+    static let s3_sun = Element(x: .centre(201), y: .centre(520), note: "the user's icon on S3, 20 pt higher than where S3c and S4 keep it")
 }

@@ -156,6 +156,7 @@ may be built on them.
 134. 2026-12-06 — The lattice is anchored at the page's bottom edge; the composition moved with it
 135. 2026-12-06 — S2's third line and its colourways rise another 20 pt
 136. 2026-12-06 — The `continue` capsule: 44 pt, a 1 pt outline, a muted tint
+137. 2026-12-06 — S3's sun rises another 20 pt
 
 ## Current truth (read first)
 
@@ -3352,3 +3353,21 @@ lands too grey or too blue on the render. The sheet draws the capsule from the s
 the button in the board and the button in the app cannot drift.
 
 **Status:** decided by founder (6 Dec); assistant picked the tint.
+
+## 2026-12-06 — S3's sun rises another 20 pt
+
+**Decision.** On **S3** and **S3b** the sun's centre moves from 500 to **520** — 20 pt higher, and
+exactly 13 cells above the page's bottom edge. S4 keeps `sun.alone` at 480, S3c keeps it too.
+
+**Why.** The founder, 6 Dec: *"move the sun on s3 up 20 points"*. With the phrase centred above it,
+the sun sits better a little further from the words and nearer the top of its own screen.
+
+**Alternatives.** Move the shared `sun.alone` and take S3c and S4 with it (rejected — that is the
+split D-131 already made, and this is the second time the founder has wanted S3 alone to differ).
+
+**Consequences.** S3 and S3b still move together, being one screen with a second line arriving; the
+gap between S3b's second line (560) and the sun (520) is now 40 pt rather than 60, which is the air
+the founder judged on the pass-3 render — so that judgement is worth re-checking on the next render.
+`paper.py` redraws it; nothing was rendered.
+
+**Status:** decided by founder (6 Dec); assistant carried the row.

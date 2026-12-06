@@ -23,6 +23,6 @@ a multiple of 4 and a whole cell is a multiple of 40.
 | `continueButton.thrown` | S3c | right 360 | baseline **240** | 634 | `continue` after the throw — right edge on the x = 9 line |
 | `s2.line3` | S2 | left 24 | baseline **400** | 474 | `What's your color?` — S2 only, 20 pt above S1's third line |
 | `s3.line1` | S3, S3b | centre 201 | baseline **680** | 194 | the phrase above the sun, centred on the screen's middle |
-| `s3.sun` | S3, S3b | centre 201 | centre **500** | 374 | the user's icon on S3, 20 pt higher than where S3c and S4 keep it |
+| `s3.sun` | S3, S3b | centre 201 | centre **520** | 354 | the user's icon on S3, 20 pt higher than where S3c and S4 keep it |
 
 An element with no call site is dead; `scripts/check.sh` fails on one.
