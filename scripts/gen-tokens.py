@@ -91,21 +91,45 @@ def weight_literal(value):
 
 # --- emitting the Swift -----------------------------------------------------------------
 
+def camel(key):
+    """`button.height` -> `buttonHeight`, `topAir` -> `topAir`."""
+    head, *rest = key.split(".")
+    return head + "".join(word[:1].upper() + word[1:] for word in rest)
+
+
+ENUMERATED = ("chrome.", "color.")
+NOT_ENUMERATED = ("color.sun.", "color.dim.")   # these belong to Sun and Dim
+
+
+def palette_values(tokens):
+    """Every `color.*` value, except the sun's and the dim's, which have their own enums."""
+    return {
+        key[len("color."):]: value
+        for key, _, value, _, _ in tokens
+        if key.startswith("color.") and not key.startswith(NOT_ENUMERATED)
+    }
+
+
+def chrome_lines(tokens):
+    """Every `chrome.*` value, generated — never a hand-written list.
+
+    That list used to be written out by hand, and it silently dropped whatever came later:
+    `chrome.button.height` was in the JSON, in the values sheet and in no Swift at all, so the app
+    would have failed to compile and nothing here noticed. Enumerating the JSON cannot fall behind.
+    `avatar.diameter` is chrome in use, so it rides along.
+    """
+    values = {key[len("chrome."):]: value for key, _, value, _, _ in tokens if key.startswith("chrome.")}
+    values.update({key: value for key, _, value, _, _ in tokens if key.startswith("avatar.")})
+    lines = ["    enum Chrome {"]
+    for key in sorted(values):
+        lines.append(f"        static let {camel(key)}: CGFloat = {dimension(values[key])}")
+    lines.append("    }")
+    return lines
+
+
 def swift(tokens):
     by_path = {t[0]: t for t in tokens}
 
-    plan_palette = [
-        ("base", "color.base"),
-        ("text", "color.text"),
-        ("textMuted", "color.text.muted"),
-        ("textFaint", "color.text.faint"),
-        ("accent", "color.accent"),
-        ("planet1", "color.planet.1"),
-        ("planet2", "color.planet.2"),
-        ("planet3", "color.planet.3"),
-        ("planet4", "color.planet.4"),
-        ("planet5", "color.planet.5"),
-    ]
     steps = [
         ("body", "type.size.body"),
         ("statement", "type.size.statement"),
@@ -121,8 +145,8 @@ def swift(tokens):
         "enum Tokens {",
         "    enum Palette {",
     ]
-    for name, path in plan_palette:
-        lines.append(f"        static let {name} = SwiftUI.Color(hex: 0x{hex_of(by_path[path][2]):06X})")
+    for key, value in sorted(palette_values(tokens).items()):
+        lines.append(f"        static let {camel(key)} = SwiftUI.Color(hex: 0x{hex_of(value):06X})")
     lines += [
         "        static let planets: [SwiftUI.Color] = [planet1, planet2, planet3, planet4, planet5]",
         "    }",
@@ -194,17 +218,7 @@ def swift(tokens):
         f"        static let width: CGFloat = {dimension(by_path['arc.segment.width'][2])}",
         "    }",
         "",
-        "    enum Chrome {",
-        f"        static let avatarDiameter: CGFloat = {dimension(by_path['avatar.diameter'][2])}",
-        f"        static let topAir: CGFloat = {dimension(by_path['chrome.topAir'][2])}",
-        f"        static let gutter: CGFloat = {dimension(by_path['chrome.gutter'][2])}",
-        f"        static let bottomAir: CGFloat = {dimension(by_path['chrome.bottomAir'][2])}",
-        f"        static let tabBarHeight: CGFloat = {dimension(by_path['chrome.tabBar.height'][2])}",
-        f"        static let tabGlyph: CGFloat = {dimension(by_path['chrome.tabGlyph'][2])}",
-        f"        static let pillPadX: CGFloat = {dimension(by_path['chrome.pillPadX'][2])}",
-        f"        static let pillPadY: CGFloat = {dimension(by_path['chrome.pillPadY'][2])}",
-        f"        static let pillRadius: CGFloat = {dimension(by_path['chrome.pillRadius'][2])}",
-        "    }",
+        *chrome_lines(tokens),
         "",
         "    enum Dub {",
         f"        static let width: CGFloat = {dimension(by_path['dub.width'][2])}",
@@ -227,6 +241,24 @@ def swift(tokens):
 
 
 # --- emitting the values sheet ----------------------------------------------------------
+
+def missing_from_swift(tokens, generated):
+    """Every leaf path must show up in the generated Swift under some name.
+
+    The Chrome enum was hand-written and silently dropped `chrome.button.height`; the file compiled
+    nowhere and nothing complained, because `check.sh` only parses. This is the cheap assertion that
+    would have caught it, and it applies to every group, not just Chrome.
+    """
+    missing = []
+    for path, _, _, _, _ in tokens:
+        if not path.startswith(ENUMERATED) or path.startswith(NOT_ENUMERATED):
+            continue
+        group = "color." if path.startswith("color.") else "chrome."
+        tail = camel(path[len(group):] if path.startswith(group) else path)
+        if tail not in generated:
+            missing.append(path)
+    return missing
+
 
 def values_sheet(tokens):
     lines = [
@@ -324,13 +356,22 @@ def main(argv):
     tokens = leaves(load())
     if "--check" in argv:
         problems, summary = check(tokens)
-        print(f"  ok   {summary}")
+        problems += [f"{path} is in tokens.json and not in the generated Swift"
+                     for path in missing_from_swift(tokens, SWIFT_PATH.read_text())]
+        print(f"  ok   {summary}" if not problems else f"  ..   {summary}")
         for problem in problems:
             print(f"  FAIL {problem}")
         return 1 if problems else 0
 
+    generated = swift(tokens)
+    lost = missing_from_swift(tokens, generated)
+    if lost:
+        for path in lost:
+            print(f"  FAIL {path} is in tokens.json and not in the generated Swift")
+        return 1
+
     SWIFT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    SWIFT_PATH.write_text(swift(tokens))
+    SWIFT_PATH.write_text(generated)
     VALUES_PATH.parent.mkdir(parents=True, exist_ok=True)
     VALUES_PATH.write_text(values_sheet(tokens))
     print(f"wrote {SWIFT_PATH.relative_to(ROOT)}")

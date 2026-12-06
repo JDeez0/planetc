@@ -57,16 +57,6 @@
       "screen": "S2",
       "note": "the five colourways, below S2's third phrase"
     },
-    "right.line1": {
-      "x": {
-        "right": 380
-      },
-      "y": {
-        "baseline": 680
-      },
-      "screen": "S3, S3b, S4",
-      "note": "the phrase above the sun, right edge at cell 9.5"
-    },
     "continueButton": {
       "x": {
         "right": 360
@@ -116,6 +106,26 @@
       },
       "screen": "S3, S3b, S3c, S4",
       "note": "the user's icon — one place on every screen that shows it (D-139); 13 cells above the page's edge"
+    },
+    "count": {
+      "x": {
+        "right": 378
+      },
+      "y": {
+        "baseline": 792
+      },
+      "screen": "S3c, S4",
+      "note": "the point count — badge and number — on the grid, right edge at the gutter"
+    },
+    "plans.line1": {
+      "x": {
+        "centre": 201
+      },
+      "y": {
+        "baseline": 280
+      },
+      "screen": "S4",
+      "note": "the plan sentence — centred on the screen's middle, seven cells up from the page's edge"
     }
   }
 }

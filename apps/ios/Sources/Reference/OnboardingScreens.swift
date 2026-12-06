@@ -68,7 +68,11 @@ struct OnboardingScreen: View {
                     )
                 )
             if beat == .dubThrown || beat == .plans {
-                counter(shownAt: canvas.width - Tokens.Chrome.gutter)
+                Placed(
+                    element: Layout.count,
+                    baseline: Tokens.TypeScale.statement.firstBaseline,
+                    canvasWidth: canvas.width
+                ) { _ in counter }
             }
 
         case .sheet, .sheetSkipped:
@@ -113,21 +117,38 @@ struct OnboardingScreen: View {
         }
     }
 
-    /// The point count: a solid `W` badge, then the number — the ordinary text at the ordinary
-    /// weight, in the point gold (founder, 6 Dec; D-141). It starts on S3c and stays on every
-    /// screen after it.
-    private func counter(shownAt x: CGFloat) -> some View {
+    /// The point count: a grey `W` badge, then the number in the point gold. The **number** sits on
+    /// a grid baseline (`count` in the manifest); the badge does not share that baseline — its box
+    /// is **centred on the number's optical middle**, so the `W` rides higher than the digits
+    /// (founder, 6 Dec; D-143).
+    private var counter: some View {
         HStack(alignment: .firstTextBaseline, spacing: 6) {
-            Text("🆆").typeStyle(Tokens.TypeScale.statement)
-            Text("1").typeStyle(
-                Tokens.TypeScale.statement,
-                weight: Tokens.TypeScale.Weight.regular,
-                color: Tokens.Palette.point
-            )
+            counterBadge
+                .alignmentGuide(.firstTextBaseline) { guide in
+                    // the guide is "this point lands on the baseline": put it half a cap-height
+                    // below the badge's centre, so the centre lands on the digits' middle
+                    guide[VerticalAlignment.center] + Tokens.TypeScale.statement.capHeight / 2
+                }
+            Text("1")
+                .typeStyle(
+                    Tokens.TypeScale.statement,
+                    weight: Tokens.TypeScale.Weight.regular,
+                    color: Tokens.Palette.point
+                )
         }
-        .padding(.horizontal, Tokens.Chrome.gutter)
-        .padding(.top, Tokens.Chrome.topAir)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+    }
+
+    /// The badge: a grey tile with a `W` cut out of it. Drawn rather than typed, because an emoji
+    /// cannot be given a colour — and the box is what has to line up, not the glyph.
+    private var counterBadge: some View {
+        RoundedRectangle(cornerRadius: Tokens.Chrome.badgeRadius, style: .continuous)
+            .fill(Tokens.Palette.textFaint)
+            .frame(width: Tokens.Chrome.badgeSize, height: Tokens.Chrome.badgeSize)
+            .overlay {
+                Text("W")
+                    .font(.system(size: Tokens.Chrome.badgeSize * 0.58, weight: .bold))
+                    .foregroundStyle(Tokens.Palette.base)
+            }
     }
 
     // MARK: - the copy
@@ -228,11 +249,12 @@ struct OnboardingScreen: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
 
         case .plans:
-            // S4 is one sentence above the sun. The `new plan` pill and the dub were removed by
-            // the founder on 6 Dec (D-139); the words are the register's, C-011.
+            // S4 is one sentence, centred on the screen's middle with its baseline seven cells up
+            // (`plans.line1`). The `new plan` pill and the dub were removed by the founder on
+            // 6 Dec (D-139); the words are the register's, C-011.
             ZStack(alignment: .topLeading) {
                 Placed(
-                    element: Layout.right_line1,
+                    element: Layout.plans_line1,
                     baseline: Tokens.TypeScale.statement.firstBaseline,
                     canvasWidth: canvas.width
                 ) { alignment in
@@ -303,10 +325,10 @@ struct OnboardingScreen: View {
                 .font(.system(size: Tokens.TypeScale.buttonLabel.size, weight: .regular))
                 .foregroundStyle(Tokens.Palette.accentMuted)
         }
-        .padding(.horizontal, Tokens.Chrome.button.padX)
-        .frame(height: Tokens.Chrome.button.height)
+        .padding(.horizontal, Tokens.Chrome.buttonPadX)
+        .frame(height: Tokens.Chrome.buttonHeight)
         .background(
-            Capsule().strokeBorder(Tokens.Palette.accentMuted, lineWidth: Tokens.Chrome.button.stroke)
+            Capsule().strokeBorder(Tokens.Palette.accentMuted, lineWidth: Tokens.Chrome.buttonStroke)
         )
     }
 

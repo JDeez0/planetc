@@ -37,7 +37,7 @@ enum Copy {
     static let c010 = "You deserve it. j using this app counts"
 
     /// C-011 · S4 plans
-    static let c011 = "Swipe down to plan your dubs and earn more points"
+    static let c011 = "To plan your dubs and earn more points, swipe down twice."
 
     /// C-012 · —
     static let c012 = "new plan"

@@ -31,6 +31,10 @@ extension Tokens.TypeScale.Step {
         max(0, lineHeight * size - UIFont.systemFont(ofSize: size).lineHeight)
     }
 
+    /// Cap height — the top of a capital or a digit. The badge is centred on the number's optical
+    /// middle, which is half of this above its baseline (D-143).
+    var capHeight: CGFloat { UIFont.systemFont(ofSize: size).capHeight }
+
     /// The distance from the top of the type's line box to its first baseline. Placing *this*,
     /// not the box's top, is what puts a baseline on a grid line (D-118).
     var firstBaseline: CGFloat { UIFont.systemFont(ofSize: size).ascender }
@@ -83,6 +87,14 @@ extension Layout.Element {
         case .baseline(let v): cy = Layout.origin - v + size.height / 2
         }
         return CGPoint(x: cx, y: cy)
+    }
+}
+
+extension Tokens.TypeScale {
+    /// The `continue` button's label: the statement face **one point smaller** (founder, 6 Dec) —
+    /// a scaled step rather than a third size in the scale, so D-117's two sizes still hold.
+    static var buttonLabel: Step {
+        statement.scaled((statement.size - 1) / statement.size)
     }
 }
 

@@ -4,16 +4,18 @@ import SwiftUI
 
 enum Tokens {
     enum Palette {
-        static let base = SwiftUI.Color(hex: 0x0B0B10)
-        static let text = SwiftUI.Color(hex: 0xF2F2F5)
-        static let textMuted = SwiftUI.Color(hex: 0x9C9CA8)
-        static let textFaint = SwiftUI.Color(hex: 0x5F5F6C)
         static let accent = SwiftUI.Color(hex: 0xBFD9FF)
+        static let accentMuted = SwiftUI.Color(hex: 0x92A6C2)
+        static let base = SwiftUI.Color(hex: 0x0B0B10)
         static let planet1 = SwiftUI.Color(hex: 0x5B8DEF)
         static let planet2 = SwiftUI.Color(hex: 0x38BDB2)
         static let planet3 = SwiftUI.Color(hex: 0xA8CE5A)
         static let planet4 = SwiftUI.Color(hex: 0xF0B44C)
         static let planet5 = SwiftUI.Color(hex: 0xE5739B)
+        static let point = SwiftUI.Color(hex: 0xE9CD8F)
+        static let text = SwiftUI.Color(hex: 0xF2F2F5)
+        static let textFaint = SwiftUI.Color(hex: 0x5F5F6C)
+        static let textMuted = SwiftUI.Color(hex: 0x9C9CA8)
         static let planets: [SwiftUI.Color] = [planet1, planet2, planet3, planet4, planet5]
     }
 
@@ -81,14 +83,19 @@ enum Tokens {
 
     enum Chrome {
         static let avatarDiameter: CGFloat = 56
-        static let topAir: CGFloat = 64
-        static let gutter: CGFloat = 24
+        static let badgeRadius: CGFloat = 4
+        static let badgeSize: CGFloat = 20
         static let bottomAir: CGFloat = 48
-        static let tabBarHeight: CGFloat = 84
-        static let tabGlyph: CGFloat = 22
+        static let buttonHeight: CGFloat = 44
+        static let buttonPadX: CGFloat = 14
+        static let buttonStroke: CGFloat = 1
+        static let gutter: CGFloat = 24
         static let pillPadX: CGFloat = 26
         static let pillPadY: CGFloat = 14
         static let pillRadius: CGFloat = 14
+        static let tabBarHeight: CGFloat = 84
+        static let tabGlyph: CGFloat = 22
+        static let topAir: CGFloat = 64
     }
 
     enum Dub {

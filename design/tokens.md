@@ -76,6 +76,8 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `chrome.bottomAir` | dimension | `48pt` | P | S1→S2 | air below the lowest content, above the tab bar's floor |
 | `chrome.tabBar.height` | dimension | `84pt` | P | S1→S2 | includes the home-indicator inset; S2 owns the chrome pack |
 | `chrome.tabGlyph` | dimension | `22pt` | P | S1→S2 | the tab glyph's box; the glyphs themselves are S14's lexicon |
+| `chrome.badge.size` | dimension | `20pt` | P | S1 | the `W` badge that leads the point count; its tile is square |
+| `chrome.badge.radius` | dimension | `4pt` | P | S1 | the badge's corner radius |
 | `chrome.button.height` | dimension | `44pt` | P | S1 | the `continue` button's height — a capsule, so its radius is half of this |
 | `chrome.button.stroke` | dimension | `1pt` | P | S1 | the `continue` button's outline weight; the button has no fill |
 | `chrome.button.padX` | dimension | `14pt` | P | S1 | the `continue` button's horizontal padding, each side |

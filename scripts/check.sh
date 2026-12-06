@@ -148,6 +148,31 @@ if [ -z "$orphans$ghosts" ]; then pass "layout: every element is used, every use
   [ -n "$ghosts" ] && bad "layout: placed but not in the manifest:$ghosts"
 fi
 
+# --- 14b. every token a view names exists in the generated Swift -------------------
+# `check.sh` can only parse Swift on Linux, so a reference to a token that was never generated
+# would sail through until a Mac tried to compile it. That is exactly what happened to
+# `chrome.button.height` (D-143): the token was in the JSON and in no Swift at all. Naming the
+# groups a view may reach into and checking each name against the generated file is the cheap
+# stand-in for a type check.
+ghostnames=$(python3 - <<'PY2'
+import re, pathlib
+generated = "\n".join(p.read_text() for p in pathlib.Path("apps/ios/Sources").rglob("*.swift"))
+groups = "Palette|Chrome|TypeScale|Dub|Arc|Grid|Motion|Sun|Dim|Planet|Orbit|Sky"
+used = set()
+for path in pathlib.Path("apps/ios/Sources").rglob("*.swift"):
+    if path.name.endswith(".generated.swift"):
+        continue
+    used |= set(re.findall(rf"Tokens\.(?:{groups})\.([A-Za-z_][A-Za-z0-9_]*)", path.read_text()))
+declared = lambda name: re.search(
+    rf"(static (?:let|var) {name}\b|(?:enum|struct|class|protocol) {name}\b)", generated)
+missing = sorted(n for n in used if not declared(n))
+print("\n".join(missing))
+PY2
+)
+if [ -z "$ghostnames" ]; then pass "tokens: every token a view names was generated"; else
+  bad "tokens: named in the Swift and never generated — this would not compile:"
+  printf '%s\n' "$ghostnames" | sed 's/^/       /'; fi
+
 # --- 15. the words have one home too (D-128) ------------------------------------
 copyout=$(python3 scripts/gen-copy.py --check 2>&1)
 if [ "$?" -eq 0 ]; then pass "copy: COPY.md and Copy.generated.swift agree"; else

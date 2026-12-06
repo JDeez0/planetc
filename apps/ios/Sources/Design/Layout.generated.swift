@@ -37,8 +37,6 @@ enum Layout {
     static let left_line3 = Element(x: .left(24), y: .baseline(360), note: "the third left-justified phrase")
     /// S2 — the five colourways, below S2's third phrase
     static let left_swatches = Element(x: .left(24), y: .top(360), note: "the five colourways, below S2's third phrase")
-    /// S3, S3b, S4 — the phrase above the sun, right edge at cell 9.5
-    static let right_line1 = Element(x: .right(380), y: .baseline(680), note: "the phrase above the sun, right edge at cell 9.5")
     /// S1, S2, S3c — `continue` — one place on every screen that shows it, right edge on the x = 9 line
     static let continueButton = Element(x: .right(360), y: .baseline(200), note: "`continue` — one place on every screen that shows it, right edge on the x = 9 line")
     /// S5, S5b — the sheet's frame: its top edge and its horizon arc across the full width; the seven fields hang from a stack inside, and its height is still a fraction
@@ -49,4 +47,8 @@ enum Layout {
     static let s3_line1 = Element(x: .centre(201), y: .baseline(680), note: "the phrase above the sun, centred on the screen's middle")
     /// S3, S3b, S3c, S4 — the user's icon — one place on every screen that shows it (D-139); 13 cells above the page's edge
     static let sun = Element(x: .centre(201), y: .centre(520), note: "the user's icon — one place on every screen that shows it (D-139); 13 cells above the page's edge")
+    /// S3c, S4 — the point count — badge and number — on the grid, right edge at the gutter
+    static let count = Element(x: .right(378), y: .baseline(792), note: "the point count — badge and number — on the grid, right edge at the gutter")
+    /// S4 — the plan sentence — centred on the screen's middle, seven cells up from the page's edge
+    static let plans_line1 = Element(x: .centre(201), y: .baseline(280), note: "the plan sentence — centred on the screen's middle, seven cells up from the page's edge")
 }

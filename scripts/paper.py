@@ -64,7 +64,7 @@ BEATS = [
         ("counter", None),
     ]),
     ("S4", "plans", [
-        ("copy", "right.line1", "C-011"),
+        ("copy", "plans.line1", "C-011"),
         ("sun", "sun"),
         ("counter", None),
     ]),
@@ -396,11 +396,31 @@ def main(argv):
                 )
                 notes.append(f"{copy_id} · {element} — capsule {height:g} pt tall, {size:g} pt label")
             elif kind == "counter":
+                # the count: a grey `W` tile, then the number in the point gold. The number sits on
+                # a grid baseline (`count`); the tile is centred on the number's optical middle, not
+                # on the baseline — which is why the W rides higher than the digit (D-143).
+                row = layout["elements"]["count"]
+                (xa, xv), = [(k, v) for k, v in row["x"].items()]
+                (ya, yv), = [(k, v) for k, v in row["y"].items()]
                 size = token(tokens, "type.size.statement.size", 22)
                 gold = token(tokens, "color.point", "#E9CD8F")
-                body.append(svg_text("🆆 1", canvas["width"] - gutter,
-                                     top_air + size * 0.945, size, 400, gold, "end"))
-                notes.append("the count · a W badge and the number, in the point gold")
+                side = token(tokens, "chrome.badge.size", 20)
+                radius = token(tokens, "chrome.badge.radius", 4)
+                tile = token(tokens, "color.text.faint", "#5F5F6C")
+                digit = size * 0.6                       # a tabular digit's advance, near enough
+                baseline = down(yv)
+                num_x = xv
+                badge_x = num_x - digit - 6 - side
+                badge_y = baseline - size * 0.714 / 2 - side / 2
+                body.append(
+                    f'<rect x="{badge_x:g}" y="{badge_y:g}" width="{side:g}" height="{side:g}" '
+                    f'rx="{radius:g}" fill="{tile}"/>'
+                )
+                body.append(svg_text("W", badge_x + side / 2,
+                                     badge_y + side / 2 + side * 0.58 * 0.36,
+                                     side * 0.58, 700, base, "middle"))
+                body.append(svg_text("1", num_x, baseline, size, 400, gold, "end"))
+                notes.append("the count · a W badge centred on the digit, in the point gold")
             elif kind == "sheet":
                 _, element, copy_id = item
                 row = layout["elements"][element]

@@ -162,6 +162,9 @@ may be built on them.
 140. 2026-12-06 — `continue` is one row again, on every screen that shows it
 141. 2026-12-06 — The point count: a solid W badge, then the number in light gold
 142. 2026-12-06 — The `continue` label is one point smaller than the copy
+143. 2026-12-06 — The point badge is grey, drawn, and centred on the digit
+144. 2026-12-06 — S4's sentence is centred, seven cells up
+145. 2026-12-06 — Tokens are enumerated from the JSON, never hand-listed
 
 ## Current truth (read first)
 
@@ -3508,3 +3511,88 @@ the capsule reads `statement − 1` rather than a number, so it cannot drift whe
 is judged and changed.
 
 **Status:** decided by founder (6 Dec).
+
+## 2026-12-06 — The point badge is grey, drawn, and centred on the digit
+
+**Decision.** The point count is **a grey tile with a `W` cut out of it, then the number in the point
+gold**. The **number sits on a grid baseline** (`count` in the manifest, right edge at the gutter).
+The **badge does not share that baseline**: its box is centred on the number's **optical middle** —
+half a cap height above the baseline — so the `W` rides higher than the digit and the two boxes line
+up on the y axis. The tile is drawn (`RoundedRectangle` + `Text("W")`), not typed as an emoji.
+
+**Why.** The founder, 6 Dec: *"make the W emoji grey colored but keep the number the same gold color.
+put the whole element (w and numbe included) on a proper basline. then shift the 'w' up enough points
+that the center of that letter is in the center of the number."* An emoji cannot be given a colour —
+`foregroundStyle` does not tint an emoji glyph — so a grey `🆆` is only possible as a shape. The
+baseline instruction is why the count stopped being chrome: it was padded off the corner with
+`chrome.topAir`, which put its baseline wherever the ascender landed, so it now has a manifest row and
+a baseline on the grid like every other line of text.
+
+**Alternatives.** Keep the emoji and accept its own colours (rejected: it is the one thing the
+instruction rules out). Align the badge on the shared baseline (rejected: it is the second half of the
+instruction). Leave the count on `chrome.topAir` (rejected: "a proper baseline" is the ask, and a
+padded top is not one).
+
+**Consequences.** Two chrome tokens (`badge.size` 20, `badge.radius` 4) and one manifest row
+(`count`) carry it. The centring is done with an `alignmentGuide(.firstTextBaseline)` that returns
+`centre + capHeight/2`, so it holds at any future type size instead of being a magic offset; `capHeight`
+is now a computed property on a type step. The glyph sits at 0.58 of the tile, which is a drawn ratio
+rather than a token — it is a mark, not type. The sheet draws the same tile from the same tokens.
+
+**Status:** decided by founder (6 Dec); assistant picked the badge's size, radius and glyph ratio.
+
+---
+
+## 2026-12-06 — S4's sentence is centred, seven cells up
+
+**Decision.** S4's copy is `To plan your dubs and earn more points, swipe down twice.` — the founder's
+words, replacing the sentence written earlier the same day — **centred on the x axis** (centre 201)
+with its baseline at **y = 280**, which is seven cells above the page's bottom edge. S4 is then the
+sentence and the sun, nothing else.
+
+**Why.** The founder, 6 Dec: *"replace the text on s4 with 'To plan your dubs and earn more points,
+swipe down twice.'. also, center that text on the x axis. and put the baseline at y=7."* The full stop
+is theirs and stays; the sentence is now the whole of the screen's copy, so it reads as the instruction
+rather than as a caption above a button.
+
+**Alternatives.** Read `y=7` as 7 points (rejected: that is inside the home-indicator band, off the
+4 pt rhythm, and off the canvas — the only reading that lands anywhere is seven cells, and the ruler
+prints cells in units mode).
+
+**Consequences.** `right.line1` was renamed `plans.line1` and given a centre anchor — the old name said
+what the alignment used to be, and a row that lies about itself is worse than a rename. Nothing else
+referenced it, since S3 was given `s3.line1` in D-131. The sentence is long: at 22 pt it runs to two
+lines inside the 354 pt box, centred, and the second line is now a thing the render must show
+correctly.
+
+**Status:** decided by founder (6 Dec); assistant carried the row and the reading of `y=7`.
+
+---
+
+## 2026-12-06 — Tokens are enumerated from the JSON, never hand-listed
+
+**Decision.** `scripts/gen-tokens.py` generates `enum Chrome` and `enum Palette` by **reading
+`design/tokens.json`**, not from a list written in the script. It also **fails** if a `chrome.*` or
+`color.*` value does not reach the generated Swift. And `check.sh` fails if any `Tokens.X.y` named in
+a view was never generated.
+
+**Why.** The lists were hand-written, and a token added later was silently dropped. `chrome.button.height`,
+`chrome.button.stroke`, `color.accentMuted` and `color.point` were all in the JSON, in the values
+sheet, and in no Swift at all — the app would have failed to compile, and nothing noticed, because
+`check.sh` can only *parse* Swift on Linux and parsing does not resolve names. The same defect had
+also hidden the fact that `Tokens.TypeScale.buttonLabel` was referenced in three places and defined in
+none, which is why the label size never actually changed.
+
+**Alternatives.** Keep the lists and add a linter (rejected: the generator already knows the JSON, so
+the fix is to ask it rather than to police it). Compare the values sheet to the Swift (rejected: the
+sheet was also correct while the Swift was not, so the comparison would have passed).
+
+**Consequences.** Adding a `chrome.*` or `color.*` token now reaches the app with no edit to the
+generator. The groups still hand-listed (`type`, `arc`, `dub`, `grid`, `motion`, `sun`, `dim`,
+`orbit`, `sky`) keep the old risk and are named here as debt; the assertion is scoped to the two
+groups that are enumerated, so it cannot cry wolf about the others. Names changed shape where the
+JSON key has a dot: `chrome.button.height` is `Tokens.Chrome.buttonHeight`, flat rather than nested,
+which is what the call sites now say.
+
+**Status:** decided by the assistant (6 Dec) — a defect, not a preference; the founder's instruction
+exposed it.
