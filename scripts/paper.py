@@ -223,8 +223,17 @@ The browser's font is not SF Pro: positions are exact, glyph widths are not.</p>
 
 
 def token(node, path, default=None):
-    for part in path.split("."):
-        node = node.get(part, {}) if isinstance(node, dict) else {}
+    """`design/tokens.json` mixes nested groups with dotted *keys* (`chrome.button.height`), so at
+    each step the whole remaining path is tried as one key before it is split."""
+    parts = path.split(".")
+    for i, part in enumerate(parts):
+        if not isinstance(node, dict):
+            return default
+        rest = ".".join(parts[i:])
+        if rest in node:
+            node = node[rest]
+            break
+        node = node.get(part, {})
     if isinstance(node, dict):
         node = node.get("$value", default)
     if isinstance(node, dict):

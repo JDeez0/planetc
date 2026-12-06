@@ -153,6 +153,8 @@ may be built on them.
 131. 2026-12-06 — S2's third line and S3's arrangement are their own
 132. 2026-12-06 — y = 0 is the bottom edge of the page; nothing moved
 133. 2026-12-06 — `continue` is a capsule on the x = 9 line
+134. 2026-12-06 — The lattice is anchored at the page's bottom edge; the composition moved with it
+135. 2026-12-06 — S2's third line and its colourways rise another 20 pt
 
 ## Current truth (read first)
 
@@ -3275,3 +3277,54 @@ line box leaves about 1 pt above and below — the tightest the two sizes allow,
 the next render rather than a guess now. The `continue` glyph arrow is drawn at 22 pt.
 
 **Status:** decided by founder (6 Dec); assistant carried the tokens, the capsule and the anchor.
+
+## 2026-12-06 — The lattice is anchored at the page's bottom edge; the composition moved with it
+
+**Decision.** The **4 pt rhythm and the 40 pt cells are anchored at y = 0, the page's own bottom
+edge**. Every element of the composition moved **6 pt up** with them, so its relation to a cell line
+is exactly what it was and no relationship between elements changed. The screen is 21 cells and a
+34 pt remainder, so the top edge does not land on a line — accepted by the founder as the price.
+
+**Why.** The founder, 6 Dec, twice: *"i still dont see your changes to the y axis reflected, y=0 is
+still starting above the real bottom of the screen; it is okay that the top box will not end
+perfectly on a grid line"* — and then, asked what should happen to content that was laid out on a
+lattice anchored 34 pt higher: **snap it to the cells**. Moving the origin without the lattice left
+every element 2 pt off the 4 pt lines and 6 pt off the cells, which is an instrument that shows a
+mismatch instead of a design.
+
+**Alternatives.** Leave the content and let the grid show the mismatch (rejected). Snap only to the
+4 pt lines, 2 pt (rejected: every element would sit 4 pt off a cell, so the 40 pt grid would stop
+being structure). Snap each element to its *nearest* cell (rejected: it would have destroyed the
+20 pt steps the founder asked for on S2 — see below).
+
+**Consequences.** Every manifest `y` gained 6 — `wordmark` 474 → **480**, which is 394 pt down
+instead of 400, and exactly cell 12 above the page's edge. The generator's rule is now plain
+`y % 4 == 0` and the `foot` band is no longer an inset the rhythm has to work around; it is chrome,
+and the floor the dub and the tab bar stand on. **Three elements deliberately sit between cells**,
+because the founder placed them in 20 pt steps: `s2.line3` (400), `left.swatches` (360 and `s3.sun`
+(500) are half-cells, which is legal — a half cell is still a 4 pt line — and the 20 pt grid is the
+one that shows them. The notes in `design/layout.json` no longer restate the pt-down figure: the
+generated table computes it, so it can go stale in one home only.
+
+**Status:** decided by founder (6 Dec); assistant carried the shift and the generator rule.
+
+---
+
+## 2026-12-06 — S2's third line and its colourways rise another 20 pt
+
+**Decision.** `What's your color?` and the five colourways on **S2** rise a further **20 pt**:
+`s2.line3` 380 → **400**, `left.swatches` 340 → **360**. Every other element on S2 is untouched.
+
+**Why.** The founder, 6 Dec: *"move the 'whats your color' and the five dots on s2 up 20 pts but
+leave all the other content on it screen the same"*. This restates a move made the same day (D-131),
+which the founder could not see; asked, the answer was **another 20 on top**, so this entry records
+that the second request was a second move and not a stale tab.
+
+**Alternatives.** Treat it as already done (rejected by the founder's answer).
+
+**Consequences.** S2's own third line now sits 60 pt above S1's third line (400 against 360, i.e.
+five cells above the page's edge against four), and the colourways sit one cell under it. Both are
+half-cell positions — a half cell is a 4 pt line — so they read on the 20 pt grid and not on the
+40 pt one.
+
+**Status:** decided by founder (6 Dec).

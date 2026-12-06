@@ -7,7 +7,7 @@
 ## Where we are
 
 **The product model is closed.** Every object, every rule of the loop, the economy
-and the object set has a decision behind it: 133 entries, contiguous, none missing —
+and the object set has a decision behind it: 135 entries, contiguous, none missing —
 the product rules plus **D-100…D-116**, the method entries (design order, the
 onboarding composition, the copy protocol, the roles, the artifacts, the register,
 who authors, how the founder is prodded), the render pipeline's five (D-112…D-116),
@@ -20,8 +20,9 @@ ledger is not compressed — thoroughness over throughput, motion still parked. 
 rows turned to count up from the foot (**D-125**), S0's wordmark was centred (**D-126**), every
 hand-placed position moved into one manifest (**D-127**), the words moved into one home (**D-128**),
 and the plan sheet's frame joined the manifest (**D-129**); then **D-130** dropped S1 and S2 one cell, **D-131** gave S2's third line, S3's centred phrase and S3's sun rows of their own; **D-132** moved
-the origin to the page's bottom edge without moving a single element; and **D-133** made `continue`
-a capsule on the x = 9 line.
+the origin to the page's bottom edge without moving a single element; **D-133** made `continue` a capsule on the x = 9 line; **D-134** anchored the 4 pt rhythm and the
+40 pt cells at the page's own bottom edge and moved the whole composition 6 pt with them; and
+**D-135** raised S2's third line and colourways another 20 pt.
 
 Four entries still defer a *rule* rather than a value, and they are named debt, not
 closure: D-62's `0` key, D-88's burst-or-wobble, D-69's time-with-no-date state,
@@ -54,7 +55,9 @@ only on 4 pt lines** (D-118), so line boxes are 24 / 28 / 32 / 68 pt; `OnGrid` a
 `Support.swift` offset by the font's ascender so the baseline lands on the line, and every screen
 now places copy by line number rather than by stack spacing.
 
-**Pass 3, measured.** S0's wordmark on row 12 (400 pt), S1's phrases on 17, 14 and 10, S2's on 17, 14
+**Pass 3, measured.** (These are the numbers pass 3 was shot with. The manifest has since moved
+every element 6 pt up with the lattice — D-134 — and S2's third line and colourways twice by 20 —
+D-131, D-135 — so the PNGs and the manifest no longer agree on those cells.) S0's wordmark on row 12 (400 pt), S1's phrases on 17, 14 and 10, S2's on 17, 14
 and 10 with its swatches below on 9, `continue` on 6 with its right edge at 378–380 pt, S3's copy on
 17 (and 14 when the second line arrives), S4's sentence on 17 with the pill's label on 14, the sun on
 row 12 wherever it stands alone, and the dub at 199.3 × 119.7 pt centred at 201 with its foot 64 pt

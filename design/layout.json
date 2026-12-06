@@ -4,7 +4,7 @@
     "width": 402,
     "height": 874,
     "foot": 34,
-    "$description": "402 × 874 pt is the pinned render (D-114). y = 0 is the **bottom edge of the page** (D-132); the canvas starts `foot` pt above it, at the top of the home-indicator band, and that is where the 4 pt rhythm and the 40 pt cells are anchored. So a legal y is `foot + 4k`."
+    "$description": "402 × 874 pt is the pinned render (D-114). y = 0 is the **bottom edge of the page** and the 40 pt cells and the 4 pt rhythm are anchored there (D-134), so a legal y is a multiple of 4 and a whole cell is a multiple of 40. The screen is 21 cells and a 34 pt remainder, so the top edge does not land on a line."
   },
   "elements": {
     "wordmark": {
@@ -12,150 +12,150 @@
         "centre": 201
       },
       "y": {
-        "baseline": 474
+        "baseline": 480
       },
       "screen": "S0",
-      "note": "`planetc.` — centred on the screen's middle (D-126), 400 pt down"
+      "note": "`planetc.` — centred on the screen's middle (D-126)"
     },
     "left.line1": {
       "x": {
         "left": 24
       },
       "y": {
-        "baseline": 634
+        "baseline": 640
       },
       "screen": "S1, S2",
-      "note": "the first left-justified phrase; 240 pt down"
+      "note": "the first left-justified phrase"
     },
     "left.line2": {
       "x": {
         "left": 24
       },
       "y": {
-        "baseline": 514
+        "baseline": 520
       },
       "screen": "S1, S2",
-      "note": "the second left-justified phrase; 360 pt down"
+      "note": "the second left-justified phrase"
     },
     "left.line3": {
       "x": {
         "left": 24
       },
       "y": {
-        "baseline": 354
+        "baseline": 360
       },
       "screen": "S1, S2",
-      "note": "the third left-justified phrase; 520 pt down"
+      "note": "the third left-justified phrase"
     },
     "left.swatches": {
       "x": {
         "left": 24
       },
       "y": {
-        "top": 334
+        "top": 360
       },
       "screen": "S2",
-      "note": "the five colourways, below S2's third phrase; 540 pt down"
+      "note": "the five colourways, below S2's third phrase"
     },
     "right.line1": {
       "x": {
         "right": 380
       },
       "y": {
-        "baseline": 674
+        "baseline": 680
       },
       "screen": "S3, S3b, S4",
-      "note": "the phrase above the sun, right edge at cell 9.5; 200 pt down"
+      "note": "the phrase above the sun, right edge at cell 9.5"
     },
     "right.line2": {
       "x": {
         "right": 380
       },
       "y": {
-        "baseline": 554
+        "baseline": 560
       },
       "screen": "S3b",
-      "note": "the second line, when it arrives; 320 pt down"
+      "note": "the second line, when it arrives"
     },
     "continueButton": {
       "x": {
         "right": 360
       },
       "y": {
-        "baseline": 194
+        "baseline": 200
       },
       "screen": "S1, S2, S3",
-      "note": "`continue` on S1 and S2 — right edge on the x = 9 line; 680 pt down"
+      "note": "`continue` on S1 and S2 — right edge on the x = 9 line"
     },
     "sun.alone": {
       "x": {
         "centre": 201
       },
       "y": {
-        "centre": 474
+        "centre": 480
       },
       "screen": "S3, S3b, S4",
-      "note": "the user's icon, centred on the screen, 400 pt down (D-119)"
+      "note": "the user's icon, centred on the screen (D-119)"
     },
     "plan.pill": {
       "x": {
         "right": 380
       },
       "y": {
-        "top": 554
+        "top": 560
       },
       "screen": "S4",
-      "note": "the `new plan` pill's top edge, 320 pt down; its label sits on the body baseline inside it"
+      "note": "the `new plan` pill's top edge; its label sits on the body baseline inside it"
     },
     "plan.sheet": {
       "x": {
         "left": 0
       },
       "y": {
-        "top": 826
+        "top": 832
       },
       "screen": "S5, S5b",
-      "note": "the sheet's frame: its top edge 48 pt down and its horizon arc across the full width; the seven fields hang from a stack inside, and its height is still a fraction"
+      "note": "the sheet's frame: its top edge and its horizon arc across the full width; the seven fields hang from a stack inside, and its height is still a fraction"
     },
     "continueButton.thrown": {
       "x": {
         "right": 360
       },
       "y": {
-        "baseline": 234
+        "baseline": 240
       },
       "screen": "S3c",
-      "note": "`continue` after the throw — right edge on the x = 9 line; 640 pt down"
+      "note": "`continue` after the throw — right edge on the x = 9 line"
     },
     "s2.line3": {
       "x": {
         "left": 24
       },
       "y": {
-        "baseline": 374
+        "baseline": 400
       },
       "screen": "S2",
-      "note": "`What's your color?` — S2 only, 20 pt above S1's third line; 500 pt down"
+      "note": "`What's your color?` — S2 only, 20 pt above S1's third line"
     },
     "s3.line1": {
       "x": {
         "centre": 201
       },
       "y": {
-        "baseline": 674
+        "baseline": 680
       },
       "screen": "S3, S3b",
-      "note": "the phrase above the sun, centred on the screen's middle; 200 pt down"
+      "note": "the phrase above the sun, centred on the screen's middle"
     },
     "s3.sun": {
       "x": {
         "centre": 201
       },
       "y": {
-        "centre": 494
+        "centre": 500
       },
       "screen": "S3, S3b",
-      "note": "the user's icon on S3, 20 pt higher than where S3c and S4 keep it; 380 pt down"
+      "note": "the user's icon on S3, 20 pt higher than where S3c and S4 keep it"
     }
   }
 }
