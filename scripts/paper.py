@@ -66,6 +66,7 @@ BEATS = [
     ("S4", "plans", [
         ("copy", "right.line1", "C-011"),
         ("sun", "sun"),
+        ("counter", None),
     ]),
     ("S5", "sheet", [("sheet", "plan.sheet", "C-013"), ("marker", None, "the seven fields are a stack")]),
     ("S5b", "sheetSkipped", [("sheet", "plan.sheet", "C-014"), ("marker", None, "blurred — Tier B, the render's")]),
@@ -394,9 +395,11 @@ def main(argv):
                 )
                 notes.append(f"{copy_id} · {element} — capsule {height:g} pt tall")
             elif kind == "counter":
-                body.append(svg_text("1", canvas["width"] - gutter, top_air + 52,
-                                     64, 600, ink, "end"))
-                notes.append("the counter · chrome")
+                size = token(tokens, "type.size.statement.size", 22)
+                gold = token(tokens, "color.point", "#E9CD8F")
+                body.append(svg_text("🆆 1", canvas["width"] - gutter,
+                                     top_air + size * 0.945, size, 400, gold, "end"))
+                notes.append("the count · a W badge and the number, in the point gold")
             elif kind == "sheet":
                 _, element, copy_id = item
                 row = layout["elements"][element]

@@ -67,7 +67,7 @@ struct OnboardingScreen: View {
                         )
                     )
                 )
-            if beat != .dubFirst {
+            if beat == .dubThrown || beat == .plans {
                 counter(shownAt: canvas.width - Tokens.Chrome.gutter)
             }
 
@@ -113,10 +113,17 @@ struct OnboardingScreen: View {
         }
     }
 
+    /// The point count: a solid `W` badge, then the number — the ordinary text at the ordinary
+    /// weight, in the point gold (founder, 6 Dec; D-141). It starts on S3c and stays on every
+    /// screen after it.
     private func counter(shownAt x: CGFloat) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 8) {
-            Text("🌠").typeStyle(Tokens.TypeScale.statement)
-            Text("1").typeStyle(Tokens.TypeScale.statement, weight: Tokens.TypeScale.Weight.semibold)
+        HStack(alignment: .firstTextBaseline, spacing: 6) {
+            Text("🆆").typeStyle(Tokens.TypeScale.statement)
+            Text("1").typeStyle(
+                Tokens.TypeScale.statement,
+                weight: Tokens.TypeScale.Weight.regular,
+                color: Tokens.Palette.point
+            )
         }
         .padding(.horizontal, Tokens.Chrome.gutter)
         .padding(.top, Tokens.Chrome.topAir)

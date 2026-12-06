@@ -160,6 +160,7 @@ may be built on them.
 138. 2026-12-06 — S3b loses its second line; S3's three states share one sun
 139. 2026-12-06 — S4 is one sentence and the sun; the sun is one row everywhere
 140. 2026-12-06 — `continue` is one row again, on every screen that shows it
+141. 2026-12-06 — The point count: a solid W badge, then the number in light gold
 
 ## Current truth (read first)
 
@@ -3454,3 +3455,30 @@ screen without moving on the others. S1, S2 and S3c now agree on the sun and on 
 differs from S3 only by having the counter in the corner. The shoot list is unchanged.
 
 **Status:** decided by founder (6 Dec); assistant carried the merge.
+
+## 2026-12-06 — The point count: a solid W badge, then the number in light gold
+
+**Decision.** The count in the top-right corner is **a solid `W` badge followed by the number**, set
+in the ordinary text style — the statement size at **regular** weight, not the semibold it had — and
+coloured **light gold** (`color.point`, `#E9CD8F`). It appears from **S3c** onward and on every
+screen after it; before S3c there is no count at all.
+
+**Why.** The founder, 6 Dec: *"make the '1' and all subsequent numbers (point/score count) on the top
+right of the screen (starting at s3c) the same style of text as the normal text but light gold and
+have a solid W emoji to the left (starting) that piece of text always."* The number is the score, and
+the score is denominated in dubs — so the badge is the unit, and it never leaves the number's side.
+
+**Alternatives.** Keep the shooting-star glyph (rejected: it says nothing about points, and the
+badge is what carries the meaning now). `🅦` (negative squared, a black tile with a white W) —
+rejected because on a near-black screen it disappears; `🆆` (a solid tile with a dark W) is the one
+that reads. A third type style (rejected: D-117 says two sizes, and "the same style as the normal
+text" is the founder's own answer to that).
+
+**Consequences.** `color.point` is a new colour token at `P`, and the count's weight dropped from
+semibold to regular, so the score sits in the same voice as the copy. The badge is a literal glyph in
+the view, like the `W` on the dub and the tab's mark — it is a picture, not a word, so the register
+does not hold it (D-128). The count no longer appears on S3b, which is where it started before; the
+sheet draws it on S3c and S4 only, matching the view. Numbers after the first are drawn by the same
+`Text`, so the badge and the gold follow them without another decision.
+
+**Status:** decided by founder (6 Dec); assistant picked the glyph and the gold.
