@@ -161,6 +161,7 @@ may be built on them.
 139. 2026-12-06 — S4 is one sentence and the sun; the sun is one row everywhere
 140. 2026-12-06 — `continue` is one row again, on every screen that shows it
 141. 2026-12-06 — The point count: a solid W badge, then the number in light gold
+142. 2026-12-06 — The `continue` label is one point smaller than the copy
 
 ## Current truth (read first)
 
@@ -3482,3 +3483,28 @@ sheet draws it on S3c and S4 only, matching the view. Numbers after the first ar
 `Text`, so the badge and the gold follow them without another decision.
 
 **Status:** decided by founder (6 Dec); assistant picked the glyph and the gold.
+
+## 2026-12-06 — The `continue` label is one point smaller than the copy
+
+**Decision.** The label inside the `continue` capsule is set at **21 pt** — the statement face, one
+point smaller — on every screen that shows it. It is a **scaled step** derived from the statement
+(`Tokens.TypeScale.buttonLabel`), not a third size added to the scale, so D-117's two sizes still hold.
+
+**Why.** The founder, 6 Dec: *"make the 'continue' text sizze on every screen just 1 points smaller
+than the rest of the normal text."* At the same size as the copy it competed with the sentence above
+it; one point under, inside a 44 pt capsule, it reads as the smaller thing that is also the thing you
+press.
+
+**Alternatives.** Keep 22 pt (rejected: it is the size the founder is asking to move off). Set the
+label at the body size, 17 pt (rejected: five points under is a different statement, not "1 point
+smaller"). Add a 21 pt step to `tokens.json` (rejected: the scale is a rule about how many sizes
+exist, and a derived step keeps the rule without pretending a new one was invented).
+
+**Consequences.** The three `continue` sites now anchor on `buttonLabel.firstBaseline` instead of the
+statement's, because a smaller face has a smaller ascender and the baseline is what `Placed` places.
+The arrow takes the label's size too, so the glyph and the word stay in scale. The sheet draws the
+capsule at 21 pt from the same arithmetic, so the board and the app agree. The template's `size` for
+the capsule reads `statement − 1` rather than a number, so it cannot drift when the statement size
+is judged and changed.
+
+**Status:** decided by founder (6 Dec).

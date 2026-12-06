@@ -7,7 +7,7 @@
 ## Where we are
 
 **The product model is closed.** Every object, every rule of the loop, the economy
-and the object set has a decision behind it: 141 entries, contiguous, none missing —
+and the object set has a decision behind it: 142 entries, contiguous, none missing —
 the product rules plus **D-100…D-116**, the method entries (design order, the
 onboarding composition, the copy protocol, the roles, the artifacts, the register,
 who authors, how the founder is prodded), the render pipeline's five (D-112…D-116),
@@ -21,8 +21,8 @@ rows turned to count up from the foot (**D-125**), S0's wordmark was centred (**
 hand-placed position moved into one manifest (**D-127**), the words moved into one home (**D-128**),
 and the plan sheet's frame joined the manifest (**D-129**); then **D-130** dropped S1 and S2 one cell, **D-131** gave S2's third line, S3's centred phrase and S3's sun rows of their own; **D-132** moved
 the origin to the page's bottom edge without moving a single element; **D-133** made `continue` a capsule on the x = 9 line; **D-134** anchored the 4 pt rhythm and the
-40 pt cells at the page's own bottom edge and moved the whole composition 6 pt with them; **D-135** raised S2's third line and colourways another 20 pt; **D-136** settled the `continue` capsule at 44 pt with a 1 pt muted outline; **D-137** raised S3's sun another 20 pt; **D-138** dropped S3b's second line and gave all three S3 states the same sun; **D-139** reduced S4 to one sentence over the sun and made one row hold the sun everywhere; **D-140** put `continue` back on a single row, so all three screens agree; and **D-141** made the
-point count a solid `W` badge and a gold number, starting on S3c.
+40 pt cells at the page's own bottom edge and moved the whole composition 6 pt with them; **D-135** raised S2's third line and colourways another 20 pt; **D-136** settled the `continue` capsule at 44 pt with a 1 pt muted outline; **D-137** raised S3's sun another 20 pt; **D-138** dropped S3b's second line and gave all three S3 states the same sun; **D-139** reduced S4 to one sentence over the sun and made one row hold the sun everywhere; **D-140** put `continue` back on a single row, so all three screens agree; **D-141** made the point count a solid `W` badge and a gold number starting on S3c; and **D-142**
+set the `continue` label one point under the statement size.
 
 Four entries still defer a *rule* rather than a value, and they are named debt, not
 closure: D-62's `0` key, D-88's burst-or-wobble, D-69's time-with-no-date state,

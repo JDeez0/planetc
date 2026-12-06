@@ -383,17 +383,18 @@ def main(argv):
                 row = layout["elements"][element]
                 (xa, xv), = [(k, v) for k, v in row["x"].items()]
                 (ya, yv), = [(k, v) for k, v in row["y"].items()]
-                size = token(tokens, "type.size.statement.size", 22)
-                height = token(tokens, "chrome.button.height", 30)
+                # the label is the statement face one point smaller (D-142)
+                size = token(tokens, "type.size.statement.size", 22) - 1
+                height = token(tokens, "chrome.button.height", 44)
                 padx = token(tokens, "chrome.button.padX", 14)
-                inside = (height - size * 1.27) / 2 + size * 0.945   # baseline inside the capsule
+                inside = (height - size * 1.2727) / 2 + size * 0.945   # baseline inside the capsule
                 top = down(yv) - inside
                 buttons.append(
                     f'<div class="cap" style="top:{top:g}px; right:{canvas["width"] - xv:g}px;'
                     f' height:{height:g}px; padding:0 {padx:g}px; font-size:{size:g}px">'
                     f'{html.escape(words.get(copy_id, "?"))} <span>→</span></div>'
                 )
-                notes.append(f"{copy_id} · {element} — capsule {height:g} pt tall")
+                notes.append(f"{copy_id} · {element} — capsule {height:g} pt tall, {size:g} pt label")
             elif kind == "counter":
                 size = token(tokens, "type.size.statement.size", 22)
                 gold = token(tokens, "color.point", "#E9CD8F")

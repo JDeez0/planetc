@@ -162,7 +162,7 @@ struct OnboardingScreen: View {
                 OnGrid(text: Copy.c004, element: Layout.left_line3, canvasWidth: canvas.width)
                 Placed(
                     element: Layout.continueButton,
-                    baseline: Tokens.TypeScale.statement.firstBaseline,
+                    baseline: Tokens.TypeScale.buttonLabel.firstBaseline,
                     canvasWidth: canvas.width
                 ) { alignment in continueAffordance.multilineTextAlignment(alignment) }
             }
@@ -183,7 +183,7 @@ struct OnboardingScreen: View {
                     )
                 Placed(
                     element: Layout.continueButton,
-                    baseline: Tokens.TypeScale.statement.firstBaseline,
+                    baseline: Tokens.TypeScale.buttonLabel.firstBaseline,
                     canvasWidth: canvas.width
                 ) { alignment in continueAffordance.multilineTextAlignment(alignment) }
             }
@@ -221,7 +221,7 @@ struct OnboardingScreen: View {
             ZStack(alignment: .topLeading) {
                 Placed(
                     element: Layout.continueButton,
-                    baseline: Tokens.TypeScale.statement.firstBaseline,
+                    baseline: Tokens.TypeScale.buttonLabel.firstBaseline,
                     canvasWidth: canvas.width
                 ) { alignment in continueAffordance.multilineTextAlignment(alignment) }
             }
@@ -295,12 +295,12 @@ struct OnboardingScreen: View {
         HStack(spacing: 8) {
             Text(Copy.c005)
                 .typeStyle(
-                    Tokens.TypeScale.statement,
+                    Tokens.TypeScale.buttonLabel,
                     weight: Tokens.TypeScale.Weight.regular,
                     color: Tokens.Palette.accentMuted
                 )
             Image(systemName: "arrow.right")
-                .font(.system(size: Tokens.TypeScale.statement.size, weight: .regular))
+                .font(.system(size: Tokens.TypeScale.buttonLabel.size, weight: .regular))
                 .foregroundStyle(Tokens.Palette.accentMuted)
         }
         .padding(.horizontal, Tokens.Chrome.button.padX)
