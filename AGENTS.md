@@ -171,9 +171,13 @@ scripts/gen-layout.py                 # layout.json → Layout.generated.swift +
 scripts/gen-layout.py --check         # the manifest, the Swift and the sheet agree
 
 # moving an element: no render needed to see where it would land
+scripts/paper.py                       # every beat, 1:1, from COPY.md + layout.json + tokens
 scripts/ghost.py wordmark 440 --says="planetc." --step=wordmark
-                                      # proposed y drawn at the real baseline, in the browser:
-                                      # a layout move with NO render. `w` / `n` cards mark the two
+                                      # one move drawn at the real baseline: a layout change
+                                      # with NO render. `w` / `n` cards mark committed vs proposed
+# both write into samples/ghost/ (gitignored); serve the repo root on :8766 and open
+#   http://localhost:8766/samples/ghost/          the sheet
+#   http://localhost:8766/samples/ghost/move.html one move
 cd . && python3 -m http.server 8766   # then open http://localhost:8766/samples/ghost/
 
 # the render, from Linux (needs CODEMAGIC_API_TOKEN and CODEMAGIC_APP_ID)

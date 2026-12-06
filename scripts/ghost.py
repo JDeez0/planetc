@@ -6,7 +6,8 @@
     scripts/ghost.py wordmark 452 --says="planetc." --step=wordmark --weight=600
     scripts/ghost.py left.line1 640 --image=onboarding-02-premise.png
 
-Two layers, one page (`samples/ghost/index.html`, gitignored, deleted when answered):
+Two layers, one page (`samples/ghost/move.html`, gitignored, deleted when answered; the
+sheet of every beat is `samples/ghost/index.html`, from `scripts/paper.py`):
 
 - **paper** (default when `--says` is given) — the screen's own colour with the words drawn at the
   manifest's anchor, in an SVG `<text>` whose baseline sits exactly where `Placed` puts it, using
@@ -32,7 +33,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LAYOUT = ROOT / "design/layout.json"
 TOKENS = ROOT / "design/tokens.json"
 RENDERS = ROOT / "design-notes/renders"
-OUT = ROOT / "samples/ghost/index.html"
+OUT = ROOT / "samples/ghost/move.html"
 
 PAGE = """<!doctype html>
 <meta charset="utf-8">
@@ -89,7 +90,7 @@ PAGE = """<!doctype html>
   .note {{ color:#6E6E7A; font-size:12px; margin-top:10px; max-width:600px }}
 </style>
 
-<h1>ghost · <b>{element}</b></h1>
+<h1>ghost · <b>{element}</b> · <a href="index.html" style="color:#6FB6FF;text-decoration:none">every beat →</a></h1>
 <p class="sub">{note}{says_note}</p>
 
 <div class="bar">
@@ -237,7 +238,7 @@ def main(argv):
         )
     )
     print(f"ghost: {element}  y {yv:g} → {y:g}  ({(y - yv):+g} pt), x {xv:g} → {will_x:g}")
-    print("open http://localhost:8766/samples/ghost/   (serve the repo root:)")
+    print("open http://localhost:8766/samples/ghost/move.html   (serve the repo root:)")
     print("  cd /home/jasper/projects/planetc && python3 -m http.server 8766 &")
     return 0
 

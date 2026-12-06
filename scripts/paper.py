@@ -1,0 +1,315 @@
+#!/usr/bin/env python3
+"""Every screen as a live paper sheet — the layout, from the data, with no render.
+
+    scripts/paper.py                 write samples/ghost/index.html (thirteen beats, one page)
+    scripts/paper.py S3b             same, but open on one beat (adds `?beat=S3b`)
+    scripts/paper.py --open          write and print the URL
+
+Each panel is 402 × 874 at 1:1 in an SVG: the words come from `COPY.md`, the anchors from
+`design/layout.json`, the sizes and colours from `design/tokens.json`. A baseline lands exactly
+where `Placed` puts it, so a number can be checked against the manifest without a Codemagic run.
+
+What this is not: a likeness. The font is the browser's, not SF Pro, so glyph widths and line
+wrapping are approximations; anything a stack lays out (the plan sheet), anything animated (the
+arc, the dub rising) and anything composited (the blur on S7) is drawn as a marker or left out.
+It answers *where things sit*, which is the question a layout edit asks.
+
+A move is still checked one element at a time, against the real render:
+    scripts/ghost.py wordmark 452 --says="planetc."
+"""
+
+import html
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+LAYOUT = ROOT / "design/layout.json"
+TOKENS = ROOT / "design/tokens.json"
+COPY = ROOT / "COPY.md"
+OUT = ROOT / "samples/ghost/index.html"
+
+# What each beat puts on the screen. Copy is named by its `COPY.md` id, elements by their
+# `design/layout.json` key, so neither the words nor the numbers are repeated here. Markers are
+# the few things a view draws rather than places: the sun, the dub, the pill, the swatches, the
+# counter. Beats with nothing yet in the manifest say so instead of guessing.
+BEATS = [
+    ("S0", "launch", [("copy", "wordmark", "C-001")]),
+    ("S1", "premise", [
+        ("copy", "left.line1", "C-002"),
+        ("copy", "left.line2", "C-003"),
+        ("copy", "left.line3", "C-004"),
+        ("copy", "continueButton", "C-005"),
+    ]),
+    ("S2", "star", [
+        ("copy", "left.line1", "C-006"),
+        ("copy", "left.line2", "C-007"),
+        ("copy", "left.line3", "C-008"),
+        ("swatches", "left.swatches"),
+        ("copy", "continueButton", "C-005"),
+    ]),
+    ("S3", "dubFirst", [
+        ("copy", "right.line1", "C-009"),
+        ("sun", "sun.alone"),
+        ("dub", None),
+    ]),
+    ("S3b", "dubSecond", [
+        ("copy", "right.line1", "C-009"),
+        ("copy", "right.line2", "C-010"),
+        ("sun", "sun.alone"),
+        ("dub", None),
+    ]),
+    ("S3c", "dubThrown", [
+        ("copy", "continueButton", "C-005"),
+        ("counter", None),
+    ]),
+    ("S4", "plans", [
+        ("copy", "right.line1", "C-011"),
+        ("pill", "plan.pill", "C-012"),
+        ("sun", "sun.alone"),
+        ("dub", None),
+    ]),
+    ("S5", "sheet", [("marker", None, "the plan sheet — a stack of fields, not yet in the manifest")]),
+    ("S5b", "sheetSkipped", [("marker", None, "the plan sheet, blurred — Tier B, drawn by the render")]),
+    ("S6", "planetBorn", [("marker", None, "the new planet over the System — planets are derived, not placed")]),
+    ("S6b", "arc", [("arc", None, None), ("marker", None, "C-016 … C-019 sit in the arc's own picker")]),
+    ("S7", "close", [("marker", None, "S7 closes on a blurred System — the blur is the render's")]),
+    ("S8", "open", [("marker", None, "the tab bar appears — chrome, placed by tokens")]),
+]
+
+PAGE = """<!doctype html>
+<meta charset="utf-8">
+<title>paper · every beat</title>
+<style>
+  body {{ margin:0; background:#0B0B10; color:#F2F2F5;
+         font:14px/1.6 -apple-system,system-ui,Segoe UI,sans-serif; padding:30px 34px 80px }}
+  h1 {{ font-size:17px; font-weight:600; margin:0 0 3px }}
+  p.sub {{ color:#9C9CA8; margin:0 0 22px; max-width:660px }}
+  b {{ color:#F2F2F5 }}
+  .bar {{ position:sticky; top:0; z-index:20; display:flex; gap:8px; align-items:center;
+         padding:10px 0 12px; margin:0 0 20px; background:#0B0B10ee; border-bottom:1px solid #1E1E27 }}
+  .bar button {{ font:inherit; color:#9C9CA8; background:#17171F; border:1px solid #26262F;
+                border-radius:6px; padding:3px 10px; cursor:pointer }}
+  .bar button.on {{ color:#0B0B10; background:#DCEBFF; border-color:#DCEBFF }}
+  .wrap {{ display:flex; flex-wrap:wrap; gap:26px; align-items:flex-start }}
+  figure {{ margin:0 }}
+  figcaption {{ color:#9C9CA8; font-size:12px; margin-top:8px; max-width:402px; line-height:1.55 }}
+  figcaption b {{ color:#F2F2F5; font:600 12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace }}
+  .panel {{ position:relative; width:402px; height:874px; border-radius:11px; overflow:hidden;
+           background:{base}; box-shadow:0 6px 28px #000a }}
+  .panel svg {{ display:block }}
+  .grid {{ position:absolute; inset:0; pointer-events:none; opacity:0;
+          background-image:linear-gradient(to right,#6FB6FF33 1px,transparent 1px),
+                           linear-gradient(to bottom,#6FB6FF33 1px,transparent 1px);
+          background-size:40px 40px }}
+  .edge {{ position:absolute; left:0; right:0; height:1px; background:#6FB6FF55 }}
+  body[data-grid="on"] .grid {{ opacity:1 }}
+  body[data-grid="on"] .edge {{ opacity:1 }}
+  .edge {{ opacity:0 }}
+  .small {{ color:#6E6E7A; font-size:12px; margin-top:14px; max-width:660px }}
+  code {{ color:#9C9CA8 }}
+</style>
+<body data-grid="off">
+<h1>paper · every beat, from the data</h1>
+<p class="sub">Words from <code>COPY.md</code>, anchors from <code>design/layout.json</code>, sizes from
+<code>design/tokens.json</code> — 1:1, SVG baselines, no render. The browser's font is not SF Pro:
+positions are exact, glyph widths are not.</p>
+<div class="bar">
+  <span style="color:#6E6E7A">grid</span><button id="gridBtn">G</button>
+  <a href="move.html" style="margin-left:14px;color:#6FB6FF;text-decoration:none">one move at a time →</a>
+</div>
+<div class="wrap">
+{panels}
+</div>
+<p class="small">{unstaged}</p>
+<script>
+  const body = document.body;
+  const toggle = () => {{
+    body.dataset.grid = body.dataset.grid === 'on' ? 'off' : 'on';
+    document.getElementById('gridBtn').classList.toggle('on', body.dataset.grid === 'on');
+  }};
+  document.getElementById('gridBtn').addEventListener('click', toggle);
+  addEventListener('keydown', e => {{ if (e.key === 'g' || e.key === 'G') toggle(); }});
+  const want = new URLSearchParams(location.search).get('beat');
+  if (want) document.querySelector(`[data-beat="${{want}}"]`)?.scrollIntoView({{ block: 'start' }});
+</script>
+"""
+
+
+def token(node, path, default=None):
+    for part in path.split("."):
+        node = node.get(part, {}) if isinstance(node, dict) else {}
+    if isinstance(node, dict):
+        node = node.get("$value", default)
+    if isinstance(node, dict):
+        node = node.get("value", default)
+    return default if node is None else node
+
+
+def copies():
+    """`COPY.md`'s table → {id: string}, backticks stripped, nothing interpreted."""
+    found = {}
+    for line in COPY.read_text().splitlines():
+        m = re.match(r"^\|\s*(C-\d+)\s*\|\s*`(.*)`\s*\|", line)
+        if m:
+            found[m.group(1)] = m.group(2)
+    return found
+
+
+def main(argv):
+    layout = json.loads(LAYOUT.read_text())
+    tokens = json.loads(TOKENS.read_text())
+    words = copies()
+    canvas = layout["canvas"]
+    origin = canvas["height"] - canvas["foot"]
+    down = lambda value: origin - value
+
+    base = token(tokens, "color.base", "#0B0B10")
+    ink = token(tokens, "color.text", "#F2F2F5")
+    muted = token(tokens, "color.text.muted", "#9C9CA8")
+    faint = token(tokens, "color.text.faint", "#5F5F6C")
+    accent = token(tokens, "color.accent", "#BFD9FF")
+    planet = token(tokens, "color.planet.1", "#5B8DEF")
+    dub_w = token(tokens, "dub.width", 200)
+    dub_h = token(tokens, "dub.height", 120)
+    avatar = token(tokens, "avatar.diameter", 56)
+    top_air = token(tokens, "chrome.topAir", 64)
+    gutter = token(tokens, "chrome.gutter", 24)
+
+    missing = []
+
+    def svg_text(text, x, y, size, weight, colour, anchor="start", track=0):
+        return (
+            f'<text x="{x:g}" y="{y:g}" text-anchor="{anchor}" fill="{colour}" '
+            f'font-family="-apple-system, system-ui, Segoe UI, sans-serif" '
+            f'font-size="{size:g}" font-weight="{weight}" '
+            f'letter-spacing="{track:g}">{html.escape(text)}</text>'
+        )
+
+    panels = []
+    for beat_id, beat, items in BEATS:
+        body, notes = [], []
+        for item in items:
+            kind = item[0]
+            if kind == "copy":
+                _, element, copy_id = item
+                row = layout["elements"].get(element)
+                text = words.get(copy_id)
+                if not row or text is None:
+                    missing.append(f"{beat_id}: {copy_id} / {element}")
+                    continue
+                (xa, xv), = [(k, v) for k, v in row["x"].items()]
+                (ya, yv), = [(k, v) for k, v in row["y"].items()]
+                step = "wordmark" if element == "wordmark" else (
+                    "body" if "continue" in element or "pill" in element else "statement")
+                size = token(tokens, f"type.size.{step}.size", 22)
+                track = token(tokens, f"type.size.{step}.tracking", 0)
+                weight = 600 if element in ("wordmark",) else (600 if "Button" in element else 400)
+                colour = ink if element in ("wordmark",) else muted
+                if element in ("continueButton", "plan"):
+                    colour = ink
+                anchor = {"left": "start", "centre": "middle", "right": "end"}[xa]
+                ty = down(yv) if ya == "baseline" else down(yv) + size * 0.75
+                body.append(svg_text(text, xv, ty, size, weight, colour, anchor, track))
+                notes.append(f"{copy_id} · {element}")
+            elif kind == "sun":
+                _, element = item
+                row = layout["elements"][element]
+                cx, cy = row["x"].get("centre", 201), down(row["y"].get("centre", 0))
+                r = avatar * 1.35 / 2
+                body.append(f'<circle cx="{cx:g}" cy="{cy:g}" r="{r:g}" fill="{planet}"/>')
+                notes.append(f"the sun · {element}")
+            elif kind == "dub":
+                x = canvas["width"] / 2 - dub_w / 2
+                y = canvas["height"] - top_air - dub_h
+                body.append(
+                    f'<rect x="{x:g}" y="{y:g}" width="{dub_w:g}" height="{dub_h:g}" rx="46" '
+                    f'fill="#DCDCE2"/><text x="{canvas["width"] / 2:g}" y="{y + dub_h / 2 + 22:g}" '
+                    f'text-anchor="middle" fill="#14141A" font-family="-apple-system, system-ui, sans-serif" '
+                    f'font-size="60" font-weight="500">W</text>'
+                )
+                notes.append("the dub · chrome.topAir")
+            elif kind == "pill":
+                _, element, copy_id = item
+                row = layout["elements"][element]
+                (xa, xv), = [(k, v) for k, v in row["x"].items()]
+                (ya, yv), = [(k, v) for k, v in row["y"].items()]
+                size = token(tokens, "type.size.body.size", 17)
+                w, h = 168, 56
+                x = xv - w if xa == "right" else xv
+                y = down(yv)
+                body.append(
+                    f'<rect x="{x:g}" y="{y:g}" width="{w}" height="{h}" rx="28" fill="{accent}"/>'
+                    + svg_text(words.get(copy_id, "?"), x + w / 2, y + h / 2 + size / 3,
+                               size, 400, "#14141A", "middle")
+                )
+                notes.append(f"{copy_id} · {element}")
+            elif kind == "swatches":
+                _, element = item
+                row = layout["elements"][element]
+                (xa, xv), = [(k, v) for k, v in row["x"].items()]
+                (ya, yv), = [(k, v) for k, v in row["y"].items()]
+                y = down(yv)
+                for i in range(5):
+                    cx = xv + avatar / 2 + i * (avatar + 18)
+                    body.append(
+                        f'<circle cx="{cx:g}" cy="{y + avatar / 2:g}" r="{avatar / 2:g}" '
+                        f'fill="{token(tokens, f"color.planet.{i + 1}", planet)}"/>'
+                    )
+                notes.append(f"five colourways · {element}")
+            elif kind == "counter":
+                body.append(svg_text("1", canvas["width"] - gutter, top_air + 52,
+                                     64, 600, ink, "end"))
+                notes.append("the counter · chrome")
+            elif kind == "arc":
+                r = token(tokens, "arc.radius", 150)
+                cx, cy = canvas["width"] / 2, canvas["height"] * 0.62
+                body.append(
+                    f'<path d="M {cx - r:g} {cy:g} A {r:g} {r:g} 0 0 1 {cx + r:g} {cy:g}" '
+                    f'fill="none" stroke="{muted}" stroke-width="{token(tokens, "arc.segment.width", 22)}" '
+                    f'opacity="0.45"/>'
+                )
+                notes.append("the arc · derived, not placed")
+            elif kind == "marker":
+                body.append(
+                    svg_text("not in the manifest", canvas["width"] / 2, canvas["height"] / 2,
+                             13, 500, faint, "middle")
+                )
+                notes.append(item[2])
+
+        # the two lines that make a panel readable: the origin band and the screen's edge
+        panel = (
+            f'<figure data-beat="{beat_id}">'
+            f'<div class="panel"><svg width="{canvas["width"]}" height="{canvas["height"]}" '
+            f'viewBox="0 0 {canvas["width"]} {canvas["height"]}">'
+            f'<rect width="100%" height="100%" fill="{base}"/>'
+            + "".join(body) +
+            f'</svg><div class="grid"></div>'
+            f'<div class="edge" style="top:{down(0)}px"></div></div>'
+            f'<figcaption><b>{beat_id}</b> · {beat}<br>{"<br>".join(html.escape(n) for n in notes)}</figcaption>'
+            f'</figure>'
+        )
+        panels.append(panel)
+
+    unstaged = (
+        "Not drawn, by design: the star field, the planets, the sheet's stack, the blur, the tab bar. "
+        "They are derived or chrome, and the render is their truth."
+        if not missing else
+        "Missing from the data: " + html.escape(", ".join(missing))
+    )
+
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(PAGE.format(base=base, panels="\n".join(panels), unstaged=unstaged))
+
+    print(f"paper: {len(panels)} beats → {OUT.relative_to(ROOT)}")
+    if missing:
+        for problem in missing:
+            print(f"  note {problem}")
+    print("open http://localhost:8766/samples/ghost/   (serve the repo root:)")
+    print("  cd /home/jasper/projects/planetc && python3 -m http.server 8766 &")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
