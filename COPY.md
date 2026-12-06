@@ -17,8 +17,8 @@ Verbatim. Flags are the founder's own text, not errors to fix.
 | C-003 | `We all spend 30 years of our lives looking at our phones` | S1 premise | Fades in. Capitalised, `spend` not `spent` — the founder's wording (28 Nov) |
 | C-004 | `Let's use that time to take dubs` | S1 premise | Rewritten by the founder (28 Nov) — the apostrophe is now intended. Baseline on grid line 12 |
 | C-005 | `continue` | S1 premise | Button, mid-bottom right. Lowercase |
-| C-006 | `Here at planetc, we have a system.` | S2 star | |
-| C-007 | `And you're the star.` | S2 star | |
+| C-006 | `Here at planetc, we have a system.` | S2 star | Left-justified at the gutter (D-121), with C-007 and C-008 |
+| C-007 | `And you're the star.` | S2 star | Left-justified at the gutter (D-121) |
 | C-008 | `What's your color?` | S2 star | American spelling. Baseline on grid line 12, swatches on line 13 |
 | C-009 | `To take a dub, swipe up twice` | S3 taking a dub | |
 | C-010 | `You deserve it. j using this app counts` | S3 taking a dub | **Stray `j`** — verbatim, uncorrected |

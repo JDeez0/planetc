@@ -1,26 +1,27 @@
 # Progress
 
-**Last updated:** 2026-11-28
+**Last updated:** 2026-11-29
 **Phase:** planning — documents only, plus the one reference screen and its render pipeline (D-23, D-104)
 **Repo:** `github.com/JDeez0/planetc` (private), branch `master`
 
 ## Where we are
 
 **The product model is closed.** Every object, every rule of the loop, the economy
-and the object set has a decision behind it: 120 entries, contiguous, none missing —
+and the object set has a decision behind it: 122 entries, contiguous, none missing —
 the product rules plus **D-100…D-116**, the method entries (design order, the
 onboarding composition, the copy protocol, the roles, the artifacts, the register,
 who authors, how the founder is prodded), the render pipeline's five (D-112…D-116),
 and the four that came out of the founder's first feedback passes: **D-117** two text
 sizes, **D-118** baselines on the 4 pt lines, **D-119** the sun is the user's icon, and
-**D-120** the dub's 200 × 120 lozenge.
+**D-120** the dub's 200 × 120 lozenge. Then the founder judged pass 3 on 29 Nov: **D-121**
+S2's statements hang left on the one margin, and **D-122** both crowdings stand as drawn.
 
 Four entries still defer a *rule* rather than a value, and they are named debt, not
 closure: D-62's `0` key, D-88's burst-or-wobble, D-69's time-with-no-date state,
 and D-94's slow-or-failed sync resolution. None blocks a wireframe; all four must
 be decided before the loop is built.
 
-What exists, provisionally: **one atmosphere** (54 tokens, 53 at `P`, one locked), **the
+What exists, provisionally: **one atmosphere** (56 tokens, 55 at `P`, one locked), **the
 pipeline that renders it** — the Xcode project, the Codemagic workflow, the token generator and
 the render test (D-112…D-116) — and **three passes of the screens**: the System at four N values and
 onboarding S0–S8 as thirteen beats, all rendered on a real device by CI from real SwiftUI.
@@ -52,18 +53,18 @@ the rounded lozenge drew 177 × 106 inside a 200 × 120 frame until it was norma
 What does **not** exist: a judged screen, and a single word of copy outside onboarding. S1's
 loop narration (**N-01**) is still owed, and the plan is `WORKPLAN.md` S2…S16 after it.
 
-### Pass 3 — what the founder has to judge, and what I owe
+### Pass 3 — judged 29 Nov, and what I still owe
+
+**Judged (D-122, D-121), nothing to redraw:** S3b's 42 pt of air is right; S4's pill 24 pt above the
+sun is intentional; S2's statements hang left and `COPY.md` C-006 was the file that was wrong.
 
 | # | Item | Owner |
 |---|---|---|
-| 1 | S3b (`dubSecond`): the second line at line 8 and the sun at 10 — 42 pt of air, tight or right? | founder, at the render |
-| 2 | S4: the `new plan` pill now sits 24 pt above the sun. Crowded or intentional? | founder, at the render |
-| 3 | S6b: the dub is the same 200 × 120 object and no longer reads as *in flight* under the arc | assistant — needs a composition proposal |
-| 4 | S2's statements: `COPY.md` says right-justified, the screens draw them left (Q-29) | founder, one word |
-| 5 | The tab bar still shows `sun.max`, a literal sun, against D-119 — placeholder, S14's lexicon | assistant, at S14 |
-| 6 | The pass-2 debt table below is still open (sun vs inner orbit, two planets colliding, arc weight, `Te…` truncation) | assistant, S3/S4 |
+| 1 | S6b: the dub is the same 200 × 120 object and no longer reads as *in flight* under the arc | assistant — needs a composition proposal |
+| 2 | The tab bar still shows `sun.max`, a literal sun, against D-119 — placeholder, S14's lexicon | assistant, at S14 |
+| 3 | The pass-2 debt table below is still open (sun vs inner orbit, two planets colliding, arc weight, `Te…` truncation) | assistant, S3/S4 |
 
-**Open research request, unstarted:** the founder asked (28 Nov) for an ultra-depth survey of a
+**Open research request, started 29 Nov:** the founder asked (28 Nov) for an ultra-depth survey of a
 *light and versatile graphics library* — everything about it relevant to this app. The request did
 not name the library, so it starts with the field: native SwiftUI drawing and Metal against the
 2D-animation libraries (Rive, Lottie, Spine), judged on App Store size, 60 Hz on an iPhone 15,

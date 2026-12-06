@@ -31,3 +31,5 @@ in the repo; the decision range is the durable record.
 - Add one row per session, in the same commit as the change it describes.
 - The decision range is the record. Do not restate decisions here.
 - `PROGRESS.md` is updated in the same session.
+
+| 2026-11-29 | Pass 3 judged | D-121, D-122 | The founder's verdict on the three cells that were his, one word each. **D-122**: S3b's 42 pt of air (second line on line 8, sun on 10) and S4's pill 24 pt above the sun both stand exactly as drawn — the vertical rhythm is single, and the right-aligned pill over a centred sun reads as layered depth. **D-121**: S2's statements hang left on the one margin; `COPY.md` C-006 was wrong and is corrected, so Q-29 closes with no redraw. Three of the six pass-3 items are now closed; items 3, 5 and 6 are the assistant's, at S3/S4/S14. D-41's cap stays spent. Research request marked started |

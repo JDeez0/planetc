@@ -53,7 +53,7 @@ describe tone, and no draft is produced to react to.
 | Q-26 | The Dynamic Type cap value (D-48) | S13 | open | `.large` through `.accessibility1`. Enough to be generous, not enough to break the arc |
 | Q-27 | Forced dark, stated as a rule (XC-04) | S13 | open | Forced dark, no light appearance in v1 |
 | Q-28 | Bundle identifier, iCloud container id, and team (PLANNING §2.5) | build | open | One line from the founder. `com.jdeez0.planetc` is in `project.yml` as a placeholder; a render does not need it, signing and sync do |
-| Q-29 | S2's three statements: right-justified (`COPY.md` C-006) or left (every render so far)? | S1 | open | Left, at the gutter, like S1 — right-justifying three separate sentences makes a ragged left edge and there is no column for it to hang from. `COPY.md` is the file that is wrong |
+| Q-29 | S2's three statements: right-justified (`COPY.md` C-006) or left (every render so far)? | S1 | **answered** | **Left**, at the gutter, like every other screen (D-121). `COPY.md` C-006 corrected |
 
 ## Copy slots the founder has not yet worded
 

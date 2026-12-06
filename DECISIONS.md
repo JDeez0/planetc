@@ -134,6 +134,8 @@ may be built on them.
 118. 2026-11-28 — Text baselines sit on the 4 pt lines inside the 40 pt cell
 119. 2026-11-28 — The sun is the user's icon, drawn in their colour
 120. 2026-11-28 — The dub is a wide lozenge: 200 × 120 pt
+121. 2026-11-29 — S2's statements hang left, on the one margin
+122. 2026-11-29 — Pass 3 is judged: both crowdings stand
 
 ## Current truth (read first)
 
@@ -2880,3 +2882,43 @@ On S6b the object is now much larger than it was, so the arc's composition needs
 the next render — the dub may no longer read as *in flight* at that size.
 
 **Status:** decided by founder (28 Nov); assistant carried the shape and the placement.
+
+## 2026-11-29 — S2's statements hang left, on the one margin
+
+**Decision.** S2's three statements are **left-justified at the gutter**, like every other screen in
+onboarding. `COPY.md` C-006 said right-justified; that note was wrong and is corrected.
+
+**Why.** The founder, 29 Nov, judging the render: *left*. Three separate sentences set flush right
+give a ragged left edge with nothing to hang from, and S2 would be the only screen in the app whose
+text runs to a right margin. The composition has one margin and it is the left one.
+
+**Alternatives.** Right-justified on C-006's authority (rejected by the founder: it would cost a
+re-render and make S2 an exception with no column of its own).
+
+**Consequences.** Q-29 closes. `COPY.md` C-006 loses the claim. No redraw: the renders were already
+left, so pass 3 stands as drawn.
+
+**Status:** decided by founder (29 Nov).
+
+---
+
+## 2026-11-29 — Pass 3 is judged: both crowdings stand
+
+**Decision.** The two compositions the founder was asked about are **kept exactly as drawn**. On
+S3b the second line's baseline stays on line 8 with the sun's top on line 10 — 42 pt of air. On S4
+the `new plan` pill's bottom stays 24 pt above the sun's top.
+
+**Why.** The founder, 29 Nov, one word each: the 42 pt of air is *right*, and the pill's 24 pt is
+*intentional*. The 42 pt is the same copy-to-object gap the other beats use, so the vertical rhythm
+stays single; the pill is right-aligned while the sun is centred, so the 24 pt reads as one layer
+standing behind another rather than as a collision. Both are now the number to hold, not a question
+to re-ask.
+
+**Alternatives.** Sun down to line 11 on S3b, or the pill up a line on S4 (both rejected at the
+render).
+
+**Consequences.** Pass 3 needs no fourth pass for these two cells. Three of the six items on
+`PROGRESS.md`'s pass-3 table are closed; items 3, 5 and 6 remain the assistant's, at S3/S4/S14.
+D-41's three-pass cap stays consumed and honoured.
+
+**Status:** decided by founder (29 Nov).
