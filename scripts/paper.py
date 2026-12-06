@@ -55,11 +55,11 @@ BEATS = [
     ]),
     ("S3b", "dubSecond", [
         ("copy", "s3.line1", "C-009"),
-        ("copy", "right.line2", "C-010"),
         ("sun", "s3.sun"),
         ("dub", None),
     ]),
     ("S3c", "dubThrown", [
+        ("sun", "s3.sun"),
         ("button", "continueButton.thrown", "C-005"),
         ("counter", None),
     ]),

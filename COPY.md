@@ -21,7 +21,7 @@ Verbatim. Flags are the founder's own text, not errors to fix.
 | C-007 | `And you're the star.` | S2 star | Left-justified at the gutter (D-121) |
 | C-008 | `What's your color?` | S2 star | American spelling. Baseline 520 pt down, swatches below it at 560 pt down (S1 and S2 dropped a unit on 6 Dec, D-130) |
 | C-009 | `To take a dub, swipe up twice` | S3 taking a dub | |
-| C-010 | `You deserve it. j using this app counts` | S3 taking a dub | **Stray `j`** — verbatim, uncorrected |
+| C-010 | `You deserve it. j using this app counts` | — | **Stray `j`** — verbatim, uncorrected. **No longer placed:** the founder removed it from S3b on 6 Dec (D-138), so no screen shows it. Kept in the register rather than deleted, because the wording is theirs |
 | C-011 | `To focus those dubs, make plans.` | S4 plans | Right-justified |
 | C-012 | `new plan` | S4 plans | Button label, lowercase |
 | C-013 | `want deadlines, consistency, or improvement? Plans have *fields*.` | S5 plan sheet | Asterisks are emphasis, not literal. Text sits on black above the blue sheet |

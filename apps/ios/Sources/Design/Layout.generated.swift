@@ -39,8 +39,6 @@ enum Layout {
     static let left_swatches = Element(x: .left(24), y: .top(360), note: "the five colourways, below S2's third phrase")
     /// S3, S3b, S4 — the phrase above the sun, right edge at cell 9.5
     static let right_line1 = Element(x: .right(380), y: .baseline(680), note: "the phrase above the sun, right edge at cell 9.5")
-    /// S3b — the second line, when it arrives
-    static let right_line2 = Element(x: .right(380), y: .baseline(560), note: "the second line, when it arrives")
     /// S1, S2, S3 — `continue` on S1 and S2 — right edge on the x = 9 line
     static let continueButton = Element(x: .right(360), y: .baseline(200), note: "`continue` on S1 and S2 — right edge on the x = 9 line")
     /// S3, S3b, S4 — the user's icon, centred on the screen (D-119)

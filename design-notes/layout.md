@@ -15,7 +15,6 @@ a multiple of 4 and a whole cell is a multiple of 40.
 | `left.line3` | S1, S2 | left 24 | baseline **360** | 514 | the third left-justified phrase |
 | `left.swatches` | S2 | left 24 | top **360** | 514 | the five colourways, below S2's third phrase |
 | `right.line1` | S3, S3b, S4 | right 380 | baseline **680** | 194 | the phrase above the sun, right edge at cell 9.5 |
-| `right.line2` | S3b | right 380 | baseline **560** | 314 | the second line, when it arrives |
 | `continueButton` | S1, S2, S3 | right 360 | baseline **200** | 674 | `continue` on S1 and S2 — right edge on the x = 9 line |
 | `sun.alone` | S3, S3b, S4 | centre 201 | centre **480** | 394 | the user's icon, centred on the screen (D-119) |
 | `plan.pill` | S4 | right 380 | top **560** | 314 | the `new plan` pill's top edge; its label sits on the body baseline inside it |

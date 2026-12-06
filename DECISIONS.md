@@ -157,6 +157,7 @@ may be built on them.
 135. 2026-12-06 — S2's third line and its colourways rise another 20 pt
 136. 2026-12-06 — The `continue` capsule: 44 pt, a 1 pt outline, a muted tint
 137. 2026-12-06 — S3's sun rises another 20 pt
+138. 2026-12-06 — S3b loses its second line; S3's three states share one sun
 
 ## Current truth (read first)
 
@@ -3371,3 +3372,32 @@ the founder judged on the pass-3 render — so that judgement is worth re-checki
 `paper.py` redraws it; nothing was rendered.
 
 **Status:** decided by founder (6 Dec); assistant carried the row.
+
+## 2026-12-06 — S3b loses its second line; S3's three states share one sun
+
+**Decision.** Two things about S3:
+
+1. **S3b no longer shows a second line of copy.** `You deserve it. j using this app counts` (C-010) is
+   removed from the screen, and its manifest row `right.line2` is deleted with it, since nothing
+   places it.
+2. **S3, S3b and S3c place the sun in the same spot** — `s3.sun`, centre 520 — and **S3c shows the
+   sun**, which it did in the app but not on the sheet. S4 keeps `sun.alone`.
+
+**Why.** The founder, 6 Dec: *"remove the 'you deserve it. just using this app counts.' from s3b and
+make sure the sun on s3 and s3b and s3c are in the same place. the sun should also be on s3c, not
+just on the first two s3 screens."* Copy that arrives with the second swipe was competing with the
+thing the beat is actually about — the dub appearing — and an icon that moves between three states
+of one screen reads as an accident.
+
+**Alternatives.** Keep the row in the manifest, unused (rejected — `check.sh` fails on a declared
+element with no call site, and a dead row is a lie about the layout). Leave S3c on `sun.alone`
+(rejected: that is the shift the founder is asking to stop).
+
+**Consequences.** The sun is now one computed property in the screen — every `.dubFirst`,
+`.dubSecond`, `.dubThrown` state returns `s3.sun` — so a fourth S3 state cannot drift by accident.
+C-010 stays in `COPY.md` marked **no longer placed** rather than deleted, because the words are the
+founder's and the register is a record. S3b now differs from S3 by exactly one thing: the dub is
+there and it is 0.14 of the height higher than it rests. The shoot list for the next render grows
+by S3c.
+
+**Status:** decided by founder (6 Dec); assistant carried the removal, the row deletion and the sheet.

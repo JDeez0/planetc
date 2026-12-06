@@ -55,13 +55,12 @@ struct OnboardingScreen: View {
 
         case .dubFirst, .dubSecond, .dubThrown, .plans:
             // "Very faint stars fade into the background" (S3). The sun is the user's own icon
-            // (D-119). S3 and S3b hold it a step higher (`s3.sun`) than the screens that follow,
-            // which keep `sun.alone`; neither is in the upper third it takes once the orbits
-            // are around it.
+            // (D-119), and every state of S3 holds it in one place (`sunElement`); S4 keeps
+            // `sun.alone`. Neither is in the upper third it takes once the orbits are around it.
             StarField(size: canvas).opacity(0.55)
             Avatar(colour: chosen, diameter: Tokens.Chrome.avatarDiameter * 1.35)
                 .position(
-                    (beat == .dubFirst || beat == .dubSecond ? Layout.s3_sun : Layout.sun_alone).point(
+                    sunElement.point(
                         size: CGSize(
                             width: Tokens.Chrome.avatarDiameter * 1.35,
                             height: Tokens.Chrome.avatarDiameter * 1.35
@@ -124,6 +123,15 @@ struct OnboardingScreen: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
     }
 
+    /// One sun for every state of S3 — S3, S3b and S3c — so the icon does not shift between beats
+    /// (founder, 6 Dec). S4 is the only screen that still uses `sun.alone`.
+    private var sunElement: Layout.Element {
+        switch beat {
+        case .dubFirst, .dubSecond, .dubThrown: return Layout.s3_sun
+        default: return Layout.sun_alone
+        }
+    }
+
     // MARK: - the copy
 
     @ViewBuilder
@@ -184,9 +192,8 @@ struct OnboardingScreen: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
 
         case .dubFirst, .dubSecond:
-            // Above the sun: `s3.line1` centred on the screen's middle, and — when the beat adds
-            // it — `right.line2` below it, so the second line appears *under* the first rather
-            // than pushing it down.
+            // Above the sun: `s3.line1`, centred on the screen's middle. S3b used to add a second
+            // line here; the founder removed it on 6 Dec, so the two states differ only by the dub.
             ZStack(alignment: .topLeading) {
                 Placed(
                     element: Layout.s3_line1,
@@ -197,19 +204,6 @@ struct OnboardingScreen: View {
                         .typeStyle(Tokens.TypeScale.statement)
                         .multilineTextAlignment(alignment)
                         .fixedSize(horizontal: false, vertical: true)
-                }
-
-                if beat == .dubSecond {
-                    Placed(
-                        element: Layout.right_line2,
-                        baseline: Tokens.TypeScale.statement.firstBaseline,
-                        canvasWidth: canvas.width
-                    ) { alignment in
-                        Text(Copy.c010)
-                            .typeStyle(Tokens.TypeScale.statement, color: Tokens.Palette.textMuted)
-                            .multilineTextAlignment(alignment)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
                 }
 
                 // The dub itself: horizontal middle, low on the bottom, still below the sun it is
