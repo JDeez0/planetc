@@ -4,7 +4,7 @@
     "width": 402,
     "height": 874,
     "foot": 34,
-    "$description": "402 × 874 pt is the pinned render (D-114). The foot is the home-indicator band; y = 0 is its top edge, so the origin is the bottom-left of the part of the screen you can put things on."
+    "$description": "402 × 874 pt is the pinned render (D-114). y = 0 is the **bottom edge of the page** (D-132); the canvas starts `foot` pt above it, at the top of the home-indicator band, and that is where the 4 pt rhythm and the 40 pt cells are anchored. So a legal y is `foot + 4k`."
   },
   "elements": {
     "wordmark": {
@@ -12,7 +12,7 @@
         "centre": 201
       },
       "y": {
-        "baseline": 440
+        "baseline": 474
       },
       "screen": "S0",
       "note": "`planetc.` — centred on the screen's middle (D-126), 400 pt down"
@@ -22,7 +22,7 @@
         "left": 24
       },
       "y": {
-        "baseline": 600
+        "baseline": 634
       },
       "screen": "S1, S2",
       "note": "the first left-justified phrase; 240 pt down"
@@ -32,7 +32,7 @@
         "left": 24
       },
       "y": {
-        "baseline": 480
+        "baseline": 514
       },
       "screen": "S1, S2",
       "note": "the second left-justified phrase; 360 pt down"
@@ -42,7 +42,7 @@
         "left": 24
       },
       "y": {
-        "baseline": 320
+        "baseline": 354
       },
       "screen": "S1, S2",
       "note": "the third left-justified phrase; 520 pt down"
@@ -52,7 +52,7 @@
         "left": 24
       },
       "y": {
-        "top": 300
+        "top": 334
       },
       "screen": "S2",
       "note": "the five colourways, below S2's third phrase; 540 pt down"
@@ -62,7 +62,7 @@
         "right": 380
       },
       "y": {
-        "baseline": 640
+        "baseline": 674
       },
       "screen": "S3, S3b, S4",
       "note": "the phrase above the sun, right edge at cell 9.5; 200 pt down"
@@ -72,27 +72,27 @@
         "right": 380
       },
       "y": {
-        "baseline": 520
+        "baseline": 554
       },
       "screen": "S3b",
       "note": "the second line, when it arrives; 320 pt down"
     },
     "continueButton": {
       "x": {
-        "right": 380
+        "right": 360
       },
       "y": {
-        "baseline": 160
+        "baseline": 194
       },
       "screen": "S1, S2, S3",
-      "note": "`continue` on S1 and S2 — right edge at cell 9.5; 680 pt down"
+      "note": "`continue` on S1 and S2 — right edge on the x = 9 line; 680 pt down"
     },
     "sun.alone": {
       "x": {
         "centre": 201
       },
       "y": {
-        "centre": 440
+        "centre": 474
       },
       "screen": "S3, S3b, S4",
       "note": "the user's icon, centred on the screen, 400 pt down (D-119)"
@@ -102,7 +102,7 @@
         "right": 380
       },
       "y": {
-        "top": 520
+        "top": 554
       },
       "screen": "S4",
       "note": "the `new plan` pill's top edge, 320 pt down; its label sits on the body baseline inside it"
@@ -112,27 +112,27 @@
         "left": 0
       },
       "y": {
-        "top": 792
+        "top": 826
       },
       "screen": "S5, S5b",
       "note": "the sheet's frame: its top edge 48 pt down and its horizon arc across the full width; the seven fields hang from a stack inside, and its height is still a fraction"
     },
     "continueButton.thrown": {
       "x": {
-        "right": 380
+        "right": 360
       },
       "y": {
-        "baseline": 200
+        "baseline": 234
       },
       "screen": "S3c",
-      "note": "`continue` after the throw — right edge at cell 9.5; 640 pt down, where S1 and S2 used to sit"
+      "note": "`continue` after the throw — right edge on the x = 9 line; 640 pt down"
     },
     "s2.line3": {
       "x": {
         "left": 24
       },
       "y": {
-        "baseline": 340
+        "baseline": 374
       },
       "screen": "S2",
       "note": "`What's your color?` — S2 only, 20 pt above S1's third line; 500 pt down"
@@ -142,7 +142,7 @@
         "centre": 201
       },
       "y": {
-        "baseline": 640
+        "baseline": 674
       },
       "screen": "S3, S3b",
       "note": "the phrase above the sun, centred on the screen's middle; 200 pt down"
@@ -152,7 +152,7 @@
         "centre": 201
       },
       "y": {
-        "centre": 460
+        "centre": 494
       },
       "screen": "S3, S3b",
       "note": "the user's icon on S3, 20 pt higher than where S3c and S4 keep it; 380 pt down"

@@ -156,7 +156,7 @@ struct OnboardingScreen: View {
                 OnGrid(text: Copy.c004, element: Layout.left_line3, canvasWidth: canvas.width)
                 Placed(
                     element: Layout.continueButton,
-                    baseline: Tokens.TypeScale.body.firstBaseline,
+                    baseline: Tokens.TypeScale.statement.firstBaseline,
                     canvasWidth: canvas.width
                 ) { alignment in continueAffordance.multilineTextAlignment(alignment) }
             }
@@ -177,7 +177,7 @@ struct OnboardingScreen: View {
                     )
                 Placed(
                     element: Layout.continueButton,
-                    baseline: Tokens.TypeScale.body.firstBaseline,
+                    baseline: Tokens.TypeScale.statement.firstBaseline,
                     canvasWidth: canvas.width
                 ) { alignment in continueAffordance.multilineTextAlignment(alignment) }
             }
@@ -230,7 +230,7 @@ struct OnboardingScreen: View {
             ZStack(alignment: .topLeading) {
                 Placed(
                     element: Layout.continueButton_thrown,
-                    baseline: Tokens.TypeScale.body.firstBaseline,
+                    baseline: Tokens.TypeScale.statement.firstBaseline,
                     canvasWidth: canvas.width
                 ) { alignment in continueAffordance.multilineTextAlignment(alignment) }
             }
@@ -316,14 +316,25 @@ struct OnboardingScreen: View {
             )
     }
 
+    /// The `continue` button: a capsule 30 pt tall and fully rounded, the label at the statement
+    /// size in regular weight — bigger than it was and no longer bold (founder, 6 Dec) — with the
+    /// arrow the same size as the word. Its right edge sits on the x = 9 line (360 pt), so the
+    /// element's anchor is `right: 360`, not the old cell 9.5.
     private var continueAffordance: some View {
         HStack(spacing: 8) {
             Text(Copy.c005)
-                .typeStyle(Tokens.TypeScale.body, weight: Tokens.TypeScale.Weight.medium, color: Tokens.Palette.textMuted)
+                .typeStyle(
+                    Tokens.TypeScale.statement,
+                    weight: Tokens.TypeScale.Weight.regular,
+                    color: Tokens.Palette.base
+                )
             Image(systemName: "arrow.right")
-                .font(.system(size: 14, weight: .medium))
-                .foregroundStyle(Tokens.Palette.textMuted)
+                .font(.system(size: Tokens.TypeScale.statement.size, weight: .regular))
+                .foregroundStyle(Tokens.Palette.base)
         }
+        .padding(.horizontal, Tokens.Chrome.button.padX)
+        .frame(height: Tokens.Chrome.button.height)
+        .background(Capsule().fill(Tokens.Palette.accent))
     }
 
     // MARK: - the plan sheet, and the hold arc

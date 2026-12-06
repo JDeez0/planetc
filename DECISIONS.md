@@ -151,6 +151,8 @@ may be built on them.
 129. 2026-12-06 — The plan sheet's frame is a manifest element
 130. 2026-12-06 — S1 and S2 drop one cell
 131. 2026-12-06 — S2's third line and S3's arrangement are their own
+132. 2026-12-06 — y = 0 is the bottom edge of the page; nothing moved
+133. 2026-12-06 — `continue` is a capsule on the x = 9 line
 
 ## Current truth (read first)
 
@@ -3213,3 +3215,63 @@ one word away from being resolved. The 20 pt steps land on the 4 pt lines and no
 cells, so the 20 pt grid is the one to read them on.
 
 **Status:** decided by founder (6 Dec); assistant carried the rows and the split.
+
+## 2026-12-06 — y = 0 is the bottom edge of the page; nothing moved
+
+**Decision.** `y` is measured **up from the bottom edge of the screen**. y = 0 is the page's bottom,
+not the top of the home-indicator band. The **canvas** — and with it the 4 pt rhythm and the 40 pt
+cell — still starts **34 pt above that edge**, because the screen is 874 pt (21 cells and 34 pt of
+home indicator) and the baselines already sit on a lattice anchored there. So every legal `y` is
+`34 + 4k`, and every element's value gained exactly **34**, which is why nothing on any screen moved.
+
+**Why.** The founder, 6 Dec: *"why does y=0 start almost a full unit from the center of the page?
+readajust this grid unit labelling to have y-0 start at the bottom of the page, but make sure all the
+content that we have layed out so far stays in the position it should be in."* The 34 pt offset was
+real but arbitrary-looking, and a labelling that begins at the page's own edge is the one an eye
+expects.
+
+**Why the rhythm did not follow it down.** It cannot: 874 is not divisible by 4, so a lattice anchored
+at the page's edge puts every existing baseline 2 pt off, and a lattice anchored there at 40 pt puts
+every one 6 pt off. Both would move content, which the instruction forbids. So the origin moved and
+the lattice stayed where the content already was, and the file says so rather than hiding it.
+
+**Alternatives.** Anchor the rhythm at the page edge and move every element 2 pt (rejected: it is
+exactly the silent movement the instruction rules out, and it would re-phase every judged
+relationship). Anchor at the edge and accept fractional labels — 0.85, 1.85 … on every line
+(rejected: a number that is not an integer is not addressable).
+
+**Consequences.** Every manifest value gained 34 — `wordmark` is now `474`, which is the same 400 pt
+down from the top it was. The generator's rule became `(y − 34) % 4 == 0`, so an off-rhythm value is
+still refused. The paper sheet prints **points from the page bottom** (34, 74, 114 …) or **units from
+the canvas** (0, 1, 2 …), the two readings being the same lines; the same change went into
+`design-notes/index.html`, so the render page and the sheet still agree. D-125's ruling that rows
+count up from the foot is superseded in its origin and kept in its direction.
+
+**Status:** decided by founder (6 Dec); assistant carried the origin, the arithmetic and the rulers.
+
+---
+
+## 2026-12-06 — `continue` is a capsule on the x = 9 line
+
+**Decision.** `continue` is a **button**: a capsule **30 pt tall**, fully rounded, with the label at
+the **statement** size (22 pt) in **regular** weight — no longer bold — and the arrow at the same size
+as the word. The button's **right edge sits on the x = 9 line (360 pt)**, not on cell 9.5 (380 pt).
+Two tokens carry it: `chrome.button.height` 30 and `chrome.button.padX` 14.
+
+**Why.** The founder, 6 Dec: *"make a 30pt tall 100% rounded bevels rectangle button to encapsulate
+the 'continue' buttons. make the continue text bigger and not bold. the right side of the button
+should be against the x=9 line"*. A word alone at the right margin read as a link; a capsule reads as
+the thing you press, and the extra size makes the label the largest thing in that corner.
+
+**Alternatives.** An outlined capsule with no fill (rejected as the weaker guess: every other button
+in the app — `new plan` — is a filled accent capsule, and the sheet has to be able to draw it).
+Keeping cell 9.5 (rejected: the instruction names x = 9). Adding a third type size for the label
+(rejected: D-117 says two sizes, and the statement size is the one above body).
+
+**Consequences.** All three `continue` sites move their right edge from 380 to 360, which is element
+data, so the sheet and the app agree. The label's baseline argument changed from `body.firstBaseline`
+to `statement.firstBaseline`, since the type is a size larger. A capsule 30 pt tall around a 22 pt
+line box leaves about 1 pt above and below — the tightest the two sizes allow, and worth a look on
+the next render rather than a guess now. The `continue` glyph arrow is drawn at 22 pt.
+
+**Status:** decided by founder (6 Dec); assistant carried the tokens, the capsule and the anchor.

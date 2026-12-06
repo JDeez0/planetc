@@ -7,7 +7,7 @@
 ## Where we are
 
 **The product model is closed.** Every object, every rule of the loop, the economy
-and the object set has a decision behind it: 131 entries, contiguous, none missing —
+and the object set has a decision behind it: 133 entries, contiguous, none missing —
 the product rules plus **D-100…D-116**, the method entries (design order, the
 onboarding composition, the copy protocol, the roles, the artifacts, the register,
 who authors, how the founder is prodded), the render pipeline's five (D-112…D-116),
@@ -19,7 +19,9 @@ The graphics survey closed the same day: **D-123** no third-party runtime, and *
 ledger is not compressed — thoroughness over throughput, motion still parked. Then the grid's
 rows turned to count up from the foot (**D-125**), S0's wordmark was centred (**D-126**), every
 hand-placed position moved into one manifest (**D-127**), the words moved into one home (**D-128**),
-and the plan sheet's frame joined the manifest (**D-129**); then **D-130** dropped S1 and S2 one cell, and **D-131** gave S2's third line, S3's centred phrase and S3's sun rows of their own.
+and the plan sheet's frame joined the manifest (**D-129**); then **D-130** dropped S1 and S2 one cell, **D-131** gave S2's third line, S3's centred phrase and S3's sun rows of their own; **D-132** moved
+the origin to the page's bottom edge without moving a single element; and **D-133** made `continue`
+a capsule on the x = 9 line.
 
 Four entries still defer a *rule* rather than a value, and they are named debt, not
 closure: D-62's `0` key, D-88's burst-or-wobble, D-69's time-with-no-date state,
@@ -37,9 +39,11 @@ Plans, Shop and the planet card — the four surfaces Part 4 names and gives no 
 **The grid is live on the page** (D-43). Renders are shown **life size** — 402 × 874 CSS px, one
 px to the pt — with numbered rulers *outside* the screen, and the numbers are **distances in units
 of 40 pt**: the 40 pt grid reads 1 · 2 · 3 …, the 20 pt grid reads 0.5 · 1 · 1.5 …, so the same
-number means the same place on either. The rulers now print **points**, not rows (D-127): across
-from the left edge, and **up** from y = 0 at the top of the 34 pt foot band, so the bottom of the
-screen is 0, the numbers grow as the eye goes up, and the top edge is 840. A cell is addressed by
+number means the same place on either. The rulers print **points**, not rows (D-127): across from
+the left edge, and **up** from y = 0 at the page's bottom edge (D-132), so the numbers grow as the eye
+goes up and the number on the ruler is the number `design/layout.json` stores. The 4 pt rhythm and
+the 40 pt cells start 34 pt above that edge, at the top of the home-indicator band, so a legal y is
+`34 + 4k` and the cell lines run 34, 74, 114 … 834. A cell is addressed by
 its top-left corner in those same points — `80,640` — which is the number `design/layout.json`
 stores. `G` cycles the grid, `B` draws the 4 pt baseline lines, `L` hides the numbers; clicking
 a cell copies its address. It is drawn over the PNG, so it costs no render.

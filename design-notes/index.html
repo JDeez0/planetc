@@ -106,7 +106,7 @@
 // app's own unit — 40 pt (120 px at ×3) or 20 pt — so any cell edge is a number you could type
 // into the app. A cell name plus its pt and px range is the whole vocabulary feedback needs.
 const CANVAS = { w: 402, h: 874, foot: 34, scale: 3 };   // 402 × 874 pt = 1206 × 2622 px (D-114)
-const ORIGIN = CANVAS.h - CANVAS.foot;  // y = 0: the top of the foot band — the bottom-left of the canvas (D-127)
+const ORIGIN = CANVAS.h;                // y = 0: the page's bottom edge (D-132)
 const MODES = { off: 0, '40': 40, '20': 20 };  // pt per cell
 const CYCLE = ['off', '40', '20'];
 const params = new URLSearchParams(location.search);
@@ -119,10 +119,10 @@ let baselines = (params.get('baselines') ?? localStorage.getItem('planetc.baseli
 // Distances are measured in units of 40 pt — one grid cell of the coarse grid — so a label says
 // how far along the screen the line is, not how many lines have been counted. The 20 pt grid is
 // therefore labelled .5, 1, 1.5, 2 … and lands on the same numbers wherever the 40 pt grid does.
-// One unit, one origin (D-127): the rulers print **points**. Across, from the left edge. Up, from
-// y = 0 at the top of the foot band — so the bottom of the screen is 0, the numbers grow as the eye
-// goes up, and the number on the ruler is the number in design/layout.json. The 34 pt band below
-// the origin is the home indicator: chrome, not canvas.
+// One unit, one origin (D-127, D-132): the rulers print **points**. Across, from the left edge. Up,
+// from y = 0 at the page's bottom edge — so the numbers grow as the eye goes up, and the number on
+// the ruler is the number in design/layout.json. The canvas, and the 4 pt rhythm, start 34 pt above
+// that edge, at the top of the home-indicator band.
 const unit = n => String(Math.round(n * 100) / 100).replace(/\.0$/, '');
 
 const shots = [...document.querySelectorAll('.shot')];
@@ -217,14 +217,6 @@ function draw() {
       const el = document.createElement('i');
       el.style.top = `${i * cell}px`;
       el.textContent = unit(ORIGIN - i * cell);
-      left.append(el);
-    }
-    if (tail > 1) {                     // the band below the origin is the home indicator
-      const el = document.createElement('i');
-      el.className = 'tail';
-      el.style.top = `${rows * cell + tail / 2}px`;
-      el.textContent = '—';
-      el.title = `the ${pt(tail)} pt foot band sits below the origin: the home indicator, not canvas`;
       left.append(el);
     }
   });

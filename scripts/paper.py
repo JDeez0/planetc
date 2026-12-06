@@ -40,14 +40,14 @@ BEATS = [
         ("copy", "left.line1", "C-002"),
         ("copy", "left.line2", "C-003"),
         ("copy", "left.line3", "C-004"),
-        ("copy", "continueButton", "C-005"),
+        ("button", "continueButton", "C-005"),
     ]),
     ("S2", "star", [
         ("copy", "left.line1", "C-006"),
         ("copy", "left.line2", "C-007"),
         ("copy", "s2.line3", "C-008"),
         ("swatches", "left.swatches"),
-        ("copy", "continueButton", "C-005"),
+        ("button", "continueButton", "C-005"),
     ]),
     ("S3", "dubFirst", [
         ("copy", "s3.line1", "C-009"),
@@ -60,7 +60,7 @@ BEATS = [
         ("dub", None),
     ]),
     ("S3c", "dubThrown", [
-        ("copy", "continueButton.thrown", "C-005"),
+        ("button", "continueButton.thrown", "C-005"),
         ("counter", None),
     ]),
     ("S4", "plans", [
@@ -115,6 +115,12 @@ PAGE = """<!doctype html>
           background-size:var(--cell, 40px) var(--cell, 40px) }}
   body[data-grid="on"] .grid {{ opacity:1 }}
   .origin {{ position:absolute; left:0; right:0; height:1px; background:#6FB6FF55; opacity:0 }}
+  /* the continue button, drawn at life size: a capsule the height the token says (D-132) */
+  .cap {{ position:absolute; display:flex; align-items:center; gap:8px; border-radius:999px;
+         background:{accent}; color:#0B0B10;
+         font-family:-apple-system, system-ui, Segoe UI, sans-serif; font-weight:400;
+         white-space:nowrap }}
+  .cap span {{ opacity:.85 }}
   body[data-grid="on"] .origin {{ opacity:1 }}
 
   figcaption {{ color:#9C9CA8; font-size:12px; margin-top:8px; max-width:402px; line-height:1.55 }}
@@ -143,7 +149,8 @@ The browser's font is not SF Pro: positions are exact, glyph widths are not.</p>
 <p class="small">{unstaged}</p>
 <script>
   const CANVAS = {{ w: {w}, h: {h}, foot: {foot} }};
-  const ORIGIN = CANVAS.h - CANVAS.foot;      // y = 0: the top of the foot band
+  const TOP = CANVAS.h;                      // y = 0 is the page's bottom edge (D-132)
+  const START = CANVAS.foot;                 // the canvas, and the 4 pt rhythm, start here
   const CELLS = {{ off: 0, '40': 40, '20': 20 }};
   const body = document.body;
   let cell = 0, units = true;
@@ -166,11 +173,13 @@ The browser's font is not SF Pro: positions are exact, glyph widths are not.</p>
       head.replaceChildren();
       left.replaceChildren();
       if (!cell) return;
-      // down the lead: every cell line from the origin upward, so the numbers climb with the eye
-      for (let h = cell; h <= ORIGIN; h += cell) {{
+      // down the lead: every cell line, counted from the page's bottom edge, so a number grows as
+      // the eye climbs. In points it is the manifest's own y; in units it is the cell count from
+      // the top of the foot band, where the rhythm is anchored (0 = the first line).
+      for (let y = START; y < TOP; y += cell) {{
         const el = document.createElement('i');
-        el.style.top = (ORIGIN - h) + 'px';
-        el.textContent = units ? fmt(h / 40) : h;
+        el.style.top = (TOP - y) + 'px';
+        el.textContent = units ? fmt((y - START) / 40) : y;
         left.append(el);
       }}
       // across the head: every cell line from the left edge
@@ -230,8 +239,7 @@ def main(argv):
     tokens = json.loads(TOKENS.read_text())
     words = copies()
     canvas = layout["canvas"]
-    origin = canvas["height"] - canvas["foot"]
-    down = lambda value: origin - value
+    down = lambda value: canvas["height"] - value    # y counts up from the page bottom (D-132)
 
     base = token(tokens, "color.base", "#0B0B10")
     ink = token(tokens, "color.text", "#F2F2F5")
@@ -257,7 +265,7 @@ def main(argv):
 
     panels = []
     for beat_id, beat, items in BEATS:
-        body, notes = [], []
+        body, notes, buttons = [], [], []
         for item in items:
             kind = item[0]
             if kind == "copy":
@@ -326,6 +334,21 @@ def main(argv):
                         f'fill="{token(tokens, f"color.planet.{i + 1}", planet)}"/>'
                     )
                 notes.append(f"five colourways · {element}")
+            elif kind == "button":
+                _, element, copy_id = item
+                row = layout["elements"][element]
+                (xa, xv), = [(k, v) for k, v in row["x"].items()]
+                (ya, yv), = [(k, v) for k, v in row["y"].items()]
+                size = token(tokens, "type.size.statement.size", 22)
+                height = token(tokens, "chrome.button.height", 30)
+                padx = token(tokens, "chrome.button.padX", 14)
+                top = down(yv) - size * 0.75          # the label's baseline, less its ascender
+                buttons.append(
+                    f'<div class="cap" style="top:{top:g}px; right:{canvas["width"] - xv:g}px;'
+                    f' height:{height:g}px; padding:0 {padx:g}px; font-size:{size:g}px">'
+                    f'{html.escape(words.get(copy_id, "?"))} <span>→</span></div>'
+                )
+                notes.append(f"{copy_id} · {element} — capsule {height:g} pt tall")
             elif kind == "counter":
                 body.append(svg_text("1", canvas["width"] - gutter, top_air + 52,
                                      64, 600, ink, "end"))
@@ -369,7 +392,8 @@ def main(argv):
             f'<rect width="100%" height="100%" fill="{base}"/>'
             + "".join(body) +
             f'</svg><div class="grid"></div>'
-            f'<div class="origin" style="top:{down(0)}px"></div></div></div>'
+            f'<div class="origin" style="top:{down(0)}px"></div>'
+            + "".join(buttons) + '</div></div>'
             f'<figcaption><b>{beat_id}</b> · {beat}<br>{"<br>".join(html.escape(n) for n in notes)}</figcaption>'
             f'</figure>'
         )
@@ -385,6 +409,7 @@ def main(argv):
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(
         PAGE.format(
+            accent=accent,
             base=base,
             panels="\n".join(panels),
             unstaged=unstaged,
