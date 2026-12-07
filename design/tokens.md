@@ -105,6 +105,10 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `chrome.separator.width` | dimension | `0.5pt` | P | S1 | the hairline between form groups — a separator, not a rule |
 | `color.sheetBox` | color | `#C5D3E0` | P | S5 | the form's box, filled a touch lighter than the sheet it sits on, near end — the box is a panel of its own now, not an outline (D-203) |
 | `color.sheetBoxDeep` | color | `#BDCDDB` | P | S5 | the same box's far end, a hair darker, so the fill runs and the panel is smooth rather than flat (D-203) |
+| `color.sheetRed` | color | `#E7C8C3` | P | S5 | the plan sheet when a **red** plan is being made: the chosen swatch carried into the surface itself, near end — the sheet takes the plan's colour (D-205) |
+| `color.sheetRedDeep` | color | `#DCAFA9` | P | S5 | the same red sheet's far end, a shade deeper so the surface still reads as curving away |
+| `color.sheetBoxRed` | color | `#EFD9D6` | P | S5 | the form's box on that sheet — lighter than the red surface beneath it, as the box is lighter than the blue one, so the panel reads the same way in either colour |
+| `color.sheetBoxRedDeep` | color | `#ECD4D0` | P | S5 | the red box's far end |
 | `color.sheetTyped` | color | `#000000` | P | S5 | a value the user has typed into the sheet — the Title and Description as words rather than as prompts. Black, because a typed value is ink on paper and the sheet's own labels are grey (D-203) |
 | `color.swatch.1` | color | `#8FA5BA` | P | S1 | the colour picker's swatch 1 of eleven — muted a quarter, the surface's own colour, painted with the sheet's own gradient clipped to the disc rather than with this hex, since no one value of a gradient is exact on it (D-189, D-197) |
 | `color.swatch.2` | color | `#6196BD` | P | S1 | the colour picker's swatch 2 of eleven — muted **twice** — a quarter of the saturation twice over, the picker's top row, running cool from the page's blue (D-189) |

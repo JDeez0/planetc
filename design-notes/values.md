@@ -24,6 +24,10 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `color.point` | `#E9CD8F` | P | S1 |
 | `color.sheet` | `#B6C8D8` | P | S1 |
 | `color.sheetDeep` | `#8FA5BA` | P | S1 |
+| `color.sheetRed` | `#E7C8C3` | P | S5 |
+| `color.sheetRedDeep` | `#DCAFA9` | P | S5 |
+| `color.sheetBoxRed` | `#EFD9D6` | P | S5 |
+| `color.sheetBoxRedDeep` | `#ECD4D0` | P | S5 |
 | `color.sheetBox` | `#C5D3E0` | P | S5 |
 | `color.sheetBoxDeep` | `#BDCDDB` | P | S5 |
 | `color.sheetTyped` | `#000000` | P | S5 |

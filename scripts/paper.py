@@ -76,13 +76,11 @@ BEATS = [
         ("counter", None),
     ]),
     ("S7", "arc", [
-        ("system-sun", None, "the System's own sun, at `sun.y` — 57 pt above the manifest's `sun` element"),
-
+        ("born", None, "the same sun, planet and oval as S6 — S7 is S6 with the arc and the dub added"),
         ("arc", None, None),
         ("dub", None),
         ("counter", None),
-        ("marker", None, "C-016 … C-019 sit in the arc's own picker and C-017 above the dub — both the "
-                        "render's stacks; the six planets behind the arc are `PlanetField`'s seeded field"),
+        ("marker", None, "C-017 above the dub and C-018/C-019 in the arc's own picker are the render's stacks"),
     ]),
     ("S8", "close", [("marker", None, "S8 closes on a blurred System — the blur is the render's")]),
     ("S9", "open", [("counter", None), ("marker", None, "the tab bar appears — chrome, placed by tokens")]),
@@ -352,16 +350,6 @@ def main(argv):
                     f'{re.sub(r"\*(.+?)\*", r"<em>\1</em>", re.sub(r"_(.+?)_", r"<u>\1</u>", html.escape(text).replace("\\n", "<br>")))}</div>'
                 )
                 notes.append(f"{copy_id} · {element}")
-            elif kind == "system-sun":
-                # The System composes its sun from `sun.y` (a fraction of the height), while the
-                # onboarding beats place theirs from the manifest's `sun` element — and the two are
-                # 57 pt apart at this canvas. S7 is the first screen to show both, so it draws the
-                # System's, and the sheet says which (Q-24).
-                r = token(tokens, "sun.diameter", 132) / 2
-                cx = canvas["width"] / 2
-                cy = canvas["height"] * float(token(tokens, "sun.y", 0.34))
-                body.append(f'<circle cx="{cx:g}" cy="{cy:g}" r="{r:g}" fill="{planet}"/>')
-                notes.append(item[2])
             elif kind == "sun":
                 _, element = item
                 row = layout["elements"][element]
@@ -465,19 +453,24 @@ def main(argv):
                     f'M 0 0 L {canvas["width"]} 0 L {canvas["width"]} {base_y - rise:g} '
                     f'Q {canvas["width"] / 2:g} {base_y + rise * 0.15:g} 0 {base_y:g} Z'
                 )
+                # **the sheet takes the plan's colour** (founder, 6 Dec; D-205): on S5 it is the app's
+                # pale blue, on S5b — a plan being made in red — the surface, its glow and the box inside
+                # it are all carried into that colour
+                near = token(tokens, "color.sheetRed", "#E7C8C3") if filled else sheet
+                far = token(tokens, "color.sheetRedDeep", "#DCAFA9") if filled else sheet_deep
                 body.append(
                     f'<defs><filter id="sheetglow" x="-10%" y="-10%" width="120%" height="120%">'
                     f'<feGaussianBlur stdDeviation="{glow / 3:g}"/></filter>'
                     f'<linearGradient id="sheetfill" x1="0" y1="0" x2="0" y2="1">'
-                    f'<stop offset="0" stop-color="{sheet_deep}"/><stop offset="1" stop-color="{sheet}"/>'
+                    f'<stop offset="0" stop-color="{far}"/><stop offset="1" stop-color="{near}"/>'
                     f'</linearGradient>'
                     # the same fill in *page* coordinates, so anything that must be the page's own
                     # colour can take it verbatim instead of guessing a hex (D-197)
                     f'<linearGradient id="pagecolor" gradientUnits="userSpaceOnUse" '
                     f'x1="0" y1="0" x2="0" y2="{base_y:g}">'
-                    f'<stop offset="0" stop-color="{sheet_deep}"/><stop offset="1" stop-color="{sheet}"/>'
+                    f'<stop offset="0" stop-color="{far}"/><stop offset="1" stop-color="{near}"/>'
                     f'</linearGradient></defs>'
-                    f'<path d="{path}" fill="{sheet}" opacity="0.30" filter="url(#sheetglow)"/>'
+                    f'<path d="{path}" fill="{near}" opacity="0.30" filter="url(#sheetglow)"/>'
                     f'<path d="{path}" fill="url(#sheetfill)"/>'
                 )
                 # the block: five sections of two cells each, dividers on the boundaries, every run
@@ -498,8 +491,8 @@ def main(argv):
                 top = base_y - block_bottom - form_h   # the form, and the box around it (D-177…179)
                 # the box is a panel now: a fill a touch lighter than the sheet, far end to near end,
                 # with the hairline kept as its edge (D-203)
-                box = token(tokens, "color.sheetBox", "#C5D3E0")
-                box_deep = token(tokens, "color.sheetBoxDeep", "#BDCDDB")
+                box = token(tokens, "color.sheetBoxRed" if filled else "color.sheetBox", "#C5D3E0")
+                box_deep = token(tokens, "color.sheetBoxRedDeep" if filled else "color.sheetBoxDeep", "#BDCDDB")
                 box_r = token(tokens, "chrome.field.boxRadius", 20)
                 body.append(
                     f'<defs><linearGradient id="boxfill" x1="0" y1="0" x2="0" y2="1">'

@@ -91,11 +91,20 @@ struct OnboardingScreen: View {
             ScoreCounter(canvasWidth: canvas.width)
 
         case .arc:
-            // S7: the arc is aimed at a **System**, not at a lone planet on an empty sky — the sun and
-            // six planets are behind it, the same field S9 opens on, so the arc has something real to
-            // point at (founder, 6 Dec; D-201). The hand-placed planet this beat used to carry is gone:
-            // it was a stand-in for planets the System now draws for itself.
-            SystemScreen(variant: .six, canvas: canvas, showsChrome: false, sunColour: chosen)
+            // S7 is **S6 with two things added** — the arc and the dub (founder, 6 Dec; D-205). The same
+            // sky, the same sun with its face and its light, the same red planet on the same oval, the
+            // same score. Nothing here is a second composition of the System: the screen continues the
+            // one before it, and only the arc and the thing in the hand are new.
+            StarField(size: canvas).opacity(0.5)
+            bornOrbit
+            sunAvatar
+            PlanetBody(
+                radius: Tokens.Planet.born / 2,
+                colour: chosenSwatchColour,
+                isSpent: false
+            )
+            .position(orbitingPlanetCentre)
+            ScoreCounter(canvasWidth: canvas.width)
             arcPicker
 
         case .close:
@@ -391,7 +400,7 @@ struct OnboardingScreen: View {
             // at 0.45 and measured as a 15 pt halo, which reads as an outline rather than as light, so
             // it is 40 at 0.30: four times the spread at two-thirds the weight (founder, 6 Dec; D-196).
             UndersideShape()
-                .fill(Tokens.Palette.sheet.opacity(0.30))
+                .fill(sheetNear.opacity(0.30))
                 .frame(height: Tokens.Chrome.sheetHeight)
                 .blur(radius: Tokens.Chrome.sheetGlow)
             // The surface itself: the far end darker, the near end lighter, so a flat panel reads as
@@ -612,20 +621,32 @@ struct OnboardingScreen: View {
     /// page's own gradient (D-197).
     private var boxFill: LinearGradient {
         LinearGradient(
-            colors: [Tokens.Palette.sheetBoxDeep, Tokens.Palette.sheetBox],
+            colors: planIsColoured
+                ? [Tokens.Palette.sheetBoxRedDeep, Tokens.Palette.sheetBoxRed]
+                : [Tokens.Palette.sheetBoxDeep, Tokens.Palette.sheetBox],
             startPoint: .top,
             endPoint: .bottom
         )
     }
 
+    /// **The sheet takes the plan's colour** (founder, 6 Dec; D-205). On S5 it is the app's own pale blue;
+    /// on S5b — where a plan is being made in red — the surface, its glow and the box inside it are all
+    /// carried into that colour, so the thing being made and the surface making it are one thing.
+    private var planIsColoured: Bool { beat == .sheetSkipped }
+
+    /// The surface's near end: the app's blue, or the red when a red plan is being made.
+    private var sheetNear: Color {
+        planIsColoured ? Tokens.Palette.sheetRed : Tokens.Palette.sheet
+    }
+
+    private var sheetFar: Color {
+        planIsColoured ? Tokens.Palette.sheetRedDeep : Tokens.Palette.sheetDeep
+    }
+
     /// The sheet's fill, from the far end at the top edge to the near end at the base — the page's own
     /// colour, and the source of the first swatch's paint (D-155, D-197).
     private var sheetFill: LinearGradient {
-        LinearGradient(
-            colors: [Tokens.Palette.sheetDeep, Tokens.Palette.sheet],
-            startPoint: .top,
-            endPoint: .bottom
-        )
+        LinearGradient(colors: [sheetFar, sheetNear], startPoint: .top, endPoint: .bottom)
     }
 
     /// How far the picker's row sits below the sheet's top edge — the sheet's height less the block's

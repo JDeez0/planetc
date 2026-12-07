@@ -247,6 +247,7 @@ may be built on them.
 202. 2026-12-07 — S6's orbit widens; the dub takes the bottom of S7, centred
 203. 2026-12-07 — The panel is filled, the palette mutes again, S5b is typed in, and the planet is red
 204. 2026-12-07 — The score is one element: the `W` badge and the number, everywhere
+205. 2026-12-07 — The sheet takes the plan's colour, and S7 is S6 with the arc and the dub
 
 ## Current truth (read first)
 
@@ -5321,5 +5322,38 @@ something else, that is one line.
 
 **Consequence.** `paper.py` draws the badge-and-number counter on S6, S7 and S9 instead of the retired
 marker; the sheet and the Swift now agree, and the string "1,284" appears nowhere in the sheet.
+
+**Status:** decided by the founder, implemented by assistant. Unrendered.
+
+## 2026-12-07 — The sheet takes the plan's colour, and S7 is S6 with the arc and the dub
+
+**Decision.** Two changes that make the end of the onboarding continuous.
+
+1. **The sheet takes the colour of the plan being made.** On S5b — where the plan is red — the surface,
+   its glow and the form's box are all carried into that red: `color.sheetRed` `#E7C8C3` and
+   `color.sheetRedDeep` `#DCAFA9` for the surface, `color.sheetBoxRed` `#EFD9D6` and
+   `color.sheetBoxRedDeep` `#ECD4D0` for the panel. S5 keeps the app's pale blue. S6's planet stays the
+   chosen swatch, so the plan, the surface it was made on and the planet born from it are one colour.
+2. **S7 is S6 with two things added** — the arc and the dub. The same sky, the same sun with its face and
+   its light, the same red planet on the same oval, the same score. The six-planet System S7 was given
+   earlier is gone from it: S7 is the next screen after S6, not a second composition of the System.
+
+**Why the six planets went.** I had read "add the system (sun and planets) to S7" as the System at N = 6 —
+`SystemScreen` — and built it that way. What was meant, and is now recorded, is that S7's sun and system
+should **match S6's**, which shows one planet arriving. Two screens in a row that draw the same System
+differently is exactly the kind of drift this file exists to catch; the founder's correction is the
+authority here (D-204's lesson, twice in one session).
+
+**Why the tint is four written-down values and not a formula in a view.** D-205 records the coloured
+sheet as four tokens, made by mixing the chosen red toward white in two steps each — 0.62 / 0.45 for the
+surface, 0.74 / 0.70 for the box. Deriving them in code would have put four ratios in a view, which
+`design/tokens.md` rule 1 forbids and `useState` cannot check. The question of whether **every** swatch
+should tint the sheet — and whether those ratios are the rule — is **Q-31**, for the session that decides
+the create form: today the red is the worked example, not yet a law.
+
+**Consequence.** `paper.py` draws S5b's surface and panel in the same four values, and S7 from S6's own
+`born` marker plus the arc and the dub, so the sheet shows the continuity the Swift has. `verify.py`'s
+colour probe still measures the first swatch against the panel it sits in — the panel simply changed
+colour, and the probe compares the two rather than asserting either.
 
 **Status:** decided by the founder, implemented by assistant. Unrendered.
