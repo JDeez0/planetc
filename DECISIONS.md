@@ -279,6 +279,7 @@ may be built on them.
 234. 2026-12-07 — Every row says what it is: screen, variant count, and role
 235. 2026-12-07 — The score gets the vanish's language, quietly
 236. 2026-12-07 — The row's label goes above its screens, on one line
+237. 2026-12-07 — Every screen counts: the row's number includes its primary
 
 ## Current truth (read first)
 
@@ -6161,3 +6162,19 @@ vertical distance between rows is doing the work of separating them rather than 
 unchanged: `rowpanels` is `nowrap`, so a variant is still always to the right of its parent.
 
 **Status:** decided by the founder, implemented by assistant. Verified on the served sheet at 2100 pt wide.
+
+## 2026-12-07 — Every screen counts: the row's number includes its primary
+
+**Decision.** A row's count is the number of **screens** in it, the primary included: `S0` says **1 variant**,
+`S3` says **3**, `S5` says **2**, `S7` says **3**. "no variants" no longer exists — every row has at least one.
+
+**Why.** The founder's rule is the honest one: a screen is a variant of the moment it shows, and the primary is
+not a container the others hang off but the first of them. Counting only the sub-beats made the label say
+*something about the extras* rather than *how many states surround this beat*, which is the question a reader
+scanning the column is asking — and it made a bare screen read as having nothing, when it has exactly one state.
+
+**Consequence.** The rule is one expression in `_row_html` (`len(row["panels"])`), so the count cannot drift from
+the arrangement: a new sub-screen named `S4b` increments its parent's number by being in the row.
+
+**Status:** decided by the founder, implemented by assistant. Verified on the served sheet:
+1, 1, 1, 3, 1, 2, 1, 3, 1, 1 down the column.

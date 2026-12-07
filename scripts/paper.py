@@ -367,9 +367,12 @@ def dub_path(x, y, w, h, tokens):
     return "M " + " L ".join(f"{px:g} {py:g}" for px, py in normalised) + " Z"
 
 def _row_html(row):
-    """One row: the primary screen's label, then the screen and its variants to the right (D-228, D-234)."""
-    variants = max(0, len(row["panels"]) - 1)
-    count = "no variants" if variants == 0 else ("1 variant" if variants == 1 else f"{variants} variants")
+    """One row: the primary screen's label, then the screen and its variants to the right (D-228, D-234).
+
+    The count includes the primary — every screen is a variant of the moment it shows (D-237)."""
+    # **every screen counts**, the primary included: a bare screen is 1 variant, S3 is 3 (D-237)
+    variants = len(row["panels"])
+    count = "1 variant" if variants == 1 else f"{variants} variants"
     head = (
         f'<div class="rowhead"><b>{html.escape(row["id"] or "")}</b>'
         f'<span class="n">{count}</span>'
