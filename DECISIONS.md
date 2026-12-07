@@ -274,6 +274,7 @@ may be built on them.
 229. 2026-12-07 — S7c's planet vanishes as a burst of concentric arcs
 230. 2026-12-07 — The vanish is straight rays, not rings
 231. 2026-12-07 — The vanish keeps its middle: rings inside the rays
+232. 2026-12-07 — A variant is always to the right: rows never wrap
 
 ## Current truth (read first)
 
@@ -6052,3 +6053,23 @@ are independent, so the group can be made louder, tighter or spinier without any
 target, so both implementations agree.
 
 **Status:** decided by the founder, implemented by assistant. Verified on the served sheet. Unrendered.
+
+## 2026-12-07 — A variant is always to the right: rows never wrap
+
+**Decision.** A row of the sheet is `flex-wrap: nowrap` and its figures are `flex: 0 0 auto`, so a screen's
+variants stay to its right however narrow the window is; `.wrap` carries `overflow-x: auto`, so the page
+scrolls sideways to reach screens further out.
+
+**Why the wrap had to go.** D-228's arrangement says *this is a sub-state of that*, and a wrapping row breaks
+that statement silently: at a narrow window S3c dropped below S3b and read as the next screen in the sequence —
+which is exactly the reading D-228 was made to stop. A layout that encodes order has to keep encoding it when
+the window changes, or it is encoding nothing.
+
+**Why sideways rather than smaller.** The panels are 1:1 on the 40 pt lattice (D-43), so shrinking them to fit
+would make every number in the picture wrong. Scrolling costs nothing and keeps every measurement true.
+
+**Consequence.** The page is now wider than the viewport when a row has three or more screens (S3 and S7 reach
+about 1330 pt), and that is the intended reading order: downwards for the sequence, rightwards for detail.
+
+**Status:** decided by the founder, implemented by assistant. Verified at 760 pt wide: S3b stays beside S3 and
+runs off the right edge rather than dropping below it.

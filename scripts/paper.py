@@ -126,9 +126,14 @@ PAGE = """<!doctype html>
   .bar .lbl {{ margin-left:12px }}
   /* **One row per primary screen** (D-228): the screens run down the page in order, and a beat's
      variants — S3b, S3c, S5b, S7b, S7c — sit to the right of the screen they belong to. Sub-beats are
-     read as detail on their parent, not as a separate screen in the sequence. */
-  .wrap {{ display:flex; flex-direction:column; gap:30px; align-items:flex-start }}
-  .row {{ display:flex; flex-wrap:wrap; gap:30px; align-items:flex-start }}
+     read as detail on their parent, not as a separate screen in the sequence.
+     A row never wraps (D-232): a variant is always to the right of its parent and never below, so the
+     page scrolls sideways instead of re-flowing — the arrangement is the meaning, and a wrapped row would
+     silently state something else about the order. */
+  .wrap {{ display:flex; flex-direction:column; gap:30px; align-items:flex-start; overflow-x:auto;
+          max-width:100% }}
+  .row {{ display:flex; flex-wrap:nowrap; gap:30px; align-items:flex-start }}
+  .row figure {{ flex:0 0 auto }}
 
   /* one screen = a 22 pt lead of numbers, a 16 pt head of numbers, then the 402 × 874 screen.
      The rulers sit *outside* the screen so no label ever covers the picture (D-43). */
