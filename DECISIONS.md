@@ -242,6 +242,7 @@ may be built on them.
 197. 2026-12-06 — A swatch needs an edge, and the page's colour is painted rather than shown
 198. 2026-12-07 — The gate's four rules: no zero, no look-first, one blocking state, an inert backspace
 199. 2026-12-07 — The gate's words are drafted, on the founder's delegation
+200. 2026-12-07 — S6's planet wears the System's own treatment, at S6's own size
 
 ## Current truth (read first)
 
@@ -5147,3 +5148,31 @@ it; this is a case where he has said the words are not worth his attention.
 
 **Status:** decided by the founder in prose, transcribed and drafted by assistant. The screens
 themselves are drawn next.
+
+## 2026-12-07 — S6's planet wears the System's own treatment, at S6's own size
+
+**Decision.** On S6, the born planet is drawn with the **System's planet treatment** — `PlanetBody`,
+the radial gradient lit from the upper left and falling to 55 % at the limb — and the orbit it rides
+is drawn as the System draws its rings, a hairline in `textFaint` at 0.16. **Nothing changes size**:
+the sun stays at `avatar.diameter × 1.35` and the planet at `planet.born`. The sun's own drawing is
+untouched.
+
+**Why.** S6's planet was a flat disc of `color.sheet`, which is a *colour*, not a body: beside the
+System's spheres it read as a chart mark rather than as the planet arriving. The founder's
+instruction was to look at how S8's planets are pictured orbiting the sun and give S6's the same
+style, holding both sizes — so the style moves and the geometry does not.
+
+**Why the orbit ring is a circle and not an ellipse.** `planet.orbit.radius` and `planet.orbit.angle`
+are polar: the planet's centre is computed as `sun + radius × (cos θ, sin θ)`, so the path it rides is
+a **circle** of that radius. The System's planets ride ellipses (`orbit.aspect`, `orbit.tilt`), but S6
+has neither, so drawing an ellipse here would put a ring on the screen that the planet does not sit
+on. A ring the planet is not on is a drawing of an orbit, not an orbit.
+
+**Consequence, and a defect it exposed.** `scripts/paper.py`'s sheet branch shadowed the module's
+`base` colour with a y coordinate, so *every panel after S5* — S6, S6b, S7, S8 — was filled with the
+string `698` instead of the background colour, and had been since the sheet gained S5. The panels
+looked right anyway because the page beneath is the same near-black, which is exactly how a sheet
+hides its own bugs. The local is now `base_y` and all thirteen panels carry the real colour.
+
+**Status:** decided by the founder, implemented by assistant. Unrendered — the sheet shows it now;
+the render is the arbiter when the next batch goes.

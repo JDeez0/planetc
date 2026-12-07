@@ -73,15 +73,22 @@ struct OnboardingScreen: View {
 
         case .planetBorn:
             // S6: the same sky and the same sun as everywhere else, with a planet arriving **orbiting**
-            // it — 30 pt across, on an orbit of `planet.orbit.radius` at `planet.orbit.angle`, so it
-            // sits near the sun and never on top of it (founder, 6 Dec; D-169). The colour is the
+            // it — `planet.born` across, on an orbit of `planet.orbit.radius` at `planet.orbit.angle`,
+            // so it sits near the sun and never on top of it (founder, 6 Dec; D-169). The colour is the
             // sheet's, because the new thing is the sheet's blue and not a planet from the palette.
             StarField(size: canvas).opacity(0.5)
+            bornOrbit
             sunAvatar
-            Circle()
-                .fill(Tokens.Palette.sheet)
-                .frame(width: Tokens.Planet.born, height: Tokens.Planet.born)
-                .position(orbitingPlanetCentre)
+            // The style is the System's, not S6's own: the same `PlanetBody` gradient every planet in
+            // the System wears — light from the upper left, falling to 55 % at the limb — so a planet
+            // being born looks like a planet, not like a disc of the sheet's blue (founder, 6 Dec; D-200).
+            // Size is unchanged: the gradient shades the disc, it does not resize it.
+            PlanetBody(
+                radius: Tokens.Planet.born / 2,
+                colour: Tokens.Palette.sheet,
+                isSpent: false
+            )
+            .position(orbitingPlanetCentre)
 
         case .arc:
             StarField(size: canvas).opacity(0.5)
@@ -170,6 +177,27 @@ struct OnboardingScreen: View {
 
     /// Where S6's planet sits: on the sun's orbit, `planet.orbit.radius` out at `planet.orbit.angle`
     /// above the horizontal. One place for one orbit, so the sun and the planet cannot drift apart.
+    /// The orbit the born planet rides, drawn as the System draws its own (`OrbitRing`): a hairline in
+    /// `textFaint` at 0.16, the same ellipse family every planet in the System sits on. It is a **circle**
+    /// of `planet.orbit.radius`, not an ellipse, because that is the path the planet's own position is
+    /// computed on — a ring the planet does not sit on would be a drawing, not an orbit (D-200).
+    private var bornOrbit: some View {
+        Circle()
+            .strokeBorder(Tokens.Palette.textFaint.opacity(0.16), lineWidth: 1)
+            .frame(
+                width: Tokens.Planet.orbitRadius * 2,
+                height: Tokens.Planet.orbitRadius * 2
+            )
+            .position(
+                Layout.sun.point(
+                    size: CGSize(
+                        width: Tokens.Chrome.avatarDiameter * 1.35,
+                        height: Tokens.Chrome.avatarDiameter * 1.35
+                    )
+                )
+            )
+    }
+
     private var orbitingPlanetCentre: CGPoint {
         let sun = Layout.sun.point(
             size: CGSize(width: Tokens.Chrome.avatarDiameter * 1.35, height: Tokens.Chrome.avatarDiameter * 1.35)

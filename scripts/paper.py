@@ -435,11 +435,13 @@ def main(argv):
                 row = layout["elements"][element]
                 (xa, xv), = [(k, v) for k, v in row["x"].items()]
                 (ya, yv), = [(k, v) for k, v in row["y"].items()]
-                base = down(yv)
+                # `base_y`, not `base`: `base` is the page's own background colour, and shadowing it
+                # here filled every panel after S5 with the number 698 instead of a colour.
+                base_y = down(yv)
                 rise = canvas["width"] * 0.09
                 path = (
-                    f'M 0 0 L {canvas["width"]} 0 L {canvas["width"]} {base - rise:g} '
-                    f'Q {canvas["width"] / 2:g} {base + rise * 0.15:g} 0 {base:g} Z'
+                    f'M 0 0 L {canvas["width"]} 0 L {canvas["width"]} {base_y - rise:g} '
+                    f'Q {canvas["width"] / 2:g} {base_y + rise * 0.15:g} 0 {base_y:g} Z'
                 )
                 body.append(
                     f'<defs><filter id="sheetglow" x="-10%" y="-10%" width="120%" height="120%">'
@@ -450,7 +452,7 @@ def main(argv):
                     # the same fill in *page* coordinates, so anything that must be the page's own
                     # colour can take it verbatim instead of guessing a hex (D-197)
                     f'<linearGradient id="pagecolor" gradientUnits="userSpaceOnUse" '
-                    f'x1="0" y1="0" x2="0" y2="{base:g}">'
+                    f'x1="0" y1="0" x2="0" y2="{base_y:g}">'
                     f'<stop offset="0" stop-color="{sheet_deep}"/><stop offset="1" stop-color="{sheet}"/>'
                     f'</linearGradient></defs>'
                     f'<path d="{path}" fill="{sheet}" opacity="0.30" filter="url(#sheetglow)"/>'
@@ -471,7 +473,7 @@ def main(argv):
                 picker_h = token(tokens, "chrome.field.pickerHeight", 100)
                 form_h = sec * 5 + picker_h
                 block_bottom = token(tokens, "chrome.sheet.blockBottom", 64)
-                top = base - block_bottom - form_h   # the form, and the box around it (D-177…179)
+                top = base_y - block_bottom - form_h   # the form, and the box around it (D-177…179)
 
                 def text_at(top_y, text, size, colour, x, width, align):
                     texts.append(
@@ -584,18 +586,31 @@ def main(argv):
                 )
                 notes.append("the arc · derived, not placed")
             elif kind == "born":
-                # S6: the sun where it always is, and a planet orbiting it — near, never on top (D-169)
+                # S6: the sun where it always is, and a planet orbiting it — near, never on top (D-169).
+                # The planet wears the System's own treatment: the same radial gradient every planet in
+                # the System has, light from the upper left, falling to 55 % at the limb (D-200), and the
+                # orbit it rides is drawn as the System draws its rings — a hairline in textFaint at 0.16.
                 cx = layout["elements"]["sun"]["x"]["centre"]
                 cy = down(layout["elements"]["sun"]["y"]["centre"])
-                born = token(tokens, "planet.born", 30)
-                orbit = token(tokens, "planet.orbit.radius", 64)
+                born = token(tokens, "planet.born", 50)
+                orbit = token(tokens, "planet.orbit.radius", 80)
                 angle = float(token(tokens, "planet.orbit.angle", 35)) * math.pi / 180
+                body.append(
+                    f'<defs><radialGradient id="bornplanet" cx="0.34" cy="0.30" r="0.9">'
+                    f'<stop offset="0" stop-color="{sheet}"/>'
+                    f'<stop offset="1" stop-color="{sheet}" stop-opacity="0.55"/>'
+                    f'</radialGradient></defs>'
+                )
                 body.append(f'<circle cx="{cx}" cy="{cy:g}" r="{avatar * 1.35 / 2:g}" fill="{planet}"/>')
                 body.append(
-                    f'<circle cx="{cx + orbit * math.cos(angle):g}" cy="{cy - orbit * math.sin(angle):g}" '
-                    f'r="{born / 2:g}" fill="{sheet}"/>'
+                    f'<circle cx="{cx}" cy="{cy:g}" r="{orbit:g}" fill="none" '
+                    f'stroke="{faint}" stroke-opacity="0.16" stroke-width="1"/>'
                 )
-                notes.append(item[2])
+                body.append(
+                    f'<circle cx="{cx + orbit * math.cos(angle):g}" cy="{cy - orbit * math.sin(angle):g}" '
+                    f'r="{born / 2:g}" fill="url(#bornplanet)"/>'
+                )
+                notes.append(item[2] + " · styled as the System's planets are (D-200)")
             elif kind == "marker":
                 # nothing drawn: a beat that has no placed elements is simply the screen (D-160)
                 notes.append(item[2])
