@@ -90,6 +90,29 @@ extension Layout.Element {
     }
 }
 
+extension Copy {
+    /// The register's one piece of light markup: `_word_` renders **underlined** (D-151). The
+    /// underscores never reach the screen, and `copies()` in `scripts/paper.py` reads the same
+    /// convention, so the sheet and the app cannot disagree about which word is marked.
+    static func attributed(_ text: String) -> AttributedString {
+        var out = AttributedString()
+        var marked = false
+        var run = ""
+        func flush() {
+            guard !run.isEmpty else { return }
+            var piece = AttributedString(run)
+            if marked { piece.underlineStyle = .single }
+            out += piece
+            run = ""
+        }
+        for character in text {
+            if character == "_" { flush(); marked.toggle() } else { run.append(character) }
+        }
+        flush()
+        return out
+    }
+}
+
 extension Tokens.TypeScale {
     /// The `continue` button's label: the statement face **one point smaller** (founder, 6 Dec) —
     /// a scaled step rather than a third size in the scale, so D-117's two sizes still hold.

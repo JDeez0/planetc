@@ -39,8 +39,8 @@ enum Layout {
     static let left_swatches = Element(x: .left(24), y: .top(360), note: "the five colourways, below S2's third phrase")
     /// S1, S2, S3c — `continue` — one place on every screen that shows it, right edge on the x = 9 line
     static let continueButton = Element(x: .right(360), y: .baseline(200), note: "`continue` — one place on every screen that shows it, right edge on the x = 9 line")
-    /// S5, S5b — the sheet's frame: its top edge and its horizon arc across the full width; the seven fields hang from a stack inside, and its height is still a fraction
-    static let plan_sheet = Element(x: .left(0), y: .top(832), note: "the sheet's frame: its top edge and its horizon arc across the full width; the seven fields hang from a stack inside, and its height is still a fraction")
+    /// S5, S5b — the sheet's base — its curved edge, 654 pt down from the top; the surface runs up to the screen's top edge
+    static let plan_sheet = Element(x: .left(0), y: .bottom(220), note: "the sheet's base — its curved edge, 654 pt down from the top; the surface runs up to the screen's top edge")
     /// S2 — `What's your color?` — S2 only, 20 pt above S1's third line
     static let s2_line3 = Element(x: .left(24), y: .baseline(400), note: "`What's your color?` — S2 only, 20 pt above S1's third line")
     /// S3, S3b — the phrase above the sun, centred on the screen's middle

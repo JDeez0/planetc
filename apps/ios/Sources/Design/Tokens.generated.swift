@@ -93,6 +93,7 @@ enum Tokens {
         static let pillPadX: CGFloat = 26
         static let pillPadY: CGFloat = 14
         static let pillRadius: CGFloat = 14
+        static let sheetHeight: CGFloat = 654
         static let tabBarHeight: CGFloat = 84
         static let tabGlyph: CGFloat = 22
         static let topAir: CGFloat = 64

@@ -258,7 +258,7 @@ struct OnboardingScreen: View {
                     baseline: Tokens.TypeScale.statement.firstBaseline,
                     canvasWidth: canvas.width
                 ) { alignment in
-                    Text(Copy.c011)
+                    Text(Copy.attributed(Copy.c011))
                         .typeStyle(Tokens.TypeScale.statement)
                         .multilineTextAlignment(alignment)
                         .fixedSize(horizontal: false, vertical: true)
@@ -337,47 +337,50 @@ struct OnboardingScreen: View {
     /// S5: a blue region that covers most of the screen, its top edge a minimal angled arc like a
     /// horizon line, filled with the seven fields the description names.
     private var sheet: some View {
-        // The frame's top edge is `plan.sheet` in the manifest (D-129); its height is still a
-        // fraction of the canvas, because the sheet's interior is a stack rather than positions.
-        VStack(spacing: 0) {
-            Spacer(minLength: 0)
-            ZStack(alignment: .top) {
-                HorizonShape()
-                    .fill(Tokens.Palette.planet1)
-                    .frame(height: canvas.height * 0.75)
-                    .overlay(alignment: .top) {
-                        VStack(spacing: 0) {
-                            placeholderField(Copy.c021)
-                            placeholderField(Copy.c022)
-                            placeholderField(Copy.c023)
-                            toggleField(Copy.c024)
-                            toggleField(Copy.c025 + "  ·  " + Copy.c026)
-                            toggleField(Copy.c027)
-                            toggleField(Copy.c028)
-                            Spacer(minLength: 0)
-                        }
-                        .padding(.horizontal, Tokens.Chrome.gutter)
-                        .padding(.top, canvas.height * 0.075)
-                        .blur(radius: beat == .sheetSkipped ? 7 : 0)
-                        .overlay {
-                            if beat == .sheetSkipped {
-                                Tokens.Palette.planet1.opacity(0.35)
-                            }
-                        }
+        // The blue surface runs from the screen's top edge down to its **base**, and that base is
+        // the curved edge — so it reads as the underside of a sphere rather than its horizon. The
+        // base is `plan.sheet` in the manifest and the height is `chrome.sheet.height` (D-151);
+        // the fields inside are still the stack they were.
+        ZStack(alignment: .top) {
+            UndersideShape()
+                .fill(Tokens.Palette.planet1)
+                .frame(height: Tokens.Chrome.sheetHeight)
+                .overlay(alignment: .top) {
+                    // The founder removed the sheet's field labels on 6 Dec (D-152): the fields
+                    // are rules and toggles with no words. Their register rows (C-021…C-028) stay,
+                    // marked no longer placed, so the words are recoverable when S5 is designed.
+                    VStack(spacing: 0) {
+                        placeholderField("")
+                        placeholderField("")
+                        placeholderField("")
+                        toggleField("")
+                        toggleField("")
+                        toggleField("")
+                        toggleField("")
+                        Spacer(minLength: 0)
                     }
-                    .overlay(alignment: .top) {
+                    .padding(.horizontal, Tokens.Chrome.gutter)
+                    .padding(.top, canvas.height * 0.075)
+                    .blur(radius: beat == .sheetSkipped ? 7 : 0)
+                    .overlay {
                         if beat == .sheetSkipped {
-                            Text(Copy.c015)
-                                .typeStyle(
-                                    Tokens.TypeScale.counter,
-                                    weight: Tokens.TypeScale.Weight.semibold,
-                                    color: Tokens.Palette.base.opacity(0.85)
-                                )
-                                .padding(.top, canvas.height * 0.16)
+                            Tokens.Palette.planet1.opacity(0.35)
                         }
                     }
-            }
+                }
+                .overlay(alignment: .top) {
+                    if beat == .sheetSkipped {
+                        Text(Copy.c015)
+                            .typeStyle(
+                                Tokens.TypeScale.counter,
+                                weight: Tokens.TypeScale.Weight.semibold,
+                                color: Tokens.Palette.base.opacity(0.85)
+                            )
+                            .padding(.top, canvas.height * 0.16)
+                    }
+                }
         }
+        .frame(maxHeight: .infinity, alignment: .top)
         .ignoresSafeArea()
     }
 
@@ -455,20 +458,24 @@ struct OnboardingScreen: View {
 
 /// A "very light / baby blue" region whose top edge is "a very minimal angled arc — like a
 /// horizon line" (DESCRIPTION Part 1, S5).
-struct HorizonShape: Shape {
+struct UndersideShape: Shape {
+    /// A "very light / baby blue" surface with **one curved edge, at its base** — the founder's
+    /// correction of 6 Dec: the arc reads as the underside of a sphere, not a horizon at the top
+    /// (D-151). The same minimal arc as before, mirrored.
+    ///
     /// `nonisolated` because `Shape` is not a main-actor protocol: under `-default-isolation=MainActor`
     /// (D-116) a plain conformance crosses isolation boundaries, which Swift 6 errors on from Xcode 27
     /// (D-146). A path is pure geometry and needs no actor.
     nonisolated func path(in rect: CGRect) -> Path {
         var path = Path()
         let rise = rect.width * 0.09
-        path.move(to: CGPoint(x: 0, y: rise))
+        path.move(to: CGPoint(x: 0, y: 0))
+        path.addLine(to: CGPoint(x: rect.width, y: 0))
+        path.addLine(to: CGPoint(x: rect.width, y: rect.height - rise))
         path.addQuadCurve(
-            to: CGPoint(x: rect.width, y: 0),
-            control: CGPoint(x: rect.width * 0.5, y: -rise * 0.15)
+            to: CGPoint(x: 0, y: rect.height),
+            control: CGPoint(x: rect.width * 0.5, y: rect.height + rise * 0.15)
         )
-        path.addLine(to: CGPoint(x: rect.width, y: rect.height))
-        path.addLine(to: CGPoint(x: 0, y: rect.height))
         path.closeSubpath()
         return path
     }

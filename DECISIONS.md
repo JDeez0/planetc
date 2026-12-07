@@ -170,6 +170,8 @@ may be built on them.
 148. 2026-12-06 — A compile-only workflow answers the question `check.sh` cannot
 149. 2026-12-06 — The plan sheet is seven placed rows, not a stack
 150. 2026-12-06 — S5 is the founder's to design; D-149 is reverted
+151. 2026-12-06 — `_word_` underlines; the sheet's curved edge moves to its base
+152. 2026-12-06 — S3 says `any`, S4 says `a dub`, and S5 carries no words
 
 ## Current truth (read first)
 
@@ -3723,3 +3725,59 @@ rule where it is read before a screen is touched: propose, do not redesign; a bo
 proposal, a commit is not. The panel outline from the same commit stands, since it was asked for.
 
 **Status:** decided by founder (6 Dec); assistant carried the revert.
+
+## 2026-12-06 — `_word_` underlines; the sheet's curved edge moves to its base
+
+**Decision.** Two directed changes:
+
+1. **The register can mark one word underlined** with `_word_`, and the app renders it as an
+   `AttributedString` with `.single` underline (`Copy.attributed(_:)`). S4's sentence uses it on
+   `_down_`, which was the word the founder asked to underline.
+2. **The plan sheet's curved edge is at its base, not its top.** The blue surface runs from the
+   screen's top edge down to a curved base at `plan.sheet` (654 pt down), which reads as the underside
+   of a sphere rather than a horizon. `HorizonShape` became `UndersideShape` — the same minimal arc,
+   mirrored — and the sheet's height left the fraction list for `chrome.sheet.height` (654).
+
+**Why.** The founder, 6 Dec: *"underline the word 'down' on s4. on s5 i want you to put the curved
+edge of the blue part on the bottom rather than the top so that it looks like the camera is looking at
+the bottom of the sphere rather than the top of the sphere."*
+
+**Alternatives.** Underline the word by hard-coding a range in the view (rejected: the view would hold
+a piece of the copy, which is the register's). Keep a second `HorizonShape` for elsewhere (rejected: it
+had one call site; an unreferenced shape is dead code from the day it is written).
+
+**Consequences.** `_` is now the register's only markup, and both the app and `scripts/paper.py` read
+it — the sheet prints the word underlined, not with underscores. The sheet's base lands on a 4 pt line
+by choosing **654** rather than 655.5, so the last fraction in onboarding is gone. The interior of the
+sheet is untouched: it is still the stack it was, with the founder's fields where they were.
+
+**Status:** decided by founder (6 Dec); assistant carried the markup and the mirror.
+
+---
+
+## 2026-12-06 — S3 says `any`, S4 says `a dub`, and S5 carries no words
+
+**Decision.** Three directed copy edits:
+
+1. **S3**: `To take a dub, swipe up twice` → `To take any dub, swipe up twice` (C-009).
+2. **S4**: `To plan your dubs and earn more points, swipe down twice.` → `to plan a dub and earn more
+   points, swipe _down_ twice.` (C-011) — `your dubs` became `a dub`, the opening capital became
+   lower case, and the underlined `down` stays.
+3. **S5 carries no words.** The seven fields are rules and toggles with no labels. Their register rows
+   (C-021…C-028) stay, marked **no longer placed**, so the words are recoverable when S5 is designed.
+
+**Why.** The founder, 6 Dec: *"on s3 lets change the word 'a' to 'any'"; *"on s4 change the text to
+'to plan a dub and earn more points' rather than your dubs'"; *"and remove all text on s5"*.
+
+**Alternatives.** Read S4's instruction as replacing the whole sentence, dropping `, swipe down
+twice.` (rejected: the founder had asked for `down` to be underlined the turn before, and the sentence
+is the only place it appears — the clause is kept, and this entry records that the reading was a
+choice). Remove S5's fields as well as their words (rejected: the instruction was about text, and the
+fields are structure, which is the founder's to remove).
+
+**Consequences.** S5's sheet is now a blue surface, seven rules and four toggles, with no words on
+either state — the C-015 caption on S5b was left alone, being S5b's. Eight register rows are marked no
+longer placed, which is how the register records a word that has left the screens without losing it.
+The paper sheet draws S5 with no fields and no exercise of the markup.
+
+**Status:** decided by founder (6 Dec); assistant carried the three edits.

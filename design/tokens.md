@@ -85,6 +85,7 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `chrome.pillPadY` | dimension | `14pt` | P | S1 | the pill's vertical padding; its label's baseline is placed through it |
 | `chrome.pillRadius` | dimension | `14pt` | P | S1 | the pill's corner radius |
 | `avatar.diameter` | dimension | `56pt` | P | S1→S12 | the five circles offered in onboarding S2, and the sun's avatar thereafter |
+| `chrome.sheet.height` | dimension | `654pt` | P | S1 | the plan sheet's height, measured from the screen's top edge; its bottom edge is the curve (D-151) |
 | `chrome.sheet.padding` | dimension | — | O | S2 | |
 
 ## Motion

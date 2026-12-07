@@ -31,13 +31,13 @@ enum Copy {
     static let c008 = "What's your color?"
 
     /// C-009 · S3 taking a dub
-    static let c009 = "To take a dub, swipe up twice"
+    static let c009 = "To take any dub, swipe up twice"
 
     /// C-010 · —
     static let c010 = "You deserve it. j using this app counts"
 
     /// C-011 · S4 plans
-    static let c011 = "To plan your dubs and earn more points, swipe down twice."
+    static let c011 = "to plan a dub and earn more points, swipe _down_ twice."
 
     /// C-012 · —
     static let c012 = "new plan"
@@ -66,28 +66,28 @@ enum Copy {
     /// C-020 · S7 close
     static let c020 = "good luck."
 
-    /// C-021 · Text input
+    /// C-021 · **No longer placed:** the founder removed the plan sheet's field labels on 6 Dec (D-152).
     static let c021 = "Title"
 
-    /// C-022 · Text input
+    /// C-022 · **No longer placed:** the founder removed the plan sheet's field labels on 6 Dec (D-152).
     static let c022 = "Description"
 
-    /// C-023 · Menu. Opens on today, and the date is clearable (D-69)
+    /// C-023 · **No longer placed:** the founder removed the plan sheet's field labels on 6 Dec (D-152).
     static let c023 = "Day and time"
 
-    /// C-024 · Toggle → menu: `daily` or `weekly`
+    /// C-024 · **No longer placed:** the founder removed the plan sheet's field labels on 6 Dec (D-152).
     static let c024 = "repeat"
 
-    /// C-025 · Toggle. Live only when repeat is `daily` (D-82)
+    /// C-025 · **No longer placed:** the founder removed the plan sheet's field labels on 6 Dec (D-152).
     static let c025 = "streak?"
 
-    /// C-026 · The multiplier label. **Now a variable** — 1× on day one, then 1.5×/2×/3× (D-77, D-81, D-85)
+    /// C-026 · **No longer placed:** the founder removed the plan sheet's field labels on 6 Dec (D-152).
     static let c026 = "1.5x points"
 
-    /// C-027 · Toggle, gate. Cannot fail (D-52)
+    /// C-027 · **No longer placed:** the founder removed the plan sheet's field labels on 6 Dec (D-152).
     static let c027 = "photo"
 
-    /// C-028 · Toggle, gate. Cannot fail (D-56)
+    /// C-028 · **No longer placed:** the founder removed the plan sheet's field labels on 6 Dec (D-152).
     static let c028 = "score"
 
     /// C-029 · Tab 1

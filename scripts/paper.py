@@ -333,7 +333,8 @@ def main(argv):
                     f'<div class="copy" style="top:{baseline - size * 0.945:g}px; left:{left:g}px;'
                     f' width:{width:g}px; font-size:{size:g}px; line-height:{(size * 1.27):g}px;'
                     f' font-weight:{weight}; letter-spacing:{track:g}px; color:{colour};'
-                    f' text-align:{align}">{html.escape(text)}</div>'
+                    f' text-align:{align}">'
+                    f'{re.sub(r"_(.+?)_", r"<u>\1</u>", html.escape(text))}</div>'
                 )
                 notes.append(f"{copy_id} · {element}")
             elif kind == "sun":
@@ -425,20 +426,18 @@ def main(argv):
                 body.append(svg_text("1", num_x, baseline, size, 400, gold, "end"))
                 notes.append("the count · a W badge centred on the digit, in the point gold")
             elif kind == "sheet":
-                # the frame only: the fields inside are a stack and stay one until the founder says
-                # otherwise (D-150)
+                # the blue surface, top edge at the screen's top, its base the curved edge (D-151)
                 _, element, copy_id = item
                 row = layout["elements"][element]
                 (xa, xv), = [(k, v) for k, v in row["x"].items()]
                 (ya, yv), = [(k, v) for k, v in row["y"].items()]
-                top = down(yv)
+                base = down(yv)
+                rise = canvas["width"] * 0.09
                 body.append(
-                    f'<path d="M 0 {top + 20:g} Q {canvas["width"] / 2:g} {top - 12:g} '
-                    f'{canvas["width"]:g} {top + 20:g} L {canvas["width"]} {canvas["height"]} '
-                    f'L 0 {canvas["height"]} Z" fill="{planet}"/>'
-                    + svg_text(words.get(copy_id, "?"), gutter, top + 70, 17, 400, "#14141A")
+                    f'<path d="M 0 0 L {canvas["width"]} 0 L {canvas["width"]} {base - rise:g} '
+                    f'Q {canvas["width"] / 2:g} {base + rise * 0.15:g} 0 {base:g} Z" fill="{planet}"/>'
                 )
-                notes.append(f"{copy_id} · {element} (the frame only)")
+                notes.append(f"{element} — the surface and its base, no words")
             elif kind == "arc":
                 r = token(tokens, "arc.radius", 150)
                 cx, cy = canvas["width"] / 2, canvas["height"] * 0.62

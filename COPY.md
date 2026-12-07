@@ -20,9 +20,9 @@ Verbatim. Flags are the founder's own text, not errors to fix.
 | C-006 | `Here at planetc, we have a system.` | S2 star | Left-justified at the gutter (D-121), with C-007 and C-008 |
 | C-007 | `And you're the star.` | S2 star | Left-justified at the gutter (D-121) |
 | C-008 | `What's your color?` | S2 star | American spelling. Baseline 520 pt down, swatches below it at 560 pt down (S1 and S2 dropped a unit on 6 Dec, D-130) |
-| C-009 | `To take a dub, swipe up twice` | S3 taking a dub | |
+| C-009 | `To take any dub, swipe up twice` | S3 taking a dub | `a` → `any` (founder, 6 Dec) |
 | C-010 | `You deserve it. j using this app counts` | — | **Stray `j`** — verbatim, uncorrected. **No longer placed:** the founder removed it from S3b on 6 Dec (D-138), so no screen shows it. Kept in the register rather than deleted, because the wording is theirs |
-| C-011 | `To plan your dubs and earn more points, swipe down twice.` | S4 plans | **Centred** on the x axis, baseline at 7 cells (280 pt). Rewritten by the founder (6 Dec), twice; replaces `To focus those dubs, make plans.` |
+| C-011 | `to plan a dub and earn more points, swipe _down_ twice.` | S4 plans | **Centred** on the x axis, baseline at 7 cells (280 pt). `your dubs` → `a dub` and `To` → `to` (founder, 6 Dec); `_down_` is underlined. Rewritten by the founder four times |
 | C-012 | `new plan` | — | Button label, lowercase. **No longer placed:** the founder removed the pill from S4 on 6 Dec (D-139). Kept in the register because the wording is theirs |
 | C-013 | `want deadlines, consistency, or improvement? Plans have *fields*.` | S5 plan sheet | Asterisks are emphasis, not literal. Text sits on black above the blue sheet |
 | C-014 | `skip em for now. swipe up to confirm` | S5 plan sheet | Lowercase, informal. Replaces C-013 after a beat |
@@ -39,14 +39,14 @@ From the S5 demonstration table. These are the only field labels that exist.
 
 | ID | String | Notes |
 |---|---|---|
-| C-021 | `Title` | Text input |
-| C-022 | `Description` | Text input |
-| C-023 | `Day and time` | Menu. Opens on today, and the date is clearable (D-69) |
-| C-024 | `repeat` | Toggle → menu: `daily` or `weekly` |
-| C-025 | `streak?` | Toggle. Live only when repeat is `daily` (D-82) |
-| C-026 | `1.5x points` | The multiplier label. **Now a variable** — 1× on day one, then 1.5×/2×/3× (D-77, D-81, D-85) |
-| C-027 | `photo` | Toggle, gate. Cannot fail (D-52) |
-| C-028 | `score` | Toggle, gate. Cannot fail (D-56) |
+| C-021 | `Title` | **No longer placed:** the founder removed the plan sheet's field labels on 6 Dec (D-152). |
+| C-022 | `Description` | **No longer placed:** the founder removed the plan sheet's field labels on 6 Dec (D-152). |
+| C-023 | `Day and time` | **No longer placed:** the founder removed the plan sheet's field labels on 6 Dec (D-152). |
+| C-024 | `repeat` | **No longer placed:** the founder removed the plan sheet's field labels on 6 Dec (D-152). |
+| C-025 | `streak?` | **No longer placed:** the founder removed the plan sheet's field labels on 6 Dec (D-152). |
+| C-026 | `1.5x points` | **No longer placed:** the founder removed the plan sheet's field labels on 6 Dec (D-152). |
+| C-027 | `photo` | **No longer placed:** the founder removed the plan sheet's field labels on 6 Dec (D-152). |
+| C-028 | `score` | **No longer placed:** the founder removed the plan sheet's field labels on 6 Dec (D-152). |
 
 ## Navigation
 
