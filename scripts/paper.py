@@ -90,6 +90,14 @@ BEATS = [
         ("counter", None),
         ("marker", None, "the arc from twice the radius over the same span, lit from inside the cup (D-209)"),
     ]),
+    ("S7c", "arcScored", [
+        ("born", "lift", "the same sun, planet and oval as S6, lifted"),
+        ("arc", "plain", "the whole arc in the sun's colour, no light on it and no second colour (D-217)"),
+        ("dub", "tilt", None),
+        ("counter", "2", None),
+        ("drop", None, "a maroon raindrop on the planet's edge, a quarter of its diameter long (D-217)"),
+        ("marker", None, "S7c: the drop has landed, so the score reads 2 and the arc is plain blue again"),
+    ]),
     ("S8", "close", [("marker", None, "S8 closes on a blurred System — the blur is the render's")]),
     ("S9", "open", [("counter", None), ("marker", None, "the tab bar appears — chrome, placed by tokens")]),
 ]
@@ -489,7 +497,7 @@ def main(argv):
                 body.append(svg_text("W", badge_x + side / 2,
                                      badge_y + side / 2 + side * 0.58 * 0.36,
                                      side * 0.58, 700, base, "middle"))
-                body.append(svg_text("1", num_x, baseline, size, 400, gold, "end"))
+                body.append(svg_text(item[1] or "1", num_x, baseline, size, 400, gold, "end"))
                 notes.append("the count · a W badge centred on the digit, in the point gold")
             elif kind == "sheet":
                 # the surface (a blurred rim and a shaded fill) then the form inside it (D-155/156)
@@ -674,7 +682,8 @@ def main(argv):
                 # the left end over the top in the sun's, the rest in the planet's (D-208).
                 # S7b draws the same span from `arc.radiusWide`, so the apex holds still and the ends
                 # rise to a sagitta of 40, and lights the red from **inside** the cup (D-209).
-                wide = item[1] == "wide"
+                wide = item[1] == "wide"        # S7b: lit
+                plain = item[1] == "plain"      # S7c: one colour, no light
                 uid_arc = "S7b" if wide else "S7"   # one id per panel (D-207)
                 span = token(tokens, "arc.span", 300)          # fixed horizontal space (D-211)
                 radius = token(tokens, "arc.radius", 210)      # one shape, both beats (D-211)
@@ -785,15 +794,16 @@ def main(argv):
                         f'filter="url(#shaftsoft-{uid_arc})" style="mix-blend-mode:screen"/>'
                     )
                 body.append(
-                    f'<path d="{arc_path(0, share)}" fill="none" stroke="{sun_colour}" '
+                    f'<path d="{arc_path(0, 1 if plain else share)}" fill="none" stroke="{sun_colour}" '
                     f'stroke-width="{wide_width:g}"/>'
                 )
-                body.append(
-                    f'<path d="{arc_path(share, 1)}" fill="none" stroke="{red}" '
-                    f'stroke-width="{wide_width:g}"'
-                    + (f' filter="url(#glowcore-{uid_arc})"' if wide else "")
-                    + "/>"
-                )
+                if not plain:
+                    body.append(
+                        f'<path d="{arc_path(share, 1)}" fill="none" stroke="{red}" '
+                        f'stroke-width="{wide_width:g}"'
+                        + (f' filter="url(#glowcore-{uid_arc})"' if wide else "")
+                        + "/>"
+                    )
                 notes.append(item[2] or "the arc · derived, not placed")
             elif kind == "born":
                 # S6: the sun where it always is, and a planet orbiting it — near, never on top (D-169).
@@ -835,9 +845,34 @@ def main(argv):
                     f'<circle cx="{px:g}" cy="{py:g}" r="{born / 2:g}" fill="url(#bornplanet-{uid})"/>'
                 )
                 notes.append(item[2] + " · styled as the System's planets are (D-200)")
+            elif kind == "drop":
+                # A maroon raindrop on the planet's own edge: a quarter of its diameter long, its belly
+                # hanging below the rim (D-217).
+                length = token(tokens, "planet.born", 50) * float(token(tokens, "drop.share", 0.25))
+                width = length * float(token(tokens, "drop.aspect", 0.62))
+                maroon = token(tokens, "color.drop", "#6E2F3D")
+                cx = layout["elements"]["sun"]["x"]["centre"]
+                cy = down(layout["elements"]["sun"]["y"]["centre"]) - token(tokens, "chrome.systemLift", 120)
+                orbit = token(tokens, "planet.orbit.radius", 130)
+                angle = float(token(tokens, "planet.orbit.angle", 35)) * math.pi / 180
+                aspect = float(token(tokens, "orbit.aspect", 0.42))
+                tilt = float(token(tokens, "orbit.tilt", 18)) * math.pi / 180
+                ox = orbit * math.cos(angle)
+                oy = -orbit * aspect * math.sin(angle)
+                px = cx + ox * math.cos(tilt) - oy * math.sin(tilt)
+                py = cy + ox * math.sin(tilt) + oy * math.cos(tilt) + token(tokens, "planet.born", 50) / 2
+                half_w = width / 2
+                belly = py + length / 2 - half_w
+                body.append(
+                    f'<path d="M {px:g} {py:g} '
+                    f'Q {px - half_w:g} {py + length * 0.42:g} {px - half_w:g} {belly:g} '
+                    f'A {half_w:g} {half_w:g} 0 0 0 {px + half_w:g} {belly:g} '
+                    f'Q {px + half_w:g} {py + length * 0.42:g} {px:g} {py:g} Z" fill="{maroon}"/>'
+                )
+                notes.append(item[2] or "")
             elif kind == "marker":
                 # nothing drawn: a beat that has no placed elements is simply the screen (D-160)
-                notes.append(item[2])
+                notes.append(item[2] or "")
 
         # the ruler cells are filled by the script, so one markup serves both grids
         panel = (

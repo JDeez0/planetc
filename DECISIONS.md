@@ -259,6 +259,7 @@ may be built on them.
 214. 2026-12-07 — The light has a direction: two shafts, one aimed at the dub and one at the planet
 215. 2026-12-07 — The shafts settle: aimed at the dub, and a falloff instead of a ramp
 216. 2026-12-07 — The inner wash eases into black, and its seam stays sharp
+217. 2026-12-07 — S7c: the drop lands, the score reads 2, and the arc is plain blue
 
 ## Current truth (read first)
 
@@ -5686,3 +5687,30 @@ hard seam clip. Nothing else on the screen moved: the band's width, its colour, 
 
 **Status:** decided by the founder, implemented by assistant. Verified on the served sheet at 2×: a crisp
 vertical seam, an even falloff into black. Unrendered.
+
+## 2026-12-07 — S7c: the drop lands, the score reads 2, and the arc is plain blue
+
+**Decision.** A fourth beat in the arc's family, **S7c**, is S7b with three changes and nothing else.
+
+1. **A maroon raindrop on the planet's edge** — a quarter of the planet's diameter long (`drop.share` 0.25 =
+   12.5 pt), `drop.aspect` 0.62 wide, in `color.drop` `#6E2F3D`, its belly hanging below the rim. It is the
+   only deep, unlit colour on the screen, so it reads as something **on** the body rather than part of it.
+2. **The score reads 2** — `ScoreCounter` takes a value, and this beat passes `"2"`.
+3. **The arc is entirely blue and has no light on it.** One colour, one stroke, both halves the sun's blue;
+   the orange half, the two shafts and the shaded band are all absent.
+
+**Why the arc changes with the drop.** The three beats are one event: S7 is the arc as a plain idea, S7b
+lights the orange half because the plan is *arriving*, and S7c is the moment it has arrived — the drop has
+landed on the planet, the score has moved, and the arc has done its job and gone quiet. A lit arc after the
+landing would be describing an arrival that has already happened.
+
+**Why the drop is a token pair rather than a drawn size.** It is sized *from the planet* — a quarter of its
+diameter — so if the planet's diameter ever moves, the drop moves with it; a fixed 12.5 pt would be a
+coincidence that only holds today.
+
+**Consequence.** `paper.py` gains the beat, a `plain` mode for its arc marker, a numeric argument for the
+counter, and a `drop` marker that draws the same teardrop from the same two tokens. The sheet has fifteen
+panels and the render test picks the beat up by itself.
+
+**Status:** decided by the founder, implemented by assistant. Verified on the served sheet: score 2, all-blue
+arc, the maroon drop on the planet's lower edge. Unrendered.

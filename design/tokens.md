@@ -111,6 +111,9 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `color.sheetPlanDeep` | color | `#CE956C` | P | S5 | the same orange sheet's far end, a shade deeper so the surface still reads as curving away |
 | `color.sheetBoxPlan` | color | `#F0DDCE` | P | S5 | the form's box on that sheet — **clearly** lighter than the orange surface beneath it, far enough to read as a panel rather than as a tint of the surface it sits on (D-211) |
 | `color.sheetBoxPlanDeep` | color | `#EED8C7` | P | S5 | the orange box's far end |
+| `drop.share` | number | `0.25` | P | S5 | the raindrop on S7c is a **quarter of the planet's diameter** long, so it stays a detail on the body rather than a second object (D-217) |
+| `drop.aspect` | number | `0.62` | P | S5 | the drop's width as a share of its length — a belly with a point, not a circle |
+| `color.drop` | color | `#6E2F3D` | P | S5 | the raindrop's maroon: the one deep, unlit colour on the screen, so it reads as something *on* the planet rather than part of it (D-217) |
 | `color.sheetTyped` | color | `#000000` | P | S5 | a value the user has typed into the sheet — the Title and Description as words rather than as prompts. Black, because a typed value is ink on paper and the sheet's own labels are grey (D-203) |
 | `color.swatch.1` | color | `#8FA5BA` | P | S1 | the colour picker's swatch 1 of eleven — muted a quarter, the surface's own colour, painted with the sheet's own gradient clipped to the disc rather than with this hex, since no one value of a gradient is exact on it (D-189, D-197) |
 | `color.swatch.2` | color | `#6196BD` | P | S1 | the colour picker's swatch 2 of eleven — muted **twice** — a quarter of the saturation twice over, the picker's top row, running cool from the page's blue (D-189) |

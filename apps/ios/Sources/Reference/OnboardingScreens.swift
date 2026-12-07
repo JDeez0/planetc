@@ -23,6 +23,7 @@ enum OnboardingBeat: String, CaseIterable, Sendable {
     case planetBorn    // S6 — the blue region becomes a planet
     case arc           // S7 — the `me` / `Test` arc under the hold, on the System
     case arcWide       // S7b — the same arc from further away: a bigger radius, lit from inside
+    case arcScored     // S7c — the same again, with a drop on the planet, the score at 2, a plain blue arc
     case close         // S8 — `good luck.`
     case open          // S9 — the bar appears
 }
@@ -87,11 +88,24 @@ struct OnboardingScreen: View {
                 isSpent: false
             )
             .position(orbitingPlanetCentre)
+            if beat == .arcScored {
+                // A single maroon raindrop on the planet's own edge, a quarter of its diameter long — the
+                // one deep colour on the screen, sitting *on* the body rather than being part of it
+                // (founder, 6 Dec; D-217).
+                let length = Tokens.Planet.born * Tokens.Drop.share
+                Raindrop()
+                    .fill(Tokens.Palette.drop)
+                    .frame(width: length * Tokens.Drop.aspect, height: length)
+                    .position(
+                        x: orbitingPlanetCentre.x,
+                        y: orbitingPlanetCentre.y + Tokens.Planet.born / 2
+                    )
+            }
             // Every screen that shows the System shows the score, in the one style the app has for it
             // (founder, 6 Dec; D-201, D-204).
             ScoreCounter(canvasWidth: canvas.width)
 
-        case .arc, .arcWide:
+        case .arc, .arcWide, .arcScored:
             // S7 is **S6 with two things added** — the arc and the dub (founder, 6 Dec; D-205). The same
             // sky, the same sun with its face and its light, the same red planet on the same oval, the
             // same score. Nothing here is a second composition of the System: the screen continues the
@@ -105,7 +119,20 @@ struct OnboardingScreen: View {
                 isSpent: false
             )
             .position(orbitingPlanetCentre)
-            ScoreCounter(canvasWidth: canvas.width)
+            if beat == .arcScored {
+                // A single maroon raindrop on the planet's own edge, a quarter of its diameter long — the
+                // one deep colour on the screen, sitting *on* the body rather than being part of it
+                // (founder, 6 Dec; D-217).
+                let length = Tokens.Planet.born * Tokens.Drop.share
+                Raindrop()
+                    .fill(Tokens.Palette.drop)
+                    .frame(width: length * Tokens.Drop.aspect, height: length)
+                    .position(
+                        x: orbitingPlanetCentre.x,
+                        y: orbitingPlanetCentre.y + Tokens.Planet.born / 2
+                    )
+            }
+            ScoreCounter(value: beat == .arcScored ? "2" : "1", canvasWidth: canvas.width)
             arcPicker
 
         case .close:
@@ -180,7 +207,7 @@ struct OnboardingScreen: View {
     /// How far S7 lifts S6's whole system element — the sun, the oval and the planet **together**, so
     /// the arc and the dub have room beneath them and nothing about the pair's own composition changes
     /// (founder, 6 Dec; D-206). S6 has no lift: its planet is arriving, and the sky is otherwise empty.
-    private var systemLift: CGFloat { beat == .arc || beat == .arcWide ? Tokens.Chrome.systemLift : 0 }
+    private var systemLift: CGFloat { beat == .arc || beat == .arcWide || beat == .arcScored ? Tokens.Chrome.systemLift : 0 }
 
     /// The sun's centre — where every orbit in the System is centred, S6's included.
     private var bornOrbitCentre: CGPoint {
@@ -351,7 +378,7 @@ struct OnboardingScreen: View {
             .padding(.horizontal, Tokens.Chrome.gutter)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .trailing)
 
-        case .arc, .arcWide:
+        case .arc, .arcWide, .arcScored:
             // The dub sits on the bottom, **centred**, exactly where S3b leaves it — one rule for the
             // dub's place in the hand, whichever screen is showing it (founder, 6 Dec; D-202). C-017 is
             // the line above it, right-aligned, so the words point at the thing they are about.
@@ -359,7 +386,7 @@ struct OnboardingScreen: View {
             // (founder, 6 Dec; D-209). Rotating the element turns the `W` with it.
             ZStack(alignment: .bottom) {
                 Diamond()
-                    .rotationEffect(.degrees(beat == .arcWide ? Tokens.Dub.tilt : 0))
+                    .rotationEffect(.degrees(beat == .arc ? 0 : Tokens.Dub.tilt))
                     .padding(.bottom, Tokens.Chrome.topAir)
                 Text(Copy.c017)
                     .typeStyle(Tokens.TypeScale.body, weight: Tokens.TypeScale.Weight.regular)
@@ -809,7 +836,7 @@ struct OnboardingScreen: View {
         let stroke = StrokeStyle(lineWidth: Tokens.Arc.width, lineCap: .butt)
 
         return ZStack {
-            if beat == .arcWide {
+            if beat == .arcWide {   // S7c has none: its arc is plain blue (D-217)
                 // The light has a **direction**, and two of them (D-214):
                 //   inwards, a long shaft aimed at the `W` — so the light goes to the dub, never to the
                 //   side of the page — and outwards, a short strong one aimed at the planet it is bound
@@ -858,10 +885,10 @@ struct OnboardingScreen: View {
             // the left end over the top in the sun's colour, the rest in the planet's (D-208).
             // S7b takes a quarter of the sun's saturation away, so the red's glow is the loudest thing
             // on that screen (D-209). `saturation` is a view modifier here — it scales the stroke itself.
-            CupArc(radius: radius, span: span, from: 0, to: Tokens.Arc.sunShare)
+            CupArc(radius: radius, span: span, from: 0, to: beat == .arcScored ? 1 : Tokens.Arc.sunShare)
                 .stroke(chosen, style: stroke)
                 .saturation(beat == .arcWide ? Tokens.Arc.sunSaturation : 1)
-            if beat != .arcWide {
+            if beat == .arc || beat == .arcWide {
                 CupArc(radius: radius, span: span, from: Tokens.Arc.sunShare, to: 1)
                     .stroke(planColour, style: stroke)
             }
@@ -986,6 +1013,33 @@ struct ArcShaft: Shape {
         path.move(to: edge[0])
         edge.dropFirst().forEach { path.addLine(to: $0) }
         far.forEach { path.addLine(to: $0) }
+        path.closeSubpath()
+        return path
+    }
+}
+
+/// **A raindrop**: a round belly with a point at the top, as wide as `Drop.aspect` of its length.
+struct Raindrop: Shape {
+    func path(in rect: CGRect) -> Path {
+        let w = rect.width
+        let bellyCentre = CGPoint(x: rect.midX, y: rect.maxY - w / 2)
+        var path = Path()
+        path.move(to: CGPoint(x: rect.midX, y: rect.minY))
+        path.addQuadCurve(
+            to: CGPoint(x: rect.minX, y: bellyCentre.y),
+            control: CGPoint(x: rect.minX, y: rect.minY + rect.height * 0.42)
+        )
+        path.addArc(
+            center: bellyCentre,
+            radius: w / 2,
+            startAngle: .degrees(180),
+            endAngle: .degrees(0),
+            clockwise: true
+        )
+        path.addQuadCurve(
+            to: CGPoint(x: rect.midX, y: rect.minY),
+            control: CGPoint(x: rect.maxX, y: rect.minY + rect.height * 0.42)
+        )
         path.closeSubpath()
         return path
     }

@@ -43,6 +43,7 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `color.swatch.9` | `#CE956C` | P | S1 |
 | `color.swatch.10` | `#C38A50` | P | S1 |
 | `color.swatch.11` | `#BEA955` | P | S1 |
+| `color.drop` | `#6E2F3D` | P | S5 |
 | `type.family` | `SF Pro` | P | S1 |
 | `type.weight.regular` | `400` | P | S1 |
 | `type.weight.medium` | `500` | P | S1 |
@@ -124,6 +125,8 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `dub.tilt` | `12` | P | S5 |
 | `dub.shoulder` | `0.58` | P | S5 |
 | `dub.rounding` | `0.24` | P | S5 |
+| `drop.share` | `0.25` | P | S5 |
+| `drop.aspect` | `0.62` | P | S5 |
 
 **Not tokens, held in the render code until S2/S3 name them** — an inset, a star's
 opacity ramp, a planet's inner shading: each is a value the render invents, and each is
