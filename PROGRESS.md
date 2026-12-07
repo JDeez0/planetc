@@ -34,7 +34,8 @@ What exists, provisionally: **one atmosphere** (56 tokens, 55 at `P`, one locked
 pipeline that renders it** — the Xcode project, the Codemagic workflow, the token generator and
 the render test (D-112…D-116) — and **three passes of the screens**: the System at four N values and
 onboarding S0–S8 as thirteen beats, all rendered on a real device by CI from real SwiftUI.
-The latest nineteen PNGs are in `design-notes/renders/20261128-165852/`, the page is
+The latest nineteen PNGs are in `design-notes/renders/20261206-170415/` — the first render
+since 28 Nov, and the first taken on a **pinned** Xcode (26.6, D-146) — and the page is
 `design-notes/index.html`, and `design-notes/wireframes.html` holds box wireframes for Calendar,
 Plans, Shop and the planet card — the four surfaces Part 4 names and gives no words for.
 
@@ -142,7 +143,7 @@ no run has been triggered, so nothing has been compiled or seen.
 S0 is done; S1 is half-done — the atmosphere and the render exist, the narration does not.
 **Three things pick up next session, in this order:**
 
-1. **The founder's judgement on pass 3** (`design-notes/index.html`, `renders/20261128-165852/`).
+1. **The founder's judgement on the 6 Dec render** (`design-notes/index.html`, `renders/20261206-170415/`).
    Pass 3 is the last of the three D-41 allows, so what it says now is either accepted as the
    atmosphere or escalated as a method problem. The four items that need one word each are in
    *Pass 3* above.

@@ -185,8 +185,12 @@ scripts/ghost.py wordmark 440 --says="planetc." --step=wordmark
 #   http://localhost:8766/samples/ghost/move.html one move
 cd . && python3 -m http.server 8766   # then open http://localhost:8766/samples/ghost/
 
-# the render, from Linux (needs CODEMAGIC_API_TOKEN and CODEMAGIC_APP_ID)
-scripts/render.sh                     # triggers codemagic.yaml `ios-render`, pulls the PNGs
+# from Linux (needs CODEMAGIC_API_TOKEN and CODEMAGIC_APP_ID)
+WORKFLOW=ios-compile scripts/render.sh   # ~2 min: does it compile? no PNGs. Run this whenever
+                                         # Swift or a generated table changed — `check.sh` can only
+                                         # parse on Linux, and a name that was never generated is
+                                         # invisible to it (D-148)
+scripts/render.sh                        # ~9 min: triggers `ios-render`, pulls the PNGs back
 ```
 
 - **Never commit `*.xcodeproj`** and never edit `Tokens.generated.swift` or `Layout.generated.swift`
