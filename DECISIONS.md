@@ -4955,4 +4955,7 @@ five seams within **0.3 pt**, the sheet's base 175.7 against 176, the `Date?`/`T
    "exactly the same colour as the background", which is what was asked for — but a first-time user may read
    it as *nothing selected*. The ring is doing all the work.
 
-**Status:** verified by assistant; both questions open for the founder.
+**Status:** verified by assistant. **Both questions raised and dismissed by the founder the same day:
+"those two things the numbers can't settle don't matter."** So the glow stays at `chrome.sheet.glow` 18 and
+the first swatch stays unpainted — they are how the surface is meant to behave, not faults. Recorded so a
+later pass does not reopen them as bugs.
