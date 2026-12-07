@@ -124,6 +124,7 @@ finished slot. S15 is therefore a gap-check, not the first writing (D-110).
 | C-066 | `Gate` | S5 plan sheet | An option, in its own section; capitalised by the founder (6 Dec) |
 | C-067 | `Day` | S5 plan sheet | The left column of the date row (founder, 6 Dec) |
 | C-068 | `Time` | S5 plan sheet | The right column of the date row; capitalised by the founder (6 Dec) |
+| C-069 | `Color:` | S5 plan sheet | The colour picker's label, leading its swatches (founder, 6 Dec) |
 | C-057 | A broken streak, if it is said at all (D-51) | Planet card | none |
 | C-058 | At the cap, in the form rather than before it | Create-plan form | none |
 

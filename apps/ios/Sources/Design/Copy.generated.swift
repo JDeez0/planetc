@@ -111,4 +111,7 @@ enum Copy {
     /// C-068 · S5 plan sheet
     static let c068 = "Time"
 
+    /// C-069 · S5 plan sheet
+    static let c069 = "Color:"
+
 }

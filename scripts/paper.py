@@ -488,15 +488,19 @@ def main(argv):
                             f'height="{sep_w:g}" fill="{ink}"/>'
                         )
                     if label == "swatches":
-                        sw = token(tokens, "chrome.avatarDiameter", 56) * 0.75
-                        sp = token(tokens, "chrome.field.gap", 48) / 2
-                        total_w = 5 * sw + 4 * sp
-                        sx = canvas["width"] / 2 - total_w / 2
-                        for i in range(5):
-                            colour = token(tokens, f"color.planet.{i + 1}", "#5B8DEF")
+                        # a label, then ten swatches spread evenly to the far gutter (D-174)
+                        sw = token(tokens, "chrome.swatch.size", 28)
+                        lift = token(tokens, "chrome.swatch.lift", 8)
+                        row_cy = y + sec / 2 + lift / 2
+                        text_at(row_cy - line_h / 2, words.get("C-069", "Color:"), body_size, ink,
+                                gutter, 120, "left")
+                        label_w = body_size * 3.6
+                        x0, x1 = gutter + label_w, canvas["width"] - gutter - sw
+                        for i in range(10):
+                            colour = token(tokens, f"color.swatch.{i + 1}", "#5B8DEF")
+                            cx = x0 + sw / 2 + (x1 - x0) * i / 9
                             body.append(
-                                f'<circle cx="{sx + i * (sw + sp) + sw / 2:g}" cy="{y + sec / 2:g}" '
-                                f'r="{sw / 2:g}" fill="{colour}"/>'
+                                f'<circle cx="{cx:g}" cy="{row_cy:g}" r="{sw / 2:g}" fill="{colour}"/>'
                             )
                     elif isinstance(label, tuple):
                         for name, cx in zip(label, (col_left, col_right)):

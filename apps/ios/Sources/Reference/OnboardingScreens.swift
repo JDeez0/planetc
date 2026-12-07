@@ -451,17 +451,35 @@ struct OnboardingScreen: View {
             }
     }
 
-    /// The colour picker: the palette's five colourways in a row, each `avatarDiameter` across, in
-    /// the same section as every other field (founder, 6 Dec; D-171).
+    /// The colour picker: a label, then **ten** swatches spread evenly to the far gutter, each
+    /// `chrome.swatch.size` across, the row standing `chrome.swatch.lift` above the divider
+    /// (founder, 6 Dec; D-174). The ten are the picker's own set — S2's five colourways stay five.
     private var colourPicker: some View {
-        HStack(spacing: Tokens.Chrome.fieldGap / 2) {
-            ForEach(Array(Tokens.Palette.planets.enumerated()), id: \.offset) { entry in
-                Circle()
-                    .fill(entry.element)
-                    .frame(width: Tokens.Chrome.avatarDiameter * 0.75,
-                           height: Tokens.Chrome.avatarDiameter * 0.75)
+        HStack(spacing: 0) {
+            Text(Copy.c069)
+                .typeStyle(Tokens.TypeScale.statement, color: Tokens.Palette.sheetInk)
+            Spacer(minLength: Tokens.Chrome.fieldGap)
+            HStack(spacing: 0) {
+                ForEach(Array(swatches.enumerated()), id: \.offset) { entry in
+                    Circle()
+                        .fill(entry.element)
+                        .frame(width: Tokens.Chrome.swatchSize, height: Tokens.Chrome.swatchSize)
+                    if entry.offset < swatches.count - 1 { Spacer(minLength: 0) }
+                }
             }
         }
+        .padding(.horizontal, Tokens.Chrome.gutter)
+        .padding(.bottom, Tokens.Chrome.swatchLift)
+    }
+
+    /// The picker's ten colours, in order, from the palette.
+    private var swatches: [Color] {
+        [
+            Tokens.Palette.swatch1, Tokens.Palette.swatch2, Tokens.Palette.swatch3,
+            Tokens.Palette.swatch4, Tokens.Palette.swatch5, Tokens.Palette.swatch6,
+            Tokens.Palette.swatch7, Tokens.Palette.swatch8, Tokens.Palette.swatch9,
+            Tokens.Palette.swatch10,
+        ]
     }
 
     /// `Day` and `time` still share a section, each centred on its own column: 2.5 and 7.5 cells.

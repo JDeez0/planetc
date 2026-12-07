@@ -193,6 +193,7 @@ may be built on them.
 171. 2026-12-06 — A darker ink again, a lighter Title, and a colour picker
 172. 2026-12-06 — `*italic*` joins `_underline_`; S4 and S1 reworded
 173. 2026-12-06 — S6's orbit widens
+174. 2026-12-06 — The picker: ten swatches, a label, and a lift
 
 ## Current truth (read first)
 
@@ -4340,3 +4341,33 @@ consequence of them — moving the radius keeps the angle and the "orbiting, not
 "further from the sun" stays true if the sun's size or position ever changes.
 
 **Status:** decided by founder (6 Dec).
+
+## 2026-12-06 — The picker: ten swatches, a label, and a lift
+
+**Decision.** The plan sheet's colour picker becomes:
+
+1. **Ten swatches** instead of five — `color.swatch.1…10`, the palette's five followed by five more.
+2. **A label, `Color:`** (C-069), leading the row at the gutter, in the sheet's ink at the copy size.
+3. **Smaller circles** — `chrome.swatch.size` 28 pt, down from 42 — **spread evenly** from the label to
+   the far gutter, and **lifted** `chrome.swatch.lift` (8 pt) off the divider below them.
+
+**Why.** The founder, 6 Dec: *"add twice as many colors, space them better above the divider line, make
+the circles to represent the colors smaller, and add a label Color:."*
+
+**Alternatives.** Extend `color.planet.*` to ten (rejected: S2 iterates that set, so S2's five colourways
+would silently have become ten — the picker's colours are a different thing with a different job). Centre
+the row and let the label float above it (rejected: a section is 80 pt, and two stacked rows in it would
+crowd the dividers the founder just aligned to the grid).
+
+**Consequences.** `color.swatch.*` is a set of ten, five of which currently repeat the palette's values —
+duplication that is **deliberate**, because the two lists will diverge: a planet's colour is what the user
+picks for their sky, a swatch is a choice in a form. The row is distributed with spacers rather than by
+measuring, so ten fit the width without arithmetic; if eleven were added they would still fit, and the
+swatches would get the space they need. The lift is a token because "better above the divider" is a value
+that will be tried twice.
+
+**Status:** decided by founder (6 Dec); assistant picked the five new colours and the geometry.
+
+**Cleanup note, same day.** `chrome.field.gap` (48) is now used only as a minimum spacing inside the
+picker and the `continue` capsule no longer shares its values with anything on this sheet — the chips
+that borrowed it are gone (D-168). It is a candidate for retirement at S10 if nothing else needs it.
