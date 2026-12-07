@@ -262,6 +262,7 @@ may be built on them.
 217. 2026-12-07 — S7c: the drop lands, the score reads 2, and the arc is plain blue
 218. 2026-12-07 — S7c settles: a bigger drop on the planet's shoulder, and no arc at all
 219. 2026-12-07 — The drop is a teardrop, turned; and the sun wears one too
+220. 2026-12-07 — The arc is a thin band: hard outside, blending in; and S3b wears one
 
 ## Current truth (read first)
 
@@ -5770,3 +5771,32 @@ lives beside `sunAvatar` and is composed only on `.dubThrown`.
 
 **Status:** decided by the founder, implemented by assistant. Verified on the served sheet: a teardrop with one
 point on the planet's shoulder, and a dark blue one on the sun. Unrendered.
+
+## 2026-12-07 — The arc is a thin band: hard outside, blending in; and S3b wears one
+
+**Decision.** The arc changes from a stroked line to a **band**, on every screen that has one.
+
+1. **Thin**: `arc.segment.width` 22 → **10**.
+2. **Hard on the outside, blended on the inside**: the band is a closed path between the arc's radius and
+   10 pt inside it, filled with a radial gradient centred on the arc's own circle — opaque at the outer
+   edge, down to nothing at the inner one, with the fade caught in the last half of the band.
+3. **S7b keeps its light.** The shafts are unchanged, so the wide shading off the orange half still runs
+   toward the `W` and toward the planet even though the line it comes off is now thin.
+4. **S3b wears the same arc as S7**, in the same place — same radius, same span, same apex — **all blue**,
+   no second colour and no light.
+
+**Why a band and not a stroke with a blur.** A stroke has two hard edges and a blur softens both, which is
+how the arc kept reading as a thick line with soft hair either side. The brief is not softness on both sides:
+the outer edge is *hard* — it is the line — and only the inside fades, so the arc reads as light coming off
+an edge rather than as a ribbon. A gradient across the band says exactly that and costs one fill.
+
+**Why S3b gets one.** S3b is the second swipe: the dub has just risen and is about to be aimed. The arc is
+the thing being *learned* at that moment, and it belongs on the screen where it first appears rather than
+only on the screen where it is used. It is all blue because nothing has been planned yet — the orange half of
+S7's arc is the plan's colour, and there is no plan.
+
+**Consequence.** `paper.py` builds the same band — outer arc plus inner arc closed, filled by a radial
+gradient in the page's coordinates — for S7, S7b and S3b. `ArcBand` is a Shape of its own, so the band, the
+shafts and the seam clip all read from the same radius and span.
+
+**Status:** decided by the founder, implemented by assistant. Verified on the served sheet. Unrendered.

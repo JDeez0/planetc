@@ -106,7 +106,7 @@ enum Tokens {
     enum Arc {
         static let radius: CGFloat = 210
         static let sweep: CGFloat = 180
-        static let width: CGFloat = 22
+        static let width: CGFloat = 10
         static let sunShare: CGFloat = 0.6
         static let span: CGFloat = 300
         static let sunSaturation: CGFloat = 0.75

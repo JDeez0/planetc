@@ -64,6 +64,11 @@ struct OnboardingScreen: View {
             if beat == .dubThrown || beat == .plans {
                 ScoreCounter(canvasWidth: canvas.width)
             }
+            if beat == .dubSecond {
+                // S3b wears **the same arc as S7**, in the same place, in the sun's colour only — no
+                // second colour and no light, because no plan has arrived yet (founder, 6 Dec; D-220).
+                arcArc
+            }
             if beat == .dubThrown {
                 // The same drop, on the sun, in dark blue: the sun is the user's own icon, so the thing
                 // that has just landed on it is theirs (founder, 6 Dec; D-219).
@@ -810,6 +815,39 @@ struct OnboardingScreen: View {
     /// drawn since the first pass; with a bigger radius the same span is a shallower curve. The frame is
     /// the old circle's box either way — `span × 2 × arc.radius` — so the apex lands where it always did.
     /// The red segment as a stroke of its own, so every layer of its light is the same shape.
+    /// One length of the arc, as a band: hard at the outer edge, blending away towards the inside.
+    /// The arc **alone**, at S7's own place — the same band, the same apex, no markers and no light.
+    private var arcArc: some View {
+        VStack {
+            Spacer(minLength: 0)
+            band(from: 0, to: 1, colour: chosen)
+                .frame(width: Tokens.Arc.span, height: 2 * Tokens.Arc.radius, alignment: .top)
+                .padding(.bottom, Tokens.Chrome.arcApex - 2 * Tokens.Arc.radius)
+        }
+    }
+
+    private func band(from: CGFloat, to: CGFloat, colour: Color) -> some View {
+        ArcBand(
+            radius: Tokens.Arc.radius,
+            span: Tokens.Arc.span,
+            from: from,
+            to: to,
+            thickness: Tokens.Arc.width
+        )
+        .fill(
+            RadialGradient(
+                stops: [
+                    .init(color: colour.opacity(0), location: 0),
+                    .init(color: colour.opacity(0.45), location: 0.45),
+                    .init(color: colour, location: 1),
+                ],
+                center: .center,
+                startRadius: Tokens.Arc.radius - Tokens.Arc.width,
+                endRadius: Tokens.Arc.radius
+            )
+        )
+    }
+
     private func redArc(radius: CGFloat, span: CGFloat, width: CGFloat) -> some View {
         CupArc(radius: radius, span: span, from: Tokens.Arc.sunShare, to: 1)
             .stroke(planColour, style: StrokeStyle(lineWidth: width, lineCap: .butt))
@@ -868,7 +906,8 @@ struct OnboardingScreen: View {
         let radius = Tokens.Arc.radius   // one shape, both beats: the happy medium between a
                                          // semicircle and the wide arc S7b first drew (D-211)
         let sagitta = CupArc.sagitta(radius: radius, span: span)
-        let stroke = StrokeStyle(lineWidth: Tokens.Arc.width, lineCap: .butt)
+        // a screen whose arc is one colour: S3b's, and S7c's before the arc left it
+        let allBlue = beat == .dubSecond || beat == .arcScored
 
         return ZStack {
             if beat == .arcWide {   // S7c has none: its arc is plain blue (D-217)
@@ -918,14 +957,13 @@ struct OnboardingScreen: View {
 
             // The arc is **the two things it connects**, in their own colours: three fifths of it from
             // the left end over the top in the sun's colour, the rest in the planet's (D-208).
-            // S7b takes a quarter of the sun's saturation away, so the red's glow is the loudest thing
-            // on that screen (D-209). `saturation` is a view modifier here — it scales the stroke itself.
-            CupArc(radius: radius, span: span, from: 0, to: beat == .arcScored ? 1 : Tokens.Arc.sunShare)
-                .stroke(chosen, style: stroke)
+            // It is drawn as a **band**, not a stroke (D-220): 10 pt thick, hard on its outer edge,
+            // blending away on its inner one — so it reads as light off an edge rather than as a line
+            // with two ends. S7b takes a quarter of the sun's saturation out of its half.
+            band(from: 0, to: allBlue ? 1 : Tokens.Arc.sunShare, colour: chosen)
                 .saturation(beat == .arcWide ? Tokens.Arc.sunSaturation : 1)
-            if beat == .arc || beat == .arcWide {
-                CupArc(radius: radius, span: span, from: Tokens.Arc.sunShare, to: 1)
-                    .stroke(planColour, style: stroke)
+            if !allBlue {
+                band(from: Tokens.Arc.sunShare, to: 1, colour: planColour)
             }
 
             // The two ends it joins: the user's icon at the apex, the planet at the right end.
@@ -1048,6 +1086,38 @@ struct ArcShaft: Shape {
         path.move(to: edge[0])
         edge.dropFirst().forEach { path.addLine(to: $0) }
         far.forEach { path.addLine(to: $0) }
+        path.closeSubpath()
+        return path
+    }
+}
+
+/// The arc as a **band**: a thin sweep whose outer edge is the arc and whose inner edge is `thickness`
+/// inside it. Filled with a radial gradient it has a hard outside edge and a soft inner one — the light
+/// side is where the arc faces the thing it is aimed at (D-220).
+struct ArcBand: Shape {
+    var radius: CGFloat        // the outer edge
+    var span: CGFloat
+    var from: CGFloat
+    var to: CGFloat
+    var thickness: CGFloat
+
+    func path(in rect: CGRect) -> Path {
+        let steps = 60
+        let outer = (0...steps).map { step -> CGPoint in
+            let t = from + (to - from) * CGFloat(step) / CGFloat(steps)
+            return CupArc.point(radius: radius, span: span, at: t, in: rect)
+        }
+        let inner = outer.reversed().map { point -> CGPoint in
+            // the same angle, `thickness` further in
+            let dx = point.x - rect.midX, dy = point.y - (rect.minY + radius)
+            let length = max(0.0001, (dx * dx + dy * dy).squareRoot())
+            let k = (length - thickness) / length
+            return CGPoint(x: rect.midX + dx * k, y: rect.minY + radius + dy * k)
+        }
+        var path = Path()
+        path.move(to: outer[0])
+        outer.dropFirst().forEach { path.addLine(to: $0) }
+        inner.forEach { path.addLine(to: $0) }
         path.closeSubpath()
         return path
     }

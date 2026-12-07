@@ -58,6 +58,7 @@ BEATS = [
     ("S3b", "dubSecond", [
         ("copy", "s3.line1", "C-009"),
         ("sun", "sun"),
+        ("arc", "plain", None),
         ("dub", None),
     ]),
     ("S3c", "dubThrown", [
@@ -701,6 +702,21 @@ def main(argv):
                     a = -math.pi / 2 - half + 2 * half * t
                     return (mid_x + radius * math.cos(a), apex + radius + radius * math.sin(a))
 
+                def band_path(from_t, to_t, thickness):
+                    # the outer arc, then the same arc `thickness` further in, closed: a band whose
+                    # outer edge is the arc and whose inner edge blends away (D-220)
+                    outer = [arc_point(from_t + (to_t - from_t) * i / 60) for i in range(61)]
+                    centre = (mid_x, apex + radius)
+                    inner = []
+                    for x, y in reversed(outer):
+                        dx, dy = x - centre[0], y - centre[1]
+                        length = max(0.0001, math.hypot(dx, dy))
+                        k = (length - thickness) / length
+                        inner.append((centre[0] + dx * k, centre[1] + dy * k))
+                    pts = outer + inner
+                    return "M " + " L ".join(f"{x:g} {y:g}" for x, y in pts) + " Z"
+
+
                 def arc_path(from_t, to_t):
                     pts = [arc_point(from_t + (to_t - from_t) * i / 96) for i in range(97)]
                     return "M " + " L ".join(f"{x:g} {y:g}" for x, y in pts)
@@ -793,16 +809,30 @@ def main(argv):
                         f'<path d="{shaft(target_out, reach_out, -wide_width / 2)}" fill="url(#shaftout-{uid_arc})" '
                         f'filter="url(#shaftsoft-{uid_arc})" style="mix-blend-mode:screen"/>'
                     )
+                # the arc is a **band** on every screen that has one (D-220): hard at the outer edge,
+                # blending away towards the inside, filled by a radial gradient centred on the arc's own
+                # circle. One gradient per colour, in the page's coordinates.
                 body.append(
-                    f'<path d="{arc_path(0, 1 if plain else share)}" fill="none" stroke="{sun_colour}" '
-                    f'stroke-width="{wide_width:g}"/>'
+                    f'<defs>'
+                    f'<radialGradient id="bandblue-{uid_arc}" gradientUnits="userSpaceOnUse" '
+                    f'cx="{mid_x:g}" cy="{apex + radius:g}" r="{radius:g}">'
+                    f'<stop offset="{(radius - wide_width) / radius:g}" stop-color="{sun_colour}" stop-opacity="0"/>'
+                    f'<stop offset="{(radius - wide_width * 0.55) / radius:g}" stop-color="{sun_colour}" stop-opacity="0.45"/>'
+                    f'<stop offset="1" stop-color="{sun_colour}" stop-opacity="1"/></radialGradient>'
+                    f'<radialGradient id="bandorange-{uid_arc}" gradientUnits="userSpaceOnUse" '
+                    f'cx="{mid_x:g}" cy="{apex + radius:g}" r="{radius:g}">'
+                    f'<stop offset="{(radius - wide_width) / radius:g}" stop-color="{red}" stop-opacity="0"/>'
+                    f'<stop offset="{(radius - wide_width * 0.55) / radius:g}" stop-color="{red}" stop-opacity="0.45"/>'
+                    f'<stop offset="1" stop-color="{red}" stop-opacity="1"/></radialGradient></defs>'
+                )
+                body.append(
+                    f'<path d="{band_path(0, 1 if plain else share, wide_width)}" '
+                    f'fill="url(#bandblue-{uid_arc})"/>'
                 )
                 if not plain:
                     body.append(
-                        f'<path d="{arc_path(share, 1)}" fill="none" stroke="{red}" '
-                        f'stroke-width="{wide_width:g}"'
-                        + (f' filter="url(#glowcore-{uid_arc})"' if wide else "")
-                        + "/>"
+                        f'<path d="{band_path(share, 1, wide_width)}" '
+                        f'fill="url(#bandorange-{uid_arc})"/>'
                     )
                 notes.append(item[2] or "the arc · derived, not placed")
             elif kind == "born":
