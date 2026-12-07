@@ -342,8 +342,22 @@ struct OnboardingScreen: View {
         // base is `plan.sheet` in the manifest and the height is `chrome.sheet.height` (D-151);
         // the fields inside are still the stack they were.
         ZStack(alignment: .top) {
+            // The glow first: the same silhouette, blurred, behind the surface — so the light rims the
+            // **curve** where it meets the sky rather than ringing the whole panel (D-155).
             UndersideShape()
-                .fill(Tokens.Palette.sheet)
+                .fill(Tokens.Palette.sheet.opacity(0.45))
+                .frame(height: Tokens.Chrome.sheetHeight)
+                .blur(radius: Tokens.Chrome.sheetGlow)
+            // The surface itself: the far end darker, the near end lighter, so a flat panel reads as
+            // something curving away from the eye.
+            UndersideShape()
+                .fill(
+                    LinearGradient(
+                        colors: [Tokens.Palette.sheetDeep, Tokens.Palette.sheet],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                )
                 .frame(height: Tokens.Chrome.sheetHeight)
                 .overlay(alignment: .top) {
                     // The founder removed the sheet's field labels on 6 Dec (D-152): the fields

@@ -174,6 +174,7 @@ may be built on them.
 152. 2026-12-06 — S3 says `any`, S4 says `a dub`, and S5 carries no words
 153. 2026-12-06 — S3 reads `Take a dub. Swipe up twice`
 154. 2026-12-06 — S3's full stop, and the sheet gets a colour of its own
+155. 2026-12-06 — The sheet is shaded, less saturated, and rimmed with light
 
 ## Current truth (read first)
 
@@ -3828,3 +3829,36 @@ a look. `paper.py` reads the token, so the sheet in the board and the sheet in t
 colour. Compile gate run and green after the change.
 
 **Status:** decided by founder (6 Dec); assistant picked the hex.
+
+## 2026-12-06 — The sheet is shaded, less saturated, and rimmed with light
+
+**Decision.** The plan sheet's surface becomes three values instead of one:
+
+- **`color.sheet` `#B6C8D8`** — the near end, and **`color.sheetDeep` `#8FA5BA`** — the far end. Both
+  flatter than `A9C7E6` was: less saturation, same lightness, so it reads as a surface rather than a
+  tinted panel.
+- The fill is a **vertical `LinearGradient`** from `sheetDeep` at the top to `sheet` at the base, so
+  the flat panel reads as something curving away from the eye.
+- A **glow** rims the curve: the same silhouette, filled with `sheet` at 45% and blurred by
+  **`chrome.sheet.glow` (18 pt)**, drawn behind the surface — so the light gathers along the base
+  where the sheet meets the sky rather than ringing the whole panel.
+
+**Why.** The founder, 6 Dec: *"even less saturated blue. use shading to make it look 3d. give it a tiny
+glow around the horizon"*. Three asks, and all three are about the panel reading as a solid thing lit
+from somewhere rather than a coloured region on a black screen.
+
+**Alternatives.** Darken a single token in the view (rejected: a gradient needs two named ends, and a
+derived shade cannot be judged or replaced). A white glow (rejected: a white halo reads as a selection
+ring; a glow in the sheet's own hue reads as light leaving the surface). An outer `.shadow` (rejected:
+its geometry is a rounded rectangle, so it would rim the straight edges too, and a shadow cannot tell
+the curve from the frame).
+
+**Consequences.** Three new tokens at `P`: two colours and a blur radius. The glow is drawn *behind*
+the surface, so it costs one extra shape fill and one extra blur per sheet — invisible at two screens,
+but it is Tier B behaviour inside a Tier A render, and the render test will say so if it is not. The
+S5b blur overlay and the fields' ink are unchanged. `paper.py` draws the same gradient and the same
+blurred rim, so the board and the app agree, at least in intent — a Gaussian in a browser is not the
+one in Core Animation.
+
+**Status:** decided by founder (6 Dec); assistant chose the two ends, the direction of the gradient
+and the radius.

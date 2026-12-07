@@ -22,7 +22,8 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `color.accent` | `#BFD9FF` | P | S1→S5 |
 | `color.accentMuted` | `#92A6C2` | P | S1 |
 | `color.point` | `#E9CD8F` | P | S1 |
-| `color.sheet` | `#A9C7E6` | P | S1 |
+| `color.sheet` | `#B6C8D8` | P | S1 |
+| `color.sheetDeep` | `#8FA5BA` | P | S1 |
 | `type.family` | `SF Pro` | P | S1 |
 | `type.weight.regular` | `400` | P | S1 |
 | `type.weight.medium` | `500` | P | S1 |
@@ -67,6 +68,7 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `chrome.badge.size` | `20 pt` | P | S1 |
 | `chrome.badge.radius` | `4 pt` | P | S1 |
 | `chrome.sheet.height` | `654 pt` | P | S1 |
+| `chrome.sheet.glow` | `18 pt` | P | S1 |
 | `avatar.diameter` | `56 pt` | P | S1→S12 |
 | `grid.cell` | `40 pt` | P | S1 |
 | `dub.width` | `200 pt` | P | S1 |

@@ -278,7 +278,9 @@ def main(argv):
     faint = token(tokens, "color.text.faint", "#5F5F6C")
     accent = token(tokens, "color.accent", "#BFD9FF")
     tint = token(tokens, "color.accentMuted", "#92A6C2")      # the continue capsule (D-136)
-    sheet = token(tokens, "color.sheet", "#A9C7E6")           # the plan sheet's surface (D-154)
+    sheet = token(tokens, "color.sheet", "#B6C8D8")           # the plan sheet, near end (D-154/155)
+    sheet_deep = token(tokens, "color.sheetDeep", "#8FA5BA")  # …and its far end
+    glow = token(tokens, "chrome.sheet.glow", 18)             # the rim's blur radius
     stroke = token(tokens, "chrome.button.stroke", 1)
     planet = token(tokens, "color.planet.1", "#5B8DEF")
     dub_w = token(tokens, "dub.width", 200)
@@ -434,9 +436,19 @@ def main(argv):
                 (ya, yv), = [(k, v) for k, v in row["y"].items()]
                 base = down(yv)
                 rise = canvas["width"] * 0.09
+                path = (
+                    f'M 0 0 L {canvas["width"]} 0 L {canvas["width"]} {base - rise:g} '
+                    f'Q {canvas["width"] / 2:g} {base + rise * 0.15:g} 0 {base:g} Z'
+                )
+                # the same two things the view draws: a blurred rim behind, and a shaded surface
                 body.append(
-                    f'<path d="M 0 0 L {canvas["width"]} 0 L {canvas["width"]} {base - rise:g} '
-                    f'Q {canvas["width"] / 2:g} {base + rise * 0.15:g} 0 {base:g} Z" fill="{sheet}"/>'
+                    f'<defs><filter id="sheetglow" x="-10%" y="-10%" width="120%" height="120%">'
+                    f'<feGaussianBlur stdDeviation="{glow / 3:g}"/></filter>'
+                    f'<linearGradient id="sheetfill" x1="0" y1="0" x2="0" y2="1">'
+                    f'<stop offset="0" stop-color="{sheet_deep}"/><stop offset="1" stop-color="{sheet}"/>'
+                    f'</linearGradient></defs>'
+                    f'<path d="{path}" fill="{sheet}" opacity="0.45" filter="url(#sheetglow)"/>'
+                    f'<path d="{path}" fill="url(#sheetfill)"/>'
                 )
                 notes.append(f"{element} — the surface and its base, no words")
             elif kind == "arc":
