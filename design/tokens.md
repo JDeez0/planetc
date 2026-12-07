@@ -95,20 +95,23 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `chrome.field.columnLeft` | dimension | `100pt` | P | S1 | the left of a pair — the centre of the first button, at 2.5 cells (D-164) |
 | `chrome.field.columnRight` | dimension | `300pt` | P | S1 | the right of a pair — the centre of the second button, at 7.5 cells |
 | `chrome.swatch.size` | dimension | `28pt` | P | S1 | one swatch's circle in the picker |
+| `chrome.swatch.labelInset` | dimension | `20pt` | P | S1 | the `Color:` label's own left inset, inside the gutter (D-176) |
 | `chrome.swatch.labelWidth` | dimension | `96pt` | P | S1 | how much of the top row `Color:` owns, so the two rows share their columns (D-175) |
 | `chrome.swatch.rowGap` | dimension | `8pt` | P | S1 | between the picker's two rows |
 | `chrome.swatch.lift` | dimension | `8pt` | P | S1 | how far the swatch row stands above its divider |
 | `chrome.separator.width` | dimension | `0.5pt` | P | S1 | the hairline between form groups — a separator, not a rule |
-| `color.swatch.1` | color | `#5B8DEF` | P | S1 | the colour picker's swatch 1 — its own set, so S2's five stay five (D-174) |
-| `color.swatch.2` | color | `#38BDB2` | P | S1 | the colour picker's swatch 2 — its own set, so S2's five stay five (D-174) |
-| `color.swatch.3` | color | `#A8CE5A` | P | S1 | the colour picker's swatch 3 — its own set, so S2's five stay five (D-174) |
-| `color.swatch.4` | color | `#F0B44C` | P | S1 | the colour picker's swatch 4 — its own set, so S2's five stay five (D-174) |
-| `color.swatch.5` | color | `#E5739B` | P | S1 | the colour picker's swatch 5 — its own set, so S2's five stay five (D-174) |
-| `color.swatch.6` | color | `#9B7BD4` | P | S1 | the colour picker's swatch 6 — its own set, so S2's five stay five (D-174) |
-| `color.swatch.7` | color | `#E8795F` | P | S1 | the colour picker's swatch 7 — its own set, so S2's five stay five (D-174) |
-| `color.swatch.8` | color | `#4FC1A6` | P | S1 | the colour picker's swatch 8 — its own set, so S2's five stay five (D-174) |
-| `color.swatch.9` | color | `#D9A66B` | P | S1 | the colour picker's swatch 9 — its own set, so S2's five stay five (D-174) |
-| `color.swatch.10` | color | `#C08BC4` | P | S1 | the colour picker's swatch 10 — its own set, so S2's five stay five (D-174) |
+| `color.swatch.1` | color | `#E5533D` | P | S1 | the colour picker's swatch 1 of twelve — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
+| `color.swatch.2` | color | `#F08A24` | P | S1 | the colour picker's swatch 2 of twelve — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
+| `color.swatch.3` | color | `#E8C22C` | P | S1 | the colour picker's swatch 3 of twelve — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
+| `color.swatch.4` | color | `#8CC63F` | P | S1 | the colour picker's swatch 4 of twelve — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
+| `color.swatch.5` | color | `#34B36B` | P | S1 | the colour picker's swatch 5 of twelve — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
+| `color.swatch.6` | color | `#2FB3A8` | P | S1 | the colour picker's swatch 6 of twelve — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
+| `color.swatch.7` | color | `#3E9BE0` | P | S1 | the colour picker's swatch 7 of twelve — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
+| `color.swatch.8` | color | `#5B6FD6` | P | S1 | the colour picker's swatch 8 of twelve — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
+| `color.swatch.9` | color | `#8A5BD0` | P | S1 | the colour picker's swatch 9 of twelve — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
+| `color.swatch.10` | color | `#C85BA8` | P | S1 | the colour picker's swatch 10 of twelve — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
+| `color.swatch.11` | color | `#E5739B` | P | S1 | the colour picker's swatch 11 of twelve — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
+| `color.swatch.12` | color | `#9A7B4F` | P | S1 | the colour picker's swatch 12 of twelve — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
 | `color.sheetInk` | color | `#5E6B77` | P | S1 | the plan sheet's one ink: every label **and** every divider use it (founder, 6 Dec; D-168) |
 | `chrome.sheet.glow` | dimension | `18pt` | P | S1 | the blur radius of the glow that rims the sheet's curve (D-155) |
 | `chrome.sheet.height` | dimension | `654pt` | P | S1 | the plan sheet's height, measured from the screen's top edge; its bottom edge is the curve (D-151) |

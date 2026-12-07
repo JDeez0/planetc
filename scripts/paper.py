@@ -488,26 +488,29 @@ def main(argv):
                             f'height="{sep_w:g}" fill="{ink}"/>'
                         )
                     if label == "swatches":
-                        # two rows of five, `Color:` owning the left of the top row (D-175)
+                        # twelve swatches in two rows: five beside the label, seven under it (D-176)
                         sw = token(tokens, "chrome.swatch.size", 28)
-                        lift = token(tokens, "chrome.swatch.lift", 8)
+                        lift = token(tokens, "chrome.swatch.lift", 16)
                         row_gap = token(tokens, "chrome.swatch.rowGap", 8)
                         label_w = token(tokens, "chrome.swatch.labelWidth", 96)
+                        label_in = token(tokens, "chrome.swatch.labelInset", 20)
                         block_h = sw * 2 + row_gap
                         top = y + (sec - block_h) / 2 - lift / 2
                         cy1, cy2 = top + sw / 2, top + sw + row_gap + sw / 2
                         text_at(cy1 - line_h / 2, words.get("C-069", "Color:"), body_size, ink,
-                                gutter, label_w, "left")
-                        grid_x = gutter + label_w
+                                gutter + label_in, label_w, "left")
+                        grid_x = gutter + label_in + label_w
                         cell = (canvas["width"] - gutter - grid_x) / 5
-                        for i in range(10):
+                        def dot(i, cx, cy):
                             colour = token(tokens, f"color.swatch.{i + 1}", "#5B8DEF")
-                            col = i % 5
-                            cx = grid_x + cell * (col + 0.5)
-                            cy = cy1 if i < 5 else cy2
-                            body.append(
-                                f'<circle cx="{cx:g}" cy="{cy:g}" r="{sw / 2:g}" fill="{colour}"/>'
-                            )
+                            body.append(f'<circle cx="{cx:g}" cy="{cy:g}" r="{sw / 2:g}" fill="{colour}"/>')
+                        for col in range(5):                       # the top row, five
+                            dot(2 + col, grid_x + cell * (col + 0.5), cy1)
+                        lead = (label_w + label_in) / 2            # two filling the label's width
+                        for col in range(2):
+                            dot(col, gutter + lead * (col + 0.5), cy2)
+                        for col in range(5):                       # then five under the first row
+                            dot(7 + col, grid_x + cell * (col + 0.5), cy2)
                     elif isinstance(label, tuple):
                         for name, cx in zip(label, (col_left, col_right)):
                             text_at(bottom - (sec + line_h) / 2, name, body_size, ink, cx - 60, 120, "center")

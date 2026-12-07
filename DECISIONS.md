@@ -195,6 +195,7 @@ may be built on them.
 173. 2026-12-06 — S6's orbit widens
 174. 2026-12-06 — The picker: ten swatches, a label, and a lift
 175. 2026-12-06 — The picker is two rows of five, in equal cells
+176. 2026-12-06 — Twelve swatches, more distinct hues, and a label at 20
 
 ## Current truth (read first)
 
@@ -4395,3 +4396,28 @@ the second row uneven, and the honest fix then is six columns, not a wider gap. 
 at `P`. Compile gate green.
 
 **Status:** decided by founder (6 Dec).
+
+## 2026-12-06 — Twelve swatches, more distinct hues, and a label at 20
+
+**Decision.** The picker becomes **twelve swatches in two rows**: five beside `Color:` on the top row,
+and **seven below it** — the first two filling the label's own width, so the last five sit under the top
+row's columns. The hues are **re-spread round the wheel** so any two are tellable at 28 pt, the block
+stands **16 pt** off the divider (was 8), and the `Color:` label starts **20 pt** from the left edge
+rather than on the gutter.
+
+**Why.** The founder, 6 Dec: *"add two more colors to the left side of the bottom row of colors. give it all
+more margin from the divider below. make the colors more diverse/distinuishable. and make the "color:"
+word starting 20pt from the left side."*
+
+**Alternatives.** Put the two new swatches at the right of the bottom row (rejected: the founder said the
+left, and the label's width is the only place in that row that is empty). Keep the old hues and add two
+more (rejected: five of the old set were near enough to be indistinguishable, which is the complaint).
+
+**Consequences.** `color.swatch.1…12` is now a palette of its own, spread across red, orange, yellow,
+lime, green, teal, blue, indigo, violet, magenta, pink and brown — the first five no longer repeat
+`color.planet.*`, so nothing here shares a value with the planets and neither list can drag the other.
+The label's 20 pt inset is its own token because the gutter is 24 and the instruction was 20 — a
+four-point difference that would otherwise be lost. The bottom row is now **seven** across the same
+height, so the block is wider, not taller, and the 80 pt section still holds it with room.
+
+**Status:** decided by founder (6 Dec); assistant chose the twelve hues.
