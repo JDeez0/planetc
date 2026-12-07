@@ -253,6 +253,7 @@ may be built on them.
 208. 2026-12-07 — The arc is the two things it connects: three fifths sun, two fifths planet
 209. 2026-12-07 — S7b: the arc from twice the radius, lit from inside the cup, and the dub turned
 210. 2026-12-07 — The first swatch is the pale blue again, and the coloured sheet sits on its swatch
+211. 2026-12-07 — The plan sheet is orange, the arc is one shape, and its red is pure light
 
 ## Current truth (read first)
 
@@ -5500,3 +5501,41 @@ light enough for `sheetInk` to stay readable on it.
 
 **Status:** decided by the founder, implemented by assistant. Verified on the served sheet: swatch 1
 `#B6C8D8` in the S5b panel, the sheet terracotta. Unrendered.
+
+## 2026-12-07 — The plan sheet is orange, the arc is one shape, and its red is pure light
+
+**Decision.** Four corrections, one of which is a bug I introduced two passes ago.
+
+1. **The coloured sheet is orange, written down.** `sheetPlan` `#E3AC83`, `sheetPlanDeep` `#D79463`, and the
+   panel `sheetBoxPlan` `#F3D6BC`, `sheetBoxPlanDeep` `#F0CEB0`. The four `sheetRed*` tokens retire.
+2. **The panel is clearly lighter than the surface it sits on.** `#F3D6BC` against `#E3AC83` is a step of
+   about 20 levels, where the previous pair was within 5 — a panel has to read as a panel, not as a tint of
+   the surface.
+3. **One arc shape for S7 and S7b, at `arc.radius` = 210** — the happy medium between the 150 semicircle
+   and S7b's 300. **`arc.span` is its own token at 300**, so the horizontal space no longer scales with the
+   radius, and **`chrome.arcApex` (480) pins the apex** so a radius change moves the ends and never the
+   apex. `arc.radiusWide` retires.
+4. **On S7b the red is light and nothing else.** No crisp stroke: a soft core (blur `arc.glow.outer`), a
+   near bloom and a far one, all additively blended and all masked to `CupInterior(from: sunShare)` — the
+   cup below the arc with a **vertical wall at the seam**, so the only hard edge in the whole shape is the
+   join with the blue. The glow tightens: far 44 → 28, near 14 → 10.
+
+**Why whitening a terracotta gave pink.** The founder asked for orange and got red/pink twice, and the
+reason is arithmetic: `#C06E62` paled 62 % toward white sits at a hue of about 6° and a saturation near
+0.25, which the eye reads as dusty pink, not as the swatch. A surface that is *the plan's colour* has to be
+written as a colour, not derived by dilution — so the orange is stated in four values, and the derivation
+idea behind Q-31 is now the less likely answer.
+
+**Two geometry errors of mine, both caught by looking.** `span` had been derived as `radius × 2`, so
+raising the radius to 210 widened the arc to 420 and pushed it off both edges of a 402 pt screen — the
+span had to become independent. And the arc's frame is `2 × radius` tall, so raising the radius moved the
+apex up 90 pt into the planet; the apex is now pinned by a token and the frame hangs from it.
+
+**The bug.** `paper.py` lost a `</defs>` when the panel's page-space gradient was removed for D-210. An
+unclosed `<defs>` swallows every element after it, so S5b's panel, its dividers and its swatch edges all
+vanished while the page still parsed and the text still drew — the shape of failure D-207 warned about in
+a different form: the sheet can lose half a panel and look merely *plain*.
+
+**Status:** decided by the founder, implemented by assistant. Verified on the served sheet: S5b orange with
+a cream panel, swatch 1 pale blue, S7 and S7b sharing one arc, S7b's red soft everywhere with a single crisp
+seam and its `W` turned. Unrendered.

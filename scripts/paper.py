@@ -371,11 +371,16 @@ def main(argv):
             elif kind == "dub":
                 x = canvas["width"] / 2 - dub_w / 2
                 y = canvas["height"] - top_air - dub_h
+                # S7b turns the dub clockwise, so its long axis points up the arc (D-209, D-211). The
+                # rotation is about the element's own centre, and the `W` turns with it.
+                turn = float(token(tokens, "dub.tilt", 20)) if item[1] == "tilt" else 0.0
+                pivot = f"{x + dub_w / 2:g} {y + dub_h / 2:g}"
+                spin = f' transform="rotate({turn:g} {pivot})"' if turn else ""
                 body.append(
-                    f'<rect x="{x:g}" y="{y:g}" width="{dub_w:g}" height="{dub_h:g}" rx="46" '
+                    f'<g{spin}><rect x="{x:g}" y="{y:g}" width="{dub_w:g}" height="{dub_h:g}" rx="46" '
                     f'fill="#DCDCE2"/><text x="{canvas["width"] / 2:g}" y="{y + dub_h / 2 + 22:g}" '
                     f'text-anchor="middle" fill="#14141A" font-family="-apple-system, system-ui, sans-serif" '
-                    f'font-size="60" font-weight="500">W</text>'
+                    f'font-size="60" font-weight="500">W</text></g>'
                 )
                 notes.append("the dub · chrome.topAir")
             elif kind == "pill":
@@ -472,8 +477,8 @@ def main(argv):
                 # **the sheet takes the plan's colour** (founder, 6 Dec; D-205): on S5 it is the app's
                 # pale blue, on S5b — a plan being made in red — the surface, its glow and the box inside
                 # it are all carried into that colour
-                near = token(tokens, "color.sheetRed", "#E7C8C3") if filled else sheet
-                far = token(tokens, "color.sheetRedDeep", "#DCAFA9") if filled else sheet_deep
+                near = token(tokens, "color.sheetPlan", "#E3AC83") if filled else sheet
+                far = token(tokens, "color.sheetPlanDeep", "#D79463") if filled else sheet_deep
                 body.append(
                     f'<defs><filter id="sheetglow-{uid}" x="-10%" y="-10%" width="120%" height="120%">'
                     f'<feGaussianBlur stdDeviation="{glow / 3:g}"/></filter>'
@@ -507,13 +512,15 @@ def main(argv):
                 top = base_y - block_bottom - form_h   # the form, and the box around it (D-177…179)
                 # the box is a panel now: a fill a touch lighter than the sheet, far end to near end,
                 # with the hairline kept as its edge (D-203)
-                box = token(tokens, "color.sheetBoxRed" if filled else "color.sheetBox", "#C5D3E0")
-                box_deep = token(tokens, "color.sheetBoxRedDeep" if filled else "color.sheetBoxDeep", "#BDCDDB")
+                box = token(tokens, "color.sheetBoxPlan" if filled else "color.sheetBox", "#C5D3E0")
+                box_deep = token(tokens, "color.sheetBoxPlanDeep" if filled else "color.sheetBoxDeep", "#BDCDDB")
                 box_r = token(tokens, "chrome.field.boxRadius", 20)
                 body.append(
                     f'<defs><linearGradient id="boxfill-{uid}" x1="0" y1="0" x2="0" y2="1">'
                     f'<stop offset="0" stop-color="{box_deep}"/><stop offset="1" stop-color="{box}"/>'
-                    f'</linearGradient>'
+                    # `</defs>` was missing here, and an unclosed `<defs>` swallows every element after it:
+                    # the panel, its dividers and the swatch edges all vanished while the page still parsed
+                    f'</linearGradient></defs>'
                 )
 
                 def text_at(top_y, text, size, colour, x, width, align):
@@ -632,26 +639,24 @@ def main(argv):
                 # rise to a sagitta of 40, and lights the red from **inside** the cup (D-209).
                 wide = item[1] == "wide"
                 uid_arc = "S7b" if wide else "S7"   # one id per panel (D-207)
-                span = token(tokens, "arc.radius", 150) * 2
-                radius = token(tokens, "arc.radiusWide", 300) if wide else token(tokens, "arc.radius", 150)
+                span = token(tokens, "arc.span", 300)          # fixed horizontal space (D-211)
+                radius = token(tokens, "arc.radius", 210)      # one shape, both beats (D-211)
                 wide_width = token(tokens, "arc.segment.width", 22)
                 share = float(token(tokens, "arc.sunShare", 0.6))
                 half = math.asin(min(1, span / 2 / radius))
                 sagitta = radius - math.sqrt(max(0, radius * radius - (span / 2) ** 2))
-                # The arc's own frame is `span × 2 × arc.radius`, centred in a `arc.radius + 40` box that
-                # sits `canvas.height × 0.26 + 8` off the page's bottom (see `arcPicker`) — so the apex is
-                # the same on both beats, which is the whole point of holding it (D-209).
-                box_h = token(tokens, "arc.radius", 150) + 40
-                frame_h = 2 * token(tokens, "arc.radius", 150)
-                apex = canvas["height"] - canvas["height"] * 0.26 - 8 - box_h + (box_h - frame_h) / 2
+
+                # The apex is pinned by `chrome.arcApex` (D-211): the arc's frame is `2 × radius` tall and
+                # its top is the apex, so the apex is the same on both beats however the radius moves.
+                apex = canvas["height"] - token(tokens, "chrome.arcApex", 480)
                 mid_x = canvas["width"] / 2
 
+                def arc_point(t):
+                    a = -math.pi / 2 - half + 2 * half * t
+                    return (mid_x + radius * math.cos(a), apex + radius + radius * math.sin(a))
+
                 def arc_path(from_t, to_t):
-                    pts = []
-                    for i in range(97):
-                        t = from_t + (to_t - from_t) * i / 96
-                        a = -math.pi / 2 - half + 2 * half * t
-                        pts.append((mid_x + radius * math.cos(a), apex + radius + radius * math.sin(a)))
+                    pts = [arc_point(from_t + (to_t - from_t) * i / 96) for i in range(97)]
                     return "M " + " L ".join(f"{x:g} {y:g}" for x, y in pts)
 
                 red = token(tokens, "color.swatch.9", "#C06E62")
@@ -664,48 +669,48 @@ def main(argv):
                     hh, ll, ss = colorsys.rgb_to_hls(rr, gg, bb)
                     rr, gg, bb = colorsys.hls_to_rgb(hh, ll, ss * sat)
                     sun_colour = '#%02X%02X%02X' % tuple(round(c * 255) for c in (rr, gg, bb))
-                    # the interior of the cup, as a clip: below the arc, out to the frame's edges
-                    # the walls and floor run well past the panel: a mask that ends where the arc ends
-                    # puts a straight edge on the bloom (D-209)
-                    floor = apex + 6 * token(tokens, "arc.radius", 150)
+
+                    # the red's interior: below the arc, with a **vertical wall at the seam** and its other
+                    # walls far off the panel, so the only hard edge in the shape is the join with the blue
+                    seam_x, seam_y = arc_point(share)
+                    floor = apex + 8 * radius
                     interior = (
-                        arc_path(0, 1) +
-                        f" L {mid_x + 6 * span:g} {apex + sagitta:g} L {mid_x + 6 * span:g} {floor:g}"
-                        f" L {mid_x - 6 * span:g} {floor:g} L {mid_x - 6 * span:g} {apex + sagitta:g} Z"
+                        arc_path(share, 1)
+                        + f" L {mid_x + 8 * span:g} {seam_y:g} L {mid_x + 8 * span:g} {floor:g}"
+                        f" L {seam_x:g} {floor:g} Z"
                     )
-                    far = token(tokens, "arc.glow.far", 56)
-                    near = token(tokens, "arc.glow.near", 20)
-                    outer = token(tokens, "arc.glow.outer", 6)
+                    far = token(tokens, "arc.glow.far", 44)
+                    near = token(tokens, "arc.glow.near", 14)
+                    outer = token(tokens, "arc.glow.outer", 4)
                     gop = float(token(tokens, "arc.glow.opacity", 0.85))
                     body.append(
-                        f'<defs><clipPath id="cupinterior-{uid_arc}"><path d="{interior}"/></clipPath>'
-                        f'<filter id="glowfar-{uid_arc}" x="-40%" y="-900%" width="180%" height="1900%">'
+                        f'<defs><clipPath id="cupred-{uid_arc}"><path d="{interior}"/></clipPath>'
+                        f'<filter id="glowfar-{uid_arc}" x="-60%" y="-500%" width="220%" height="1100%">'
                         f'<feGaussianBlur stdDeviation="{far / 2:g}"/></filter>'
-                        f'<filter id="glownear-{uid_arc}" x="-30%" y="-400%" width="160%" height="900%">'
+                        f'<filter id="glownear-{uid_arc}" x="-60%" y="-300%" width="220%" height="700%">'
                         f'<feGaussianBlur stdDeviation="{near / 2:g}"/></filter>'
-                        f'<filter id="glowouter-{uid_arc}" x="-20%" y="-200%" width="140%" height="500%">'
+                        f'<filter id="glowcore-{uid_arc}" x="-60%" y="-150%" width="220%" height="400%">'
                         f'<feGaussianBlur stdDeviation="{outer / 2:g}"/></filter></defs>'
                     )
-                    # the glow **adds** light rather than painting over the dark: `mix-blend-mode:screen`
-                    # with a wider source stroke, and the far blur drawn twice so it accumulates (D-209)
-                    for ident, clip, layers in (("glowfar", True, 2), ("glownear", True, 1),
-                                                ("glowouter", False, 1)):
-                        for _ in range(layers):
-                            body.append(
-                                f'<path d="{arc_path(share, 1)}" fill="none" stroke="{red}" '
-                                f'stroke-width="{wide_width * 1.5:g}" opacity="{gop:g}" '
-                                f'filter="url(#{ident}-{uid_arc})" style="mix-blend-mode:screen"'
-                                + (f' clip-path="url(#cupinterior-{uid_arc})"' if clip else "")
-                                + "/>"
-                            )
+                    # every layer of the red is light, masked at the seam — no crisp outline of its own
+                    for ident, w, op in (("glowfar", wide_width * 1.4, gop),
+                                         ("glowfar", wide_width * 1.4, gop),
+                                         ("glownear", wide_width, gop),
+                                         ("glowcore", wide_width, gop)):
+                        body.append(
+                            f'<path d="{arc_path(share, 1)}" fill="none" stroke="{red}" '
+                            f'stroke-width="{w:g}" opacity="{op:g}" filter="url(#{ident}-{uid_arc})" '
+                            f'style="mix-blend-mode:screen" clip-path="url(#cupred-{uid_arc})"/>'
+                        )
                 body.append(
                     f'<path d="{arc_path(0, share)}" fill="none" stroke="{sun_colour}" '
                     f'stroke-width="{wide_width:g}"/>'
                 )
-                body.append(
-                    f'<path d="{arc_path(share, 1)}" fill="none" stroke="{red}" '
-                    f'stroke-width="{wide_width:g}"/>'
-                )
+                if not wide:
+                    body.append(
+                        f'<path d="{arc_path(share, 1)}" fill="none" stroke="{red}" '
+                        f'stroke-width="{wide_width:g}"/>'
+                    )
                 notes.append(item[2] or "the arc · derived, not placed")
             elif kind == "born":
                 # S6: the sun where it always is, and a planet orbiting it — near, never on top (D-169).

@@ -16,12 +16,12 @@ enum Tokens {
         static let sheet = SwiftUI.Color(hex: 0xB6C8D8)
         static let sheetBox = SwiftUI.Color(hex: 0xC5D3E0)
         static let sheetBoxDeep = SwiftUI.Color(hex: 0xBDCDDB)
-        static let sheetBoxRed = SwiftUI.Color(hex: 0xE3BEB8)
-        static let sheetBoxRedDeep = SwiftUI.Color(hex: 0xE0B6B0)
+        static let sheetBoxPlan = SwiftUI.Color(hex: 0xF3D6BC)
+        static let sheetBoxPlanDeep = SwiftUI.Color(hex: 0xF0CEB0)
         static let sheetDeep = SwiftUI.Color(hex: 0x8FA5BA)
         static let sheetInk = SwiftUI.Color(hex: 0x5E6B77)
-        static let sheetRed = SwiftUI.Color(hex: 0xD8A59E)
-        static let sheetRedDeep = SwiftUI.Color(hex: 0xCB887E)
+        static let sheetPlan = SwiftUI.Color(hex: 0xE3AC83)
+        static let sheetPlanDeep = SwiftUI.Color(hex: 0xD79463)
         static let sheetTyped = SwiftUI.Color(hex: 0x000000)
         static let swatch1 = SwiftUI.Color(hex: 0x8FA5BA)
         static let swatch10 = SwiftUI.Color(hex: 0xC38A50)
@@ -102,19 +102,20 @@ enum Tokens {
     }
 
     enum Arc {
-        static let radius: CGFloat = 150
+        static let radius: CGFloat = 210
         static let sweep: CGFloat = 180
         static let width: CGFloat = 22
         static let sunShare: CGFloat = 0.6
-        static let radiusWide: CGFloat = 300
+        static let span: CGFloat = 300
         static let sunSaturation: CGFloat = 0.75
-        static let glowFar: CGFloat = 56
-        static let glowNear: CGFloat = 20
-        static let glowOuter: CGFloat = 6
+        static let glowFar: CGFloat = 28
+        static let glowNear: CGFloat = 10
+        static let glowOuter: CGFloat = 4
         static let glowOpacity: CGFloat = 0.85
     }
 
     enum Chrome {
+        static let arcApex: CGFloat = 480
         static let avatarDiameter: CGFloat = 56
         static let badgeRadius: CGFloat = 4
         static let badgeSize: CGFloat = 20

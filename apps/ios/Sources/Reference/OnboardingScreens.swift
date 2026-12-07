@@ -632,7 +632,7 @@ struct OnboardingScreen: View {
     private var boxFill: LinearGradient {
         LinearGradient(
             colors: planIsColoured
-                ? [Tokens.Palette.sheetBoxRedDeep, Tokens.Palette.sheetBoxRed]
+                ? [Tokens.Palette.sheetBoxPlanDeep, Tokens.Palette.sheetBoxPlan]
                 : [Tokens.Palette.sheetBoxDeep, Tokens.Palette.sheetBox],
             startPoint: .top,
             endPoint: .bottom
@@ -646,11 +646,11 @@ struct OnboardingScreen: View {
 
     /// The surface's near end: the app's blue, or the red when a red plan is being made.
     private var sheetNear: Color {
-        planIsColoured ? Tokens.Palette.sheetRed : Tokens.Palette.sheet
+        planIsColoured ? Tokens.Palette.sheetPlan : Tokens.Palette.sheet
     }
 
     private var sheetFar: Color {
-        planIsColoured ? Tokens.Palette.sheetRedDeep : Tokens.Palette.sheetDeep
+        planIsColoured ? Tokens.Palette.sheetPlanDeep : Tokens.Palette.sheetDeep
     }
 
     /// The sheet's fill, from the far end at the top edge to the near end at the base — the page's own
@@ -731,16 +731,12 @@ struct OnboardingScreen: View {
         VStack {
             Spacer(minLength: 0)
             arcCup
-                .frame(height: Tokens.Arc.radius + 40)
-                .padding(.bottom, 8)
+                .frame(height: 2 * Tokens.Arc.radius, alignment: .top)
+                // The apex is pinned (D-211): the frame is `2 × radius` tall and its top is the apex, so
+                // the padding is whatever puts that top at `chrome.arcApex`. A radius change then moves
+                // the ends, never the apex.
+                .padding(.bottom, Tokens.Chrome.arcApex - 2 * Tokens.Arc.radius)
         }
-        .padding(.bottom, canvas.height * 0.26)
-    }
-
-    /// The arc's radius: S7 draws it from `arc.radius`, S7b from twice that over the same span, so the
-    /// apex holds still and the ends rise (founder, 6 Dec; D-209).
-    private var arcRadius: CGFloat {
-        beat == .arcWide ? Tokens.Arc.radiusWide : Tokens.Arc.radius
     }
 
     /// The arc in question, its two ends and their labels.
@@ -748,37 +744,43 @@ struct OnboardingScreen: View {
     /// One shape serves both beats. With `radius` = half the span it is exactly the semicircle S7 has
     /// drawn since the first pass; with a bigger radius the same span is a shallower curve. The frame is
     /// the old circle's box either way — `span × 2 × arc.radius` — so the apex lands where it always did.
+    /// The red segment as a stroke of its own, so every layer of its light is the same shape.
+    private func redArc(radius: CGFloat, span: CGFloat, width: CGFloat) -> some View {
+        CupArc(radius: radius, span: span, from: Tokens.Arc.sunShare, to: 1)
+            .stroke(chosenSwatchColour, style: StrokeStyle(lineWidth: width, lineCap: .butt))
+    }
+
     private var arcCup: some View {
-        let span = Tokens.Arc.radius * 2
-        let radius = arcRadius
+        // The span is its own token and does **not** follow the radius: the arc keeps the same horizontal
+        // space on both beats while its radius sets how shallow it is (D-211).
+        let span = Tokens.Arc.span
+        let radius = Tokens.Arc.radius   // one shape, both beats: the happy medium between a
+                                         // semicircle and the wide arc S7b first drew (D-211)
         let sagitta = CupArc.sagitta(radius: radius, span: span)
         let stroke = StrokeStyle(lineWidth: Tokens.Arc.width, lineCap: .butt)
-        // the glow's source is wider than the arc itself: a thicker stroke is more light to spread
-        let glowStroke = StrokeStyle(lineWidth: Tokens.Arc.width * 1.5, lineCap: .butt)
 
         return ZStack {
             // S7b: the red segment lit **from inside the cup** — two blooms, both masked to the hollow,
             // so the light reaches far inwards and barely leaks outside it (D-209).
             if beat == .arcWide {
-                // Two inner blooms and an outer leak, all **added** to the dark rather than painted over
-                // it — light that is merely drawn on top of black never reads as light (D-209). The
-                // first copy twice at the far blur, so the falloff has something to accumulate.
+                // The red side is **all light and no edge** (founder, 6 Dec; D-211): a soft core, a near
+                // bloom and a far one, every one of them masked to the interior **from the seam**, so the
+                // only hard line in the whole shape is the vertical join with the blue. The far blur is
+                // drawn twice so its falloff accumulates.
                 ForEach(0..<2, id: \.self) { _ in
-                    CupArc(radius: radius, span: span, from: Tokens.Arc.sunShare, to: 1)
-                        .stroke(chosenSwatchColour, style: glowStroke)
+                    redArc(radius: radius, span: span, width: Tokens.Arc.width * 1.4)
                         .blur(radius: Tokens.Arc.glowFar)
-                        .mask(CupInterior(radius: radius, span: span).fill(.white))
+                        .mask(CupInterior(radius: radius, span: span, from: Tokens.Arc.sunShare).fill(.white))
                         .blendMode(.plusLighter)
                 }
-                CupArc(radius: radius, span: span, from: Tokens.Arc.sunShare, to: 1)
-                    .stroke(chosenSwatchColour, style: glowStroke)
+                redArc(radius: radius, span: span, width: Tokens.Arc.width)
                     .blur(radius: Tokens.Arc.glowNear)
-                    .mask(CupInterior(radius: radius, span: span).fill(.white))
+                    .mask(CupInterior(radius: radius, span: span, from: Tokens.Arc.sunShare).fill(.white))
                     .blendMode(.plusLighter)
-                // and the small outward leak, which no mask touches
-                CupArc(radius: radius, span: span, from: Tokens.Arc.sunShare, to: 1)
-                    .stroke(chosenSwatchColour, style: glowStroke)
+                // the core: the arc's own shape, blurred just enough that it has no edge of its own
+                redArc(radius: radius, span: span, width: Tokens.Arc.width)
                     .blur(radius: Tokens.Arc.glowOuter)
+                    .mask(CupInterior(radius: radius, span: span, from: Tokens.Arc.sunShare).fill(.white))
                     .opacity(Tokens.Arc.glowOpacity)
             }
 
@@ -789,8 +791,10 @@ struct OnboardingScreen: View {
             CupArc(radius: radius, span: span, from: 0, to: Tokens.Arc.sunShare)
                 .stroke(chosen, style: stroke)
                 .saturation(beat == .arcWide ? Tokens.Arc.sunSaturation : 1)
-            CupArc(radius: radius, span: span, from: Tokens.Arc.sunShare, to: 1)
-                .stroke(chosenSwatchColour, style: stroke)
+            if beat != .arcWide {
+                CupArc(radius: radius, span: span, from: Tokens.Arc.sunShare, to: 1)
+                    .stroke(chosenSwatchColour, style: stroke)
+            }
 
             // The two ends it joins: the user's icon at the apex, the planet at the right end.
             Avatar(colour: chosen, diameter: 26)
@@ -809,7 +813,7 @@ struct OnboardingScreen: View {
                 }
                 .position(x: span, y: sagitta)
         }
-        .frame(width: span, height: 2 * Tokens.Arc.radius)
+        .frame(width: span, height: 2 * Tokens.Arc.radius, alignment: .top)
     }
 
 }
@@ -858,7 +862,17 @@ struct CupArc: Shape {
         return path
     }
 
-    /// How far the ends sit below the apex — 150 for the semicircle, 40 for S7b's wider one.
+    /// One point on the arc, at `t` along its sweep — what the end markers and the seam are placed by.
+    static func point(radius: CGFloat, span: CGFloat, at t: CGFloat, in rect: CGRect) -> CGPoint {
+        let half = asin(min(1, (span / 2) / radius))
+        let angle = -CGFloat.pi / 2 - half + 2 * half * t
+        return CGPoint(
+            x: rect.midX + radius * cos(angle),
+            y: rect.minY + radius + radius * sin(angle)
+        )
+    }
+
+    /// How far the ends sit below the apex: 150 at `radius` = 150, 63 at 210.
     static func sagitta(radius: CGFloat, span: CGFloat) -> CGFloat {
         let halfSpan = span / 2
         let squared = radius * radius - halfSpan * halfSpan
@@ -871,17 +885,19 @@ struct CupArc: Shape {
 struct CupInterior: Shape {
     var radius: CGFloat
     var span: CGFloat
+    /// Where the interior's left wall stands, as a fraction of the arc: 0 for the whole cup, `arc.sunShare`
+    /// for the red half, whose only hard edge is the join with the blue (D-211).
+    var from: CGFloat = 0
 
     func path(in rect: CGRect) -> Path {
-        var path = CupArc.arc(radius: radius, span: span, from: 0, to: 1, in: rect)
+        var path = CupArc.arc(radius: radius, span: span, from: from, to: 1, in: rect)
+        let wall = CupArc.point(radius: radius, span: span, at: from, in: rect)
         // The walls and the floor run **well past the frame**: a mask that ended where the arc ends
         // would put a straight edge on the bloom, which is what a hard edge on light looks like.
-        let sagitta = CupArc.sagitta(radius: radius, span: span)
-        path.addLine(to: CGPoint(x: rect.maxX * 6, y: rect.minY + sagitta))
+        path.addLine(to: CGPoint(x: rect.maxX * 6, y: wall.y))
         path.addLine(to: CGPoint(x: rect.maxX * 6, y: rect.maxY * 6))
-        path.addLine(to: CGPoint(x: rect.minX - rect.maxX * 5, y: rect.maxY * 6))
-        path.addLine(to: CGPoint(x: rect.minX - rect.maxX * 5, y: rect.minY + sagitta))
-        path.closeSubpath()
+        path.addLine(to: CGPoint(x: wall.x, y: rect.maxY * 6))
+        path.closeSubpath()                 // straight up to `wall` — the seam, and the only edge
         return path
     }
 }

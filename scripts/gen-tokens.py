@@ -235,7 +235,7 @@ def swift(tokens):
         # which is what D-145 meant to remove and did not finish. Adding a token to this group means
         # adding a line here — `sunShare` is the first one that caught that (D-208).
         f"        static let sunShare: CGFloat = {dimension(by_path['arc.sunShare'][2])}",
-        f"        static let radiusWide: CGFloat = {dimension(by_path['arc.radiusWide'][2])}",
+        f"        static let span: CGFloat = {dimension(by_path['arc.span'][2])}",
         f"        static let sunSaturation: CGFloat = {dimension(by_path['arc.sunSaturation'][2])}",
         f"        static let glowFar: CGFloat = {dimension(by_path['arc.glow.far'][2])}",
         f"        static let glowNear: CGFloat = {dimension(by_path['arc.glow.near'][2])}",

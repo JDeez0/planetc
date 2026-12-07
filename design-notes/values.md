@@ -24,10 +24,10 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `color.point` | `#E9CD8F` | P | S1 |
 | `color.sheet` | `#B6C8D8` | P | S1 |
 | `color.sheetDeep` | `#8FA5BA` | P | S1 |
-| `color.sheetRed` | `#D8A59E` | P | S5 |
-| `color.sheetRedDeep` | `#CB887E` | P | S5 |
-| `color.sheetBoxRed` | `#E3BEB8` | P | S5 |
-| `color.sheetBoxRedDeep` | `#E0B6B0` | P | S5 |
+| `color.sheetPlan` | `#E3AC83` | P | S5 |
+| `color.sheetPlanDeep` | `#D79463` | P | S5 |
+| `color.sheetBoxPlan` | `#F3D6BC` | P | S5 |
+| `color.sheetBoxPlanDeep` | `#F0CEB0` | P | S5 |
 | `color.sheetBox` | `#C5D3E0` | P | S5 |
 | `color.sheetBoxDeep` | `#BDCDDB` | P | S5 |
 | `color.sheetTyped` | `#000000` | P | S5 |
@@ -72,14 +72,14 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `orbit.tilt` | `18` | P | S1→S3 |
 | `sky.stars` | `160` | P | S1 |
 | `arc.sunShare` | `0.6` | P | S5 |
-| `arc.radius` | `150 pt` | P | S1 |
+| `arc.radius` | `210 pt` | P | S1 |
+| `arc.span` | `300 pt` | P | S5 |
 | `arc.sweep` | `180` | P | S1 |
 | `arc.segment.width` | `22 pt` | P | S1 |
-| `arc.radiusWide` | `300 pt` | P | S5 |
 | `arc.sunSaturation` | `0.75` | P | S5 |
-| `arc.glow.far` | `56 pt` | P | S5 |
-| `arc.glow.near` | `20 pt` | P | S5 |
-| `arc.glow.outer` | `6 pt` | P | S5 |
+| `arc.glow.far` | `28 pt` | P | S5 |
+| `arc.glow.near` | `10 pt` | P | S5 |
+| `arc.glow.outer` | `4 pt` | P | S5 |
 | `arc.glow.opacity` | `0.85` | P | S5 |
 | `motion.duration.death` | `2000 ms` | L | D-34 |
 | `sun.diameter` | `132 pt` | P | S1 |
@@ -115,6 +115,7 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `chrome.swatch.labelWidth` | `68 pt` | P | S1 |
 | `chrome.swatch.ring` | `8 pt` | P | S1 |
 | `chrome.swatch.rowGap` | `8 pt` | P | S1 |
+| `chrome.arcApex` | `480 pt` | P | S5 |
 | `avatar.diameter` | `56 pt` | P | S1→S12 |
 | `grid.cell` | `40 pt` | P | S1 |
 | `dub.width` | `200 pt` | P | S1 |
