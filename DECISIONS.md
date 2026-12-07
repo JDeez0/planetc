@@ -261,6 +261,7 @@ may be built on them.
 216. 2026-12-07 — The inner wash eases into black, and its seam stays sharp
 217. 2026-12-07 — S7c: the drop lands, the score reads 2, and the arc is plain blue
 218. 2026-12-07 — S7c settles: a bigger drop on the planet's shoulder, and no arc at all
+219. 2026-12-07 — The drop is a teardrop, turned; and the sun wears one too
 
 ## Current truth (read first)
 
@@ -5741,3 +5742,31 @@ the planet's own placement plus `drop.angle`/`drop.inset` — the same two numbe
 S7c is now: sun, planet, oval, score, drop.
 
 **Status:** decided by the founder, implemented by assistant. Verified on the served sheet. Unrendered.
+
+## 2026-12-07 — The drop is a teardrop, turned; and the sun wears one too
+
+**Decision.** Three changes to the drop, and one new appearance of it.
+
+1. **It is a real teardrop**: a circular belly with two curves that leave the point and arrive **tangent to
+   the belly**, so the silhouette is smooth everywhere except the single point. The previous path's sides
+   met the belly at an angle, which is what made it read as a wedge rather than as a drop.
+2. **It is turned 200° clockwise** from pointing up (`drop.turn`), so the point aims down and a little left,
+   as a drop falling past the body would.
+3. **On the sun, on S3c**, the same drop appears in `color.dropSun` `#2F3A66` — same angle, same
+   `drop.inset`, same `drop.share` of that body's diameter, only the body and the colour differ.
+
+**Why the sun gets one.** The sun is the user's own icon (D-119), so a drop landing on it is a drop landing on
+*them* — the same event the maroon drop marks on the planet, told in the colour of the body it falls on rather
+than in a second symbol. It also makes S3c the first screen where the score and a mark on the sun appear
+together, which is what the beat is for.
+
+**Why the share, the angle and the inset are reused rather than re-chosen.** A drop is a drop; if the sun's
+were placed by its own numbers the two would drift apart the first time either body's diameter moved. The
+tokens are the *rule*, and the body is the argument.
+
+**Consequence.** `paper.py`'s drop marker takes the body as its argument (`"sun"` or the planet) and builds the
+same teardrop — circular belly, tangent sides, the same turn — so the sheet shows both. The Swift's `sunDrop`
+lives beside `sunAvatar` and is composed only on `.dubThrown`.
+
+**Status:** decided by the founder, implemented by assistant. Verified on the served sheet: a teardrop with one
+point on the planet's shoulder, and a dark blue one on the sun. Unrendered.

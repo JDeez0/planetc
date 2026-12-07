@@ -64,6 +64,11 @@ struct OnboardingScreen: View {
             if beat == .dubThrown || beat == .plans {
                 ScoreCounter(canvasWidth: canvas.width)
             }
+            if beat == .dubThrown {
+                // The same drop, on the sun, in dark blue: the sun is the user's own icon, so the thing
+                // that has just landed on it is theirs (founder, 6 Dec; D-219).
+                sunDrop
+            }
 
         case .sheet, .sheetSkipped:
             StarField(size: canvas).opacity(0.4)
@@ -98,6 +103,7 @@ struct OnboardingScreen: View {
                 Raindrop()
                     .fill(Tokens.Palette.drop)
                     .frame(width: length * Tokens.Drop.aspect, height: length)
+                    .rotationEffect(.degrees(Tokens.Drop.turn))
                     .position(
                         // its centre sits just **inside** the rim, at the planet's top right
                         x: orbitingPlanetCentre.x + radius * cos(angle),
@@ -132,6 +138,7 @@ struct OnboardingScreen: View {
                 Raindrop()
                     .fill(Tokens.Palette.drop)
                     .frame(width: length * Tokens.Drop.aspect, height: length)
+                    .rotationEffect(.degrees(Tokens.Drop.turn))
                     .position(
                         // its centre sits just **inside** the rim, at the planet's top right
                         x: orbitingPlanetCentre.x + radius * cos(angle),
@@ -191,6 +198,21 @@ struct OnboardingScreen: View {
                 y: Layout.sun.point(size: CGSize(width: diameter, height: diameter)).y - systemLift
             )
         )
+    }
+
+    /// The drop on the sun, on S3c. Same angle, same inset and the same share of the body's diameter as
+    /// the planet's — only the body and the colour are different (D-219).
+    private var sunDrop: some View {
+        let diameter = Tokens.Chrome.avatarDiameter * 1.35
+        let length = diameter * Tokens.Drop.share
+        let radius = diameter / 2 * Tokens.Drop.inset
+        let angle = Tokens.Drop.angle * .pi / 180
+        let centre = Layout.sun.point(size: CGSize(width: diameter, height: diameter))
+        return Raindrop()
+            .fill(Tokens.Palette.dropSun)
+            .frame(width: length * Tokens.Drop.aspect, height: length)
+            .rotationEffect(.degrees(Tokens.Drop.turn))
+            .position(x: centre.x + radius * cos(angle), y: centre.y - radius * sin(angle))
     }
 
     /// Where S6's planet sits: on the sun's orbit, `planet.orbit.radius` out at `planet.orbit.angle`
@@ -1034,24 +1056,33 @@ struct ArcShaft: Shape {
 /// **A raindrop**: a round belly with a point at the top, as wide as `Drop.aspect` of its length.
 struct Raindrop: Shape {
     func path(in rect: CGRect) -> Path {
-        let w = rect.width
-        let bellyCentre = CGPoint(x: rect.midX, y: rect.maxY - w / 2)
+        let radius = rect.width / 2
+        let belly = CGPoint(x: rect.midX, y: rect.maxY - radius)
+        let tip = CGPoint(x: rect.midX, y: rect.minY)
+        let left = CGPoint(x: rect.minX, y: belly.y)
+        let right = CGPoint(x: rect.maxX, y: belly.y)
+        let shoulder = (belly.y - tip.y) * 0.55
+
         var path = Path()
-        path.move(to: CGPoint(x: rect.midX, y: rect.minY))
-        path.addQuadCurve(
-            to: CGPoint(x: rect.minX, y: bellyCentre.y),
-            control: CGPoint(x: rect.minX, y: rect.minY + rect.height * 0.42)
+        path.move(to: tip)
+        // the two sides leave the tip and arrive **tangent to the belly**, so the silhouette is smooth
+        // everywhere except the point — which is the whole of what makes a drop a drop (D-219)
+        path.addCurve(
+            to: left,
+            control1: CGPoint(x: rect.midX - radius * 0.30, y: tip.y + (belly.y - tip.y) * 0.30),
+            control2: CGPoint(x: rect.minX, y: tip.y + shoulder)
         )
         path.addArc(
-            center: bellyCentre,
-            radius: w / 2,
+            center: belly,
+            radius: radius,
             startAngle: .degrees(180),
             endAngle: .degrees(0),
             clockwise: true
         )
-        path.addQuadCurve(
-            to: CGPoint(x: rect.midX, y: rect.minY),
-            control: CGPoint(x: rect.maxX, y: rect.minY + rect.height * 0.42)
+        path.addCurve(
+            to: tip,
+            control1: CGPoint(x: rect.maxX, y: tip.y + shoulder),
+            control2: CGPoint(x: rect.midX + radius * 0.30, y: tip.y + (belly.y - tip.y) * 0.30)
         )
         path.closeSubpath()
         return path

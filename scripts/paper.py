@@ -62,6 +62,7 @@ BEATS = [
     ]),
     ("S3c", "dubThrown", [
         ("sun", "sun"),
+        ("drop", "sun", "the same drop, on the sun, in dark blue (D-219)"),
         ("button", "continueButton", "C-005"),
         ("counter", None),
     ]),
@@ -845,34 +846,48 @@ def main(argv):
                 )
                 notes.append(item[2] + " · styled as the System's planets are (D-200)")
             elif kind == "drop":
-                # A maroon raindrop on the planet's own edge: a quarter of its diameter long, its belly
-                # hanging below the rim (D-217).
+                # A teardrop on a body: a share of that body's diameter long, its centre `drop.inset` of
+                # the radius out at `drop.angle`, turned `drop.turn` clockwise (D-217…D-219). The planet's
+                # is maroon and the sun's dark blue.
+                on_sun = item[1] == "sun"
                 length = token(tokens, "planet.born", 50) * float(token(tokens, "drop.share", 0.75))
                 width = length * float(token(tokens, "drop.aspect", 0.62))
                 maroon = token(tokens, "color.drop", "#6E2F3D")
                 cx = layout["elements"]["sun"]["x"]["centre"]
                 cy = down(layout["elements"]["sun"]["y"]["centre"]) - token(tokens, "chrome.systemLift", 120)
-                orbit = token(tokens, "planet.orbit.radius", 130)
-                angle = float(token(tokens, "planet.orbit.angle", 35)) * math.pi / 180
-                aspect = float(token(tokens, "orbit.aspect", 0.42))
-                tilt = float(token(tokens, "orbit.tilt", 18)) * math.pi / 180
-                ox = orbit * math.cos(angle)
-                oy = -orbit * aspect * math.sin(angle)
-                # the planet's centre, then out along `drop.angle` by `drop.inset` of its radius — just
-                # inside the rim, at its top right (D-218)
-                pcx = cx + ox * math.cos(tilt) - oy * math.sin(tilt)
-                pcy = cy + ox * math.sin(tilt) + oy * math.cos(tilt)
-                reach = token(tokens, "planet.born", 50) / 2 * float(token(tokens, "drop.inset", 0.88))
+                if on_sun:
+                    body_d = avatar * 1.35
+                    length = body_d * float(token(tokens, "drop.share", 0.75))
+                    maroon = token(tokens, "color.dropSun", "#2F3A66")
+                    pcx, pcy = cx, down(layout["elements"]["sun"]["y"]["centre"])
+                else:
+                    orbit = token(tokens, "planet.orbit.radius", 130)
+                    angle = float(token(tokens, "planet.orbit.angle", 35)) * math.pi / 180
+                    aspect = float(token(tokens, "orbit.aspect", 0.42))
+                    tilt = float(token(tokens, "orbit.tilt", 18)) * math.pi / 180
+                    ox = orbit * math.cos(angle)
+                    oy = -orbit * aspect * math.sin(angle)
+                    # the planet's centre, then out along `drop.angle` by `drop.inset` of its radius — just
+                    # inside the rim, at its top right (D-218)
+                    pcx = cx + ox * math.cos(tilt) - oy * math.sin(tilt)
+                    pcy = cy + ox * math.sin(tilt) + oy * math.cos(tilt)
+                    body_d = token(tokens, "planet.born", 50)
+                reach = body_d / 2 * float(token(tokens, "drop.inset", 0.88))
                 heading = float(token(tokens, "drop.angle", 45)) * math.pi / 180
                 px = pcx + reach * math.cos(heading)
                 py = pcy - reach * math.sin(heading)
                 half_w = width / 2
-                belly = py + length / 2 - half_w
+                top = py - length / 2
+                belly = top + length - half_w
+                turn = float(token(tokens, "drop.turn", 200))
                 body.append(
-                    f'<path d="M {px:g} {py:g} '
-                    f'Q {px - half_w:g} {py + length * 0.42:g} {px - half_w:g} {belly:g} '
+                    f'<g transform="rotate({turn:g} {px:g} {py:g})">'
+                    f'<path d="M {px:g} {top:g} '
+                    f'C {px - half_w * 0.6:g} {top + length * 0.30:g} {px - half_w:g} {top + (belly - top) * 0.55:g} '
+                    f'{px - half_w:g} {belly:g} '
                     f'A {half_w:g} {half_w:g} 0 0 0 {px + half_w:g} {belly:g} '
-                    f'Q {px + half_w:g} {py + length * 0.42:g} {px:g} {py:g} Z" fill="{maroon}"/>'
+                    f'C {px + half_w:g} {top + (belly - top) * 0.55:g} {px + half_w * 0.6:g} {top + length * 0.30:g} '
+                    f'{px:g} {top:g} Z" fill="{maroon}"/></g>'
                 )
                 notes.append(item[2] or "")
             elif kind == "marker":

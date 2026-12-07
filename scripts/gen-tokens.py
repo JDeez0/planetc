@@ -259,6 +259,7 @@ def swift(tokens):
         f"        static let aspect: CGFloat = {dimension(by_path['drop.aspect'][2])}",
         f"        static let inset: CGFloat = {dimension(by_path['drop.inset'][2])}",
         f"        static let angle: CGFloat = {dimension(by_path['drop.angle'][2])}",
+        f"        static let turn: CGFloat = {dimension(by_path['drop.turn'][2])}",
         "    }",
         "",
         "    enum Grid {",

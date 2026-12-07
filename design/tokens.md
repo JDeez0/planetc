@@ -115,6 +115,8 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `drop.inset` | number | `0.88` | P | S5 | how far out the drop's centre sits, as a share of the planet's radius — **just inside** the rim rather than hanging off it (D-218) |
 | `drop.angle` | number | `45` | P | S5 | where on the planet the drop sits, in degrees up from the right: the top right (D-218) |
 | `drop.aspect` | number | `0.62` | P | S5 | the drop's width as a share of its length — a belly with a point, not a circle |
+| `drop.turn` | number | `200` | P | S5 | how far the teardrop is turned, clockwise from pointing up — so its point aims down and a little left (D-219) |
+| `color.dropSun` | color | `#2F3A66` | P | S5 | the same drop on the sun: dark blue, so it belongs to the sun the way the maroon belongs to the planet (D-219) |
 | `color.drop` | color | `#6E2F3D` | P | S5 | the raindrop's maroon: the one deep, unlit colour on the screen, so it reads as something *on* the planet rather than part of it (D-217) |
 | `color.sheetTyped` | color | `#000000` | P | S5 | a value the user has typed into the sheet — the Title and Description as words rather than as prompts. Black, because a typed value is ink on paper and the sheet's own labels are grey (D-203) |
 | `color.swatch.1` | color | `#8FA5BA` | P | S1 | the colour picker's swatch 1 of eleven — muted a quarter, the surface's own colour, painted with the sheet's own gradient clipped to the disc rather than with this hex, since no one value of a gradient is exact on it (D-189, D-197) |

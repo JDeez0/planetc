@@ -8,6 +8,7 @@ enum Tokens {
         static let accentMuted = SwiftUI.Color(hex: 0x92A6C2)
         static let base = SwiftUI.Color(hex: 0x0B0B10)
         static let drop = SwiftUI.Color(hex: 0x6E2F3D)
+        static let dropSun = SwiftUI.Color(hex: 0x2F3A66)
         static let planet1 = SwiftUI.Color(hex: 0x5B8DEF)
         static let planet2 = SwiftUI.Color(hex: 0x38BDB2)
         static let planet3 = SwiftUI.Color(hex: 0xA8CE5A)
@@ -165,6 +166,7 @@ enum Tokens {
         static let aspect: CGFloat = 0.62
         static let inset: CGFloat = 0.88
         static let angle: CGFloat = 45
+        static let turn: CGFloat = 200
     }
 
     enum Grid {
