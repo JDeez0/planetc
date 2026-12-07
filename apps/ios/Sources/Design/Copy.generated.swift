@@ -31,7 +31,7 @@ enum Copy {
     static let c008 = "What's your color?"
 
     /// C-009 · S3 taking a dub
-    static let c009 = "To take any dub, swipe up twice"
+    static let c009 = "Take a dub. Swipe up twice"
 
     /// C-010 · —
     static let c010 = "You deserve it. j using this app counts"

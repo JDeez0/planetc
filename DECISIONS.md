@@ -172,6 +172,7 @@ may be built on them.
 150. 2026-12-06 — S5 is the founder's to design; D-149 is reverted
 151. 2026-12-06 — `_word_` underlines; the sheet's curved edge moves to its base
 152. 2026-12-06 — S3 says `any`, S4 says `a dub`, and S5 carries no words
+153. 2026-12-06 — S3 reads `Take a dub. Swipe up twice`
 
 ## Current truth (read first)
 
@@ -3781,3 +3782,23 @@ longer placed, which is how the register records a word that has left the screen
 The paper sheet draws S5 with no fields and no exercise of the markup.
 
 **Status:** decided by founder (6 Dec); assistant carried the three edits.
+
+## 2026-12-06 — S3 reads `Take a dub. Swipe up twice`
+
+**Decision.** S3's copy is **`Take a dub. Swipe up twice`** — two sentences, no opening `To`, capital
+`T`. It supersedes `To take any dub, swipe up twice`, which was itself written the same day.
+
+**Why.** The founder, 6 Dec: *"on s3, the words should say 'Take a dub. Swipe up twice'"*. Named in
+full, so it replaces the whole line rather than one word of it.
+
+**Alternatives.** Keep `To take any dub, swipe up twice` and change `To take` → `Take` only (rejected:
+the founder wrote the sentence they want, not a transformation of the old one, and `any` is absent
+from it).
+
+**Consequences.** S3 and S3b share the line, so both change. The period after `dub` is the founder's
+and stays; the line is now two sentences at 22 pt, which is 34 characters shorter than the longest
+version of it and comfortably one line at 354 pt. No other element moves. This is the fourth wording
+of this line in one day, which is worth noting only because the register carries each one's replacement
+in its note rather than losing them.
+
+**Status:** decided by founder (6 Dec).
