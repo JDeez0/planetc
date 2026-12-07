@@ -478,7 +478,10 @@ struct OnboardingScreen: View {
     private var colourPicker: some View {
         // The rows are centred on y = 18.25 already, so "closer to it by the same amount" is a
         // tighter row gap: 8 rather than the 16 between swatches (founder, 6 Dec; D-190).
-        VStack(spacing: Tokens.Chrome.swatchRowGap) {
+        // `alignment: .leading` is load-bearing: without it a `VStack` centres each row, so the
+        // shorter bottom row floats 12 pt right of the stagger the manifest describes. The sheet
+        // could not show that, and the first render did not either — the verifier did (D-193).
+        VStack(alignment: .leading, spacing: Tokens.Chrome.swatchRowGap) {
             // Both rows are pinned to the swatch's height. Without this the label's taller line box
             // stretches the first row and `Color.clear` — which is flexible in *both* axes — lets the
             // second stretch to fill the section, so the rows drift apart and the top one rides up

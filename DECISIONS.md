@@ -212,6 +212,7 @@ may be built on them.
 190. 2026-12-06 — Both rows step 4 toward y = 18.25, which they already centred on
 191. 2026-12-06 — The render found two defects the sheet could not
 192. 2026-12-06 — `samples/` is the default environment of this stage
+193. 2026-12-06 — The render verifies itself: a third defect, and the instrument that finds it
 
 ## Current truth (read first)
 
@@ -4896,3 +4897,40 @@ of the stage. The probes stay, unlinked from the process but linked from the pag
 question that is still being relied on.
 
 **Status:** decided by founder (6 Dec); assistant wrote it down as standing instruction.
+
+## 2026-12-06 — The render verifies itself: a third defect, and the instrument that finds it
+
+**Decision.** `scripts/verify.py` measures a render against `design/` and prints a table of expected, found
+and delta — every hairline, the sheet's base, the Date/Time divider, the picker's two rows, its pitch and its
+diameter. Exit code 0 when everything is within 2.5 pt. `scripts/render.sh` now runs it on the pulled set, so
+a render reports on itself before anyone looks at it.
+
+**Why.** D-191's two defects were found by measuring one PNG by hand with Pillow. That is not a process, it
+is patience — and it found a **third** defect on the second attempt: the picker's `VStack` had no
+`alignment`, so it centred its rows, and the shorter bottom row sat **12 pt right** of the stagger the
+manifest describes. Fixed by `VStack(alignment: .leading, ...)`.
+
+**What the first two renders actually said.** With the instrument in place, S5 measured as follows — the
+first column is the manifest, the second the pixels:
+
+| | expect | found |
+|---|---|---|
+| box top / seams / floor | 780, 680, 600, 520, 440, 360, 280 | all within **0.3 pt** |
+| the sheet's base | 176 | 175.7 |
+| `Date?`/`Time?` divider | 200 | 199.8 |
+| the picker's top row | y 748, x from 198 pitch 44 | 748.2, 198.8, 44.1 |
+| swatch diameter | 28 | 27.7 |
+| **the bottom row's first swatch** | **88** | **99.8** ← the defect |
+
+Ten decisions of S5 geometry hold to a third of a point. The three defects found are all outside the
+manifest's reach: a flexible spacer, a text style, and a stack's own alignment. **That is the argument for
+the instrument**: the manifest can only be as right as its transcription into SwiftUI, and only pixels can
+tell you whether the transcription happened.
+
+**Consequences.** The verify tolerance is 2.5 pt because hairline centres land on half-pixels and the canvas
+is rasterised at 3×. `render.sh` also no longer calls a successful build a failure (Codemagic reports
+`status: finished` with a null `buildStatus`, and the artifacts arrive typed `bundle`, not `file`) — both
+fixed, so the pull is now automatic again. The verifier covers S5 only; the other beats carry no geometry
+worth checking yet, which is itself worth noticing.
+
+**Status:** built by assistant as tooling (D-150 is about composition, and this changes none).

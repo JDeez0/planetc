@@ -90,6 +90,15 @@ while read -r url; do
   echo "   $DEST/$name"
 done <<<"$urls"
 
+# Measure the render against the manifest before anyone looks at it. D-191 and D-193 were both
+# found this way — by pixels, not by eye — and both were invisible in the sheet.
+echo
+if python3 "$ROOT/scripts/verify.py" "$DEST"; then
+  echo "→ the render agrees with design/"
+else
+  echo "→ the render disagrees with design/ — see the table above, and trust the render" >&2
+fi
+
 echo "→ rendered set is in $DEST"
 echo "  Next: a numbered values sheet beside each render (design-notes/values.md), then the"
 echo "  founder replies in the form '3 bigger · 6 lower · 4 duller' (AGENTS.md §2b)."
