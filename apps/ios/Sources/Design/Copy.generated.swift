@@ -90,10 +90,10 @@ enum Copy {
     /// C-041 · The camera's way out. A verb, lowercase like `continue`, and the throw it cancels is the whole throw (D-66) — so the word says what happens rather than where you go
     static let c041 = "cancel"
 
-    /// C-042 · The keypad's one instruction line. A question, as the plan sheet's own fields are (`Gate?`, `Date?`, `Time?`), and the app's own noun (D-198)
+    /// C-042 · **Parked** with the keypad (process correction, 2026-12-07): the founder has put the score-typing screen in doubt, so this line has no screen to sit on. Worded, not placed
     static let c042 = "Score?"
 
-    /// C-043 · Confirm's verb. The register already says *take the dub* (C-017) and *take mf dubs* (C-004), so it is the app's word rather than a new one
+    /// C-043 · **Parked** with the keypad. Confirm's verb for a score entered after the throw; no such confirm exists while the score's origin is open
     static let c043 = "take"
 
     /// C-055 · The denied line. Two short sentences: the first states the fault, the second removes the fear the founder's Must-say named — the rest of the app is unaffected

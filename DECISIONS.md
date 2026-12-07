@@ -12,6 +12,29 @@ commit dates show. The dates are corrected in place and no decision's content ch
 to **28 Nov** are untouched: that is the day pass 3 was rendered and the graphics survey was
 requested, not the day anything here was decided.
 
+**Process correction, 2026-12-07.** The assistant has been designing from inference rather than from the
+founder's own account — building on a **score keypad** in which the user types a dub's value from 1 to 999
+after the camera. The founder's correction, in his words: *"the dub score will not be chosen after completion
+but will be determined somehow in dub creation."* So that screen is **out of the picture** and the scoring
+model is **open, not decided**. Consequences, applied the same day:
+
+- `QUESTIONS.md` **Q-08** (the `0` key), **Q-14** (after the shutter) and **Q-16** (backspace at one digit) are
+  reopened: each was answered by D-198 about a keypad the founder has not designed.
+- `USER-FACING.md`'s **KG-01…KG-12** block is **parked**. Elements and states are recorded; none is designed.
+- `COPY.md`'s **C-042** `Score?` and **C-043** `take` are **parked** with it. **C-041**, **C-055** and **C-070**
+  stand: they belong to the camera, which the founder has not withdrawn.
+- **Q-15** (camera denied → one line and one button, D-198) stands: it needs no keypad.
+- `EDGE-CASES.md`'s **EC-THROW-005** (empty submit impossible) is parked with the keypad it describes.
+- **D-62** and **D-63** — the `0` key and the 1–999 range — are **not** reversed here. They describe a keypad
+  whose existence the founder has put in doubt; they are read as **parked**, and re-read when he designs the
+  score's origin.
+- No gate screen is drawn, compiled or wired until the founder has designed it (his instruction: *"i dont
+  really want you to design or compile the gate screens yet because i havent designed it myself yet"*).
+
+The method point, recorded because it is the real failure: **the assistant points out gaps and makes
+suggestions; the founder designs.** Where a screen has not been designed, an extrapolated screen is not a
+draft — it is a wrong answer wearing the canon's clothes.
+
 **Undo record, 2026-11-23.** D-2, D-3, D-4 and D-5 were written by the assistant
 as settled. They are reverted to open questions at the founder's instruction. The
 files they touch (`design/tokens.json`, `src/core/types.ts`, `src/core/day.ts`)

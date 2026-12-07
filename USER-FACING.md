@@ -109,7 +109,12 @@ answers them.
 | CG-06 | Permission denied | L5 | a full-screen state: one line (C-055) and one button to Settings. The app's only blocking state | D-198, EC-THROW-006 | S5 |
 | CG-07 | Photo stored | L5 | kept with the dub (D-52); discarded on abandon (D-66) | D-52, D-66 | S5 |
 
-## Keypad gate — session S5
+## Keypad gate — session S5 · PAUSED
+
+The founder has put this surface in doubt: the dub's score will *not* be chosen after the throw but
+"determined somehow in dub creation". The rows below record what the plan assumed; **none is designed**
+and none is built. See `DECISIONS.md`'s process correction, 2026-12-07.
+
 
 | ID | Element | Zoom | States / behaviour | Source | Session |
 |---|---|---|---|---|---|

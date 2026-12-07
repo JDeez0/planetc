@@ -63,7 +63,7 @@ no single screen can see**.
 | EC-THROW-002 | Gate abandoned at the keypad, after the photo | Same. The photo is discarded with the throw | D-57, D-66 |
 | EC-THROW-003 | Throw at a planet already spent today | Allowed, selectable in the arc (dimmed), pays 0, still logged | D-86, D-67 |
 | EC-THROW-004 | Throw at the sun without holding | Pays 1. The arc never appears | D-73 |
-| EC-THROW-005 | Score keypad submitted empty | Impossible. 1–999, and zero is not offered | D-62 |
+| EC-THROW-005 | Score keypad submitted empty | **Parked with the keypad** (process correction, 2026-12-07). The claim — that 1–999 with no zero key makes an empty submit impossible — holds only while the score is typed after the throw, which the founder has put in doubt | D-62, parked |
 | EC-THROW-006 | Camera gate with the device camera denied | A full-screen state: one line (C-055) and one button that opens Settings. The only blocking state in the app — the throw cannot proceed and the screen says so rather than offering a keypad that could never complete | D-198 |
 
 ## Data

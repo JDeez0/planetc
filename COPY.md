@@ -58,8 +58,8 @@ verbs, one meaning per wording. The founder's veto is unconditional.
 | ID | String | Notes |
 |---|---|---|
 | C-041 | `cancel` | The camera's way out. A verb, lowercase like `continue`, and the throw it cancels is the whole throw (D-66) — so the word says what happens rather than where you go |
-| C-042 | `Score?` | The keypad's one instruction line. A question, as the plan sheet's own fields are (`Gate?`, `Date?`, `Time?`), and the app's own noun (D-198) |
-| C-043 | `take` | Confirm's verb. The register already says *take the dub* (C-017) and *take mf dubs* (C-004), so it is the app's word rather than a new one |
+| C-042 | `Score?` | **Parked** with the keypad (process correction, 2026-12-07): the founder has put the score-typing screen in doubt, so this line has no screen to sit on. Worded, not placed |
+| C-043 | `take` | **Parked** with the keypad. Confirm's verb for a score entered after the throw; no such confirm exists while the score's origin is open |
 | C-055 | `The camera is off. Nothing else is.` | The denied line. Two short sentences: the first states the fault, the second removes the fear the founder's Must-say named — the rest of the app is unaffected |
 | C-070 | `open settings` | The denied button. A verb, because buttons are verbs here, and it names the only place the fault can be fixed |
 
