@@ -258,6 +258,7 @@ may be built on them.
 213. 2026-12-07 — One orange: the plan, its sheet, its arc and its planet are one colour
 214. 2026-12-07 — The light has a direction: two shafts, one aimed at the dub and one at the planet
 215. 2026-12-07 — The shafts settle: aimed at the dub, and a falloff instead of a ramp
+216. 2026-12-07 — The inner wash eases into black, and its seam stays sharp
 
 ## Current truth (read first)
 
@@ -5661,3 +5662,27 @@ was wrong was how much light and how far it ran — the brief's own words are *"
 *"a much more even curve towards blackness"*, and both are properties of the alpha curve, not of the geometry.
 
 **Status:** decided by the founder, implemented by assistant. Verified on the served sheet. Unrendered.
+
+## 2026-12-07 — The inner wash eases into black, and its seam stays sharp
+
+**Decision.** Two properties of the inward wash, and nothing else.
+
+1. **Smoother**: six stops on a gentle curve — `a`, `0.78a`, `0.56a`, `0.34a`, `0.14a`, 0 at 0, 0.16, 0.34,
+   0.54, 0.78, 1. Where the four-stop version still had a ledge in the middle, this one keeps more of the
+   light closer to the arc and loses it evenly, so the fade reads as orange dimming into black rather than as
+   a ramp meeting a wall.
+2. **The left wall stays sharp**: the blur that softens the shaft's silhouette is not allowed to smear the
+   seam. The wash is clipped **after** its blur, by the half-plane to the right of the seam's own x, so the
+   one edge the eye is meant to read as a boundary is a boundary.
+
+**Why the order matters.** A mask before a blur is blurred; a mask after it is not. The seam is therefore
+applied as the last step in both implementations — `clipShape(RightOf(x:))` after `.blur` in the Swift, and a
+`clip-path` on the filtered path in the sheet — which is the only ordering that keeps an edge crisp through a
+soft edge beside it.
+
+**Consequence.** `paper.py` uses the same six stops (written as one list so the two cannot drift) and the same
+hard seam clip. Nothing else on the screen moved: the band's width, its colour, the outward rim, the dub's
+168 pt width and 12° turn are as D-213…D-215 left them.
+
+**Status:** decided by the founder, implemented by assistant. Verified on the served sheet at 2×: a crisp
+vertical seam, an even falloff into black. Unrendered.

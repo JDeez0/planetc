@@ -733,6 +733,8 @@ def main(argv):
                         sun_y + ox * math.sin(tilt) + oy * math.cos(tilt),
                     )
 
+                    seam_x, _seam_y = arc_point(share)     # the one edge that stays sharp (D-216)
+
                     def shaft(target, reach, inset):
                         # `inset` moves the near edge to the band's own edge, so the band stays a band
                         pts = [(px, py + inset) for px, py in
@@ -751,27 +753,34 @@ def main(argv):
                         f'<linearGradient id="shaftin-{uid_arc}" gradientUnits="userSpaceOnUse" '
                         f'x1="{mid_x:g}" y1="{apex + radius + radius * math.sin(-math.pi / 2 + half):g}" '
                         f'x2="{target_in[0]:g}" y2="{target_in[1]:g}">'
-                        f'<stop offset="0" stop-color="{red}" stop-opacity="{a_in:g}"/>'
-                        f'<stop offset="0.26" stop-color="{red}" stop-opacity="{a_in * 0.62:g}"/>'
-                        f'<stop offset="0.56" stop-color="{red}" stop-opacity="{a_in * 0.26:g}"/>'
-                        f'<stop offset="1" stop-color="{red}" stop-opacity="0"/></linearGradient>'
+                        + "".join(
+                            f'<stop offset="{loc:g}" stop-color="{red}" stop-opacity="{a_in * share:g}"/>'
+                            for loc, share in ((0, 1.0), (0.16, 0.78), (0.34, 0.56),
+                                               (0.54, 0.34), (0.78, 0.14), (1, 0.0))
+                        )
+                        + '</linearGradient>'
                         f'<linearGradient id="shaftout-{uid_arc}" gradientUnits="userSpaceOnUse" '
                         f'x1="{target_out[0]:g}" y1="{target_out[1]:g}" '
                         f'x2="{mid_x:g}" y2="{apex + sagitta:g}">'
-                        f'<stop offset="0" stop-color="{red}" stop-opacity="0"/>'
-                        f'<stop offset="0.44" stop-color="{red}" stop-opacity="{a_out * 0.26:g}"/>'
-                        f'<stop offset="0.74" stop-color="{red}" stop-opacity="{a_out * 0.62:g}"/>'
-                        f'<stop offset="1" stop-color="{red}" stop-opacity="{a_out:g}"/></linearGradient>'
+                        + "".join(
+                            f'<stop offset="{1 - loc:g}" stop-color="{red}" stop-opacity="{a_out * share:g}"/>'
+                            for loc, share in ((0, 1.0), (0.16, 0.78), (0.34, 0.56),
+                                               (0.54, 0.34), (0.78, 0.14), (1, 0.0))
+                        )
+                        + '</linearGradient>'
                         # the band's own soft edge: no hard outline on the orange side (D-213)
                         f'<filter id="shaftsoft-{uid_arc}" x="-40%" y="-60%" width="180%" height="220%">'
                         f'<feGaussianBlur stdDeviation="{token(tokens, "arc.glow.outer", 6):g}"/></filter>'
                         f'<filter id="glowcore-{uid_arc}" x="-20%" y="-200%" width="140%" height="500%">'
                         f'<feGaussianBlur stdDeviation="{token(tokens, "arc.glow.outer", 6) / 2:g}"/></filter>'
+                        f'<clipPath id="seamright-{uid_arc}"><rect x="{seam_x:g}" y="-1000" '
+                        f'width="{canvas["width"] * 4:g}" height="{canvas["height"] * 4:g}"/></clipPath>'
                         f'</defs>'
                     )
                     body.append(
                         f'<path d="{shaft(target_in, reach_in, wide_width / 2)}" fill="url(#shaftin-{uid_arc})" '
-                        f'filter="url(#shaftsoft-{uid_arc})" style="mix-blend-mode:screen"/>'
+                        f'filter="url(#shaftsoft-{uid_arc})" style="mix-blend-mode:screen" '
+                        f'clip-path="url(#seamright-{uid_arc})"/>'
                         f'<path d="{shaft(target_out, reach_out, -wide_width / 2)}" fill="url(#shaftout-{uid_arc})" '
                         f'filter="url(#shaftsoft-{uid_arc})" style="mix-blend-mode:screen"/>'
                     )

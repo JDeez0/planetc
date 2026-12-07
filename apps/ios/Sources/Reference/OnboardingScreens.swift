@@ -757,13 +757,24 @@ struct OnboardingScreen: View {
     /// running into it on a straight ramp (founder, 6 Dec; D-215). The same curve is mirrored in
     /// `paper.py`, so the sheet and the render fade alike.
     private func falloff(from start: Color, to end: Color = .clear) -> [Gradient.Stop] {
-        let mid1 = start.opacity(0.62), mid2 = start.opacity(0.26)
-        return [
-            .init(color: start, location: 0),
-            .init(color: mid1, location: 0.26),
-            .init(color: mid2, location: 0.56),
-            .init(color: end, location: 1),
-        ]
+        // Six stops on a gentle curve: every doubling of distance keeps more of the light than a linear
+        // ramp would, so the fade is even all the way into the black instead of falling off a ledge
+        // somewhere in the middle (founder, 6 Dec; D-216).
+        let curve: [(CGFloat, CGFloat)] = [(0, 1.0), (0.16, 0.78), (0.34, 0.56),
+                                           (0.54, 0.34), (0.78, 0.14), (1, 0)]
+        return curve.map { location, share in
+            .init(color: share > 0 ? start.opacity(share) : end, location: location)
+        }
+    }
+
+    /// Where the orange begins, in the arc frame's coordinates — the one edge that stays sharp.
+    private func seamX(radius: CGFloat, span: CGFloat) -> CGFloat {
+        CupArc.point(
+            radius: radius,
+            span: span,
+            at: Tokens.Arc.sunShare,
+            in: CGRect(x: 0, y: 0, width: span, height: 2 * radius)
+        ).x
     }
 
     /// The height of the arc's own frame — the space every point inside `arcCup` is measured in.
@@ -818,6 +829,9 @@ struct OnboardingScreen: View {
                     )
                 )
                 .blur(radius: Tokens.Arc.glowOuter * 2)   // a hard-edged shaft is a polygon, not light
+                // …except at the seam: the blur would smear the wall the blue meets, and that edge is
+                // meant to be sharp (founder, 6 Dec; D-216).
+                .clipShape(RightOf(x: seamX(radius: radius, span: span)))
                 .blendMode(.plusLighter)
                 ArcShaft(
                     radius: radius, span: span,
@@ -974,6 +988,15 @@ struct ArcShaft: Shape {
         far.forEach { path.addLine(to: $0) }
         path.closeSubpath()
         return path
+    }
+}
+
+/// Everything to the right of a vertical line — a **hard wall**, used to keep an edge crisp beneath a blur.
+struct RightOf: Shape {
+    var x: CGFloat
+
+    func path(in rect: CGRect) -> Path {
+        Path(CGRect(x: x, y: -rect.height * 4, width: rect.width * 8, height: rect.height * 9))
     }
 }
 
