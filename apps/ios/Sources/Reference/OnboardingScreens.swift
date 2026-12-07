@@ -60,11 +60,7 @@ struct OnboardingScreen: View {
             StarField(size: canvas).opacity(0.55)
             sunAvatar
             if beat == .dubThrown || beat == .plans {
-                Placed(
-                    element: Layout.count,
-                    baseline: Tokens.TypeScale.statement.firstBaseline,
-                    canvasWidth: canvas.width
-                ) { _ in counter }
+                ScoreCounter(canvasWidth: canvas.width)
             }
 
         case .sheet, .sheetSkipped:
@@ -90,8 +86,9 @@ struct OnboardingScreen: View {
                 isSpent: false
             )
             .position(orbitingPlanetCentre)
-            // Every screen that shows the System shows the score (founder, 6 Dec; D-201).
-            SystemCounter()
+            // Every screen that shows the System shows the score, in the one style the app has for it
+            // (founder, 6 Dec; D-201, D-204).
+            ScoreCounter(canvasWidth: canvas.width)
 
         case .arc:
             // S7: the arc is aimed at a **System**, not at a lone planet on an empty sky — the sun and
@@ -128,40 +125,6 @@ struct OnboardingScreen: View {
                     )
             }
         }
-    }
-
-    /// The point count: a grey `W` badge, then the number in the point gold. The **number** sits on
-    /// a grid baseline (`count` in the manifest); the badge does not share that baseline — its box
-    /// is **centred on the number's optical middle**, so the `W` rides higher than the digits
-    /// (founder, 6 Dec; D-143).
-    private var counter: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 6) {
-            counterBadge
-                .alignmentGuide(.firstTextBaseline) { guide in
-                    // the guide is "this point lands on the baseline": put it half a cap-height
-                    // below the badge's centre, so the centre lands on the digits' middle
-                    guide[VerticalAlignment.center] + Tokens.TypeScale.statement.capHeight / 2
-                }
-            Text("1")
-                .typeStyle(
-                    Tokens.TypeScale.statement,
-                    weight: Tokens.TypeScale.Weight.regular,
-                    color: Tokens.Palette.point
-                )
-        }
-    }
-
-    /// The badge: a grey tile with a `W` cut out of it. Drawn rather than typed, because an emoji
-    /// cannot be given a colour — and the box is what has to line up, not the glyph.
-    private var counterBadge: some View {
-        RoundedRectangle(cornerRadius: Tokens.Chrome.badgeRadius, style: .continuous)
-            .fill(Tokens.Palette.textFaint)
-            .frame(width: Tokens.Chrome.badgeSize, height: Tokens.Chrome.badgeSize)
-            .overlay {
-                Text("W")
-                    .font(.system(size: Tokens.Chrome.badgeSize * 0.58, weight: .bold))
-                    .foregroundStyle(Tokens.Palette.base)
-            }
     }
 
     /// The sun, wherever a screen shows it: one size, one row of the manifest.

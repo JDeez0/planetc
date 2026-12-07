@@ -246,6 +246,7 @@ may be built on them.
 201. 2026-12-07 — No S6b: the arc is S7, on a System, with the score on every System screen
 202. 2026-12-07 — S6's orbit widens; the dub takes the bottom of S7, centred
 203. 2026-12-07 — The panel is filled, the palette mutes again, S5b is typed in, and the planet is red
+204. 2026-12-07 — The score is one element: the `W` badge and the number, everywhere
 
 ## Current truth (read first)
 
@@ -5291,3 +5292,34 @@ same dividers, same picker rows, same type. The change is colour and ink only, w
 `verify.py`'s sixteen geometry measurements moves.
 
 **Status:** decided by the founder, implemented by assistant. Unrendered; the sheet shows it.
+
+## 2026-12-07 — The score is one element: the `W` badge and the number, everywhere
+
+**Decision.** The score is drawn **once**, as a grey `W` tile and the number in the point gold at the
+statement size, the number on the `count` baseline and the tile centred on the number's optical middle
+(D-141, D-143) — the element S3c and S4 have. Every screen that shows a score composes it, the System
+included. **The 64 pt "1,284" with a "2×" under it is retired and is never drawn again.**
+
+**Why it was wrong, in the founder's words.** *"the type of numbers that you put on the top right corner
+are completely wrong… i was trying to tell you to add the same number/score style that exists on page s3c
+and s4."* The invented element stated a lifetime total and a multiplier at a size that exists for the
+specimen, in a style nothing else in the app uses — and the multiplier said `2×` on a screen where no
+streak had been named. It was never a decision: it came in with `SystemScreen`'s first pass and then
+spread to S6 and S7 by my composition.
+
+**Why the count reads `1`.** The onboarding is a demonstration of one dub taken, which is what S3c's
+counter is showing. There is no lifetime total on these screens because there is nothing yet to total.
+
+**What the extraction changes.** `ScoreCounter` is now one view in `Support.swift`, placed by the
+manifest's `count` row; the onboarding's private `counter` and `counterBadge` are gone, and
+`SystemScreen`'s `SystemCounter` is deleted outright rather than kept beside it. Three definitions of
+one element is how the invented one survived: each looked locally reasonable.
+
+**Left alone, deliberately.** `SpecimenScreen` still prints "1,284" and "2×" — it is a **type specimen**,
+showing numerals at each scale step, not a screen and not a score. If those sample numerals should be
+something else, that is one line.
+
+**Consequence.** `paper.py` draws the badge-and-number counter on S6, S7 and S9 instead of the retired
+marker; the sheet and the Swift now agree, and the string "1,284" appears nowhere in the sheet.
+
+**Status:** decided by the founder, implemented by assistant. Unrendered.

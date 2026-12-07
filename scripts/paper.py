@@ -73,19 +73,19 @@ BEATS = [
     ("S5b", "sheetSkipped", [("sheet", "plan.sheet", "C-014", "S5b"), ("marker", None, "blurred — Tier B, the render's")]),
     ("S6", "planetBorn", [
         ("born", None, "the planet arriving around the sun"),
-        ("score", None),
+        ("counter", None),
     ]),
     ("S7", "arc", [
         ("system-sun", None, "the System's own sun, at `sun.y` — 57 pt above the manifest's `sun` element"),
 
         ("arc", None, None),
         ("dub", None),
-        ("score", None),
+        ("counter", None),
         ("marker", None, "C-016 … C-019 sit in the arc's own picker and C-017 above the dub — both the "
                         "render's stacks; the six planets behind the arc are `PlanetField`'s seeded field"),
     ]),
     ("S8", "close", [("marker", None, "S8 closes on a blurred System — the blur is the render's")]),
-    ("S9", "open", [("score", None), ("marker", None, "the tab bar appears — chrome, placed by tokens")]),
+    ("S9", "open", [("counter", None), ("marker", None, "the tab bar appears — chrome, placed by tokens")]),
 ]
 
 PAGE = """<!doctype html>
@@ -424,17 +424,6 @@ def main(argv):
                     f'{html.escape(words.get(copy_id, "?"))} <span>→</span></div>'
                 )
                 notes.append(f"{copy_id} · {element} — capsule {height:g} pt tall, {size:g} pt label")
-            elif kind == "score":
-                # the System's score, as `SystemCounter` draws it: the lifetime number at the counter
-                # size, the multiplier under it in the muted ink, both in from the gutter and down
-                # from the top air — the one element every System screen carries (D-201)
-                size = token(tokens, "type.size.counter.size", 44)
-                gutter_x = token(tokens, "chrome.gutter", 24)
-                top_air = token(tokens, "chrome.topAir", 64)
-                right = canvas["width"] - gutter_x
-                body.append(svg_text("1,284", right, top_air + size, size, 600, ink, "end"))
-                body.append(svg_text("2×", right, top_air + size * 1.62, size * 0.62, 500, muted, "end"))
-                notes.append("the score · SystemCounter, top right")
             elif kind == "counter":
                 # the count: a grey `W` tile, then the number in the point gold. The number sits on
                 # a grid baseline (`count`); the tile is centred on the number's optical middle, not

@@ -152,6 +152,53 @@ struct Placed<Content: View>: View {
     }
 }
 
+/// **The score** — a grey `W` tile and the number in the point gold, the number on the grid baseline
+/// `count` and the tile centred on the number's optical middle, so the `W` rides higher than the digit
+/// (D-141, D-143).
+///
+/// **One element, one definition, every screen** (D-204). It was two: this, on the onboarding beats, and
+/// a 64 pt "1,284" with a "2×" under it on the System — a number and a multiplier neither the description
+/// nor a decision ever named. The invented one is retired, and every screen that shows a score composes
+/// this.
+struct ScoreCounter: View {
+    var value: String = "1"
+    var canvasWidth: CGFloat = Layout.width
+
+    var body: some View {
+        Placed(
+            element: Layout.count,
+            baseline: Tokens.TypeScale.statement.firstBaseline,
+            canvasWidth: canvasWidth
+        ) { _ in
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                badge
+                    .alignmentGuide(.firstTextBaseline) { guide in
+                        // the guide is "this point lands on the baseline": put it half a cap-height below
+                        // the badge's centre, so the centre lands on the digits' middle
+                        guide[VerticalAlignment.center] + Tokens.TypeScale.statement.capHeight / 2
+                    }
+                Text(value)
+                    .typeStyle(
+                        Tokens.TypeScale.statement,
+                        weight: Tokens.TypeScale.Weight.regular,
+                        color: Tokens.Palette.point
+                    )
+            }
+        }
+    }
+
+    private var badge: some View {
+        RoundedRectangle(cornerRadius: Tokens.Chrome.badgeRadius, style: .continuous)
+            .fill(Tokens.Palette.textFaint)
+            .frame(width: Tokens.Chrome.badgeSize, height: Tokens.Chrome.badgeSize)
+            .overlay {
+                Text("W")
+                    .font(.system(size: Tokens.Chrome.badgeSize * 0.58, weight: .bold))
+                    .foregroundStyle(Tokens.Palette.base)
+            }
+    }
+}
+
 /// One run of copy at a named element — `OnGrid(text: "planetc.", step: ..., at: .wordmark)`.
 struct OnGrid: View {
     let text: String
