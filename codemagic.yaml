@@ -86,3 +86,44 @@ workflows:
       - $CM_BUILD_DIR/artifacts/**/*.png
       - $CM_BUILD_DIR/artifacts/**/*.xcresult
       - $CM_BUILD_DIR/artifacts/*.log
+
+  # The cheap gate (D-148). `check.sh` can only *parse* Swift on Linux, so a token a view names and
+  # the generator never made — or a protocol conformance the current compiler refuses — sails
+  # through locally and dies here. This job stops before the render and answers one question in
+  # about three minutes: does it compile?
+  #
+  #   WORKFLOW=ios-compile scripts/render.sh      # compiles, no PNGs, no simulator run
+  #   WORKFLOW=ios-render  scripts/render.sh      # compiles, renders, pulls the PNGs back
+  ios-compile:
+    name: Planetc — compile only
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      xcode: 26.6
+      vars:
+        RENDER_SCHEME: Planetc
+        RENDER_DEVICE: iPhone 17
+    scripts:
+      - name: Toolchain
+        script: |
+          set -euxo pipefail
+          xcodebuild -version
+          command -v xcodegen >/dev/null 2>&1 || brew install xcodegen
+      - name: Tokens and layout agree with the documents
+        script: |
+          set -euxo pipefail
+          cd "$CM_BUILD_DIR"
+          python3 scripts/gen-tokens.py --check
+          python3 scripts/gen-layout.py --check
+          python3 scripts/gen-copy.py --check
+      - name: Compile
+        script: |
+          set -euxo pipefail
+          cd "$CM_BUILD_DIR/apps/ios"
+          xcodegen generate --spec project.yml
+          xcodebuild build-for-testing \
+            -project Planetc.xcodeproj \
+            -scheme "$RENDER_SCHEME" \
+            -destination "platform=iOS Simulator,name=$RENDER_DEVICE" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO

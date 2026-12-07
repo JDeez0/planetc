@@ -165,6 +165,9 @@ may be built on them.
 143. 2026-12-06 — The point badge is grey, drawn, and centred on the digit
 144. 2026-12-06 — S4's sentence is centred, seven cells up
 145. 2026-12-06 — Tokens are enumerated from the JSON, never hand-listed
+146. 2026-12-06 — The toolchain is pinned, and a `Shape` is not main-actor
+147. 2026-12-06 — An element's origin is the screen's origin, not its parent's
+148. 2026-12-06 — A compile-only workflow answers the question `check.sh` cannot
 
 ## Current truth (read first)
 
@@ -3596,3 +3599,73 @@ which is what the call sites now say.
 
 **Status:** decided by the assistant (6 Dec) — a defect, not a preference; the founder's instruction
 exposed it.
+
+## 2026-12-06 — The toolchain is pinned, and a `Shape` is not main-actor
+
+**Decision.** `codemagic.yaml` pins **`xcode: 26.6`** instead of `latest`, and both `Shape`
+conformances (`Lozenge`, `HorizonShape`) mark `path(in:)` **`nonisolated`**.
+
+**Why.** The first render since 28 Nov failed on code that had compiled then: `latest` had moved from
+Xcode 26.6 to 27.2, and Swift 6 — under `-default-isolation=MainActor` (D-116) — now **errors** on a
+conformance to a non-isolated protocol (`Shape`) that crosses isolation. The compiler's own note says
+to mark the method `nonisolated`, which is also *correct*: a path is pure geometry and belongs to no
+actor. A pipeline that changes compiler between runs silently invalidates every render ever judged
+against it, so the version is now a deliberate line in the file.
+
+**Alternatives.** Stay on `latest` and chase breaking changes as they arrive (rejected: every render
+judged under one compiler is a comparison against the others). Pin without the `nonisolated` fix
+(rejected: the code would be wrong under 27 and we would meet this again on the next bump).
+
+**Consequences.** Bumping Xcode is now a deliberate act, with a render to prove it. Both fixes are in
+the same commit as the successful green build, so the reason that build passed is on the record.
+
+**Status:** decided by the assistant (6 Dec) — a broken pipeline, not a preference.
+
+---
+
+## 2026-12-06 — An element's origin is the screen's origin, not its parent's
+
+**Decision.** `Placed` wraps its content in a **canvas-sized frame anchored `.topLeading`** before
+offsetting, so an element's position is measured from the screen's top-left **wherever it is used**.
+
+**Why.** `.offset` moves a view from wherever its parent put it, and a `ZStack` defaults to centred.
+Every copy run looked right because it lives in a top-leading `ZStack`; the point count lives in the
+scene's ZStack, which is centred, so `count` — a row saying "82 pt down" — rendered roughly **400 pt
+too low**, and it took a render to see it. The paper sheet draws positions absolutely and never
+exercises SwiftUI's layout, which is exactly why it could not have caught this.
+
+**Alternatives.** Change the outer ZStack to `.topLeading` (rejected as the only fix: it repairs this
+call site and leaves the next one to be found by a render). Use `.position` everywhere (rejected:
+`.position` takes a centre, and a text run is placed by its baseline).
+
+**Consequences.** `Placed` costs one full-canvas frame per run — an invisible cost at this scale, and
+it makes the component's contract explicit: the parent's alignment no longer matters. `count` now
+renders in the top-right corner as the manifest says.
+
+**Status:** decided by the assistant (6 Dec) — a defect found by the render.
+
+---
+
+## 2026-12-06 — A compile-only workflow answers the question `check.sh` cannot
+
+**Decision.** `codemagic.yaml` gains a second workflow, **`ios-compile`**, which generates the project
+and runs `xcodebuild build-for-testing`: no simulator run, no PNGs, no render step. Two commands, two
+purposes — `WORKFLOW=ios-compile scripts/render.sh` asks *does it compile?* in about three minutes;
+`WORKFLOW=ios-render scripts/render.sh` renders and pulls the artefacts back.
+
+**Why.** Today proved the local gate is blind in one specific way: `check.sh` can only *parse* Swift on
+Linux, and parsing does not resolve names. Four tokens were referenced and never generated, and a scale
+step was used in three places and defined in none — the app could not compile, and every local check
+was green. A type check needs a Mac, so the answer is to make the Mac check cheap: a compile is a
+fraction of a render's cost and catches every error class that has actually bitten.
+
+**Alternatives.** One workflow (rejected: it makes every typo a full render's worth of minutes). Run
+the render every time (rejected: same reason). Do nothing and rely on care (rejected: care is what
+failed — the checks were green).
+
+**Consequences.** The render job and the compile job share the pinned toolchain, so they agree. Neither
+is a substitute for the other: the compile job cannot see a misplaced element, and the render cannot be
+run cheaply. `check.sh` keeps its token-name check as the zero-cost early warning; the compile job is
+the truth. This entry is written after the gate was validated by running it.
+
+**Status:** decided by the assistant (6 Dec).
