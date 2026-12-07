@@ -203,6 +203,8 @@ may be built on them.
 181. 2026-12-06 — The bottom row is staggered half a pitch
 182. 2026-12-06 — `Date` and `time`, on x = 3 and x = 7, divided
 183. 2026-12-06 — An eleventh swatch, and the box's floor on y = 7
+184. 2026-12-06 — The surface drops 20 while the form holds still
+185. 2026-12-06 — Small swatches, unmoved; and S4 stops hedging
 
 ## Current truth (read first)
 
@@ -4660,3 +4662,51 @@ and the two at the edges take the positions a staggered grid gives them. `chrome
 base to 658 so the drawn surface and its manifest entry cannot disagree.
 
 **Status:** decided by founder (6 Dec); assistant resolved the 4/6 split from the grid rule.
+
+## 2026-12-06 — The surface drops 20 while the form holds still
+
+**Decision.** The sheet's base goes from 216 down to **196**, and **the content does not move**: the block's
+bottom goes from 64 to **84**, so 196 + 84 = 280 — the box's floor is where it was, on y = 7.
+
+**Why.** The founder, 6 Dec: *"keep the content (box, dividers, text etc) in the same place but move the
+sheet down another 20pts."*
+
+**What that means structurally.** Until now the content hung off the sheet's edge, so moving the surface
+moved the form with it — one number could not be changed without the other. Now the two are separated: the
+base is a layout value, the block's bottom is a token, and the form's position is their sum. Holding the sum
+while moving one term is what makes "move the sheet but not the content" expressible at all. The consequence
+is that the form now stands **84 pt** off the curved base instead of 64, so the gap under the box has grown
+by the 20 the surface dropped — visible as more blue beneath the panel, which is the point of the request.
+
+**Consequences.** `chrome.sheet.height` follows the base to 678. 196 is a legal y (4 × 49), so this one went
+in whole — unlike the previous 10, which had to be split.
+
+**Status:** decided by founder (6 Dec).
+
+## 2026-12-06 — Small swatches, unmoved; and S4 stops hedging
+
+**Decision.** Two unrelated things in one pass:
+
+1. **The swatches shrink to 28 pt and stay exactly where they were** — every centre unmoved, top row
+   154…330, bottom row 88…308. Because the **pitch stays 44**, the gaps widen to **16** to absorb the 4 pt
+   the circles gave up.
+2. **S4's copy becomes `To *plan* Ws and earn way more\npoints, swipe _down_ twice.`** — the parentheses
+   went, `any` came and went, and `W` became `Ws`. `plan` is still italic and `down` still underlined.
+
+**Why.** The founder, 6 Dec: *"decrease the size of each color swatch while keeping them in the same
+positions"* and *"remove the word any from s4 and say 'Ws' instead of 'W'"*.
+
+**The trade the fixed positions force.** Even spacing on every side was D-180's rule: the margin above and
+below equals the gap. With the centres pinned at a 44 pt pitch inside a 100 pt section, that identity
+**only holds at d = 32** — the value we just left. At 28 the block is 72 pt in a 100 pt section, so the
+margins come out at **14** against a gap of **16**. Two points. Recovering exactness would cost a visible
+2 pt shift: a 104 pt section would restore margin = gap = 16 but sit the block 2 pt lower, and a 96 pt one
+gives margin 12 against gap 16. Positions were the explicit instruction, so positions won and the two
+points stay.
+
+**Consequences.** `chrome.swatch.labelWidth` goes 70 → **68**, which is not cosmetic: the first centre is
+`rail + labelWidth + gap + d/2`, so with the gap at 16 the column had to give up 2 for the centre to stay at
+154. The bottom row's derived lead (`labelWidth − 3 × halfPitch` = 2) lands its first centre on 88 for the
+same reason. One gap token still serves the horizontal gaps and the row gap.
+
+**Status:** decided by founder (6 Dec); assistant recorded the 2 pt trade rather than silently absorbing it.

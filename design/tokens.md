@@ -92,12 +92,12 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `chrome.field.pickerHeight` | dimension | `100pt` | P | S1 | the colour picker's section, 20 taller than the rest so its label can sit above two rows (D-179) |
 | `chrome.field.titleHeight` | dimension | `80pt` | P | S1 | the Title section, the same height as the others; only its type is larger |
 | `chrome.field.gap` | dimension | `48pt` | P | S1 | the gap between two things side by side |
-| `chrome.sheet.blockBottom` | dimension | `64pt` | P | S1 | the sheet's form block stands this far off its curved base |
+| `chrome.sheet.blockBottom` | dimension | `84pt` | P | S1 | the sheet's form block stands this far off its curved base |
 | `chrome.field.columnLeft` | dimension | `120pt` | P | S1 | the centre of a pair's left word, on x = 3 (D-182) |
 | `chrome.field.columnRight` | dimension | `280pt` | P | S1 | the centre of a pair's right word, on x = 7 (D-182) |
-| `chrome.swatch.size` | dimension | `32pt` | P | S1 | one swatch's circle in the picker |
-| `chrome.swatch.gap` | dimension | `12pt` | P | S1 | the one gap: between swatches, between rows, and above and below the block — so the spacing is even on every side (D-180) |
-| `chrome.swatch.labelWidth` | dimension | `70pt` | P | S1 | `Color:`'s column: 70 + one gap of 12 + 5×32 + 4×12 = the 290 pt rail exactly — the gap after the label is the stack's own, not extra (D-180) |
+| `chrome.swatch.size` | dimension | `28pt` | P | S1 | one swatch's circle in the picker — the pitch stays 44, so shrinking it widens the gaps rather than moving the swatches (D-185) |
+| `chrome.swatch.gap` | dimension | `16pt` | P | S1 | the one gap: between swatches, between rows, and above and below the block — so the spacing is even on every side (D-180) |
+| `chrome.swatch.labelWidth` | dimension | `68pt` | P | S1 | `Color:`'s column: 68 plus one gap of 16 is the 84 that holds the first swatch's centre at 154 (D-185) |
 | `chrome.field.inset` | dimension | `16pt` | P | S1 | the form's inner rail, inside the box's edge — the dividers run the full box, the content stops here (D-178) |
 | `chrome.field.boxRadius` | dimension | `20pt` | P | S1 | the corner radius of the hairline box the whole form sits in (D-177) |
 | `chrome.separator.width` | dimension | `0.5pt` | P | S1 | the hairline between form groups — a separator, not a rule |
@@ -113,7 +113,7 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `color.swatch.10` | color | `#C85BA8` | P | S1 | the colour picker's swatch 10 of eleven — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
 | `color.sheetInk` | color | `#5E6B77` | P | S1 | the plan sheet's one ink: every label **and** every divider use it (founder, 6 Dec; D-168) |
 | `chrome.sheet.glow` | dimension | `18pt` | P | S1 | the blur radius of the glow that rims the sheet's curve (D-155) |
-| `chrome.sheet.height` | dimension | `658pt` | P | S1 | the plan sheet's height, measured from the screen's top edge; its bottom edge is the curve (D-151) |
+| `chrome.sheet.height` | dimension | `678pt` | P | S1 | the plan sheet's height, measured from the screen's top edge; its bottom edge is the curve (D-151) |
 | `chrome.sheet.padding` | dimension | — | O | S2 | |
 
 ## Motion

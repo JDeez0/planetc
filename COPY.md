@@ -22,7 +22,7 @@ Verbatim. Flags are the founder's own text, not errors to fix.
 | C-008 | `What's your color?` | S2 star | American spelling. Baseline 520 pt down, swatches below it at 560 pt down (S1 and S2 dropped a unit on 6 Dec, D-130) |
 | C-009 | `Take a dub. Swipe up twice.` | S3 taking a dub | Founder, 6 Dec, fourth wording: two sentences, no `To`, capital `T`, and a full stop at the end |
 | C-010 | `You deserve it. j using this app counts` | — | **Stray `j`** — verbatim, uncorrected. **No longer placed:** the founder removed it from S3b on 6 Dec (D-138), so no screen shows it. Kept in the register rather than deleted, because the wording is theirs |
-| C-011 | `To *plan* a W (and earn way more\npoints), swipe _down_ twice.` | S4 plans | **Centred**, baseline at 7 cells. Founder, 6 Dec: `plan` italic, the earning clause in parentheses, the break held before `points`. `_down_` stays underlined |
+| C-011 | `To *plan* Ws and earn way more\npoints, swipe _down_ twice.` | S4 plans | **Centred**, baseline at 7 cells. Founder, 6 Dec: `plan` italic and `down` underlined, the break held before `points`. The parentheses went, `any` came and went, and `W` became `Ws` — the sentence now stands on its own |
 | C-012 | `new plan` | — | Button label, lowercase. **No longer placed:** the founder removed the pill from S4 on 6 Dec (D-139). Kept in the register because the wording is theirs |
 | C-013 | `want deadlines, consistency, or improvement? Plans have *fields*.` | S5 plan sheet | Asterisks are emphasis, not literal. Text sits on black above the blue sheet |
 | C-014 | `skip em for now. swipe up to confirm` | S5 plan sheet | Lowercase, informal. Replaces C-013 after a beat |
