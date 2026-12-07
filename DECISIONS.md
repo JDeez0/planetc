@@ -206,6 +206,8 @@ may be built on them.
 184. 2026-12-06 — The surface drops 20 while the form holds still
 185. 2026-12-06 — Small swatches, unmoved; and S4 stops hedging
 186. 2026-12-06 — The surface drops another 20, the form still holds
+187. 2026-12-06 — Every field on the sheet asks
+188. 2026-12-06 — The picker starts at the sheet's own blue, and it is selected
 
 ## Current truth (read first)
 
@@ -4728,3 +4730,56 @@ one while pinning the other is a one-line change in each of two places rather th
 **Consequences.** `chrome.sheet.height` follows to 698. 176 is a legal y (4 × 44), so this went in whole.
 
 **Status:** decided by founder (6 Dec).
+
+## 2026-12-06 — Every field on the sheet asks
+
+**Decision.** Each label on S5 ends in a question mark **except `Color:`**: `Gate?`, `Repeat?`, `Date?`,
+`Time?`, `Description?`, `Title?`.
+
+**Why.** The founder, 6 Dec: *"keep text centered where it needs to be etc but add a question mark to the end
+of each word on s5 except color."*
+
+**What it changes.** Nothing about position: every one of these is centred — the single fields in their
+sections, `Date?` and `Time?` on x = 3 and x = 7 — so the added glyph grows the word symmetrically about
+its own centre. The one visible side effect is `Date?` and `Time?` sitting a hair closer to the vertical
+divider between them, because each word is now a glyph wider on the side facing it. Both centres are still
+exactly 120 and 280, so the divider still bisects the gap.
+
+**Why `Color:` is exempt.** It is the only label naming a control rather than asking for an answer; the
+questions are the fields, and the picker's word is what tells you which field this is.
+
+**Consequences.** Six entries in `COPY.md` changed, so the sheet cannot drift from the document (D-128).
+
+**Status:** decided by founder (6 Dec).
+
+## 2026-12-06 — The picker starts at the sheet's own blue, and it is selected
+
+**Decision.** Three things about the picker, and the third is made necessary by the first:
+
+1. **The first swatch is the sheet's blue** — `color.swatch.1` = **#8FA5BA**, the palette's `sheetDeep`.
+2. **It wears a selection ring**: a circle `chrome.swatch.ring` **8 pt wider in diameter** than the swatch
+   (36 against 28), drawn in the dividers' own style — `sheetInk` at `chrome.separator.width` 0.5.
+3. **The other ten are reordered into one run round the hue circle** from that blue: blue → teal → green →
+   lime → yellow → orange → red → rose → magenta → violet.
+
+**Why.** The founder, 6 Dec: *"the first color to the left of the word should be the same as the baby blue
+swatch and have a circle around it to show its selected (8px wider in diameter than the swatch itself, same
+style as the other lines on this page.) and then the other swatch colors should be arranged to look good with
+this baby blue coming first instead of bright orangeish."*
+
+**Why the deeper of the two blues.** The surface is `color.sheet` #B6C8D8 over `color.sheetDeep` #8FA5BA.
+Using the lighter one would put a dot on the sheet that is invisible where the gradient is light — the ring
+would be circling nothing. `sheetDeep` is still the sheet's own blue and reads against both ends of the
+gradient.
+
+**Why the ring is not optional.** If the selected colour is the page's own colour, the fill alone cannot say
+"chosen" — without the ring the first swatch looks like a hole. The ring does the work the fill cannot, and
+it is deliberately the same hairline as the box and the dividers so it joins the page's line language rather
+than becoming a new mark. Eight wider leaves 8 pt of air to its neighbours at the 44 pt pitch, so the ring
+never touches the next swatch.
+
+**Consequences.** The old #5B6FD6 indigo is dropped to keep eleven: it sat between the new blue and the
+violet, which would have broken the run round the wheel with two adjacent blues. The ring is keyed on the
+swatch's **absolute** index, not the row's, or the second row's first swatch would wear a ring too.
+
+**Status:** decided by founder (6 Dec); assistant chose the deeper blue and the eleven-colour order.

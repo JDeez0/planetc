@@ -25,17 +25,17 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `color.sheet` | `#B6C8D8` | P | S1 |
 | `color.sheetDeep` | `#8FA5BA` | P | S1 |
 | `color.sheetInk` | `#5E6B77` | P | S1 |
-| `color.swatch.1` | `#E5533D` | P | S1 |
-| `color.swatch.2` | `#F08A24` | P | S1 |
-| `color.swatch.3` | `#E8C22C` | P | S1 |
-| `color.swatch.4` | `#8CC63F` | P | S1 |
-| `color.swatch.5` | `#34B36B` | P | S1 |
-| `color.swatch.6` | `#2FB3A8` | P | S1 |
-| `color.swatch.7` | `#3E9BE0` | P | S1 |
-| `color.swatch.8` | `#5B6FD6` | P | S1 |
-| `color.swatch.9` | `#8A5BD0` | P | S1 |
+| `color.swatch.1` | `#8FA5BA` | P | S1 |
+| `color.swatch.2` | `#3E9BE0` | P | S1 |
+| `color.swatch.3` | `#2FB3A8` | P | S1 |
+| `color.swatch.4` | `#34B36B` | P | S1 |
+| `color.swatch.5` | `#8CC63F` | P | S1 |
+| `color.swatch.6` | `#E8C22C` | P | S1 |
+| `color.swatch.7` | `#F08A24` | P | S1 |
+| `color.swatch.8` | `#E5533D` | P | S1 |
+| `color.swatch.9` | `#D9486B` | P | S1 |
 | `color.swatch.10` | `#C85BA8` | P | S1 |
-| `color.swatch.11` | `#D9486B` | P | S1 |
+| `color.swatch.11` | `#8A5BD0` | P | S1 |
 | `type.family` | `SF Pro` | P | S1 |
 | `type.weight.regular` | `400` | P | S1 |
 | `type.weight.medium` | `500` | P | S1 |
@@ -98,6 +98,7 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `chrome.field.pickerHeight` | `100 pt` | P | S1 |
 | `chrome.swatch.gap` | `16 pt` | P | S1 |
 | `chrome.swatch.labelWidth` | `68 pt` | P | S1 |
+| `chrome.swatch.ring` | `8 pt` | P | S1 |
 | `avatar.diameter` | `56 pt` | P | S1→S12 |
 | `grid.cell` | `40 pt` | P | S1 |
 | `dub.width` | `200 pt` | P | S1 |

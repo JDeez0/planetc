@@ -39,10 +39,10 @@ From the S5 demonstration table. These are the only field labels that exist.
 
 | ID | String | Notes |
 |---|---|---|
-| C-021 | `Title` | S5 plan sheet | The Title input's placeholder, in the wordmark size (founder, 6 Dec) |
-| C-022 | `Description` | S5 plan sheet | The Description field's placeholder, body size |
+| C-021 | `Title?` | S5 plan sheet | The Title input's placeholder, in the wordmark size (founder, 6 Dec); a question since the same day |
+| C-022 | `Description?` | S5 plan sheet | The Description field's placeholder, body size; a question since 6 Dec |
 | C-023 | **No longer placed:** split into `Day` and `time` columns on 6 Dec (D-156). |
-| C-024 | `Repeat` | S5 plan sheet | An option, in its own section; capitalised by the founder (6 Dec) |
+| C-024 | `Repeat?` | S5 plan sheet | An option, in its own section; capitalised by the founder (6 Dec), a question since |
 | C-025 | `streak?` | **No longer placed:** the founder removed the plan sheet's field labels on 6 Dec (D-152). |
 | C-026 | `1.5x points` | **No longer placed:** the founder removed the plan sheet's field labels on 6 Dec (D-152). |
 | C-027 | `photo` | **No longer placed:** the founder removed the plan sheet's field labels on 6 Dec (D-152). |
@@ -121,9 +121,9 @@ finished slot. S15 is therefore a gap-check, not the first writing (D-110).
 | C-055 | Camera permission denied | Gate | none |
 | C-056 | No iCloud account — device-only data | Shop, log empty state (D-10, D-94) | none |
 | C-065 | Sync did not resolve — the app opened on this phone's data | Launch (D-94, Q-21) | none |
-| C-066 | `Gate` | S5 plan sheet | An option, in its own section; capitalised by the founder (6 Dec) |
-| C-067 | `Date` | S5 plan sheet | The left column of the date row (founder, 6 Dec; renamed from `Day` the same day) |
-| C-068 | `Time` | S5 plan sheet | The right column of the date row; capitalised by the founder (6 Dec) |
+| C-066 | `Gate?` | S5 plan sheet | An option, in its own section; capitalised by the founder (6 Dec), a question since |
+| C-067 | `Date?` | S5 plan sheet | The left column of the date row (founder, 6 Dec; renamed from `Day` the same day, a question since) |
+| C-068 | `Time?` | S5 plan sheet | The right column of the date row; capitalised by the founder (6 Dec), a question since |
 | C-069 | `Color:` | S5 plan sheet | The colour picker's label, leading its swatches (founder, 6 Dec) |
 | C-057 | A broken streak, if it is said at all (D-51) | Planet card | none |
 | C-058 | At the cap, in the form rather than before it | Create-plan form | none |

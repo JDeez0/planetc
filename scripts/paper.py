@@ -518,9 +518,16 @@ def main(argv):
                         # the bottom row steps half a pitch left, into the gaps above (D-181)
                         grid_x2 = grid_x - 1.5 * (sw + gap)      # eleven: one pitch more to the left
 
+                        ring = token(tokens, "chrome.swatch.ring", 8)
+
                         def dot(i, cx, cy):
                             colour = token(tokens, f"color.swatch.{i + 1}", "#5B8DEF")
                             body.append(f'<circle cx="{cx:g}" cy="{cy:g}" r="{sw / 2:g}" fill="{colour}"/>')
+                            if i == 0:      # the selection ring, in the dividers' style (D-188)
+                                body.append(
+                                    f'<circle cx="{cx:g}" cy="{cy:g}" r="{(sw + ring) / 2:g}" '
+                                    f'fill="none" stroke="{ink}" stroke-width="{sep_w:g}"/>'
+                                )
                         for col in range(5):
                             dot(col, grid_x + sw / 2 + col * (sw + gap), cy1)
                         for col in range(6):

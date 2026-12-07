@@ -497,9 +497,29 @@ struct OnboardingScreen: View {
                 Circle()
                     .fill(entry.element)
                     .frame(width: Tokens.Chrome.swatchSize, height: Tokens.Chrome.swatchSize)
+                    // The selection is the sheet's own blue, so the ring is what says it is chosen —
+                    // a hairline in the dividers' style, `chrome.swatch.ring` wider than the swatch
+                    // (founder, 6 Dec; D-188). Keyed on the absolute index, not the row's, or the
+                    // second row's first swatch would wear it too.
+                    .overlay {
+                        if range.lowerBound + entry.offset == selectedSwatch {
+                            Circle()
+                                .strokeBorder(
+                                    Tokens.Palette.sheetInk,
+                                    lineWidth: Tokens.Chrome.separatorWidth
+                                )
+                                .frame(
+                                    width: Tokens.Chrome.swatchSize + Tokens.Chrome.swatchRing,
+                                    height: Tokens.Chrome.swatchSize + Tokens.Chrome.swatchRing
+                                )
+                        }
+                    }
             }
         }
     }
+
+    /// The selected swatch: the first, because it is the sheet's own blue (D-188).
+    private var selectedSwatch: Int { 0 }
 
     /// Half the distance between one swatch's centre and the next — the stagger's own step.
     private var swatchHalfPitch: CGFloat {
