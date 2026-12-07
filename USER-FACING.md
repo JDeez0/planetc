@@ -105,8 +105,8 @@ answers them.
 | CG-02 | Frame guides | L4 | none, or a frame — no decision names one | — | S5 |
 | CG-03 | Shutter | L3 | its verb (C-040); its disabled state (none) | D-52 | S5 |
 | CG-04 | Exit | L3 | C-041; cancels the whole throw | D-66 | S5 |
-| CG-05 | After the shutter | L5 | **rule hole** — straight to the keypad, or a look-at-it step? No retake is decided | D-52, D-57 | S5 |
-| CG-06 | Permission denied | L5 | **rule hole** — no designed state; C-055 | EC-THROW-006 | S5 |
+| CG-05 | After the shutter | L5 | straight to the keypad: no look-first step, no retake, no judgement of the photo | D-52, D-57, D-198 | S5 |
+| CG-06 | Permission denied | L5 | a full-screen state: one line (C-055) and one button to Settings. The app's only blocking state | D-198, EC-THROW-006 | S5 |
 | CG-07 | Photo stored | L5 | kept with the dub (D-52); discarded on abandon (D-66) | D-52, D-66 | S5 |
 
 ## Keypad gate — session S5
@@ -116,10 +116,10 @@ answers them.
 | KG-01 | Scrim | L4 | how much of the System dims behind the sheet | D-98 | S5 |
 | KG-02 | Sheet | L2 | radius, padding, height, drag handle | D-98 | S5 |
 | KG-03 | Instruction line | L3 | C-042 | D-98 | S5 |
-| KG-04 | Digit key ×10 | L3 | 1–9 · **`0` (rule hole)** | D-62, EC-THROW-005 | S5 |
+| KG-04 | Digit key ×9 | L3 | digits 1–9 and no `0` key, so the score is 1–999 and an empty submit cannot exist | D-62, D-198 | S5 |
 | KG-05 | Value display | L3 | 1–999; cannot be empty | D-62 | S5 |
-| KG-06 | Backspace | L3 | at one digit — what it does **is undecided** | — | S5 |
-| KG-07 | Confirm | L3 | C-043; its disabled state | D-57 | S5 |
+| KG-06 | Backspace | L3 | at one digit it does nothing: the key stays enabled and the value stays | D-198 | S5 |
+| KG-07 | Confirm | L3 | C-043; **no disabled state** — the value cannot be empty, so the button has nothing to refuse | D-57, D-198 | S5 |
 | KG-08 | Exit / dismiss | L3 | drag-to-dismiss cancels the throw | D-66 | S5 |
 | KG-09 | Transition camera → keypad | L5 | D-98 says they are not the same kind of panel; the move between them is undrawn | D-98 | S5 |
 | KG-10 | Resume from stall | L5 | the dub resumes from where it stopped | D-99 | S5 |

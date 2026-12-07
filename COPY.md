@@ -99,9 +99,9 @@ finished slot. S15 is therefore a gap-check, not the first writing (D-110).
 | C-035…038 | The multiplier label at each rung — `1x`, `1.5x`, `2x`, `3x` — and its format when it is a streak count plus a rate | Planet card, Plans card, form (replaces C-026) | Formatting, founder confirms | none |
 | C-039 | The streak count's format — bare number, or number plus a unit | Planet card, Plans card | Founder (D-60) | none |
 | C-040 | Camera gate: the shutter's verb | Gate, full-screen | Layout (WP-4) | none |
-| C-041 | Camera gate: the way out | Gate, full-screen | Founder — D-66 cancels the whole throw, so this word carries a lot | none |
-| C-042 | Keypad gate: its one instruction line | Gate, sheet | Layout (WP-4) | none |
-| C-043 | Keypad gate: confirm's verb | Gate, sheet | Layout (WP-4) | none |
+| C-041 | Camera gate: the way out. **Must say:** leaving the camera leaves the throw, and nothing is kept. **Must not:** promise a save, or read as a navigation label | Gate, full-screen | none |
+| C-042 | Keypad gate: its one instruction line. **Must say:** what the number you are about to type *is* — the dub's score — in the fewest words that do it. **Must not:** explain the economy, name the button, or count as a sentence the sheet already carries | Gate, sheet | none |
+| C-043 | Keypad gate: confirm's verb. **Must say:** this commits the dub, with the score typed. **Must not:** say save, submit, ok or done — the register's words are the app's own | Gate, sheet | none |
 | C-044 | The form's save verb | Create-plan form | Layout (WP-6) | none |
 | C-045 | The date-cleared state — what `Day and time` reads when cleared | Create-plan form (D-69) | Layout (WP-6) | none |
 | C-046 | Delete a planet: the confirmation, its verb and its way out | Card, Plans | Layout (WP-7) | none |
@@ -118,13 +118,14 @@ finished slot. S15 is therefore a gap-check, not the first writing (D-110).
 | C-052 | No dubs today | System | none |
 | C-053 | Empty log | Shop | none |
 | C-054 | Empty score history | Score-history sheet | none |
-| C-055 | Camera permission denied — one line, full screen, saying the camera is off and that nothing else in the app is affected | Gate, full screen | Founder — D-198 makes it the app's only blocking state, so it is the one line a user cannot get past | none |
+| C-055 | Camera permission denied. **Must say:** the camera is off, and nothing else in the app is affected by it. **Must not:** explain the OS, apologise, or offer anything but the one button | Gate, full screen | none |
 | C-056 | No iCloud account — device-only data | Shop, log empty state (D-10, D-94) | none |
 | C-065 | Sync did not resolve — the app opened on this phone's data | Launch (D-94, Q-21) | none |
 | C-066 | `Gate?` | S5 plan sheet | An option, in its own section; capitalised by the founder (6 Dec), a question since |
 | C-067 | `Date?` | S5 plan sheet | The left column of the date row (founder, 6 Dec; renamed from `Day` the same day, a question since) |
 | C-068 | `Time?` | S5 plan sheet | The right column of the date row; capitalised by the founder (6 Dec), a question since |
 | C-069 | `Color:` | S5 plan sheet | The colour picker's label, leading its swatches (founder, 6 Dec) |
+| C-070 | Camera denied: the button's verb — the only way out of the app's only blocking state. **Must say:** the button changes a setting in the OS, not anything in this app. **Must not:** read as `continue`, `retry` or `allow` | Gate, full screen | none |
 | C-057 | A broken streak, if it is said at all (D-51) | Planet card | none |
 | C-058 | At the cap, in the form rather than before it | Create-plan form | none |
 
