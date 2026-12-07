@@ -451,25 +451,36 @@ struct OnboardingScreen: View {
             }
     }
 
-    /// The colour picker: a label, then **ten** swatches spread evenly to the far gutter, each
-    /// `chrome.swatch.size` across, the row standing `chrome.swatch.lift` above the divider
-    /// (founder, 6 Dec; D-174). The ten are the picker's own set — S2's five colourways stay five.
+    /// The colour picker: **two rows of five**, `Color:` owning the left of the top row, the swatches
+    /// in equal cells so the two rows share their columns and sit evenly apart — the whole block
+    /// standing `chrome.swatch.lift` above the divider (founder, 6 Dec; D-175).
     private var colourPicker: some View {
-        HStack(spacing: 0) {
-            Text(Copy.c069)
-                .typeStyle(Tokens.TypeScale.statement, color: Tokens.Palette.sheetInk)
-            Spacer(minLength: Tokens.Chrome.fieldGap)
+        VStack(spacing: Tokens.Chrome.swatchRowGap) {
             HStack(spacing: 0) {
-                ForEach(Array(swatches.enumerated()), id: \.offset) { entry in
-                    Circle()
-                        .fill(entry.element)
-                        .frame(width: Tokens.Chrome.swatchSize, height: Tokens.Chrome.swatchSize)
-                    if entry.offset < swatches.count - 1 { Spacer(minLength: 0) }
-                }
+                Text(Copy.c069)
+                    .typeStyle(Tokens.TypeScale.statement, color: Tokens.Palette.sheetInk)
+                    .frame(width: Tokens.Chrome.swatchLabelWidth, alignment: .leading)
+                swatchRow(0..<5)
+            }
+            HStack(spacing: 0) {
+                Color.clear.frame(width: Tokens.Chrome.swatchLabelWidth)
+                swatchRow(5..<10)
             }
         }
         .padding(.horizontal, Tokens.Chrome.gutter)
         .padding(.bottom, Tokens.Chrome.swatchLift)
+    }
+
+    /// Five swatches in equal cells, so their spacing is even and their columns line up.
+    private func swatchRow(_ range: Range<Int>) -> some View {
+        HStack(spacing: 0) {
+            ForEach(Array(swatches[range].enumerated()), id: \.offset) { entry in
+                Circle()
+                    .fill(entry.element)
+                    .frame(width: Tokens.Chrome.swatchSize, height: Tokens.Chrome.swatchSize)
+                    .frame(maxWidth: .infinity)
+            }
+        }
     }
 
     /// The picker's ten colours, in order, from the palette.
@@ -482,16 +493,6 @@ struct OnboardingScreen: View {
         ]
     }
 
-    /// `Day` and `time` still share a section, each centred on its own column: 2.5 and 7.5 cells.
-    private var datePair: some View {
-        ZStack {
-            plain(Copy.c067).position(x: Tokens.Chrome.fieldColumnLeft, y: Tokens.Chrome.fieldHeight / 2)
-            plain(Copy.c068).position(x: Tokens.Chrome.fieldColumnRight, y: Tokens.Chrome.fieldHeight / 2)
-        }
-    }
-
-    /// One field's placeholder: centred in its section, in the sheet's single ink, at the project's
-    /// copy size — with the Title one step above it.
     private func row(_ label: String, large: Bool = false) -> some View {
         Text(label)
             .typeStyle(

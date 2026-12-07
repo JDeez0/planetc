@@ -194,6 +194,7 @@ may be built on them.
 172. 2026-12-06 — `*italic*` joins `_underline_`; S4 and S1 reworded
 173. 2026-12-06 — S6's orbit widens
 174. 2026-12-06 — The picker: ten swatches, a label, and a lift
+175. 2026-12-06 — The picker is two rows of five, in equal cells
 
 ## Current truth (read first)
 
@@ -4371,3 +4372,26 @@ that will be tried twice.
 **Cleanup note, same day.** `chrome.field.gap` (48) is now used only as a minimum spacing inside the
 picker and the `continue` capsule no longer shares its values with anything on this sheet — the chips
 that borrowed it are gone (D-168). It is a candidate for retirement at S10 if nothing else needs it.
+
+## 2026-12-06 — The picker is two rows of five, in equal cells
+
+**Decision.** The picker is **two rows of five swatches**, `Color:` occupying **`chrome.swatch.labelWidth`
+(96 pt) at the left of the top row**, and the bottom row leading with a clear spacer of the same width so
+the two rows **share their columns**. Each swatch sits in an **equal-width cell** (`maxWidth: .infinity`)
+within its row, so the spacing is even by construction rather than by arithmetic, and `chrome.swatch.rowGap`
+(8) separates the rows.
+
+**Why.** The founder, 6 Dec: *"two rows, the swatches need to be evenly/properly spaced apart, and the
+color: word should take up the leftmost side of the top row"*.
+
+**Alternatives.** Compute ten x-positions and place each swatch (rejected: it is arithmetic that has to be
+redone whenever the count changes, which is exactly what happened at five, then ten). Put the label above
+both rows (rejected: the founder placed it *in* the top row, on the left).
+
+**Consequences.** The block is 64 pt tall (two 28 pt rows and an 8 pt gap) inside an 80 pt section, so it
+sits with 8 above and 8 below — the lift now nudges a block that already fits rather than a single row.
+Adding swatches no longer needs any layout change as long as they stay in fives: an eleventh would make
+the second row uneven, and the honest fix then is six columns, not a wider gap. Both new values are tokens
+at `P`. Compile gate green.
+
+**Status:** decided by founder (6 Dec).

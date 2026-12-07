@@ -488,19 +488,25 @@ def main(argv):
                             f'height="{sep_w:g}" fill="{ink}"/>'
                         )
                     if label == "swatches":
-                        # a label, then ten swatches spread evenly to the far gutter (D-174)
+                        # two rows of five, `Color:` owning the left of the top row (D-175)
                         sw = token(tokens, "chrome.swatch.size", 28)
                         lift = token(tokens, "chrome.swatch.lift", 8)
-                        row_cy = y + sec / 2 + lift / 2
-                        text_at(row_cy - line_h / 2, words.get("C-069", "Color:"), body_size, ink,
-                                gutter, 120, "left")
-                        label_w = body_size * 3.6
-                        x0, x1 = gutter + label_w, canvas["width"] - gutter - sw
+                        row_gap = token(tokens, "chrome.swatch.rowGap", 8)
+                        label_w = token(tokens, "chrome.swatch.labelWidth", 96)
+                        block_h = sw * 2 + row_gap
+                        top = y + (sec - block_h) / 2 - lift / 2
+                        cy1, cy2 = top + sw / 2, top + sw + row_gap + sw / 2
+                        text_at(cy1 - line_h / 2, words.get("C-069", "Color:"), body_size, ink,
+                                gutter, label_w, "left")
+                        grid_x = gutter + label_w
+                        cell = (canvas["width"] - gutter - grid_x) / 5
                         for i in range(10):
                             colour = token(tokens, f"color.swatch.{i + 1}", "#5B8DEF")
-                            cx = x0 + sw / 2 + (x1 - x0) * i / 9
+                            col = i % 5
+                            cx = grid_x + cell * (col + 0.5)
+                            cy = cy1 if i < 5 else cy2
                             body.append(
-                                f'<circle cx="{cx:g}" cy="{row_cy:g}" r="{sw / 2:g}" fill="{colour}"/>'
+                                f'<circle cx="{cx:g}" cy="{cy:g}" r="{sw / 2:g}" fill="{colour}"/>'
                             )
                     elif isinstance(label, tuple):
                         for name, cx in zip(label, (col_left, col_right)):

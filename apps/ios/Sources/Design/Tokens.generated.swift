@@ -120,7 +120,9 @@ enum Tokens {
         static let sheetBlockBottom: CGFloat = 100
         static let sheetGlow: CGFloat = 18
         static let sheetHeight: CGFloat = 654
+        static let swatchLabelWidth: CGFloat = 96
         static let swatchLift: CGFloat = 8
+        static let swatchRowGap: CGFloat = 8
         static let swatchSize: CGFloat = 28
         static let tabBarHeight: CGFloat = 84
         static let tabGlyph: CGFloat = 22

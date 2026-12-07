@@ -95,6 +95,8 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `chrome.field.columnLeft` | dimension | `100pt` | P | S1 | the left of a pair — the centre of the first button, at 2.5 cells (D-164) |
 | `chrome.field.columnRight` | dimension | `300pt` | P | S1 | the right of a pair — the centre of the second button, at 7.5 cells |
 | `chrome.swatch.size` | dimension | `28pt` | P | S1 | one swatch's circle in the picker |
+| `chrome.swatch.labelWidth` | dimension | `96pt` | P | S1 | how much of the top row `Color:` owns, so the two rows share their columns (D-175) |
+| `chrome.swatch.rowGap` | dimension | `8pt` | P | S1 | between the picker's two rows |
 | `chrome.swatch.lift` | dimension | `8pt` | P | S1 | how far the swatch row stands above its divider |
 | `chrome.separator.width` | dimension | `0.5pt` | P | S1 | the hairline between form groups — a separator, not a rule |
 | `color.swatch.1` | color | `#5B8DEF` | P | S1 | the colour picker's swatch 1 — its own set, so S2's five stay five (D-174) |

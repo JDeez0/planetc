@@ -93,6 +93,8 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `chrome.field.columnRight` | `300 pt` | P | S1 |
 | `chrome.swatch.size` | `28 pt` | P | S1 |
 | `chrome.swatch.lift` | `8 pt` | P | S1 |
+| `chrome.swatch.labelWidth` | `96 pt` | P | S1 |
+| `chrome.swatch.rowGap` | `8 pt` | P | S1 |
 | `avatar.diameter` | `56 pt` | P | S1→S12 |
 | `grid.cell` | `40 pt` | P | S1 |
 | `dub.width` | `200 pt` | P | S1 |
