@@ -210,6 +210,8 @@ may be built on them.
 188. 2026-12-06 — The picker starts at the sheet's own blue, and it is selected
 189. 2026-12-06 — The bottom row reverses, the palette mutes, the first swatch is the page
 190. 2026-12-06 — Both rows step 4 toward y = 18.25, which they already centred on
+191. 2026-12-06 — The render found two defects the sheet could not
+192. 2026-12-06 — `samples/` is the default environment of this stage
 
 ## Current truth (read first)
 
@@ -4841,3 +4843,56 @@ section height that fits the gap, not another nudge.
 
 **Status:** decided by founder (6 Dec); assistant reported that the pair was already centred and took the
 only reading that moves both.
+
+## 2026-12-06 — The render found two defects the sheet could not
+
+**Decision.** Two fixes, both found by measuring the first real render of S5 rather than by looking at it:
+
+1. **The picker's rows are pinned to `chrome.swatch.size`.** `Color.clear` is flexible in *both* axes, so
+   the second row's spacer stretched the row to fill the 100 pt section, which stretched the whole stack and
+   pushed the first row up against the box's top border. Both rows now carry `.frame(height: size)`, which
+   also stops the label's taller line box from stretching the first one.
+2. **`Copy.c013` goes through `Copy.attributed`.** It was a plain `Text`, so the asterisks in
+   `Plans have *fields*.` were drawn on the screen.
+
+**How they were found.** Not by eye — by measuring the PNG. `scripts/render.sh` also had two bugs that made
+it report failure on a successful build (`status: finished` against a `!= "success"` test, and artifacts
+typed `bundle` excluded by a `type == "file"` filter), so the PNGs were pulled by hand and the script fixed.
+Then the pixels were read against the manifest:
+
+- **the box and its seams were exact**: 780, 680, 600, 520, 440, 360, 280 — every one as designed;
+- **the swatch rows were not**: measured at **766** and **712** rather than 748 and 712, i.e. 54 apart
+  instead of 36, with the top row's circles tangent to the box's border.
+
+**Why the sheet was silent.** `paper.py` computes the row centres arithmetically, so it drew 748 and 712 —
+correctly, for the manifest, and wrongly for SwiftUI, which lays out a `VStack` with a flexible child as a
+fill rather than as its ideal size. This is the exact class of fault the render exists to catch, and the
+argument for keeping the cheap sheet and the expensive render as separate gates instead of trusting either.
+
+**Consequences.** D-190's row gap survives; the 4 pt per row is now actually applied. The markup convention
+is now checked for both strings that carry it (C-011, C-013) — the other had been right all along, which is
+why the fault was easy to miss.
+
+**Status:** found by assistant in the render; fixed under D-150's rule (no composition changed).
+
+## 2026-12-06 — `samples/` is the default environment of this stage
+
+**Decision.** The working surface for this whole visual-development stage is
+**`samples/index.html` → `samples/ghost/index.html`** — the sheet `scripts/paper.py` regenerates from
+`design/`. That page is now an entry point in its own right: the live sheet first, a short statement of how
+the environment is meant to be used, and the retired probes kept below rather than deleted. `AGENTS.md`
+§2b records the three tiers and the rule that binds them.
+
+**Why.** The founder, 6 Dec: *"we need to consider this samples/index place we have been working the default
+environment/place for this entire visual development stage of our design process."*
+
+**What the rule is, in one line each.** The sheet is where moves are made, because it is free and 1:1 on the
+lattice. The compile gate proves the names resolve. The render is the arbiter — **when the two disagree the
+render is the truth and the sheet is the bug**, which is precisely what D-191 was. A sheet can never prove a
+SwiftUI behaviour; it can only make the render worth its minutes.
+
+**Consequences.** `samples/index.html` stopped describing itself as "throwaway probes"; it is the front door
+of the stage. The probes stay, unlinked from the process but linked from the page, because each answered a
+question that is still being relied on.
+
+**Status:** decided by founder (6 Dec); assistant wrote it down as standing instruction.

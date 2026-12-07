@@ -60,15 +60,19 @@ for attempt in $(seq 1 180); do
   sleep 20
 done
 
+# Codemagic reports a good run as `status: finished` and leaves `buildStatus` null, so "success"
+# is a set, not a word — checking for the literal string failed every render that worked.
 outcome="$(jq -r '.buildStatus // .status' <<<"$build")"
 echo "→ outcome: $outcome"
-if [[ "$outcome" != "success" ]]; then
+case "$outcome" in
+  finished|success) ;;
+  *)
   jq -r '"   log: " + (.buildActions[]? | select(.name | test("Render|Tokens|Xcode"; "i")) | "\(.name): \(.status // "")")' <<<"$build" || true
-  echo "   open https://codemagic.io/app/$CODEMAGIC_APP_ID/build/$build_id" >&2
-  exit 1
-fi
+     echo "   open https://codemagic.io/app/$CODEMAGIC_APP_ID/build/$build_id" >&2
+     exit 1 ;;
+esac
 
-urls="$(jq -r '(.artifacts // .artefacts // [])[] | select(.type? == "file" or .type? == null) | .url' <<<"$build")"
+urls="$(jq -r '(.artifacts // .artefacts // [])[] | select(.type? == "file" or .type? == "bundle" or .type? == null) | .url' <<<"$build")"
 if [[ -z "${urls:-}" ]]; then
   echo "build succeeded but returned no artifact URLs — check the artifacts glob in codemagic.yaml" >&2
   exit 1

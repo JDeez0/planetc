@@ -298,10 +298,14 @@ struct OnboardingScreen: View {
 
         case .sheet, .sheetSkipped:
             VStack(alignment: .leading, spacing: 0) {
+                // `Copy.attributed` is what renders `*emphasis*` and `_underline_`; a plain Text
+                // shows the asterisks themselves, which the render caught (D-191).
                 Text(
-                    beat == .sheet
-                        ? Copy.c013
-                        : Copy.c014
+                    Copy.attributed(
+                        beat == .sheet
+                            ? Copy.c013
+                            : Copy.c014
+                    )
                 )
                 .typeStyle(Tokens.TypeScale.body, weight: Tokens.TypeScale.Weight.regular, color: Tokens.Palette.textMuted)
                 .padding(.horizontal, Tokens.Chrome.gutter)
@@ -475,18 +479,28 @@ struct OnboardingScreen: View {
         // The rows are centred on y = 18.25 already, so "closer to it by the same amount" is a
         // tighter row gap: 8 rather than the 16 between swatches (founder, 6 Dec; D-190).
         VStack(spacing: Tokens.Chrome.swatchRowGap) {
+            // Both rows are pinned to the swatch's height. Without this the label's taller line box
+            // stretches the first row and `Color.clear` — which is flexible in *both* axes — lets the
+            // second stretch to fill the section, so the rows drift apart and the top one rides up
+            // against the box's border. The sheet cannot show either fault; the render did (D-191).
             HStack(spacing: Tokens.Chrome.swatchGap) {
                 Text(Copy.c069)
                     .typeStyle(Tokens.TypeScale.statement, color: Tokens.Palette.sheetInk)
                     .frame(width: Tokens.Chrome.swatchLabelWidth, alignment: .leading)
                 swatchRow(0..<5)
             }
+            .frame(height: Tokens.Chrome.swatchSize)
             HStack(spacing: Tokens.Chrome.swatchGap) {
                 // one and a half pitches left: the eleventh swatch is added on this row's own left,
                 // so the row still sits in the gaps above and picks up exactly one pitch (D-183)
-                Color.clear.frame(width: Tokens.Chrome.swatchLabelWidth - 3 * swatchHalfPitch)
+                Color.clear
+                    .frame(
+                        width: Tokens.Chrome.swatchLabelWidth - 3 * swatchHalfPitch,
+                        height: Tokens.Chrome.swatchSize
+                    )
                 swatchRow(5..<11)
             }
+            .frame(height: Tokens.Chrome.swatchSize)
         }
         .padding(.horizontal, Tokens.Chrome.fieldInset)
     }

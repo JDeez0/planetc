@@ -98,6 +98,30 @@ sheet gives the founder vocabulary they do not have to own.
 That makes each visual pass cost machine minutes, so **batch three to six screens
 per run** — never one screenshot per exchange.
 
+### The default environment: `samples/`
+
+**D-192.** For this whole visual-development stage, the working surface is
+**`samples/index.html` → `samples/ghost/index.html`**, the sheet that
+`scripts/paper.py` regenerates from `design/`. Not the render, not the Swift.
+
+Three tiers, cheapest first, and you arrive at the expensive one already correct:
+
+| tier | what | cost | proves |
+|---|---|---|---|
+| 1 | `scripts/paper.py` → the sheet | 0 | that the manifest says what you think it says |
+| 2 | `WORKFLOW=ios-compile scripts/render.sh` | ~2 min | that it **compiles** — names resolve, nothing was swallowed |
+| 3 | `scripts/render.sh` | ~9 min | that it **looks like** the sheet, and that SwiftUI agrees |
+
+The sheet is a mock of the mock: it draws the manifest, so it can only be as right
+as the manifest, and it can be wrong in ways SwiftUI is not — but it also cannot
+see the ways SwiftUI is wrong. **A flexible spacer, a text style applied to the
+wrong view, a blur inside `ImageRenderer`** all pass the sheet and fail the
+render. So: make the move in the sheet, verify the numbers in the sheet, and
+spend the render on the questions the sheet raises and cannot answer. When the
+two disagree, **the render is the truth and the sheet is the bug** — that is
+exactly how D-191's two defects were found.
+
+
 **D-41 — three passes per screen.** Build → screenshot → react → refine, at most
 three times. Then accept or escalate as a named problem. No fourth pass without a
 new decision unless the founder says otherwise.
