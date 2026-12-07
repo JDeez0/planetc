@@ -74,3 +74,4 @@ The two that are also structural are Q-01 and Q-02.
   owner and a cost — not a line in a backlog.
 - `waived` means the question was proved meaningless (see EC-TIME-012/013: no monthly or
   yearly rule exists, so no month-end case does either).
+| Q-30 | The sun's one place: the manifest's `sun` element (520 up) or the System's `sun.y` (0.34 of the height, which is 57 pt higher) | S3 | open | The System's. That is the composition that has been rendered and judged; the manifest's element is the one that should move to meet it, so `sun.y` retires into the manifest rather than living beside it. Found when S7 became the first screen to draw both |

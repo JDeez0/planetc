@@ -76,7 +76,8 @@ BEATS = [
         ("score", None),
     ]),
     ("S7", "arc", [
-        ("sun", "sun"),
+        ("system-sun", None, "the System's own sun, at `sun.y` — 57 pt above the manifest's `sun` element"),
+
         ("arc", None, None),
         ("dub", None),
         ("score", None),
@@ -351,6 +352,16 @@ def main(argv):
                     f'{re.sub(r"\*(.+?)\*", r"<em>\1</em>", re.sub(r"_(.+?)_", r"<u>\1</u>", html.escape(text).replace("\\n", "<br>")))}</div>'
                 )
                 notes.append(f"{copy_id} · {element}")
+            elif kind == "system-sun":
+                # The System composes its sun from `sun.y` (a fraction of the height), while the
+                # onboarding beats place theirs from the manifest's `sun` element — and the two are
+                # 57 pt apart at this canvas. S7 is the first screen to show both, so it draws the
+                # System's, and the sheet says which (Q-24).
+                r = token(tokens, "sun.diameter", 132) / 2
+                cx = canvas["width"] / 2
+                cy = canvas["height"] * float(token(tokens, "sun.y", 0.34))
+                body.append(f'<circle cx="{cx:g}" cy="{cy:g}" r="{r:g}" fill="{planet}"/>')
+                notes.append(item[2])
             elif kind == "sun":
                 _, element = item
                 row = layout["elements"][element]

@@ -5247,4 +5247,11 @@ D-200…D-202** — the S6 orbit there is still the old circle and S7's dub is s
 none of this is proven until the next Codemagic run; the sheet is ahead of the renders, which is the
 order the environment is built for.
 
+**Found while drawing S7, and left open: the sun has two places.** `SystemScreen` composes its sun from
+`sun.y` — 0.34 of the height — while the onboarding beats place theirs from the manifest's `sun` element
+at 520 pt up. At this canvas those are **57 pt apart**, and S7 is the first screen to show both at once.
+The sheet draws the System's, because that is the composition that has been rendered and judged, and the
+drift is **Q-30**: my recommendation is that the manifest's element moves to meet the System, so `sun.y`
+retires into the manifest rather than living beside it.
+
 **Status:** decided by the founder, implemented by assistant. Unrendered.
