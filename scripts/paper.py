@@ -104,6 +104,21 @@ BEATS = [
     ("S9", "open", [("counter", None), ("marker", None, "the tab bar appears — chrome, placed by tokens")]),
 ]
 
+# What each primary screen is for, in one line — the row header's third line (D-234). The variants
+# carry their own notes; this is the role, not the detail.
+ROLES = {
+    "S0": "the wordmark, before anything else exists",
+    "S1": "the premise: what the app is for, in three lines",
+    "S2": "the user is the star; the colourway is chosen here",
+    "S3": "the first swipe up — taking a dub",
+    "S4": "what a plan is, and its second swipe",
+    "S5": "the plan sheet, opened by demonstration",
+    "S6": "the plan becomes a planet in the System",
+    "S7": "the hold: the arc, and the dub in the hand",
+    "S8": "`good luck.` — the onboarding lets go",
+    "S9": "the app itself, bar visible",
+}
+
 PAGE = """<!doctype html>
 <meta charset="utf-8">
 <!-- the sheet is regenerated constantly, so a stale copy is never worth keeping: this page wants a
@@ -134,6 +149,14 @@ PAGE = """<!doctype html>
           max-width:100% }}
   .row {{ display:flex; flex-wrap:nowrap; gap:30px; align-items:flex-start }}
   .row figure {{ flex:0 0 auto }}
+  /* the row's own label, at its top left: the screen, how many variants it has, and what it is for */
+  /* sticky, so a row's label stays readable while its variants are scrolled into view */
+  .rowhead {{ flex:0 0 150px; padding:20px 14px 0 0; position:sticky; left:0; z-index:3;
+             background:#0B0B10 }}
+  .rowhead b {{ display:block; font-size:30px; font-weight:600; letter-spacing:-.5px; color:#F2F2F5 }}
+  .rowhead .n {{ display:block; font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+                color:#7C8AA0; margin:3px 0 6px }}
+  .rowhead .d {{ display:block; font-size:12px; line-height:1.45; color:#9C9CA8 }}
 
   /* one screen = a 22 pt lead of numbers, a 16 pt head of numbers, then the 402 × 874 screen.
      The rulers sit *outside* the screen so no label ever covers the picture (D-43). */
@@ -342,6 +365,18 @@ def dub_path(x, y, w, h, tokens):
     sx, sy = w / box_w, h / box_h
     normalised = [((px - min(xs)) * sx + x, (py - min(ys)) * sy + y) for px, py in sampled]
     return "M " + " L ".join(f"{px:g} {py:g}" for px, py in normalised) + " Z"
+
+def _row_html(row):
+    """One row: the primary screen's label, then the screen and its variants to the right (D-228, D-234)."""
+    variants = max(0, len(row["panels"]) - 1)
+    count = "no variants" if variants == 0 else ("1 variant" if variants == 1 else f"{variants} variants")
+    head = (
+        f'<div class="rowhead"><b>{html.escape(row["id"] or "")}</b>'
+        f'<span class="n">{count}</span>'
+        f'<span class="d">{html.escape(ROLES.get(row["id"], ""))}</span></div>'
+    )
+    return '<div class="row">' + head + "".join(row["panels"]) + "</div>"
+
 
 def main(argv):
     layout = json.loads(LAYOUT.read_text())
@@ -993,8 +1028,8 @@ def main(argv):
         # A primary beat (S0, S1, …) opens a row; a variant (S3b, S5b, S7c) joins the row it belongs to
         primary = re.fullmatch(r"S\d+", beat_id) is not None
         if primary or not panels:
-            panels.append([])
-        panels[-1].append(panel)
+            panels.append({"id": beat_id if primary else None, "panels": []})
+        panels[-1]["panels"].append(panel)
 
     unstaged = (
         "Not drawn, by design: the star field, the planets, the sheet's stack, the blur, the tab bar. "
@@ -1011,9 +1046,7 @@ def main(argv):
             sheet=sheet,
             stroke=stroke,
             base=base,
-            panels="\n".join(
-                '<div class="row">' + "".join(row) + "</div>" for row in panels
-            ),
+            panels="\n".join(_row_html(row) for row in panels),
             unstaged=unstaged,
             w=int(canvas["width"]),
             h=int(canvas["height"]),

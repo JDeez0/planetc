@@ -276,6 +276,7 @@ may be built on them.
 231. 2026-12-07 — The vanish keeps its middle: rings inside the rays
 232. 2026-12-07 — A variant is always to the right: rows never wrap
 233. 2026-12-07 — The rays shorten from the inside, so their tips stay put
+234. 2026-12-07 — Every row says what it is: screen, variant count, and role
 
 ## Current truth (read first)
 
@@ -6091,3 +6092,29 @@ other, so the split is free to move again. The sheet's caption for the beat now 
 arcs rather than the old concentric reading.
 
 **Status:** decided by the founder, implemented by assistant. Verified on the served sheet. Unrendered.
+
+## 2026-12-07 — Every row says what it is: screen, variant count, and role
+
+**Decision.** Each row of the sheet gains a label at its **top left**, in three parts: the screen's id at 30 pt
+(`S3`), how many variants it has (`2 variants`, `1 variant`, `no variants`), and a one-line statement of the
+screen's role — `the first swipe up — taking a dub`, `the plan becomes a planet in the System`, and so on.
+
+**Why the label belongs at the row's start and not in the caption.** The captions under each panel already say
+what that *panel* contains, at length. What a reader arriving at this page needs first is the shape of the
+whole: which screens exist, which of them have detail, and what each is *for* — and that is a property of the
+row, not of any panel in it. Putting it in the left margin also makes the vertical list readable on its own as
+a table of contents.
+
+**Why sticky.** A row of three screens is wider than most windows, so the variants are reached by scrolling
+sideways. A label that scrolled away with them would be absent exactly when a reader is furthest from the
+primary screen it names; pinned to the left edge of the scroll container, it stays beside what it describes.
+
+**Where the role sentences live.** A `ROLES` map in `paper.py`, one line per primary beat, beside the beats
+itself. They are documentation, not design values — no token, no decision — and the founder's veto is the same
+as for copy: any line can be replaced without touching anything else.
+
+**Consequence.** The sheet can be read three ways now: down for the sequence, right for detail, and at the left
+of each row for what that screen is. Nothing about the panels themselves changed.
+
+**Status:** decided by the founder, implemented by assistant. Verified on the served sheet: S0 with no variants,
+S3 with two, S5 with one, S7 with two, each with its role.
