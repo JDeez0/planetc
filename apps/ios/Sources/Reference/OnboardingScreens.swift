@@ -377,21 +377,18 @@ struct OnboardingScreen: View {
         // the fields inside are still the stack they were.
         ZStack(alignment: .top) {
             // The glow first: the same silhouette, blurred, behind the surface — so the light rims the
-            // **curve** where it meets the sky rather than ringing the whole panel (D-155).
+            // **curve** where it meets the sky rather than ringing the whole panel (D-155). It was 18 pt
+            // at 0.45 and measured as a 15 pt halo, which reads as an outline rather than as light, so
+            // it is 40 at 0.30: four times the spread at two-thirds the weight (founder, 6 Dec; D-196).
             UndersideShape()
-                .fill(Tokens.Palette.sheet.opacity(0.45))
+                .fill(Tokens.Palette.sheet.opacity(0.30))
                 .frame(height: Tokens.Chrome.sheetHeight)
                 .blur(radius: Tokens.Chrome.sheetGlow)
             // The surface itself: the far end darker, the near end lighter, so a flat panel reads as
-            // something curving away from the eye.
+            // something curving away from the eye. One gradient, named once — the first swatch paints
+            // itself with this very value so it cannot drift from the page (D-197).
             UndersideShape()
-                .fill(
-                    LinearGradient(
-                        colors: [Tokens.Palette.sheetDeep, Tokens.Palette.sheet],
-                        startPoint: .top,
-                        endPoint: .bottom
-                    )
-                )
+                .fill(sheetFill)
                 .frame(height: Tokens.Chrome.sheetHeight)
                 .overlay(alignment: .bottom) {
                     // The box and the form share a bottom edge, so the box is `8 × cell` by
@@ -490,7 +487,7 @@ struct OnboardingScreen: View {
                 Text(Copy.c069)
                     .typeStyle(Tokens.TypeScale.statement, color: Tokens.Palette.sheetInk)
                     .frame(width: Tokens.Chrome.swatchLabelWidth, alignment: .leading)
-                swatchRow(0..<5)
+                swatchRow(0..<5, row: 0)
             }
             .frame(height: Tokens.Chrome.swatchSize)
             HStack(spacing: Tokens.Chrome.swatchGap) {
@@ -501,7 +498,7 @@ struct OnboardingScreen: View {
                         width: Tokens.Chrome.swatchLabelWidth - 3 * swatchHalfPitch,
                         height: Tokens.Chrome.swatchSize
                     )
-                swatchRow(5..<11)
+                swatchRow(5..<11, row: 1)
             }
             .frame(height: Tokens.Chrome.swatchSize)
         }
@@ -510,15 +507,10 @@ struct OnboardingScreen: View {
 
     /// Five swatches at their own size, spaced by the one gap — no equal cells, so the gap is the gap
     /// rather than whatever is left over (D-180).
-    private func swatchRow(_ range: Range<Int>) -> some View {
+    private func swatchRow(_ range: Range<Int>, row: Int) -> some View {
         HStack(spacing: Tokens.Chrome.swatchGap) {
             ForEach(Array(swatches[range].enumerated()), id: \.offset) { entry in
-                Circle()
-                    // The first swatch is the sheet's own colour, so it is not painted at all: the
-                    // surface shows through it exactly, at whatever point of the gradient it sits on,
-                    // and the selection ring is the only thing that marks it (founder, 6 Dec; D-189).
-                    .fill(range.lowerBound + entry.offset == selectedSwatch ? .clear : entry.element)
-                    .frame(width: Tokens.Chrome.swatchSize, height: Tokens.Chrome.swatchSize)
+                swatch(index: range.lowerBound + entry.offset, colour: entry.element, row: row)
                     // The selection is the sheet's own blue, so the ring is what says it is chosen —
                     // a hairline in the dividers' style, `chrome.swatch.ring` wider than the swatch
                     // (founder, 6 Dec; D-188). Keyed on the absolute index, not the row's, or the
@@ -540,8 +532,61 @@ struct OnboardingScreen: View {
         }
     }
 
+    /// One swatch. Everything but the first is a plain disc of its own colour; the first is **the page's
+    /// own colour**, which cannot be a flat hex — a disc 120 pt down a gradient is not any single value
+    /// of it — so it is painted with the sheet's own gradient, in the sheet's own coordinates, and
+    /// clipped to the disc.
+    ///
+    /// Every disc then wears a hairline edge, one of them wearing it too: **without an edge, the first
+    /// swatch is indistinguishable from a hole**, and *that* is why it read as unset (D-194's question,
+    /// answered D-197). The edge is what makes eleven chips read as eleven chips; the wider ring still
+    /// says which is chosen. `scripts/verify.py` samples the disc against the surface beside it, so a
+    /// drifted derivation — which is what `distanceFromSheetTop` is — fails the render.
+    @ViewBuilder
+    private func swatch(index: Int, colour: Color, row: Int) -> some View {
+        ZStack {
+            if index == 0 {
+                Rectangle()
+                    .fill(sheetFill)
+                    .frame(width: Tokens.Chrome.swatchSize, height: Tokens.Chrome.sheetHeight)
+                    // the gradient's top edge sits `distanceFromSheetTop` above the disc's centre, so
+                    // the disc lands on exactly the part of the page it sits over
+                    .offset(y: Tokens.Chrome.swatchSize / 2 - distanceFromSheetTop(row: row))
+            } else {
+                Circle().fill(colour)
+            }
+        }
+        .frame(width: Tokens.Chrome.swatchSize, height: Tokens.Chrome.swatchSize)
+        .clipShape(Circle())
+        .overlay {
+            Circle().strokeBorder(Tokens.Palette.sheetInk, lineWidth: Tokens.Chrome.separatorWidth)
+        }
+    }
+
     /// The selected swatch: the first, because it is the sheet's own blue (D-188).
     private var selectedSwatch: Int { 0 }
+
+    /// The sheet's fill, from the far end at the top edge to the near end at the base — the page's own
+    /// colour, and the source of the first swatch's paint (D-155, D-197).
+    private var sheetFill: LinearGradient {
+        LinearGradient(
+            colors: [Tokens.Palette.sheetDeep, Tokens.Palette.sheet],
+            startPoint: .top,
+            endPoint: .bottom
+        )
+    }
+
+    /// How far the picker's row sits below the sheet's top edge — the sheet's height less the block's
+    /// standoff from the base, the five full sections under the picker, the picker's own section, the
+    /// padding above its block of swatches, and half a swatch to the row's centre. Written as those
+    /// terms rather than as 126, so moving the picker moves the first swatch's colour with it.
+    private func distanceFromSheetTop(row: Int) -> CGFloat {
+        let block = 2 * Tokens.Chrome.swatchSize + Tokens.Chrome.swatchRowGap
+        let above = Tokens.Chrome.sheetHeight - Tokens.Chrome.sheetBlockBottom
+            - 5 * Tokens.Chrome.fieldHeight - Tokens.Chrome.fieldPickerHeight
+        return above + (Tokens.Chrome.fieldPickerHeight - block) / 2 + Tokens.Chrome.swatchSize / 2
+            + CGFloat(row) * (Tokens.Chrome.swatchSize + Tokens.Chrome.swatchRowGap)
+    }
 
     /// Half the distance between one swatch's centre and the next — the stagger's own step.
     private var swatchHalfPitch: CGFloat {
@@ -553,7 +598,8 @@ struct OnboardingScreen: View {
         [
             // The page's own colour, then the cool run; the bottom row reverses into the warm end,
             // so the two rows read as one sweep from the surface outward and back (D-189). The first
-            // is drawn as no fill at all, because its colour *is* the surface — see `swatchRow`.
+            // is only nominal here: `swatch` paints it with the sheet's gradient, since its colour
+            // *is* the surface.
             Tokens.Palette.swatch1, Tokens.Palette.swatch2, Tokens.Palette.swatch3,
             Tokens.Palette.swatch4, Tokens.Palette.swatch5, Tokens.Palette.swatch6,
             Tokens.Palette.swatch7, Tokens.Palette.swatch8, Tokens.Palette.swatch9,

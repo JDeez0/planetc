@@ -215,6 +215,8 @@ may be built on them.
 193. 2026-12-06 — The render verifies itself: a third defect, and the instrument that finds it
 194. 2026-12-06 — S5 verified: sixteen measurements green, two questions for the founder
 195. 2026-12-06 — `reference/`: an archive of how the best-looking apps are made
+196. 2026-12-06 — The glow spreads instead of outlining
+197. 2026-12-06 — A swatch needs an edge, and the page's colour is painted rather than shown
 
 ## Current truth (read first)
 
@@ -5000,3 +5002,57 @@ until a surface is being drawn, and nothing in it can widen the plan.
 
 **Status:** built by assistant, structure chosen by the founder (location,
 depth, and authority were put as a forced choice the same day).
+
+## 2026-12-06 — The glow spreads instead of outlining
+
+**Decision.** `chrome.sheet.glow` goes **18 → 40 pt** and the blurred silhouette behind the surface goes
+**0.45 → 0.30** opacity. Nothing else about the sheet changes.
+
+**Why.** D-194 measured the glow across the panel's base and found a halo of about fifteen points of
+luminance confined to six, then recorded the founder's ruling that the two things numbers could not settle
+did not matter. He has since re-ruled the glow *is* wrong, and the measurement says why: an 18 pt blur on a
+680 pt-wide silhouette spreads roughly one and a half blade-widths past the edge, which is the profile of a
+stroke, not of light. A blur radius is a *distance*, so tripling it and dropping the weight is the same
+quantity of light spread over nine times the area — which is what gathering light does. The founder's
+instruction was that it must read as light.
+
+**Consequence.** `paper.py`'s `stdDeviation` follows the token (`glow / 3`, so 13.3), and its opacity follows
+the Swift. The render is the proof: at 0.30 the halo should measure as a gradual falloff over roughly 30 pt
+rather than a step over 6. **The founder proposed this value; it supersedes D-194's first question.**
+
+**Status:** decided by the founder, implemented by assistant. Unrendered.
+
+## 2026-12-06 — A swatch needs an edge, and the page's colour is painted rather than shown
+
+**Decision.** Two changes to the colour picker, and one to the instrument.
+
+1. **Every swatch wears a hairline edge** — `chrome.separator.width`, in `sheetInk`, one of them wearing it
+   too. The selected swatch keeps its wider ring; nothing else about the picker moves.
+2. **The first swatch is painted with the sheet's own gradient**, in the sheet's own coordinates, clipped to
+   the disc — not with `color.swatch.1`'s hex, and no longer left as a hole.
+3. **`scripts/verify.py` samples it.** One new measurement: the disc's centre against the surface 26 pt to
+   its right, max channel difference ≤ 3/255.
+
+**Why.** D-194's second question was that an unpainted ring reads as *unset* rather than as "the page's own
+colour, chosen". The founder's instruction was to pick whatever makes the most sense, looks best and is most
+robust, so: the painting is a correctness point, and the edge is the legibility point, and they are two
+different points. **Painting the disc alone would have changed no pixel** — the surface showing through and
+the surface drawn are the same image — so the fix that matters is the edge, which is what makes eleven chips
+read as eleven chips instead of ten chips and a hole. The gradient rather than a hex is for robustness: a
+disc 120 pt down a gradient is not any single value of it (D-189's finding), so a hex would go stale the
+moment the surface moved, while a gradient drawn in page coordinates cannot.
+
+**Why the measurement, and why it is a subtraction.** `distanceFromSheetTop` is now the one number in the
+picker that is *derived* rather than stated — the sheet's height less the block's standoff, five sections,
+the picker's section, the padding above the block, and half a swatch. Four renders measured the picker's
+geometry and none could see a colour, so a drifted derivation would have been invisible until someone looked
+at a screenshot and trusted their eye. The probe is the same instrument D-193 introduced, pointed at the one
+thing its sixteen measurements left unmeasured.
+
+**Consequence.** `design/tokens.md`'s row for `color.swatch.1` now says the hex is nominal and the paint is
+the gradient. `paper.py` gains a `userSpaceOnUse` copy of the sheet's gradient for exactly this use, and
+draws the edge on every disc. The eleven swatches are otherwise unchanged. **This supersedes D-194's second
+question.**
+
+**Status:** decided by the founder (who left the pick to the assistant), implemented and checked green by
+assistant. The probe is unproven until the next render.

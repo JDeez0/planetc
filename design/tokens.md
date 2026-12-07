@@ -103,7 +103,7 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `chrome.field.inset` | dimension | `16pt` | P | S1 | the form's inner rail, inside the box's edge — the dividers run the full box, the content stops here (D-178) |
 | `chrome.field.boxRadius` | dimension | `20pt` | P | S1 | the corner radius of the hairline box the whole form sits in (D-177) |
 | `chrome.separator.width` | dimension | `0.5pt` | P | S1 | the hairline between form groups — a separator, not a rule |
-| `color.swatch.1` | color | `#8FA5BA` | P | S1 | the colour picker's swatch 1 of eleven — muted a quarter, the surface's own colour, drawn as the surface itself — no fill, so only the selection ring shows it (D-189) |
+| `color.swatch.1` | color | `#8FA5BA` | P | S1 | the colour picker's swatch 1 of eleven — muted a quarter, the surface's own colour, painted with the sheet's own gradient clipped to the disc rather than with this hex, since no one value of a gradient is exact on it (D-189, D-197) |
 | `color.swatch.2` | color | `#5298CC` | P | S1 | the colour picker's swatch 2 of eleven — muted a quarter, the picker's top row, running cool from the page's blue (D-189) |
 | `color.swatch.3` | color | `#40A29A` | P | S1 | the colour picker's swatch 3 of eleven — muted a quarter, the picker's top row, running cool from the page's blue (D-189) |
 | `color.swatch.4` | color | `#44A36D` | P | S1 | the colour picker's swatch 4 of eleven — muted a quarter, the picker's top row, running cool from the page's blue (D-189) |
@@ -114,7 +114,7 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `color.swatch.9` | color | `#D06352` | P | S1 | the colour picker's swatch 9 of eleven — muted a quarter, the picker's bottom row, running warm-to-violet from its left (D-189) |
 | `color.swatch.10` | color | `#D68A3D` | P | S1 | the colour picker's swatch 10 of eleven — muted a quarter, the picker's bottom row, running warm-to-violet from its left (D-189) |
 | `color.sheetInk` | color | `#5E6B77` | P | S1 | the plan sheet's one ink: every label **and** every divider use it (founder, 6 Dec; D-168) |
-| `chrome.sheet.glow` | dimension | `18pt` | P | S1 | the blur radius of the glow that rims the sheet's curve (D-155) |
+| `chrome.sheet.glow` | dimension | `40pt` | P | S1 | the blur radius of the glow that rims the sheet's curve — 18 measured as an outline at 15 pt, so it spreads four times as far at two-thirds the weight (D-155, D-196) |
 | `chrome.sheet.height` | dimension | `698pt` | P | S1 | the plan sheet's height, measured from the screen's top edge; its bottom edge is the curve (D-151) |
 | `chrome.sheet.padding` | dimension | — | O | S2 | |
 

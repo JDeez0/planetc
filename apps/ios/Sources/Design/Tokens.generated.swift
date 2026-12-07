@@ -122,7 +122,7 @@ enum Tokens {
         static let pillRadius: CGFloat = 14
         static let separatorWidth: CGFloat = 0.5
         static let sheetBlockBottom: CGFloat = 104
-        static let sheetGlow: CGFloat = 18
+        static let sheetGlow: CGFloat = 40
         static let sheetHeight: CGFloat = 698
         static let swatchGap: CGFloat = 16
         static let swatchLabelWidth: CGFloat = 68

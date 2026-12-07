@@ -108,6 +108,13 @@ class Shot:
             return [round(sum(g) / len(g), 1) for g in out]
         return [round(CANVAS_H - sum(g) / len(g) / self.scale, 1) for g in out]
 
+    def rgb(self, x, y):
+        """The pixel at (`x`, `y`), where `y` counts up from the page's bottom edge."""
+        px, py = int(round(x * self.scale)), int(round((CANVAS_H - y) * self.scale))
+        if not (0 <= px < self.w and 0 <= py < self.h):
+            return None
+        return self.px[px, py]
+
     # -- colour -----------------------------------------------------------
     def blob(self, hexv, y_lo, y_hi, x_lo=0, x_hi=None, tol=26, min_px=300):
         """Centroid and diameter of the pixels matching `hexv` inside a window."""
@@ -229,6 +236,22 @@ def main(argv):
         check("bottom row 1st swatch x", first, bottom[0][0])
         check("bottom row y", bot_y, bottom[0][1])
     check("swatches found", 10, len(found))
+
+    # the first swatch is the page's own colour, so it must match the surface beside it: the sheet's
+    # gradient drawn in page coordinates and clipped to the disc (D-197). A derivation that has drifted
+    # — the one number here that is derived rather than stated — shows up as a step; nothing else in
+    # this file measures colour, and four renders of geometry could not see it.
+    one_x = rail_l + label_w + gap + swatch / 2
+    disc, near = shot.rgb(one_x, top_y), shot.rgb(one_x + 26, top_y)
+    if disc and near:
+        step = max(abs(a - b) for a, b in zip(disc, near))
+        ok = step <= 3
+        failures += 0 if ok else 1
+        rows.append(("swatch 1 is the surface (Δ/255)", "≤ 3", str(step),
+                     "ok" if ok else "a step", ok))
+    else:
+        failures += 1
+        rows.append(("swatch 1 is the surface (Δ/255)", "≤ 3", "—", "missing", False))
 
     width = max(len(r[0]) for r in rows)
     print(f"   {'measurement'.ljust(width)}  {'expect':>7}  {'found':>7}  {'Δ':>6}")

@@ -1,13 +1,13 @@
 # Progress
 
-**Last updated:** 2026-12-06
+**Last updated:** 2026-12-07
 **Phase:** planning — documents only, plus the one reference screen and its render pipeline (D-23, D-104)
 **Repo:** `github.com/JDeez0/planetc` (private), branch `master`
 
 ## Where we are
 
 **The product model is closed.** Every object, every rule of the loop, the economy
-and the object set has a decision behind it: 195 entries, contiguous, none missing —
+and the object set has a decision behind it: 197 entries, contiguous, none missing —
 the product rules plus **D-100…D-116**, the method entries (design order, the
 onboarding composition, the copy protocol, the roles, the artifacts, the register,
 who authors, how the founder is prodded), the render pipeline's five (D-112…D-116),
@@ -24,7 +24,10 @@ the origin to the page's bottom edge without moving a single element; **D-133** 
 40 pt cells at the page's own bottom edge and moved the whole composition 6 pt with them; **D-135** raised S2's third line and colourways another 20 pt; **D-136** settled the `continue` capsule at 44 pt with a 1 pt muted outline; **D-137** raised S3's sun another 20 pt; **D-138** dropped S3b's second line and gave all three S3 states the same sun; **D-139** reduced S4 to one sentence over the sun and made one row hold the sun everywhere; **D-140** put `continue` back on a single row, so all three screens agree; **D-141** made the point count a solid `W` badge and a gold number starting on S3c; **D-142** set the `continue` label one point under the statement size; **D-143** made the point
 badge a grey tile centred on the digit; **D-144** centred S4's sentence seven cells up; and **D-145**
 stopped the token generator hand-listing its enums, and **D-195** gave the craft material one
-home in `reference/` as an archive that may inform a session but never adds scope.
+home in `reference/` as an archive that may inform a session but never adds scope. On 7 Dec the founder
+re-ruled D-194's two open questions: **D-196** spreads the sheet's glow (18 → 40 pt, 0.45 → 0.30) so it
+reads as light, and **D-197** gives every swatch a hairline edge and paints the first with the sheet's own
+gradient — plus the first *colour* measurement in `verify.py`.
 
 Four entries still defer a *rule* rather than a value, and they are named debt, not
 closure: D-62's `0` key, D-88's burst-or-wobble, D-69's time-with-no-date state,

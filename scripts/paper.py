@@ -446,8 +446,14 @@ def main(argv):
                     f'<feGaussianBlur stdDeviation="{glow / 3:g}"/></filter>'
                     f'<linearGradient id="sheetfill" x1="0" y1="0" x2="0" y2="1">'
                     f'<stop offset="0" stop-color="{sheet_deep}"/><stop offset="1" stop-color="{sheet}"/>'
+                    f'</linearGradient>'
+                    # the same fill in *page* coordinates, so anything that must be the page's own
+                    # colour can take it verbatim instead of guessing a hex (D-197)
+                    f'<linearGradient id="pagecolor" gradientUnits="userSpaceOnUse" '
+                    f'x1="0" y1="0" x2="0" y2="{base:g}">'
+                    f'<stop offset="0" stop-color="{sheet_deep}"/><stop offset="1" stop-color="{sheet}"/>'
                     f'</linearGradient></defs>'
-                    f'<path d="{path}" fill="{sheet}" opacity="0.45" filter="url(#sheetglow)"/>'
+                    f'<path d="{path}" fill="{sheet}" opacity="0.30" filter="url(#sheetglow)"/>'
                     f'<path d="{path}" fill="url(#sheetfill)"/>'
                 )
                 # the block: five sections of two cells each, dividers on the boundaries, every run
@@ -522,16 +528,25 @@ def main(argv):
                         ring = token(tokens, "chrome.swatch.ring", 8)
 
                         def dot(i, cx, cy):
-                            # the first is the surface itself: no fill, so the sheet shows through (D-189)
+                            # the first *is* the page's own colour — the sheet's gradient in page
+                            # coordinates, so it lands on whatever the surface reads at that point
+                            # (D-189, D-197); a flat hex could not
                             if i == 0:
                                 body.append(
-                                    f'<circle cx="{cx:g}" cy="{cy:g}" r="{sw / 2:g}" fill="none"/>'
+                                    f'<circle cx="{cx:g}" cy="{cy:g}" r="{sw / 2:g}" '
+                                    f'fill="url(#pagecolor)"/>'
                                 )
                             else:
                                 colour = token(tokens, f"color.swatch.{i + 1}", "#5B8DEF")
                                 body.append(
                                     f'<circle cx="{cx:g}" cy="{cy:g}" r="{sw / 2:g}" fill="{colour}"/>'
                                 )
+                            # every disc wears an edge: without one the first is a hole in the
+                            # surface, which is what made it read as unset (D-197)
+                            body.append(
+                                f'<circle cx="{cx:g}" cy="{cy:g}" r="{sw / 2 - sep_w:g}" '
+                                f'fill="none" stroke="{ink}" stroke-width="{sep_w:g}"/>'
+                            )
                             if i == 0:      # the selection ring, in the dividers' style (D-188)
                                 body.append(
                                     f'<circle cx="{cx:g}" cy="{cy:g}" r="{(sw + ring) / 2:g}" '
