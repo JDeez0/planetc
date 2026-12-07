@@ -115,6 +115,7 @@ enum Tokens {
         static let fieldGap: CGFloat = 48
         static let fieldHeight: CGFloat = 80
         static let fieldInset: CGFloat = 16
+        static let fieldPickerHeight: CGFloat = 100
         static let fieldTitleHeight: CGFloat = 80
         static let gutter: CGFloat = 24
         static let pillPadX: CGFloat = 26
@@ -124,9 +125,8 @@ enum Tokens {
         static let sheetBlockBottom: CGFloat = 70
         static let sheetGlow: CGFloat = 18
         static let sheetHeight: CGFloat = 654
-        static let swatchLabelWidth: CGFloat = 72
-        static let swatchRowGap: CGFloat = 8
-        static let swatchSize: CGFloat = 28
+        static let swatchRowGap: CGFloat = 6
+        static let swatchSize: CGFloat = 30
         static let tabBarHeight: CGFloat = 84
         static let tabGlyph: CGFloat = 22
         static let topAir: CGFloat = 64

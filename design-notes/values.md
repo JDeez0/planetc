@@ -93,11 +93,11 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `chrome.separator.width` | `0.5 pt` | P | S1 |
 | `chrome.field.columnLeft` | `100 pt` | P | S1 |
 | `chrome.field.columnRight` | `300 pt` | P | S1 |
-| `chrome.swatch.size` | `28 pt` | P | S1 |
-| `chrome.swatch.labelWidth` | `72 pt` | P | S1 |
-| `chrome.swatch.rowGap` | `8 pt` | P | S1 |
+| `chrome.swatch.size` | `30 pt` | P | S1 |
+| `chrome.swatch.rowGap` | `6 pt` | P | S1 |
 | `chrome.field.boxRadius` | `20 pt` | P | S1 |
 | `chrome.field.inset` | `16 pt` | P | S1 |
+| `chrome.field.pickerHeight` | `100 pt` | P | S1 |
 | `avatar.diameter` | `56 pt` | P | S1→S12 |
 | `grid.cell` | `40 pt` | P | S1 |
 | `dub.width` | `200 pt` | P | S1 |

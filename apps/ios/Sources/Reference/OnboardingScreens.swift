@@ -396,7 +396,12 @@ struct OnboardingScreen: View {
                     ZStack(alignment: .bottom) {
                         RoundedRectangle(cornerRadius: Tokens.Chrome.fieldBoxRadius, style: .continuous)
                             .strokeBorder(Tokens.Palette.sheetInk, lineWidth: Tokens.Chrome.separatorWidth)
-                            .frame(width: 8 * Tokens.Grid.cell, height: 12 * Tokens.Grid.cell)
+                            .frame(
+                                width: 8 * Tokens.Grid.cell,
+                                // the box wraps the form, so its height is the form's: five sections
+                                // and the picker's taller one
+                                height: 5 * Tokens.Chrome.fieldHeight + Tokens.Chrome.fieldPickerHeight
+                            )
                         sheetForm
                     }
                     .padding(.bottom, Tokens.Chrome.sheetBlockBottom)
@@ -426,7 +431,7 @@ struct OnboardingScreen: View {
         // line**, and each section's content is centred between the two lines that bound it. Bottom
         // up: Title, Description, the date pair, repeat, gate (founder, 6 Dec; D-168).
         VStack(spacing: 0) {
-            section(colourPicker)
+            section(colourPicker, height: Tokens.Chrome.fieldPickerHeight)
             section(row(Copy.c066))
             section(row(Copy.c024))
             section(datePair)
@@ -439,9 +444,13 @@ struct OnboardingScreen: View {
     /// A section: its content centred in `chrome.field.height`, with the hairline that closes it drawn
     /// *inside* the section — one line per boundary, and the grid stays exact because the line costs no
     /// height.
-    private func section<Content: View>(_ content: Content, dividerBelow: Bool = true) -> some View {
+    private func section<Content: View>(
+        _ content: Content,
+        height: CGFloat? = nil,
+        dividerBelow: Bool = true
+    ) -> some View {
         content
-            .frame(height: Tokens.Chrome.fieldHeight)
+            .frame(height: height ?? Tokens.Chrome.fieldHeight)
             .frame(maxWidth: .infinity)
             .overlay(alignment: .bottom) {
                 if dividerBelow {
@@ -454,28 +463,30 @@ struct OnboardingScreen: View {
             }
     }
 
-    /// The colour picker: **twelve swatches, two rows of six**, in equal cells so the spacing is even
-    /// and the columns line up; `Color:` takes the leading `chrome.swatch.labelWidth` of the top row
-    /// and the bottom row is indented by the same, inside the form's `chrome.field.inset` rail.
-    /// Six cells of 36 pt with a 28 pt dot leave exactly an 8 pt gap — the project's own step — and
-    /// the two 28 pt rows with an 8 pt gap are 64 pt inside an 80 pt section (founder, 6 Dec; D-178).
+    /// The colour picker: **the label above two rows of six**, which the 100 pt section finally has
+    /// room for. The rows use the whole rail, so six cells of 48.3 pt with a 30 pt dot leave an
+    /// 18.3 pt gap — the swatches are both larger and far more spacious than they could be inline
+    /// (founder, 6 Dec; D-179).
     private var colourPicker: some View {
         VStack(spacing: Tokens.Chrome.swatchRowGap) {
-            HStack(spacing: 0) {
-                Text(Copy.c069)
-                    .typeStyle(Tokens.TypeScale.statement, color: Tokens.Palette.sheetInk)
-                    .frame(width: Tokens.Chrome.swatchLabelWidth, alignment: .leading)
-                swatchRow(0..<6)
-            }
-            HStack(spacing: 0) {
-                Color.clear.frame(width: Tokens.Chrome.swatchLabelWidth)
-                swatchRow(6..<12)
-            }
+            Text(Copy.c069)
+                .typeStyle(Tokens.TypeScale.statement, color: Tokens.Palette.sheetInk)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            swatchRow(0..<6)
+            swatchRow(6..<12)
         }
         .padding(.horizontal, Tokens.Chrome.fieldInset)
     }
 
     /// Six swatches in equal cells, so their spacing is even and their columns line up.
+    /// `Day` and `time` share a section, each centred on its own column: 2.5 and 7.5 cells.
+    private var datePair: some View {
+        ZStack {
+            plain(Copy.c067).position(x: Tokens.Chrome.fieldColumnLeft, y: Tokens.Chrome.fieldHeight / 2)
+            plain(Copy.c068).position(x: Tokens.Chrome.fieldColumnRight, y: Tokens.Chrome.fieldHeight / 2)
+        }
+    }
+
     private func swatchRow(_ range: Range<Int>) -> some View {
         HStack(spacing: 0) {
             ForEach(Array(swatches[range].enumerated()), id: \.offset) { entry in

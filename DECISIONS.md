@@ -198,6 +198,7 @@ may be built on them.
 176. 2026-12-06 — Twelve swatches, more distinct hues, and a label at 20
 177. 2026-12-06 — The form sits in a box on x 1–9, y 7–19
 178. 2026-12-06 — The picker's spacing, worked out rather than guessed
+179. 2026-12-06 — The picker's section is 100, and the label goes above
 
 ## Current truth (read first)
 
@@ -4506,3 +4507,41 @@ earlier, and they cannot both hold — if the alignment matters more, the raise 
 one number.
 
 **Status:** decided by founder (6 Dec); assistant worked out the spacing and recorded the trade-off.
+
+## 2026-12-06 — The picker's section is 100, and the label goes above
+
+**Decision.** The colour picker's section is **`chrome.field.pickerHeight` 100** — 20 taller than the
+other five — and the 20 pt buys the thing that resolves every earlier compromise: **`Color:` moves above
+the rows**, so the two rows of six get the **whole rail** instead of sharing it with a label.
+
+| | before | after |
+|---|---|---|
+| swatch diameter | 28 | **30** |
+| gap between swatches | 8.3 | **18.3** |
+| label | inline, taking 72 of the row | above, on the rail |
+| section | 80 | **100** |
+
+**Why.** The founder, 6 Dec: *"lets make the color section 20pt taller; design the interior of it to be as
+aesthetic/spacious as possible, leave the rest of the sheet the same. the color sawtches need to be able to
+be a bit larger and more spaciously spaced."*
+
+**Why the label had to move.** Twelve swatches are **width-bound**, not height-bound: six cells across the
+290 pt rail with the label taking 72 left 36.3 pt per cell, so a 28 pt dot could only have an 8.3 pt gap,
+and 30 pt would have been 6.3 — the opposite of spacious. Moving the label out of the row gives every cell
+48.3 pt, which is an 18.3 pt gap at 30 pt. The extra height is what pays for the label's line above; the
+swatches themselves get their space from *width*, and the taller section is what frees the width.
+
+**Alternatives.** Keep the label inline and use the extra 20 pt for vertical air alone (rejected: it leaves
+the gaps at 8.3, which is the thing the founder asked to grow). Three rows of four (rejected: 3 × 30 plus
+gaps does not fit 100 pt, and two rows are a single control's ranks rather than a grid of three).
+
+**Consequences.** `chrome.swatch.labelWidth` is deleted — nothing shares the row with the label now. The
+**box wraps the form rather than the cells**: it is 500 pt tall, which is not a multiple of 40, because it
+is `5 × chrome.field.height + chrome.field.pickerHeight`. That is a deliberate change of principle — the
+box follows the form, where before both followed the cell — and it is written as one expression so the two
+cannot drift. The block's floor is still 290 and the box still ends where the form's floor does, so the
+sheet's lower geometry is unchanged, as instructed. **Twice now a block replacement has swallowed a
+neighbouring declaration** (`datePair`, both times) and the file still parsed; `AGENTS.md` §2d now says to
+gate before committing for exactly that reason.
+
+**Status:** decided by founder (6 Dec); assistant worked out that the space had to come from the width.

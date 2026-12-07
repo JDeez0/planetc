@@ -462,7 +462,9 @@ def main(argv):
                 col_right = token(tokens, "chrome.field.columnRight", 300)
 
                 line_h = body_size * 1.41
-                top = base - 70 - sec * 6           # six sections above the box's floor (D-177/178)
+                picker_h = token(tokens, "chrome.field.pickerHeight", 100)
+                form_h = sec * 5 + picker_h
+                top = base - 70 - form_h            # the form, and the box around it (D-177…179)
 
                 def text_at(top_y, text, size, colour, x, width, align):
                     texts.append(
@@ -476,7 +478,7 @@ def main(argv):
 
                 body.append(
                     f'<rect x="{Tokens_cell:g}" y="{top:g}" '
-                    f'width="{8 * Tokens_cell:g}" height="{12 * Tokens_cell:g}" '
+                    f'width="{8 * Tokens_cell:g}" height="{form_h:g}" '
                     f'rx="{token(tokens, "chrome.field.boxRadius", 20):g}" fill="none" '
                     f'stroke="{ink}" stroke-width="{sep_w:g}"/>'
                 )
@@ -489,9 +491,11 @@ def main(argv):
                     (words.get("C-022", "Description"), None),
                     (words.get("C-021", "Title"), title_size),
                 ]
+                heights = [picker_h] + [sec] * 5
                 for i, (label, size) in enumerate(rows):
-                    y = top + i * sec
-                    bottom = y + sec
+                    y = top + sum(heights[:i])
+                    sec_here = heights[i]
+                    bottom = y + sec_here
                     if i < len(rows) - 1:        # every boundary carries a line
                         body.append(
                             f'<rect x="{Tokens_cell:g}" y="{bottom:g}" '
@@ -503,15 +507,17 @@ def main(argv):
                         row_gap = token(tokens, "chrome.swatch.rowGap", 8)
                         label_w = token(tokens, "chrome.swatch.labelWidth", 72)
                         inset = token(tokens, "chrome.field.inset", 16)
-                        block_h = sw * 2 + row_gap
-                        btop = y + (sec - block_h) / 2
-                        cy1, cy2 = btop + sw / 2, btop + sw + row_gap + sw / 2
+                        block_h = sw * 2 + row_gap + line_h
+                        btop = y + (sec_here - block_h) / 2
+                        cy1 = btop + line_h + row_gap + sw / 2
+                        cy2 = cy1 + sw / 2 + row_gap + sw / 2
                         rail_l = Tokens_cell + inset
                         rail_r = canvas["width"] - Tokens_cell - inset
-                        text_at(cy1 - line_h / 2, words.get("C-069", "Color:"), body_size, ink,
-                                rail_l, label_w, "left")
-                        grid_x = rail_l + label_w
-                        area = rail_r - grid_x
+                        # the label sits above the rows now, on the rail (D-179)
+                        text_at(btop, words.get("C-069", "Color:"), body_size, ink,
+                                rail_l, rail_r - rail_l, "left")
+                        grid_x = rail_l
+                        area = rail_r - rail_l
                         cell = area / 6
 
                         def dot(i, cx, cy):
@@ -523,7 +529,7 @@ def main(argv):
                             dot(6 + col, grid_x + cell * (col + 0.5), cy2)
                     elif isinstance(label, tuple):
                         for name, cx in zip(label, (col_left, col_right)):
-                            text_at(bottom - (sec + line_h) / 2, name, body_size, ink, cx - 60, 120, "center")
+                            text_at(bottom - (sec_here + line_h) / 2, name, body_size, ink, cx - 60, 120, "center")
                     else:
                         s_here = size or body_size
                         weight_here = 300 if size else 400      # the Title takes the lighter face (D-171)

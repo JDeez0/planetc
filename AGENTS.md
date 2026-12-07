@@ -224,7 +224,9 @@ scripts/render.sh                        # ~9 min: triggers `ios-render`, pulls 
   | does it still compile | `WORKFLOW=ios-compile scripts/render.sh` | ~2 min |
   | is the type right, the colour, the blur, the glow | `scripts/render.sh` | ~9 min |
 
-  So: **batch Swift edits and gate once**, not once per edit — a gate after every small change is the
+  Two things learned the hard way: a **block replacement can swallow the declaration next to it** —
+  twice now a `datePair` vanished and the file still *parsed*, so only the compile caught it. Gate
+  **before committing**, not after. And **batch Swift edits and gate once**, not once per edit — a gate after every small change is the
   middle tier being spent like the first. Copy and token *values* need no gate at all; only a change
   in the shape of the code does. And nothing but a render can answer a question about type, colour or
   a blur — `paper.py` draws an approximation in the browser's font and has no Core Animation, which is

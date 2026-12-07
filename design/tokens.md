@@ -89,15 +89,15 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `chrome.pillRadius` | dimension | `14pt` | P | S1 | the pill's corner radius |
 | `avatar.diameter` | dimension | `56pt` | P | S1→S12 | the five circles offered in onboarding S2, and the sun's avatar thereafter |
 | `chrome.field.height` | dimension | `80pt` | P | S1 | a field section's height — two cells, so every divider falls on a 40 pt line (D-168) |
+| `chrome.field.pickerHeight` | dimension | `100pt` | P | S1 | the colour picker's section, 20 taller than the rest so its label can sit above two rows (D-179) |
 | `chrome.field.titleHeight` | dimension | `80pt` | P | S1 | the Title section, the same height as the others; only its type is larger |
 | `chrome.field.gap` | dimension | `48pt` | P | S1 | the gap between two things side by side |
 | `chrome.sheet.blockBottom` | dimension | `70pt` | P | S1 | the sheet's form block stands this far off its curved base |
 | `chrome.field.columnLeft` | dimension | `100pt` | P | S1 | the left of a pair — the centre of the first button, at 2.5 cells (D-164) |
 | `chrome.field.columnRight` | dimension | `300pt` | P | S1 | the right of a pair — the centre of the second button, at 7.5 cells |
-| `chrome.swatch.size` | dimension | `28pt` | P | S1 | one swatch's circle in the picker |
+| `chrome.swatch.size` | dimension | `30pt` | P | S1 | one swatch's circle in the picker |
 | `chrome.field.inset` | dimension | `16pt` | P | S1 | the form's inner rail, inside the box's edge — the dividers run the full box, the content stops here (D-178) |
-| `chrome.swatch.labelWidth` | dimension | `72pt` | P | S1 | how much of the top row `Color:` owns, so the two rows share their columns; six 36 pt cells with a 28 pt dot leave an 8 pt gap (D-178) |
-| `chrome.swatch.rowGap` | dimension | `8pt` | P | S1 | between the picker's two rows |
+| `chrome.swatch.rowGap` | dimension | `6pt` | P | S1 | between the picker's two rows |
 | `chrome.field.boxRadius` | dimension | `20pt` | P | S1 | the corner radius of the hairline box the whole form sits in (D-177) |
 | `chrome.separator.width` | dimension | `0.5pt` | P | S1 | the hairline between form groups — a separator, not a rule |
 | `color.swatch.1` | color | `#E5533D` | P | S1 | the colour picker's swatch 1 of twelve — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
