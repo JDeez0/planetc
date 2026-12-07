@@ -47,8 +47,9 @@ PAGE = """<!doctype html>
   .bar button {{ font:inherit; color:#9C9CA8; background:#17171F; border:1px solid #26262F;
                 border-radius:6px; padding:3px 10px; cursor:pointer }}
   .bar button.on {{ color:#0B0B10; background:#DCEBFF; border-color:#DCEBFF }}
+  /* the same hairline outline as the sheet, so the screen's edge is visible with the grid off */
   .shot {{ position:relative; width:402px; height:874px; border-radius:11px; overflow:hidden;
-          box-shadow:0 6px 28px #000a; background:{base} }}
+          box-shadow:0 6px 28px #000a, 0 0 0 1px #FFFFFF3D; background:{base} }}
   .shot img {{ width:402px; display:block }}
   .paper, .pngwrap {{ position:absolute; inset:0 }}
   .paper {{ background:{base} }}

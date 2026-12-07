@@ -21,5 +21,12 @@ a multiple of 4 and a whole cell is a multiple of 40.
 | `sun` | S3, S3b, S3c, S4 | centre 201 | centre **520** | 354 | the user's icon — one place on every screen that shows it (D-139); 13 cells above the page's edge |
 | `count` | S3c, S4 | right 378 | baseline **792** | 82 | the point count — badge and number — on the grid, right edge at the gutter |
 | `plans.line1` | S4 | centre 201 | baseline **280** | 594 | the plan sentence — centred on the screen's middle, seven cells up from the page's edge |
+| `plan.row1` | S5, S5b | left 24 | top **768** | 106 | the sheet's field 1 — Title |
+| `plan.row2` | S5, S5b | left 24 | top **724** | 150 | the sheet's field 2 — Description |
+| `plan.row3` | S5, S5b | left 24 | top **680** | 194 | the sheet's field 3 — Day and time |
+| `plan.row4` | S5, S5b | left 24 | top **636** | 238 | the sheet's field 4 — repeat |
+| `plan.row5` | S5, S5b | left 24 | top **592** | 282 | the sheet's field 5 — streak?  ·  1.5x points |
+| `plan.row6` | S5, S5b | left 24 | top **548** | 326 | the sheet's field 6 — photo |
+| `plan.row7` | S5, S5b | left 24 | top **504** | 370 | the sheet's field 7 — score |
 
 An element with no call site is dead; `scripts/check.sh` fails on one.

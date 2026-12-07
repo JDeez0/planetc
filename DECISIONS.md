@@ -168,6 +168,7 @@ may be built on them.
 146. 2026-12-06 — The toolchain is pinned, and a `Shape` is not main-actor
 147. 2026-12-06 — An element's origin is the screen's origin, not its parent's
 148. 2026-12-06 — A compile-only workflow answers the question `check.sh` cannot
+149. 2026-12-06 — The plan sheet is seven placed rows, not a stack
 
 ## Current truth (read first)
 
@@ -3669,3 +3670,30 @@ run cheaply. `check.sh` keeps its token-name check as the zero-cost early warnin
 the truth. This entry is written after the gate was validated by running it.
 
 **Status:** decided by the assistant (6 Dec).
+
+## 2026-12-06 — The plan sheet is seven placed rows, not a stack
+
+**Decision.** S5's seven fields are **seven placed rows** — `plan.row1…7` in the manifest — rather
+than a `VStack` inside a fraction-padded box. Each row's **top** is a manifest `y`, its height is
+`chrome.row.height` (44 pt), and the rows sit 44 pt apart: field one's top is 106 pt down, field seven's
+is 370. Labels are the body size in `base` at 75%; the first three fields carry a hairline rule and the
+last four a toggle.
+
+**Why.** S5 and S5b were the last surfaces placed by canvas fractions (`0.055`, `0.075`, `0.16`), and a
+form whose rows are laid out by a stack cannot be judged row by row — a change to one row's height
+moves every row below it. With rows in the manifest, "the streak field is 8 pt low" is one number.
+
+**Alternatives.** Keep the stack and manifest only the sheet's frame (rejected: it leaves the interior
+unaddressable, which is the debt D-129 named). Place every row by a shared rhythm token rather than
+seven explicit y values (rejected: the rhythm is real, but the founder will want one row to differ, and
+that is one edit here rather than a new parameter).
+
+**Consequences.** The sheet's height is **still a fraction** of the canvas (`0.75`) and is now the last
+one in onboarding — named as debt for S10, when the sheet is designed rather than framed. The "test"
+caption on S5b is placed off `plan.row1` rather than at `0.16`, so it no longer floats. The rows carry
+`base` ink on the blue sheet, and the toggle is 34×20 with `base` at 25% — provisional values, like
+everything else at `P`. Nothing has been rendered since: the sheet's new layout is unjudged, and a
+render is one command away.
+
+**Status:** decided by the assistant (6 Dec) — spacing is an instrument value (D-109); the founder
+judges it on the render.

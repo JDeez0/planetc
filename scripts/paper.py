@@ -100,8 +100,11 @@ PAGE = """<!doctype html>
   .shot {{ display:grid; grid-template-columns:22px 402px; grid-template-rows:16px 874px }}
   .rt {{ grid-column:2; grid-row:1; position:relative }}
   .rl {{ grid-column:1; grid-row:2; position:relative }}
+  /* the screen's own edge: a hairline outline, so a panel still reads as a screen with the grid
+     off — box-shadow rather than border, so it follows the corner radius and costs no layout */
   .panel {{ grid-column:2; grid-row:2; position:relative; width:402px; height:874px;
-           border-radius:11px; overflow:hidden; background:{base}; box-shadow:0 6px 28px #000a }}
+           border-radius:11px; overflow:hidden; background:{base};
+           box-shadow:0 6px 28px #000a, 0 0 0 1px #FFFFFF3D }}
   .rt i, .rl i {{ position:absolute; font:9.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
                  color:#7C8AA0; font-style:normal; white-space:nowrap }}
   .rt i {{ top:2px; transform:translateX(-50%) }}
@@ -422,18 +425,41 @@ def main(argv):
                 body.append(svg_text("1", num_x, baseline, size, 400, gold, "end"))
                 notes.append("the count · a W badge centred on the digit, in the point gold")
             elif kind == "sheet":
+                # the sheet's frame and its seven placed rows (D-149)
                 _, element, copy_id = item
-                row = layout["elements"][element]
-                (xa, xv), = [(k, v) for k, v in row["x"].items()]
-                (ya, yv), = [(k, v) for k, v in row["y"].items()]
-                top = down(yv)
+                row_e = layout["elements"][element]
+                top = down(row_e["y"]["top"])
                 body.append(
                     f'<path d="M 0 {top + 20:g} Q {canvas["width"] / 2:g} {top - 12:g} '
                     f'{canvas["width"]:g} {top + 20:g} L {canvas["width"]} {canvas["height"]} '
                     f'L 0 {canvas["height"]} Z" fill="{planet}"/>'
-                    + svg_text(words.get(copy_id, "?"), gutter, top + 70, 17, 400, "#14141A")
                 )
-                notes.append(f"{copy_id} · {element} (the frame only)")
+                size = token(tokens, "type.size.body.size", 17)
+                row_h = token(tokens, "chrome.row.height", 44)
+                ink_dark = "#0B0B10"
+                for n in range(1, 8):
+                    r = layout["elements"][f"plan.row{n}"]
+                    (xa, xv), = [(k, v) for k, v in r["x"].items()]
+                    (ya, yv), = [(k, v) for k, v in r["y"].items()]
+                    y_top = down(yv)
+                    label = words.get(f"C-0{20 + n}", "")
+                    texts.append(
+                        f'<div class="copy" style="top:{y_top + (row_h - size * 1.41) / 2:g}px;'
+                        f' left:{xv:g}px; width:{canvas["width"] - 2 * xv:g}px; font-size:{size:g}px;'
+                        f' line-height:{size * 1.41:g}px; font-weight:400; color:{ink_dark}cc;'
+                        f' text-align:left; opacity:.75">{html.escape(label)}</div>'
+                    )
+                    if n <= 3:                      # a rule under the first three fields
+                        body.append(
+                            f'<rect x="{xv:g}" y="{y_top + row_h:g}" width="{canvas["width"] - 2 * xv:g}" '
+                            f'height="1" fill="{ink_dark}" opacity="0.22"/>'
+                        )
+                    else:                           # a toggle on the last four
+                        body.append(
+                            f'<rect x="{canvas["width"] - xv - 34:g}" y="{y_top + (row_h - 20) / 2:g}" '
+                            f'width="34" height="20" rx="10" fill="{ink_dark}" opacity="0.25"/>'
+                        )
+                notes.append(f"{copy_id} · {element} and plan.row1…7")
             elif kind == "arc":
                 r = token(tokens, "arc.radius", 150)
                 cx, cy = canvas["width"] / 2, canvas["height"] * 0.62

@@ -126,6 +126,76 @@
       },
       "screen": "S4",
       "note": "the plan sentence — centred on the screen's middle, seven cells up from the page's edge"
+    },
+    "plan.row1": {
+      "x": {
+        "left": 24
+      },
+      "y": {
+        "top": 768
+      },
+      "screen": "S5, S5b",
+      "note": "the sheet's field 1 — Title"
+    },
+    "plan.row2": {
+      "x": {
+        "left": 24
+      },
+      "y": {
+        "top": 724
+      },
+      "screen": "S5, S5b",
+      "note": "the sheet's field 2 — Description"
+    },
+    "plan.row3": {
+      "x": {
+        "left": 24
+      },
+      "y": {
+        "top": 680
+      },
+      "screen": "S5, S5b",
+      "note": "the sheet's field 3 — Day and time"
+    },
+    "plan.row4": {
+      "x": {
+        "left": 24
+      },
+      "y": {
+        "top": 636
+      },
+      "screen": "S5, S5b",
+      "note": "the sheet's field 4 — repeat"
+    },
+    "plan.row5": {
+      "x": {
+        "left": 24
+      },
+      "y": {
+        "top": 592
+      },
+      "screen": "S5, S5b",
+      "note": "the sheet's field 5 — streak?  ·  1.5x points"
+    },
+    "plan.row6": {
+      "x": {
+        "left": 24
+      },
+      "y": {
+        "top": 548
+      },
+      "screen": "S5, S5b",
+      "note": "the sheet's field 6 — photo"
+    },
+    "plan.row7": {
+      "x": {
+        "left": 24
+      },
+      "y": {
+        "top": 504
+      },
+      "screen": "S5, S5b",
+      "note": "the sheet's field 7 — score"
     }
   }
 }

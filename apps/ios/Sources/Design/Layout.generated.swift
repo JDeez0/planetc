@@ -51,4 +51,18 @@ enum Layout {
     static let count = Element(x: .right(378), y: .baseline(792), note: "the point count — badge and number — on the grid, right edge at the gutter")
     /// S4 — the plan sentence — centred on the screen's middle, seven cells up from the page's edge
     static let plans_line1 = Element(x: .centre(201), y: .baseline(280), note: "the plan sentence — centred on the screen's middle, seven cells up from the page's edge")
+    /// S5, S5b — the sheet's field 1 — Title
+    static let plan_row1 = Element(x: .left(24), y: .top(768), note: "the sheet's field 1 — Title")
+    /// S5, S5b — the sheet's field 2 — Description
+    static let plan_row2 = Element(x: .left(24), y: .top(724), note: "the sheet's field 2 — Description")
+    /// S5, S5b — the sheet's field 3 — Day and time
+    static let plan_row3 = Element(x: .left(24), y: .top(680), note: "the sheet's field 3 — Day and time")
+    /// S5, S5b — the sheet's field 4 — repeat
+    static let plan_row4 = Element(x: .left(24), y: .top(636), note: "the sheet's field 4 — repeat")
+    /// S5, S5b — the sheet's field 5 — streak?  ·  1.5x points
+    static let plan_row5 = Element(x: .left(24), y: .top(592), note: "the sheet's field 5 — streak?  ·  1.5x points")
+    /// S5, S5b — the sheet's field 6 — photo
+    static let plan_row6 = Element(x: .left(24), y: .top(548), note: "the sheet's field 6 — photo")
+    /// S5, S5b — the sheet's field 7 — score
+    static let plan_row7 = Element(x: .left(24), y: .top(504), note: "the sheet's field 7 — score")
 }
