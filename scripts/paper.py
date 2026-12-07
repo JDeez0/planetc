@@ -889,6 +889,21 @@ def main(argv):
                     length = born / 2 * float(token(tokens, "vanish.length", 0.80))
                     weight = token(tokens, "vanish.width", 2.5)
                     turn = float(token(tokens, "vanish.turn", 0))
+                    # the middle keeps its rings, inside the rays (D-231)
+                    rings = int(token(tokens, "vanish.rings", 2))
+                    ring_inner = born / 2 * float(token(tokens, "vanish.ringInner", 0.16))
+                    ring_step = born / 2 * float(token(tokens, "vanish.ringStep", 0.14))
+                    ring_arc = float(token(tokens, "vanish.ringArc", 0.70))
+                    ring_turn = float(token(tokens, "vanish.ringTurn", 52))
+                    for i in range(rings):
+                        rr = ring_inner + ring_step * i
+                        dash = 2 * math.pi * rr * ring_arc
+                        body.append(
+                            f'<circle cx="{px:g}" cy="{py:g}" r="{rr:g}" fill="none" '
+                            f'stroke="{born_colour}" stroke-width="{weight:g}" stroke-linecap="round" '
+                            f'stroke-dasharray="{dash:g} {2 * math.pi * rr * 2:g}" '
+                            f'transform="rotate({ring_turn * i:g} {px:g} {py:g})"/>'
+                        )
                     for i in range(rays):
                         body.append(
                             f'<line x1="{px:g}" y1="{py - inner:g}" x2="{px:g}" y2="{py - inner - length:g}" '

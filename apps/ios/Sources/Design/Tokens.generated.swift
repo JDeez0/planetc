@@ -167,6 +167,11 @@ enum Tokens {
         static let length: CGFloat = 0.8
         static let width: CGFloat = 2.5
         static let turn: CGFloat = 0
+        static let rings: CGFloat = 2
+        static let ringInner: CGFloat = 0.16
+        static let ringStep: CGFloat = 0.14
+        static let ringArc: CGFloat = 0.7
+        static let ringTurn: CGFloat = 52
     }
 
     enum Drop {

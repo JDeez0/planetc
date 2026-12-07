@@ -273,6 +273,7 @@ may be built on them.
 228. 2026-12-07 — The sheet becomes a tree: primaries down the page, variants to their right
 229. 2026-12-07 — S7c's planet vanishes as a burst of concentric arcs
 230. 2026-12-07 — The vanish is straight rays, not rings
+231. 2026-12-07 — The vanish keeps its middle: rings inside the rays
 
 ## Current truth (read first)
 
@@ -6026,5 +6027,28 @@ no centre is the cartoon of an absence.
 **Consequence.** `paper.py` draws the same six lines from the same five tokens, rotated by 360/rays each, so the
 sheet and the Swift agree. The drop still sits where the planet's rim was, which is now the outer end of the
 upper-right ray rather than a disc's edge.
+
+**Status:** decided by the founder, implemented by assistant. Verified on the served sheet. Unrendered.
+
+## 2026-12-07 — The vanish keeps its middle: rings inside the rays
+
+**Decision.** D-230's rays stay, and the **middle gets its rings back**: `vanish.rings` **2** small arcs at
+`vanish.ringInner` 0.16 and `vanish.ringStep` 0.14 of the planet's radius, each drawing `vanish.ringArc` 0.70
+of its circle and turning `vanish.ringTurn` 52° from the one inside it. The six rays then start at
+`vanish.inner` 0.40, outside both rings.
+
+**Why both.** The rays say *gone* — they point at a place rather than describing a body — but on their own they
+leave a hole where the planet was, and a hole reads as an empty slot the eye expects to be filled. The small
+rings fill it with the *trace* of the body: not the planet, the mark of where it was. Together the group reads
+as the old cartoon of a thing disappearing rather than as a spark that has nothing to do with the planet.
+
+**Why the rings are small and the rays are outside them.** A ring at the planet's own radius would rebuild the
+disc the burst is replacing. These sit well inside `vanish.inner`, so there are three distinct zones: a traced
+core, a gap, and the rays leaving it.
+
+**Consequence.** Ten numbers now describe the whole burst — five for the rays, five for the rings — and all ten
+are independent, so the group can be made louder, tighter or spinier without any of them implying another.
+`paper.py` draws the rings as dashed circles turned by the same step and the rays as lines from the same
+target, so both implementations agree.
 
 **Status:** decided by the founder, implemented by assistant. Verified on the served sheet. Unrendered.

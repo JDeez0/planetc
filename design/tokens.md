@@ -112,7 +112,12 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `color.sheetBoxPlan` | color | `#F0DDCE` | P | S5 | the form's box on that sheet — **clearly** lighter than the orange surface beneath it, far enough to read as a panel rather than as a tint of the surface it sits on (D-211) |
 | `color.sheetBoxPlanDeep` | color | `#EED8C7` | P | S5 | the orange box's far end |
 | `vanish.width` | dimension | `2pt` | P | S5 | what the arcs are drawn in — a hairline, so they read as a drawing of a vanish |
-| `vanish.rays` | number | `6` | P | S5 | how many straight rays stand where S7c's planet was — the Walmart-spark count, six being enough to read as a burst without becoming a wheel (D-230) |
+| `vanish.rings` | number | `2` | P | S5 | how many small arcs stay at the **middle** of the burst, inside the rays — the core the rays leave behind (D-231) |
+| `vanish.ringInner` | number | `0.16` | P | S5 | the first ring's radius, as a share of the planet's |
+| `vanish.ringStep` | number | `0.14` | P | S5 | what each further ring adds to that radius |
+| `vanish.ringArc` | number | `0.70` | P | S5 | how much of each ring is drawn — a gap keeps it a drawing rather than a target |
+| `vanish.ringTurn` | number | `52` | P | S5 | how far each ring is turned from the one inside it, in degrees |
+| `vanish.rays` | number | `6` | P | S5 | how many straight rays stand where S7c's planet was — the Walmart-spark count, six being enough to read as a burst without becoming a wheel (D-230) — drawn **outside** the rings (D-231) |
 | `vanish.inner` | number | `0.40` | P | S5 | where each ray begins, as a share of the planet's radius — the hole at the middle is what says the body has gone |
 | `vanish.length` | number | `0.80` | P | S5 | each ray's length, the same share again |
 | `vanish.width` | dimension | `2.5pt` | P | S5 | the weight of each ray |

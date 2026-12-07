@@ -214,14 +214,27 @@ struct OnboardingScreen: View {
         )
     }
 
-    /// The vanish: **straight rays pointing at the middle**, in the planet's own orange — the Walmart-spark
-    /// arrangement, six bars from a hole where the body was (founder, 6 Dec; D-230). Not rings: rings say
-    /// *pulse*, and rays say *gone*.
+    /// The vanish: **straight rays pointing at the middle** in the planet's own orange — the Walmart-spark
+    /// arrangement — with **two small arcs kept at the middle** inside them (founder, 6 Dec; D-230, D-231).
+    /// The rays say *gone*; the rings at the centre are the mark of where the body was.
     private var vanishBurst: some View {
         let radius = Tokens.Planet.born / 2
         let inner = radius * Tokens.Vanish.inner
         let length = radius * Tokens.Vanish.length
         return ZStack {
+            // the **middle keeps its rings**: two small arcs, turned off each other, inside the rays
+            ForEach(0..<Int(Tokens.Vanish.rings), id: \.self) { ring in
+                let ringRadius = radius * (Tokens.Vanish.ringInner + Tokens.Vanish.ringStep * CGFloat(ring))
+                Circle()
+                    .trim(from: 0, to: Tokens.Vanish.ringArc)
+                    .stroke(
+                        planColour,
+                        style: StrokeStyle(lineWidth: Tokens.Vanish.width, lineCap: .round)
+                    )
+                    .rotationEffect(.degrees(Tokens.Vanish.ringTurn * CGFloat(ring)))
+                    .frame(width: ringRadius * 2, height: ringRadius * 2)
+            }
+            // and the rays outside them
             ForEach(0..<Int(Tokens.Vanish.rays), id: \.self) { ray in
                 Capsule()
                     .fill(planColour)
