@@ -216,6 +216,20 @@ scripts/render.sh                        # ~9 min: triggers `ios-render`, pulls 
   job, never one screenshot per exchange (D-43, D-44).
 - **Tier A only, for now.** A view that needs a material, a blur or a UIKit control fails the
   render test rather than lie about it; that is a Tier B screen and a cost to name (D-113).
+- **What costs what** (D-148, D-159). Three tiers, and most work needs none of them:
+
+  | Question | Tool | Cost |
+  |---|---|---|
+  | where does it sit, what does it say, what order | `scripts/paper.py` — the sheet | 0, seconds |
+  | does it still compile | `WORKFLOW=ios-compile scripts/render.sh` | ~2 min |
+  | is the type right, the colour, the blur, the glow | `scripts/render.sh` | ~9 min |
+
+  So: **batch Swift edits and gate once**, not once per edit — a gate after every small change is the
+  middle tier being spent like the first. Copy and token *values* need no gate at all; only a change
+  in the shape of the code does. And nothing but a render can answer a question about type, colour or
+  a blur — `paper.py` draws an approximation in the browser's font and has no Core Animation, which is
+  why it once invented a dub on S4 and could never have caught the glow leaving Tier A.
+
 - A render arrives beside `design-notes/values.md` — the numbers, generated from the tokens — so
   the founder answers with located changes (`3 bigger · 6 lower`) and not with prose.
 - The Swift only **parses** on Linux; it is compiled and rendered on Codemagic. A local `check.sh`
