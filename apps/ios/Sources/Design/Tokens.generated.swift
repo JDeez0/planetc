@@ -18,8 +18,6 @@ enum Tokens {
         static let sheetInk = SwiftUI.Color(hex: 0x5E6B77)
         static let swatch1 = SwiftUI.Color(hex: 0xE5533D)
         static let swatch10 = SwiftUI.Color(hex: 0xC85BA8)
-        static let swatch11 = SwiftUI.Color(hex: 0xE5739B)
-        static let swatch12 = SwiftUI.Color(hex: 0x9A7B4F)
         static let swatch2 = SwiftUI.Color(hex: 0xF08A24)
         static let swatch3 = SwiftUI.Color(hex: 0xE8C22C)
         static let swatch4 = SwiftUI.Color(hex: 0x8CC63F)
@@ -125,8 +123,9 @@ enum Tokens {
         static let sheetBlockBottom: CGFloat = 70
         static let sheetGlow: CGFloat = 18
         static let sheetHeight: CGFloat = 654
-        static let swatchRowGap: CGFloat = 6
-        static let swatchSize: CGFloat = 30
+        static let swatchGap: CGFloat = 12
+        static let swatchLabelWidth: CGFloat = 70
+        static let swatchSize: CGFloat = 32
         static let tabBarHeight: CGFloat = 84
         static let tabGlyph: CGFloat = 22
         static let topAir: CGFloat = 64

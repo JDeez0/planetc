@@ -463,49 +463,65 @@ struct OnboardingScreen: View {
             }
     }
 
-    /// The colour picker: **the label above two rows of six**, which the 100 pt section finally has
-    /// room for. The rows use the whole rail, so six cells of 48.3 pt with a 30 pt dot leave an
-    /// 18.3 pt gap — the swatches are both larger and far more spacious than they could be inline
-    /// (founder, 6 Dec; D-179).
+    /// The colour picker: **ten swatches, five per row, in one gap of 12 pt on every side** — between
+    /// the swatches, between the rows, and above and below the block — with the **bottom row staggered
+    /// half a pitch left**, so each of its swatches sits in the gap above it rather than under a
+    /// neighbour (founder, 6 Dec; D-180/181).
+    ///
+    /// The numbers are solved rather than chosen: the label's 70 plus one gap of 12 plus 5 × 32 plus
+    /// 4 × 12 is the 290 pt rail exactly; 32 + 12 + 32 is 76 inside 100, leaving 12 above and below.
+    /// One value, no exceptions.
     private var colourPicker: some View {
-        VStack(spacing: Tokens.Chrome.swatchRowGap) {
-            Text(Copy.c069)
-                .typeStyle(Tokens.TypeScale.statement, color: Tokens.Palette.sheetInk)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            swatchRow(0..<6)
-            swatchRow(6..<12)
+        VStack(spacing: Tokens.Chrome.swatchGap) {
+            HStack(spacing: Tokens.Chrome.swatchGap) {
+                Text(Copy.c069)
+                    .typeStyle(Tokens.TypeScale.statement, color: Tokens.Palette.sheetInk)
+                    .frame(width: Tokens.Chrome.swatchLabelWidth, alignment: .leading)
+                swatchRow(0..<5)
+            }
+            HStack(spacing: Tokens.Chrome.swatchGap) {
+                // half a pitch left, so the row sits in the gaps above
+                Color.clear.frame(width: Tokens.Chrome.swatchLabelWidth - swatchHalfPitch)
+                swatchRow(5..<10)
+            }
         }
         .padding(.horizontal, Tokens.Chrome.fieldInset)
     }
 
-    /// Six swatches in equal cells, so their spacing is even and their columns line up.
+    /// Five swatches at their own size, spaced by the one gap — no equal cells, so the gap is the gap
+    /// rather than whatever is left over (D-180).
+    private func swatchRow(_ range: Range<Int>) -> some View {
+        HStack(spacing: Tokens.Chrome.swatchGap) {
+            ForEach(Array(swatches[range].enumerated()), id: \.offset) { entry in
+                Circle()
+                    .fill(entry.element)
+                    .frame(width: Tokens.Chrome.swatchSize, height: Tokens.Chrome.swatchSize)
+            }
+        }
+    }
+
+    /// Half the distance between one swatch's centre and the next, which is how far the bottom row
+    /// steps left to sit in the gaps above it.
+    private var swatchHalfPitch: CGFloat {
+        (Tokens.Chrome.swatchSize + Tokens.Chrome.swatchGap) / 2
+    }
+
+    /// The picker's ten colours, in order, from the palette.
+    private var swatches: [Color] {
+        [
+            Tokens.Palette.swatch1, Tokens.Palette.swatch2, Tokens.Palette.swatch3,
+            Tokens.Palette.swatch4, Tokens.Palette.swatch5, Tokens.Palette.swatch6,
+            Tokens.Palette.swatch7, Tokens.Palette.swatch8, Tokens.Palette.swatch9,
+            Tokens.Palette.swatch10,
+        ]
+    }
+
     /// `Day` and `time` share a section, each centred on its own column: 2.5 and 7.5 cells.
     private var datePair: some View {
         ZStack {
             plain(Copy.c067).position(x: Tokens.Chrome.fieldColumnLeft, y: Tokens.Chrome.fieldHeight / 2)
             plain(Copy.c068).position(x: Tokens.Chrome.fieldColumnRight, y: Tokens.Chrome.fieldHeight / 2)
         }
-    }
-
-    private func swatchRow(_ range: Range<Int>) -> some View {
-        HStack(spacing: 0) {
-            ForEach(Array(swatches[range].enumerated()), id: \.offset) { entry in
-                Circle()
-                    .fill(entry.element)
-                    .frame(width: Tokens.Chrome.swatchSize, height: Tokens.Chrome.swatchSize)
-                    .frame(maxWidth: .infinity)
-            }
-        }
-    }
-
-    /// The picker's twelve colours, in order, from the palette.
-    private var swatches: [Color] {
-        [
-            Tokens.Palette.swatch1, Tokens.Palette.swatch2, Tokens.Palette.swatch3,
-            Tokens.Palette.swatch4, Tokens.Palette.swatch5, Tokens.Palette.swatch6,
-            Tokens.Palette.swatch7, Tokens.Palette.swatch8, Tokens.Palette.swatch9,
-            Tokens.Palette.swatch10, Tokens.Palette.swatch11, Tokens.Palette.swatch12,
-        ]
     }
 
     private func row(_ label: String, large: Bool = false) -> some View {

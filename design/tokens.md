@@ -95,9 +95,10 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `chrome.sheet.blockBottom` | dimension | `70pt` | P | S1 | the sheet's form block stands this far off its curved base |
 | `chrome.field.columnLeft` | dimension | `100pt` | P | S1 | the left of a pair — the centre of the first button, at 2.5 cells (D-164) |
 | `chrome.field.columnRight` | dimension | `300pt` | P | S1 | the right of a pair — the centre of the second button, at 7.5 cells |
-| `chrome.swatch.size` | dimension | `30pt` | P | S1 | one swatch's circle in the picker |
+| `chrome.swatch.size` | dimension | `32pt` | P | S1 | one swatch's circle in the picker |
+| `chrome.swatch.gap` | dimension | `12pt` | P | S1 | the one gap: between swatches, between rows, and above and below the block — so the spacing is even on every side (D-180) |
+| `chrome.swatch.labelWidth` | dimension | `70pt` | P | S1 | `Color:`'s column: 70 + one gap of 12 + 5×32 + 4×12 = the 290 pt rail exactly — the gap after the label is the stack's own, not extra (D-180) |
 | `chrome.field.inset` | dimension | `16pt` | P | S1 | the form's inner rail, inside the box's edge — the dividers run the full box, the content stops here (D-178) |
-| `chrome.swatch.rowGap` | dimension | `6pt` | P | S1 | between the picker's two rows |
 | `chrome.field.boxRadius` | dimension | `20pt` | P | S1 | the corner radius of the hairline box the whole form sits in (D-177) |
 | `chrome.separator.width` | dimension | `0.5pt` | P | S1 | the hairline between form groups — a separator, not a rule |
 | `color.swatch.1` | color | `#E5533D` | P | S1 | the colour picker's swatch 1 of twelve — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
@@ -110,8 +111,6 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `color.swatch.8` | color | `#5B6FD6` | P | S1 | the colour picker's swatch 8 of twelve — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
 | `color.swatch.9` | color | `#8A5BD0` | P | S1 | the colour picker's swatch 9 of twelve — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
 | `color.swatch.10` | color | `#C85BA8` | P | S1 | the colour picker's swatch 10 of twelve — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
-| `color.swatch.11` | color | `#E5739B` | P | S1 | the colour picker's swatch 11 of twelve — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
-| `color.swatch.12` | color | `#9A7B4F` | P | S1 | the colour picker's swatch 12 of twelve — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
 | `color.sheetInk` | color | `#5E6B77` | P | S1 | the plan sheet's one ink: every label **and** every divider use it (founder, 6 Dec; D-168) |
 | `chrome.sheet.glow` | dimension | `18pt` | P | S1 | the blur radius of the glow that rims the sheet's curve (D-155) |
 | `chrome.sheet.height` | dimension | `654pt` | P | S1 | the plan sheet's height, measured from the screen's top edge; its bottom edge is the curve (D-151) |

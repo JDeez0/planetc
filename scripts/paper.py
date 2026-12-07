@@ -502,31 +502,28 @@ def main(argv):
                             f'width="{8 * Tokens_cell:g}" height="{sep_w:g}" fill="{ink}"/>'
                         )
                     if label == "swatches":
-                        # twelve swatches, two rows of six, equal cells on the form's rail (D-178)
-                        sw = token(tokens, "chrome.swatch.size", 28)
-                        row_gap = token(tokens, "chrome.swatch.rowGap", 8)
-                        label_w = token(tokens, "chrome.swatch.labelWidth", 72)
+                        # ten swatches, five per row, one 12 pt gap on every side (D-180)
+                        sw = token(tokens, "chrome.swatch.size", 32)
+                        gap = token(tokens, "chrome.swatch.gap", 12)
+                        label_w = token(tokens, "chrome.swatch.labelWidth", 70)
                         inset = token(tokens, "chrome.field.inset", 16)
-                        block_h = sw * 2 + row_gap + line_h
+                        block_h = sw * 2 + gap
                         btop = y + (sec_here - block_h) / 2
-                        cy1 = btop + line_h + row_gap + sw / 2
-                        cy2 = cy1 + sw / 2 + row_gap + sw / 2
                         rail_l = Tokens_cell + inset
-                        rail_r = canvas["width"] - Tokens_cell - inset
-                        # the label sits above the rows now, on the rail (D-179)
-                        text_at(btop, words.get("C-069", "Color:"), body_size, ink,
-                                rail_l, rail_r - rail_l, "left")
-                        grid_x = rail_l
-                        area = rail_r - rail_l
-                        cell = area / 6
+                        cy1, cy2 = btop + sw / 2, btop + sw + gap + sw / 2
+                        text_at(cy1 - line_h / 2, words.get("C-069", "Color:"), body_size, ink,
+                                rail_l, label_w, "left")
+                        grid_x = rail_l + label_w + gap
+                        # the bottom row steps half a pitch left, into the gaps above (D-181)
+                        grid_x2 = grid_x - (sw + gap) / 2
 
                         def dot(i, cx, cy):
                             colour = token(tokens, f"color.swatch.{i + 1}", "#5B8DEF")
                             body.append(f'<circle cx="{cx:g}" cy="{cy:g}" r="{sw / 2:g}" fill="{colour}"/>')
-                        for col in range(6):
-                            dot(col, grid_x + cell * (col + 0.5), cy1)
-                        for col in range(6):
-                            dot(6 + col, grid_x + cell * (col + 0.5), cy2)
+                        for col in range(5):
+                            dot(col, grid_x + sw / 2 + col * (sw + gap), cy1)
+                        for col in range(5):
+                            dot(5 + col, grid_x2 + sw / 2 + col * (sw + gap), cy2)
                     elif isinstance(label, tuple):
                         for name, cx in zip(label, (col_left, col_right)):
                             text_at(bottom - (sec_here + line_h) / 2, name, body_size, ink, cx - 60, 120, "center")

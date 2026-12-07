@@ -199,6 +199,8 @@ may be built on them.
 177. 2026-12-06 — The form sits in a box on x 1–9, y 7–19
 178. 2026-12-06 — The picker's spacing, worked out rather than guessed
 179. 2026-12-06 — The picker's section is 100, and the label goes above
+180. 2026-12-06 — Ten swatches, one gap, even on every side
+181. 2026-12-06 — The bottom row is staggered half a pitch
 
 ## Current truth (read first)
 
@@ -4545,3 +4547,57 @@ neighbouring declaration** (`datePair`, both times) and the file still parsed; `
 gate before committing for exactly that reason.
 
 **Status:** decided by founder (6 Dec); assistant worked out that the space had to come from the width.
+
+## 2026-12-06 — Ten swatches, one gap, even on every side
+
+**Decision.** The picker is **ten swatches, five per row**, and **one value — `chrome.swatch.gap` 12 — is
+the gap between swatches, the gap between the rows, and the margin above and below the block.** `Color:`
+sits on the top row's line, in an `chrome.swatch.labelWidth` column of 70.
+
+**Why.** The founder, 6 Dec: *"colors are spaced terribly. need to be all even spacing on all sides of
+every swatch. delete some swatches if needed. put the color word on the same line as the top line of
+swatches and align it all properly."*
+
+**The arithmetic, solved rather than chosen.** Even-on-every-side is three identities, not a look:
+
+- **vertically**, if the margin equals the gap: `2d + 3g = 100` (the picker's section)
+- **horizontally**: `L + g + 5d + 4g = 290` (the rail, `chrome.field.inset` inside the box)
+- **the labels' column**: `L` is the text's width plus air, and the stack's own 12 pt spacing is the gap
+  that follows it
+
+Setting `g = 12` gives `d = 32` from the vertical identity and `L = 70` from the horizontal — an exact fit,
+no leftovers, so nothing is distributed by eye. Twelve swatches cannot be made even: six per row needs
+48.3 per cell against a 32 pt dot, and 12 away from the label's column the label would have 49 pt, less
+than `Color:` needs. Ten is the count the even spacing allows at this size, which is why two were deleted.
+
+**Alternatives.** Keep twelve and keep 8.3 pt gaps (rejected: that is the complaint). Keep twelve with
+equal cells (rejected: the gap then depends on what is left over, which is what made the spacing uneven).
+
+**Consequences.** `color.swatch.11` and `color.swatch.12` are deleted — dead tokens invite clutter.
+`chrome.swatch.rowGap` is replaced by `chrome.swatch.gap`, because two names for one value is how they
+drift apart. The dots are no longer in equal cells: they are their own size with a fixed spacing, which
+is the only way the gap is the gap rather than a remainder. The last swatch's right edge lands exactly on
+the rail's edge at 346, mirroring the label's left edge at 56.
+
+**Status:** decided by founder (6 Dec); assistant solved the numbers.
+
+## 2026-12-06 — The bottom row is staggered half a pitch
+
+**Decision.** The bottom row steps **half a pitch left — 22 pt, `(32 + 12) / 2`** — so each of its swatches
+sits in the gap above it rather than under a neighbour.
+
+**Why.** The founder, 6 Dec: *"shift the bottom row all to the left so that their top is between the space
+in between the [swatches] on the top row."*
+
+**What it does to the block's edges.** The bottom row now runs 116…324 where the top runs 138…346: it hangs
+22 pt further left, ending 22 pt short of the rail on the right. That asymmetry is the stagger itself, not
+a margin to be corrected — the two rows are one staggered block, and their outer edges cannot both sit on
+the rail once one is offset. The bottom row's first swatch therefore sits under the end of `Color:`, which
+is the only place left for it once the row has moved half a step.
+
+**Consequences.** The half-pitch is derived from the two tokens (`size + gap`, over two) rather than
+written as 22, so it stays half a pitch if the swatch size or the gap ever changes. Four of the five bottom
+swatches centre exactly on the top row's gaps; the fifth has no gap to sit in and takes the position one
+step further out, which is what a staggered grid does at its edge.
+
+**Status:** decided by founder (6 Dec).
