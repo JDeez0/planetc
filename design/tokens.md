@@ -156,6 +156,7 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `planet.orbit.radius` | dimension | `130pt` | P | S1 | how far S6's planet orbits from the sun's centre, measured on the oval's **long** axis — near the sun, never on top of it, and wide enough that the orbit reads as an orbit rather than as a ring around the sun's glow (D-169, D-202) |
 | `planet.orbit.angle` | dimension | `35deg` | P | S1 | where on that orbit it sits: degrees above the horizontal, clockwise from +x |
 | `planet.diameter` | dimension | `64pt` | P | S1→S3 | the largest planet; smaller ones follow `orbit.scale` |
+| `arc.sunShare` | number | `0.6` | P | S5 | how much of the arc belongs to the sun: three fifths of it, measured from the left end over the top, in the sun's own colour — the rest is the planet's (D-208) |
 | `arc.radius` | dimension | `150pt` | P | S1→S4 | provisional so the mid-flight screen can be rendered; S4 decides it |
 | `arc.sweep` | number | `180` | P | S1→S4 | degrees of the semicircle |
 | `arc.segment.width` | dimension | `22pt` | P | S1→S4 | the band the aiming arc is drawn in |

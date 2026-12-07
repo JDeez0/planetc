@@ -105,6 +105,7 @@ enum Tokens {
         static let radius: CGFloat = 150
         static let sweep: CGFloat = 180
         static let width: CGFloat = 22
+        static let sunShare: CGFloat = 0.6
     }
 
     enum Chrome {

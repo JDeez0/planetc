@@ -71,6 +71,7 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `orbit.aspect` | `0.42` | P | S1→S3 |
 | `orbit.tilt` | `18` | P | S1→S3 |
 | `sky.stars` | `160` | P | S1 |
+| `arc.sunShare` | `0.6` | P | S5 |
 | `arc.radius` | `150 pt` | P | S1 |
 | `arc.sweep` | `180` | P | S1 |
 | `arc.segment.width` | `22 pt` | P | S1 |

@@ -250,6 +250,7 @@ may be built on them.
 205. 2026-12-07 — The sheet takes the plan's colour, and S7 is S6 with the arc and the dub
 206. 2026-12-07 — S7 lifts S6's whole system element by 120, from a token
 207. 2026-12-07 — Every panel's SVG ids are its own, or the first sheet answers for all of them
+208. 2026-12-07 — The arc is the two things it connects: three fifths sun, two fifths planet
 
 ## Current truth (read first)
 
@@ -5404,3 +5405,33 @@ four corrections ago. No Swift changes: the app never had this problem, because 
 than one document of definitions.
 
 **Status:** fixed by assistant, prompted by the founder. Verified by screenshotting the served page.
+
+## 2026-12-07 — The arc is the two things it connects: three fifths sun, two fifths planet
+
+**Decision.** S7's arc is drawn in **two colours**: the left **three fifths**, measured from the left end
+over the top, in the **sun's** colour (`color.planet.1`, the colourway the sun is drawn in); the
+remaining **two fifths**, down the right side, in the **planet's** red (`color.swatch.9`). The split is
+`arc.sunShare` = 0.6. The grey it was — `textFaint` at 0.35 — is gone, and so is the second, lighter
+overlay arc that ran over the left half of it.
+
+**Why.** The arc is the gesture between the two things it joins: the user's icon at the top and the planet
+at its right end. Drawing it grey left the two ends doing all the work; drawing each end in its own colour
+says which is which before a word is read, and it matches what the render already does with the two
+labels (`me` at the apex, `Test` at the planet).
+
+**Why the share is a token.** A fraction inside a view is a value the app reads from code, and
+`design/tokens.md` rule 1 forbids it; 0.6 is also a design number, not an implementation detail, so it
+belongs where the founder can move it. `sweep` counts the whole circle (180°), so the trim arithmetic is
+`0.5 + 0.5 × share` — three fifths of the **half** arc, not of the circle.
+
+**A defect this exposed in the generator.** `scripts/gen-tokens.py` still hand-writes the `Arc` enum's
+members rather than deriving them, which is what D-145 set out to end and did not finish for this group:
+adding `arc.sunShare` produced a token the JSON held and the Swift did not, and the compile would have
+failed on a Mac while `check.sh` stayed green. The generator now emits it, with a comment saying the
+group is still hand-listed so the next person is warned rather than caught.
+
+**Consequence.** `paper.py` draws two paths at the same split, computed from the same token, and the
+founder's page shows S5b red and S7's arc in two colours — verified on the served page, not on an
+extracted panel.
+
+**Status:** decided by the founder, implemented by assistant. Unrendered.

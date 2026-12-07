@@ -622,14 +622,26 @@ def main(argv):
                         )
                 notes.append(f"{element} — the surface, its rim, and the form")
             elif kind == "arc":
+                # The arc is the two things it connects, in their own colours: `arc.sunShare` of it from
+                # the left end over the top in the sun's, the rest in the planet's (D-208). One path per
+                # colour, split where the share says — the left end is 180° and the sweep runs
+                # clockwise, so the split sits at 180 + 180 × share.
                 r = token(tokens, "arc.radius", 150)
+                width = token(tokens, "arc.segment.width", 22)
+                share = float(token(tokens, "arc.sunShare", 0.6))
                 cx, cy = canvas["width"] / 2, canvas["height"] * 0.62
+                split = 180 + 180 * share
+                px, py = cx + r * math.cos(math.radians(split)), cy + r * math.sin(math.radians(split))
                 body.append(
-                    f'<path d="M {cx - r:g} {cy:g} A {r:g} {r:g} 0 0 1 {cx + r:g} {cy:g}" '
-                    f'fill="none" stroke="{muted}" stroke-width="{token(tokens, "arc.segment.width", 22)}" '
-                    f'opacity="0.45"/>'
+                    f'<path d="M {cx - r:g} {cy:g} A {r:g} {r:g} 0 0 1 {px:g} {py:g}" '
+                    f'fill="none" stroke="{planet}" stroke-width="{width:g}"/>'
                 )
-                notes.append("the arc · derived, not placed")
+                red = token(tokens, "color.swatch.9", "#C06E62")   # the planet's colour, named here too
+                body.append(
+                    f'<path d="M {px:g} {py:g} A {r:g} {r:g} 0 0 1 {cx + r:g} {cy:g}" '
+                    f'fill="none" stroke="{red}" stroke-width="{width:g}"/>'
+                )
+                notes.append(f"the arc · three fifths of it in the sun's colour, the rest in the planet's (D-208)")
             elif kind == "born":
                 # S6: the sun where it always is, and a planet orbiting it — near, never on top (D-169).
                 # S7 draws the same thing **lifted** by `chrome.systemLift`, the sun, oval and planet

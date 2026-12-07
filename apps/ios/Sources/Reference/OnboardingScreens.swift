@@ -737,18 +737,22 @@ struct OnboardingScreen: View {
         VStack {
             Spacer(minLength: 0)
             ZStack {
+                // The arc is **the two things it connects**, in their own colours: three fifths of it
+                // from the left end over the top in the sun's colour, the rest in the planet's
+                // (founder, 6 Dec; D-208). `arc.sunShare` is the split; the trim counts the whole
+                // circle, so the share of this half arc is half of it.
+                let share = 0.5 + 0.5 * Tokens.Arc.sunShare
                 Circle()
-                    .trim(from: 0.5, to: 1.0)
+                    .trim(from: 0.5, to: share)
                     .stroke(
-                        Tokens.Palette.textFaint.opacity(0.35),
+                        chosen,
                         style: StrokeStyle(lineWidth: Tokens.Arc.width, lineCap: .butt)
                     )
                     .frame(width: Tokens.Arc.radius * 2, height: Tokens.Arc.radius * 2)
-
                 Circle()
-                    .trim(from: 0.5, to: 0.75)
+                    .trim(from: share, to: 1.0)
                     .stroke(
-                        Tokens.Palette.text.opacity(0.16),
+                        chosenSwatchColour,
                         style: StrokeStyle(lineWidth: Tokens.Arc.width, lineCap: .butt)
                     )
                     .frame(width: Tokens.Arc.radius * 2, height: Tokens.Arc.radius * 2)
