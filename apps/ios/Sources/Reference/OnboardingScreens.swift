@@ -209,7 +209,8 @@ struct OnboardingScreen: View {
     /// the planet's — only the body and the colour are different (D-219).
     private var sunDrop: some View {
         let diameter = Tokens.Chrome.avatarDiameter * 1.35
-        let length = diameter * Tokens.Drop.share
+        // measured against the **planet's** diameter, not the sun's: the same mark, small on a big body
+        let length = Tokens.Planet.born * Tokens.Drop.share * Tokens.Drop.sunScale
         let radius = diameter / 2 * Tokens.Drop.inset
         let angle = Tokens.Drop.angle * .pi / 180
         let centre = Layout.sun.point(size: CGSize(width: diameter, height: diameter))

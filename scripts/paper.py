@@ -880,14 +880,18 @@ def main(argv):
                 # the radius out at `drop.angle`, turned `drop.turn` clockwise (D-217…D-219). The planet's
                 # is maroon and the sun's dark blue.
                 on_sun = item[1] == "sun"
-                length = token(tokens, "planet.born", 50) * float(token(tokens, "drop.share", 0.75))
+                length = token(tokens, "planet.born", 50) * float(token(tokens, "drop.share", 0.40))
                 width = length * float(token(tokens, "drop.aspect", 0.62))
                 maroon = token(tokens, "color.drop", "#6E2F3D")
                 cx = layout["elements"]["sun"]["x"]["centre"]
                 cy = down(layout["elements"]["sun"]["y"]["centre"]) - token(tokens, "chrome.systemLift", 120)
                 if on_sun:
                     body_d = avatar * 1.35
-                    length = body_d * float(token(tokens, "drop.share", 0.75))
+                    # measured against the planet's diameter, so the same mark stays small on the sun
+                    length = (token(tokens, "planet.born", 50)
+                              * float(token(tokens, "drop.share", 0.40))
+                              * float(token(tokens, "drop.sunScale", 0.70)))
+                    width = length * float(token(tokens, "drop.aspect", 0.62))
                     maroon = token(tokens, "color.dropSun", "#2F3A66")
                     pcx, pcy = cx, down(layout["elements"]["sun"]["y"]["centre"])
                 else:

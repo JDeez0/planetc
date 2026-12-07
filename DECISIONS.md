@@ -263,6 +263,7 @@ may be built on them.
 218. 2026-12-07 — S7c settles: a bigger drop on the planet's shoulder, and no arc at all
 219. 2026-12-07 — The drop is a teardrop, turned; and the sun wears one too
 220. 2026-12-07 — The arc is a thin band: hard outside, blending in; and S3b wears one
+221. 2026-12-07 — The drops shorten, and the sun's is measured against the planet
 
 ## Current truth (read first)
 
@@ -5798,5 +5799,27 @@ S7's arc is the plan's colour, and there is no plan.
 **Consequence.** `paper.py` builds the same band — outer arc plus inner arc closed, filled by a radial
 gradient in the page's coordinates — for S7, S7b and S3b. `ArcBand` is a Shape of its own, so the band, the
 shafts and the seam clip all read from the same radius and span.
+
+**Status:** decided by the founder, implemented by assistant. Verified on the served sheet. Unrendered.
+
+## 2026-12-07 — The drops shorten, and the sun's is measured against the planet
+
+**Decision.** Both teardrops get shorter, and the sun's is measured against a different body.
+
+1. **`drop.share` 0.75 → 0.40**: the planet's drop is two fifths of its diameter rather than three
+   quarters — 20 pt on a 50 pt planet.
+2. **The sun's drop is measured against the *planet*, not the sun**: `drop.sunScale` 0.70 of the planet's
+   drop, so it is **14 pt** on a 75.6 pt sun — the same mark, deliberately small on a bigger body, and
+   smallest on the screen where it first appears.
+
+**Why the sun's reference body changed.** With `drop.share` applied to the *sun's* diameter, the sun's drop
+was 56.7 pt — the largest drop in the app, on the screen where the motif is introduced. That is backwards: a
+motif should arrive small and grow into its meaning, and the sun is the biggest body in the composition, so
+sharing a *proportion* with the planet made the mark loudest where it was least familiar. Measured against
+the planet instead, both drops are the same object at two sizes, and the first one is a detail.
+
+**Consequence.** `paper.py` re-measures the sun's drop the same way and now recomputes its width *after* that
+re-measurement — the earlier draft took the width from the planet-sized length, which is why the sun's drop
+was the right height and too wide.
 
 **Status:** decided by the founder, implemented by assistant. Verified on the served sheet. Unrendered.
