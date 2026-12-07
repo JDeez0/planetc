@@ -271,6 +271,7 @@ may be built on them.
 226. 2026-12-07 — Flatter again: `arc.radius` 290 → 450
 227. 2026-12-07 — One band, one thickness: S7 and S7b draw the same line
 228. 2026-12-07 — The sheet becomes a tree: primaries down the page, variants to their right
+229. 2026-12-07 — S7c's planet vanishes as a burst of concentric arcs
 
 ## Current truth (read first)
 
@@ -5975,3 +5976,31 @@ a layout that encodes meaning has to state it.
 
 **Status:** decided by the founder, implemented by assistant. Verified on the served sheet: ten rows, S3
 carrying S3b/S3c, S5 carrying S5b, S7 carrying S7b/S7c.
+
+## 2026-12-07 — S7c's planet vanishes as a burst of concentric arcs
+
+**Decision.** On S7c the planet is no longer a disc. It is **three concentric arcs** in its own orange,
+each wider than the one inside it, each turning its gap **52°** further round, drawn at `vanish.width` 2 pt
+with a round cap, and fading 0.22 per ring outward. The oval, the sun, the score, the drop and `continue` are
+unchanged.
+
+**Why the disc had to go.** The drop was landing on a planet that looked entirely present — the score said 2
+and the screen still showed the body whole. A vanished planet drawn as a whole planet is a contradiction the
+eye resolves by not believing either thing. Concentric broken rings are the oldest cartoon shorthand for
+*poof*, and they cost no colour of their own: the burst is the planet's orange because it is what is left of
+the planet.
+
+**Why the gaps turn.** Three concentric rings with their gaps aligned read as a target or a loading spinner —
+a thing waiting, not a thing gone. Staggering the gaps by an increasing angle makes the group read as rotation
+and dispersal, which is the motion the screen is about.
+
+**Why the tokens are five small numbers.** Rings, share drawn, radius step, gap turn and stroke are each
+independently the thing a viewer would want changed — the count for how loud the burst is, the step for how
+far it spreads, the turn for how much it spins. Deriving any of them from the planet's diameter would make the
+burst change size with a body it is replacing.
+
+**Consequence.** `paper.py` draws the same burst as dashed circles (`stroke-dasharray` of the drawn arc plus a
+generous gap) rotated by the same step, so the sheet and the Swift agree on the group's look. The `born`
+marker takes a `vanish` argument, which is how S7c asks for it.
+
+**Status:** decided by the founder, implemented by assistant. Verified on the served sheet. Unrendered.

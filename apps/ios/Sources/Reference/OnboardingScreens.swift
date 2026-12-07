@@ -87,12 +87,20 @@ struct OnboardingScreen: View {
             // the System wears — light from the upper left, falling to 55 % at the limb — so a planet
             // being born looks like a planet, not like a disc of the sheet's blue (founder, 6 Dec; D-200).
             // Size is unchanged: the gradient shades the disc, it does not resize it.
-            PlanetBody(
-                radius: Tokens.Planet.born / 2,
-                colour: planColour,
-                isSpent: false
-            )
-            .position(orbitingPlanetCentre)
+            if beat == .arcScored {
+                // The planet is **going**, so it is drawn as the cartoon of going: three concentric arcs
+                // in its own orange, each a little wider and each turning its gap a little further, so the
+                // burst reads as motion rather than as a target (founder, 6 Dec; D-229).
+                vanishBurst
+                    .position(orbitingPlanetCentre)
+            } else {
+                PlanetBody(
+                    radius: Tokens.Planet.born / 2,
+                    colour: planColour,
+                    isSpent: false
+                )
+                .position(orbitingPlanetCentre)
+            }
             if beat == .arcScored {
                 // A single maroon raindrop on the planet's own edge, a quarter of its diameter long — the
                 // one deep colour on the screen, sitting *on* the body rather than being part of it
@@ -122,12 +130,20 @@ struct OnboardingScreen: View {
             StarField(size: canvas).opacity(0.5)
             bornOrbit
             sunAvatar
-            PlanetBody(
-                radius: Tokens.Planet.born / 2,
-                colour: planColour,
-                isSpent: false
-            )
-            .position(orbitingPlanetCentre)
+            if beat == .arcScored {
+                // The planet is **going**, so it is drawn as the cartoon of going: three concentric arcs
+                // in its own orange, each a little wider and each turning its gap a little further, so the
+                // burst reads as motion rather than as a target (founder, 6 Dec; D-229).
+                vanishBurst
+                    .position(orbitingPlanetCentre)
+            } else {
+                PlanetBody(
+                    radius: Tokens.Planet.born / 2,
+                    colour: planColour,
+                    isSpent: false
+                )
+                .position(orbitingPlanetCentre)
+            }
             if beat == .arcScored {
                 // A single maroon raindrop on the planet's own edge, a quarter of its diameter long — the
                 // one deep colour on the screen, sitting *on* the body rather than being part of it
@@ -198,6 +214,26 @@ struct OnboardingScreen: View {
                 y: Layout.sun.point(size: CGSize(width: diameter, height: diameter)).y - systemLift
             )
         )
+    }
+
+    /// The vanish: concentric arcs of the planet's own orange, each wider than the last and each turning
+    /// its gap further round, so the group reads as a burst rather than as rings on a target (D-229).
+    private var vanishBurst: some View {
+        let base = Tokens.Planet.born / 2
+        return ZStack {
+            ForEach(0..<Int(Tokens.Vanish.rings), id: \.self) { ring in
+                let radius = base * (1 - Tokens.Vanish.step * (CGFloat(Tokens.Vanish.rings) - 1 - CGFloat(ring)))
+                Circle()
+                    .trim(from: 0, to: Tokens.Vanish.arc)
+                    .stroke(
+                        planColour.opacity(1 - 0.22 * CGFloat(ring)),
+                        style: StrokeStyle(lineWidth: Tokens.Vanish.width, lineCap: .round)
+                    )
+                    .rotationEffect(.degrees(Tokens.Vanish.stepTurn * CGFloat(ring)))
+                    .frame(width: radius * 2, height: radius * 2)
+            }
+        }
+        .frame(width: base * 2, height: base * 2)
     }
 
     /// The drop on the sun, on S3c. Same angle, same inset and the same share of the body's diameter as

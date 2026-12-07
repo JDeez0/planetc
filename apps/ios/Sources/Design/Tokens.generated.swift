@@ -161,6 +161,14 @@ enum Tokens {
         static let rounding: CGFloat = 0.24
     }
 
+    enum Vanish {
+        static let rings: CGFloat = 3
+        static let arc: CGFloat = 0.62
+        static let step: CGFloat = 0.36
+        static let stepTurn: CGFloat = 52
+        static let width: CGFloat = 2
+    }
+
     enum Drop {
         static let share: CGFloat = 0.4
         static let aspect: CGFloat = 0.62

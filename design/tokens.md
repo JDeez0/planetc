@@ -111,6 +111,11 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `color.sheetPlanDeep` | color | `#CE956C` | P | S5 | the same orange sheet's far end, a shade deeper so the surface still reads as curving away |
 | `color.sheetBoxPlan` | color | `#F0DDCE` | P | S5 | the form's box on that sheet — **clearly** lighter than the orange surface beneath it, far enough to read as a panel rather than as a tint of the surface it sits on (D-211) |
 | `color.sheetBoxPlanDeep` | color | `#EED8C7` | P | S5 | the orange box's far end |
+| `vanish.rings` | number | `3` | P | S5 | how many concentric arcs stand where S7c's planet was — enough to read as a burst, few enough to stay a cartoon (D-229) |
+| `vanish.arc` | number | `0.62` | P | S5 | how much of each ring is drawn; the gap is what stops them reading as circles |
+| `vanish.step` | number | `0.36` | P | S5 | the radius step between rings, as a share of the planet's radius |
+| `vanish.step2` | number | `52` | P | S5 | how far each ring's gap is turned from the ring inside it, in degrees |
+| `vanish.width` | dimension | `2pt` | P | S5 | what the arcs are drawn in — a hairline, so they read as a drawing of a vanish |
 | `drop.share` | number | `0.40` | P | S5 | the raindrop is **two fifths of the planet's diameter** long — an event on the body, not a second object (D-218, D-221) |
 | `drop.sunScale` | number | `1.20` | P | S5 | the sun's drop is this share of the planet's, measured against the **planet's** diameter rather than the sun's — at 1.20 it is a little larger than the planet's, so the first appearance reads as an event rather than a speck (D-221, D-222) |
 | `drop.inset` | number | `0.88` | P | S5 | how far out the drop's centre sits, as a share of the planet's radius — **just inside** the rim rather than hanging off it (D-218) |

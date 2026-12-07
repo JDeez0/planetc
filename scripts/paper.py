@@ -92,7 +92,8 @@ BEATS = [
         ("marker", None, "the arc from twice the radius over the same span, lit from inside the cup (D-209)"),
     ]),
     ("S7c", "arcScored", [
-        ("born", None, "the same sun, planet and oval as S6, in its own place — 120 pt below S7's"),
+        ("born", "vanish", "the same sun and oval as S6, in its own place — and the planet drawn as a "
+                          "burst of concentric arcs, because it is vanishing (D-229)"),
         ("counter", "2", None),
         ("drop", None, "a maroon raindrop three quarters of the planet's diameter, on its top right, just "
                        "inside the rim (D-218)"),
@@ -880,10 +881,29 @@ def main(argv):
                     f'stroke="{faint}" stroke-opacity="0.16" stroke-width="1" '
                     f'transform="rotate({math.degrees(tilt):g} {cx} {cy:g})"/>'
                 )
-                body.append(
-                    f'<circle cx="{px:g}" cy="{py:g}" r="{born / 2:g}" fill="url(#bornplanet-{uid})"/>'
-                )
-                notes.append(item[2] + " · styled as the System's planets are (D-200)")
+                if item[1] == "vanish":
+                    # the planet is going: concentric arcs in its own orange, each wider and each turning
+                    # its gap further, so the group reads as a burst (D-229)
+                    rings = int(token(tokens, "vanish.rings", 3))
+                    share = float(token(tokens, "vanish.arc", 0.62))
+                    step = float(token(tokens, "vanish.step", 0.36))
+                    turn = float(token(tokens, "vanish.step2", 52))
+                    width = token(tokens, "vanish.width", 2)
+                    for i in range(rings):
+                        rr = born / 2 * (1 - step * (rings - 1 - i))
+                        dash = 2 * math.pi * rr * share
+                        body.append(
+                            f'<circle cx="{px:g}" cy="{py:g}" r="{rr:g}" fill="none" '
+                            f'stroke="{born_colour}" stroke-opacity="{1 - 0.22 * i:g}" '
+                            f'stroke-width="{width:g}" stroke-linecap="round" '
+                            f'stroke-dasharray="{dash:g} {2 * math.pi * rr * 2:g}" '
+                            f'transform="rotate({turn * i:g} {px:g} {py:g})"/>'
+                        )
+                else:
+                    body.append(
+                        f'<circle cx="{px:g}" cy="{py:g}" r="{born / 2:g}" fill="url(#bornplanet-{uid})"/>'
+                    )
+                notes.append(item[2] + ("" if item[1] == "vanish" else " · styled as the System's planets are (D-200)"))
             elif kind == "drop":
                 # A teardrop on a body: a share of that body's diameter long, its centre `drop.inset` of
                 # the radius out at `drop.angle`, turned `drop.turn` clockwise (D-217…D-219). The planet's
