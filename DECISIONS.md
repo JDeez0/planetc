@@ -208,6 +208,7 @@ may be built on them.
 186. 2026-12-06 — The surface drops another 20, the form still holds
 187. 2026-12-06 — Every field on the sheet asks
 188. 2026-12-06 — The picker starts at the sheet's own blue, and it is selected
+189. 2026-12-06 — The bottom row reverses, the palette mutes, the first swatch is the page
 
 ## Current truth (read first)
 
@@ -4783,3 +4784,35 @@ violet, which would have broken the run round the wheel with two adjacent blues.
 swatch's **absolute** index, not the row's, or the second row's first swatch would wear a ring too.
 
 **Status:** decided by founder (6 Dec); assistant chose the deeper blue and the eleven-colour order.
+
+## 2026-12-06 — The bottom row reverses, the palette mutes, the first swatch is the page
+
+**Decision.** Three changes, and the third slightly corrects D-188:
+
+1. **The bottom row reverses.** Read left to right it now runs violet → magenta → rose → red → orange →
+   yellow, so the two rows sweep out from the page's blue and back through the warm end, rather than both
+   running clockwise from cool to warm.
+2. **Every colour mutes by a quarter of its saturation** — hue and lightness held, saturation × 0.75. The
+   blue goes #3E9BE0 → **#5298CC**, the yellow #E8C22C → **#D0B443**, and so on.
+3. **The first swatch is painted as nothing at all** — no fill, so the surface shows through it exactly.
+
+**Why.** The founder, 6 Dec: *"i think if the order of the bottom row of swatches was reversed it would look
+better. aso make all the colors a bit more muted. and the first color that is supposed to share the same
+color as the background needs to share EXACTLY the same color as the background and only be able to be
+differentiated through the 'select' circle around it."*
+
+**Why "exactly" means no fill.** D-188 gave the first swatch `sheetDeep`, which is the *top* end of the
+surface's gradient. The swatch does not sit at the top of the surface — it sits about 120 pt down, where the
+gradient has already moved on — so a flat `sheetDeep` was visibly a darker disc on a lighter field, which is
+precisely what the founder is objecting to. Any single hex is wrong somewhere on a gradient. The only value
+that is exact at every point is the surface itself, so the swatch is left unpainted and the background is
+literally what you see inside its ring. That also settles the earlier `sheet` vs `sheetDeep` question: there
+is no choice to make.
+
+**Consequences.** The palette's numbering follows the visual order, so `color.swatch.1` is the page, 2–5 the
+top row, 6–11 the bottom row — the token and the position cannot disagree. The muting is a palette-wide
+operation rather than eleven hand-picked hexes, so the relationships between the hues are preserved and the
+whole row reads softer without any one swatch standing out. The ring alone now carries the selection, which
+is why D-188's ring was not decorative.
+
+**Status:** decided by founder (6 Dec); assistant applied the muting as one transform.

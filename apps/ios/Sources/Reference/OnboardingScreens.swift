@@ -495,7 +495,10 @@ struct OnboardingScreen: View {
         HStack(spacing: Tokens.Chrome.swatchGap) {
             ForEach(Array(swatches[range].enumerated()), id: \.offset) { entry in
                 Circle()
-                    .fill(entry.element)
+                    // The first swatch is the sheet's own colour, so it is not painted at all: the
+                    // surface shows through it exactly, at whatever point of the gradient it sits on,
+                    // and the selection ring is the only thing that marks it (founder, 6 Dec; D-189).
+                    .fill(range.lowerBound + entry.offset == selectedSwatch ? .clear : entry.element)
                     .frame(width: Tokens.Chrome.swatchSize, height: Tokens.Chrome.swatchSize)
                     // The selection is the sheet's own blue, so the ring is what says it is chosen —
                     // a hairline in the dividers' style, `chrome.swatch.ring` wider than the swatch
@@ -529,6 +532,9 @@ struct OnboardingScreen: View {
     /// The picker's eleven colours, in order, from the palette.
     private var swatches: [Color] {
         [
+            // The page's own colour, then the cool run; the bottom row reverses into the warm end,
+            // so the two rows read as one sweep from the surface outward and back (D-189). The first
+            // is drawn as no fill at all, because its colour *is* the surface — see `swatchRow`.
             Tokens.Palette.swatch1, Tokens.Palette.swatch2, Tokens.Palette.swatch3,
             Tokens.Palette.swatch4, Tokens.Palette.swatch5, Tokens.Palette.swatch6,
             Tokens.Palette.swatch7, Tokens.Palette.swatch8, Tokens.Palette.swatch9,

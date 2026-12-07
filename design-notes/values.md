@@ -26,16 +26,16 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `color.sheetDeep` | `#8FA5BA` | P | S1 |
 | `color.sheetInk` | `#5E6B77` | P | S1 |
 | `color.swatch.1` | `#8FA5BA` | P | S1 |
-| `color.swatch.2` | `#3E9BE0` | P | S1 |
-| `color.swatch.3` | `#2FB3A8` | P | S1 |
-| `color.swatch.4` | `#34B36B` | P | S1 |
-| `color.swatch.5` | `#8CC63F` | P | S1 |
-| `color.swatch.6` | `#E8C22C` | P | S1 |
-| `color.swatch.7` | `#F08A24` | P | S1 |
-| `color.swatch.8` | `#E5533D` | P | S1 |
-| `color.swatch.9` | `#D9486B` | P | S1 |
-| `color.swatch.10` | `#C85BA8` | P | S1 |
-| `color.swatch.11` | `#8A5BD0` | P | S1 |
+| `color.swatch.2` | `#5298CC` | P | S1 |
+| `color.swatch.3` | `#40A29A` | P | S1 |
+| `color.swatch.4` | `#44A36D` | P | S1 |
+| `color.swatch.5` | `#8AB550` | P | S1 |
+| `color.swatch.6` | `#8D6AC1` | P | S1 |
+| `color.swatch.7` | `#BA69A2` | P | S1 |
+| `color.swatch.8` | `#C75A74` | P | S1 |
+| `color.swatch.9` | `#D06352` | P | S1 |
+| `color.swatch.10` | `#D68A3D` | P | S1 |
+| `color.swatch.11` | `#D0B443` | P | S1 |
 | `type.family` | `SF Pro` | P | S1 |
 | `type.weight.regular` | `400` | P | S1 |
 | `type.weight.medium` | `500` | P | S1 |

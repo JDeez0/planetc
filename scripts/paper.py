@@ -521,8 +521,16 @@ def main(argv):
                         ring = token(tokens, "chrome.swatch.ring", 8)
 
                         def dot(i, cx, cy):
-                            colour = token(tokens, f"color.swatch.{i + 1}", "#5B8DEF")
-                            body.append(f'<circle cx="{cx:g}" cy="{cy:g}" r="{sw / 2:g}" fill="{colour}"/>')
+                            # the first is the surface itself: no fill, so the sheet shows through (D-189)
+                            if i == 0:
+                                body.append(
+                                    f'<circle cx="{cx:g}" cy="{cy:g}" r="{sw / 2:g}" fill="none"/>'
+                                )
+                            else:
+                                colour = token(tokens, f"color.swatch.{i + 1}", "#5B8DEF")
+                                body.append(
+                                    f'<circle cx="{cx:g}" cy="{cy:g}" r="{sw / 2:g}" fill="{colour}"/>'
+                                )
                             if i == 0:      # the selection ring, in the dividers' style (D-188)
                                 body.append(
                                     f'<circle cx="{cx:g}" cy="{cy:g}" r="{(sw + ring) / 2:g}" '
