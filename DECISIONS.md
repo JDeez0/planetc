@@ -266,6 +266,7 @@ may be built on them.
 221. 2026-12-07 — The drops shorten, and the sun's is measured against the planet
 222. 2026-12-07 — The first drop goes up: `drop.sunScale` 0.70 → 1.20
 223. 2026-12-07 — The arc grows wider, and S7c's system settles back down
+224. 2026-12-07 — The arc flattens: less curvature over the same 300 pt, not a bigger arc
 
 ## Current truth (read first)
 
@@ -5869,3 +5870,25 @@ and was fixed: the drop marker subtracted the system lift unconditionally, so S7
 the planet it belongs to.
 
 **Status:** decided by the founder, implemented by assistant. Verified on the served sheet. Unrendered.
+
+## 2026-12-07 — The arc flattens: less curvature over the same 300 pt, not a bigger arc
+
+**Decision.** D-223's arc change is **reverted** and replaced. `arc.span` goes back to **300** and
+`arc.radius` to **290**. The arc keeps its width and its apex and simply **flattens**: the sagitta drops from
+63 pt to 41.8 pt.
+
+**What I got wrong.** "Bigger radius, more wide, top stays put" reads two ways, and I picked the wrong one:
+I scaled radius *and* span together (252/360), which grows the whole figure at 1.2 × and changes nothing about
+its curvature — the same arc, larger. What was asked for is the opposite relation: hold the span, raise the
+radius, and the curve **loses depth**. The arc is then wider *in the sense that matters* — a broader, flatter
+sweep across the same horizontal space — rather than a larger copy of itself.
+
+**Why the pair of tokens exists for exactly this.** D-211 split `arc.span` from `arc.radius` for this reason:
+span is how much of the screen the arc crosses, radius is how much it curves. Tying them together (as D-223
+did by scaling both) removes the only control that changes curvature without changing reach.
+
+**S7b's light follows again** — the shafts read the arc's geometry, so a flatter arc sends them further along
+before they converge, and they still land on the `W` and on the planet.
+
+**Status:** decided by the founder (revert and retry), implemented by assistant. Verified on the served sheet:
+sagitta 41.8 against 63, same 300 pt width, same apex. Unrendered.
