@@ -123,7 +123,11 @@ PAGE = """<!doctype html>
                 border-radius:6px; padding:3px 10px; cursor:pointer }}
   .bar button.on {{ color:#0B0B10; background:#DCEBFF; border-color:#DCEBFF }}
   .bar .lbl {{ margin-left:12px }}
-  .wrap {{ display:flex; flex-wrap:wrap; gap:30px; align-items:flex-start }}
+  /* **One row per primary screen** (D-228): the screens run down the page in order, and a beat's
+     variants — S3b, S3c, S5b, S7b, S7c — sit to the right of the screen they belong to. Sub-beats are
+     read as detail on their parent, not as a separate screen in the sequence. */
+  .wrap {{ display:flex; flex-direction:column; gap:30px; align-items:flex-start }}
+  .row {{ display:flex; flex-wrap:wrap; gap:30px; align-items:flex-start }}
 
   /* one screen = a 22 pt lead of numbers, a 16 pt head of numbers, then the 402 × 874 screen.
      The rulers sit *outside* the screen so no label ever covers the picture (D-43). */
@@ -172,7 +176,9 @@ PAGE = """<!doctype html>
 <p class="sub">Words from <code>COPY.md</code>, anchors from <code>design/layout.json</code>, sizes from
 <code>design/tokens.json</code> — 1:1, SVG baselines, no render. Numbers run <b>across from the left</b>
 and <b>up from the bottom left</b>: 0 is the top of the foot band, so a number grows as the eye goes up.
-The browser's font is not SF Pro: positions are exact, glyph widths are not.</p>
+The browser's font is not SF Pro: positions are exact, glyph widths are not.<br>
+<b>The screens run down the page in order</b>; a screen's variants sit to its right — S3b and S3c beside S3,
+S5b beside S5, S7b and S7c beside S7. A variant is detail on its parent, not a new screen in the sequence.</p>
 <div class="bar">
   <span class="lbl">grid</span>
   <button data-cell="off" class="on">off</button>
@@ -365,7 +371,7 @@ def main(argv):
             f'letter-spacing="{track:g}">{html.escape(text)}</text>'
         )
 
-    panels = []
+    panels = []        # one entry per row: a primary screen followed by its variants
     for beat_id, beat, items in BEATS:
         body, notes, buttons, texts = [], [], [], []
         for item in items:
@@ -948,7 +954,11 @@ def main(argv):
             f'<figcaption><b>{beat_id}</b> · {beat}<br>{"<br>".join(html.escape(n) for n in notes)}</figcaption>'
             f'</figure>'
         )
-        panels.append(panel)
+        # A primary beat (S0, S1, …) opens a row; a variant (S3b, S5b, S7c) joins the row it belongs to
+        primary = re.fullmatch(r"S\d+", beat_id) is not None
+        if primary or not panels:
+            panels.append([])
+        panels[-1].append(panel)
 
     unstaged = (
         "Not drawn, by design: the star field, the planets, the sheet's stack, the blur, the tab bar. "
@@ -965,7 +975,9 @@ def main(argv):
             sheet=sheet,
             stroke=stroke,
             base=base,
-            panels="\n".join(panels),
+            panels="\n".join(
+                '<div class="row">' + "".join(row) + "</div>" for row in panels
+            ),
             unstaged=unstaged,
             w=int(canvas["width"]),
             h=int(canvas["height"]),

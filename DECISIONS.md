@@ -270,6 +270,7 @@ may be built on them.
 225. 2026-12-07 — S3b's arc drops 80 pt into its own composition
 226. 2026-12-07 — Flatter again: `arc.radius` 290 → 450
 227. 2026-12-07 — One band, one thickness: S7 and S7b draw the same line
+228. 2026-12-07 — The sheet becomes a tree: primaries down the page, variants to their right
 
 ## Current truth (read first)
 
@@ -5951,3 +5952,26 @@ on. The capsule is the app's one affordance for that, so it is the same view, in
 baseline — not a new control styled to match.
 
 **Status:** decided by the founder, implemented by assistant. Verified on the served sheet. Unrendered.
+
+## 2026-12-07 — The sheet becomes a tree: primaries down the page, variants to their right
+
+**Decision.** `samples/ghost/index.html` is arranged as a **column of primary screens** — S0, S1, S2 … S9
+running down the page — with each screen's variants in the same row **to its right**: S3b and S3c beside S3,
+S5b beside S5, S7b and S7c beside S7.
+
+**Why the wrapping grid had to go.** The sheet was a two-column flow, so a variant landed wherever the flow
+put it: S3b sat under S2 and S3c under S3, reading as *screens in a sequence* rather than as detail on one
+screen. That was tolerable at thirteen beats and is wrong at the stage the work is entering — the founder's
+next pass adds `a`, `b`, `c` variants to many screens to answer "exactly what is happening at this moment",
+and a flow cannot say *this is a sub-state of that*.
+
+**How a variant is recognised.** A beat whose id is a bare `S` and a number opens a row; anything with a
+suffix joins the row above. That is the whole rule, so adding the next sub-screen costs nothing in the sheet:
+name it `S4b`, give it an item list, and it appears beside its parent.
+
+**Consequence.** The page is taller and each row is wider (three panels reach past 1300 px), so rows wrap on a
+narrow window rather than scrolling sideways. The intro paragraph now says how the arrangement works, because
+a layout that encodes meaning has to state it.
+
+**Status:** decided by the founder, implemented by assistant. Verified on the served sheet: ten rows, S3
+carrying S3b/S3c, S5 carrying S5b, S7 carrying S7b/S7c.
