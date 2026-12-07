@@ -108,10 +108,11 @@ enum Tokens {
         static let sunShare: CGFloat = 0.6
         static let span: CGFloat = 300
         static let sunSaturation: CGFloat = 0.75
-        static let glowFar: CGFloat = 52
-        static let glowNear: CGFloat = 18
         static let glowOuter: CGFloat = 6
-        static let glowOpacity: CGFloat = 0.5
+        static let glowReachIn: CGFloat = 0.92
+        static let glowReachOut: CGFloat = 0.2
+        static let glowAlphaIn: CGFloat = 0.95
+        static let glowAlphaOut: CGFloat = 0.85
     }
 
     enum Chrome {
@@ -151,7 +152,7 @@ enum Tokens {
     }
 
     enum Dub {
-        static let width: CGFloat = 200
+        static let width: CGFloat = 168
         static let height: CGFloat = 120
         static let tilt: CGFloat = 12
         static let shoulder: CGFloat = 0.58

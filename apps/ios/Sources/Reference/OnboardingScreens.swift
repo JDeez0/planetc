@@ -753,6 +753,28 @@ struct OnboardingScreen: View {
             .stroke(planColour, style: StrokeStyle(lineWidth: width, lineCap: .butt))
     }
 
+    /// The height of the arc's own frame — the space every point inside `arcCup` is measured in.
+    private var frameH: CGFloat { 2 * Tokens.Arc.radius }
+
+    /// The orange segment's own height below the frame's top: where the light starts.
+    private var segY: CGFloat { CupArc.sagitta(radius: Tokens.Arc.radius, span: Tokens.Arc.span) }
+
+    /// The `W`'s centre, in the arc frame's coordinates — the inward shaft's target.
+    private var dubCentre: CGPoint {
+        CGPoint(
+            x: Tokens.Arc.span / 2,
+            y: Tokens.Chrome.arcApex - Tokens.Chrome.topAir - Tokens.Dub.height / 2
+        )
+    }
+
+    /// The planet's centre, in the arc frame's coordinates — the outward shaft's target.
+    private var planetCentre: CGPoint {
+        let screen = orbitingPlanetCentre
+        let left = (Layout.width - Tokens.Arc.span) / 2
+        let top = Layout.height - Tokens.Chrome.arcApex
+        return CGPoint(x: screen.x - left, y: screen.y - top)
+    }
+
     private var arcCup: some View {
         // The span is its own token and does **not** follow the radius: the arc keeps the same horizontal
         // space on both beats while its radius sets how shallow it is (D-211).
@@ -763,41 +785,46 @@ struct OnboardingScreen: View {
         let stroke = StrokeStyle(lineWidth: Tokens.Arc.width, lineCap: .butt)
 
         return ZStack {
-            // S7b: the red segment lit **from inside the cup** — two blooms, both masked to the hollow,
-            // so the light reaches far inwards and barely leaks outside it (D-209).
             if beat == .arcWide {
-                // The red side is **all light and no edge** (founder, 6 Dec; D-211): a soft core, a near
-                // bloom and a far one, every one of them masked to the interior **from the seam**, so the
-                // only hard line in the whole shape is the vertical join with the blue. The far blur is
-                // drawn twice so its falloff accumulates.
-                // Three inward blooms, every one of them the **arc's own width** — the band on this
-                // screen is as thick as the band on S7, and it is the light that is bigger, not the
-                // stroke (founder, 6 Dec; D-213).
-                ForEach(0..<3, id: \.self) { _ in
-                    redArc(radius: radius, span: span, width: Tokens.Arc.width)
-                        .blur(radius: Tokens.Arc.glowFar)
-                        .mask(CupInterior(radius: radius, span: span, from: Tokens.Arc.sunShare).fill(.white))
-                        .opacity(Tokens.Arc.glowOpacity * 0.55)
-                        .blendMode(.plusLighter)
-                }
-                ForEach(0..<2, id: \.self) { _ in
-                    redArc(radius: radius, span: span, width: Tokens.Arc.width)
-                        .blur(radius: Tokens.Arc.glowNear)
-                        .mask(CupInterior(radius: radius, span: span, from: Tokens.Arc.sunShare).fill(.white))
-                        .opacity(Tokens.Arc.glowOpacity * 0.55)
-                        .blendMode(.plusLighter)
-                }
-                // The core is **paint, not light**: it carries the orange at full strength, soft-edged,
-                // and it is the only layer that is not added — three additive layers over a colour this
-                // light would pile up to white and the band would stop being orange at all (D-213).
+                // The light has a **direction**, and two of them (D-214):
+                //   inwards, a long shaft aimed at the `W` — so the light goes to the dub, never to the
+                //   side of the page — and outwards, a short strong one aimed at the planet it is bound
+                //   to. Both are gradients along their own axis, not blurred copies, which is what makes
+                //   the direction hold all the way out.
+                ArcShaft(
+                    radius: radius, span: span,
+                    from: Tokens.Arc.sunShare, to: 1,
+                    target: dubCentre, reach: Tokens.Arc.glowReachIn,
+                    inset: Tokens.Arc.width / 2
+                )
+                .fill(
+                    LinearGradient(
+                        colors: [planColour.opacity(Tokens.Arc.glowAlphaIn), planColour.opacity(0)],
+                        startPoint: UnitPoint(x: 0.5, y: segY / frameH),
+                        endPoint: UnitPoint(x: 0.5, y: dubCentre.y / frameH)
+                    )
+                )
+                .blur(radius: Tokens.Arc.glowOuter * 2)   // a hard-edged shaft is a polygon, not light
+                .blendMode(.plusLighter)
+                ArcShaft(
+                    radius: radius, span: span,
+                    from: Tokens.Arc.sunShare, to: 1,
+                    target: planetCentre, reach: Tokens.Arc.glowReachOut,
+                    inset: -Tokens.Arc.width / 2      // outward: from the band's outer edge
+                )
+                .fill(
+                    LinearGradient(
+                        colors: [planColour.opacity(0), planColour.opacity(Tokens.Arc.glowAlphaOut)],
+                        startPoint: UnitPoint(x: 0.5, y: planetCentre.y / frameH),
+                        endPoint: UnitPoint(x: 0.5, y: segY / frameH)
+                    )
+                )
+                .blur(radius: Tokens.Arc.glowOuter * 2)
+                .blendMode(.plusLighter)
+                // the band itself, soft-edged but the arc's own width
                 redArc(radius: radius, span: span, width: Tokens.Arc.width)
                     .blur(radius: Tokens.Arc.glowOuter)
                     .mask(CupInterior(radius: radius, span: span, from: Tokens.Arc.sunShare).fill(.white))
-                // and the very slight light that escapes outside the cup, which no mask touches
-                redArc(radius: radius, span: span, width: Tokens.Arc.width)
-                    .blur(radius: Tokens.Arc.glowOuter)
-                    .opacity(Tokens.Arc.glowOpacity * 0.45)
-                    .blendMode(.plusLighter)
             }
 
             // The arc is **the two things it connects**, in their own colours: three fifths of it from
@@ -893,6 +920,47 @@ struct CupArc: Shape {
         let halfSpan = span / 2
         let squared = radius * radius - halfSpan * halfSpan
         return radius - max(0, squared).squareRoot()
+    }
+}
+
+/// A **shaft of light** from a segment of the arc toward a point: the segment's own band, extruded
+/// toward `target` by `reach` of the way there, so it converges on that point as it goes.
+///
+/// This is what replaces a blurred copy of the stroke (D-214). A blur spreads in every direction at once,
+/// which is why the earlier glow reached the side of the page and the light had no direction; a shaft
+/// travels the one way it is aimed and stops, and where it stops is the thing it illuminates.
+struct ArcShaft: Shape {
+    var radius: CGFloat
+    var span: CGFloat
+    var from: CGFloat
+    var to: CGFloat
+    /// In the same coordinate space as `rect`: the point the light is travelling toward.
+    var target: CGPoint
+    /// How much of the distance to the target the shaft covers.
+    var reach: CGFloat
+    /// How far inside the arc the shaft starts: the band's own half-width, so the orange band is not
+    /// swallowed by its own light.
+    var inset: CGFloat = 0
+
+    func path(in rect: CGRect) -> Path {
+        let steps = 24
+        let edge = (0...steps).map { step -> CGPoint in
+            let t = from + (to - from) * CGFloat(step) / CGFloat(steps)
+            let point = CupArc.point(radius: radius, span: span, at: t, in: rect)
+            return CGPoint(x: point.x, y: point.y + inset)
+        }
+        let far = edge.reversed().map { point -> CGPoint in
+            CGPoint(
+                x: point.x + (target.x - point.x) * reach,
+                y: point.y + (target.y - point.y) * reach
+            )
+        }
+        var path = Path()
+        path.move(to: edge[0])
+        edge.dropFirst().forEach { path.addLine(to: $0) }
+        far.forEach { path.addLine(to: $0) }
+        path.closeSubpath()
+        return path
     }
 }
 

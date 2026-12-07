@@ -708,57 +708,78 @@ def main(argv):
                     rr, gg, bb = colorsys.hls_to_rgb(hh, ll, ss * sat)
                     sun_colour = '#%02X%02X%02X' % tuple(round(c * 255) for c in (rr, gg, bb))
 
-                    # the red's interior: below the arc, with a **vertical wall at the seam** and its other
-                    # walls far off the panel, so the only hard edge in the shape is the join with the blue
-                    seam_x, seam_y = arc_point(share)
-                    floor = apex + 8 * radius
-                    interior = (
-                        arc_path(share, 1)
-                        + f" L {mid_x + 8 * span:g} {seam_y:g} L {mid_x + 8 * span:g} {floor:g}"
-                        f" L {seam_x:g} {floor:g} Z"
+                    # **Two shafts of light, each with a direction** (D-214). A blur spreads every way at
+                    # once — which is how the earlier glow reached the side of the page — so the light is
+                    # now a band extruded from the segment toward its target, filled with a gradient
+                    # along that axis: one long, aimed at the `W`; one short and strong, aimed at the
+                    # planet it is bound to.
+                    top_air = token(tokens, "chrome.topAir", 64)
+                    apex_up = token(tokens, "chrome.arcApex", 480)
+                    dub_up = apex_up - top_air - dub_h / 2
+                    target_in = (mid_x, down(dub_up))
+
+                    orbit = token(tokens, "planet.orbit.radius", 130)
+                    angle = float(token(tokens, "planet.orbit.angle", 35)) * math.pi / 180
+                    aspect = float(token(tokens, "orbit.aspect", 0.42))
+                    tilt = float(token(tokens, "orbit.tilt", 18)) * math.pi / 180
+                    lift = token(tokens, "chrome.systemLift", 120)
+                    ox = orbit * math.cos(angle)
+                    oy = -orbit * aspect * math.sin(angle)
+                    sun_x = layout["elements"]["sun"]["x"]["centre"]
+                    sun_y = down(layout["elements"]["sun"]["y"]["centre"]) - lift
+                    target_out = (
+                        sun_x + ox * math.cos(tilt) - oy * math.sin(tilt),
+                        sun_y + ox * math.sin(tilt) + oy * math.cos(tilt),
                     )
-                    far = token(tokens, "arc.glow.far", 44)
-                    near = token(tokens, "arc.glow.near", 14)
-                    outer = token(tokens, "arc.glow.outer", 4)
-                    gop = float(token(tokens, "arc.glow.opacity", 0.85))
+
+                    def shaft(target, reach, inset):
+                        # `inset` moves the near edge to the band's own edge, so the band stays a band
+                        pts = [(px, py + inset) for px, py in
+                               (arc_point(share + (1 - share) * i / 24) for i in range(25))]
+                        far = [(px + (target[0] - px) * reach, py + (target[1] - py) * reach)
+                               for px, py in reversed(pts)]
+                        poly = pts + far
+                        return "M " + " L ".join(f"{x:g} {y:g}" for x, y in poly) + " Z"
+
+                    reach_in = float(token(tokens, "arc.glow.reachIn", 0.92))
+                    reach_out = float(token(tokens, "arc.glow.reachOut", 0.34))
+                    a_in = float(token(tokens, "arc.glow.alphaIn", 0.95))
+                    a_out = float(token(tokens, "arc.glow.alphaOut", 0.85))
                     body.append(
-                        f'<defs><clipPath id="cupred-{uid_arc}"><path d="{interior}"/></clipPath>'
-                        f'<filter id="glowfar-{uid_arc}" x="-60%" y="-500%" width="220%" height="1100%">'
-                        f'<feGaussianBlur stdDeviation="{far / 2:g}"/></filter>'
-                        f'<filter id="glownear-{uid_arc}" x="-60%" y="-300%" width="220%" height="700%">'
-                        f'<feGaussianBlur stdDeviation="{near / 2:g}"/></filter>'
-                        f'<filter id="glowcore-{uid_arc}" x="-60%" y="-150%" width="220%" height="400%">'
-                        f'<feGaussianBlur stdDeviation="{outer / 2:g}"/></filter></defs>'
+                        f'<defs>'
+                        f'<linearGradient id="shaftin-{uid_arc}" gradientUnits="userSpaceOnUse" '
+                        f'x1="{mid_x:g}" y1="{apex + radius + radius * math.sin(-math.pi / 2 + half):g}" '
+                        f'x2="{target_in[0]:g}" y2="{target_in[1]:g}">'
+                        f'<stop offset="0" stop-color="{red}" stop-opacity="{a_in:g}"/>'
+                        f'<stop offset="1" stop-color="{red}" stop-opacity="0"/></linearGradient>'
+                        f'<linearGradient id="shaftout-{uid_arc}" gradientUnits="userSpaceOnUse" '
+                        f'x1="{target_out[0]:g}" y1="{target_out[1]:g}" '
+                        f'x2="{mid_x:g}" y2="{apex + sagitta:g}">'
+                        f'<stop offset="0" stop-color="{red}" stop-opacity="0"/>'
+                        f'<stop offset="1" stop-color="{red}" stop-opacity="{a_out:g}"/></linearGradient>'
+                        # the band's own soft edge: no hard outline on the orange side (D-213)
+                        f'<filter id="shaftsoft-{uid_arc}" x="-40%" y="-60%" width="180%" height="220%">'
+                        f'<feGaussianBlur stdDeviation="{token(tokens, "arc.glow.outer", 6):g}"/></filter>'
+                        f'<filter id="glowcore-{uid_arc}" x="-20%" y="-200%" width="140%" height="500%">'
+                        f'<feGaussianBlur stdDeviation="{token(tokens, "arc.glow.outer", 6) / 2:g}"/></filter>'
+                        f'</defs>'
                     )
-                    # every layer of the red is light, masked at the seam — no crisp outline of its own
-                    # three far blooms, two near ones and the core — every one of them the arc's own
-                    # width, so the band on this screen is as thick as the band on S7 and it is the light
-                    # that grows, not the stroke (D-213)
-                    # the core paints and the blooms add: three additive layers over a colour this light
-                    # pile up to white, and the band stops being orange (D-213)
-                    for ident, op, clip, add in (("glowfar", gop * 0.55, True, True),
-                                                 ("glowfar", gop * 0.55, True, True),
-                                                 ("glowfar", gop * 0.55, True, True),
-                                                 ("glownear", gop * 0.55, True, True),
-                                                 ("glownear", gop * 0.55, True, True),
-                                                 ("glowcore", 1.0, True, False),
-                                                 ("glowcore", gop * 0.15, False, True)):
-                        body.append(
-                            f'<path d="{arc_path(share, 1)}" fill="none" stroke="{red}" '
-                            f'stroke-width="{wide_width:g}" opacity="{op:g}" filter="url(#{ident}-{uid_arc})"'
-                            + (' style="mix-blend-mode:screen"' if add else "")
-                            + (f' clip-path="url(#cupred-{uid_arc})"' if clip else "")
-                            + "/>"
-                        )
+                    body.append(
+                        f'<path d="{shaft(target_in, reach_in, wide_width / 2)}" fill="url(#shaftin-{uid_arc})" '
+                        f'filter="url(#shaftsoft-{uid_arc})" style="mix-blend-mode:screen"/>'
+                        f'<path d="{shaft(target_out, reach_out, -wide_width / 2)}" fill="url(#shaftout-{uid_arc})" '
+                        f'filter="url(#shaftsoft-{uid_arc})" style="mix-blend-mode:screen"/>'
+                    )
                 body.append(
                     f'<path d="{arc_path(0, share)}" fill="none" stroke="{sun_colour}" '
                     f'stroke-width="{wide_width:g}"/>'
                 )
-                if not wide:
-                    body.append(
-                        f'<path d="{arc_path(share, 1)}" fill="none" stroke="{red}" '
-                        f'stroke-width="{wide_width:g}"/>'
-                    )
+                body.append(
+                    f'<path d="{arc_path(share, 1)}" fill="none" stroke="{red}" '
+                    f'stroke-width="{wide_width:g}"'
+                    + (f' filter="url(#glowcore-{uid_arc})"' if wide else "")
+                    + "/>"
+                )
                 notes.append(item[2] or "the arc · derived, not placed")
             elif kind == "born":
                 # S6: the sun where it always is, and a planet orbiting it — near, never on top (D-169).

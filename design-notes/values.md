@@ -77,10 +77,11 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `arc.sweep` | `180` | P | S1 |
 | `arc.segment.width` | `22 pt` | P | S1 |
 | `arc.sunSaturation` | `0.75` | P | S5 |
-| `arc.glow.far` | `52 pt` | P | S5 |
-| `arc.glow.near` | `18 pt` | P | S5 |
 | `arc.glow.outer` | `6 pt` | P | S5 |
-| `arc.glow.opacity` | `0.5` | P | S5 |
+| `arc.glow.reachIn` | `0.92` | P | S5 |
+| `arc.glow.reachOut` | `0.2` | P | S5 |
+| `arc.glow.alphaIn` | `0.95` | P | S5 |
+| `arc.glow.alphaOut` | `0.85` | P | S5 |
 | `motion.duration.death` | `2000 ms` | L | D-34 |
 | `sun.diameter` | `132 pt` | P | S1 |
 | `sun.y` | `0.34` | P | S1→S3 |
@@ -118,7 +119,7 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `chrome.arcApex` | `480 pt` | P | S5 |
 | `avatar.diameter` | `56 pt` | P | S1→S12 |
 | `grid.cell` | `40 pt` | P | S1 |
-| `dub.width` | `200 pt` | P | S1 |
+| `dub.width` | `168 pt` | P | S1 |
 | `dub.height` | `120 pt` | P | S1 |
 | `dub.tilt` | `12` | P | S5 |
 | `dub.shoulder` | `0.58` | P | S5 |

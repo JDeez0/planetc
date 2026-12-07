@@ -71,7 +71,7 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `radius.segment` | dimension | — | O | S4 | arc segment |
 | `stroke.hairline` | dimension | — | O | S2 | |
 | `grid.cell` | dimension | `40pt` | P | S1 | the cell the page draws and a baseline may sit inside; ten 4 pt lines to a cell (D-118) |
-| `dub.width` | dimension | `200pt` | P | S1 | the dub's W lozenge, wide: 200 × 120, not a rotated square |
+| `dub.width` | dimension | `168pt` | P | S1 | the dub's W lozenge, wide: 200 × 120, not a rotated square |
 | `dub.height` | dimension | `120pt` | P | S1 | the lozenge's height; the W is set at 0.34 of it |
 | `size.hitTarget` | dimension | — | O | S2 | 44 pt minimum; exceptions named (XC-05) |
 | `chrome.systemLift` | dimension | `120pt` | P | S5 | how far S7 lifts S6's whole system element — the sun, the oval and the planet together, never one of them — so the arc and the dub have room beneath it (D-206) |
@@ -159,10 +159,11 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `planet.diameter` | dimension | `64pt` | P | S1→S3 | the largest planet; smaller ones follow `orbit.scale` |
 | `arc.sunShare` | number | `0.6` | P | S5 | how much of the arc belongs to the sun: three fifths of it, measured from the left end over the top, in the sun's own colour — the rest is the planet's (D-208) |
 | `arc.sunSaturation` | number | `0.75` | P | S5 | how much saturation S7b keeps in the sun's half of the arc — it loses a quarter there, so the red's glow is the loudest thing on the screen |
-| `arc.glow.far` | dimension | `52pt` | P | S5 | how far the red segment's inner bloom reaches into the hollow of S7b's cup |
-| `arc.glow.near` | dimension | `14pt` | P | S5 | the second, tighter bloom under it — two layers, because one blur alone reads as a wide ghost rather than as light |
 | `arc.glow.outer` | dimension | `6pt` | P | S5 | the outward leak: small on purpose, so the arc is lit from inside the cup and only faintly spills outside it |
-| `arc.glow.opacity` | number | `0.5` | P | S5 | the opacity of each glow layer |
+| `arc.glow.reachIn` | number | `0.92` | P | S5 | how far the inward shaft travels, as a fraction of the way from the orange segment to the `W` — the light goes **to the dub**, not to the side of the page (D-214) |
+| `arc.glow.reachOut` | number | `0.20` | P | S5 | how far the outward shaft travels toward the planet, as a fraction of the distance — short-reaching and strong, which is what a rim of light off a body looks like (D-214) |
+| `arc.glow.alphaIn` | number | `0.95` | P | S5 | the inward shaft's alpha where it leaves the arc |
+| `arc.glow.alphaOut` | number | `0.85` | P | S5 | the outward shaft's alpha at the arc |
 | `dub.shoulder` | number | `0.58` | P | S5 | where the dub is widest, measured from its top: the top half is a little longer than the bottom, which is the whole of the arrowhead it is abstracted from (D-212) |
 | `dub.rounding` | number | `0.24` | P | S5 | how far each of the dub's four corners is drawn in — very curved, and still a diamond rather than a lozenge (D-212) |
 | `dub.tilt` | number | `12` | P | S5 | how far the dub turns on S7b — clockwise, so its long axis points up the arc to the middle-right (D-209) |

@@ -256,6 +256,7 @@ may be built on them.
 211. 2026-12-07 — The plan sheet is orange, the arc is one shape, and its red is pure light
 212. 2026-12-07 — The dub is an abstracted arrowhead, still 200 × 120 and still stamped W
 213. 2026-12-07 — One orange: the plan, its sheet, its arc and its planet are one colour
+214. 2026-12-07 — The light has a direction: two shafts, one aimed at the dub and one at the planet
 
 ## Current truth (read first)
 
@@ -5599,3 +5600,38 @@ the blooms are additive at `0.55 × arc.glow.opacity`. Light adds; paint does no
 **Status:** decided by the founder, implemented by assistant. Verified on the served sheet: S5b orange with
 a cream panel, S6's planet the same orange, S7b's band the same thickness as S7's with a deep inward bloom
 and a faint outward one, the dub at 12°. Unrendered.
+
+## 2026-12-07 — The light has a direction: two shafts, one aimed at the dub and one at the planet
+
+**Decision.** The orange segment's light is no longer a blur. It is **two shafts**, each a band extruded
+from the segment toward its own target and filled with a gradient along that axis:
+
+- **inwards**, long and strong, aimed at the **`W`** — `arc.glow.reachIn` 0.92 of the way there, alpha
+  `0.95` at the arc;
+- **outwards**, short and strong, aimed at the **planet** it is bound to — `arc.glow.reachOut` 0.20, alpha
+  `0.85`.
+
+Both start at the **band's own edge** (the inward one at its inner edge, the outward one at its outer), so
+the orange band stays a band of the arc's width rather than being swallowed by its own light. And the **dub
+narrows**: `dub.width` 200 → 168, on every screen that shows it.
+
+**Why a blur could never do this.** A blur spreads in every direction at once — which is exactly what the
+founder saw and named: the glow reached the side of the page instead of the dub, and leaked upward instead of
+toward the planet. Direction is not a parameter of a blur; it is a parameter of a *shape*. So the light is a
+polygon from the segment to the target, and the falloff is a gradient running along it. The shape's own hard
+silhouette is softened with one small blur, which is the only thing a blur is good for here.
+
+**Why the targets are what they are.** The inward shaft ends at the `W`'s centre and the outward one at the
+planet's — the two things the arc *joins*. Light travelling from a body toward the thing it is aimed at is
+the only reading of a lit arc that matches the picture: the sun's half of the arc is the user, the orange half
+is the plan, and the light falls between them.
+
+**Retired.** `arc.glow.far`, `arc.glow.near` and `arc.glow.opacity` go with the blooms they sized; the band's
+own soft edge keeps `arc.glow.outer`.
+
+**Consequence.** `paper.py` builds the same two polygons from the same tokens — including the target points,
+which it derives from `chrome.arcApex`, `chrome.topAir`, `planet.orbit.*` and `chrome.systemLift` the same way
+the Swift does. The `W`'s narrower width is a token, so S3b, S7 and S7b all narrowed together.
+
+**Status:** decided by the founder, implemented by assistant. Verified on the served sheet: a band of the
+arc's width, a long wash toward the dub, a short one toward the planet, one crisp seam. Unrendered.
