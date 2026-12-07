@@ -196,6 +196,7 @@ may be built on them.
 174. 2026-12-06 — The picker: ten swatches, a label, and a lift
 175. 2026-12-06 — The picker is two rows of five, in equal cells
 176. 2026-12-06 — Twelve swatches, more distinct hues, and a label at 20
+177. 2026-12-06 — The form sits in a box on x 1–9, y 7–19
 
 ## Current truth (read first)
 
@@ -4421,3 +4422,40 @@ four-point difference that would otherwise be lost. The bottom row is now **seve
 height, so the block is wider, not taller, and the 80 pt section still holds it with room.
 
 **Status:** decided by founder (6 Dec); assistant chose the twelve hues.
+
+## 2026-12-06 — The form sits in a box on x 1–9, y 7–19
+
+**Decision.** Four things, and the last one fixed the arithmetic of the first two:
+
+1. **The dividers run from x = 1 to x = 9** — 40 to 360 — instead of gutter to gutter.
+2. **A hairline box, in the dividers' own style** (`sheetInk`, `chrome.separator.width`, 20 pt corners),
+   surrounds the whole form, its edges on **x = 1…9 and y = 7…19** — a 320 × 480 pt box.
+3. **The form moved down 40 pt**, from a floor of 320 to **280**, so that **six 80 pt sections fill the
+   box exactly**: floor 280, top 760.
+4. The dividers therefore land at **y = 360, 440, 520, 600 and 680** — every one a 40 pt line, 80 apart,
+   with the section above the `Gate` boundary counted like the rest.
+
+**Why.** The founder, 6 Dec: *"the divider between 'gate' and 'color' sections is too high compared to the
+rest of the dividers which are all spaced 40 pts away from each other. so move that divider slightlyyy
+down in order to match the distance of the rest. then, move every element in the whole sheet up about 42
+points; so that the divider lines all sit on a gridline. then, make each divider line start at x=1 and end
+at x=9. then add a thin (in the same style as the divider lines)box around all the content with 20pt
+rounded corners, and edges on x=1 and x=9 and y=7 and y=19."*
+
+**What the "42" turned out to be.** Not 42 and not up: the box's own span settles it. Six 80 pt sections
+are 480 tall, and y = 7…19 is exactly 480 tall, so the form has to sit **down** 40 pt to fill the box —
+280 to 760. That also makes the five dividers land on 40 pt lines, which was the reason given. The
+reported "divider just above `Gate` being too high" was the form's floor sitting at 320 instead of 280, so
+the top boundary had 82 pt of air above it against the others' 80.
+
+**Alternatives.** Keep the floor at 320 and make the box taller (rejected: the founder gave the box's
+edges, and they are the thing the form has to agree with). Shift by 42 (rejected: it leaves the dividers
+2 pt off the lines it was meant to reach).
+
+**Consequences.** The block is now **exactly** the box's inside: 480 pt of sections between two hairlines at
+the box's floors, and the box's top edge doubles as the form's top boundary. `chrome.sheet.blockBottom`
+60 (from the sheet's base) and `chrome.field.boxRadius` 20 are the only new numbers; the box's geometry is
+`10` cells wide minus two, so it is written as `8 × cell` and `12 × cell` rather than as four points.
+`paper.py` draws the same box and the same shorter dividers. Compile gate green.
+
+**Status:** decided by founder (6 Dec); assistant resolved the numbers.

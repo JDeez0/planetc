@@ -91,7 +91,7 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `chrome.field.height` | dimension | `80pt` | P | S1 | a field section's height — two cells, so every divider falls on a 40 pt line (D-168) |
 | `chrome.field.titleHeight` | dimension | `80pt` | P | S1 | the Title section, the same height as the others; only its type is larger |
 | `chrome.field.gap` | dimension | `48pt` | P | S1 | the gap between two things side by side |
-| `chrome.sheet.blockBottom` | dimension | `100pt` | P | S1 | the sheet's form block stands this far off its curved base |
+| `chrome.sheet.blockBottom` | dimension | `60pt` | P | S1 | the sheet's form block stands this far off its curved base |
 | `chrome.field.columnLeft` | dimension | `100pt` | P | S1 | the left of a pair — the centre of the first button, at 2.5 cells (D-164) |
 | `chrome.field.columnRight` | dimension | `300pt` | P | S1 | the right of a pair — the centre of the second button, at 7.5 cells |
 | `chrome.swatch.size` | dimension | `28pt` | P | S1 | one swatch's circle in the picker |
@@ -99,6 +99,7 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `chrome.swatch.labelWidth` | dimension | `96pt` | P | S1 | how much of the top row `Color:` owns, so the two rows share their columns (D-175) |
 | `chrome.swatch.rowGap` | dimension | `8pt` | P | S1 | between the picker's two rows |
 | `chrome.swatch.lift` | dimension | `8pt` | P | S1 | how far the swatch row stands above its divider |
+| `chrome.field.boxRadius` | dimension | `20pt` | P | S1 | the corner radius of the hairline box the whole form sits in (D-177) |
 | `chrome.separator.width` | dimension | `0.5pt` | P | S1 | the hairline between form groups — a separator, not a rule |
 | `color.swatch.1` | color | `#E5533D` | P | S1 | the colour picker's swatch 1 of twelve — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
 | `color.swatch.2` | color | `#F08A24` | P | S1 | the colour picker's swatch 2 of twelve — hues spread round the wheel so any two are tellable at 28 pt (D-176) |

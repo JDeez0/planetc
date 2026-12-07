@@ -89,7 +89,7 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `chrome.field.height` | `80 pt` | P | S1 |
 | `chrome.field.titleHeight` | `80 pt` | P | S1 |
 | `chrome.field.gap` | `48 pt` | P | S1 |
-| `chrome.sheet.blockBottom` | `100 pt` | P | S1 |
+| `chrome.sheet.blockBottom` | `60 pt` | P | S1 |
 | `chrome.separator.width` | `0.5 pt` | P | S1 |
 | `chrome.field.columnLeft` | `100 pt` | P | S1 |
 | `chrome.field.columnRight` | `300 pt` | P | S1 |
@@ -98,6 +98,7 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `chrome.swatch.labelWidth` | `96 pt` | P | S1 |
 | `chrome.swatch.rowGap` | `8 pt` | P | S1 |
 | `chrome.swatch.labelInset` | `20 pt` | P | S1 |
+| `chrome.field.boxRadius` | `20 pt` | P | S1 |
 | `avatar.diameter` | `56 pt` | P | S1→S12 |
 | `grid.cell` | `40 pt` | P | S1 |
 | `dub.width` | `200 pt` | P | S1 |

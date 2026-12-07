@@ -109,6 +109,7 @@ enum Tokens {
         static let buttonHeight: CGFloat = 44
         static let buttonPadX: CGFloat = 14
         static let buttonStroke: CGFloat = 1
+        static let fieldBoxRadius: CGFloat = 20
         static let fieldColumnLeft: CGFloat = 100
         static let fieldColumnRight: CGFloat = 300
         static let fieldGap: CGFloat = 48
@@ -119,7 +120,7 @@ enum Tokens {
         static let pillPadY: CGFloat = 14
         static let pillRadius: CGFloat = 14
         static let separatorWidth: CGFloat = 0.5
-        static let sheetBlockBottom: CGFloat = 100
+        static let sheetBlockBottom: CGFloat = 60
         static let sheetGlow: CGFloat = 18
         static let sheetHeight: CGFloat = 654
         static let swatchLabelInset: CGFloat = 20

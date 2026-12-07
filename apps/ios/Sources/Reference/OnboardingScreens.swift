@@ -390,8 +390,19 @@ struct OnboardingScreen: View {
                 )
                 .frame(height: Tokens.Chrome.sheetHeight)
                 .overlay(alignment: .bottom) {
-                    sheetForm
-                        .padding(.bottom, Tokens.Chrome.sheetBlockBottom)
+                    ZStack(alignment: .topLeading) {
+                        // the box the whole form sits in: a hairline in the dividers' style, its edges
+                        // on x = 1…9 and y = 7…19 (founder, 6 Dec; D-177)
+                        RoundedRectangle(cornerRadius: Tokens.Chrome.fieldBoxRadius, style: .continuous)
+                            .strokeBorder(Tokens.Palette.sheetInk, lineWidth: Tokens.Chrome.separatorWidth)
+                            .frame(width: 8 * Tokens.Grid.cell, height: 12 * Tokens.Grid.cell)
+                            .offset(
+                                x: Tokens.Grid.cell,
+                                y: Layout.height - 19 * Tokens.Grid.cell
+                            )
+                        sheetForm
+                            .padding(.bottom, Tokens.Chrome.sheetBlockBottom)
+                    }
                         .blur(radius: beat == .sheetSkipped ? 7 : 0)
                         .overlay {
                             if beat == .sheetSkipped {
@@ -446,7 +457,8 @@ struct OnboardingScreen: View {
                     Rectangle()
                         .fill(Tokens.Palette.sheetInk)
                         .frame(height: Tokens.Chrome.separatorWidth)
-                        .padding(.horizontal, Tokens.Chrome.gutter)
+                        .padding(.leading, Tokens.Grid.cell)
+                        .padding(.trailing, Layout.width - 9 * Tokens.Grid.cell)
                 }
             }
     }

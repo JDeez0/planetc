@@ -452,6 +452,7 @@ def main(argv):
                 )
                 # the block: five sections of two cells each, dividers on the boundaries, every run
                 # centred between its lines, all in the sheet's one ink (D-168)
+                Tokens_cell = 40.0                     # the 40 pt cell the box is drawn in
                 body_size = token(tokens, "type.size.statement.size", 22)
                 title_size = token(tokens, "type.size.wordmark.size", 28)
                 sec = token(tokens, "chrome.field.height", 80)
@@ -461,7 +462,7 @@ def main(argv):
                 col_right = token(tokens, "chrome.field.columnRight", 300)
 
                 line_h = body_size * 1.41
-                top = base - 100 - sec * 5          # the block's top edge; five sections below it
+                top = base - 60 - sec * 6           # six sections above the box's floor (D-177)
 
                 def text_at(top_y, text, size, colour, x, width, align):
                     texts.append(
@@ -471,6 +472,14 @@ def main(argv):
                     )
 
                 # the words come from the register by id, so a recased word cannot drift here
+                # the box the whole form sits in: edges on x = 1…9 and y = 7…19
+
+                body.append(
+                    f'<rect x="{Tokens_cell:g}" y="{down(19 * Tokens_cell):g}" '
+                    f'width="{8 * Tokens_cell:g}" height="{12 * Tokens_cell:g}" rx="20" fill="none" '
+                    f'stroke="{ink}" stroke-width="{sep_w:g}"/>'
+                )
+
                 rows = [
                     ("swatches", None),
                     (words.get("C-066", "Gate"), None),
@@ -484,8 +493,8 @@ def main(argv):
                     bottom = y + sec
                     if i < len(rows) - 1:        # every boundary carries a line
                         body.append(
-                            f'<rect x="{gutter:g}" y="{bottom:g}" width="{canvas["width"] - 2 * gutter:g}" '
-                            f'height="{sep_w:g}" fill="{ink}"/>'
+                            f'<rect x="{Tokens_cell:g}" y="{bottom:g}" '
+                            f'width="{8 * Tokens_cell:g}" height="{sep_w:g}" fill="{ink}"/>'
                         )
                     if label == "swatches":
                         # twelve swatches in two rows: five beside the label, seven under it (D-176)
