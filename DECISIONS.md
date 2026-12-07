@@ -248,6 +248,7 @@ may be built on them.
 203. 2026-12-07 — The panel is filled, the palette mutes again, S5b is typed in, and the planet is red
 204. 2026-12-07 — The score is one element: the `W` badge and the number, everywhere
 205. 2026-12-07 — The sheet takes the plan's colour, and S7 is S6 with the arc and the dub
+206. 2026-12-07 — S7 lifts S6's whole system element by 120, from a token
 
 ## Current truth (read first)
 
@@ -5355,5 +5356,27 @@ the create form: today the red is the worked example, not yet a law.
 `born` marker plus the arc and the dub, so the sheet shows the continuity the Swift has. `verify.py`'s
 colour probe still measures the first swatch against the panel it sits in — the panel simply changed
 colour, and the probe compares the two rather than asserting either.
+
+**Status:** decided by the founder, implemented by assistant. Unrendered.
+
+## 2026-12-07 — S7 lifts S6's whole system element by 120, from a token
+
+**Decision.** On S7 the **sun, the oval and the planet** move up **120 pt together**, as one element.
+`chrome.systemLift` holds the value; S6 has no lift.
+
+**Why one value and three moves.** The three are one drawing — the planet's centre is computed from the
+sun's, and the oval from both — so lifting any one of them on its own would break the relationship
+D-200 and D-201 spent two passes settling. The lift is therefore read in one place, `systemLift`, and the
+sun and the orbit both subtract it, which is why they cannot drift apart on S7.
+
+**Why it is a token.** It is a layout value, and the rule is that a value living in a view is a value the
+app reads from code (`design/tokens.md` rule 1). 120 pt is also not obvious enough to be worth
+rediscovering: it is what buys the gap between the sun's lower edge and the arc's apex, which the founder
+saw touch on the sheet and asked to clear.
+
+**Consequence.** `paper.py`'s `born` marker takes the same token when S7 draws it, so the sheet shows the
+gap the Swift will. Also in this pass: the sheet's page now carries `cache-control: no-store` — the
+regenerated sheet was being read through a stale cache, which is how a colour change that had landed
+looked like it had not.
 
 **Status:** decided by the founder, implemented by assistant. Unrendered.

@@ -147,8 +147,11 @@ struct OnboardingScreen: View {
             Avatar(colour: chosen, diameter: diameter)
         }
         .position(
-            Layout.sun.point(
-                size: CGSize(width: diameter, height: diameter)
+            CGPoint(
+                x: Layout.sun.point(size: CGSize(width: diameter, height: diameter)).x,
+                // the same lift S6's orbit takes, from the same value, so the sun and its oval cannot
+                // part company on S7
+                y: Layout.sun.point(size: CGSize(width: diameter, height: diameter)).y - systemLift
             )
         )
     }
@@ -173,14 +176,21 @@ struct OnboardingScreen: View {
             .position(bornOrbitCentre)
     }
 
+    /// How far S7 lifts S6's whole system element — the sun, the oval and the planet **together**, so
+    /// the arc and the dub have room beneath them and nothing about the pair's own composition changes
+    /// (founder, 6 Dec; D-206). S6 has no lift: its planet is arriving, and the sky is otherwise empty.
+    private var systemLift: CGFloat { beat == .arc ? Tokens.Chrome.systemLift : 0 }
+
     /// The sun's centre — where every orbit in the System is centred, S6's included.
     private var bornOrbitCentre: CGPoint {
-        Layout.sun.point(
+        let point = Layout.sun.point(
             size: CGSize(
                 width: Tokens.Chrome.avatarDiameter * 1.35,
                 height: Tokens.Chrome.avatarDiameter * 1.35
             )
         )
+        // `.point` counts up the page, and SwiftUI counts down, so a lift is a subtraction here
+        return CGPoint(x: point.x, y: point.y - systemLift)
     }
 
     /// The born planet's centre: the polar point `planet.orbit.angle` along the oval, rotated by the

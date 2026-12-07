@@ -76,7 +76,7 @@ BEATS = [
         ("counter", None),
     ]),
     ("S7", "arc", [
-        ("born", None, "the same sun, planet and oval as S6 — S7 is S6 with the arc and the dub added"),
+        ("born", "lift", "the same sun, planet and oval as S6, lifted — S7 is S6 with the arc and the dub added"),
         ("arc", None, None),
         ("dub", None),
         ("counter", None),
@@ -88,6 +88,9 @@ BEATS = [
 
 PAGE = """<!doctype html>
 <meta charset="utf-8">
+<!-- the sheet is regenerated constantly, so a stale copy is never worth keeping: this page wants a
+     plain reload to mean a plain reload, not a cache hit -->
+<meta http-equiv="cache-control" content="no-store, no-cache, must-revalidate">
 <title>paper · every beat</title>
 <style>
   body {{ margin:0; background:#0B0B10; color:#F2F2F5;
@@ -624,11 +627,14 @@ def main(argv):
                 notes.append("the arc · derived, not placed")
             elif kind == "born":
                 # S6: the sun where it always is, and a planet orbiting it — near, never on top (D-169).
+                # S7 draws the same thing **lifted** by `chrome.systemLift`, the sun, oval and planet
+                # together, so the arc and the dub have room beneath (D-206).
                 # The planet wears the System's own treatment: the same radial gradient every planet in
                 # the System has, light from the upper left, falling to 55 % at the limb (D-200), and the
                 # orbit it rides is drawn as the System draws its rings — a hairline in textFaint at 0.16.
                 cx = layout["elements"]["sun"]["x"]["centre"]
-                cy = down(layout["elements"]["sun"]["y"]["centre"])
+                lift = token(tokens, "chrome.systemLift", 120) if item[1] == "lift" else 0
+                cy = down(layout["elements"]["sun"]["y"]["centre"]) - lift
                 born = token(tokens, "planet.born", 50)
                 orbit = token(tokens, "planet.orbit.radius", 80)
                 angle = float(token(tokens, "planet.orbit.angle", 35)) * math.pi / 180

@@ -77,6 +77,7 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `motion.duration.death` | `2000 ms` | L | D-34 |
 | `sun.diameter` | `132 pt` | P | S1 |
 | `sun.y` | `0.34` | P | S1→S3 |
+| `chrome.systemLift` | `120 pt` | P | S5 |
 | `chrome.topAir` | `64 pt` | P | S1→S2 |
 | `chrome.gutter` | `24 pt` | P | S1→S2 |
 | `chrome.bottomAir` | `48 pt` | P | S1→S2 |

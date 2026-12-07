@@ -136,6 +136,7 @@ enum Tokens {
         static let swatchRing: CGFloat = 8
         static let swatchRowGap: CGFloat = 8
         static let swatchSize: CGFloat = 28
+        static let systemLift: CGFloat = 120
         static let tabBarHeight: CGFloat = 84
         static let tabGlyph: CGFloat = 22
         static let topAir: CGFloat = 64
