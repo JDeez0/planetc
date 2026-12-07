@@ -462,7 +462,7 @@ def main(argv):
                 col_right = token(tokens, "chrome.field.columnRight", 300)
 
                 line_h = body_size * 1.41
-                top = base - 60 - sec * 6           # six sections above the box's floor (D-177)
+                top = base - 70 - sec * 6           # six sections above the box's floor (D-177/178)
 
                 def text_at(top_y, text, size, colour, x, width, align):
                     texts.append(
@@ -475,8 +475,9 @@ def main(argv):
                 # the box the whole form sits in: edges on x = 1…9 and y = 7…19
 
                 body.append(
-                    f'<rect x="{Tokens_cell:g}" y="{down(19 * Tokens_cell):g}" '
-                    f'width="{8 * Tokens_cell:g}" height="{12 * Tokens_cell:g}" rx="20" fill="none" '
+                    f'<rect x="{Tokens_cell:g}" y="{top:g}" '
+                    f'width="{8 * Tokens_cell:g}" height="{12 * Tokens_cell:g}" '
+                    f'rx="{token(tokens, "chrome.field.boxRadius", 20):g}" fill="none" '
                     f'stroke="{ink}" stroke-width="{sep_w:g}"/>'
                 )
 
@@ -497,29 +498,29 @@ def main(argv):
                             f'width="{8 * Tokens_cell:g}" height="{sep_w:g}" fill="{ink}"/>'
                         )
                     if label == "swatches":
-                        # twelve swatches in two rows: five beside the label, seven under it (D-176)
+                        # twelve swatches, two rows of six, equal cells on the form's rail (D-178)
                         sw = token(tokens, "chrome.swatch.size", 28)
-                        lift = token(tokens, "chrome.swatch.lift", 16)
                         row_gap = token(tokens, "chrome.swatch.rowGap", 8)
-                        label_w = token(tokens, "chrome.swatch.labelWidth", 96)
-                        label_in = token(tokens, "chrome.swatch.labelInset", 20)
+                        label_w = token(tokens, "chrome.swatch.labelWidth", 72)
+                        inset = token(tokens, "chrome.field.inset", 16)
                         block_h = sw * 2 + row_gap
-                        top = y + (sec - block_h) / 2 - lift / 2
-                        cy1, cy2 = top + sw / 2, top + sw + row_gap + sw / 2
+                        btop = y + (sec - block_h) / 2
+                        cy1, cy2 = btop + sw / 2, btop + sw + row_gap + sw / 2
+                        rail_l = Tokens_cell + inset
+                        rail_r = canvas["width"] - Tokens_cell - inset
                         text_at(cy1 - line_h / 2, words.get("C-069", "Color:"), body_size, ink,
-                                gutter + label_in, label_w, "left")
-                        grid_x = gutter + label_in + label_w
-                        cell = (canvas["width"] - gutter - grid_x) / 5
+                                rail_l, label_w, "left")
+                        grid_x = rail_l + label_w
+                        area = rail_r - grid_x
+                        cell = area / 6
+
                         def dot(i, cx, cy):
                             colour = token(tokens, f"color.swatch.{i + 1}", "#5B8DEF")
                             body.append(f'<circle cx="{cx:g}" cy="{cy:g}" r="{sw / 2:g}" fill="{colour}"/>')
-                        for col in range(5):                       # the top row, five
-                            dot(2 + col, grid_x + cell * (col + 0.5), cy1)
-                        lead = (label_w + label_in) / 2            # two filling the label's width
-                        for col in range(2):
-                            dot(col, gutter + lead * (col + 0.5), cy2)
-                        for col in range(5):                       # then five under the first row
-                            dot(7 + col, grid_x + cell * (col + 0.5), cy2)
+                        for col in range(6):
+                            dot(col, grid_x + cell * (col + 0.5), cy1)
+                        for col in range(6):
+                            dot(6 + col, grid_x + cell * (col + 0.5), cy2)
                     elif isinstance(label, tuple):
                         for name, cx in zip(label, (col_left, col_right)):
                             text_at(bottom - (sec + line_h) / 2, name, body_size, ink, cx - 60, 120, "center")

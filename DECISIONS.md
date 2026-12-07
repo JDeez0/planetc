@@ -197,6 +197,7 @@ may be built on them.
 175. 2026-12-06 — The picker is two rows of five, in equal cells
 176. 2026-12-06 — Twelve swatches, more distinct hues, and a label at 20
 177. 2026-12-06 — The form sits in a box on x 1–9, y 7–19
+178. 2026-12-06 — The picker's spacing, worked out rather than guessed
 
 ## Current truth (read first)
 
@@ -4459,3 +4460,49 @@ the box's floors, and the box's top edge doubles as the form's top boundary. `ch
 `paper.py` draws the same box and the same shorter dividers. Compile gate green.
 
 **Status:** decided by founder (6 Dec); assistant resolved the numbers.
+
+## 2026-12-06 — The picker's spacing, worked out rather than guessed
+
+**Decision.** The colour picker is **twelve swatches in two rows of six**, and every number in it comes
+from the project's own grid:
+
+| | Value | Why |
+|---|---|---|
+| the form's inner rail | `chrome.field.inset` **16** | inside the box's edge at x = 1, so content runs 56…346 while the dividers run the box's full 40…360 — the grouped-list separator inset the research described |
+| label width | `chrome.swatch.labelWidth` **72** | `Color:` at 22 pt measures about 62; 72 leaves it air and keeps the second row's indent exact |
+| cells per row | **6** | twelve divides evenly, so the two rows are symmetric where five-and-seven was not |
+| dot | `chrome.swatch.size` **28** | unchanged |
+| gap between dots | **8.3**, from equal cells | six cells of 36.33 in the 218 pt the label leaves: 28 pt dot, 8.3 gap — the 8 pt step |
+| row gap | **8** | two 28 pt rows and an 8 pt gap are 64 inside an 80 pt section, 8 pt of air above and below |
+| the whole block | **+10**, floor 280 → **290** | the founder's raise |
+
+**Why.** The founder, 6 Dec: *"raise everything up another 10 points. and then think critically about how
+to place the color swatches (quantity, spacing between themselves and their borders/edge, best/most
+spacious positioning of the color word, etc.) … you could even raise the height of that section by 10pts
+if needed but think critically to get the most even, consistent, aesthetic spacing."*
+
+**What the critical look found.** Three things, in order of how much they mattered:
+
+1. **The rows didn't respect the box.** Every field padded by `chrome.gutter` (24) — which is outside the
+   box's edge at 40 — so the form was *wider* than its own frame. The fix is one token: the rail is
+   `chrome.field.inset` (16) *inside* the box, and the dividers keep the box's full width. That is the
+   grouped-list pattern exactly, and it made the swatch arithmetic land on 8.
+2. **Five-and-seven was asymmetric.** Twelve divides into two rows of six; the label takes the top row's
+   leading 72 pt and the bottom row indents by the same, so the columns line up and neither row is
+   odd-one-out.
+3. **The label could not go above the rows inside 80 pt.** A 31 pt label plus two 28 pt rows plus gaps is
+   95 pt, and a taller section would break the `6 × 80 = 480 = 12 cells` relationship the box depends on
+   — so the label stays inline, on the rail, where it reads as the first column rather than a heading.
+
+**Alternatives.** Raise the picker's section to 120 and put the label above (rejected: it breaks the box's
+arithmetic for 15 pt of air). Ten swatches in five-and-five with the label inline (rejected: the founder
+asked for twelve, and six-and-six is the symmetric way to have them).
+
+**Consequences.** `chrome.swatch.labelInset` and `chrome.swatch.lift` are deleted — the label now lives on
+the rail and the block is centred, so neither had a job. The box moved with the form because they share a
+bottom edge in one stack, so "raise everything by 10" was one token. **The dividers are now 10 pt off the
+40 pt lines** (y = 370, 450, 530, 610, 690): the raise was asked for and the grid alignment was asked for
+earlier, and they cannot both hold — if the alignment matters more, the raise is 40 and not 10, and that is
+one number.
+
+**Status:** decided by founder (6 Dec); assistant worked out the spacing and recorded the trade-off.
