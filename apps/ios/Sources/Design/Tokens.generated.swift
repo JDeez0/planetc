@@ -62,8 +62,10 @@ enum Tokens {
     }
 
     enum Planet {
+        static let born: CGFloat = 176
         static let diameter: CGFloat = 64
     }
+
 
     enum Orbit {
         static let radiusInner: CGFloat = 96
@@ -93,7 +95,7 @@ enum Tokens {
         static let buttonPadX: CGFloat = 14
         static let buttonStroke: CGFloat = 1
         static let fieldChipHeight: CGFloat = 40
-        static let fieldGap: CGFloat = 24
+        static let fieldGap: CGFloat = 32
         static let fieldHeight: CGFloat = 56
         static let fieldTitleHeight: CGFloat = 72
         static let gutter: CGFloat = 24
@@ -101,7 +103,7 @@ enum Tokens {
         static let pillPadY: CGFloat = 14
         static let pillRadius: CGFloat = 14
         static let separatorWidth: CGFloat = 0.5
-        static let sheetBlockBottom: CGFloat = 88
+        static let sheetBlockBottom: CGFloat = 96
         static let sheetGlow: CGFloat = 18
         static let sheetHeight: CGFloat = 654
         static let tabBarHeight: CGFloat = 84

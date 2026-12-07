@@ -179,6 +179,10 @@ may be built on them.
 157. 2026-12-06 — S2 reads `You're the star.`
 158. 2026-12-06 — S1 says `spent`
 159. 2026-12-06 — S5's form: centred, at the project's own size, on a wider rhythm
+160. 2026-12-06 — The sheet draws a screen, not an apology
+161. 2026-12-06 — The sheet's groups distribute to the block's edges
+162. 2026-12-06 — S6: the sun in its own place, with the planet arriving around it
+163. 2026-12-06 — S4 says `a W`, with the break kept
 
 ## Current truth (read first)
 
@@ -3973,3 +3977,101 @@ value to move, not the size. `paper.py` mirrors the sizes, the centring and the 
 green.
 
 **Status:** decided by founder (6 Dec); assistant carried the values and the paper sheet.
+
+## 2026-12-06 — The sheet draws a screen, not an apology
+
+**Decision.** `paper.py` no longer writes "not in the manifest" across a panel that has no placed
+elements. A beat with nothing placed is simply the screen, with its caption below saying what is there.
+
+**Why.** The founder, 6 Dec: *"remove the 'not in the manifest' text"*. A note explaining the board's own
+limitation, set at screen centre, is the board apologising in the middle of the design.
+
+**Alternatives.** Keep it but move it into the caption (rejected: the caption already carries the note;
+printing it twice is worse than printing it once).
+
+**Consequences.** S6, S6b, S7 and S8 render as empty panels with captions. Nothing about the app changes;
+this is a tool that stopped talking about itself.
+
+**Status:** decided by founder (6 Dec).
+
+---
+
+## 2026-12-06 — The sheet's groups distribute to the block's edges
+
+**Decision.** The two **date columns** and the two **option chips** no longer huddle in the middle:
+`Day` anchors the block's left edge and `time` its right, `repeat` its left and `gate` its right, with
+`chrome.field.gap` (now 32) as the minimum between them. And the rhythm widened again: the block stands
+**96** off the curve rather than 88. The single-line fields (Title, Description) stay centred.
+
+**Why.** The founder, 6 Dec: *"make the repeat, gate, day, time buttons spaced horizontally more evenly
+from each other and the edges of the screen. give it all more space."*
+
+**What the research contributed.** Apple publishes no Invites-specific spacing, but three things were
+concrete enough to use: a spacing scale of **4/8/16/24/32/40** with 8 pt dominant; the rule that a gap
+*between* groups must be **at least 1.5×** the gap within one (so 32 between, with rows at 56 and
+separators making the sections); and the settings-row pattern itself — **label at the leading edge,
+value at the trailing edge, aligned across rows** — which is exactly space-between, and is why the two
+columns and two chips distribute rather than sit centred. It also says rows should be **44 pt minimum**
+(ours are 56) and that content should keep **16 pt margins** (ours are 24, the project's own gutter).
+
+**Alternatives.** Keep both groups centred with a fixed gap (rejected: the founder asked for even
+distribution from each other *and* the edges, which is space-between). Inset the block further from the
+gutters to create air (rejected: it would have *reduced* the horizontal distance the designer asked to
+increase).
+
+**Consequences.** The chips are now flush with the block's edges, which makes the block read as a
+two-column surface. **The one tension worth naming:** the HIG material the research found is explicit
+that body and list content should **never** be centre-aligned, because ragged left edges hurt scanning,
+while the founder asked for centred text on this screen and the Title and Description rows are centred
+at his instruction. Both are in the file; if the render reads oddly, the alignment is the first thing to
+revisit, not the spacing.
+
+**Status:** decided by founder (6 Dec); the values and the distribution are informed by research.
+
+---
+
+## 2026-12-06 — S6: the sun in its own place, with the planet arriving around it
+
+**Decision.** S6 draws **the same sun as every other screen** (`Layout.sun`, the manifest's one row) and
+puts **a planet around it**, filled with **`color.sheet`** — the plan sheet's blue — at
+`planet.born` (176 pt across), drawn behind the sun so the sun shows in its middle.
+
+**Why.** The founder, 6 Dec: *"on s6 put the sun in the same spot as it was in the other screen and add a
+planet around it the same color as the sheet on s5."*
+
+**Alternatives.** Keep `SystemScreen(variant: .empty)` as S6's ground (rejected: its sun is placed by
+`sun.y`, a fraction, so it was the one screen where the sun was somewhere else). Use a palette planet
+colour (rejected: the founder named the sheet's colour, which also ties the planet to the sheet that
+created it).
+
+**Consequences.** S6 and S6b stop sharing a case: S6 is now its own composition and S6b keeps the System
+ground and the arc picker. **The sun became one view** (`sunAvatar`), used by every screen that shows it,
+so the "same spot" instruction is structural rather than repeated. `planet.*` is now derived from the
+JSON like `chrome.*` and `color.*` — a new `planet.born` value would otherwise have been silently
+dropped, which is exactly the class of bug D-145 fixed for two groups. Compile gate green.
+
+**Status:** decided by founder (6 Dec); assistant chose the diameter and the draw order.
+
+---
+
+## 2026-12-06 — S4 says `a W`, with the break kept
+
+**Decision.** S4 reads **`To plan a W and earn way more` / `points, swipe _down_ twice.`** — the
+founder's words, with a **deliberate break** after `more` (a `\n` in the register), the same statement
+size and line spacing, and `down` underlined as before. The register's `\n` becomes a real newline in
+Swift and a `<br>` on the sheet.
+
+**Why.** The founder, 6 Dec: *"on S4 make the text say 'To plan a W and earn way more points, swipe down
+twice.' with the same line break, spacing, and underline on the down word."* The break is specified, and
+letting a longer sentence wrap where it likes would have produced a different rag from the one judged.
+
+**Alternatives.** Leave the string unbroken and let the layout wrap it (rejected: the instruction names
+the break, and the natural wrap of the new wording is not the old one). Push the break into the view
+(rejected: the break is part of the wording as delivered — the register holds it).
+
+**Consequences.** The register is now the one place a *line break* is also recorded, which is a small
+extension of copy-as-data: `\n` is the only control character it will carry, and the generator converts
+it once, in `plain()`. The sheet draws the break as `<br>` with `white-space: pre-line`, so both surfaces
+break at the same word.
+
+**Status:** decided by founder (6 Dec).

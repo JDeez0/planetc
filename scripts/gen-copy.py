@@ -49,7 +49,7 @@ def plain(text):
     """`COPY.md`'s light emphasis (`*fields*`) is a note to the reader, not a character to ship.
     The register keeps the asterisks; the app gets the words. Dropping them is what the screens
     showed before this table existed, so nothing on any render moves."""
-    return text.replace("*", "")
+    return text.replace("*", "").replace("\\n", "\n")
 
 
 def escape(text):

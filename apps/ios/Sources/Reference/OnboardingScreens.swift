@@ -58,15 +58,7 @@ struct OnboardingScreen: View {
             // (D-119), and every state of S3 holds it in one place (`sunElement`); S4 keeps
             // `sun.alone`. Neither is in the upper third it takes once the orbits are around it.
             StarField(size: canvas).opacity(0.55)
-            Avatar(colour: chosen, diameter: Tokens.Chrome.avatarDiameter * 1.35)
-                .position(
-                    Layout.sun.point(
-                        size: CGSize(
-                            width: Tokens.Chrome.avatarDiameter * 1.35,
-                            height: Tokens.Chrome.avatarDiameter * 1.35
-                        )
-                    )
-                )
+            sunAvatar
             if beat == .dubThrown || beat == .plans {
                 Placed(
                     element: Layout.count,
@@ -79,14 +71,27 @@ struct OnboardingScreen: View {
             StarField(size: canvas).opacity(0.4)
             sheet
 
-        case .planetBorn, .arc:
+        case .planetBorn:
+            // S6: the same sky and the same sun as everywhere else, with a planet arriving around
+            // it — in the sheet's colour, so the new thing is the sheet's blue and not a planet
+            // from the palette (founder, 6 Dec; D-162).
+            StarField(size: canvas).opacity(0.5)
+            Circle()
+                .fill(Tokens.Palette.sheet)
+                .frame(width: Tokens.Planet.born, height: Tokens.Planet.born)
+                .position(
+                    Layout.sun.point(size: CGSize(width: Tokens.Planet.born, height: Tokens.Planet.born))
+                )
+            sunAvatar
+
+        case .arc:
             StarField(size: canvas).opacity(0.5)
             SystemScreen(variant: .empty, canvas: canvas, showsChrome: false, sunColour: chosen)
                 .overlay(alignment: .topLeading) {
                     PlanetBody(radius: 22, colour: chosen, isSpent: false)
                         .position(x: 300, y: 330)
                 }
-            if beat == .arc { arcPicker }
+            arcPicker
 
         case .close:
             SystemScreen(variant: .six, canvas: canvas, showsChrome: false, sunColour: chosen)
@@ -149,6 +154,19 @@ struct OnboardingScreen: View {
                     .font(.system(size: Tokens.Chrome.badgeSize * 0.58, weight: .bold))
                     .foregroundStyle(Tokens.Palette.base)
             }
+    }
+
+    /// The sun, wherever a screen shows it: one size, one row of the manifest.
+    private var sunAvatar: some View {
+        Avatar(colour: chosen, diameter: Tokens.Chrome.avatarDiameter * 1.35)
+            .position(
+                Layout.sun.point(
+                    size: CGSize(
+                        width: Tokens.Chrome.avatarDiameter * 1.35,
+                        height: Tokens.Chrome.avatarDiameter * 1.35
+                    )
+                )
+            )
     }
 
     // MARK: - the copy
@@ -392,8 +410,9 @@ struct OnboardingScreen: View {
     /// is the minimum touch target, and the gaps are `chrome.field.gap` on an 8 pt grid (D-156).
     private var sheetForm: some View {
         VStack(spacing: 0) {
-            HStack(spacing: Tokens.Chrome.fieldGap) {
+            HStack(spacing: 0) {
                 chip(Copy.c024)
+                Spacer(minLength: Tokens.Chrome.fieldGap)
                 chip(Copy.c066)
             }
             .frame(maxWidth: .infinity)
@@ -402,9 +421,12 @@ struct OnboardingScreen: View {
 
             separator
 
-            HStack(spacing: Tokens.Chrome.fieldGap) {
-                column(Copy.c067)
-                column(Copy.c068)
+            HStack(spacing: 0) {
+                Text(Copy.c067).typeStyle(Tokens.TypeScale.statement,
+                                          color: Tokens.Palette.base.opacity(0.75))
+                Spacer(minLength: Tokens.Chrome.fieldGap)
+                Text(Copy.c068).typeStyle(Tokens.TypeScale.statement,
+                                          color: Tokens.Palette.base.opacity(0.75))
             }
             .frame(height: Tokens.Chrome.fieldHeight)
 

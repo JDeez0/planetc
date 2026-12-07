@@ -70,7 +70,7 @@ BEATS = [
     ]),
     ("S5", "sheet", [("sheet", "plan.sheet", "C-013"), ("marker", None, "the seven fields are a stack")]),
     ("S5b", "sheetSkipped", [("sheet", "plan.sheet", "C-014"), ("marker", None, "blurred — Tier B, the render's")]),
-    ("S6", "planetBorn", [("marker", None, "the new planet over the System — planets are derived, not placed")]),
+    ("S6", "planetBorn", [("born", None, "the planet arriving around the sun")]),
     ("S6b", "arc", [("arc", None, None), ("marker", None, "C-016 … C-019 sit in the arc's own picker")]),
     ("S7", "close", [("marker", None, "S7 closes on a blurred System — the blur is the render's")]),
     ("S8", "open", [("marker", None, "the tab bar appears — chrome, placed by tokens")]),
@@ -121,7 +121,7 @@ PAGE = """<!doctype html>
   /* copy, wrapped by the browser inside the same gutters the app keeps. The hairline is the
      exact baseline; the glyphs sit on it to within the browser font's own metrics. */
   .copy {{ position:absolute; font-family:-apple-system, system-ui, Segoe UI, sans-serif;
-          white-space:normal; overflow-wrap:break-word }}
+          white-space:normal; overflow-wrap:break-word; white-space:pre-line }}
   /* the baseline guide: hidden unless asked for with B, because at rest it reads as an underline */
   .hair {{ position:absolute; height:1px; background:#F2F2F530; display:none }}
   body[data-base="on"] .hair {{ display:block }}
@@ -337,7 +337,7 @@ def main(argv):
                     f' width:{width:g}px; font-size:{size:g}px; line-height:{(size * 1.27):g}px;'
                     f' font-weight:{weight}; letter-spacing:{track:g}px; color:{colour};'
                     f' text-align:{align}">'
-                    f'{re.sub(r"_(.+?)_", r"<u>\1</u>", html.escape(text))}</div>'
+                    f'{re.sub(r"_(.+?)_", r"<u>\1</u>", html.escape(text).replace("\\n", "<br>"))}</div>'
                 )
                 notes.append(f"{copy_id} · {element}")
             elif kind == "sun":
@@ -481,21 +481,24 @@ def main(argv):
                     line(y, text=label)
                 body.append(f'<rect x="{bx:g}" y="{y:g}" width="{bw:g}" height="{sep_w:g}" fill="{sep_colour}"/>')
                 y -= row_h
-                line(y, text="Day")
                 texts.append(
                     f'<div class="copy" style="top:{y + (row_h - body_size * 1.41) / 2:g}px;'
-                    f' left:{bx + bw / 2:g}px; width:{bw / 2:g}px; font-size:{body_size:g}px;'
+                    f' left:{bx:g}px; width:{bw:g}px; font-size:{body_size:g}px;'
                     f' line-height:{body_size * 1.41:g}px; font-weight:400; color:#0B0B10cc;'
-                    f' text-align:center">time</div>'
+                    f' text-align:left">Day</div>'
+                )
+                texts.append(
+                    f'<div class="copy" style="top:{y + (row_h - body_size * 1.41) / 2:g}px;'
+                    f' left:{bx:g}px; width:{bw:g}px; font-size:{body_size:g}px;'
+                    f' line-height:{body_size * 1.41:g}px; font-weight:400; color:#0B0B10cc;'
+                    f' text-align:right">time</div>'
                 )
                 body.append(f'<rect x="{bx:g}" y="{y:g}" width="{bw:g}" height="{sep_w:g}" fill="{sep_colour}"/>')
                 y -= gap + chip_h
                 chip_y = y
                 chip_w = body_size * 2.9
-                pair_w = chip_w * 2 + gap
-                left = canvas["width"] / 2 - pair_w / 2
                 for i, label in enumerate(("repeat", "gate")):
-                    cx = left + i * (chip_w + gap)
+                    cx = bx if i == 0 else bx + bw - chip_w
                     body.append(
                         f'<rect x="{cx:g}" y="{chip_y:g}" width="{chip_w:g}" height="{chip_h:g}" '
                         f'rx="{chip_h / 2:g}" fill="none" stroke="#0B0B1040" stroke-width="1"/>'
@@ -516,11 +519,17 @@ def main(argv):
                     f'opacity="0.45"/>'
                 )
                 notes.append("the arc · derived, not placed")
-            elif kind == "marker":
+            elif kind == "born":
+                # S6: the sheet-coloured planet arriving around the sun, which stays where it is
+                (cx, cy) = (layout["elements"]["sun"]["x"]["centre"], down(layout["elements"]["sun"]["y"]["centre"]))
+                born = token(tokens, "planet.born", 176)
+                body.append(f'<circle cx="{cx}" cy="{cy:g}" r="{born / 2:g}" fill="{sheet}"/>')
                 body.append(
-                    svg_text("not in the manifest", canvas["width"] / 2, canvas["height"] / 2,
-                             13, 500, faint, "middle")
+                    f'<circle cx="{cx}" cy="{cy:g}" r="{avatar * 1.35 / 2:g}" fill="{planet}"/>'
                 )
+                notes.append(item[2])
+            elif kind == "marker":
+                # nothing drawn: a beat that has no placed elements is simply the screen (D-160)
                 notes.append(item[2])
 
         # the ruler cells are filled by the script, so one markup serves both grids

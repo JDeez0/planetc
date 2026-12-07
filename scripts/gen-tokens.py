@@ -97,8 +97,18 @@ def camel(key):
     return head + "".join(word[:1].upper() + word[1:] for word in rest)
 
 
-ENUMERATED = ("chrome.", "color.")
+ENUMERATED = ("chrome.", "color.", "planet.")
 NOT_ENUMERATED = ("color.sun.", "color.dim.")   # these belong to Sun and Dim
+
+
+def planet_lines(tokens):
+    """Every `planet.*` value, generated — the same rule as Chrome and Palette."""
+    values = {key[len("planet."):]: value for key, _, value, _, _ in tokens if key.startswith("planet.")}
+    lines = ["    enum Planet {"]
+    for key in sorted(values):
+        lines.append(f"        static let {camel(key)}: CGFloat = {dimension(values[key])}")
+    lines.append("    }")
+    return lines
 
 
 def palette_values(tokens):
@@ -195,9 +205,8 @@ def swift(tokens):
     lines += [
         "    }",
         "",
-        "    enum Planet {",
-        f"        static let diameter: CGFloat = {dimension(by_path['planet.diameter'][2])}",
-        "    }",
+            *planet_lines(tokens),
+        "",
         "",
         "    enum Orbit {",
         f"        static let radiusInner: CGFloat = {dimension(by_path['orbit.radius.inner'][2])}",
@@ -253,8 +262,8 @@ def missing_from_swift(tokens, generated):
     for path, _, _, _, _ in tokens:
         if not path.startswith(ENUMERATED) or path.startswith(NOT_ENUMERATED):
             continue
-        group = "color." if path.startswith("color.") else "chrome."
-        tail = camel(path[len(group):] if path.startswith(group) else path)
+        group = next(g for g in ENUMERATED if path.startswith(g))
+        tail = camel(path[len(group):])
         if tail not in generated:
             missing.append(path)
     return missing

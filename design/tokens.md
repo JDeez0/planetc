@@ -90,8 +90,8 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `chrome.field.height` | dimension | `56pt` | P | S1 | a form row — the minimum touch target, so a row is also a thing you can hit (D-156) |
 | `chrome.field.titleHeight` | dimension | `72pt` | P | S1 | the Title row, which carries larger type |
 | `chrome.field.chipHeight` | dimension | `40pt` | P | S1 | the `repeat` / `gate` chips |
-| `chrome.field.gap` | dimension | `24pt` | P | S1 | the gap between two things side by side |
-| `chrome.sheet.blockBottom` | dimension | `88pt` | P | S1 | the sheet's form block stands this far off its curved base |
+| `chrome.field.gap` | dimension | `32pt` | P | S1 | the gap between two things side by side |
+| `chrome.sheet.blockBottom` | dimension | `96pt` | P | S1 | the sheet's form block stands this far off its curved base |
 | `chrome.separator.width` | dimension | `0.5pt` | P | S1 | the hairline between form groups — a separator, not a rule |
 | `color.separator` | color | `#D6DEE5` | P | S1 | the hairline's colour: lighter than the sheet, so it reads as a seam (D-156) |
 | `chrome.sheet.glow` | dimension | `18pt` | P | S1 | the blur radius of the glow that rims the sheet's curve (D-155) |
@@ -124,6 +124,7 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `orbit.tilt` | number | `18` | P | S1→S3 | degrees of tilt either side of level; differing angles put some orbits in front of the sun and some behind (#18) |
 | `sun.y` | number | `0.34` | P | S1→S3 | the sun's centre as a fraction of screen height: the upper third (DESCRIPTION 4b) |
 | `sun.diameter` | dimension | `132pt` | P | S1→S3 | the sun's body; the highlight sits at 32% / 28% of it |
+| `planet.born` | dimension | `176pt` | P | S1 | the planet that appears around the sun on S6 — wider than it is deep, so the sun shows inside it (D-162) |
 | `planet.diameter` | dimension | `64pt` | P | S1→S3 | the largest planet; smaller ones follow `orbit.scale` |
 | `arc.radius` | dimension | `150pt` | P | S1→S4 | provisional so the mid-flight screen can be rendered; S4 decides it |
 | `arc.sweep` | number | `180` | P | S1→S4 | degrees of the semicircle |
