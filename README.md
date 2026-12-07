@@ -7,8 +7,8 @@ A lifetime score, a log of everything you threw, and no accounts — the data is
 yours, in your own iCloud.
 
 **Status:** planning. No product code — that is a decision (D-104, which narrows D-23), not
-an unfinished job. 194 decisions: the product rules plus the method entries and the render
-pipeline, D-100…D-116, plus the type scale, the baseline grid, what the sun is and the dub's shape, S2's one margin and the pass-3 verdict (D-117…D-194). The loop is decided; the language is not: one reference screen and no
+an unfinished job. 195 decisions: the product rules plus the method entries and the render
+pipeline, D-100…D-116, plus the type scale, the baseline grid, what the sun is and the dub's shape, S2's one margin and the pass-3 verdict (D-117…D-194), plus the craft archive `reference/` (D-195). The loop is decided; the language is not: one reference screen and no
 judged render, one locked token. What is next is the loop told step by step in the founder's own
 words, the screens it compiles into, and one Codemagic run to judge the atmosphere in.
 
@@ -32,7 +32,8 @@ monetisation · no social · no notifications.
 | 5d | `QUESTIONS.md` | One register for every open question, with an owner and a session |
 | 6 | `AGENTS.md` | Rules for assistant sessions; D-39 specificity rule; visual handoff (§2b) |
 | 7 | `PLANNING.md` | The register: the three real dangers, and the gap register (pass 2) |
-| 8 | `research/` | Six files of evidence, with sources |
+| 8 | `research/` | Seven files of evidence, with sources |
+| 8b | `reference/` | How the best-looking apps are made — archive only (D-195) |
 | 9 | `INVARIANTS.md` / `EDGE-CASES.md` | Testable truths and named hard cases |
 | 9b | `INVENTORY.md` | Every surface × every state, and the states no decision answers yet |
 | 10 | `COPY.md` | Every user-facing string, once the copy pass transcribes it |
@@ -58,6 +59,7 @@ monetisation · no social · no notifications.
 | `EDGE-CASES.md` | Named hard cases | Behaviour detail |
 | `PLANNING.md` | Risks and gaps | What is unverified |
 | `research/*.md` | Evidence | What the sources say |
+| `reference/*.md` | Craft archive (D-195) | Nothing — consult for a named element; never adds scope |
 | `TECH-DECISIONS.md` | **Void** — a web stack that was deleted (D-22) | Nothing. Archaeology |
 | `THIRDPARTY.md` | Asset and licence ledger | Licensing |
 | `SESSIONS.md` | One row per working session | History |

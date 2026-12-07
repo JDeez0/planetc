@@ -214,6 +214,7 @@ may be built on them.
 192. 2026-12-06 — `samples/` is the default environment of this stage
 193. 2026-12-06 — The render verifies itself: a third defect, and the instrument that finds it
 194. 2026-12-06 — S5 verified: sixteen measurements green, two questions for the founder
+195. 2026-12-06 — `reference/`: an archive of how the best-looking apps are made
 
 ## Current truth (read first)
 
@@ -236,6 +237,7 @@ may be built on them.
 | Scaffold | D-22 — **deleted** |
 | Artifacts during planning | D-104 — **decided**: no surface before its wireframe; one built reference screen (the System); throwaway spikes allowed and deleted (narrows D-23) |
 | Artifact set and `done` | D-105 — **decided**: seven artifacts, each checked by reading |
+| Craft archive | D-195 — **decided**: `reference/` may inform a session on a named element; never adds scope |
 | Design order | D-106 → D-109 → D-110 — **decided**: language chosen, not elicited; narration before structure; S1 is the loop narration, the atmosphere and one render |
 | Authorship | D-109 — **decided**: the founder originates objects, sequence, wording and feel; the assistant compiles, and picks instrument values provisionally |
 | How the founder communicates | D-110, D-111 — **decided**: step-based narration, prodded contextually before any board or wireframe; no fixed set of "stories" |
@@ -4959,3 +4961,42 @@ five seams within **0.3 pt**, the sheet's base 175.7 against 176, the `Date?`/`T
 "those two things the numbers can't settle don't matter."** So the glow stays at `chrome.sheet.glow` 18 and
 the first swatch stays unpainted — they are how the surface is meant to behave, not faults. Recorded so a
 later pass does not reopen them as bugs.
+
+## 2026-12-06 — `reference/`: an archive of how the best-looking apps are made
+
+**Decision.** A new top-level directory `reference/` holds what the public craft
+world documents about making software look and feel excellent — one curated file
+per topic (Liquid Glass, motion craft, depth and composition, practice, tooling),
+plus `SOURCES.md` listing every URL, what it holds and its fetch date. Its status
+line reads **archive: not evidence, not a decision, not a plan**.
+
+**Authority, which is the whole point of the entry.** It **may** be consulted when
+a *named element* is being designed — a spring curve, a press state, a sheet
+transition, a radius, a layering rule — may supply provisional instrument values
+the way any session already picks them (D-109), and may be quoted in a decision's
+*Why* paragraph with a source. It **may not** justify adding scope, be cited as a
+verdict, or be treated as a backlog. A pass into it is commissioned by a question
+in `QUESTIONS.md`, never by curiosity.
+
+**Why a separate directory and not `research/`.** `PROCESS.md` §2 records *"no more
+craft research"* and §9 records the risk *"the plan can outrun the product"*, both
+written about exactly this material. Rather than reverse a rule that was correct,
+this names a second kind of thing: `research/` closes questions in `WORKPLAN.md`
+and carries recommendations; `reference/` is a library that answers "how did they
+do that" and recommends nothing. The law stays true word for word — craft
+*research* is still stopped — while the material has one honest home.
+
+**Provenance.** It arrives through the `research` tool, which writes what it
+fetches into the global knowledge store at `~/.pi/research` (LanceDB, ~42 MB,
+cross-project). The store is the raw layer and is not readable as prose; these
+files are the readable layer over it, and every claim names its source so it can
+be re-derived without re-fetching the web. `SOURCES.md` flags the three
+low-confidence claims in the collection so they cannot be quoted as established.
+
+**Consequences.** `AGENTS.md` canon map gains one row; `README.md`'s start-here
+and canonical tables gain one each; `PROCESS.md` §2 carries the amendment inline
+so the two rules are never read apart. Nothing in `reference/` is a design input
+until a surface is being drawn, and nothing in it can widen the plan.
+
+**Status:** built by assistant, structure chosen by the founder (location,
+depth, and authority were put as a forced choice the same day).

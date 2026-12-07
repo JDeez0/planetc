@@ -228,6 +228,10 @@ in `PROCESS-REVIEW.md` §6.
 - **No more craft research.** `research/` is ~3,000 lines; its marginal value is
   low. The one exception is the **licensing block** (PROCESS §8 item 1), which
   WP-8 needs and which three passes have failed to return.
+  **D-195 amends this: `reference/` is an archive, not a research lane.** Findings
+  may land there and may be consulted when a *named element* is being designed;
+  they may never justify adding scope. A pass into `reference/` is commissioned by
+  a question in `QUESTIONS.md`, never by curiosity.
 - **No recurrence engine, no sync merge policy, no schema deployment** — all
   build-phase, all blocked by D-23.
 - **No Profile design** — deferred (D-89), and WP-11 carries it as a named debt

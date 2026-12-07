@@ -349,6 +349,7 @@ Canonical: playbook `METHOD.md` §2–3 and `STANDARD.md` §8.
 | How is work done? | `PROCESS.md` |
 | What is the product? | `PLAN.md` |
 | What does the evidence say? | `research/*.md` |
+| How do the best-looking apps get made? | `reference/` — archive, consult when a named element is being designed (D-195), never to add scope |
 | What happens, and what belongs on each screen? | `FLOWS.md` |
 | What does "good" mean? | playbook `STANDARD.md` |
 | How do I run a session? | playbook `METHOD.md`, `CHECKLISTS.md` |
