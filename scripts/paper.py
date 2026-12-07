@@ -93,7 +93,7 @@ BEATS = [
         ("marker", None, "the arc from twice the radius over the same span, lit from inside the cup (D-209)"),
     ]),
     ("S7c", "arcScored", [
-        ("born", "lift", "the same sun, planet and oval as S6, lifted"),
+        ("born", None, "the same sun, planet and oval as S6, in its own place — 120 pt below S7's"),
         ("counter", "2", None),
         ("drop", None, "a maroon raindrop three quarters of the planet's diameter, on its top right, just "
                        "inside the rim (D-218)"),
@@ -884,7 +884,9 @@ def main(argv):
                 width = length * float(token(tokens, "drop.aspect", 0.62))
                 maroon = token(tokens, "color.drop", "#6E2F3D")
                 cx = layout["elements"]["sun"]["x"]["centre"]
-                cy = down(layout["elements"]["sun"]["y"]["centre"]) - token(tokens, "chrome.systemLift", 120)
+                # the body the drop sits on is in its **own** place: S7c is not lifted, so nothing here
+                # subtracts the lift — the planet's centre is the sun's, and the oval's point off it
+                cy = down(layout["elements"]["sun"]["y"]["centre"])
                 if on_sun:
                     body_d = avatar * 1.35
                     # measured against the planet's diameter, so the same mark stays small on the sun

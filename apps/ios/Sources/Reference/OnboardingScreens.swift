@@ -244,7 +244,7 @@ struct OnboardingScreen: View {
     /// How far S7 lifts S6's whole system element — the sun, the oval and the planet **together**, so
     /// the arc and the dub have room beneath them and nothing about the pair's own composition changes
     /// (founder, 6 Dec; D-206). S6 has no lift: its planet is arriving, and the sky is otherwise empty.
-    private var systemLift: CGFloat { beat == .arc || beat == .arcWide || beat == .arcScored ? Tokens.Chrome.systemLift : 0 }
+    private var systemLift: CGFloat { beat == .arc || beat == .arcWide ? Tokens.Chrome.systemLift : 0 }
 
     /// The sun's centre — where every orbit in the System is centred, S6's included.
     private var bornOrbitCentre: CGPoint {

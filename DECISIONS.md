@@ -265,6 +265,7 @@ may be built on them.
 220. 2026-12-07 — The arc is a thin band: hard outside, blending in; and S3b wears one
 221. 2026-12-07 — The drops shorten, and the sun's is measured against the planet
 222. 2026-12-07 — The first drop goes up: `drop.sunScale` 0.70 → 1.20
+223. 2026-12-07 — The arc grows wider, and S7c's system settles back down
 
 ## Current truth (read first)
 
@@ -5839,5 +5840,32 @@ the sun it sits on.
 **Why it does not go further.** The sup drop is placed on the sun's shoulder at `drop.inset` 0.88 of the
 radius, so its centre is inside the body and only its point breaks the rim. Much past this size and the belly
 starts to read as a second disc rather than as something falling on the sun.
+
+**Status:** decided by the founder, implemented by assistant. Verified on the served sheet. Unrendered.
+
+## 2026-12-07 — The arc grows wider, and S7c's system settles back down
+
+**Decision.** Two moves.
+
+1. **The arc gets bigger on every screen it appears on**: `arc.radius` 210 → **252** and `arc.span` 300 →
+   **360**, keeping the radius-to-span ratio so the *shape* is unchanged and only its size is — the apex is
+   pinned by `chrome.arcApex` (480) as it has been since D-211, so the arc grows outwards and upwards never
+   moves.
+2. **On S7c the whole system element drops 120 pt** — the sun, the planet, the oval and the drop together.
+   That is exactly the lift S7 and S7b carry (`chrome.systemLift`), removed for this beat.
+
+**Why the ratio and not just the radius.** With the span left at 300, raising the radius only flattens the
+curve; the founder asked for **more wide**, with the top staying put. Scaling both leaves the arc the same
+figure at 1.2 ×, which is what "the same arc, bigger" means.
+
+**Why S7c comes back down.** S7 and S7b lift the system to make room for the arc and the dub beneath it. S7c
+has neither, so the lift has nothing to make room for and the composition is left with a hole in it: the body
+belongs in its own place once the gesture is gone.
+
+**Consequence.** S7b's two shafts are built from the arc's own geometry and from the two targets, so they
+follow the new curvature without a change of their own — the light travels further to reach the `W` because
+the orange segment now starts further right, and it still lands where it did. A defect showed up in the sheet
+and was fixed: the drop marker subtracted the system lift unconditionally, so S7c's drop floated 120 pt above
+the planet it belongs to.
 
 **Status:** decided by the founder, implemented by assistant. Verified on the served sheet. Unrendered.
