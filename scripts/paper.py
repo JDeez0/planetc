@@ -286,6 +286,42 @@ def copies():
     return found
 
 
+def dub_path(x, y, w, h, tokens):
+    """`Lozenge` in SVG: a diamond whose four corners are drawn in by `dub.rounding` and pulled round by
+    quad curves through the corners, with its widest line at `dub.shoulder` of its height (D-212). The
+    curves are sampled, and the result is normalised onto its own bounding box exactly as the Swift is —
+    a quad reaching a corner only gets three quarters of the way there (D-120)."""
+    rounding = float(token(tokens, "dub.rounding", 0.24))
+    shoulder = float(token(tokens, "dub.shoulder", 0.58))
+    waist = y + h * shoulder
+    points = [(x + w / 2, y), (x + w, waist), (x + w / 2, y + h), (x, waist)]
+    cut = min(w, h) * rounding
+
+    def shortened(a, b, distance):
+        dx, dy = b[0] - a[0], b[1] - a[1]
+        length = max(0.001, math.hypot(dx, dy))
+        return (a[0] + dx / length * distance, a[1] + dy / length * distance)
+
+    sampled = []
+    for i in range(4):
+        corner = points[i]
+        previous, following = points[(i + 3) % 4], points[(i + 1) % 4]
+        start = shortened(corner, previous, cut)
+        end = shortened(corner, following, cut)
+        sampled.append(start)
+        for step in range(1, 12):                      # the quad through the corner, sampled
+            t = step / 12
+            sampled.append((
+                (1 - t) ** 2 * start[0] + 2 * (1 - t) * t * corner[0] + t * t * end[0],
+                (1 - t) ** 2 * start[1] + 2 * (1 - t) * t * corner[1] + t * t * end[1],
+            ))
+    xs = [p[0] for p in sampled]
+    ys = [p[1] for p in sampled]
+    box_w, box_h = max(xs) - min(xs), max(ys) - min(ys)
+    sx, sy = w / box_w, h / box_h
+    normalised = [((px - min(xs)) * sx + x, (py - min(ys)) * sy + y) for px, py in sampled]
+    return "M " + " L ".join(f"{px:g} {py:g}" for px, py in normalised) + " Z"
+
 def main(argv):
     layout = json.loads(LAYOUT.read_text())
     tokens = json.loads(TOKENS.read_text())
@@ -371,14 +407,15 @@ def main(argv):
             elif kind == "dub":
                 x = canvas["width"] / 2 - dub_w / 2
                 y = canvas["height"] - top_air - dub_h
-                # S7b turns the dub clockwise, so its long axis points up the arc (D-209, D-211). The
-                # rotation is about the element's own centre, and the `W` turns with it.
+                # The dub is a diamond with very curved corners, its widest line below the middle, so its
+                # top half is longer than its bottom — an abstracted arrowhead, still 200 × 120 (D-212).
+                # S7b turns it clockwise so its long axis points up the arc (D-209); the `W` turns with it.
                 turn = float(token(tokens, "dub.tilt", 20)) if item[1] == "tilt" else 0.0
                 pivot = f"{x + dub_w / 2:g} {y + dub_h / 2:g}"
                 spin = f' transform="rotate({turn:g} {pivot})"' if turn else ""
                 body.append(
-                    f'<g{spin}><rect x="{x:g}" y="{y:g}" width="{dub_w:g}" height="{dub_h:g}" rx="46" '
-                    f'fill="#DCDCE2"/><text x="{canvas["width"] / 2:g}" y="{y + dub_h / 2 + 22:g}" '
+                    f'<g{spin}><path d="{dub_path(x, y, dub_w, dub_h, tokens)}" fill="#DCDCE2"/>'
+                    f'<text x="{canvas["width"] / 2:g}" y="{y + dub_h / 2 + 22:g}" '
                     f'text-anchor="middle" fill="#14141A" font-family="-apple-system, system-ui, sans-serif" '
                     f'font-size="60" font-weight="500">W</text></g>'
                 )

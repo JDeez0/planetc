@@ -121,6 +121,8 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `dub.width` | `200 pt` | P | S1 |
 | `dub.height` | `120 pt` | P | S1 |
 | `dub.tilt` | `20` | P | S5 |
+| `dub.shoulder` | `0.58` | P | S5 |
+| `dub.rounding` | `0.24` | P | S5 |
 
 **Not tokens, held in the render code until S2/S3 name them** — an inset, a star's
 opacity ramp, a planet's inner shading: each is a value the render invents, and each is

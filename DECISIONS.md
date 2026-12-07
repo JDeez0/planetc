@@ -254,6 +254,7 @@ may be built on them.
 209. 2026-12-07 — S7b: the arc from twice the radius, lit from inside the cup, and the dub turned
 210. 2026-12-07 — The first swatch is the pale blue again, and the coloured sheet sits on its swatch
 211. 2026-12-07 — The plan sheet is orange, the arc is one shape, and its red is pure light
+212. 2026-12-07 — The dub is an abstracted arrowhead, still 200 × 120 and still stamped W
 
 ## Current truth (read first)
 
@@ -5539,3 +5540,29 @@ a different form: the sheet can lose half a panel and look merely *plain*.
 **Status:** decided by the founder, implemented by assistant. Verified on the served sheet: S5b orange with
 a cream panel, swatch 1 pale blue, S7 and S7b sharing one arc, S7b's red soft everywhere with a single crisp
 seam and its `W` turned. Unrendered.
+
+## 2026-12-07 — The dub is an abstracted arrowhead, still 200 × 120 and still stamped W
+
+**Decision.** The dub's silhouette changes shape. It is still a **diamond with very curved corners**, still
+**200 × 120** — wider than it is tall (D-120) — and still white with the `W` stamped in its middle. What
+changes is that its **widest line sits below the middle**: `dub.shoulder` = 0.58 of the height from the top,
+so the top half is a little longer than the bottom and the shape reads as a faint, abstracted **arrowhead**
+without becoming a symbol. The corners are drawn in by `dub.rounding` = 0.24, which is what keeps it minimal
+rather than pointed.
+
+**Why a shoulder rather than a new outline.** The lozenge was already four points joined by quad curves with
+their corners pulled in; the asymmetry is one coordinate in that path, not a second shape. `shoulder` is the
+same parameter the geometry already had implicitly at 0.5, so the symmetric diamond is still reachable by
+setting one number, and nothing else about the element — its width, its gradient, its type — moves.
+
+**Why the constant stayed 200 × 120.** The dub is the object in the hand and in flight on every screen that
+shows it (S3b, S7, S7b), so its box cannot change without moving those compositions. The arrowhead is
+therefore entirely inside the same box: the top vertex stays at the top edge, the bottom vertex at the
+bottom edge, and only where the shape is widest moves.
+
+**Consequence.** `paper.py` mirrors the path point for point — the same four corners, the same drawn-in
+distance, the same quad curves sampled, and the same normalisation onto the bounding box (a quad reaching a
+corner only gets three quarters of the way there, which is why D-120's normalisation exists at all). The
+sheet's dub was a rounded rectangle before this and is now the shape the app draws.
+
+**Status:** decided by the founder, implemented by assistant. Verified on the served sheet. Unrendered.

@@ -163,6 +163,8 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `arc.glow.near` | dimension | `14pt` | P | S5 | the second, tighter bloom under it — two layers, because one blur alone reads as a wide ghost rather than as light |
 | `arc.glow.outer` | dimension | `4pt` | P | S5 | the outward leak: small on purpose, so the arc is lit from inside the cup and only faintly spills outside it |
 | `arc.glow.opacity` | number | `0.85` | P | S5 | the opacity of each glow layer |
+| `dub.shoulder` | number | `0.58` | P | S5 | where the dub is widest, measured from its top: the top half is a little longer than the bottom, which is the whole of the arrowhead it is abstracted from (D-212) |
+| `dub.rounding` | number | `0.24` | P | S5 | how far each of the dub's four corners is drawn in — very curved, and still a diamond rather than a lozenge (D-212) |
 | `dub.tilt` | number | `20` | P | S5 | how far the dub turns on S7b — clockwise, so its long axis points up the arc to the middle-right (D-209) |
 | `arc.span` | dimension | `300pt` | P | S5 | the arc's horizontal space — its **own** token, so a bigger radius makes the curve shallower instead of wider (D-211) |
 | `arc.radius` | dimension | `210pt` | P | S1→S4 | provisional so the mid-flight screen can be rendered; S4 decides it |

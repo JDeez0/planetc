@@ -977,7 +977,7 @@ struct Diamond: View {
     var height: CGFloat = Tokens.Dub.height
 
     var body: some View {
-        Lozenge()
+        Lozenge(rounding: Tokens.Dub.rounding, shoulder: Tokens.Dub.shoulder)
             .fill(
                 LinearGradient(
                     colors: [Tokens.Palette.text, Tokens.Palette.textMuted],
@@ -997,18 +997,25 @@ struct Diamond: View {
 /// A rhombus with rounded corners, sized to whatever frame it is given — so 200 × 120 is a
 /// lozenge and 58 × 58 would be the old rotated square. The corners are cut back by `rounding`
 /// along each edge and joined with a quad curve through the vertex.
+/// **The dub** — a diamond with very curved corners, its widest line a little below the middle, so the
+/// top half is longer than the bottom and the whole shape is a faint, abstracted arrowhead (D-212).
+/// It is still, at 200 × 120, wider than it is tall (D-120), and the `W` sits in the middle of it.
 struct Lozenge: Shape {
     var rounding: CGFloat = 0.22
+    /// Where the shape is widest, as a fraction of its height from the top. 0.5 is the symmetric diamond;
+    /// 0.58 gives the arrowhead its longer top.
+    var shoulder: CGFloat = 0.5
 
     /// `nonisolated` because `Shape` is not a main-actor protocol: under `-default-isolation=MainActor`
     /// (D-116) a plain conformance crosses isolation boundaries, which Swift 6 errors on from Xcode 27
     /// (D-146). A path is pure geometry and needs no actor.
     nonisolated func path(in rect: CGRect) -> Path {
+        let waist = rect.minY + rect.height * shoulder
         let points = [
             CGPoint(x: rect.midX, y: rect.minY),
-            CGPoint(x: rect.maxX, y: rect.midY),
+            CGPoint(x: rect.maxX, y: waist),
             CGPoint(x: rect.midX, y: rect.maxY),
-            CGPoint(x: rect.minX, y: rect.midY),
+            CGPoint(x: rect.minX, y: waist),
         ]
         let cut = min(rect.width, rect.height) * rounding
         var path = Path()

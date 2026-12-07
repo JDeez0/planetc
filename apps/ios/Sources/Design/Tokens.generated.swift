@@ -154,6 +154,8 @@ enum Tokens {
         static let width: CGFloat = 200
         static let height: CGFloat = 120
         static let tilt: CGFloat = 20
+        static let shoulder: CGFloat = 0.58
+        static let rounding: CGFloat = 0.24
     }
 
     enum Grid {

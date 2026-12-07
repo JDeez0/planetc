@@ -249,6 +249,8 @@ def swift(tokens):
         f"        static let width: CGFloat = {dimension(by_path['dub.width'][2])}",
         f"        static let height: CGFloat = {dimension(by_path['dub.height'][2])}",
         f"        static let tilt: CGFloat = {dimension(by_path['dub.tilt'][2])}",
+        f"        static let shoulder: CGFloat = {dimension(by_path['dub.shoulder'][2])}",
+        f"        static let rounding: CGFloat = {dimension(by_path['dub.rounding'][2])}",
         "    }",
         "",
         "    enum Grid {",
