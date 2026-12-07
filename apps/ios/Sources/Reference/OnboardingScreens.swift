@@ -379,7 +379,6 @@ struct OnboardingScreen: View {
                 .frame(height: Tokens.Chrome.sheetHeight)
                 .overlay(alignment: .bottom) {
                     sheetForm
-                        .padding(.horizontal, Tokens.Chrome.gutter)
                         .padding(.bottom, Tokens.Chrome.sheetBlockBottom)
                         .blur(radius: beat == .sheetSkipped ? 7 : 0)
                         .overlay {
@@ -410,49 +409,53 @@ struct OnboardingScreen: View {
     /// is the minimum touch target, and the gaps are `chrome.field.gap` on an 8 pt grid (D-156).
     private var sheetForm: some View {
         VStack(spacing: 0) {
-            HStack(spacing: 0) {
-                chip(Copy.c024)
-                Spacer(minLength: Tokens.Chrome.fieldGap)
-                chip(Copy.c066)
-            }
-            .frame(maxWidth: .infinity)
-            .frame(height: Tokens.Chrome.fieldChipHeight)
-            .padding(.bottom, Tokens.Chrome.fieldGap)
-
+            pair(chip(Copy.c024), chip(Copy.c066))
             separator
 
-            HStack(spacing: 0) {
-                Text(Copy.c067).typeStyle(Tokens.TypeScale.statement,
-                                          color: Tokens.Palette.base.opacity(0.75))
-                Spacer(minLength: Tokens.Chrome.fieldGap)
-                Text(Copy.c068).typeStyle(Tokens.TypeScale.statement,
-                                          color: Tokens.Palette.base.opacity(0.75))
-            }
-            .frame(height: Tokens.Chrome.fieldHeight)
-
+            pair(plain(Copy.c067), plain(Copy.c068))
             separator
 
             row(Copy.c022)
                 .frame(height: Tokens.Chrome.fieldHeight)
-
             separator
 
             row(Copy.c021, large: true)
                 .frame(height: Tokens.Chrome.fieldTitleHeight)
         }
+        // the sections sit `chrome.field.gap` apart; a separator is the seam between them
         .frame(maxWidth: .infinity)
+    }
+
+    /// Two things across the sheet, each centred on its own column — 2.5 and 7.5 cells — so the two
+    /// pairs line up with each other, which space-between could not do (founder, 6 Dec; D-164).
+    private func pair<L: View, R: View>(_ left: L, _ right: R) -> some View {
+        ZStack {
+            left.position(x: Tokens.Chrome.fieldColumnLeft, y: Tokens.Chrome.fieldHeight / 2)
+            right.position(x: Tokens.Chrome.fieldColumnRight, y: Tokens.Chrome.fieldHeight / 2)
+        }
+        .frame(height: Tokens.Chrome.fieldHeight)
+        .frame(maxWidth: .infinity)
+    }
+
+    /// A single-line field of the pair: the project's copy size, no frame of its own.
+    private func plain(_ label: String) -> some View {
+        Text(label)
+            .typeStyle(Tokens.TypeScale.statement, color: Tokens.Palette.base.opacity(0.75))
+            .fixedSize()
     }
 
     private var separator: some View {
         Rectangle()
             .fill(Tokens.Palette.separator)
             .frame(height: Tokens.Chrome.separatorWidth)
+            .padding(.horizontal, Tokens.Chrome.gutter)
     }
 
     /// A plain field: the placeholder centred in the row, at the size the rest of the project uses
     /// for copy — the statement step — with the Title one step above it (founder, 6 Dec; D-159).
     private func row(_ label: String, large: Bool = false) -> some View {
         Text(label)
+            .padding(.horizontal, Tokens.Chrome.gutter)
             .typeStyle(
                 large ? Tokens.TypeScale.wordmark : Tokens.TypeScale.statement,
                 color: Tokens.Palette.base.opacity(large ? 0.55 : 0.75)
@@ -476,6 +479,7 @@ struct OnboardingScreen: View {
             .background(
                 Capsule().strokeBorder(Tokens.Palette.base.opacity(0.25), lineWidth: 1)
             )
+            .frame(height: Tokens.Chrome.fieldHeight)   // centre the chip in the row it shares
     }
 
     /// S6b: the semicircular arc, split into `me` and `Test`, above the held diamond.

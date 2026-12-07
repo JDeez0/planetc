@@ -74,9 +74,11 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `chrome.field.height` | `56 pt` | P | S1 |
 | `chrome.field.titleHeight` | `72 pt` | P | S1 |
 | `chrome.field.chipHeight` | `40 pt` | P | S1 |
-| `chrome.field.gap` | `32 pt` | P | S1 |
+| `chrome.field.gap` | `48 pt` | P | S1 |
 | `chrome.sheet.blockBottom` | `96 pt` | P | S1 |
 | `chrome.separator.width` | `0.5 pt` | P | S1 |
+| `chrome.field.columnLeft` | `100 pt` | P | S1 |
+| `chrome.field.columnRight` | `300 pt` | P | S1 |
 | `avatar.diameter` | `56 pt` | P | S1→S12 |
 | `grid.cell` | `40 pt` | P | S1 |
 | `dub.width` | `200 pt` | P | S1 |

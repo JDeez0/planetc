@@ -183,6 +183,8 @@ may be built on them.
 161. 2026-12-06 — The sheet's groups distribute to the block's edges
 162. 2026-12-06 — S6: the sun in its own place, with the planet arriving around it
 163. 2026-12-06 — S4 says `a W`, with the break kept
+164. 2026-12-06 — The sheet's pairs take fixed columns at 2.5 and 7.5
+165. 2026-12-06 — The score sits on the x = 9 line
 
 ## Current truth (read first)
 
@@ -4073,5 +4075,55 @@ the break, and the natural wrap of the new wording is not the old one). Push the
 extension of copy-as-data: `\n` is the only control character it will carry, and the generator converts
 it once, in `plain()`. The sheet draws the break as `<br>` with `white-space: pre-line`, so both surfaces
 break at the same word.
+
+**Status:** decided by founder (6 Dec).
+
+## 2026-12-06 — The sheet's pairs take fixed columns at 2.5 and 7.5
+
+**Decision.** The sheet's two pairs are **centred on fixed columns** — the first button's centre at
+`chrome.field.columnLeft` (100 pt, 2.5 cells), the second's at `chrome.field.columnRight` (300 pt,
+7.5 cells) — replacing the space-between that distributed them to the block's edges. Chips now sit in
+the **same 56 pt row** as every other field, so the hairline under them is as far away as the hairline
+under any other field. And the section gap widened again: `chrome.field.gap` 32 → **48**.
+
+**Why.** The founder, 6 Dec: *"for the repeat/gate and day/time buttons, center them at 2.5 and 7.5
+respectively. also add even more vertical spacing between each button section. and the repeat/gate
+buttons need to be the same distance from the line below them as all the other fields."*
+
+**Alternatives.** Keep space-between (rejected: it pins each item to an edge, so the two pairs' items
+cannot share columns, and the founder named the columns). Give the chips a shorter row and add padding
+to equalise the gap (rejected: padding is a fudge where a shared row is the actual structure).
+
+**Consequences.** The form is full width and **insets its own parts** — the separators carry the gutter,
+the single fields carry the gutter, and the pairs position themselves in screen coordinates — because a
+column at 2.5 cells cannot be expressed inside a 354 pt content box without translating every value.
+The two pairs now line up with each other, which is the visible change: `repeat` above `Day`, `gate`
+above `time`. Chip height (40) is unchanged; only the row it sits in grew, so the chip's optical gap to
+the line is 8 pt against a text row's ~12 — if that reads as uneven on the render, the chip height is
+the value to raise, not the row.
+
+**Status:** decided by founder (6 Dec); assistant carried the columns and the row.
+
+---
+
+## 2026-12-06 — The score sits on the x = 9 line
+
+**Decision.** The point count — badge and gold number — is right-justified to the **x = 9 line**: its
+right edge at **360 pt**, where `continue`'s capsule right edge sits, on every screen that shows it
+(S3c and S4).
+
+**Why.** The founder, 6 Dec: *"make the score (gold number iwth emoji to the left of it) right justified
+to the 9 line (40pts away from the right edge) across all screens ofc"*.
+
+**A 2 pt note.** The instruction says 40 pt from the right edge, which is 362; the x = 9 line is 360, and
+360 is what `continue` uses, so 360 is what was taken — the same line, and a two-point disagreement
+between two ways of naming it. If 362 is meant, it is one value in the manifest.
+
+**Alternatives.** Keep the gutter (378) and lose the alignment with the capsule (rejected: the founder
+asked for the line, and two right edges four points apart read as an error).
+
+**Consequences.** The count moves 18 pt left, and its badge moves with it. The row is `count` in the
+manifest, shared by both screens, so "across all screens" is structural rather than repeated. Nothing
+else moves; this is a position, not a re-composition.
 
 **Status:** decided by founder (6 Dec).

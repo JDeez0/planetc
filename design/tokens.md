@@ -90,8 +90,10 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `chrome.field.height` | dimension | `56pt` | P | S1 | a form row — the minimum touch target, so a row is also a thing you can hit (D-156) |
 | `chrome.field.titleHeight` | dimension | `72pt` | P | S1 | the Title row, which carries larger type |
 | `chrome.field.chipHeight` | dimension | `40pt` | P | S1 | the `repeat` / `gate` chips |
-| `chrome.field.gap` | dimension | `32pt` | P | S1 | the gap between two things side by side |
+| `chrome.field.gap` | dimension | `48pt` | P | S1 | the gap between two things side by side |
 | `chrome.sheet.blockBottom` | dimension | `96pt` | P | S1 | the sheet's form block stands this far off its curved base |
+| `chrome.field.columnLeft` | dimension | `100pt` | P | S1 | the left of a pair — the centre of the first button, at 2.5 cells (D-164) |
+| `chrome.field.columnRight` | dimension | `300pt` | P | S1 | the right of a pair — the centre of the second button, at 7.5 cells |
 | `chrome.separator.width` | dimension | `0.5pt` | P | S1 | the hairline between form groups — a separator, not a rule |
 | `color.separator` | color | `#D6DEE5` | P | S1 | the hairline's colour: lighter than the sheet, so it reads as a seam (D-156) |
 | `chrome.sheet.glow` | dimension | `18pt` | P | S1 | the blur radius of the glow that rims the sheet's curve (D-155) |
