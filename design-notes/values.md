@@ -83,12 +83,12 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `chrome.button.stroke` | `1 pt` | P | S1 |
 | `chrome.badge.size` | `20 pt` | P | S1 |
 | `chrome.badge.radius` | `4 pt` | P | S1 |
-| `chrome.sheet.height` | `678 pt` | P | S1 |
+| `chrome.sheet.height` | `698 pt` | P | S1 |
 | `chrome.sheet.glow` | `18 pt` | P | S1 |
 | `chrome.field.height` | `80 pt` | P | S1 |
 | `chrome.field.titleHeight` | `80 pt` | P | S1 |
 | `chrome.field.gap` | `48 pt` | P | S1 |
-| `chrome.sheet.blockBottom` | `84 pt` | P | S1 |
+| `chrome.sheet.blockBottom` | `104 pt` | P | S1 |
 | `chrome.separator.width` | `0.5 pt` | P | S1 |
 | `chrome.field.columnLeft` | `120 pt` | P | S1 |
 | `chrome.field.columnRight` | `280 pt` | P | S1 |

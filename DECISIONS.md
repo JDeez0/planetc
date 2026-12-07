@@ -205,6 +205,7 @@ may be built on them.
 183. 2026-12-06 — An eleventh swatch, and the box's floor on y = 7
 184. 2026-12-06 — The surface drops 20 while the form holds still
 185. 2026-12-06 — Small swatches, unmoved; and S4 stops hedging
+186. 2026-12-06 — The surface drops another 20, the form still holds
 
 ## Current truth (read first)
 
@@ -4710,3 +4711,20 @@ points stay.
 same reason. One gap token still serves the horizontal gaps and the row gap.
 
 **Status:** decided by founder (6 Dec); assistant recorded the 2 pt trade rather than silently absorbing it.
+
+## 2026-12-06 — The surface drops another 20, the form still holds
+
+**Decision.** The sheet's base goes 196 → **176**, and the block's bottom goes 84 → **104**, so the sum is
+still 280: **the box, dividers and text do not move.**
+
+**Why.** The founder, 6 Dec: *"make the bottom of the baby blue background sheet another 20pts lower than it
+is. keep other content on that screen the same."*
+
+**What changed in the picture.** The panel now curves 20 pt further down the screen, and the only thing that
+visibly moves is **the blue beneath the form**: the gap under the box goes 84 → **104**. That is what the
+separation from D-184 buys — the surface and the form are two numbers and their sum, so a request to move
+one while pinning the other is a one-line change in each of two places rather than a re-layout.
+
+**Consequences.** `chrome.sheet.height` follows to 698. 176 is a legal y (4 × 44), so this went in whole.
+
+**Status:** decided by founder (6 Dec).
