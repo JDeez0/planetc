@@ -7,7 +7,7 @@
 ## Where we are
 
 **The product model is closed.** Every object, every rule of the loop, the economy
-and the object set has a decision behind it: 198 entries, contiguous, none missing —
+and the object set has a decision behind it: 199 entries, contiguous, none missing —
 the product rules plus **D-100…D-116**, the method entries (design order, the
 onboarding composition, the copy protocol, the roles, the artifacts, the register,
 who authors, how the founder is prodded), the render pipeline's five (D-112…D-116),
@@ -29,7 +29,9 @@ re-ruled D-194's two open questions: **D-196** spreads the sheet's glow (18 → 
 reads as light, and **D-197** gives every swatch a hairline edge and paints the first with the sheet's own
 gradient — plus the first *colour* measurement in `verify.py`. The four gate rules followed as **D-198** — no `0` key,
 straight to the keypad after the shutter, a full-screen denial, an inert backspace at one digit — taken
-together because each one removes a state rather than drawing one.
+together because each one removes a state rather than drawing one. **D-199** then delegated the gate's five words
+to the assistant inside the register's own rules, retiring C-040's shutter verb: the gate screens could not
+compile until a slot held a wording.
 
 Four entries still defer a *rule* rather than a value, and they are named debt, not
 closure: D-62's `0` key, D-88's burst-or-wobble, D-69's time-with-no-date state,

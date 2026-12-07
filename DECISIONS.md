@@ -218,6 +218,7 @@ may be built on them.
 196. 2026-12-06 — The glow spreads instead of outlining
 197. 2026-12-06 — A swatch needs an edge, and the page's colour is painted rather than shown
 198. 2026-12-07 — The gate's four rules: no zero, no look-first, one blocking state, an inert backspace
+199. 2026-12-07 — The gate's words are drafted, on the founder's delegation
 
 ## Current truth (read first)
 
@@ -5092,3 +5093,34 @@ word is the founder's.
 
 **Status:** decided by the founder (all four as recommended by the assistant), recorded and
 propagated by assistant. Ruled with: *"everything should be simple and robust in every way."*
+
+## 2026-12-07 — The gate's words are drafted, on the founder's delegation
+
+**Decision.** The five gate slots — **C-041** `cancel`, **C-042** `Score?`, **C-043** `take`,
+**C-055** `The camera is off. Nothing else is.`, **C-070** `open settings` — were authored by the
+assistant, not the founder. **C-040** retires: the shutter is a disc with no word on it.
+
+**Why this is an amendment and not a slip.** D-103 and D-107 make the founder the only author of
+every string, and `COPY.md` says the assistant *"never drafts wording"*. The founder's instruction
+today: *"if these are copy decisions they don't matter too much and they shouldn't be overthought"*,
+with *"whatever makes most sense and is consistent and simple"* applied to all five. That is a
+delegation, not a suggestion — but it is delegated to **the register's own rules**, which are his:
+sentence case, buttons are verbs, one meaning per wording, no synonyms, and the app's nouns over
+new ones. `take` is not a new word, it is C-017's.
+
+**What it does not change.** D-103's authorship rule stands for every slot not named here, and the
+founder's veto on these five is unconditional — a single word of his replaces any of them and the
+slot is his again. `COPY.md` records the delegation in the section itself, so a later pass cannot
+mistake the words for his.
+
+**Why C-040 retires rather than gets written.** A word there would be type on a full-bleed preview
+that says what the shape of the control already says. The register's own minimalism (*"Minimal,
+plain, no big words"*) argues for the empty version, and an empty version cannot be wrong.
+
+**Consequence.** `Copy.generated.swift` now holds 41 strings (36 + 5) and the gate screens can be
+drawn at all — until now they could not compile, because a slot with no wording generates nothing.
+The rule stays: no string is ever invented *into* a screen while the founder is available to write
+it; this is a case where he has said the words are not worth his attention.
+
+**Status:** decided by the founder in prose, transcribed and drafted by assistant. The screens
+themselves are drawn next.
