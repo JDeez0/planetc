@@ -249,6 +249,7 @@ may be built on them.
 204. 2026-12-07 — The score is one element: the `W` badge and the number, everywhere
 205. 2026-12-07 — The sheet takes the plan's colour, and S7 is S6 with the arc and the dub
 206. 2026-12-07 — S7 lifts S6's whole system element by 120, from a token
+207. 2026-12-07 — Every panel's SVG ids are its own, or the first sheet answers for all of them
 
 ## Current truth (read first)
 
@@ -5380,3 +5381,26 @@ regenerated sheet was being read through a stale cache, which is how a colour ch
 looked like it had not.
 
 **Status:** decided by the founder, implemented by assistant. Unrendered.
+
+## 2026-12-07 — Every panel's SVG ids are its own, or the first sheet answers for all of them
+
+**Decision.** `scripts/paper.py` suffixes every gradient, filter and paint-server id with the panel that
+defines it — `sheetfill-S5`, `sheetfill-S5b`, `boxcolor-S5`, `bornplanet-S6`, `bornplanet-S7`, and so on.
+
+**Why.** The sheet puts thirteen SVG panels in one HTML document, and an SVG id is **document-wide**. With
+a bare `sheetfill`, the *first* definition won: S5's blue gradient answered for S5b's red one, so S5b drew
+a blue sheet while the file plainly said `#E7C8C3` three times. The same fault was latent in
+`boxfill`/`boxcolor`, `sheetglow`, `pagecolor` and `bornplanet` — S6 and S7 both draw a planet, and only
+their colours being identical kept that one invisible.
+
+**Why I did not see it, and the founder did.** I checked the change by extracting S5b's `<svg>` on its own
+and rendering *that*, where its ids are unique because it is the only panel in the document. The page is
+the artefact, and the page was never screenshotted for this change. **Verify the thing that ships, not an
+excerpt of it** — the same class of mistake as reading a stale page, and the reason the founder's
+correction ("i still don't see the change") was right and my earlier answer was wrong.
+
+**Consequence.** The sheet now shows S5 in blue and S5b in red, side by side, which is what was asked for
+four corrections ago. No Swift changes: the app never had this problem, because it composes views rather
+than one document of definitions.
+
+**Status:** fixed by assistant, prompted by the founder. Verified by screenshotting the served page.

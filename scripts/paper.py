@@ -445,6 +445,11 @@ def main(argv):
                 # the surface (a blurred rim and a shaded fill) then the form inside it (D-155/156)
                 _, element, copy_id, which = item
                 filled = which == "S5b"      # the demonstrated plan: a title, a description, a red chosen
+                # Every id in this document is shared by all thirteen panels, and an SVG id is
+                # document-wide: with a bare `sheetfill`, S5's blue gradient answered for S5b's red one
+                # and the second sheet drew blue while the file said otherwise. The suffix makes each
+                # panel's defs its own (D-207).
+                uid = which
                 row = layout["elements"][element]
                 (xa, xv), = [(k, v) for k, v in row["x"].items()]
                 (ya, yv), = [(k, v) for k, v in row["y"].items()]
@@ -462,19 +467,19 @@ def main(argv):
                 near = token(tokens, "color.sheetRed", "#E7C8C3") if filled else sheet
                 far = token(tokens, "color.sheetRedDeep", "#DCAFA9") if filled else sheet_deep
                 body.append(
-                    f'<defs><filter id="sheetglow" x="-10%" y="-10%" width="120%" height="120%">'
+                    f'<defs><filter id="sheetglow-{uid}" x="-10%" y="-10%" width="120%" height="120%">'
                     f'<feGaussianBlur stdDeviation="{glow / 3:g}"/></filter>'
-                    f'<linearGradient id="sheetfill" x1="0" y1="0" x2="0" y2="1">'
+                    f'<linearGradient id="sheetfill-{uid}" x1="0" y1="0" x2="0" y2="1">'
                     f'<stop offset="0" stop-color="{far}"/><stop offset="1" stop-color="{near}"/>'
                     f'</linearGradient>'
                     # the same fill in *page* coordinates, so anything that must be the page's own
                     # colour can take it verbatim instead of guessing a hex (D-197)
-                    f'<linearGradient id="pagecolor" gradientUnits="userSpaceOnUse" '
+                    f'<linearGradient id="pagecolor-{uid}" gradientUnits="userSpaceOnUse" '
                     f'x1="0" y1="0" x2="0" y2="{base_y:g}">'
                     f'<stop offset="0" stop-color="{far}"/><stop offset="1" stop-color="{near}"/>'
                     f'</linearGradient></defs>'
-                    f'<path d="{path}" fill="{near}" opacity="0.30" filter="url(#sheetglow)"/>'
-                    f'<path d="{path}" fill="url(#sheetfill)"/>'
+                    f'<path d="{path}" fill="{near}" opacity="0.30" filter="url(#sheetglow-{uid})"/>'
+                    f'<path d="{path}" fill="url(#sheetfill-{uid})"/>'
                 )
                 # the block: five sections of two cells each, dividers on the boundaries, every run
                 # centred between its lines, all in the sheet's one ink (D-168)
@@ -498,12 +503,12 @@ def main(argv):
                 box_deep = token(tokens, "color.sheetBoxRedDeep" if filled else "color.sheetBoxDeep", "#BDCDDB")
                 box_r = token(tokens, "chrome.field.boxRadius", 20)
                 body.append(
-                    f'<defs><linearGradient id="boxfill" x1="0" y1="0" x2="0" y2="1">'
+                    f'<defs><linearGradient id="boxfill-{uid}" x1="0" y1="0" x2="0" y2="1">'
                     f'<stop offset="0" stop-color="{box_deep}"/><stop offset="1" stop-color="{box}"/>'
                     f'</linearGradient>'
                     # the same fill in the panel's own coordinates, so anything that must be the panel's
                     # colour can take it verbatim instead of guessing a hex (D-203)
-                    f'<linearGradient id="boxcolor" gradientUnits="userSpaceOnUse" '
+                    f'<linearGradient id="boxcolor-{uid}" gradientUnits="userSpaceOnUse" '
                     f'x1="0" y1="{top:g}" x2="0" y2="{top + form_h:g}">'
                     f'<stop offset="0" stop-color="{box_deep}"/><stop offset="1" stop-color="{box}"/>'
                     f'</linearGradient></defs>'
@@ -522,7 +527,7 @@ def main(argv):
                 body.append(
                     f'<rect x="{Tokens_cell:g}" y="{top:g}" '
                     f'width="{8 * Tokens_cell:g}" height="{form_h:g}" '
-                    f'rx="{token(tokens, "chrome.field.boxRadius", 20):g}" fill="url(#boxfill)" '
+                    f'rx="{token(tokens, "chrome.field.boxRadius", 20):g}" fill="url(#boxfill-{uid})" '
                     f'stroke="{ink}" stroke-width="{sep_w:g}"/>'
                 )
 
@@ -575,7 +580,7 @@ def main(argv):
                             if i == 0:
                                 body.append(
                                     f'<circle cx="{cx:g}" cy="{cy:g}" r="{sw / 2:g}" '
-                                    f'fill="url(#boxcolor)"/>'
+                                    f'fill="url(#boxcolor-{uid})"/>'
                                 )
                             else:
                                 colour = token(tokens, f"color.swatch.{i + 1}", "#5B8DEF")
@@ -648,8 +653,9 @@ def main(argv):
                 # the planet is born in the colour S5b chose — the picker's red — so the plan that was
                 # just made and the body that appears from it are visibly the same thing (D-203)
                 born_colour = token(tokens, "color.swatch.9", "#C06E62")
+                uid = "S7" if item[1] == "lift" else "S6"   # one id per panel, as above (D-207)
                 body.append(
-                    f'<defs><radialGradient id="bornplanet" cx="0.34" cy="0.30" r="0.9">'
+                    f'<defs><radialGradient id="bornplanet-{uid}" cx="0.34" cy="0.30" r="0.9">'
                     f'<stop offset="0" stop-color="{born_colour}"/>'
                     f'<stop offset="1" stop-color="{born_colour}" stop-opacity="0.55"/>'
                     f'</radialGradient></defs>'
@@ -661,7 +667,7 @@ def main(argv):
                     f'transform="rotate({math.degrees(tilt):g} {cx} {cy:g})"/>'
                 )
                 body.append(
-                    f'<circle cx="{px:g}" cy="{py:g}" r="{born / 2:g}" fill="url(#bornplanet)"/>'
+                    f'<circle cx="{px:g}" cy="{py:g}" r="{born / 2:g}" fill="url(#bornplanet-{uid})"/>'
                 )
                 notes.append(item[2] + " · styled as the System's planets are (D-200)")
             elif kind == "marker":
