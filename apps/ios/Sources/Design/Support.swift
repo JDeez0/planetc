@@ -91,22 +91,29 @@ extension Layout.Element {
 }
 
 extension Copy {
-    /// The register's one piece of light markup: `_word_` renders **underlined** (D-151). The
-    /// underscores never reach the screen, and `copies()` in `scripts/paper.py` reads the same
-    /// convention, so the sheet and the app cannot disagree about which word is marked.
+    /// The register's two pieces of light markup, both rendered: `_word_` becomes an underlined run
+    /// and `*word*` an italic one (D-151, D-172). The markers never reach the screen, and
+    /// `scripts/paper.py` reads the same convention, so the sheet and the app cannot disagree about
+    /// which word is marked.
     static func attributed(_ text: String) -> AttributedString {
         var out = AttributedString()
-        var marked = false
+        var underlined = false
+        var italic = false
         var run = ""
         func flush() {
             guard !run.isEmpty else { return }
             var piece = AttributedString(run)
-            if marked { piece.underlineStyle = .single }
+            if underlined { piece.underlineStyle = .single }
+            if italic { piece.inlinePresentationIntent = .emphasized }
             out += piece
             run = ""
         }
         for character in text {
-            if character == "_" { flush(); marked.toggle() } else { run.append(character) }
+            switch character {
+            case "_": flush(); underlined.toggle()
+            case "*": flush(); italic.toggle()
+            default: run.append(character)
+            }
         }
         flush()
         return out

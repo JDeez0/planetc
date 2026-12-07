@@ -16,7 +16,7 @@ enum Copy {
     static let c003 = "We all spent 30 years of our lives looking at our phones"
 
     /// C-004 · S1 premise
-    static let c004 = "Let's use that time to take dubs"
+    static let c004 = "Let's use that time to take mf dubs"
 
     /// C-005 · S1 premise
     static let c005 = "continue"
@@ -37,13 +37,13 @@ enum Copy {
     static let c010 = "You deserve it. j using this app counts"
 
     /// C-011 · S4 plans
-    static let c011 = "To plan a W and earn way more\npoints, swipe _down_ twice."
+    static let c011 = "To *plan* a W (and earn way more\npoints), swipe _down_ twice."
 
     /// C-012 · —
     static let c012 = "new plan"
 
     /// C-013 · S5 plan sheet
-    static let c013 = "want deadlines, consistency, or improvement? Plans have fields."
+    static let c013 = "want deadlines, consistency, or improvement? Plans have *fields*."
 
     /// C-014 · S5 plan sheet
     static let c014 = "skip em for now. swipe up to confirm"

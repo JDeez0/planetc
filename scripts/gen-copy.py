@@ -46,10 +46,11 @@ def rows():
 
 
 def plain(text):
-    """`COPY.md`'s light emphasis (`*fields*`) is a note to the reader, not a character to ship.
-    The register keeps the asterisks; the app gets the words. Dropping them is what the screens
-    showed before this table existed, so nothing on any render moves."""
-    return text.replace("*", "").replace("\\n", "\n")
+    """`COPY.md` carries two pieces of light markup and both are rendered: `_underline_` and
+    `*italic*` (D-151, D-172). Nothing else is stripped — the markers reach the app, which is where
+    they become a style, and the sheet, which does the same. The one other control character the
+    register may carry is a literal `\n`, turned into a real newline here."""
+    return text.replace("\\n", "\n")
 
 
 def escape(text):

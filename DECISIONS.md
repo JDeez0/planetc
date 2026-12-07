@@ -190,6 +190,9 @@ may be built on them.
 168. 2026-12-06 — Dividers on the 40 pt grid, content centred, one ink
 169. 2026-12-06 — S6's planet orbits the sun
 170. 2026-12-06 — A darker sheet ink, a 50 pt planet, capitalised words
+171. 2026-12-06 — A darker ink again, a lighter Title, and a colour picker
+172. 2026-12-06 — `*italic*` joins `_underline_`; S4 and S1 reworded
+173. 2026-12-06 — S6's orbit widens
 
 ## Current truth (read first)
 
@@ -4262,3 +4265,78 @@ hard-coding its own field labels: `paper.py` now reads all six by id from the re
 cannot drift between the two surfaces again. Compile gate green.
 
 **Status:** decided by founder (6 Dec); assistant picked the darker ink.
+
+## 2026-12-06 — A darker ink again, a lighter Title, and a colour picker
+
+**Decision.** Three changes to S5:
+
+1. `color.sheetInk` `#76838F` → **`#5E6B77`** — text and dividers darken together, still one value.
+2. **The Title takes a lighter weight** (`.light`, a new `type.weight.light` token) so that a 28 pt Title
+   has the same stroke thickness as the 22 pt copy. Type that grows takes a lighter cut; that is what
+   optical weight means.
+3. **A colour picker joins the form**, as its own section above `Gate`: the palette's five colourways in
+   a row, each 3/4 of `avatarDiameter` across, in the same 80 pt section as every other field.
+
+**Why.** The founder, 6 Dec: *"text and lines on s5 still need to be a bit darker. even though the word
+title is a bit bigger than the other text on this page, its letters need to be the sme thickness as the
+other pieces of text. also add another section above gate for a color picker. same style as the rest."*
+
+**Alternatives.** Shrink the Title to match the copy's stroke (rejected: the founder wants it bigger). Set
+the Title's weight to `.medium` (rejected: that thickens it further — the complaint is that it is too
+heavy, not too light). Add a sixth *colour* token for the picker's dots (rejected: they are the palette
+that S2 already uses, and two lists of colourways would drift).
+
+**Consequences.** Two generator changes came with this: `type.weight.*` is now **derived from the JSON**
+like chrome, colour and planet — a fourth hand-written list that could have dropped a new weight — and
+`weight_lines` maps each to its Swift case. The section count is now **six × 80 = 480**, so with the
+block standing 100 above the sheet's base it ends at 800 above the page's bottom, comfortably inside 874;
+a seventh section would fit, an eighth would not. **The dividers were also wrong** and are now right:
+the code drew a line at the form's floor and none between the top two sections, while the sheet drew
+lines at every boundary and none at the floor. Every section except the bottom one now closes with its
+own hairline, so the two surfaces agree. Compile gate green.
+
+**Status:** decided by founder (6 Dec); assistant picked the ink and the weight.
+
+---
+
+## 2026-12-06 — `*italic*` joins `_underline_`; S4 and S1 reworded
+
+**Decision.** The register's markup grows to two: **`_word_` underlines**, **`*word*` italicises**, and
+both render — in the app through `Copy.attributed`, on the sheet through `<u>` and `<em>`. The generator
+no longer strips asterisks. With that:
+
+- **S4** reads `To *plan* a W (and earn way more` / `points), swipe _down_ twice.` — `plan` in italic,
+  the earning clause in parentheses, the break held before `points`, `down` still underlined.
+- **S1** reads `Let's use that time to take mf dubs` (C-004).
+
+**Why.** The founder, 6 Dec: *"italicize the word 'plan' on s4 and then put 'and earn way more points' in
+parenthesis"* and *"on s1 make it read 'time to take mf dubs' rather than time to take dubs"*.
+
+**Alternatives.** Strip every marker in the generator and hard-code the styling in the view (rejected: the
+view would hold a range into the copy, which the register owns). Leave asterisks stripped and use only
+underline (rejected: the founder asked for italic, and one markup that renders is not a system).
+
+**Consequences.** D-128's rule that the generator drops the register's asterisks is **superseded**: they
+are markup now, and `C-013`'s `*fields*` would render italic if that string were ever placed again. Two
+control characters reach the app — the `_`/`*` markers and a literal `\n` — and nothing else does. The
+apostrophe in `Let's`, the absent capital, and `mf` are all the founder's, verbatim: the register is not a
+place to tidy.
+
+**Status:** decided by founder (6 Dec).
+
+---
+
+## 2026-12-06 — S6's orbit widens
+
+**Decision.** `planet.orbit.radius` 64 → **80 pt**: S6's planet sits further from the sun.
+
+**Why.** The founder, 6 Dec: *"make the planet on s6 a bit furrther distance from the sun"*.
+
+**Alternatives.** Move the planet's centre directly (rejected: the orbit is two values, and the gap is a
+consequence of them — moving the radius keeps the angle and the "orbiting, not beside it" reading).
+
+**Consequences.** The gap between the two edges is now about 17 pt instead of 11, at a 50 pt planet and a
+75.6 pt sun. The centre distance is exactly the radius, because it is computed rather than placed — so
+"further from the sun" stays true if the sun's size or position ever changes.
+
+**Status:** decided by founder (6 Dec).

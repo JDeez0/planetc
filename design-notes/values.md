@@ -24,11 +24,12 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `color.point` | `#E9CD8F` | P | S1 |
 | `color.sheet` | `#B6C8D8` | P | S1 |
 | `color.sheetDeep` | `#8FA5BA` | P | S1 |
-| `color.sheetInk` | `#76838F` | P | S1 |
+| `color.sheetInk` | `#5E6B77` | P | S1 |
 | `type.family` | `SF Pro` | P | S1 |
 | `type.weight.regular` | `400` | P | S1 |
 | `type.weight.medium` | `500` | P | S1 |
 | `type.weight.semibold` | `600` | P | S1 |
+| `type.weight.light` | `300` | P | S1 |
 | `type.size.body.size` | `17 pt` | P | S1 |
 | `type.size.body.lineHeight` | `1.4118` | P | S1 |
 | `type.size.body.tracking` | `0 pt` | P | S1 |
@@ -43,7 +44,7 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `type.size.counter.tracking` | `-1.5 pt` | P | S1 |
 | `planet.diameter` | `64 pt` | P | S1 |
 | `planet.born` | `50 pt` | P | S1 |
-| `planet.orbit.radius` | `64 pt` | P | S1 |
+| `planet.orbit.radius` | `80 pt` | P | S1 |
 | `planet.orbit.angle` | `35 pt` | P | S1 |
 | `orbit.radius.inner` | `96 pt` | P | S1→S3 |
 | `orbit.radius.outer` | `178 pt` | P | S1→S3 |

@@ -424,11 +424,12 @@ struct OnboardingScreen: View {
         // line**, and each section's content is centred between the two lines that bound it. Bottom
         // up: Title, Description, the date pair, repeat, gate (founder, 6 Dec; D-168).
         VStack(spacing: 0) {
-            section(gateField, dividerBelow: false)
-            section(repeatField)
+            section(colourPicker)
+            section(row(Copy.c066))
+            section(row(Copy.c024))
             section(datePair)
             section(row(Copy.c022))
-            section(row(Copy.c021, large: true))
+            section(row(Copy.c021, large: true), dividerBelow: false)
         }
         .frame(maxWidth: .infinity)
     }
@@ -450,8 +451,18 @@ struct OnboardingScreen: View {
             }
     }
 
-    private var gateField: some View { row(Copy.c066) }
-    private var repeatField: some View { row(Copy.c024) }
+    /// The colour picker: the palette's five colourways in a row, each `avatarDiameter` across, in
+    /// the same section as every other field (founder, 6 Dec; D-171).
+    private var colourPicker: some View {
+        HStack(spacing: Tokens.Chrome.fieldGap / 2) {
+            ForEach(Array(Tokens.Palette.planets.enumerated()), id: \.offset) { entry in
+                Circle()
+                    .fill(entry.element)
+                    .frame(width: Tokens.Chrome.avatarDiameter * 0.75,
+                           height: Tokens.Chrome.avatarDiameter * 0.75)
+            }
+        }
+    }
 
     /// `Day` and `time` still share a section, each centred on its own column: 2.5 and 7.5 cells.
     private var datePair: some View {
@@ -467,6 +478,9 @@ struct OnboardingScreen: View {
         Text(label)
             .typeStyle(
                 large ? Tokens.TypeScale.wordmark : Tokens.TypeScale.statement,
+                // 28 pt regular reads heavier than 22 pt regular, so the larger step takes the
+                // lighter weight and the two match stroke for stroke (founder, 6 Dec; D-171)
+                weight: large ? Tokens.TypeScale.Weight.light : Tokens.TypeScale.Weight.regular,
                 color: Tokens.Palette.sheetInk
             )
             .frame(maxWidth: .infinity, alignment: .center)

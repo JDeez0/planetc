@@ -111,6 +111,14 @@ def planet_lines(tokens):
     return lines
 
 
+def weight_lines(tokens):
+    """Every `type.weight.*` value, generated — a weight added later cannot be dropped."""
+    values = {key[len("type.weight."):]: value for key, _, value, _, _ in tokens
+              if key.startswith("type.weight.")}
+    return [f"            static let {camel(key)}: Font.Weight = {weight_literal(values[key])}"
+            for key in sorted(values)]
+
+
 def palette_values(tokens):
     """Every `color.*` value, except the sun's and the dim's, which have their own enums."""
     return {
@@ -189,9 +197,7 @@ def swift(tokens):
         f"        static let family = \"{by_path['type.family'][2]}\"",
         "",
         "        enum Weight {",
-        f"            static let regular: Font.Weight = {weight_literal(by_path['type.weight.regular'][2])}",
-        f"            static let medium: Font.Weight = {weight_literal(by_path['type.weight.medium'][2])}",
-        f"            static let semibold: Font.Weight = {weight_literal(by_path['type.weight.semibold'][2])}",
+        *weight_lines(tokens),
         "        }",
         "",
     ]

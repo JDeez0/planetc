@@ -338,7 +338,7 @@ def main(argv):
                     f' width:{width:g}px; font-size:{size:g}px; line-height:{(size * 1.27):g}px;'
                     f' font-weight:{weight}; letter-spacing:{track:g}px; color:{colour};'
                     f' text-align:{align}">'
-                    f'{re.sub(r"_(.+?)_", r"<u>\1</u>", html.escape(text).replace("\\n", "<br>"))}</div>'
+                    f'{re.sub(r"\*(.+?)\*", r"<em>\1</em>", re.sub(r"_(.+?)_", r"<u>\1</u>", html.escape(text).replace("\\n", "<br>")))}</div>'
                 )
                 notes.append(f"{copy_id} · {element}")
             elif kind == "sun":
@@ -472,6 +472,7 @@ def main(argv):
 
                 # the words come from the register by id, so a recased word cannot drift here
                 rows = [
+                    ("swatches", None),
                     (words.get("C-066", "Gate"), None),
                     (words.get("C-024", "Repeat"), None),
                     ((words.get("C-067", "Day"), words.get("C-068", "Time")), None),
@@ -486,13 +487,29 @@ def main(argv):
                             f'<rect x="{gutter:g}" y="{bottom:g}" width="{canvas["width"] - 2 * gutter:g}" '
                             f'height="{sep_w:g}" fill="{ink}"/>'
                         )
-                    if isinstance(label, tuple):
+                    if label == "swatches":
+                        sw = token(tokens, "chrome.avatarDiameter", 56) * 0.75
+                        sp = token(tokens, "chrome.field.gap", 48) / 2
+                        total_w = 5 * sw + 4 * sp
+                        sx = canvas["width"] / 2 - total_w / 2
+                        for i in range(5):
+                            colour = token(tokens, f"color.planet.{i + 1}", "#5B8DEF")
+                            body.append(
+                                f'<circle cx="{sx + i * (sw + sp) + sw / 2:g}" cy="{y + sec / 2:g}" '
+                                f'r="{sw / 2:g}" fill="{colour}"/>'
+                            )
+                    elif isinstance(label, tuple):
                         for name, cx in zip(label, (col_left, col_right)):
                             text_at(bottom - (sec + line_h) / 2, name, body_size, ink, cx - 60, 120, "center")
                     else:
                         s_here = size or body_size
-                        text_at(bottom - (sec + s_here * 1.41) / 2, label, s_here, ink,
-                                gutter, canvas["width"] - 2 * gutter, "center")
+                        weight_here = 300 if size else 400      # the Title takes the lighter face (D-171)
+                        texts.append(
+                            f'<div class="copy" style="top:{bottom - (sec + s_here * 1.41) / 2:g}px;'
+                            f' left:{gutter:g}px; width:{canvas["width"] - 2 * gutter:g}px;'
+                            f' font-size:{s_here:g}px; line-height:{s_here * 1.41:g}px;'
+                            f' font-weight:{weight_here}; color:{ink}; text-align:center">{html.escape(label)}</div>'
+                        )
                 notes.append(f"{element} — the surface, its rim, and the form")
             elif kind == "arc":
                 r = token(tokens, "arc.radius", 150)
