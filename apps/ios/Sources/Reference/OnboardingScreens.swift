@@ -396,6 +396,7 @@ struct OnboardingScreen: View {
                 chip(Copy.c024)
                 chip(Copy.c066)
             }
+            .frame(maxWidth: .infinity)
             .frame(height: Tokens.Chrome.fieldChipHeight)
             .padding(.bottom, Tokens.Chrome.fieldGap)
 
@@ -426,33 +427,29 @@ struct OnboardingScreen: View {
             .frame(height: Tokens.Chrome.separatorWidth)
     }
 
-    /// A plain field: the placeholder, left-aligned in the row.
+    /// A plain field: the placeholder centred in the row, at the size the rest of the project uses
+    /// for copy — the statement step — with the Title one step above it (founder, 6 Dec; D-159).
     private func row(_ label: String, large: Bool = false) -> some View {
-        HStack(spacing: 0) {
-            Text(label)
-                .typeStyle(
-                    large ? Tokens.TypeScale.wordmark : Tokens.TypeScale.body,
-                    color: Tokens.Palette.base.opacity(large ? 0.55 : 0.75)
-                )
-            Spacer(minLength: 0)
-        }
+        Text(label)
+            .typeStyle(
+                large ? Tokens.TypeScale.wordmark : Tokens.TypeScale.statement,
+                color: Tokens.Palette.base.opacity(large ? 0.55 : 0.75)
+            )
+            .frame(maxWidth: .infinity, alignment: .center)
     }
 
     /// Two fields side by side — `Day` and `time` — each taking half the row.
     private func column(_ label: String) -> some View {
-        HStack(spacing: 0) {
-            Text(label)
-                .typeStyle(Tokens.TypeScale.body, color: Tokens.Palette.base.opacity(0.75))
-            Spacer(minLength: 0)
-        }
-        .frame(maxWidth: .infinity)
+        Text(label)
+            .typeStyle(Tokens.TypeScale.statement, color: Tokens.Palette.base.opacity(0.75))
+            .frame(maxWidth: .infinity, alignment: .center)
     }
 
     /// An option: a capsule, unselected, in the sheet's own ink.
     private func chip(_ label: String) -> some View {
         Text(label)
-            .typeStyle(Tokens.TypeScale.body, color: Tokens.Palette.base.opacity(0.75))
-            .padding(.horizontal, Tokens.Chrome.fieldGap + 4)
+            .typeStyle(Tokens.TypeScale.statement, color: Tokens.Palette.base.opacity(0.75))
+            .padding(.horizontal, Tokens.Chrome.fieldGap)
             .frame(height: Tokens.Chrome.fieldChipHeight)
             .background(
                 Capsule().strokeBorder(Tokens.Palette.base.opacity(0.25), lineWidth: 1)

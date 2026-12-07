@@ -70,11 +70,11 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `chrome.badge.radius` | `4 pt` | P | S1 |
 | `chrome.sheet.height` | `654 pt` | P | S1 |
 | `chrome.sheet.glow` | `18 pt` | P | S1 |
-| `chrome.field.height` | `44 pt` | P | S1 |
-| `chrome.field.titleHeight` | `56 pt` | P | S1 |
-| `chrome.field.chipHeight` | `32 pt` | P | S1 |
-| `chrome.field.gap` | `12 pt` | P | S1 |
-| `chrome.sheet.blockBottom` | `72 pt` | P | S1 |
+| `chrome.field.height` | `56 pt` | P | S1 |
+| `chrome.field.titleHeight` | `72 pt` | P | S1 |
+| `chrome.field.chipHeight` | `40 pt` | P | S1 |
+| `chrome.field.gap` | `24 pt` | P | S1 |
+| `chrome.sheet.blockBottom` | `88 pt` | P | S1 |
 | `chrome.separator.width` | `0.5 pt` | P | S1 |
 | `avatar.diameter` | `56 pt` | P | S1→S12 |
 | `grid.cell` | `40 pt` | P | S1 |

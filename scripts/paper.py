@@ -452,12 +452,12 @@ def main(argv):
                 # the block: bottom up — title, description, date pair, option chips
                 bx = gutter
                 bw = canvas["width"] - 2 * gutter
-                body_size = token(tokens, "type.size.body.size", 17)
+                body_size = token(tokens, "type.size.statement.size", 22)
                 title_size = token(tokens, "type.size.wordmark.size", 28)
-                row_h = token(tokens, "chrome.field.height", 44)
-                title_h = token(tokens, "chrome.field.titleHeight", 56)
-                chip_h = token(tokens, "chrome.field.chipHeight", 32)
-                gap = token(tokens, "chrome.field.gap", 12)
+                row_h = token(tokens, "chrome.field.height", 56)
+                title_h = token(tokens, "chrome.field.titleHeight", 72)
+                chip_h = token(tokens, "chrome.field.chipHeight", 40)
+                gap = token(tokens, "chrome.field.gap", 24)
                 sep_w = token(tokens, "chrome.separator.width", 0.5)
                 sep_colour = token(tokens, "color.separator", "#D6DEE5")
 
@@ -465,7 +465,7 @@ def main(argv):
                     texts.append(
                         f'<div class="copy" style="top:{y + (row_h - size * 1.41) / 2:g}px; left:{bx:g}px;'
                         f' width:{bw:g}px; font-size:{size:g}px; line-height:{size * 1.41:g}px;'
-                        f' font-weight:400; color:{colour}; text-align:left">{html.escape(text)}</div>'
+                        f' font-weight:400; color:{colour}; text-align:center">{html.escape(text)}</div>'
                     )
 
                 y = base - 72
@@ -473,7 +473,7 @@ def main(argv):
                 texts.append(
                     f'<div class="copy" style="top:{y + (title_h - title_size * 1.41) / 2:g}px; left:{bx:g}px;'
                     f' width:{bw:g}px; font-size:{title_size:g}px; line-height:{title_size * 1.41:g}px;'
-                    f' font-weight:400; color:#0B0B108c; text-align:left">Title</div>'
+                    f' font-weight:400; color:#0B0B108c; text-align:center">Title</div>'
                 )
                 for label, width_share in (("Description", 1.0),):
                     body.append(f'<rect x="{bx:g}" y="{y:g}" width="{bw:g}" height="{sep_w:g}" fill="{sep_colour}"/>')
@@ -486,19 +486,23 @@ def main(argv):
                     f'<div class="copy" style="top:{y + (row_h - body_size * 1.41) / 2:g}px;'
                     f' left:{bx + bw / 2:g}px; width:{bw / 2:g}px; font-size:{body_size:g}px;'
                     f' line-height:{body_size * 1.41:g}px; font-weight:400; color:#0B0B10cc;'
-                    f' text-align:left">time</div>'
+                    f' text-align:center">time</div>'
                 )
                 body.append(f'<rect x="{bx:g}" y="{y:g}" width="{bw:g}" height="{sep_w:g}" fill="{sep_colour}"/>')
                 y -= gap + chip_h
                 chip_y = y
-                for label, cx in (("repeat", bx + 34), ("gate", bx + 34 + 92)):
+                chip_w = body_size * 2.9
+                pair_w = chip_w * 2 + gap
+                left = canvas["width"] / 2 - pair_w / 2
+                for i, label in enumerate(("repeat", "gate")):
+                    cx = left + i * (chip_w + gap)
                     body.append(
-                        f'<rect x="{cx - 34:g}" y="{chip_y:g}" width="68" height="{chip_h:g}" rx="{chip_h / 2:g}" '
-                        f'fill="none" stroke="#0B0B1040" stroke-width="1"/>'
+                        f'<rect x="{cx:g}" y="{chip_y:g}" width="{chip_w:g}" height="{chip_h:g}" '
+                        f'rx="{chip_h / 2:g}" fill="none" stroke="#0B0B1040" stroke-width="1"/>'
                     )
                     texts.append(
                         f'<div class="copy" style="top:{chip_y + (chip_h - body_size * 1.41) / 2:g}px;'
-                        f' left:{cx - 34:g}px; width:68px; font-size:{body_size:g}px;'
+                        f' left:{cx:g}px; width:{chip_w:g}px; font-size:{body_size:g}px;'
                         f' line-height:{body_size * 1.41:g}px; font-weight:400; color:#0B0B10cc;'
                         f' text-align:center">{label}</div>'
                     )

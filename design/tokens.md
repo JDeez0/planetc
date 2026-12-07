@@ -87,11 +87,11 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `chrome.pillPadY` | dimension | `14pt` | P | S1 | the pill's vertical padding; its label's baseline is placed through it |
 | `chrome.pillRadius` | dimension | `14pt` | P | S1 | the pill's corner radius |
 | `avatar.diameter` | dimension | `56pt` | P | S1→S12 | the five circles offered in onboarding S2, and the sun's avatar thereafter |
-| `chrome.field.height` | dimension | `44pt` | P | S1 | a form row — the minimum touch target, so a row is also a thing you can hit (D-156) |
-| `chrome.field.titleHeight` | dimension | `56pt` | P | S1 | the Title row, which carries larger type |
-| `chrome.field.chipHeight` | dimension | `32pt` | P | S1 | the `repeat` / `gate` chips |
-| `chrome.field.gap` | dimension | `12pt` | P | S1 | the gap between two things side by side |
-| `chrome.sheet.blockBottom` | dimension | `72pt` | P | S1 | the sheet's form block stands this far off its curved base |
+| `chrome.field.height` | dimension | `56pt` | P | S1 | a form row — the minimum touch target, so a row is also a thing you can hit (D-156) |
+| `chrome.field.titleHeight` | dimension | `72pt` | P | S1 | the Title row, which carries larger type |
+| `chrome.field.chipHeight` | dimension | `40pt` | P | S1 | the `repeat` / `gate` chips |
+| `chrome.field.gap` | dimension | `24pt` | P | S1 | the gap between two things side by side |
+| `chrome.sheet.blockBottom` | dimension | `88pt` | P | S1 | the sheet's form block stands this far off its curved base |
 | `chrome.separator.width` | dimension | `0.5pt` | P | S1 | the hairline between form groups — a separator, not a rule |
 | `color.separator` | color | `#D6DEE5` | P | S1 | the hairline's colour: lighter than the sheet, so it reads as a seam (D-156) |
 | `chrome.sheet.glow` | dimension | `18pt` | P | S1 | the blur radius of the glow that rims the sheet's curve (D-155) |

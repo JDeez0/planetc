@@ -178,6 +178,7 @@ may be built on them.
 156. 2026-12-06 — The sheet's form: four groups, bottom up
 157. 2026-12-06 — S2 reads `You're the star.`
 158. 2026-12-06 — S1 says `spent`
+159. 2026-12-06 — S5's form: centred, at the project's own size, on a wider rhythm
 
 ## Current truth (read first)
 
@@ -3944,3 +3945,31 @@ letter in this line — worth noting only because the copy rule (D-128) made bot
 in one file.
 
 **Status:** decided by founder (6 Dec).
+
+## 2026-12-06 — S5's form: centred, at the project's own size, on a wider rhythm
+
+**Decision.** Three corrections to the sheet's form:
+
+1. **Every run is centred** — fields, the two date columns, the chips, and the block as a whole.
+2. **The text is the size the rest of the project uses for copy** — the **statement** step (22 pt) —
+   with **only the Title above it**, at the wordmark step (28 pt). Nothing is at the body size (17 pt)
+   any more, and nothing is left-aligned.
+3. **The rhythm is wider**: rows 44 → **56**, the Title row 56 → **72**, the gap 12 → **24**, the chips
+   32 → **40**, and the block stands 72 → **88** off the curve.
+
+**Why.** The founder, 6 Dec: *"text on s5 needs to be centered and way more spaced out and follow the
+same text size as is on the rest of the project except title being bigger."*
+
+**Alternatives.** Keep the body size and call it a form convention (rejected: the founder's rule is that
+the project has a copy size, and S5 was the only surface using a smaller one). Centre the block but keep
+each field ragged-left (rejected: a centred block with left-aligned rows reads as a mistake rather than
+a decision).
+
+**Consequences.** `chrome.field.*` and `chrome.sheet.blockBottom` are now the sheet's rhythm in one
+place — five values, each one number, and the gaps are on a 24 pt step rather than 12. The labels at
+22 pt in `base` at 75% on a light sheet are quieter than they were at 17 pt, which is the intended
+effect of a larger placeholder; if they read as too heavy on the render, the ink level is the next
+value to move, not the size. `paper.py` mirrors the sizes, the centring and the rhythm. Compile gate
+green.
+
+**Status:** decided by founder (6 Dec); assistant carried the values and the paper sheet.
