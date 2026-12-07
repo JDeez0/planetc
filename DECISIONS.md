@@ -272,6 +272,7 @@ may be built on them.
 227. 2026-12-07 — One band, one thickness: S7 and S7b draw the same line
 228. 2026-12-07 — The sheet becomes a tree: primaries down the page, variants to their right
 229. 2026-12-07 — S7c's planet vanishes as a burst of concentric arcs
+230. 2026-12-07 — The vanish is straight rays, not rings
 
 ## Current truth (read first)
 
@@ -6002,5 +6003,28 @@ burst change size with a body it is replacing.
 **Consequence.** `paper.py` draws the same burst as dashed circles (`stroke-dasharray` of the drawn arc plus a
 generous gap) rotated by the same step, so the sheet and the Swift agree on the group's look. The `born`
 marker takes a `vanish` argument, which is how S7c asks for it.
+
+**Status:** decided by the founder, implemented by assistant. Verified on the served sheet. Unrendered.
+
+## 2026-12-07 — The vanish is straight rays, not rings
+
+**Decision.** D-229's concentric arcs are replaced. The burst is now **six straight rays** in the planet's
+orange, each `Capsule`-capped, starting at `vanish.inner` 0.40 of the planet's radius and running
+`vanish.length` 0.80 out from there, evenly spaced around the middle at `vanish.turn` 0, drawn at
+`vanish.width` 2.5 pt — the Walmart-spark arrangement.
+
+**Why "concentric" was the wrong instruction, and what it cost.** Rings and rays are opposite readings of the
+same event: rings expand, so they say *pulse* — a thing still here, radiating; rays point at a centre, so they
+say *gone* — the thing has left and these are the marks of it leaving. The founder's word was "concentric"; the
+likeness being described was the spark, which is radial. It is worth recording that the tokens changed *shape*
+(rings → rays) rather than the values changing, because no amount of tuning a ring makes it a ray.
+
+**Why six.** The spark's count: enough to surround a centre, few enough that the eye counts them and sees a
+drawing rather than a wheel. The hole at the middle is doing the same work the missing body does — a burst with
+no centre is the cartoon of an absence.
+
+**Consequence.** `paper.py` draws the same six lines from the same five tokens, rotated by 360/rays each, so the
+sheet and the Swift agree. The drop still sits where the planet's rim was, which is now the outer end of the
+upper-right ray rather than a disc's edge.
 
 **Status:** decided by the founder, implemented by assistant. Verified on the served sheet. Unrendered.

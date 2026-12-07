@@ -162,11 +162,11 @@ enum Tokens {
     }
 
     enum Vanish {
-        static let rings: CGFloat = 3
-        static let arc: CGFloat = 0.62
-        static let step: CGFloat = 0.36
-        static let stepTurn: CGFloat = 52
-        static let width: CGFloat = 2
+        static let rays: CGFloat = 6
+        static let inner: CGFloat = 0.4
+        static let length: CGFloat = 0.8
+        static let width: CGFloat = 2.5
+        static let turn: CGFloat = 0
     }
 
     enum Drop {

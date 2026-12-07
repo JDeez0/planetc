@@ -882,22 +882,18 @@ def main(argv):
                     f'transform="rotate({math.degrees(tilt):g} {cx} {cy:g})"/>'
                 )
                 if item[1] == "vanish":
-                    # the planet is going: concentric arcs in its own orange, each wider and each turning
-                    # its gap further, so the group reads as a burst (D-229)
-                    rings = int(token(tokens, "vanish.rings", 3))
-                    share = float(token(tokens, "vanish.arc", 0.62))
-                    step = float(token(tokens, "vanish.step", 0.36))
-                    turn = float(token(tokens, "vanish.step2", 52))
-                    width = token(tokens, "vanish.width", 2)
-                    for i in range(rings):
-                        rr = born / 2 * (1 - step * (rings - 1 - i))
-                        dash = 2 * math.pi * rr * share
+                    # the planet is going: **straight rays pointing at the middle**, in its own orange
+                    # (D-230) — the Walmart-spark arrangement, from a hole where the body was
+                    rays = int(token(tokens, "vanish.rays", 6))
+                    inner = born / 2 * float(token(tokens, "vanish.inner", 0.40))
+                    length = born / 2 * float(token(tokens, "vanish.length", 0.80))
+                    weight = token(tokens, "vanish.width", 2.5)
+                    turn = float(token(tokens, "vanish.turn", 0))
+                    for i in range(rays):
                         body.append(
-                            f'<circle cx="{px:g}" cy="{py:g}" r="{rr:g}" fill="none" '
-                            f'stroke="{born_colour}" stroke-opacity="{1 - 0.22 * i:g}" '
-                            f'stroke-width="{width:g}" stroke-linecap="round" '
-                            f'stroke-dasharray="{dash:g} {2 * math.pi * rr * 2:g}" '
-                            f'transform="rotate({turn * i:g} {px:g} {py:g})"/>'
+                            f'<line x1="{px:g}" y1="{py - inner:g}" x2="{px:g}" y2="{py - inner - length:g}" '
+                            f'stroke="{born_colour}" stroke-width="{weight:g}" stroke-linecap="round" '
+                            f'transform="rotate({turn + 360 / rays * i:g} {px:g} {py:g})"/>'
                         )
                 else:
                     body.append(

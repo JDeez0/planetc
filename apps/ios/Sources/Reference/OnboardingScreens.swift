@@ -88,9 +88,8 @@ struct OnboardingScreen: View {
             // being born looks like a planet, not like a disc of the sheet's blue (founder, 6 Dec; D-200).
             // Size is unchanged: the gradient shades the disc, it does not resize it.
             if beat == .arcScored {
-                // The planet is **going**, so it is drawn as the cartoon of going: three concentric arcs
-                // in its own orange, each a little wider and each turning its gap a little further, so the
-                // burst reads as motion rather than as a target (founder, 6 Dec; D-229).
+                // The planet is **going**, so it is drawn as the cartoon of going: straight rays pointing
+                // at where its middle was (founder, 6 Dec; D-230).
                 vanishBurst
                     .position(orbitingPlanetCentre)
             } else {
@@ -131,9 +130,8 @@ struct OnboardingScreen: View {
             bornOrbit
             sunAvatar
             if beat == .arcScored {
-                // The planet is **going**, so it is drawn as the cartoon of going: three concentric arcs
-                // in its own orange, each a little wider and each turning its gap a little further, so the
-                // burst reads as motion rather than as a target (founder, 6 Dec; D-229).
+                // The planet is **going**, so it is drawn as the cartoon of going: straight rays pointing
+                // at where its middle was (founder, 6 Dec; D-230).
                 vanishBurst
                     .position(orbitingPlanetCentre)
             } else {
@@ -216,24 +214,25 @@ struct OnboardingScreen: View {
         )
     }
 
-    /// The vanish: concentric arcs of the planet's own orange, each wider than the last and each turning
-    /// its gap further round, so the group reads as a burst rather than as rings on a target (D-229).
+    /// The vanish: **straight rays pointing at the middle**, in the planet's own orange — the Walmart-spark
+    /// arrangement, six bars from a hole where the body was (founder, 6 Dec; D-230). Not rings: rings say
+    /// *pulse*, and rays say *gone*.
     private var vanishBurst: some View {
-        let base = Tokens.Planet.born / 2
+        let radius = Tokens.Planet.born / 2
+        let inner = radius * Tokens.Vanish.inner
+        let length = radius * Tokens.Vanish.length
         return ZStack {
-            ForEach(0..<Int(Tokens.Vanish.rings), id: \.self) { ring in
-                let radius = base * (1 - Tokens.Vanish.step * (CGFloat(Tokens.Vanish.rings) - 1 - CGFloat(ring)))
-                Circle()
-                    .trim(from: 0, to: Tokens.Vanish.arc)
-                    .stroke(
-                        planColour.opacity(1 - 0.22 * CGFloat(ring)),
-                        style: StrokeStyle(lineWidth: Tokens.Vanish.width, lineCap: .round)
+            ForEach(0..<Int(Tokens.Vanish.rays), id: \.self) { ray in
+                Capsule()
+                    .fill(planColour)
+                    .frame(width: Tokens.Vanish.width, height: length)
+                    .offset(y: -(inner + length / 2))
+                    .rotationEffect(
+                        .degrees(Tokens.Vanish.turn + 360 / Tokens.Vanish.rays * CGFloat(ray))
                     )
-                    .rotationEffect(.degrees(Tokens.Vanish.stepTurn * CGFloat(ring)))
-                    .frame(width: radius * 2, height: radius * 2)
             }
         }
-        .frame(width: base * 2, height: base * 2)
+        .frame(width: radius * 2, height: radius * 2)
     }
 
     /// The drop on the sun, on S3c. Same angle, same inset and the same share of the body's diameter as
