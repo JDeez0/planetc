@@ -94,6 +94,7 @@ BEATS = [
     ("S7c", "arcScored", [
         ("born", "vanish", "the same sun and oval as S6, in its own place — and the planet drawn as a "
                           "burst: two small arcs at the middle and six rays pointing at it (D-229…D-233)"),
+        ("scoreburst", None, "four short, faint rays around the score's digit (D-235)"),
         ("counter", "2", None),
         ("drop", None, "a maroon raindrop three quarters of the planet's diameter, on its top right, just "
                        "inside the rim (D-218)"),
@@ -547,6 +548,29 @@ def main(argv):
                                      side * 0.58, 700, base, "middle"))
                 body.append(svg_text(item[1] or "1", num_x, baseline, size, 400, gold, "end"))
                 notes.append("the count · a W badge centred on the digit, in the point gold")
+            elif kind == "scoreburst":
+                # the vanish's language around the score's digit: four short, faint rays, stopping clear of
+                # the `W` badge to its left (D-235)
+                row = layout["elements"]["count"]
+                (xa, xv), = [(k, v) for k, v in row["x"].items()]
+                (ya, yv), = [(k, v) for k, v in row["y"].items()]
+                size = token(tokens, "type.size.statement.size", 22)
+                step = size * 0.6
+                cx = xv - step / 2
+                cy = down(yv) - size * 0.714 / 2
+                rays = int(token(tokens, "score.rays", 4))
+                inner = token(tokens, "score.inner", 5)
+                length = token(tokens, "score.length", 4)
+                weight = token(tokens, "score.width", 1)
+                faint = float(token(tokens, "score.opacity", 0.45))
+                colour = token(tokens, "color.text.muted", "#9C9CA8")
+                for i in range(rays):
+                    body.append(
+                        f'<line x1="{cx:g}" y1="{cy - inner:g}" x2="{cx:g}" y2="{cy - inner - length:g}" '
+                        f'stroke="{colour}" stroke-opacity="{faint:g}" stroke-width="{weight:g}" '
+                        f'stroke-linecap="round" transform="rotate({360 / rays * i:g} {cx:g} {cy:g})"/>'
+                    )
+                notes.append(item[2] or "")
             elif kind == "sheet":
                 # the surface (a blurred rim and a shaded fill) then the form inside it (D-155/156)
                 _, element, copy_id, which = item

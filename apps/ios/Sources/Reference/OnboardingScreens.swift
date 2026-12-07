@@ -159,6 +159,11 @@ struct OnboardingScreen: View {
                         y: orbitingPlanetCentre.y - radius * sin(angle)
                     )
             }
+            if beat == .arcScored {
+                // the vanish's language again, quieter and shorter, around the digit only — a hint that
+                // the score just moved rather than a second event (founder, 6 Dec; D-235)
+                scoreBurst
+            }
             ScoreCounter(value: beat == .arcScored ? "2" : "1", canvasWidth: canvas.width)
             // S7c has no arc: the throw is over and the arc has gone (D-218).
             if beat != .arcScored {
@@ -212,6 +217,28 @@ struct OnboardingScreen: View {
                 y: Layout.sun.point(size: CGSize(width: diameter, height: diameter)).y - systemLift
             )
         )
+    }
+
+    /// The small burst around S7c's score digit: four short rays, a hairline, at `score.opacity`. Its
+    /// radius is chosen so it stops clear of the `W` badge to the digit's left (D-235).
+    private var scoreBurst: some View {
+        // the digit's own optical centre, taken from the manifest's anchor rather than re-derived
+        let size = CGSize(
+            width: Tokens.TypeScale.statement.size * 0.6,
+            height: Tokens.TypeScale.statement.size
+        )
+        let centre = Layout.count.point(size: size)
+        return ZStack {
+            ForEach(0..<Int(Tokens.Score.rays), id: \.self) { ray in
+                Capsule()
+                    .fill(Tokens.Palette.textMuted.opacity(Tokens.Score.opacity))
+                    .frame(width: Tokens.Score.width, height: Tokens.Score.length)
+                    .offset(y: -(Tokens.Score.inner + Tokens.Score.length / 2))
+                    .rotationEffect(.degrees(360 / Tokens.Score.rays * CGFloat(ray)))
+            }
+        }
+        .frame(width: 40, height: 40)
+        .position(centre)
     }
 
     /// The vanish: **straight rays pointing at the middle** in the planet's own orange — the Walmart-spark

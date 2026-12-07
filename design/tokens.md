@@ -117,6 +117,11 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `vanish.ringStep` | number | `0.14` | P | S5 | what each further ring adds to that radius |
 | `vanish.ringArc` | number | `0.70` | P | S5 | how much of each ring is drawn — a gap keeps it a drawing rather than a target |
 | `vanish.ringTurn` | number | `52` | P | S5 | how far each ring is turned from the one inside it, in degrees |
+| `score.rays` | number | `4` | P | S5 | the small burst around S7c's score digit — four, so they read as a hint rather than a second vanish (D-235) |
+| `score.inner` | dimension | `8pt` | P | S5 | where those rays start, measured from the digit's optical centre |
+| `score.length` | dimension | `4pt` | P | S5 | how long they are: 8 + 4 pt from the digit's centre, which clears the glyph and stops short of the `W` badge 12.5 pt to its left |
+| `score.width` | dimension | `1pt` | P | S5 | a hairline, quieter than the game's lines |
+| `score.opacity` | number | `0.5` | P | S5 | how faint the burst is — it is a suggestion, not an event |
 | `vanish.rays` | number | `6` | P | S5 | how many straight rays stand where S7c's planet was — the Walmart-spark count, six being enough to read as a burst without becoming a wheel (D-230) — drawn **outside** the rings (D-231) |
 | `vanish.inner` | number | `0.62` | P | S5 | where each ray begins, as a share of the planet's radius — the hole at the middle is what says the body has gone, and the rays are cut at this end rather than at their tips (D-233) |
 | `vanish.length` | number | `0.58` | P | S5 | each ray's length, the same share again |

@@ -161,6 +161,14 @@ enum Tokens {
         static let rounding: CGFloat = 0.24
     }
 
+    enum Score {
+        static let rays: CGFloat = 4
+        static let inner: CGFloat = 8
+        static let length: CGFloat = 4
+        static let width: CGFloat = 1
+        static let opacity: CGFloat = 0.5
+    }
+
     enum Vanish {
         static let rays: CGFloat = 6
         static let inner: CGFloat = 0.62

@@ -142,6 +142,11 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `vanish.ringStep` | `0.14` | P | S5 |
 | `vanish.ringArc` | `0.7` | P | S5 |
 | `vanish.ringTurn` | `52` | P | S5 |
+| `score.rays` | `4` | P | S5 |
+| `score.inner` | `8 pt` | P | S5 |
+| `score.length` | `4 pt` | P | S5 |
+| `score.width` | `1 pt` | P | S5 |
+| `score.opacity` | `0.5` | P | S5 |
 
 **Not tokens, held in the render code until S2/S3 name them** — an inset, a star's
 opacity ramp, a planet's inner shading: each is a value the render invents, and each is

@@ -277,6 +277,7 @@ may be built on them.
 232. 2026-12-07 — A variant is always to the right: rows never wrap
 233. 2026-12-07 — The rays shorten from the inside, so their tips stay put
 234. 2026-12-07 — Every row says what it is: screen, variant count, and role
+235. 2026-12-07 — The score gets the vanish's language, quietly
 
 ## Current truth (read first)
 
@@ -6118,3 +6119,23 @@ of each row for what that screen is. Nothing about the panels themselves changed
 
 **Status:** decided by the founder, implemented by assistant. Verified on the served sheet: S0 with no variants,
 S3 with two, S5 with one, S7 with two, each with its role.
+
+## 2026-12-07 — The score gets the vanish's language, quietly
+
+**Decision.** On S7c the score's digit wears **four short rays** — the same linear language as the planet's
+vanish, at `score.rays` 4, `score.inner` 8 pt, `score.length` 4 pt, `score.width` 1 pt, `score.opacity` 0.5, in
+`textMuted`. They sit around the digit's optical centre, drawn **behind** the glyph.
+
+**Why the same language, quieter.** The screen now has two events that are one thought: the planet going and the
+score moving. Using the same mark for both is how a reader learns that the language means *this just happened*;
+using it at a quarter of the weight and twice the spacing is how they know which is the event and which is the
+trace of it. A second, unrelated ornament would have read as decoration.
+
+**Why the geometry is what it is.** The digit's cap is about 15 pt tall, so a ray starting at 5 pt sat *inside*
+the glyph and was invisible. 8 pt clears it. And the `W` badge's right edge is 12.5 pt from the digit's centre,
+so the ray must not exceed 12 — hence 8 + 4 exactly, which is the largest burst that cannot touch the badge.
+
+**Why behind the glyph.** A hairline over a 22 pt numeral frays its counters; drawn first, the digit sits on top
+of its own light, which is the same ordering D-216 settled for the arc's seam and its wash.
+
+**Status:** decided by the founder, implemented by assistant. Verified on the served sheet. Unrendered.
