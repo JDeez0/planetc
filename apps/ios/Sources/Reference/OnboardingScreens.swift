@@ -83,7 +83,7 @@ struct OnboardingScreen: View {
             // Size is unchanged: the gradient shades the disc, it does not resize it.
             PlanetBody(
                 radius: Tokens.Planet.born / 2,
-                colour: chosenSwatchColour,
+                colour: planColour,
                 isSpent: false
             )
             .position(orbitingPlanetCentre)
@@ -101,7 +101,7 @@ struct OnboardingScreen: View {
             sunAvatar
             PlanetBody(
                 radius: Tokens.Planet.born / 2,
-                colour: chosenSwatchColour,
+                colour: planColour,
                 isSpent: false
             )
             .position(orbitingPlanetCentre)
@@ -618,8 +618,11 @@ struct OnboardingScreen: View {
     /// from that colour (founder, 6 Dec; D-203). The red is swatch 9, the warmest of the eleven.
     private var selectedSwatch: Int { beat == .sheetSkipped ? 8 : 0 }
 
-    /// The colour a plan is made in, when the demonstration is filling the sheet in: the ninth swatch.
-    private var chosenSwatchColour: Color { Tokens.Palette.swatch9 }
+    /// **The plan's colour** — the one orange the plan, the surface it is made on and the planet born from
+    /// it all take (founder, 6 Dec; D-213). It is the sheet's own near-end colour rather than the swatch's
+    /// hex, because the screen is a picture of *one* colour arriving in the System, and the arc that
+    /// connects the two has to be drawn in the colours the System actually uses.
+    private var planColour: Color { Tokens.Palette.sheetPlan }
 
     /// The form's box, as a height and a fill. The box and the form share a bottom edge, so the box's
     /// height is the form's: the picker's taller section and five full ones (D-177).
@@ -747,7 +750,7 @@ struct OnboardingScreen: View {
     /// The red segment as a stroke of its own, so every layer of its light is the same shape.
     private func redArc(radius: CGFloat, span: CGFloat, width: CGFloat) -> some View {
         CupArc(radius: radius, span: span, from: Tokens.Arc.sunShare, to: 1)
-            .stroke(chosenSwatchColour, style: StrokeStyle(lineWidth: width, lineCap: .butt))
+            .stroke(planColour, style: StrokeStyle(lineWidth: width, lineCap: .butt))
     }
 
     private var arcCup: some View {
@@ -767,21 +770,34 @@ struct OnboardingScreen: View {
                 // bloom and a far one, every one of them masked to the interior **from the seam**, so the
                 // only hard line in the whole shape is the vertical join with the blue. The far blur is
                 // drawn twice so its falloff accumulates.
-                ForEach(0..<2, id: \.self) { _ in
-                    redArc(radius: radius, span: span, width: Tokens.Arc.width * 1.4)
+                // Three inward blooms, every one of them the **arc's own width** — the band on this
+                // screen is as thick as the band on S7, and it is the light that is bigger, not the
+                // stroke (founder, 6 Dec; D-213).
+                ForEach(0..<3, id: \.self) { _ in
+                    redArc(radius: radius, span: span, width: Tokens.Arc.width)
                         .blur(radius: Tokens.Arc.glowFar)
                         .mask(CupInterior(radius: radius, span: span, from: Tokens.Arc.sunShare).fill(.white))
+                        .opacity(Tokens.Arc.glowOpacity * 0.55)
                         .blendMode(.plusLighter)
                 }
-                redArc(radius: radius, span: span, width: Tokens.Arc.width)
-                    .blur(radius: Tokens.Arc.glowNear)
-                    .mask(CupInterior(radius: radius, span: span, from: Tokens.Arc.sunShare).fill(.white))
-                    .blendMode(.plusLighter)
-                // the core: the arc's own shape, blurred just enough that it has no edge of its own
+                ForEach(0..<2, id: \.self) { _ in
+                    redArc(radius: radius, span: span, width: Tokens.Arc.width)
+                        .blur(radius: Tokens.Arc.glowNear)
+                        .mask(CupInterior(radius: radius, span: span, from: Tokens.Arc.sunShare).fill(.white))
+                        .opacity(Tokens.Arc.glowOpacity * 0.55)
+                        .blendMode(.plusLighter)
+                }
+                // The core is **paint, not light**: it carries the orange at full strength, soft-edged,
+                // and it is the only layer that is not added — three additive layers over a colour this
+                // light would pile up to white and the band would stop being orange at all (D-213).
                 redArc(radius: radius, span: span, width: Tokens.Arc.width)
                     .blur(radius: Tokens.Arc.glowOuter)
                     .mask(CupInterior(radius: radius, span: span, from: Tokens.Arc.sunShare).fill(.white))
-                    .opacity(Tokens.Arc.glowOpacity)
+                // and the very slight light that escapes outside the cup, which no mask touches
+                redArc(radius: radius, span: span, width: Tokens.Arc.width)
+                    .blur(radius: Tokens.Arc.glowOuter)
+                    .opacity(Tokens.Arc.glowOpacity * 0.45)
+                    .blendMode(.plusLighter)
             }
 
             // The arc is **the two things it connects**, in their own colours: three fifths of it from
@@ -793,7 +809,7 @@ struct OnboardingScreen: View {
                 .saturation(beat == .arcWide ? Tokens.Arc.sunSaturation : 1)
             if beat != .arcWide {
                 CupArc(radius: radius, span: span, from: Tokens.Arc.sunShare, to: 1)
-                    .stroke(chosenSwatchColour, style: stroke)
+                    .stroke(planColour, style: stroke)
             }
 
             // The two ends it joins: the user's icon at the apex, the planet at the right end.

@@ -16,12 +16,12 @@ enum Tokens {
         static let sheet = SwiftUI.Color(hex: 0xB6C8D8)
         static let sheetBox = SwiftUI.Color(hex: 0xC5D3E0)
         static let sheetBoxDeep = SwiftUI.Color(hex: 0xBDCDDB)
-        static let sheetBoxPlan = SwiftUI.Color(hex: 0xF3D6BC)
-        static let sheetBoxPlanDeep = SwiftUI.Color(hex: 0xF0CEB0)
+        static let sheetBoxPlan = SwiftUI.Color(hex: 0xF0DDCE)
+        static let sheetBoxPlanDeep = SwiftUI.Color(hex: 0xEED8C7)
         static let sheetDeep = SwiftUI.Color(hex: 0x8FA5BA)
         static let sheetInk = SwiftUI.Color(hex: 0x5E6B77)
-        static let sheetPlan = SwiftUI.Color(hex: 0xE3AC83)
-        static let sheetPlanDeep = SwiftUI.Color(hex: 0xD79463)
+        static let sheetPlan = SwiftUI.Color(hex: 0xDBAD8B)
+        static let sheetPlanDeep = SwiftUI.Color(hex: 0xCE956C)
         static let sheetTyped = SwiftUI.Color(hex: 0x000000)
         static let swatch1 = SwiftUI.Color(hex: 0x8FA5BA)
         static let swatch10 = SwiftUI.Color(hex: 0xC38A50)
@@ -33,7 +33,7 @@ enum Tokens {
         static let swatch6 = SwiftUI.Color(hex: 0x8F75B6)
         static let swatch7 = SwiftUI.Color(hex: 0xB0739E)
         static let swatch8 = SwiftUI.Color(hex: 0xB9687B)
-        static let swatch9 = SwiftUI.Color(hex: 0xC06E62)
+        static let swatch9 = SwiftUI.Color(hex: 0xCE956C)
         static let text = SwiftUI.Color(hex: 0xF2F2F5)
         static let textFaint = SwiftUI.Color(hex: 0x5F5F6C)
         static let textMuted = SwiftUI.Color(hex: 0x9C9CA8)
@@ -108,10 +108,10 @@ enum Tokens {
         static let sunShare: CGFloat = 0.6
         static let span: CGFloat = 300
         static let sunSaturation: CGFloat = 0.75
-        static let glowFar: CGFloat = 28
-        static let glowNear: CGFloat = 10
-        static let glowOuter: CGFloat = 4
-        static let glowOpacity: CGFloat = 0.85
+        static let glowFar: CGFloat = 52
+        static let glowNear: CGFloat = 18
+        static let glowOuter: CGFloat = 6
+        static let glowOpacity: CGFloat = 0.5
     }
 
     enum Chrome {
@@ -153,7 +153,7 @@ enum Tokens {
     enum Dub {
         static let width: CGFloat = 200
         static let height: CGFloat = 120
-        static let tilt: CGFloat = 20
+        static let tilt: CGFloat = 12
         static let shoulder: CGFloat = 0.58
         static let rounding: CGFloat = 0.24
     }

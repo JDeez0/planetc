@@ -107,21 +107,21 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `chrome.separator.width` | dimension | `0.5pt` | P | S1 | the hairline between form groups — a separator, not a rule |
 | `color.sheetBox` | color | `#C5D3E0` | P | S5 | the form's box, filled a touch lighter than the sheet it sits on, near end — the box is a panel of its own now, not an outline (D-203) |
 | `color.sheetBoxDeep` | color | `#BDCDDB` | P | S5 | the same box's far end, a hair darker, so the fill runs and the panel is smooth rather than flat (D-203) |
-| `color.sheetPlan` | color | `#E3AC83` | P | S5 | the plan sheet when the plan's colour is the orange swatch: **orange, written down**, not a terracotta paled toward white — whitening turned pink, which is not the swatch at all (D-205, D-210, D-211) |
-| `color.sheetPlanDeep` | color | `#D79463` | P | S5 | the same orange sheet's far end, a shade deeper so the surface still reads as curving away |
-| `color.sheetBoxPlan` | color | `#F3D6BC` | P | S5 | the form's box on that sheet — **clearly** lighter than the orange surface beneath it, far enough to read as a panel rather than as a tint of the surface it sits on (D-211) |
-| `color.sheetBoxPlanDeep` | color | `#F0CEB0` | P | S5 | the orange box's far end |
+| `color.sheetPlan` | color | `#DBAD8B` | P | S5 | the plan sheet when the plan's colour is the orange swatch: **orange, written down**, not a terracotta paled toward white — whitening turned pink, which is not the swatch at all (D-205, D-210, D-211) |
+| `color.sheetPlanDeep` | color | `#CE956C` | P | S5 | the same orange sheet's far end, a shade deeper so the surface still reads as curving away |
+| `color.sheetBoxPlan` | color | `#F0DDCE` | P | S5 | the form's box on that sheet — **clearly** lighter than the orange surface beneath it, far enough to read as a panel rather than as a tint of the surface it sits on (D-211) |
+| `color.sheetBoxPlanDeep` | color | `#EED8C7` | P | S5 | the orange box's far end |
 | `color.sheetTyped` | color | `#000000` | P | S5 | a value the user has typed into the sheet — the Title and Description as words rather than as prompts. Black, because a typed value is ink on paper and the sheet's own labels are grey (D-203) |
 | `color.swatch.1` | color | `#8FA5BA` | P | S1 | the colour picker's swatch 1 of eleven — muted a quarter, the surface's own colour, painted with the sheet's own gradient clipped to the disc rather than with this hex, since no one value of a gradient is exact on it (D-189, D-197) |
 | `color.swatch.2` | color | `#6196BD` | P | S1 | the colour picker's swatch 2 of eleven — muted **twice** — a quarter of the saturation twice over, the picker's top row, running cool from the page's blue (D-189) |
 | `color.swatch.3` | color | `#4C9690` | P | S1 | the colour picker's swatch 3 of eleven — muted **twice** — a quarter of the saturation twice over, the picker's top row, running cool from the page's blue (D-189) |
 | `color.swatch.4` | color | `#50976F` | P | S1 | the colour picker's swatch 4 of eleven — muted **twice** — a quarter of the saturation twice over, the picker's top row, running cool from the page's blue (D-189) |
 | `color.swatch.5` | color | `#88A85D` | P | S1 | the colour picker's swatch 5 of eleven — muted **twice** — a quarter of the saturation twice over, the picker's top row, running cool from the page's blue (D-189) |
-| `color.swatch.6` | color | `#8F75B6` | P | S1 | the colour picker's swatch 6 of eleven — muted **twice** — a quarter of the saturation twice over, the picker's bottom row, running warm-to-violet from its left (D-189) |
-| `color.swatch.7` | color | `#B0739E` | P | S1 | the colour picker's swatch 7 of eleven — muted **twice** — a quarter of the saturation twice over, the picker's bottom row, running warm-to-violet from its left (D-189) |
-| `color.swatch.8` | color | `#B9687B` | P | S1 | the colour picker's swatch 8 of eleven — muted **twice** — a quarter of the saturation twice over, the picker's bottom row, running warm-to-violet from its left (D-189) |
-| `color.swatch.9` | color | `#C06E62` | P | S1 | the colour picker's swatch 9 of eleven — muted **twice** — a quarter of the saturation twice over, the picker's bottom row, running warm-to-violet from its left (D-189) |
-| `color.swatch.10` | color | `#C38A50` | P | S1 | the colour picker's swatch 10 of eleven — muted **twice** — a quarter of the saturation twice over, the picker's bottom row, running warm-to-violet from its left (D-189) |
+| `color.swatch.6` | color | `#8F75B6` | P | S1 | the colour picker's swatch 6 of eleven — muted **twice** — a quarter of the saturation twice over, the picker's bottom row — **the plan's orange**, so the swatch, the sheet it is made on, the arc and the planet are one colour (D-213) |
+| `color.swatch.7` | color | `#B0739E` | P | S1 | the colour picker's swatch 7 of eleven — muted **twice** — a quarter of the saturation twice over, the picker's bottom row — **the plan's orange**, so the swatch, the sheet it is made on, the arc and the planet are one colour (D-213) |
+| `color.swatch.8` | color | `#B9687B` | P | S1 | the colour picker's swatch 8 of eleven — muted **twice** — a quarter of the saturation twice over, the picker's bottom row — **the plan's orange**, so the swatch, the sheet it is made on, the arc and the planet are one colour (D-213) |
+| `color.swatch.9` | color | `#CE956C` | P | S1 | the colour picker's swatch 9 of eleven — muted **twice** — a quarter of the saturation twice over, the picker's bottom row — **the plan's orange**, so the swatch, the sheet it is made on, the arc and the planet are one colour (D-213) |
+| `color.swatch.10` | color | `#C38A50` | P | S1 | the colour picker's swatch 10 of eleven — muted **twice** — a quarter of the saturation twice over, the picker's bottom row — **the plan's orange**, so the swatch, the sheet it is made on, the arc and the planet are one colour (D-213) |
 | `color.sheetInk` | color | `#5E6B77` | P | S1 | the plan sheet's one ink: every label **and** every divider use it (founder, 6 Dec; D-168) |
 | `chrome.sheet.glow` | dimension | `40pt` | P | S1 | the blur radius of the glow that rims the sheet's curve — 18 measured as an outline at 15 pt, so it spreads four times as far at two-thirds the weight (D-155, D-196) |
 | `chrome.sheet.height` | dimension | `698pt` | P | S1 | the plan sheet's height, measured from the screen's top edge; its bottom edge is the curve (D-151) |
@@ -159,13 +159,13 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `planet.diameter` | dimension | `64pt` | P | S1→S3 | the largest planet; smaller ones follow `orbit.scale` |
 | `arc.sunShare` | number | `0.6` | P | S5 | how much of the arc belongs to the sun: three fifths of it, measured from the left end over the top, in the sun's own colour — the rest is the planet's (D-208) |
 | `arc.sunSaturation` | number | `0.75` | P | S5 | how much saturation S7b keeps in the sun's half of the arc — it loses a quarter there, so the red's glow is the loudest thing on the screen |
-| `arc.glow.far` | dimension | `44pt` | P | S5 | how far the red segment's inner bloom reaches into the hollow of S7b's cup |
+| `arc.glow.far` | dimension | `52pt` | P | S5 | how far the red segment's inner bloom reaches into the hollow of S7b's cup |
 | `arc.glow.near` | dimension | `14pt` | P | S5 | the second, tighter bloom under it — two layers, because one blur alone reads as a wide ghost rather than as light |
-| `arc.glow.outer` | dimension | `4pt` | P | S5 | the outward leak: small on purpose, so the arc is lit from inside the cup and only faintly spills outside it |
-| `arc.glow.opacity` | number | `0.85` | P | S5 | the opacity of each glow layer |
+| `arc.glow.outer` | dimension | `6pt` | P | S5 | the outward leak: small on purpose, so the arc is lit from inside the cup and only faintly spills outside it |
+| `arc.glow.opacity` | number | `0.5` | P | S5 | the opacity of each glow layer |
 | `dub.shoulder` | number | `0.58` | P | S5 | where the dub is widest, measured from its top: the top half is a little longer than the bottom, which is the whole of the arrowhead it is abstracted from (D-212) |
 | `dub.rounding` | number | `0.24` | P | S5 | how far each of the dub's four corners is drawn in — very curved, and still a diamond rather than a lozenge (D-212) |
-| `dub.tilt` | number | `20` | P | S5 | how far the dub turns on S7b — clockwise, so its long axis points up the arc to the middle-right (D-209) |
+| `dub.tilt` | number | `12` | P | S5 | how far the dub turns on S7b — clockwise, so its long axis points up the arc to the middle-right (D-209) |
 | `arc.span` | dimension | `300pt` | P | S5 | the arc's horizontal space — its **own** token, so a bigger radius makes the curve shallower instead of wider (D-211) |
 | `arc.radius` | dimension | `210pt` | P | S1→S4 | provisional so the mid-flight screen can be rendered; S4 decides it |
 | `arc.sweep` | number | `180` | P | S1→S4 | degrees of the semicircle |
@@ -199,4 +199,4 @@ the screen to make.
 | Retired | Replaced by | Date |
 |---|---|---|
 | — | — | — |
-| `color.swatch.11` | color | `#BEA955` | P | S1 | the colour picker's swatch 11 of eleven — muted **twice** — a quarter of the saturation twice over, the picker's bottom row, running warm-to-violet from its left (D-189) |
+| `color.swatch.11` | color | `#BEA955` | P | S1 | the colour picker's swatch 11 of eleven — muted **twice** — a quarter of the saturation twice over, the picker's bottom row — **the plan's orange**, so the swatch, the sheet it is made on, the arc and the planet are one colour (D-213) |

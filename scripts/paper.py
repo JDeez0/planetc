@@ -696,7 +696,8 @@ def main(argv):
                     pts = [arc_point(from_t + (to_t - from_t) * i / 96) for i in range(97)]
                     return "M " + " L ".join(f"{x:g} {y:g}" for x, y in pts)
 
-                red = token(tokens, "color.swatch.9", "#C06E62")
+                # **the plan's colour** — the one orange the plan, its sheet and its planet share (D-213)
+                red = token(tokens, "color.sheetPlan", "#DBAD8B")
                 sun_colour = planet
                 if wide:
                     # a quarter of the saturation out of the sun's half
@@ -730,14 +731,24 @@ def main(argv):
                         f'<feGaussianBlur stdDeviation="{outer / 2:g}"/></filter></defs>'
                     )
                     # every layer of the red is light, masked at the seam — no crisp outline of its own
-                    for ident, w, op in (("glowfar", wide_width * 1.4, gop),
-                                         ("glowfar", wide_width * 1.4, gop),
-                                         ("glownear", wide_width, gop),
-                                         ("glowcore", wide_width, gop)):
+                    # three far blooms, two near ones and the core — every one of them the arc's own
+                    # width, so the band on this screen is as thick as the band on S7 and it is the light
+                    # that grows, not the stroke (D-213)
+                    # the core paints and the blooms add: three additive layers over a colour this light
+                    # pile up to white, and the band stops being orange (D-213)
+                    for ident, op, clip, add in (("glowfar", gop * 0.55, True, True),
+                                                 ("glowfar", gop * 0.55, True, True),
+                                                 ("glowfar", gop * 0.55, True, True),
+                                                 ("glownear", gop * 0.55, True, True),
+                                                 ("glownear", gop * 0.55, True, True),
+                                                 ("glowcore", 1.0, True, False),
+                                                 ("glowcore", gop * 0.15, False, True)):
                         body.append(
                             f'<path d="{arc_path(share, 1)}" fill="none" stroke="{red}" '
-                            f'stroke-width="{w:g}" opacity="{op:g}" filter="url(#{ident}-{uid_arc})" '
-                            f'style="mix-blend-mode:screen" clip-path="url(#cupred-{uid_arc})"/>'
+                            f'stroke-width="{wide_width:g}" opacity="{op:g}" filter="url(#{ident}-{uid_arc})"'
+                            + (' style="mix-blend-mode:screen"' if add else "")
+                            + (f' clip-path="url(#cupred-{uid_arc})"' if clip else "")
+                            + "/>"
                         )
                 body.append(
                     f'<path d="{arc_path(0, share)}" fill="none" stroke="{sun_colour}" '
@@ -771,7 +782,7 @@ def main(argv):
                 py = cy + ox * math.sin(tilt) + oy * math.cos(tilt)
                 # the planet is born in the colour S5b chose — the picker's red — so the plan that was
                 # just made and the body that appears from it are visibly the same thing (D-203)
-                born_colour = token(tokens, "color.swatch.9", "#C06E62")
+                born_colour = token(tokens, "color.sheetPlan", "#DBAD8B")   # the same orange as its sheet (D-213)
                 uid = "S7" if item[1] == "lift" else "S6"   # one id per panel, as above (D-207)
                 body.append(
                     f'<defs><radialGradient id="bornplanet-{uid}" cx="0.34" cy="0.30" r="0.9">'

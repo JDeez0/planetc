@@ -255,6 +255,7 @@ may be built on them.
 210. 2026-12-07 — The first swatch is the pale blue again, and the coloured sheet sits on its swatch
 211. 2026-12-07 — The plan sheet is orange, the arc is one shape, and its red is pure light
 212. 2026-12-07 — The dub is an abstracted arrowhead, still 200 × 120 and still stamped W
+213. 2026-12-07 — One orange: the plan, its sheet, its arc and its planet are one colour
 
 ## Current truth (read first)
 
@@ -5566,3 +5567,35 @@ corner only gets three quarters of the way there, which is why D-120's normalisa
 sheet's dub was a rounded rectangle before this and is now the shape the app draws.
 
 **Status:** decided by the founder, implemented by assistant. Verified on the served sheet. Unrendered.
+
+## 2026-12-07 — One orange: the plan, its sheet, its arc and its planet are one colour
+
+**Decision.** Everything that was red becomes **the plan's orange**, and there is now exactly one of it.
+
+1. **The sheet softens:** `sheetPlan` `#DBAD8B`, `sheetPlanDeep` `#CE956C` — the same hue a little less
+   saturated, so a whole screen of it stays calm. The panel follows: `#F0DDCE` / `#EED8C7`, still clearly
+   lighter than its surface.
+2. **Swatch 9 becomes the plan's orange** (`#CE956C`) rather than a terracotta red, so the thing selected in
+   the picker is the thing the screen is made of.
+3. **The planet on S6 and beyond takes `color.sheetPlan`** — not the swatch's hex and not the arc's deep end.
+   The sheet, the planet and the arc's right section are now the same value.
+4. **The arc's right section takes it too**, and **the dub's tilt on S7b drops to 12°**.
+5. **S7b's band keeps the arc's width** (`arc.segment.width`): what grows is the light, not the stroke. The
+   inward bloom is stronger and reaches further (`arc.glow.far` 52, `near` 18, three far layers plus two
+   near), and there is a **very slight** outward leak (the core at 0.15, unmasked).
+
+**Why one colour and not a family of related ones.** The founder's rule, and it is the useful one: *"the
+elements we are building such as the arc connect to the colors that will be appearing in the 'system' and
+should match accordingly."* An arc that joins the sun to a planet has to be drawn in the sun's colour and the
+planet's colour, or it is drawing a relationship the screen does not have. The same logic collapses the
+sheet, the swatch and the planet into one value; before this they were three near-neighbours, which is how a
+screen ends up looking *almost* coherent.
+
+**One technical finding, and it is why the band went white.** Three additive (`plusLighter` / screen) layers
+over a colour at L = 0.70 pile up past white, so the band stopped being orange at all. The **core now paints
+rather than adds** — it carries the colour at full strength and is the only layer that is not blended — and
+the blooms are additive at `0.55 × arc.glow.opacity`. Light adds; paint does not.
+
+**Status:** decided by the founder, implemented by assistant. Verified on the served sheet: S5b orange with
+a cream panel, S6's planet the same orange, S7b's band the same thickness as S7's with a deep inward bloom
+and a faint outward one, the dub at 12°. Unrendered.

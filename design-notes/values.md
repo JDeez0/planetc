@@ -24,10 +24,10 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `color.point` | `#E9CD8F` | P | S1 |
 | `color.sheet` | `#B6C8D8` | P | S1 |
 | `color.sheetDeep` | `#8FA5BA` | P | S1 |
-| `color.sheetPlan` | `#E3AC83` | P | S5 |
-| `color.sheetPlanDeep` | `#D79463` | P | S5 |
-| `color.sheetBoxPlan` | `#F3D6BC` | P | S5 |
-| `color.sheetBoxPlanDeep` | `#F0CEB0` | P | S5 |
+| `color.sheetPlan` | `#DBAD8B` | P | S5 |
+| `color.sheetPlanDeep` | `#CE956C` | P | S5 |
+| `color.sheetBoxPlan` | `#F0DDCE` | P | S5 |
+| `color.sheetBoxPlanDeep` | `#EED8C7` | P | S5 |
 | `color.sheetBox` | `#C5D3E0` | P | S5 |
 | `color.sheetBoxDeep` | `#BDCDDB` | P | S5 |
 | `color.sheetTyped` | `#000000` | P | S5 |
@@ -40,7 +40,7 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `color.swatch.6` | `#8F75B6` | P | S1 |
 | `color.swatch.7` | `#B0739E` | P | S1 |
 | `color.swatch.8` | `#B9687B` | P | S1 |
-| `color.swatch.9` | `#C06E62` | P | S1 |
+| `color.swatch.9` | `#CE956C` | P | S1 |
 | `color.swatch.10` | `#C38A50` | P | S1 |
 | `color.swatch.11` | `#BEA955` | P | S1 |
 | `type.family` | `SF Pro` | P | S1 |
@@ -77,10 +77,10 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `arc.sweep` | `180` | P | S1 |
 | `arc.segment.width` | `22 pt` | P | S1 |
 | `arc.sunSaturation` | `0.75` | P | S5 |
-| `arc.glow.far` | `28 pt` | P | S5 |
-| `arc.glow.near` | `10 pt` | P | S5 |
-| `arc.glow.outer` | `4 pt` | P | S5 |
-| `arc.glow.opacity` | `0.85` | P | S5 |
+| `arc.glow.far` | `52 pt` | P | S5 |
+| `arc.glow.near` | `18 pt` | P | S5 |
+| `arc.glow.outer` | `6 pt` | P | S5 |
+| `arc.glow.opacity` | `0.5` | P | S5 |
 | `motion.duration.death` | `2000 ms` | L | D-34 |
 | `sun.diameter` | `132 pt` | P | S1 |
 | `sun.y` | `0.34` | P | S1→S3 |
@@ -120,7 +120,7 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `grid.cell` | `40 pt` | P | S1 |
 | `dub.width` | `200 pt` | P | S1 |
 | `dub.height` | `120 pt` | P | S1 |
-| `dub.tilt` | `20` | P | S5 |
+| `dub.tilt` | `12` | P | S5 |
 | `dub.shoulder` | `0.58` | P | S5 |
 | `dub.rounding` | `0.24` | P | S5 |
 
