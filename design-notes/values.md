@@ -24,10 +24,10 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `color.point` | `#E9CD8F` | P | S1 |
 | `color.sheet` | `#B6C8D8` | P | S1 |
 | `color.sheetDeep` | `#8FA5BA` | P | S1 |
-| `color.sheetRed` | `#E7C8C3` | P | S5 |
-| `color.sheetRedDeep` | `#DCAFA9` | P | S5 |
-| `color.sheetBoxRed` | `#EFD9D6` | P | S5 |
-| `color.sheetBoxRedDeep` | `#ECD4D0` | P | S5 |
+| `color.sheetRed` | `#D8A59E` | P | S5 |
+| `color.sheetRedDeep` | `#CB887E` | P | S5 |
+| `color.sheetBoxRed` | `#E3BEB8` | P | S5 |
+| `color.sheetBoxRedDeep` | `#E0B6B0` | P | S5 |
 | `color.sheetBox` | `#C5D3E0` | P | S5 |
 | `color.sheetBoxDeep` | `#BDCDDB` | P | S5 |
 | `color.sheetTyped` | `#000000` | P | S5 |
@@ -75,6 +75,12 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `arc.radius` | `150 pt` | P | S1 |
 | `arc.sweep` | `180` | P | S1 |
 | `arc.segment.width` | `22 pt` | P | S1 |
+| `arc.radiusWide` | `300 pt` | P | S5 |
+| `arc.sunSaturation` | `0.75` | P | S5 |
+| `arc.glow.far` | `56 pt` | P | S5 |
+| `arc.glow.near` | `20 pt` | P | S5 |
+| `arc.glow.outer` | `6 pt` | P | S5 |
+| `arc.glow.opacity` | `0.85` | P | S5 |
 | `motion.duration.death` | `2000 ms` | L | D-34 |
 | `sun.diameter` | `132 pt` | P | S1 |
 | `sun.y` | `0.34` | P | S1→S3 |
@@ -113,6 +119,7 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `grid.cell` | `40 pt` | P | S1 |
 | `dub.width` | `200 pt` | P | S1 |
 | `dub.height` | `120 pt` | P | S1 |
+| `dub.tilt` | `20` | P | S5 |
 
 **Not tokens, held in the render code until S2/S3 name them** — an inset, a star's
 opacity ramp, a planet's inner shading: each is a value the render invents, and each is

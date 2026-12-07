@@ -251,6 +251,8 @@ may be built on them.
 206. 2026-12-07 — S7 lifts S6's whole system element by 120, from a token
 207. 2026-12-07 — Every panel's SVG ids are its own, or the first sheet answers for all of them
 208. 2026-12-07 — The arc is the two things it connects: three fifths sun, two fifths planet
+209. 2026-12-07 — S7b: the arc from twice the radius, lit from inside the cup, and the dub turned
+210. 2026-12-07 — The first swatch is the pale blue again, and the coloured sheet sits on its swatch
 
 ## Current truth (read first)
 
@@ -5435,3 +5437,66 @@ founder's page shows S5b red and S7's arc in two colours — verified on the ser
 extracted panel.
 
 **Status:** decided by the founder, implemented by assistant. Unrendered.
+
+## 2026-12-07 — S7b: the arc from twice the radius, lit from inside the cup, and the dub turned
+
+**Decision.** A new beat, **S7b**, is S7 with four changes and nothing else.
+
+1. **The arc comes from twice the radius over the same 300 pt span.** `arc.radiusWide` = 300, so the
+   oval's sagitta drops from 150 to 40 and the ends rise — **the apex holds still**, which is what ties
+   the arc to the planet above it. The frame is unchanged, so the apex lands where S7's does.
+2. **The red two fifths glow from inside the cup.** Three layers on the same stroke: two at
+   `arc.glow.far` (72) and one at `arc.glow.near` (20), all masked to `CupInterior` — the region below the
+   arc — so the light reaches far into the hollow and cannot spill above it. A fourth, at
+   `arc.glow.outer` (6), is unmasked: the small outward leak.
+3. **The sun's three fifths lose a quarter of their saturation** (`arc.sunSaturation` = 0.75), so the red
+   is the loudest thing on the screen.
+4. **The dub turns 20° clockwise** (`dub.tilt`), so its long axis points up the arc toward the middle-right.
+
+**Why one Shape serves both beats.** With `radius` = half the span the arc is *exactly* the semicircle S7
+has drawn since D-208, so `CupArc` replaced the trimmed `Circle` on both without moving a pixel — and the
+split, the end markers and the glow are written once. `arc.sunShare` counts the arc's own sweep, not the
+circle's, which is why the trim arithmetic that existed only to handle that no longer exists.
+
+**Why the light is additive.** A blurred copy *painted over* the dark reads as a smear of colour, not as
+light: the glow layers use `.blendMode(.plusLighter)` (and `mix-blend-mode: screen` in the sheet) so they
+add to the dark instead of covering it, and the far blur is drawn twice so its falloff accumulates. This
+is the same point D-196's glow was, arrived at from the other direction.
+
+**Two hard edges were removed before the bloom looked like light.** The filter regions were sized to the
+stroke's bounding box (a shallow arc is 300 × 40), so they clipped the blur within 40 pt of it; they now
+extend far past it. And `CupInterior` originally closed its walls at the arc's own ends, which put a
+straight vertical edge on the bloom — the walls and floor now run far off the panel.
+
+**Consequence.** `paper.py` gains the beat, the same shape arithmetic from the same tokens, and the glow
+mirrored as additive SVG. `OnboardingBeat` gains `arcWide`, so the render test picks it up by itself and
+the sheet has fourteen panels.
+
+**Status:** decided by the founder, implemented by assistant. Verified on the served sheet. Unrendered.
+
+## 2026-12-07 — The first swatch is the pale blue again, and the coloured sheet sits on its swatch
+
+**Decision.** Two corrections to the picker and the coloured sheet.
+
+1. **Swatch 1 is the app's pale blue, painted flat** — `color.sheet`, everywhere, on every beat.
+2. **The red sheet moves onto its swatch.** The four red values are re-mixed much closer to `color.swatch.9`:
+   `sheetRed` `#D8A59E`, `sheetRedDeep` `#CB887E`, `sheetBoxRed` `#E3BEB8`, `sheetBoxRedDeep` `#E0B6B0`.
+
+**Why the first swatch had to stop being the surface.** D-197/D-203 painted it with the panel's own
+gradient so that "the page's own colour" was literally the surface showing through — which worked while
+the sheet was blue and broke the moment S5b turned red: the swatch turned red with it, and the picker lost
+the one colourway that is always in it. Flat `sheet` is simpler, cannot drift, and reads the same on S5,
+where it was always intended to be the sheet's colour.
+
+**What that retired.** `distanceFromBoxTop` — the offset derivation that existed only to place the panel's
+gradient inside the disc — is gone, so nothing in the picker is derived any more. `verify.py`'s colour
+probe now compares the disc against `color.sheet` rather than against the surface beside it: it is a
+cheaper check, and it is the honest one now that the paint is a stated value rather than a derived one.
+
+**Why the sheet moved.** Paled to 62 % of the way to white, the surface read as a tint of the swatch
+rather than as the swatch's colour, and the planet — which *is* the swatch — looked like it belonged to a
+different family. Mixing to 38 % puts the surface in the same breath as the swatch while keeping the sheet
+light enough for `sheetInk` to stay readable on it.
+
+**Status:** decided by the founder, implemented by assistant. Verified on the served sheet: swatch 1
+`#B6C8D8` in the S5b panel, the sheet terracotta. Unrendered.

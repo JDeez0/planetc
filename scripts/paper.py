@@ -18,6 +18,7 @@ A move is still checked one element at a time, against the real render:
     scripts/ghost.py wordmark 452 --says="planetc."
 """
 
+import colorsys
 import html
 import json
 import math
@@ -81,6 +82,13 @@ BEATS = [
         ("dub", None),
         ("counter", None),
         ("marker", None, "C-017 above the dub and C-018/C-019 in the arc's own picker are the render's stacks"),
+    ]),
+    ("S7b", "arcWide", [
+        ("born", "lift", "the same sun, planet and oval as S6, lifted"),
+        ("arc", "wide", None),
+        ("dub", "tilt", None),
+        ("counter", None),
+        ("marker", None, "the arc from twice the radius over the same span, lit from inside the cup (D-209)"),
     ]),
     ("S8", "close", [("marker", None, "S8 closes on a blurred System — the blur is the render's")]),
     ("S9", "open", [("counter", None), ("marker", None, "the tab bar appears — chrome, placed by tokens")]),
@@ -506,12 +514,6 @@ def main(argv):
                     f'<defs><linearGradient id="boxfill-{uid}" x1="0" y1="0" x2="0" y2="1">'
                     f'<stop offset="0" stop-color="{box_deep}"/><stop offset="1" stop-color="{box}"/>'
                     f'</linearGradient>'
-                    # the same fill in the panel's own coordinates, so anything that must be the panel's
-                    # colour can take it verbatim instead of guessing a hex (D-203)
-                    f'<linearGradient id="boxcolor-{uid}" gradientUnits="userSpaceOnUse" '
-                    f'x1="0" y1="{top:g}" x2="0" y2="{top + form_h:g}">'
-                    f'<stop offset="0" stop-color="{box_deep}"/><stop offset="1" stop-color="{box}"/>'
-                    f'</linearGradient></defs>'
                 )
 
                 def text_at(top_y, text, size, colour, x, width, align):
@@ -578,9 +580,11 @@ def main(argv):
                             # so it lands on whatever the surface reads at that point (D-189, D-197,
                             # D-203). A flat hex could not, and the verifier samples it.
                             if i == 0:
+                                # the app's own pale blue, flat (D-210): on S5b the sheet turns red, so
+                                # a swatch painted "the surface's colour" would turn red with it
                                 body.append(
                                     f'<circle cx="{cx:g}" cy="{cy:g}" r="{sw / 2:g}" '
-                                    f'fill="url(#boxcolor-{uid})"/>'
+                                    f'fill="{sheet}"/>'
                                 )
                             else:
                                 colour = token(tokens, f"color.swatch.{i + 1}", "#5B8DEF")
@@ -623,25 +627,86 @@ def main(argv):
                 notes.append(f"{element} — the surface, its rim, and the form")
             elif kind == "arc":
                 # The arc is the two things it connects, in their own colours: `arc.sunShare` of it from
-                # the left end over the top in the sun's, the rest in the planet's (D-208). One path per
-                # colour, split where the share says — the left end is 180° and the sweep runs
-                # clockwise, so the split sits at 180 + 180 × share.
-                r = token(tokens, "arc.radius", 150)
-                width = token(tokens, "arc.segment.width", 22)
+                # the left end over the top in the sun's, the rest in the planet's (D-208).
+                # S7b draws the same span from `arc.radiusWide`, so the apex holds still and the ends
+                # rise to a sagitta of 40, and lights the red from **inside** the cup (D-209).
+                wide = item[1] == "wide"
+                uid_arc = "S7b" if wide else "S7"   # one id per panel (D-207)
+                span = token(tokens, "arc.radius", 150) * 2
+                radius = token(tokens, "arc.radiusWide", 300) if wide else token(tokens, "arc.radius", 150)
+                wide_width = token(tokens, "arc.segment.width", 22)
                 share = float(token(tokens, "arc.sunShare", 0.6))
-                cx, cy = canvas["width"] / 2, canvas["height"] * 0.62
-                split = 180 + 180 * share
-                px, py = cx + r * math.cos(math.radians(split)), cy + r * math.sin(math.radians(split))
+                half = math.asin(min(1, span / 2 / radius))
+                sagitta = radius - math.sqrt(max(0, radius * radius - (span / 2) ** 2))
+                # The arc's own frame is `span × 2 × arc.radius`, centred in a `arc.radius + 40` box that
+                # sits `canvas.height × 0.26 + 8` off the page's bottom (see `arcPicker`) — so the apex is
+                # the same on both beats, which is the whole point of holding it (D-209).
+                box_h = token(tokens, "arc.radius", 150) + 40
+                frame_h = 2 * token(tokens, "arc.radius", 150)
+                apex = canvas["height"] - canvas["height"] * 0.26 - 8 - box_h + (box_h - frame_h) / 2
+                mid_x = canvas["width"] / 2
+
+                def arc_path(from_t, to_t):
+                    pts = []
+                    for i in range(97):
+                        t = from_t + (to_t - from_t) * i / 96
+                        a = -math.pi / 2 - half + 2 * half * t
+                        pts.append((mid_x + radius * math.cos(a), apex + radius + radius * math.sin(a)))
+                    return "M " + " L ".join(f"{x:g} {y:g}" for x, y in pts)
+
+                red = token(tokens, "color.swatch.9", "#C06E62")
+                sun_colour = planet
+                if wide:
+                    # a quarter of the saturation out of the sun's half
+                    sat = float(token(tokens, "arc.sunSaturation", 0.75))
+                    h = sun_colour.lstrip("#")
+                    rr, gg, bb = (int(h[i:i+2], 16) / 255 for i in (0, 2, 4))
+                    hh, ll, ss = colorsys.rgb_to_hls(rr, gg, bb)
+                    rr, gg, bb = colorsys.hls_to_rgb(hh, ll, ss * sat)
+                    sun_colour = '#%02X%02X%02X' % tuple(round(c * 255) for c in (rr, gg, bb))
+                    # the interior of the cup, as a clip: below the arc, out to the frame's edges
+                    # the walls and floor run well past the panel: a mask that ends where the arc ends
+                    # puts a straight edge on the bloom (D-209)
+                    floor = apex + 6 * token(tokens, "arc.radius", 150)
+                    interior = (
+                        arc_path(0, 1) +
+                        f" L {mid_x + 6 * span:g} {apex + sagitta:g} L {mid_x + 6 * span:g} {floor:g}"
+                        f" L {mid_x - 6 * span:g} {floor:g} L {mid_x - 6 * span:g} {apex + sagitta:g} Z"
+                    )
+                    far = token(tokens, "arc.glow.far", 56)
+                    near = token(tokens, "arc.glow.near", 20)
+                    outer = token(tokens, "arc.glow.outer", 6)
+                    gop = float(token(tokens, "arc.glow.opacity", 0.85))
+                    body.append(
+                        f'<defs><clipPath id="cupinterior-{uid_arc}"><path d="{interior}"/></clipPath>'
+                        f'<filter id="glowfar-{uid_arc}" x="-40%" y="-900%" width="180%" height="1900%">'
+                        f'<feGaussianBlur stdDeviation="{far / 2:g}"/></filter>'
+                        f'<filter id="glownear-{uid_arc}" x="-30%" y="-400%" width="160%" height="900%">'
+                        f'<feGaussianBlur stdDeviation="{near / 2:g}"/></filter>'
+                        f'<filter id="glowouter-{uid_arc}" x="-20%" y="-200%" width="140%" height="500%">'
+                        f'<feGaussianBlur stdDeviation="{outer / 2:g}"/></filter></defs>'
+                    )
+                    # the glow **adds** light rather than painting over the dark: `mix-blend-mode:screen`
+                    # with a wider source stroke, and the far blur drawn twice so it accumulates (D-209)
+                    for ident, clip, layers in (("glowfar", True, 2), ("glownear", True, 1),
+                                                ("glowouter", False, 1)):
+                        for _ in range(layers):
+                            body.append(
+                                f'<path d="{arc_path(share, 1)}" fill="none" stroke="{red}" '
+                                f'stroke-width="{wide_width * 1.5:g}" opacity="{gop:g}" '
+                                f'filter="url(#{ident}-{uid_arc})" style="mix-blend-mode:screen"'
+                                + (f' clip-path="url(#cupinterior-{uid_arc})"' if clip else "")
+                                + "/>"
+                            )
                 body.append(
-                    f'<path d="M {cx - r:g} {cy:g} A {r:g} {r:g} 0 0 1 {px:g} {py:g}" '
-                    f'fill="none" stroke="{planet}" stroke-width="{width:g}"/>'
+                    f'<path d="{arc_path(0, share)}" fill="none" stroke="{sun_colour}" '
+                    f'stroke-width="{wide_width:g}"/>'
                 )
-                red = token(tokens, "color.swatch.9", "#C06E62")   # the planet's colour, named here too
                 body.append(
-                    f'<path d="M {px:g} {py:g} A {r:g} {r:g} 0 0 1 {cx + r:g} {cy:g}" '
-                    f'fill="none" stroke="{red}" stroke-width="{width:g}"/>'
+                    f'<path d="{arc_path(share, 1)}" fill="none" stroke="{red}" '
+                    f'stroke-width="{wide_width:g}"/>'
                 )
-                notes.append(f"the arc · three fifths of it in the sun's colour, the rest in the planet's (D-208)")
+                notes.append(item[2] or "the arc · derived, not placed")
             elif kind == "born":
                 # S6: the sun where it always is, and a planet orbiting it — near, never on top (D-169).
                 # S7 draws the same thing **lifted** by `chrome.systemLift`, the sun, oval and planet

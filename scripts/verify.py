@@ -237,18 +237,18 @@ def main(argv):
         check("bottom row y", bot_y, bottom[0][1])
     check("swatches found", 10, len(found))
 
-    # the first swatch is the **panel's** own colour, so it must match the surface beside it: the box's
-    # gradient drawn in the box's coordinates and clipped to the disc (D-197, D-203). A derivation that
-    # has drifted — `distanceFromBoxTop` is the one number here that is derived rather than stated —
-    # shows up as a step; nothing else in this file measures colour, and four renders of geometry could
-    # not see it. It is also what will catch the box's fill and the disc's paint parting company.
+    # the first swatch is the app's own pale blue, painted flat (D-210), so it must match
+    # `color.sheet` to the byte. Nothing else in this file measures colour, and four renders of geometry
+    # could not see a wrong paint — this is the one place it is checked.
     one_x = rail_l + label_w + gap + swatch / 2
-    disc, near = shot.rgb(one_x, top_y), shot.rgb(one_x + 26, top_y)
-    if disc and near:
-        step = max(abs(a - b) for a, b in zip(disc, near))
+    disc, _ = shot.rgb(one_x, top_y), shot.rgb(one_x + 26, top_y)
+    sheet_hex = token(tokens, "color.sheet", "#B6C8D8")
+    want = hex_rgb(sheet_hex)
+    if disc:
+        step = max(abs(a - b) for a, b in zip(disc, want))
         ok = step <= 3
         failures += 0 if ok else 1
-        rows.append(("swatch 1 is the surface (Δ/255)", "≤ 3", str(step),
+        rows.append(("swatch 1 is the pale blue (Δ/255)", "≤ 3", str(step),
                      "ok" if ok else "a step", ok))
     else:
         failures += 1

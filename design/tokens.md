@@ -106,10 +106,10 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `chrome.separator.width` | dimension | `0.5pt` | P | S1 | the hairline between form groups — a separator, not a rule |
 | `color.sheetBox` | color | `#C5D3E0` | P | S5 | the form's box, filled a touch lighter than the sheet it sits on, near end — the box is a panel of its own now, not an outline (D-203) |
 | `color.sheetBoxDeep` | color | `#BDCDDB` | P | S5 | the same box's far end, a hair darker, so the fill runs and the panel is smooth rather than flat (D-203) |
-| `color.sheetRed` | color | `#E7C8C3` | P | S5 | the plan sheet when a **red** plan is being made: the chosen swatch carried into the surface itself, near end — the sheet takes the plan's colour (D-205) |
-| `color.sheetRedDeep` | color | `#DCAFA9` | P | S5 | the same red sheet's far end, a shade deeper so the surface still reads as curving away |
-| `color.sheetBoxRed` | color | `#EFD9D6` | P | S5 | the form's box on that sheet — lighter than the red surface beneath it, as the box is lighter than the blue one, so the panel reads the same way in either colour |
-| `color.sheetBoxRedDeep` | color | `#ECD4D0` | P | S5 | the red box's far end |
+| `color.sheetRed` | color | `#D8A59E` | P | S5 | the plan sheet when a **red** plan is being made: the chosen swatch carried into the surface itself, near end — the sheet takes the plan's colour, and it is mixed close enough to the swatch that the two read as one colour rather than as a tint of it (D-205, D-210) |
+| `color.sheetRedDeep` | color | `#CB887E` | P | S5 | the same red sheet's far end, a shade deeper so the surface still reads as curving away |
+| `color.sheetBoxRed` | color | `#E3BEB8` | P | S5 | the form's box on that sheet — lighter than the red surface beneath it, as the box is lighter than the blue one, so the panel reads the same way in either colour |
+| `color.sheetBoxRedDeep` | color | `#E0B6B0` | P | S5 | the red box's far end |
 | `color.sheetTyped` | color | `#000000` | P | S5 | a value the user has typed into the sheet — the Title and Description as words rather than as prompts. Black, because a typed value is ink on paper and the sheet's own labels are grey (D-203) |
 | `color.swatch.1` | color | `#8FA5BA` | P | S1 | the colour picker's swatch 1 of eleven — muted a quarter, the surface's own colour, painted with the sheet's own gradient clipped to the disc rather than with this hex, since no one value of a gradient is exact on it (D-189, D-197) |
 | `color.swatch.2` | color | `#6196BD` | P | S1 | the colour picker's swatch 2 of eleven — muted **twice** — a quarter of the saturation twice over, the picker's top row, running cool from the page's blue (D-189) |
@@ -157,6 +157,13 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `planet.orbit.angle` | dimension | `35deg` | P | S1 | where on that orbit it sits: degrees above the horizontal, clockwise from +x |
 | `planet.diameter` | dimension | `64pt` | P | S1→S3 | the largest planet; smaller ones follow `orbit.scale` |
 | `arc.sunShare` | number | `0.6` | P | S5 | how much of the arc belongs to the sun: three fifths of it, measured from the left end over the top, in the sun's own colour — the rest is the planet's (D-208) |
+| `arc.radiusWide` | dimension | `300pt` | P | S5 | S7b's arc: twice the radius over the **same 300 pt span**, so the `apex` stays where S7's is and the ends rise to a sagitta of 40 (D-209) |
+| `arc.sunSaturation` | number | `0.75` | P | S5 | how much saturation S7b keeps in the sun's half of the arc — it loses a quarter there, so the red's glow is the loudest thing on the screen |
+| `arc.glow.far` | dimension | `72pt` | P | S5 | how far the red segment's inner bloom reaches into the hollow of S7b's cup |
+| `arc.glow.near` | dimension | `20pt` | P | S5 | the second, tighter bloom under it — two layers, because one blur alone reads as a wide ghost rather than as light |
+| `arc.glow.outer` | dimension | `6pt` | P | S5 | the outward leak: small on purpose, so the arc is lit from inside the cup and only faintly spills outside it |
+| `arc.glow.opacity` | number | `0.85` | P | S5 | the opacity of each glow layer |
+| `dub.tilt` | number | `20` | P | S5 | how far the dub turns on S7b — clockwise, so its long axis points up the arc to the middle-right (D-209) |
 | `arc.radius` | dimension | `150pt` | P | S1→S4 | provisional so the mid-flight screen can be rendered; S4 decides it |
 | `arc.sweep` | number | `180` | P | S1→S4 | degrees of the semicircle |
 | `arc.segment.width` | dimension | `22pt` | P | S1→S4 | the band the aiming arc is drawn in |

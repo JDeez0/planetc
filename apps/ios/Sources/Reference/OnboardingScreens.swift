@@ -22,6 +22,7 @@ enum OnboardingBeat: String, CaseIterable, Sendable {
     case sheetSkipped  // S5b — blurred, `skip em for now`
     case planetBorn    // S6 — the blue region becomes a planet
     case arc           // S7 — the `me` / `Test` arc under the hold, on the System
+    case arcWide       // S7b — the same arc from further away: a bigger radius, lit from inside
     case close         // S8 — `good luck.`
     case open          // S9 — the bar appears
 }
@@ -90,7 +91,7 @@ struct OnboardingScreen: View {
             // (founder, 6 Dec; D-201, D-204).
             ScoreCounter(canvasWidth: canvas.width)
 
-        case .arc:
+        case .arc, .arcWide:
             // S7 is **S6 with two things added** — the arc and the dub (founder, 6 Dec; D-205). The same
             // sky, the same sun with its face and its light, the same red planet on the same oval, the
             // same score. Nothing here is a second composition of the System: the screen continues the
@@ -179,7 +180,7 @@ struct OnboardingScreen: View {
     /// How far S7 lifts S6's whole system element — the sun, the oval and the planet **together**, so
     /// the arc and the dub have room beneath them and nothing about the pair's own composition changes
     /// (founder, 6 Dec; D-206). S6 has no lift: its planet is arriving, and the sky is otherwise empty.
-    private var systemLift: CGFloat { beat == .arc ? Tokens.Chrome.systemLift : 0 }
+    private var systemLift: CGFloat { beat == .arc || beat == .arcWide ? Tokens.Chrome.systemLift : 0 }
 
     /// The sun's centre — where every orbit in the System is centred, S6's included.
     private var bornOrbitCentre: CGPoint {
@@ -350,12 +351,15 @@ struct OnboardingScreen: View {
             .padding(.horizontal, Tokens.Chrome.gutter)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .trailing)
 
-        case .arc:
+        case .arc, .arcWide:
             // The dub sits on the bottom, **centred**, exactly where S3b leaves it — one rule for the
             // dub's place in the hand, whichever screen is showing it (founder, 6 Dec; D-202). C-017 is
             // the line above it, right-aligned, so the words point at the thing they are about.
+            // On S7b it also **turns**, so its long axis points up the arc toward the middle-right
+            // (founder, 6 Dec; D-209). Rotating the element turns the `W` with it.
             ZStack(alignment: .bottom) {
                 Diamond()
+                    .rotationEffect(.degrees(beat == .arcWide ? Tokens.Dub.tilt : 0))
                     .padding(.bottom, Tokens.Chrome.topAir)
                 Text(Copy.c017)
                     .typeStyle(Tokens.TypeScale.body, weight: Tokens.TypeScale.Weight.regular)
@@ -592,13 +596,12 @@ struct OnboardingScreen: View {
     private func swatch(index: Int, colour: Color, row: Int) -> some View {
         ZStack {
             if index == 0 {
-                Rectangle()
-                    .fill(boxFill)
-                    .frame(width: Tokens.Chrome.swatchSize, height: boxHeight)
-                    // the gradient's top edge sits `distanceFromBoxTop` above the disc's centre, so the
-                    // disc lands on exactly the part of the **box** it sits over — the picker is inside
-                    // the panel, so the page's colour at that place is the panel's, not the sheet's
-                    .offset(y: Tokens.Chrome.swatchSize / 2 - distanceFromBoxTop(row: row))
+                // The first swatch is the **app's own pale blue**, painted flat (founder, 6 Dec;
+                // D-210). It used to be the panel's gradient clipped to the disc, so that in blue it was
+                // literally the surface showing through — but on S5b, where the whole sheet turns red, a
+                // swatch painted "the surface's colour" turned red too, and the picker lost the one
+                // colourway that is always in it.
+                Circle().fill(Tokens.Palette.sheet)
             } else {
                 Circle().fill(colour)
             }
@@ -626,9 +629,6 @@ struct OnboardingScreen: View {
 
     /// The box's fill — a touch lighter than the sheet beneath it, from its far end to its near end, so
     /// the panel reads as something laid **on** the surface rather than as a line drawn on it (D-203).
-    /// The first swatch paints itself with this value, for the same reason it paints itself with
-    /// `sheetFill`: a disc filled with the page's colour is only that colour if it is filled with the
-    /// page's own gradient (D-197).
     private var boxFill: LinearGradient {
         LinearGradient(
             colors: planIsColoured
@@ -663,12 +663,6 @@ struct OnboardingScreen: View {
     /// standoff from the base, the five full sections under the picker, the picker's own section, the
     /// padding above its block of swatches, and half a swatch to the row's centre. Written as those
     /// terms rather than as 126, so moving the picker moves the first swatch's colour with it.
-    /// The same distance, measured from the panel's own top edge — the box is `boxHeight` tall and its
-    /// bottom shares the form's, so the two are one subtraction apart.
-    private func distanceFromBoxTop(row: Int) -> CGFloat {
-        distanceFromSheetTop(row: row) - (Tokens.Chrome.sheetHeight - Tokens.Chrome.sheetBlockBottom - boxHeight)
-    }
-
     private func distanceFromSheetTop(row: Int) -> CGFloat {
         let block = 2 * Tokens.Chrome.swatchSize + Tokens.Chrome.swatchRowGap
         let above = Tokens.Chrome.sheetHeight - Tokens.Chrome.sheetBlockBottom
@@ -736,51 +730,161 @@ struct OnboardingScreen: View {
     private var arcPicker: some View {
         VStack {
             Spacer(minLength: 0)
-            ZStack {
-                // The arc is **the two things it connects**, in their own colours: three fifths of it
-                // from the left end over the top in the sun's colour, the rest in the planet's
-                // (founder, 6 Dec; D-208). `arc.sunShare` is the split; the trim counts the whole
-                // circle, so the share of this half arc is half of it.
-                let share = 0.5 + 0.5 * Tokens.Arc.sunShare
-                Circle()
-                    .trim(from: 0.5, to: share)
-                    .stroke(
-                        chosen,
-                        style: StrokeStyle(lineWidth: Tokens.Arc.width, lineCap: .butt)
-                    )
-                    .frame(width: Tokens.Arc.radius * 2, height: Tokens.Arc.radius * 2)
-                Circle()
-                    .trim(from: share, to: 1.0)
-                    .stroke(
-                        chosenSwatchColour,
-                        style: StrokeStyle(lineWidth: Tokens.Arc.width, lineCap: .butt)
-                    )
-                    .frame(width: Tokens.Arc.radius * 2, height: Tokens.Arc.radius * 2)
-
-                Avatar(colour: chosen, diameter: 26)
-                    .offset(y: -Tokens.Arc.radius)
-                    .overlay {
-                        Text(Copy.c018)
-                            .typeStyle(Tokens.TypeScale.body, color: Tokens.Palette.textMuted)
-                            .offset(y: -Tokens.Arc.radius - 24)
-                    }
-
-                PlanetBody(radius: 13, colour: chosen, isSpent: false)
-                    .offset(x: Tokens.Arc.radius, y: 0)
-                    .overlay {
-                        Text(Copy.c019)
-                            .typeStyle(Tokens.TypeScale.body, color: Tokens.Palette.textMuted)
-                            .offset(x: Tokens.Arc.radius + 30)
-                    }
-            }
-            .frame(height: Tokens.Arc.radius + 40)
-            .padding(.bottom, 8)
+            arcCup
+                .frame(height: Tokens.Arc.radius + 40)
+                .padding(.bottom, 8)
         }
         .padding(.bottom, canvas.height * 0.26)
     }
+
+    /// The arc's radius: S7 draws it from `arc.radius`, S7b from twice that over the same span, so the
+    /// apex holds still and the ends rise (founder, 6 Dec; D-209).
+    private var arcRadius: CGFloat {
+        beat == .arcWide ? Tokens.Arc.radiusWide : Tokens.Arc.radius
+    }
+
+    /// The arc in question, its two ends and their labels.
+    ///
+    /// One shape serves both beats. With `radius` = half the span it is exactly the semicircle S7 has
+    /// drawn since the first pass; with a bigger radius the same span is a shallower curve. The frame is
+    /// the old circle's box either way — `span × 2 × arc.radius` — so the apex lands where it always did.
+    private var arcCup: some View {
+        let span = Tokens.Arc.radius * 2
+        let radius = arcRadius
+        let sagitta = CupArc.sagitta(radius: radius, span: span)
+        let stroke = StrokeStyle(lineWidth: Tokens.Arc.width, lineCap: .butt)
+        // the glow's source is wider than the arc itself: a thicker stroke is more light to spread
+        let glowStroke = StrokeStyle(lineWidth: Tokens.Arc.width * 1.5, lineCap: .butt)
+
+        return ZStack {
+            // S7b: the red segment lit **from inside the cup** — two blooms, both masked to the hollow,
+            // so the light reaches far inwards and barely leaks outside it (D-209).
+            if beat == .arcWide {
+                // Two inner blooms and an outer leak, all **added** to the dark rather than painted over
+                // it — light that is merely drawn on top of black never reads as light (D-209). The
+                // first copy twice at the far blur, so the falloff has something to accumulate.
+                ForEach(0..<2, id: \.self) { _ in
+                    CupArc(radius: radius, span: span, from: Tokens.Arc.sunShare, to: 1)
+                        .stroke(chosenSwatchColour, style: glowStroke)
+                        .blur(radius: Tokens.Arc.glowFar)
+                        .mask(CupInterior(radius: radius, span: span).fill(.white))
+                        .blendMode(.plusLighter)
+                }
+                CupArc(radius: radius, span: span, from: Tokens.Arc.sunShare, to: 1)
+                    .stroke(chosenSwatchColour, style: glowStroke)
+                    .blur(radius: Tokens.Arc.glowNear)
+                    .mask(CupInterior(radius: radius, span: span).fill(.white))
+                    .blendMode(.plusLighter)
+                // and the small outward leak, which no mask touches
+                CupArc(radius: radius, span: span, from: Tokens.Arc.sunShare, to: 1)
+                    .stroke(chosenSwatchColour, style: glowStroke)
+                    .blur(radius: Tokens.Arc.glowOuter)
+                    .opacity(Tokens.Arc.glowOpacity)
+            }
+
+            // The arc is **the two things it connects**, in their own colours: three fifths of it from
+            // the left end over the top in the sun's colour, the rest in the planet's (D-208).
+            // S7b takes a quarter of the sun's saturation away, so the red's glow is the loudest thing
+            // on that screen (D-209). `saturation` is a view modifier here — it scales the stroke itself.
+            CupArc(radius: radius, span: span, from: 0, to: Tokens.Arc.sunShare)
+                .stroke(chosen, style: stroke)
+                .saturation(beat == .arcWide ? Tokens.Arc.sunSaturation : 1)
+            CupArc(radius: radius, span: span, from: Tokens.Arc.sunShare, to: 1)
+                .stroke(chosenSwatchColour, style: stroke)
+
+            // The two ends it joins: the user's icon at the apex, the planet at the right end.
+            Avatar(colour: chosen, diameter: 26)
+                .overlay(alignment: .top) {
+                    Text(Copy.c018)
+                        .typeStyle(Tokens.TypeScale.body, color: Tokens.Palette.textMuted)
+                        .offset(y: -24)
+                }
+                .position(x: span / 2, y: 0)
+
+            PlanetBody(radius: 13, colour: chosen, isSpent: false)
+                .overlay(alignment: .trailing) {
+                    Text(Copy.c019)
+                        .typeStyle(Tokens.TypeScale.body, color: Tokens.Palette.textMuted)
+                        .offset(x: 30)
+                }
+                .position(x: span, y: sagitta)
+        }
+        .frame(width: span, height: 2 * Tokens.Arc.radius)
+    }
+
 }
 
 // MARK: - parts the description invents
+
+/// The arc as a **cup**: a circular arc of `radius` whose apex sits at the frame's top centre and whose
+/// two ends are `span` apart. `from`/`to` are fractions of its sweep, so half of the arc is one shape.
+///
+/// One shape for both beats (D-209): with `radius` = half the span it is exactly the semicircle S7 has
+/// drawn since D-208, and with a bigger radius the same span is a shallower curve whose ends rise toward
+/// the apex. Built from points rather than `addArc`, because the direction flag's sense is easy to get
+/// backwards and this way the curve cannot come out mirrored on a machine I cannot compile on.
+struct CupArc: Shape {
+    var radius: CGFloat
+    var span: CGFloat
+    var from: CGFloat = 0
+    var to: CGFloat = 1
+
+    func path(in rect: CGRect) -> Path {
+        CupArc.arc(radius: radius, span: span, from: from, to: to, in: rect)
+    }
+
+    static func arc(
+        radius: CGFloat,
+        span: CGFloat,
+        from: CGFloat,
+        to: CGFloat,
+        in rect: CGRect
+    ) -> Path {
+        let half = asin(min(1, (span / 2) / radius))     // half the arc's own sweep
+        let start = -CGFloat.pi / 2 - half               // the left end, going clockwise over the top
+        let sweep = 2 * half
+        let centre = CGPoint(x: rect.midX, y: rect.minY + radius)
+        var path = Path()
+        let steps = 96
+        for step in 0...steps {
+            let t = from + (to - from) * CGFloat(step) / CGFloat(steps)
+            let angle = start + sweep * t
+            let point = CGPoint(
+                x: centre.x + radius * cos(angle),
+                y: centre.y + radius * sin(angle)
+            )
+            if step == 0 { path.move(to: point) } else { path.addLine(to: point) }
+        }
+        return path
+    }
+
+    /// How far the ends sit below the apex — 150 for the semicircle, 40 for S7b's wider one.
+    static func sagitta(radius: CGFloat, span: CGFloat) -> CGFloat {
+        let halfSpan = span / 2
+        let squared = radius * radius - halfSpan * halfSpan
+        return radius - max(0, squared).squareRoot()
+    }
+}
+
+/// The region **inside** the cup: below the arc, out to the frame's edges. A glow masked with this can
+/// reach as far as it likes into the hollow and not a point above the arc (D-209).
+struct CupInterior: Shape {
+    var radius: CGFloat
+    var span: CGFloat
+
+    func path(in rect: CGRect) -> Path {
+        var path = CupArc.arc(radius: radius, span: span, from: 0, to: 1, in: rect)
+        // The walls and the floor run **well past the frame**: a mask that ended where the arc ends
+        // would put a straight edge on the bloom, which is what a hard edge on light looks like.
+        let sagitta = CupArc.sagitta(radius: radius, span: span)
+        path.addLine(to: CGPoint(x: rect.maxX * 6, y: rect.minY + sagitta))
+        path.addLine(to: CGPoint(x: rect.maxX * 6, y: rect.maxY * 6))
+        path.addLine(to: CGPoint(x: rect.minX - rect.maxX * 5, y: rect.maxY * 6))
+        path.addLine(to: CGPoint(x: rect.minX - rect.maxX * 5, y: rect.minY + sagitta))
+        path.closeSubpath()
+        return path
+    }
+}
 
 /// A "very light / baby blue" region whose top edge is "a very minimal angled arc — like a
 /// horizon line" (DESCRIPTION Part 1, S5).
