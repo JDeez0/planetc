@@ -14,11 +14,11 @@ Verbatim. Flags are the founder's own text, not errors to fix.
 |---|---|---|---|
 | C-001 | `planetc.` | S0 launch | The wordmark, light grey, header weight, **centred** on the screen's middle (founder, 6 Dec) with its baseline 400 pt down. Same typeface as everything (D-37); the period is the founder's (28 Nov) |
 | C-002 | `Once upon a timeline...` | S1 premise | Fades in |
-| C-003 | `We all spend 30 years of our lives looking at our phones` | S1 premise | Fades in. Capitalised, `spend` not `spent` — the founder's wording (28 Nov) |
+| C-003 | `We all spent 30 years of our lives looking at our phones` | S1 premise | Fades in. Founder, 6 Dec: `spend` → `spent`, so the register's earlier correction is itself corrected |
 | C-004 | `Let's use that time to take dubs` | S1 premise | Rewritten by the founder (28 Nov) — the apostrophe is now intended. Baseline 520 pt down |
 | C-005 | `continue` | S1 premise | Button, mid-bottom right. Lowercase |
 | C-006 | `Here at planetc, we have a system.` | S2 star | Left-justified at the gutter (D-121), with C-007 and C-008 |
-| C-007 | `And you're the star.` | S2 star | Left-justified at the gutter (D-121) |
+| C-007 | `You're the star.` | S2 star | Founder, 6 Dec: drops the opening `And`. Left-justified at the gutter (D-121) |
 | C-008 | `What's your color?` | S2 star | American spelling. Baseline 520 pt down, swatches below it at 560 pt down (S1 and S2 dropped a unit on 6 Dec, D-130) |
 | C-009 | `Take a dub. Swipe up twice.` | S3 taking a dub | Founder, 6 Dec, fourth wording: two sentences, no `To`, capital `T`, and a full stop at the end |
 | C-010 | `You deserve it. j using this app counts` | — | **Stray `j`** — verbatim, uncorrected. **No longer placed:** the founder removed it from S3b on 6 Dec (D-138), so no screen shows it. Kept in the register rather than deleted, because the wording is theirs |
@@ -39,10 +39,10 @@ From the S5 demonstration table. These are the only field labels that exist.
 
 | ID | String | Notes |
 |---|---|---|
-| C-021 | `Title` | **No longer placed:** the founder removed the plan sheet's field labels on 6 Dec (D-152). |
-| C-022 | `Description` | **No longer placed:** the founder removed the plan sheet's field labels on 6 Dec (D-152). |
-| C-023 | `Day and time` | **No longer placed:** the founder removed the plan sheet's field labels on 6 Dec (D-152). |
-| C-024 | `repeat` | **No longer placed:** the founder removed the plan sheet's field labels on 6 Dec (D-152). |
+| C-021 | `Title` | S5 plan sheet | The Title input's placeholder, in the wordmark size (founder, 6 Dec) |
+| C-022 | `Description` | S5 plan sheet | The Description field's placeholder, body size |
+| C-023 | **No longer placed:** split into `Day` and `time` columns on 6 Dec (D-156). |
+| C-024 | `repeat` | S5 plan sheet | An option chip, beside `gate` |
 | C-025 | `streak?` | **No longer placed:** the founder removed the plan sheet's field labels on 6 Dec (D-152). |
 | C-026 | `1.5x points` | **No longer placed:** the founder removed the plan sheet's field labels on 6 Dec (D-152). |
 | C-027 | `photo` | **No longer placed:** the founder removed the plan sheet's field labels on 6 Dec (D-152). |
@@ -121,6 +121,9 @@ finished slot. S15 is therefore a gap-check, not the first writing (D-110).
 | C-055 | Camera permission denied | Gate | none |
 | C-056 | No iCloud account — device-only data | Shop, log empty state (D-10, D-94) | none |
 | C-065 | Sync did not resolve — the app opened on this phone's data | Launch (D-94, Q-21) | none |
+| C-066 | `gate` | S5 plan sheet | An option beside `repeat` (founder, 6 Dec) |
+| C-067 | `Day` | S5 plan sheet | The left column of the date row (founder, 6 Dec) |
+| C-068 | `time` | S5 plan sheet | The right column of the date row (founder, 6 Dec) |
 | C-057 | A broken streak, if it is said at all (D-51) | Planet card | none |
 | C-058 | At the cap, in the form rather than before it | Create-plan form | none |
 

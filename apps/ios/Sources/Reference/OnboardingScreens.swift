@@ -359,28 +359,16 @@ struct OnboardingScreen: View {
                     )
                 )
                 .frame(height: Tokens.Chrome.sheetHeight)
-                .overlay(alignment: .top) {
-                    // The founder removed the sheet's field labels on 6 Dec (D-152): the fields
-                    // are rules and toggles with no words. Their register rows (C-021…C-028) stay,
-                    // marked no longer placed, so the words are recoverable when S5 is designed.
-                    VStack(spacing: 0) {
-                        placeholderField("")
-                        placeholderField("")
-                        placeholderField("")
-                        toggleField("")
-                        toggleField("")
-                        toggleField("")
-                        toggleField("")
-                        Spacer(minLength: 0)
-                    }
-                    .padding(.horizontal, Tokens.Chrome.gutter)
-                    .padding(.top, canvas.height * 0.075)
-                    .blur(radius: beat == .sheetSkipped ? 7 : 0)
-                    .overlay {
-                        if beat == .sheetSkipped {
-                            Tokens.Palette.sheet.opacity(0.35)
+                .overlay(alignment: .bottom) {
+                    sheetForm
+                        .padding(.horizontal, Tokens.Chrome.gutter)
+                        .padding(.bottom, Tokens.Chrome.sheetBlockBottom)
+                        .blur(radius: beat == .sheetSkipped ? 7 : 0)
+                        .overlay {
+                            if beat == .sheetSkipped {
+                                Tokens.Palette.sheet.opacity(0.35)
+                            }
                         }
-                    }
                 }
                 .overlay(alignment: .top) {
                     if beat == .sheetSkipped {
@@ -398,30 +386,77 @@ struct OnboardingScreen: View {
         .ignoresSafeArea()
     }
 
-    private func placeholderField(_ label: String) -> some View {
-        HStack {
-            Text(label)
-                .typeStyle(Tokens.TypeScale.body, color: Tokens.Palette.base.opacity(0.75))
-            Spacer(minLength: 0)
+    /// The sheet's form, bottom up: the Title input in large type, a Description above it, the date
+    /// row (Day beside time), then the two options (repeat beside gate) — hairline-separated, centred
+    /// on the screen's middle, standing off the sheet's curve. Rows are `chrome.field.height`, which
+    /// is the minimum touch target, and the gaps are `chrome.field.gap` on an 8 pt grid (D-156).
+    private var sheetForm: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: Tokens.Chrome.fieldGap) {
+                chip(Copy.c024)
+                chip(Copy.c066)
+            }
+            .frame(height: Tokens.Chrome.fieldChipHeight)
+            .padding(.bottom, Tokens.Chrome.fieldGap)
+
+            separator
+
+            HStack(spacing: Tokens.Chrome.fieldGap) {
+                column(Copy.c067)
+                column(Copy.c068)
+            }
+            .frame(height: Tokens.Chrome.fieldHeight)
+
+            separator
+
+            row(Copy.c022)
+                .frame(height: Tokens.Chrome.fieldHeight)
+
+            separator
+
+            row(Copy.c021, large: true)
+                .frame(height: Tokens.Chrome.fieldTitleHeight)
         }
-        .padding(.vertical, 13)
-        .overlay(alignment: .bottom) {
-            Rectangle()
-                .fill(Tokens.Palette.base.opacity(0.22))
-                .frame(height: 1)
+        .frame(maxWidth: .infinity)
+    }
+
+    private var separator: some View {
+        Rectangle()
+            .fill(Tokens.Palette.separator)
+            .frame(height: Tokens.Chrome.separatorWidth)
+    }
+
+    /// A plain field: the placeholder, left-aligned in the row.
+    private func row(_ label: String, large: Bool = false) -> some View {
+        HStack(spacing: 0) {
+            Text(label)
+                .typeStyle(
+                    large ? Tokens.TypeScale.wordmark : Tokens.TypeScale.body,
+                    color: Tokens.Palette.base.opacity(large ? 0.55 : 0.75)
+                )
+            Spacer(minLength: 0)
         }
     }
 
-    private func toggleField(_ label: String) -> some View {
-        HStack {
+    /// Two fields side by side — `Day` and `time` — each taking half the row.
+    private func column(_ label: String) -> some View {
+        HStack(spacing: 0) {
             Text(label)
                 .typeStyle(Tokens.TypeScale.body, color: Tokens.Palette.base.opacity(0.75))
             Spacer(minLength: 0)
-            Capsule()
-                .fill(Tokens.Palette.base.opacity(0.25))
-                .frame(width: 34, height: 20)
         }
-        .padding(.vertical, 11)
+        .frame(maxWidth: .infinity)
+    }
+
+    /// An option: a capsule, unselected, in the sheet's own ink.
+    private func chip(_ label: String) -> some View {
+        Text(label)
+            .typeStyle(Tokens.TypeScale.body, color: Tokens.Palette.base.opacity(0.75))
+            .padding(.horizontal, Tokens.Chrome.fieldGap + 4)
+            .frame(height: Tokens.Chrome.fieldChipHeight)
+            .background(
+                Capsule().strokeBorder(Tokens.Palette.base.opacity(0.25), lineWidth: 1)
+            )
     }
 
     /// S6b: the semicircular arc, split into `me` and `Test`, above the held diamond.

@@ -24,6 +24,7 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `color.point` | `#E9CD8F` | P | S1 |
 | `color.sheet` | `#B6C8D8` | P | S1 |
 | `color.sheetDeep` | `#8FA5BA` | P | S1 |
+| `color.separator` | `#D6DEE5` | P | S1 |
 | `type.family` | `SF Pro` | P | S1 |
 | `type.weight.regular` | `400` | P | S1 |
 | `type.weight.medium` | `500` | P | S1 |
@@ -69,6 +70,12 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `chrome.badge.radius` | `4 pt` | P | S1 |
 | `chrome.sheet.height` | `654 pt` | P | S1 |
 | `chrome.sheet.glow` | `18 pt` | P | S1 |
+| `chrome.field.height` | `44 pt` | P | S1 |
+| `chrome.field.titleHeight` | `56 pt` | P | S1 |
+| `chrome.field.chipHeight` | `32 pt` | P | S1 |
+| `chrome.field.gap` | `12 pt` | P | S1 |
+| `chrome.sheet.blockBottom` | `72 pt` | P | S1 |
+| `chrome.separator.width` | `0.5 pt` | P | S1 |
 | `avatar.diameter` | `56 pt` | P | S1→S12 |
 | `grid.cell` | `40 pt` | P | S1 |
 | `dub.width` | `200 pt` | P | S1 |

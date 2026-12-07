@@ -13,6 +13,7 @@ enum Tokens {
         static let planet4 = SwiftUI.Color(hex: 0xF0B44C)
         static let planet5 = SwiftUI.Color(hex: 0xE5739B)
         static let point = SwiftUI.Color(hex: 0xE9CD8F)
+        static let separator = SwiftUI.Color(hex: 0xD6DEE5)
         static let sheet = SwiftUI.Color(hex: 0xB6C8D8)
         static let sheetDeep = SwiftUI.Color(hex: 0x8FA5BA)
         static let text = SwiftUI.Color(hex: 0xF2F2F5)
@@ -91,10 +92,16 @@ enum Tokens {
         static let buttonHeight: CGFloat = 44
         static let buttonPadX: CGFloat = 14
         static let buttonStroke: CGFloat = 1
+        static let fieldChipHeight: CGFloat = 32
+        static let fieldGap: CGFloat = 12
+        static let fieldHeight: CGFloat = 44
+        static let fieldTitleHeight: CGFloat = 56
         static let gutter: CGFloat = 24
         static let pillPadX: CGFloat = 26
         static let pillPadY: CGFloat = 14
         static let pillRadius: CGFloat = 14
+        static let separatorWidth: CGFloat = 0.5
+        static let sheetBlockBottom: CGFloat = 72
         static let sheetGlow: CGFloat = 18
         static let sheetHeight: CGFloat = 654
         static let tabBarHeight: CGFloat = 84

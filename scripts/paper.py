@@ -429,7 +429,7 @@ def main(argv):
                 body.append(svg_text("1", num_x, baseline, size, 400, gold, "end"))
                 notes.append("the count · a W badge centred on the digit, in the point gold")
             elif kind == "sheet":
-                # the blue surface, top edge at the screen's top, its base the curved edge (D-151)
+                # the surface (a blurred rim and a shaded fill) then the form inside it (D-155/156)
                 _, element, copy_id = item
                 row = layout["elements"][element]
                 (xa, xv), = [(k, v) for k, v in row["x"].items()]
@@ -440,7 +440,6 @@ def main(argv):
                     f'M 0 0 L {canvas["width"]} 0 L {canvas["width"]} {base - rise:g} '
                     f'Q {canvas["width"] / 2:g} {base + rise * 0.15:g} 0 {base:g} Z'
                 )
-                # the same two things the view draws: a blurred rim behind, and a shaded surface
                 body.append(
                     f'<defs><filter id="sheetglow" x="-10%" y="-10%" width="120%" height="120%">'
                     f'<feGaussianBlur stdDeviation="{glow / 3:g}"/></filter>'
@@ -450,7 +449,60 @@ def main(argv):
                     f'<path d="{path}" fill="{sheet}" opacity="0.45" filter="url(#sheetglow)"/>'
                     f'<path d="{path}" fill="url(#sheetfill)"/>'
                 )
-                notes.append(f"{element} — the surface and its base, no words")
+                # the block: bottom up — title, description, date pair, option chips
+                bx = gutter
+                bw = canvas["width"] - 2 * gutter
+                body_size = token(tokens, "type.size.body.size", 17)
+                title_size = token(tokens, "type.size.wordmark.size", 28)
+                row_h = token(tokens, "chrome.field.height", 44)
+                title_h = token(tokens, "chrome.field.titleHeight", 56)
+                chip_h = token(tokens, "chrome.field.chipHeight", 32)
+                gap = token(tokens, "chrome.field.gap", 12)
+                sep_w = token(tokens, "chrome.separator.width", 0.5)
+                sep_colour = token(tokens, "color.separator", "#D6DEE5")
+
+                def line(y, colour="#0B0B10cc", size=body_size, text=""):
+                    texts.append(
+                        f'<div class="copy" style="top:{y + (row_h - size * 1.41) / 2:g}px; left:{bx:g}px;'
+                        f' width:{bw:g}px; font-size:{size:g}px; line-height:{size * 1.41:g}px;'
+                        f' font-weight:400; color:{colour}; text-align:left">{html.escape(text)}</div>'
+                    )
+
+                y = base - 72
+                y -= title_h
+                texts.append(
+                    f'<div class="copy" style="top:{y + (title_h - title_size * 1.41) / 2:g}px; left:{bx:g}px;'
+                    f' width:{bw:g}px; font-size:{title_size:g}px; line-height:{title_size * 1.41:g}px;'
+                    f' font-weight:400; color:#0B0B108c; text-align:left">Title</div>'
+                )
+                for label, width_share in (("Description", 1.0),):
+                    body.append(f'<rect x="{bx:g}" y="{y:g}" width="{bw:g}" height="{sep_w:g}" fill="{sep_colour}"/>')
+                    y -= row_h
+                    line(y, text=label)
+                body.append(f'<rect x="{bx:g}" y="{y:g}" width="{bw:g}" height="{sep_w:g}" fill="{sep_colour}"/>')
+                y -= row_h
+                line(y, text="Day")
+                texts.append(
+                    f'<div class="copy" style="top:{y + (row_h - body_size * 1.41) / 2:g}px;'
+                    f' left:{bx + bw / 2:g}px; width:{bw / 2:g}px; font-size:{body_size:g}px;'
+                    f' line-height:{body_size * 1.41:g}px; font-weight:400; color:#0B0B10cc;'
+                    f' text-align:left">time</div>'
+                )
+                body.append(f'<rect x="{bx:g}" y="{y:g}" width="{bw:g}" height="{sep_w:g}" fill="{sep_colour}"/>')
+                y -= gap + chip_h
+                chip_y = y
+                for label, cx in (("repeat", bx + 34), ("gate", bx + 34 + 92)):
+                    body.append(
+                        f'<rect x="{cx - 34:g}" y="{chip_y:g}" width="68" height="{chip_h:g}" rx="{chip_h / 2:g}" '
+                        f'fill="none" stroke="#0B0B1040" stroke-width="1"/>'
+                    )
+                    texts.append(
+                        f'<div class="copy" style="top:{chip_y + (chip_h - body_size * 1.41) / 2:g}px;'
+                        f' left:{cx - 34:g}px; width:68px; font-size:{body_size:g}px;'
+                        f' line-height:{body_size * 1.41:g}px; font-weight:400; color:#0B0B10cc;'
+                        f' text-align:center">{label}</div>'
+                    )
+                notes.append(f"{element} — the surface, its rim, and the form")
             elif kind == "arc":
                 r = token(tokens, "arc.radius", 150)
                 cx, cy = canvas["width"] / 2, canvas["height"] * 0.62

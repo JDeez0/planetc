@@ -13,7 +13,7 @@ enum Copy {
     static let c002 = "Once upon a timeline..."
 
     /// C-003 · S1 premise
-    static let c003 = "We all spend 30 years of our lives looking at our phones"
+    static let c003 = "We all spent 30 years of our lives looking at our phones"
 
     /// C-004 · S1 premise
     static let c004 = "Let's use that time to take dubs"
@@ -25,7 +25,7 @@ enum Copy {
     static let c006 = "Here at planetc, we have a system."
 
     /// C-007 · S2 star
-    static let c007 = "And you're the star."
+    static let c007 = "You're the star."
 
     /// C-008 · S2 star
     static let c008 = "What's your color?"
@@ -66,16 +66,13 @@ enum Copy {
     /// C-020 · S7 close
     static let c020 = "good luck."
 
-    /// C-021 · **No longer placed:** the founder removed the plan sheet's field labels on 6 Dec (D-152).
+    /// C-021 · S5 plan sheet
     static let c021 = "Title"
 
-    /// C-022 · **No longer placed:** the founder removed the plan sheet's field labels on 6 Dec (D-152).
+    /// C-022 · S5 plan sheet
     static let c022 = "Description"
 
-    /// C-023 · **No longer placed:** the founder removed the plan sheet's field labels on 6 Dec (D-152).
-    static let c023 = "Day and time"
-
-    /// C-024 · **No longer placed:** the founder removed the plan sheet's field labels on 6 Dec (D-152).
+    /// C-024 · S5 plan sheet
     static let c024 = "repeat"
 
     /// C-025 · **No longer placed:** the founder removed the plan sheet's field labels on 6 Dec (D-152).
@@ -104,5 +101,14 @@ enum Copy {
 
     /// C-033 · Tab 5. Deferred (D-89)
     static let c033 = "Profile"
+
+    /// C-066 · S5 plan sheet
+    static let c066 = "gate"
+
+    /// C-067 · S5 plan sheet
+    static let c067 = "Day"
+
+    /// C-068 · S5 plan sheet
+    static let c068 = "time"
 
 }

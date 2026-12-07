@@ -175,6 +175,9 @@ may be built on them.
 153. 2026-12-06 — S3 reads `Take a dub. Swipe up twice`
 154. 2026-12-06 — S3's full stop, and the sheet gets a colour of its own
 155. 2026-12-06 — The sheet is shaded, less saturated, and rimmed with light
+156. 2026-12-06 — The sheet's form: four groups, bottom up
+157. 2026-12-06 — S2 reads `You're the star.`
+158. 2026-12-06 — S1 says `spent`
 
 ## Current truth (read first)
 
@@ -3862,3 +3865,82 @@ one in Core Animation.
 
 **Status:** decided by founder (6 Dec); assistant chose the two ends, the direction of the gradient
 and the radius.
+
+## 2026-12-06 — The sheet's form: four groups, bottom up
+
+**Decision.** The plan sheet's form stands in its **lower portion, centred on the screen's middle**,
+built bottom up: **Title** in the wordmark size (56 pt row), a hairline, **Description** (44 pt row), a
+hairline, the **date row** — `Day` and `time` side by side, each half the width (44 pt) — a hairline,
+and the two **options**, `repeat` beside `gate`, as outlined capsules (32 pt), above all of it. The
+block stands `chrome.sheet.blockBottom` (72 pt) off the sheet's curved base.
+
+**Why.** The founder, 6 Dec: *"in the x-center of s5 on the lower portion of the sheet, add a input
+placeholde for Title in large text, then above that description textholder, then day and time above
+that next to eachother, then the options to 'repeat' or 'gate' next to each other above that. separated
+by super light and thin grey lines. with industry-standard december 2026 principles for spacing and
+usability."*
+
+**What "industry standard" was taken to mean.** A **44 pt row** is the minimum touch target, so a row is
+both a row and the thing you hit; an **8 pt grid** for every gap (the token set is already built on
+4 pt and 8 pt); a **0.5 pt hairline** at `color.separator` — lighter than the sheet, so it reads as a
+seam rather than a rule; **one type change** in the block (the Title's 28 pt against everything else's
+17 pt), because a form with three sizes has no hierarchy; and the labels in `base` at 75%, which is
+quiet enough to read as placeholders rather than as values.
+
+**Alternatives.** Place every field as its own manifest row (rejected: the founder has directed a
+*composition* — four groups in an order, centred, bottom-anchored — and a stack expresses that order
+exactly; seven rows would encode the same thing as data nobody asked to move one at a time). Keep
+`streak?`, `photo` and `score` (rejected: the founder named the options, and they are `repeat` and
+`gate`). A `Day and time` menu as before (rejected for the same reason: the founder asked for `day and
+time` next to each other, which is two columns).
+
+**Consequences.** Three new copy rows — `gate` (C-066), `Day` (C-067), `time` (C-068) — and `C-023`
+(`Day and time`) marked no longer placed, since those two columns replace it. `C-021`, `C-022` and
+`C-024` are placed again after D-152 and are no longer marked otherwise; `C-025…C-028` stay unplaced. Six
+tokens carry the spacing (`field.height`, `field.titleHeight`, `field.chipHeight`, `field.gap`,
+`sheet.blockBottom`, `separator.width`) plus `color.separator`. `paper.py` draws the whole block from
+the same tokens, so the board and the app agree about the order and the gaps, though not about the
+font. **Unrendered**: the glow, the gradient and this form have never been on glass, and the glow is a
+blur inside a Tier A test.
+
+**Status:** decided by founder (6 Dec); assistant chose the type steps, the ink levels and the chip
+style.
+
+---
+
+## 2026-12-06 — S2 reads `You're the star.`
+
+**Decision.** S2's second line drops the opening `And`: **`You're the star.`** (C-007).
+
+**Why.** The founder, 6 Dec: *"on S2 'You're the star.' instead of 'and youre'"*. Two sentences
+starting with conjunctions sat oddly next to each other; with the `And` gone the three lines read as
+statements rather than as a continuation.
+
+**Alternatives.** None taken; the instruction names the line in full.
+
+**Consequences.** S2's three lines are now `Here at planetc, we have a system.` / `You're the star.` /
+`What's your color?` — a statement, an identification and a question, which is a better shape than what
+it replaced. Nothing moves; the line is shorter, so it is still one line at 354 pt.
+
+**Status:** decided by founder (6 Dec).
+
+---
+
+## 2026-12-06 — S1 says `spent`
+
+**Decision.** S1's second line reads **`We all spent 30 years of our lives looking at our phones`** —
+`spent`, not `spend` (C-003).
+
+**Why.** The founder, 6 Dec: *"'spent' rather than 'spend' on s1"*. The register had been corrected to
+`spend` on 28 Nov, and the render of 6 Dec carried `spend` because of it; the founder now wants the
+past tense after all, which is also the tense the phrase means — thirty years already gone.
+
+**Alternatives.** None taken; the instruction names the word.
+
+**Consequences.** The register's earlier correction is itself corrected, in place and with a note, so
+the history is visible rather than overwritten. Nothing moves; the line is one character longer than
+`spend` and still wraps at the same word. This is the second time in two days that a word changed by one
+letter in this line — worth noting only because the copy rule (D-128) made both edits a one-word change
+in one file.
+
+**Status:** decided by founder (6 Dec).
