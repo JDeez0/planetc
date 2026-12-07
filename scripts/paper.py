@@ -146,18 +146,17 @@ PAGE = """<!doctype html>
      A row never wraps (D-232): a variant is always to the right of its parent and never below, so the
      page scrolls sideways instead of re-flowing — the arrangement is the meaning, and a wrapped row would
      silently state something else about the order. */
-  .wrap {{ display:flex; flex-direction:column; gap:30px; align-items:flex-start; overflow-x:auto;
+  .wrap {{ display:flex; flex-direction:column; gap:66px; align-items:flex-start; overflow-x:auto;
           max-width:100% }}
-  .row {{ display:flex; flex-wrap:nowrap; gap:30px; align-items:flex-start }}
-  .row figure {{ flex:0 0 auto }}
-  /* the row's own label, at its top left: the screen, how many variants it has, and what it is for */
-  /* sticky, so a row's label stays readable while its variants are scrolled into view */
-  .rowhead {{ flex:0 0 150px; padding:20px 14px 0 0; position:sticky; left:0; z-index:3;
-             background:#0B0B10 }}
-  .rowhead b {{ display:block; font-size:30px; font-weight:600; letter-spacing:-.5px; color:#F2F2F5 }}
-  .rowhead .n {{ display:block; font-size:11px; letter-spacing:.06em; text-transform:uppercase;
-                color:#7C8AA0; margin:3px 0 6px }}
-  .rowhead .d {{ display:block; font-size:12px; line-height:1.45; color:#9C9CA8 }}
+  /* a row is its **label above its screens**, and the screens run rightwards from there (D-236). The
+     label is one line: the screen, how many variants it has, and what it is for. */
+  .row {{ display:flex; flex-direction:column; gap:14px; align-items:flex-start }}
+  .rowpanels {{ display:flex; flex-wrap:nowrap; gap:30px; align-items:flex-start }}
+  .rowpanels figure {{ flex:0 0 auto }}
+  .rowhead {{ display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; max-width:820px }}
+  .rowhead b {{ font-size:30px; font-weight:600; letter-spacing:-.5px; color:#F2F2F5 }}
+  .rowhead .n {{ font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:#7C8AA0 }}
+  .rowhead .d {{ font-size:12.5px; line-height:1.45; color:#9C9CA8 }}
 
   /* one screen = a 22 pt lead of numbers, a 16 pt head of numbers, then the 402 × 874 screen.
      The rulers sit *outside* the screen so no label ever covers the picture (D-43). */
@@ -376,7 +375,8 @@ def _row_html(row):
         f'<span class="n">{count}</span>'
         f'<span class="d">{html.escape(ROLES.get(row["id"], ""))}</span></div>'
     )
-    return '<div class="row">' + head + "".join(row["panels"]) + "</div>"
+    return ('<div class="row">' + head
+            + '<div class="rowpanels">' + "".join(row["panels"]) + "</div></div>")
 
 
 def main(argv):

@@ -278,6 +278,7 @@ may be built on them.
 233. 2026-12-07 — The rays shorten from the inside, so their tips stay put
 234. 2026-12-07 — Every row says what it is: screen, variant count, and role
 235. 2026-12-07 — The score gets the vanish's language, quietly
+236. 2026-12-07 — The row's label goes above its screens, on one line
 
 ## Current truth (read first)
 
@@ -6139,3 +6140,24 @@ so the ray must not exceed 12 — hence 8 + 4 exactly, which is the largest burs
 of its own light, which is the same ordering D-216 settled for the arc's seam and its wash.
 
 **Status:** decided by the founder, implemented by assistant. Verified on the served sheet. Unrendered.
+
+## 2026-12-07 — The row's label goes above its screens, on one line
+
+**Decision.** A row's label moves from the left of its screens to **above** them, and reads **horizontally**:
+`S3` at 30 pt, then `2 VARIANTS` in small caps, then the role sentence — one line, wrapped only if the window
+forces it. Rows gain vertical distance (`gap` 30 → 66 pt) and their screens sit in a `rowpanels` flex row that
+still never wraps.
+
+**Why above rather than beside.** Beside the screens, the label cost 150 pt of width on every row and made the
+first panel start at a different x on rows of different heights — the column of screens was never actually a
+column. Above, every screen starts on the same left edge, so the vertical run of primaries is a straight line
+again and the label introduces the row the way a heading introduces a section.
+
+**Why horizontal.** Three short facts stacked read as a block of prose in the margin; on one line they read as a
+title and its subtitle, which is what they are. It also keeps the label's height to a single line, so the extra
+vertical distance between rows is doing the work of separating them rather than the labels.
+
+**Consequence.** The sheet's vertical rhythm is now label → screens → gap → label, and the horizontal scroll is
+unchanged: `rowpanels` is `nowrap`, so a variant is still always to the right of its parent.
+
+**Status:** decided by the founder, implemented by assistant. Verified on the served sheet at 2100 pt wide.
