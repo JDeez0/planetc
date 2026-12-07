@@ -112,6 +112,12 @@ struct Placed<Content: View>: View {
         let box = element.box(width: canvasWidth)
         content(box.alignment == .trailing ? .trailing : (box.alignment == .center ? .center : .leading))
             .frame(width: box.width, alignment: box.alignment)
+            // Anchor to the screen's top-left before offsetting. `.offset` is measured from wherever
+            // the parent put the view, and a parent `ZStack` defaults to centred — which is how the
+            // point count ended up 400 pt low while every copy run (inside a top-leading ZStack)
+            // looked right. A full-canvas frame makes the element's origin the screen's origin
+            // wherever it is used (D-147).
+            .frame(width: canvasWidth, height: Layout.height, alignment: .topLeading)
             .offset(x: box.x, y: element.top(inside: baseline))
     }
 }
