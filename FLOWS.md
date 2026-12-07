@@ -59,8 +59,8 @@ narration can be re-opened when a later answer contradicts it.
 | N-02 | the System at rest: what exists on screen at N=0, N=6, N=25 | S3 | queued |
 | N-03 | aiming: the arc, the segments, what tells you you've got the right planet | S4 | queued |
 | N-04 | the hold, the stall, the flight, the impact — and where it feels wrong | S4 | queued |
-| N-05 | the camera gate, including the permission asked and refused | S5 | queued |
-| N-06 | the keypad gate, down to the first digit and the backspace | S5 | queued |
+| N-05 | the camera gate, including the permission asked and refused | S5 | queued — the refused state is decided (D-198), the rest is untold |
+| N-06 | the keypad gate, down to the first digit and the backspace | S5 | queued — `0` absent and backspace inert are decided (D-198), the steps themselves are untold |
 | N-07 | the planet card at rest, on tap, and after death | S6 | queued |
 | N-08 | Plans, the ordering, and the refusal at 25 in place | S7 | queued |
 | N-09 | the create/edit form, field by field, and what save does with nothing typed | S8 | queued |

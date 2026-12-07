@@ -64,7 +64,7 @@ no single screen can see**.
 | EC-THROW-003 | Throw at a planet already spent today | Allowed, selectable in the arc (dimmed), pays 0, still logged | D-86, D-67 |
 | EC-THROW-004 | Throw at the sun without holding | Pays 1. The arc never appears | D-73 |
 | EC-THROW-005 | Score keypad submitted empty | Impossible. 1–999, and zero is not offered | D-62 |
-| EC-THROW-006 | Camera gate with the device camera denied | Unhandled. Camera permission state has no designed screen | open |
+| EC-THROW-006 | Camera gate with the device camera denied | A full-screen state: one line (C-055) and one button that opens Settings. The only blocking state in the app — the throw cannot proceed and the screen says so rather than offering a keypad that could never complete | D-198 |
 
 ## Data
 

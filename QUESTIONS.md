@@ -32,15 +32,15 @@ describe tone, and no draft is produced to react to.
 
 | ID | Question | Session | Status | Recommendation |
 |---|---|---|---|---|
-| Q-08 | `0` on the score keypad: offered, disabled, or absent | S5 | open | Absent. 1–999 with no zero key means an empty submit is impossible (EC-THROW-005) |
+| Q-08 | `0` on the score keypad: offered, disabled, or absent | S5 | **answered** | Absent. 1–999 with no zero key means an empty submit is impossible (EC-THROW-005) — D-198 |
 | Q-09 | The sun's reaction to a tap: burst, or wobble | S3 | open | Burst — it is the payout moment and it already pays on every throw |
 | Q-10 | Does the sky move | S3 | open | Static, with one slow parallax drift. A moving sky competes with 25 orbiting bodies |
 | Q-11 | The orbit layout: distribution and scale-down for N = 1…25 | S3 | open | One ellipse per planet, angle from a golden-angle sequence, radius band scaled by √N |
 | Q-12 | The hold window — how short "very short" is | S4 | open | 120 ms to open the arc; below 90 ms it fires on a scroll |
 | Q-13 | The stall point: where a stopped dub sits | S4 | open | 55% of the flight path — past the hand, short of the planet |
-| Q-14 | After the camera shutter: straight to the keypad, or look first | S5 | open | Straight to the keypad. A look-first step is a retake decision nobody has made |
-| Q-15 | Camera permission denied: what the screen is | S5 | open | A full-screen line and one button to Settings. It is the only blocking state in the app |
-| Q-16 | Backspace at one digit | S5 | open | Nothing happens. The key stays enabled, the value stays |
+| Q-14 | After the camera shutter: straight to the keypad, or look first | S5 | **answered** | Straight to the keypad. A look-first step is a retake decision nobody has made — D-198 |
+| Q-15 | Camera permission denied: what the screen is | S5 | **answered** | A full-screen line and one button to Settings. It is the only blocking state in the app — D-198 |
+| Q-16 | Backspace at one digit | S5 | **answered** | Nothing happens. The key stays enabled, the value stays — D-198 |
 | Q-17 | Is a title required, and what does save do without one | S8 | open | Required. Save is disabled until one character exists, no error message |
 | Q-18 | A time set with the date cleared (D-69) | S8 | open | The time clears with the date. A time with no date has no meaning in a day-keyed app |
 | Q-19 | Calendar week start: device locale, or pinned | S9 | open | Pinned Monday. The grid is a design object; a moving first column is a different design |

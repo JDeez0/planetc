@@ -217,6 +217,7 @@ may be built on them.
 195. 2026-12-06 — `reference/`: an archive of how the best-looking apps are made
 196. 2026-12-06 — The glow spreads instead of outlining
 197. 2026-12-06 — A swatch needs an edge, and the page's colour is painted rather than shown
+198. 2026-12-07 — The gate's four rules: no zero, no look-first, one blocking state, an inert backspace
 
 ## Current truth (read first)
 
@@ -5056,3 +5057,38 @@ question.**
 
 **Status:** decided by the founder (who left the pick to the assistant), implemented and checked green by
 assistant. The probe is unproven until the next render.
+
+## 2026-12-07 — The gate's four rules: no zero, no look-first, one blocking state, an inert backspace
+
+**Decision.** Four rules that the two gate panels needed, taken together because they are one
+principle — *nothing on the gate can produce a value the app then has to refuse.*
+
+1. **Q-08.** The score keypad has **no `0` key**. Digits 1–9 only. With no zero, the score is
+   1–999 and an empty submit is structurally impossible, so `confirm` needs no disabled state.
+2. **Q-14.** After the shutter, the gate goes **straight to the keypad**. There is no look-first
+   step, no retake screen, and no judgement of the photo anywhere in the throw.
+3. **Q-15.** Camera permission denied is **a full-screen state**: one line (C-055) and one button
+   that opens Settings. Nothing else on it. It is the app's only blocking state.
+4. **Q-16.** Backspace **at one digit does nothing**. The key stays enabled, the value stays.
+
+**Why together.** Each of the four removes a state rather than drawing one: no disabled `confirm`,
+no retake decision, no half-blocking banner, no cleared field. The founder's standing instruction
+on the gate is "simple and robust in every way", and the robust form of a rule is the one with
+nothing to be invalid: a keypad that cannot type zero cannot submit empty, and a backspace that
+cannot empty the value cannot leave `confirm` in a state it must refuse.
+
+**What each one costs, named.** No `0` means a user who wants zero learns by finding no key — the
+cheapest possible failure, because the domain has no such dub. No look-first means a bad photo is
+never caught before the score, which is D-52's rule (any photo passes) already. The full-screen
+denial means the gate has exactly one exit on that path: Settings, or leave. The inert backspace
+means a double-tap at one digit does nothing at all, which is what makes it safe to press.
+
+**Consequences.** `QUESTIONS.md`'s four rows move to answered; `EDGE-CASES.md`'s EC-THROW-006 is no
+longer *unhandled*, it is the denial screen; `FLOWS.md`'s N-05 and N-06 stay queued as *narration*
+—the states are decided, the steps are still untold. `COPY.md`'s C-055 states what its line must
+communicate and is still the founder's to write (D-107). **The one new slot this opens** is the
+Settings button's verb, which no row holds yet: it is named when S5 is drawn, not now, because a
+word is the founder's.
+
+**Status:** decided by the founder (all four as recommended by the assistant), recorded and
+propagated by assistant. Ruled with: *"everything should be simple and robust in every way."*

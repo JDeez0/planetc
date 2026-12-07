@@ -118,7 +118,7 @@ finished slot. S15 is therefore a gap-check, not the first writing (D-110).
 | C-052 | No dubs today | System | none |
 | C-053 | Empty log | Shop | none |
 | C-054 | Empty score history | Score-history sheet | none |
-| C-055 | Camera permission denied | Gate | none |
+| C-055 | Camera permission denied — one line, full screen, saying the camera is off and that nothing else in the app is affected | Gate, full screen | Founder — D-198 makes it the app's only blocking state, so it is the one line a user cannot get past | none |
 | C-056 | No iCloud account — device-only data | Shop, log empty state (D-10, D-94) | none |
 | C-065 | Sync did not resolve — the app opened on this phone's data | Launch (D-94, Q-21) | none |
 | C-066 | `Gate?` | S5 plan sheet | An option, in its own section; capitalised by the founder (6 Dec), a question since |
