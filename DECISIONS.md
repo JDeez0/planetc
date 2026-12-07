@@ -173,6 +173,7 @@ may be built on them.
 151. 2026-12-06 — `_word_` underlines; the sheet's curved edge moves to its base
 152. 2026-12-06 — S3 says `any`, S4 says `a dub`, and S5 carries no words
 153. 2026-12-06 — S3 reads `Take a dub. Swipe up twice`
+154. 2026-12-06 — S3's full stop, and the sheet gets a colour of its own
 
 ## Current truth (read first)
 
@@ -3802,3 +3803,28 @@ of this line in one day, which is worth noting only because the register carries
 in its note rather than losing them.
 
 **Status:** decided by founder (6 Dec).
+
+## 2026-12-06 — S3's full stop, and the sheet gets a colour of its own
+
+**Decision.** Two directed changes:
+
+1. S3's line is **`Take a dub. Swipe up twice.`** — a full stop at the end (C-009).
+2. The plan sheet is filled with **`color.sheet`**, a new token at **`#A9C7E6`**: lighter, less
+   saturated and nearer baby blue than the `planet1` it borrowed. The blur overlay on S5b sits on the
+   same colour at 35%.
+
+**Why.** The founder, 6 Dec: *"'Take a dub. Swipe up twice.' on those screens, add a period"* and
+*"the color of the s5 sheet should be a lighter, less saturated, more baby blue"*.
+
+**Alternatives.** Keep borrowing `color.planet1` and lighten the planets instead (rejected: the sheet
+is not a planet — it is a surface the user types on, and the two now have separate reasons to change).
+Pick the existing `color.accent` (rejected: `#BFD9FF` is lighter still and is the button's colour; a
+field's surface should not be the same value as a control).
+
+**Consequences.** `color.sheet` is at `P` like everything else — the value to move if it lands too pale
+or too grey on the render, and it is one hex in `design/tokens.json`. The sheet's ink (`base` at 75%)
+keeps its contrast on the lighter surface, and the toggles (`base` at 25%) get quieter, which is worth
+a look. `paper.py` reads the token, so the sheet in the board and the sheet in the app are the same
+colour. Compile gate run and green after the change.
+
+**Status:** decided by founder (6 Dec); assistant picked the hex.

@@ -22,6 +22,7 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `color.accent` | `#BFD9FF` | P | S1→S5 |
 | `color.accentMuted` | `#92A6C2` | P | S1 |
 | `color.point` | `#E9CD8F` | P | S1 |
+| `color.sheet` | `#A9C7E6` | P | S1 |
 | `type.family` | `SF Pro` | P | S1 |
 | `type.weight.regular` | `400` | P | S1 |
 | `type.weight.medium` | `500` | P | S1 |

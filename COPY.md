@@ -20,7 +20,7 @@ Verbatim. Flags are the founder's own text, not errors to fix.
 | C-006 | `Here at planetc, we have a system.` | S2 star | Left-justified at the gutter (D-121), with C-007 and C-008 |
 | C-007 | `And you're the star.` | S2 star | Left-justified at the gutter (D-121) |
 | C-008 | `What's your color?` | S2 star | American spelling. Baseline 520 pt down, swatches below it at 560 pt down (S1 and S2 dropped a unit on 6 Dec, D-130) |
-| C-009 | `Take a dub. Swipe up twice` | S3 taking a dub | Founder, 6 Dec, third wording: two sentences, no `To`, capital `T`. Supersedes `To take any dub, swipe up twice` |
+| C-009 | `Take a dub. Swipe up twice.` | S3 taking a dub | Founder, 6 Dec, fourth wording: two sentences, no `To`, capital `T`, and a full stop at the end |
 | C-010 | `You deserve it. j using this app counts` | — | **Stray `j`** — verbatim, uncorrected. **No longer placed:** the founder removed it from S3b on 6 Dec (D-138), so no screen shows it. Kept in the register rather than deleted, because the wording is theirs |
 | C-011 | `to plan a dub and earn more points, swipe _down_ twice.` | S4 plans | **Centred** on the x axis, baseline at 7 cells (280 pt). `your dubs` → `a dub` and `To` → `to` (founder, 6 Dec); `_down_` is underlined. Rewritten by the founder four times |
 | C-012 | `new plan` | — | Button label, lowercase. **No longer placed:** the founder removed the pill from S4 on 6 Dec (D-139). Kept in the register because the wording is theirs |

@@ -29,6 +29,7 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `color.text.faint` | color | `#5F5F6C` | P | S1 | the spent state's word, if it exists (Q-02) |
 | `color.sun.highlight` | number | `0.32` / `0.28` | P | S1 | where the sun's highlight sits. The sun has **no colour token**: it is the user's icon, so it is drawn in the colourway they picked (D-119) |
 | `color.accent` | color | `#BFD9FF` | P | S1→S5 | the `new plan` button's "very light / baby blue" (DESCRIPTION Part 1, S4) |
+| `color.sheet` | color | `#A9C7E6` | P | S1 | the plan sheet's surface — lighter and flatter than `planet1`, so it reads as a sheet and not a planet (D-154) |
 | `color.point` | color | `#E9CD8F` | P | S1 | the point count's light gold — numbers, never chrome (D-141) |
 | `color.accentMuted` | color | `#92A6C2` | P | S1 | the `continue` capsule's outline and label — the accent hue dimmed toward the base (D-136) |
 | `color.hairline` | color | — | O | S2 | 1 pt separators |

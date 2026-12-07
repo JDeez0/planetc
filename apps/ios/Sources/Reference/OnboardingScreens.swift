@@ -343,7 +343,7 @@ struct OnboardingScreen: View {
         // the fields inside are still the stack they were.
         ZStack(alignment: .top) {
             UndersideShape()
-                .fill(Tokens.Palette.planet1)
+                .fill(Tokens.Palette.sheet)
                 .frame(height: Tokens.Chrome.sheetHeight)
                 .overlay(alignment: .top) {
                     // The founder removed the sheet's field labels on 6 Dec (D-152): the fields
@@ -364,7 +364,7 @@ struct OnboardingScreen: View {
                     .blur(radius: beat == .sheetSkipped ? 7 : 0)
                     .overlay {
                         if beat == .sheetSkipped {
-                            Tokens.Palette.planet1.opacity(0.35)
+                            Tokens.Palette.sheet.opacity(0.35)
                         }
                     }
                 }

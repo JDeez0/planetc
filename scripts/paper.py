@@ -278,6 +278,7 @@ def main(argv):
     faint = token(tokens, "color.text.faint", "#5F5F6C")
     accent = token(tokens, "color.accent", "#BFD9FF")
     tint = token(tokens, "color.accentMuted", "#92A6C2")      # the continue capsule (D-136)
+    sheet = token(tokens, "color.sheet", "#A9C7E6")           # the plan sheet's surface (D-154)
     stroke = token(tokens, "chrome.button.stroke", 1)
     planet = token(tokens, "color.planet.1", "#5B8DEF")
     dub_w = token(tokens, "dub.width", 200)
@@ -435,7 +436,7 @@ def main(argv):
                 rise = canvas["width"] * 0.09
                 body.append(
                     f'<path d="M 0 0 L {canvas["width"]} 0 L {canvas["width"]} {base - rise:g} '
-                    f'Q {canvas["width"] / 2:g} {base + rise * 0.15:g} 0 {base:g} Z" fill="{planet}"/>'
+                    f'Q {canvas["width"] / 2:g} {base + rise * 0.15:g} 0 {base:g} Z" fill="{sheet}"/>'
                 )
                 notes.append(f"{element} — the surface and its base, no words")
             elif kind == "arc":
@@ -483,6 +484,7 @@ def main(argv):
         PAGE.format(
             accent=accent,
             tint=tint,
+            sheet=sheet,
             stroke=stroke,
             base=base,
             panels="\n".join(panels),

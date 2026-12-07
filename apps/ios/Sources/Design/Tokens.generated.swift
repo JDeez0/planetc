@@ -13,6 +13,7 @@ enum Tokens {
         static let planet4 = SwiftUI.Color(hex: 0xF0B44C)
         static let planet5 = SwiftUI.Color(hex: 0xE5739B)
         static let point = SwiftUI.Color(hex: 0xE9CD8F)
+        static let sheet = SwiftUI.Color(hex: 0xA9C7E6)
         static let text = SwiftUI.Color(hex: 0xF2F2F5)
         static let textFaint = SwiftUI.Color(hex: 0x5F5F6C)
         static let textMuted = SwiftUI.Color(hex: 0x9C9CA8)
