@@ -480,9 +480,10 @@ struct OnboardingScreen: View {
                 swatchRow(0..<5)
             }
             HStack(spacing: Tokens.Chrome.swatchGap) {
-                // half a pitch left, so the row sits in the gaps above
-                Color.clear.frame(width: Tokens.Chrome.swatchLabelWidth - swatchHalfPitch)
-                swatchRow(5..<10)
+                // one and a half pitches left: the eleventh swatch is added on this row's own left,
+                // so the row still sits in the gaps above and picks up exactly one pitch (D-183)
+                Color.clear.frame(width: Tokens.Chrome.swatchLabelWidth - 3 * swatchHalfPitch)
+                swatchRow(5..<11)
             }
         }
         .padding(.horizontal, Tokens.Chrome.fieldInset)
@@ -500,19 +501,18 @@ struct OnboardingScreen: View {
         }
     }
 
-    /// Half the distance between one swatch's centre and the next, which is how far the bottom row
-    /// steps left to sit in the gaps above it.
+    /// Half the distance between one swatch's centre and the next — the stagger's own step.
     private var swatchHalfPitch: CGFloat {
         (Tokens.Chrome.swatchSize + Tokens.Chrome.swatchGap) / 2
     }
 
-    /// The picker's ten colours, in order, from the palette.
+    /// The picker's eleven colours, in order, from the palette.
     private var swatches: [Color] {
         [
             Tokens.Palette.swatch1, Tokens.Palette.swatch2, Tokens.Palette.swatch3,
             Tokens.Palette.swatch4, Tokens.Palette.swatch5, Tokens.Palette.swatch6,
             Tokens.Palette.swatch7, Tokens.Palette.swatch8, Tokens.Palette.swatch9,
-            Tokens.Palette.swatch10,
+            Tokens.Palette.swatch10, Tokens.Palette.swatch11,
         ]
     }
 

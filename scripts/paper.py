@@ -464,7 +464,8 @@ def main(argv):
                 line_h = body_size * 1.41
                 picker_h = token(tokens, "chrome.field.pickerHeight", 100)
                 form_h = sec * 5 + picker_h
-                top = base - 70 - form_h            # the form, and the box around it (D-177…179)
+                block_bottom = token(tokens, "chrome.sheet.blockBottom", 64)
+                top = base - block_bottom - form_h   # the form, and the box around it (D-177…179)
 
                 def text_at(top_y, text, size, colour, x, width, align):
                     texts.append(
@@ -515,14 +516,14 @@ def main(argv):
                                 rail_l, label_w, "left")
                         grid_x = rail_l + label_w + gap
                         # the bottom row steps half a pitch left, into the gaps above (D-181)
-                        grid_x2 = grid_x - (sw + gap) / 2
+                        grid_x2 = grid_x - 1.5 * (sw + gap)      # eleven: one pitch more to the left
 
                         def dot(i, cx, cy):
                             colour = token(tokens, f"color.swatch.{i + 1}", "#5B8DEF")
                             body.append(f'<circle cx="{cx:g}" cy="{cy:g}" r="{sw / 2:g}" fill="{colour}"/>')
                         for col in range(5):
                             dot(col, grid_x + sw / 2 + col * (sw + gap), cy1)
-                        for col in range(5):
+                        for col in range(6):
                             dot(5 + col, grid_x2 + sw / 2 + col * (sw + gap), cy2)
                     elif isinstance(label, tuple):
                         # the vertical divider at the halfway line, in the same style (D-182)

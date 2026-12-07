@@ -202,6 +202,7 @@ may be built on them.
 180. 2026-12-06 — Ten swatches, one gap, even on every side
 181. 2026-12-06 — The bottom row is staggered half a pitch
 182. 2026-12-06 — `Date` and `time`, on x = 3 and x = 7, divided
+183. 2026-12-06 — An eleventh swatch, and the box's floor on y = 7
 
 ## Current truth (read first)
 
@@ -4630,3 +4631,32 @@ cells rather than half ones. The divider is written as `5 * Tokens.Grid.cell` ra
 stays the halfway line if the grid ever changes.
 
 **Status:** decided by founder (6 Dec).
+
+## 2026-12-06 — An eleventh swatch, and the box's floor on y = 7
+
+**Decision.** Two things:
+
+1. **An eleventh colour joins the bottom row's left** — `color.swatch.11` `#D9486B`, the wheel closing back
+   toward red — with the same 12 pt gap, so the row is six and runs 72…324 while the top row stays five.
+2. **The box's floor sits on y = 7** (280 pt). That is a 10 pt move down, spent as **the sheet 4 and the
+   content a further 6**: `plan.sheet` 220 → **216** and `chrome.sheet.blockBottom` 70 → **64**, so
+   216 + 64 = 280.
+
+**Why.** The founder, 6 Dec: *"add one more color on the left side of the bottom row, space it perfectly
+alongside the other color swatches. then, move the sheet and all content in the sheet down slightly so that
+the bottom of the rounded box (and bottom of the title box) sits at y=7."*
+
+**Why the move is split 4 and 6.** A straight 10 would put the sheet's base at 210, which is **not a legal
+y**: `gen-layout.py` rejects anything that is not 4k (D-118, D-134), and it rejected this one. The base is
+the sheet's horizon, so it is a layout value and cannot take a 2 pt offset; the block's bottom is a token
+and can. Four down on the horizon and six more inside the sheet is the same 10 pt for the content, which is
+what the constraint was about, and it keeps the box's floor exactly on y = 7.
+
+**Consequences.** The bottom row's lead is now `chrome.swatch.labelWidth − 3 × halfPitch` = 4 pt, because
+one and a half pitches left of `Color:` is what puts six swatches where five staggered ones were. That is a
+derived number, not a chosen one — adding a twelfth on the same side steps it by another pitch and the
+expression stays true. The staggered columns still line up: four of the six centre on the top row's gaps,
+and the two at the edges take the positions a staggered grid gives them. `chrome.sheet.height` follows the
+base to 658 so the drawn surface and its manifest entry cannot disagree.
+
+**Status:** decided by founder (6 Dec); assistant resolved the 4/6 split from the grid rule.

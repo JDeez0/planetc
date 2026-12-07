@@ -92,7 +92,7 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `chrome.field.pickerHeight` | dimension | `100pt` | P | S1 | the colour picker's section, 20 taller than the rest so its label can sit above two rows (D-179) |
 | `chrome.field.titleHeight` | dimension | `80pt` | P | S1 | the Title section, the same height as the others; only its type is larger |
 | `chrome.field.gap` | dimension | `48pt` | P | S1 | the gap between two things side by side |
-| `chrome.sheet.blockBottom` | dimension | `70pt` | P | S1 | the sheet's form block stands this far off its curved base |
+| `chrome.sheet.blockBottom` | dimension | `64pt` | P | S1 | the sheet's form block stands this far off its curved base |
 | `chrome.field.columnLeft` | dimension | `120pt` | P | S1 | the centre of a pair's left word, on x = 3 (D-182) |
 | `chrome.field.columnRight` | dimension | `280pt` | P | S1 | the centre of a pair's right word, on x = 7 (D-182) |
 | `chrome.swatch.size` | dimension | `32pt` | P | S1 | one swatch's circle in the picker |
@@ -101,19 +101,19 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `chrome.field.inset` | dimension | `16pt` | P | S1 | the form's inner rail, inside the box's edge — the dividers run the full box, the content stops here (D-178) |
 | `chrome.field.boxRadius` | dimension | `20pt` | P | S1 | the corner radius of the hairline box the whole form sits in (D-177) |
 | `chrome.separator.width` | dimension | `0.5pt` | P | S1 | the hairline between form groups — a separator, not a rule |
-| `color.swatch.1` | color | `#E5533D` | P | S1 | the colour picker's swatch 1 of twelve — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
-| `color.swatch.2` | color | `#F08A24` | P | S1 | the colour picker's swatch 2 of twelve — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
-| `color.swatch.3` | color | `#E8C22C` | P | S1 | the colour picker's swatch 3 of twelve — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
-| `color.swatch.4` | color | `#8CC63F` | P | S1 | the colour picker's swatch 4 of twelve — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
-| `color.swatch.5` | color | `#34B36B` | P | S1 | the colour picker's swatch 5 of twelve — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
-| `color.swatch.6` | color | `#2FB3A8` | P | S1 | the colour picker's swatch 6 of twelve — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
-| `color.swatch.7` | color | `#3E9BE0` | P | S1 | the colour picker's swatch 7 of twelve — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
-| `color.swatch.8` | color | `#5B6FD6` | P | S1 | the colour picker's swatch 8 of twelve — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
-| `color.swatch.9` | color | `#8A5BD0` | P | S1 | the colour picker's swatch 9 of twelve — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
-| `color.swatch.10` | color | `#C85BA8` | P | S1 | the colour picker's swatch 10 of twelve — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
+| `color.swatch.1` | color | `#E5533D` | P | S1 | the colour picker's swatch 1 of eleven — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
+| `color.swatch.2` | color | `#F08A24` | P | S1 | the colour picker's swatch 2 of eleven — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
+| `color.swatch.3` | color | `#E8C22C` | P | S1 | the colour picker's swatch 3 of eleven — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
+| `color.swatch.4` | color | `#8CC63F` | P | S1 | the colour picker's swatch 4 of eleven — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
+| `color.swatch.5` | color | `#34B36B` | P | S1 | the colour picker's swatch 5 of eleven — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
+| `color.swatch.6` | color | `#2FB3A8` | P | S1 | the colour picker's swatch 6 of eleven — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
+| `color.swatch.7` | color | `#3E9BE0` | P | S1 | the colour picker's swatch 7 of eleven — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
+| `color.swatch.8` | color | `#5B6FD6` | P | S1 | the colour picker's swatch 8 of eleven — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
+| `color.swatch.9` | color | `#8A5BD0` | P | S1 | the colour picker's swatch 9 of eleven — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
+| `color.swatch.10` | color | `#C85BA8` | P | S1 | the colour picker's swatch 10 of eleven — hues spread round the wheel so any two are tellable at 28 pt (D-176) |
 | `color.sheetInk` | color | `#5E6B77` | P | S1 | the plan sheet's one ink: every label **and** every divider use it (founder, 6 Dec; D-168) |
 | `chrome.sheet.glow` | dimension | `18pt` | P | S1 | the blur radius of the glow that rims the sheet's curve (D-155) |
-| `chrome.sheet.height` | dimension | `654pt` | P | S1 | the plan sheet's height, measured from the screen's top edge; its bottom edge is the curve (D-151) |
+| `chrome.sheet.height` | dimension | `658pt` | P | S1 | the plan sheet's height, measured from the screen's top edge; its bottom edge is the curve (D-151) |
 | `chrome.sheet.padding` | dimension | — | O | S2 | |
 
 ## Motion
@@ -178,3 +178,4 @@ the screen to make.
 | Retired | Replaced by | Date |
 |---|---|---|
 | — | — | — |
+| `color.swatch.11` | color | `#D9486B` | P | S1 | the colour picker's eleventh, on the bottom row's left — the wheel closing back toward red (D-183) |
