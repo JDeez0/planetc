@@ -87,14 +87,14 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `chrome.pillPadY` | dimension | `14pt` | P | S1 | the pill's vertical padding; its label's baseline is placed through it |
 | `chrome.pillRadius` | dimension | `14pt` | P | S1 | the pill's corner radius |
 | `avatar.diameter` | dimension | `56pt` | P | S1→S12 | the five circles offered in onboarding S2, and the sun's avatar thereafter |
-| `chrome.field.height` | dimension | `100pt` | P | S1 | a field section's height on the plan sheet — a section, not a row (D-166) |
-| `chrome.field.titleHeight` | dimension | `100pt` | P | S1 | the Title section, the same height as the others; only its type is larger |
+| `chrome.field.height` | dimension | `80pt` | P | S1 | a field section's height — two cells, so every divider falls on a 40 pt line (D-168) |
+| `chrome.field.titleHeight` | dimension | `80pt` | P | S1 | the Title section, the same height as the others; only its type is larger |
 | `chrome.field.gap` | dimension | `48pt` | P | S1 | the gap between two things side by side |
-| `chrome.sheet.blockBottom` | dimension | `96pt` | P | S1 | the sheet's form block stands this far off its curved base |
+| `chrome.sheet.blockBottom` | dimension | `100pt` | P | S1 | the sheet's form block stands this far off its curved base |
 | `chrome.field.columnLeft` | dimension | `100pt` | P | S1 | the left of a pair — the centre of the first button, at 2.5 cells (D-164) |
 | `chrome.field.columnRight` | dimension | `300pt` | P | S1 | the right of a pair — the centre of the second button, at 7.5 cells |
 | `chrome.separator.width` | dimension | `0.5pt` | P | S1 | the hairline between form groups — a separator, not a rule |
-| `color.separator` | color | `#D6DEE5` | P | S1 | the hairline's colour: lighter than the sheet, so it reads as a seam (D-156) |
+| `color.sheetInk` | color | `#8E9BA6` | P | S1 | the plan sheet's one ink: every label **and** every divider use it (founder, 6 Dec; D-168) |
 | `chrome.sheet.glow` | dimension | `18pt` | P | S1 | the blur radius of the glow that rims the sheet's curve (D-155) |
 | `chrome.sheet.height` | dimension | `654pt` | P | S1 | the plan sheet's height, measured from the screen's top edge; its bottom edge is the curve (D-151) |
 | `chrome.sheet.padding` | dimension | — | O | S2 | |

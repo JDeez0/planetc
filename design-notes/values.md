@@ -24,7 +24,7 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `color.point` | `#E9CD8F` | P | S1 |
 | `color.sheet` | `#B6C8D8` | P | S1 |
 | `color.sheetDeep` | `#8FA5BA` | P | S1 |
-| `color.separator` | `#D6DEE5` | P | S1 |
+| `color.sheetInk` | `#8E9BA6` | P | S1 |
 | `type.family` | `SF Pro` | P | S1 |
 | `type.weight.regular` | `400` | P | S1 |
 | `type.weight.medium` | `500` | P | S1 |
@@ -71,10 +71,10 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `chrome.badge.radius` | `4 pt` | P | S1 |
 | `chrome.sheet.height` | `654 pt` | P | S1 |
 | `chrome.sheet.glow` | `18 pt` | P | S1 |
-| `chrome.field.height` | `100 pt` | P | S1 |
-| `chrome.field.titleHeight` | `100 pt` | P | S1 |
+| `chrome.field.height` | `80 pt` | P | S1 |
+| `chrome.field.titleHeight` | `80 pt` | P | S1 |
 | `chrome.field.gap` | `48 pt` | P | S1 |
-| `chrome.sheet.blockBottom` | `96 pt` | P | S1 |
+| `chrome.sheet.blockBottom` | `100 pt` | P | S1 |
 | `chrome.separator.width` | `0.5 pt` | P | S1 |
 | `chrome.field.columnLeft` | `100 pt` | P | S1 |
 | `chrome.field.columnRight` | `300 pt` | P | S1 |

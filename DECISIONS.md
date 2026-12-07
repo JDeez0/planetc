@@ -186,6 +186,8 @@ may be built on them.
 164. 2026-12-06 — The sheet's pairs take fixed columns at 2.5 and 7.5
 165. 2026-12-06 — The score sits on the x = 9 line
 166. 2026-12-06 — Sections are 100 pt, and the chips are the `continue` capsule
+167. 2026-12-06 — Every section's content sits the same distance off its line
+168. 2026-12-06 — Dividers on the 40 pt grid, content centred, one ink
 
 ## Current truth (read first)
 
@@ -4156,3 +4158,56 @@ them at 22, which is what "match `continue`" means and is worth checking on the 
 mismatched, the honest fix is the pairs, not the chip. Compile gate green.
 
 **Status:** decided by founder (6 Dec).
+
+## 2026-12-06 — Every section's content sits the same distance off its line
+
+**Decision.** A section's content is **bottom-aligned** by one derived inset — what a line of copy
+leaves below its own box, `(fieldHeight − statement line box) / 2` — so a capsule and a word stand the
+same distance off the divider beneath them.
+
+**Why.** The founder, 6 Dec: *"repeat and gate words/buttons need to be the same distance from the
+line/field separator below them as the distance that day, time, and description are all taking."* The
+chips had been centred in a taller row, which left them 6.5 pt closer to the line than the copy.
+
+**Alternatives.** Pad the chip by eye (rejected: a fudge where a shared rule is the structure).
+
+**Consequences.** **Superseded the same day by D-168**, which centres every section's content between
+two grid-aligned lines — the alignment rule changed from "same distance off the line below" to "centred
+between the lines". This entry is kept because it explains why the inset existed at all, and why it was
+removed rather than adjusted.
+
+**Status:** decided by founder (6 Dec); superseded.
+
+---
+
+## 2026-12-06 — Dividers on the 40 pt grid, content centred, one ink
+
+**Decision.** The plan sheet's form is rebuilt as **five sections of `chrome.field.height` (80 pt, two
+cells)**, with **every divider falling on a 40 pt line**, each section's content **centred between the
+two lines that bound it**, and **one ink** — `color.sheetInk` `#8E9BA6` — for every label **and** every
+divider. `repeat` and `gate` each get **their own section**, `gate` above `repeat`. Bottom up: Title,
+Description, the date pair, repeat, gate.
+
+**Why.** The founder, 6 Dec: *"every divider that is deviding the txt fields on s5 needs to fall on one
+of the 40pt grid lines and the text within them needs to be perfectly vertically centered between. put
+repeat and gate on their own sections (gate on top of repeat) rather than on the same line. make the
+text all the same lightish grey color, and the divider lines the same color as the text."*
+
+**The conflict, and which way it was resolved.** The previous instruction was **100 pt sections**; 100
+is not a multiple of 40, so 100 pt sections and grid-aligned dividers cannot both be true. Sections are
+therefore **80** — two cells — which puts every boundary on the grid: with the block's floor 100 pt
+above the sheet's base, the four dividers land at 400, 480, 560 and 640 above the page's bottom edge.
+
+**Alternatives.** Keep 100 pt and put only some dividers on the grid (rejected: "every divider" is not
+"most of them"). Use 120 pt sections and drop the block's floor to 20 pt above the curve (rejected: an
+80 pt section keeps the block clear of the curve and still fills the sheet's lower half).
+
+**Consequences.** The dividers are drawn **inside** each section as a bottom overlay, so a line costs no
+height and the grid cannot drift by half a point per boundary. `color.separator`, the chips' capsule
+geometry and `chrome.field.gap` as a vertical value all fall away: the chip is no longer a capsule, the
+sheet has one ink, and the space between sections is the sections themselves. The ink at `#8E9BA6` on a
+`#B6C8D8` sheet is a **placeholder contrast of about 1.9:1** — deliberate for a ghosted field, and far
+below the 4.5:1 the HIG asks of content, which is worth knowing: if these are ever real values rather
+than placeholders, the ink must darken. Compile gate run after the rebuild.
+
+**Status:** decided by founder (6 Dec); assistant resolved the grid conflict and picked the ink.

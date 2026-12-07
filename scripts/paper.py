@@ -449,55 +449,45 @@ def main(argv):
                     f'<path d="{path}" fill="{sheet}" opacity="0.45" filter="url(#sheetglow)"/>'
                     f'<path d="{path}" fill="url(#sheetfill)"/>'
                 )
-                # the block: bottom up — title, description, date pair, option chips (D-156/164)
+                # the block: five sections of two cells each, dividers on the boundaries, every run
+                # centred between its lines, all in the sheet's one ink (D-168)
                 body_size = token(tokens, "type.size.statement.size", 22)
                 title_size = token(tokens, "type.size.wordmark.size", 28)
-                row_h = token(tokens, "chrome.field.height", 56)
-                title_h = token(tokens, "chrome.field.titleHeight", 72)
-                chip_h = token(tokens, "chrome.button.height", 44)
-                gap = token(tokens, "chrome.field.gap", 48)
+                sec = token(tokens, "chrome.field.height", 80)
                 sep_w = token(tokens, "chrome.separator.width", 0.5)
-                sep_colour = token(tokens, "color.separator", "#D6DEE5")
+                ink = token(tokens, "color.sheetInk", "#8E9BA6")
                 col_left = token(tokens, "chrome.field.columnLeft", 100)
                 col_right = token(tokens, "chrome.field.columnRight", 300)
-                chip_pad = token(tokens, "chrome.button.padX", 14)
-                chip_stroke = token(tokens, "chrome.button.stroke", 1)
-                chip_label = token(tokens, "type.size.statement.size", 22) - 1
 
-                def text_at(top, text, size, colour, x, width, align):
+                line_h = body_size * 1.41
+                top = base - 100 - sec * 5          # the block's top edge; five sections below it
+
+                def text_at(top_y, text, size, colour, x, width, align):
                     texts.append(
-                        f'<div class="copy" style="top:{top:g}px; left:{x:g}px; width:{width:g}px;'
+                        f'<div class="copy" style="top:{top_y:g}px; left:{x:g}px; width:{width:g}px;'
                         f' font-size:{size:g}px; line-height:{size * 1.41:g}px; font-weight:400;'
                         f' color:{colour}; text-align:{align}">{html.escape(text)}</div>'
                     )
 
-                y = base - 96
-                y -= title_h
-                text_at(y + (title_h - title_size * 1.41) / 2, "Title", title_size, "#0B0B108c",
-                        gutter, canvas["width"] - 2 * gutter, "center")
-                body.append(f'<rect x="{gutter:g}" y="{y:g}" width="{canvas["width"] - 2 * gutter:g}" height="{sep_w:g}" fill="{sep_colour}"/>')
-
-                y -= row_h
-                text_at(y + (row_h - body_size * 1.41) / 2, "Description", body_size, "#0B0B10cc",
-                        gutter, canvas["width"] - 2 * gutter, "center")
-                body.append(f'<rect x="{gutter:g}" y="{y:g}" width="{canvas["width"] - 2 * gutter:g}" height="{sep_w:g}" fill="{sep_colour}"/>')
-
-                y -= row_h
-                for label, cx in (("Day", col_left), ("time", col_right)):
-                    text_at(y + (row_h - body_size * 1.41) / 2, label, body_size, "#0B0B10cc",
-                            cx - 60, 120, "center")
-                body.append(f'<rect x="{gutter:g}" y="{y:g}" width="{canvas["width"] - 2 * gutter:g}" height="{sep_w:g}" fill="{sep_colour}"/>')
-
-                y -= gap + row_h
-                chip_y = y + (row_h - chip_h) / 2
-                for label, cx in (("repeat", col_left), ("gate", col_right)):
-                    cw = chip_label * 2.9 + chip_pad * 2      # the continue capsule's own geometry
-                    body.append(
-                        f'<rect x="{cx - cw / 2:g}" y="{chip_y:g}" width="{cw:g}" height="{chip_h:g}" '
-                        f'rx="{chip_h / 2:g}" fill="none" stroke="#0B0B1040" stroke-width="{chip_stroke:g}"/>'
-                    )
-                    text_at(chip_y + (chip_h - chip_label * 1.41) / 2, label, chip_label, "#0B0B10cc",
-                            cx - 60, 120, "center")
+                rows = [
+                    ("gate", None), ("repeat", None), (("Day", "time"), None),
+                    ("Description", None), ("Title", title_size),
+                ]
+                for i, (label, size) in enumerate(rows):
+                    y = top + i * sec
+                    bottom = y + sec
+                    if i < len(rows) - 1:        # every boundary carries a line
+                        body.append(
+                            f'<rect x="{gutter:g}" y="{bottom:g}" width="{canvas["width"] - 2 * gutter:g}" '
+                            f'height="{sep_w:g}" fill="{ink}"/>'
+                        )
+                    if isinstance(label, tuple):
+                        for name, cx in zip(label, (col_left, col_right)):
+                            text_at(bottom - (sec + line_h) / 2, name, body_size, ink, cx - 60, 120, "center")
+                    else:
+                        s_here = size or body_size
+                        text_at(bottom - (sec + s_here * 1.41) / 2, label, s_here, ink,
+                                gutter, canvas["width"] - 2 * gutter, "center")
                 notes.append(f"{element} — the surface, its rim, and the form")
             elif kind == "arc":
                 r = token(tokens, "arc.radius", 150)

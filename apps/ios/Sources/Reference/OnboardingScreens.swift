@@ -408,86 +408,63 @@ struct OnboardingScreen: View {
     /// on the screen's middle, standing off the sheet's curve. Rows are `chrome.field.height`, which
     /// is the minimum touch target, and the gaps are `chrome.field.gap` on an 8 pt grid (D-156).
     private var sheetForm: some View {
+        // Five sections of `chrome.field.height` — two cells each — so **every divider falls on a 40 pt
+        // line**, and each section's content is centred between the two lines that bound it. Bottom
+        // up: Title, Description, the date pair, repeat, gate (founder, 6 Dec; D-168).
         VStack(spacing: 0) {
-            pair(chip(Copy.c024), chip(Copy.c066))
-            separator
-
-            pair(plain(Copy.c067), plain(Copy.c068))
-            separator
-
-            row(Copy.c022)
-                .frame(height: Tokens.Chrome.fieldHeight)
-            separator
-
-            row(Copy.c021, large: true)
-                .frame(height: Tokens.Chrome.fieldTitleHeight)
+            section(gateField, dividerBelow: false)
+            section(repeatField)
+            section(datePair)
+            section(row(Copy.c022))
+            section(row(Copy.c021, large: true))
         }
-        // the sections sit `chrome.field.gap` apart; a separator is the seam between them
         .frame(maxWidth: .infinity)
     }
 
-    /// Two things across the sheet, each centred on its own column — 2.5 and 7.5 cells — so the two
-    /// pairs line up with each other, which space-between could not do (founder, 6 Dec; D-164).
-    private func pair<L: View, R: View>(_ left: L, _ right: R) -> some View {
+    /// A section: its content centred in `chrome.field.height`, with the hairline that closes it drawn
+    /// *inside* the section — one line per boundary, and the grid stays exact because the line costs no
+    /// height.
+    private func section<Content: View>(_ content: Content, dividerBelow: Bool = true) -> some View {
+        content
+            .frame(height: Tokens.Chrome.fieldHeight)
+            .frame(maxWidth: .infinity)
+            .overlay(alignment: .bottom) {
+                if dividerBelow {
+                    Rectangle()
+                        .fill(Tokens.Palette.sheetInk)
+                        .frame(height: Tokens.Chrome.separatorWidth)
+                        .padding(.horizontal, Tokens.Chrome.gutter)
+                }
+            }
+    }
+
+    private var gateField: some View { row(Copy.c066) }
+    private var repeatField: some View { row(Copy.c024) }
+
+    /// `Day` and `time` still share a section, each centred on its own column: 2.5 and 7.5 cells.
+    private var datePair: some View {
         ZStack {
-            left.position(x: Tokens.Chrome.fieldColumnLeft, y: Tokens.Chrome.fieldHeight / 2)
-            right.position(x: Tokens.Chrome.fieldColumnRight, y: Tokens.Chrome.fieldHeight / 2)
+            plain(Copy.c067).position(x: Tokens.Chrome.fieldColumnLeft, y: Tokens.Chrome.fieldHeight / 2)
+            plain(Copy.c068).position(x: Tokens.Chrome.fieldColumnRight, y: Tokens.Chrome.fieldHeight / 2)
         }
-        .frame(height: Tokens.Chrome.fieldHeight)
-        .frame(maxWidth: .infinity)
     }
 
-    /// A single-line field of the pair: the project's copy size, no frame of its own.
-    private func plain(_ label: String) -> some View {
-        Text(label)
-            .typeStyle(Tokens.TypeScale.statement, color: Tokens.Palette.base.opacity(0.75))
-            .fixedSize()
-    }
-
-    private var separator: some View {
-        Rectangle()
-            .fill(Tokens.Palette.separator)
-            .frame(height: Tokens.Chrome.separatorWidth)
-            .padding(.horizontal, Tokens.Chrome.gutter)
-    }
-
-    /// A plain field: the placeholder centred in the row, at the size the rest of the project uses
-    /// for copy — the statement step — with the Title one step above it (founder, 6 Dec; D-159).
+    /// One field's placeholder: centred in its section, in the sheet's single ink, at the project's
+    /// copy size — with the Title one step above it.
     private func row(_ label: String, large: Bool = false) -> some View {
         Text(label)
-            .padding(.horizontal, Tokens.Chrome.gutter)
             .typeStyle(
                 large ? Tokens.TypeScale.wordmark : Tokens.TypeScale.statement,
-                color: Tokens.Palette.base.opacity(large ? 0.55 : 0.75)
+                color: Tokens.Palette.sheetInk
             )
             .frame(maxWidth: .infinity, alignment: .center)
     }
 
-    /// Two fields side by side — `Day` and `time` — each taking half the row.
-    private func column(_ label: String) -> some View {
+    /// One half of the date pair.
+    private func plain(_ label: String) -> some View {
         Text(label)
-            .typeStyle(Tokens.TypeScale.statement, color: Tokens.Palette.base.opacity(0.75))
-            .frame(maxWidth: .infinity, alignment: .center)
-    }
-
-    /// An option: the same capsule as `continue` — its height, its stroke, its padding, its label
-    /// size and weight — in the sheet's own ink instead of the accent (founder, 6 Dec; D-166).
-    private func chip(_ label: String) -> some View {
-        Text(label)
-            .typeStyle(
-                Tokens.TypeScale.buttonLabel,
-                weight: Tokens.TypeScale.Weight.regular,
-                color: Tokens.Palette.base.opacity(0.75)
-            )
-            .padding(.horizontal, Tokens.Chrome.buttonPadX)
-            .frame(height: Tokens.Chrome.buttonHeight)
-            .background(
-                Capsule().strokeBorder(
-                    Tokens.Palette.base.opacity(0.25),
-                    lineWidth: Tokens.Chrome.buttonStroke
-                )
-            )
-            .frame(height: Tokens.Chrome.fieldHeight)   // centre the capsule in its section
+            .typeStyle(Tokens.TypeScale.statement, color: Tokens.Palette.sheetInk)
+            .fixedSize()
     }
 
     /// S6b: the semicircular arc, split into `me` and `Test`, above the held diamond.
