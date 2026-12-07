@@ -268,6 +268,7 @@ may be built on them.
 223. 2026-12-07 — The arc grows wider, and S7c's system settles back down
 224. 2026-12-07 — The arc flattens: less curvature over the same 300 pt, not a bigger arc
 225. 2026-12-07 — S3b's arc drops 80 pt into its own composition
+226. 2026-12-07 — Flatter again: `arc.radius` 290 → 450
 
 ## Current truth (read first)
 
@@ -5907,3 +5908,20 @@ first time either moved, the two would disagree.
 **Consequence.** `paper.py` adds the same offset for the beat's `plain` arc. Nothing on S7, S7b or S7c moves.
 
 **Status:** decided by the founder, implemented by assistant. Unrendered.
+
+## 2026-12-07 — Flatter again: `arc.radius` 290 → 450
+
+**Decision.** `arc.radius` goes **290 → 450** over the same 300 pt span, so the sagitta falls from 41.8 pt to
+**25.7 pt**. Every arc in the app — S3b, S7, S7b — is the same sweep and moves together.
+
+**Why a bigger step than the last one.** D-224 moved 210 → 290, a change of 21 pt of sagitta, and it still read
+as a curve rather than as a shallow sweep. The relation is not linear in the radius — sagitta is
+`R − √(R² − (span/2)²)` — so each further flattening costs a larger radius: 290 gives 41.8, 450 gives 25.7,
+and 900 would only give 12.6. The radius is the cheap dial; the curvature is what the eye reads.
+
+**Consequence for S7b.** The shafts are built from the arc's geometry and their two targets, so a flatter arc
+sends them a little further before they converge and they still land on the `W` and the planet. The band's
+frame grows to `2 × radius` (900 pt) and hangs below the page — it is empty space, and the apex pinning in
+D-211/D-225 makes the extra height inert.
+
+**Status:** decided by the founder, implemented by assistant. Verified on the served sheet. Unrendered.

@@ -177,7 +177,7 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `dub.rounding` | number | `0.24` | P | S5 | how far each of the dub's four corners is drawn in — very curved, and still a diamond rather than a lozenge (D-212) |
 | `dub.tilt` | number | `12` | P | S5 | how far the dub turns on S7b — clockwise, so its long axis points up the arc to the middle-right (D-209) |
 | `arc.span` | dimension | `300pt` | P | S5 | the arc's horizontal space — its **own** token, so a bigger radius makes the curve shallower instead of wider (D-211) |
-| `arc.radius` | dimension | `290pt` | P | S1→S4 | provisional so the mid-flight screen can be rendered; S4 decides it |
+| `arc.radius` | dimension | `450pt` | P | S1→S4 | provisional so the mid-flight screen can be rendered; S4 decides it |
 | `arc.sweep` | number | `180` | P | S1→S4 | degrees of the semicircle |
 | `arc.segment.width` | dimension | `10pt` | P | S1→S4 | the band the aiming arc is drawn in |
 | `sky.stars` | number | `160` | P | S1→S3 | stars on one 402 × 874 screen; the field is seeded, so it is the same every render |
