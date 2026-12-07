@@ -93,7 +93,7 @@ BEATS = [
     ]),
     ("S7c", "arcScored", [
         ("born", "vanish", "the same sun and oval as S6, in its own place — and the planet drawn as a "
-                          "burst of concentric arcs, because it is vanishing (D-229)"),
+                          "burst: two small arcs at the middle and six rays pointing at it (D-229…D-233)"),
         ("counter", "2", None),
         ("drop", None, "a maroon raindrop three quarters of the planet's diameter, on its top right, just "
                        "inside the rim (D-218)"),

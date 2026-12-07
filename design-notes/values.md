@@ -133,8 +133,8 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `drop.turn` | `200` | P | S5 |
 | `drop.sunScale` | `1.2` | P | S5 |
 | `vanish.rays` | `6` | P | S5 |
-| `vanish.inner` | `0.4` | P | S5 |
-| `vanish.length` | `0.8` | P | S5 |
+| `vanish.inner` | `0.62` | P | S5 |
+| `vanish.length` | `0.58` | P | S5 |
 | `vanish.width` | `2.5 pt` | P | S5 |
 | `vanish.turn` | `0` | P | S5 |
 | `vanish.rings` | `2` | P | S5 |

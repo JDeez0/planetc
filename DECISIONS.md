@@ -275,6 +275,7 @@ may be built on them.
 230. 2026-12-07 — The vanish is straight rays, not rings
 231. 2026-12-07 — The vanish keeps its middle: rings inside the rays
 232. 2026-12-07 — A variant is always to the right: rows never wrap
+233. 2026-12-07 — The rays shorten from the inside, so their tips stay put
 
 ## Current truth (read first)
 
@@ -6073,3 +6074,20 @@ about 1330 pt), and that is the intended reading order: downwards for the sequen
 
 **Status:** decided by the founder, implemented by assistant. Verified at 760 pt wide: S3b stays beside S3 and
 runs off the right edge rather than dropping below it.
+
+## 2026-12-07 — The rays shorten from the inside, so their tips stay put
+
+**Decision.** `vanish.inner` 0.40 → **0.62** and `vanish.length` 0.80 → **0.58**, so the rays' **inner ends move
+out** and their **outer tips do not move at all**: the two still sum to 1.20 of the planet's radius.
+
+**Why which end matters.** A ray cut from the outside would shrink the burst — the marks would stop reaching as
+far, and the group would read as smaller rather than as more open. Cut from the inside, the burst keeps its
+extent and gains air at the middle, which is the whole point of the rings sitting inside it: the hole has to be
+big enough to see through. `inner + length` is the outer tip, so the sum is the thing that stays fixed and the
+split is the thing that changes.
+
+**Consequence.** Both implementations read the two numbers independently and neither derives one from the
+other, so the split is free to move again. The sheet's caption for the beat now names the rays and the middle
+arcs rather than the old concentric reading.
+
+**Status:** decided by the founder, implemented by assistant. Verified on the served sheet. Unrendered.

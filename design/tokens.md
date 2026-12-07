@@ -118,8 +118,8 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `vanish.ringArc` | number | `0.70` | P | S5 | how much of each ring is drawn — a gap keeps it a drawing rather than a target |
 | `vanish.ringTurn` | number | `52` | P | S5 | how far each ring is turned from the one inside it, in degrees |
 | `vanish.rays` | number | `6` | P | S5 | how many straight rays stand where S7c's planet was — the Walmart-spark count, six being enough to read as a burst without becoming a wheel (D-230) — drawn **outside** the rings (D-231) |
-| `vanish.inner` | number | `0.40` | P | S5 | where each ray begins, as a share of the planet's radius — the hole at the middle is what says the body has gone |
-| `vanish.length` | number | `0.80` | P | S5 | each ray's length, the same share again |
+| `vanish.inner` | number | `0.62` | P | S5 | where each ray begins, as a share of the planet's radius — the hole at the middle is what says the body has gone, and the rays are cut at this end rather than at their tips (D-233) |
+| `vanish.length` | number | `0.58` | P | S5 | each ray's length, the same share again |
 | `vanish.width` | dimension | `2.5pt` | P | S5 | the weight of each ray |
 | `vanish.turn` | number | `0` | P | S5 | how far the whole group is turned, in degrees |
 | `drop.share` | number | `0.40` | P | S5 | the raindrop is **two fifths of the planet's diameter** long — an event on the body, not a second object (D-218, D-221) |
