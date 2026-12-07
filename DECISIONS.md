@@ -245,6 +245,7 @@ may be built on them.
 200. 2026-12-07 — S6's planet wears the System's own treatment, at S6's own size
 201. 2026-12-07 — No S6b: the arc is S7, on a System, with the score on every System screen
 202. 2026-12-07 — S6's orbit widens; the dub takes the bottom of S7, centred
+203. 2026-12-07 — The panel is filled, the palette mutes again, S5b is typed in, and the planet is red
 
 ## Current truth (read first)
 
@@ -5255,3 +5256,38 @@ drift is **Q-30**: my recommendation is that the manifest's element moves to mee
 retires into the manifest rather than living beside it.
 
 **Status:** decided by the founder, implemented by assistant. Unrendered.
+
+## 2026-12-07 — The panel is filled, the palette mutes again, S5b is typed in, and the planet is red
+
+**Decision.** Five things about the sheet, taken together because they are one change of picture: the
+plan sheet stops being an outline over blue and becomes a **panel**.
+
+1. **The box is filled.** `color.sheetBox` `#C5D3E0` at its near end and `color.sheetBoxDeep`
+   `#BDCDDB` at its far end, running far-to-near inside the same rounded rectangle, with the hairline
+   kept as its edge. Both are a touch lighter than the sheet they sit on, so the panel reads as laid
+   **on** the surface rather than drawn on it, and the fill is smooth rather than flat.
+2. **Every swatch mutes again** — a second quarter of saturation, hue and lightness held, the same
+   transform D-189 applied once. Swatch 1 is untouched: it is the panel's own colour and is painted by
+   the gradient, so it has no saturation of its own to lose.
+3. **S5b is the sheet filled in.** The Title section reads **`study`** and the Description **`math`**
+   (C-071, C-072) in `color.sheetTyped` — black, because a typed value is ink and the prompts around it
+   are grey. Same size and weight either way: typing into the sheet moves nothing.
+4. **S5b's chosen swatch is the red**, swatch 9, so the demonstration shows a plan being made in a
+   colour rather than in the sheet's own blue. S5 keeps the blue.
+5. **S6's planet is born in that red.** `color.swatch.9` is the planet's colour, so the plan that was
+   just made and the body that appears from it are visibly the same thing.
+
+**Why the first swatch had to follow the box.** It is the surface's own colour, painted by gradient
+rather than by hex (D-197). Once the picker sat inside a lighter panel, "the surface" at that point was
+the panel, not the sheet — so the disc now paints `boxFill` in the **box's** coordinates and its offset
+is measured from the box's top. **`scripts/verify.py`'s colour probe is what makes that safe**: it
+compares the disc's centre against the panel 26 pt beside it, and it would fail the moment the two
+drifted. There is a second trap here, found and fixed on the sheet while making this change: an SVG
+gradient without `gradientUnits="userSpaceOnUse"` scales to the shape's own box, so a 28 pt disc takes
+nearly a flat slice of it and the fill would have been wrong while looking almost right.
+
+**What is deliberately not touched.** The form's geometry: same box, same radius, same five sections,
+same dividers, same picker rows, same type. The change is colour and ink only, which is why nothing in
+`verify.py`'s sixteen geometry measurements moves.
+
+**Status:** decided by the founder, implemented by assistant. Unrendered; the sheet shows it.

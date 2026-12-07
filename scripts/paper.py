@@ -69,8 +69,8 @@ BEATS = [
         ("sun", "sun"),
         ("counter", None),
     ]),
-    ("S5", "sheet", [("sheet", "plan.sheet", "C-013"), ("marker", None, "the seven fields are a stack")]),
-    ("S5b", "sheetSkipped", [("sheet", "plan.sheet", "C-014"), ("marker", None, "blurred — Tier B, the render's")]),
+    ("S5", "sheet", [("sheet", "plan.sheet", "C-013", "S5"), ("marker", None, "the seven fields are a stack")]),
+    ("S5b", "sheetSkipped", [("sheet", "plan.sheet", "C-014", "S5b"), ("marker", None, "blurred — Tier B, the render's")]),
     ("S6", "planetBorn", [
         ("born", None, "the planet arriving around the sun"),
         ("score", None),
@@ -463,7 +463,8 @@ def main(argv):
                 notes.append("the count · a W badge centred on the digit, in the point gold")
             elif kind == "sheet":
                 # the surface (a blurred rim and a shaded fill) then the form inside it (D-155/156)
-                _, element, copy_id = item
+                _, element, copy_id, which = item
+                filled = which == "S5b"      # the demonstrated plan: a title, a description, a red chosen
                 row = layout["elements"][element]
                 (xa, xv), = [(k, v) for k, v in row["x"].items()]
                 (ya, yv), = [(k, v) for k, v in row["y"].items()]
@@ -506,6 +507,22 @@ def main(argv):
                 form_h = sec * 5 + picker_h
                 block_bottom = token(tokens, "chrome.sheet.blockBottom", 64)
                 top = base_y - block_bottom - form_h   # the form, and the box around it (D-177…179)
+                # the box is a panel now: a fill a touch lighter than the sheet, far end to near end,
+                # with the hairline kept as its edge (D-203)
+                box = token(tokens, "color.sheetBox", "#C5D3E0")
+                box_deep = token(tokens, "color.sheetBoxDeep", "#BDCDDB")
+                box_r = token(tokens, "chrome.field.boxRadius", 20)
+                body.append(
+                    f'<defs><linearGradient id="boxfill" x1="0" y1="0" x2="0" y2="1">'
+                    f'<stop offset="0" stop-color="{box_deep}"/><stop offset="1" stop-color="{box}"/>'
+                    f'</linearGradient>'
+                    # the same fill in the panel's own coordinates, so anything that must be the panel's
+                    # colour can take it verbatim instead of guessing a hex (D-203)
+                    f'<linearGradient id="boxcolor" gradientUnits="userSpaceOnUse" '
+                    f'x1="0" y1="{top:g}" x2="0" y2="{top + form_h:g}">'
+                    f'<stop offset="0" stop-color="{box_deep}"/><stop offset="1" stop-color="{box}"/>'
+                    f'</linearGradient></defs>'
+                )
 
                 def text_at(top_y, text, size, colour, x, width, align):
                     texts.append(
@@ -520,7 +537,7 @@ def main(argv):
                 body.append(
                     f'<rect x="{Tokens_cell:g}" y="{top:g}" '
                     f'width="{8 * Tokens_cell:g}" height="{form_h:g}" '
-                    f'rx="{token(tokens, "chrome.field.boxRadius", 20):g}" fill="none" '
+                    f'rx="{token(tokens, "chrome.field.boxRadius", 20):g}" fill="url(#boxfill)" '
                     f'stroke="{ink}" stroke-width="{sep_w:g}"/>'
                 )
 
@@ -529,9 +546,10 @@ def main(argv):
                     (words.get("C-066", "Gate"), None),
                     (words.get("C-024", "Repeat"), None),
                     ((words.get("C-067", "Day"), words.get("C-068", "Time")), None),
-                    (words.get("C-022", "Description"), None),
-                    (words.get("C-021", "Title"), title_size),
+                    (words.get("C-072" if filled else "C-022", "Description"), None),
+                    (words.get("C-071" if filled else "C-021", "Title"), title_size),
                 ]
+                typed = token(tokens, "color.sheetTyped", "#000000")   # a value, not a prompt (D-203)
                 heights = [picker_h] + [sec] * 5
                 for i, (label, size) in enumerate(rows):
                     y = top + sum(heights[:i])
@@ -560,15 +578,19 @@ def main(argv):
                         grid_x2 = grid_x - 1.5 * (sw + gap)      # eleven: one pitch more to the left
 
                         ring = token(tokens, "chrome.swatch.ring", 8)
+                        # S5 has the page's own blue chosen; S5b has the red, which is what the planet on
+                        # S6 is then born in (D-203)
+                        chosen = 8 if filled else 0
 
                         def dot(i, cx, cy):
-                            # the first *is* the page's own colour — the sheet's gradient in page
-                            # coordinates, so it lands on whatever the surface reads at that point
-                            # (D-189, D-197); a flat hex could not
+                            # the first *is* the page's own colour — now the **panel's**, since the
+                            # picker sits inside the box: the box's gradient in the box's coordinates,
+                            # so it lands on whatever the surface reads at that point (D-189, D-197,
+                            # D-203). A flat hex could not, and the verifier samples it.
                             if i == 0:
                                 body.append(
                                     f'<circle cx="{cx:g}" cy="{cy:g}" r="{sw / 2:g}" '
-                                    f'fill="url(#pagecolor)"/>'
+                                    f'fill="url(#boxcolor)"/>'
                                 )
                             else:
                                 colour = token(tokens, f"color.swatch.{i + 1}", "#5B8DEF")
@@ -581,7 +603,7 @@ def main(argv):
                                 f'<circle cx="{cx:g}" cy="{cy:g}" r="{sw / 2 - sep_w:g}" '
                                 f'fill="none" stroke="{ink}" stroke-width="{sep_w:g}"/>'
                             )
-                            if i == 0:      # the selection ring, in the dividers' style (D-188)
+                            if i == chosen:  # the selection ring, in the dividers' style (D-188, D-203)
                                 body.append(
                                     f'<circle cx="{cx:g}" cy="{cy:g}" r="{(sw + ring) / 2:g}" '
                                     f'fill="none" stroke="{ink}" stroke-width="{sep_w:g}"/>'
@@ -601,11 +623,12 @@ def main(argv):
                     else:
                         s_here = size or body_size
                         weight_here = 300 if size else 400      # the Title takes the lighter face (D-171)
+                        ink_here = typed if (filled and label in (words.get("C-071"), words.get("C-072"))) else ink
                         texts.append(
                             f'<div class="copy" style="top:{bottom - (sec + s_here * 1.41) / 2:g}px;'
                             f' left:{gutter:g}px; width:{canvas["width"] - 2 * gutter:g}px;'
                             f' font-size:{s_here:g}px; line-height:{s_here * 1.41:g}px;'
-                            f' font-weight:{weight_here}; color:{ink}; text-align:center">{html.escape(label)}</div>'
+                            f' font-weight:{weight_here}; color:{ink_here}; text-align:center">{html.escape(label)}</div>'
                         )
                 notes.append(f"{element} — the surface, its rim, and the form")
             elif kind == "arc":
@@ -634,10 +657,13 @@ def main(argv):
                 oy = -orbit * aspect * math.sin(angle)
                 px = cx + ox * math.cos(tilt) - oy * math.sin(tilt)
                 py = cy + ox * math.sin(tilt) + oy * math.cos(tilt)
+                # the planet is born in the colour S5b chose — the picker's red — so the plan that was
+                # just made and the body that appears from it are visibly the same thing (D-203)
+                born_colour = token(tokens, "color.swatch.9", "#C06E62")
                 body.append(
                     f'<defs><radialGradient id="bornplanet" cx="0.34" cy="0.30" r="0.9">'
-                    f'<stop offset="0" stop-color="{sheet}"/>'
-                    f'<stop offset="1" stop-color="{sheet}" stop-opacity="0.55"/>'
+                    f'<stop offset="0" stop-color="{born_colour}"/>'
+                    f'<stop offset="1" stop-color="{born_colour}" stop-opacity="0.55"/>'
                     f'</radialGradient></defs>'
                 )
                 body.append(f'<circle cx="{cx}" cy="{cy:g}" r="{avatar * 1.35 / 2:g}" fill="{planet}"/>')

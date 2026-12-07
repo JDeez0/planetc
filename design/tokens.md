@@ -103,16 +103,19 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `chrome.field.inset` | dimension | `16pt` | P | S1 | the form's inner rail, inside the box's edge — the dividers run the full box, the content stops here (D-178) |
 | `chrome.field.boxRadius` | dimension | `20pt` | P | S1 | the corner radius of the hairline box the whole form sits in (D-177) |
 | `chrome.separator.width` | dimension | `0.5pt` | P | S1 | the hairline between form groups — a separator, not a rule |
+| `color.sheetBox` | color | `#C5D3E0` | P | S5 | the form's box, filled a touch lighter than the sheet it sits on, near end — the box is a panel of its own now, not an outline (D-203) |
+| `color.sheetBoxDeep` | color | `#BDCDDB` | P | S5 | the same box's far end, a hair darker, so the fill runs and the panel is smooth rather than flat (D-203) |
+| `color.sheetTyped` | color | `#000000` | P | S5 | a value the user has typed into the sheet — the Title and Description as words rather than as prompts. Black, because a typed value is ink on paper and the sheet's own labels are grey (D-203) |
 | `color.swatch.1` | color | `#8FA5BA` | P | S1 | the colour picker's swatch 1 of eleven — muted a quarter, the surface's own colour, painted with the sheet's own gradient clipped to the disc rather than with this hex, since no one value of a gradient is exact on it (D-189, D-197) |
-| `color.swatch.2` | color | `#5298CC` | P | S1 | the colour picker's swatch 2 of eleven — muted a quarter, the picker's top row, running cool from the page's blue (D-189) |
-| `color.swatch.3` | color | `#40A29A` | P | S1 | the colour picker's swatch 3 of eleven — muted a quarter, the picker's top row, running cool from the page's blue (D-189) |
-| `color.swatch.4` | color | `#44A36D` | P | S1 | the colour picker's swatch 4 of eleven — muted a quarter, the picker's top row, running cool from the page's blue (D-189) |
-| `color.swatch.5` | color | `#8AB550` | P | S1 | the colour picker's swatch 5 of eleven — muted a quarter, the picker's top row, running cool from the page's blue (D-189) |
-| `color.swatch.6` | color | `#8D6AC1` | P | S1 | the colour picker's swatch 6 of eleven — muted a quarter, the picker's bottom row, running warm-to-violet from its left (D-189) |
-| `color.swatch.7` | color | `#BA69A2` | P | S1 | the colour picker's swatch 7 of eleven — muted a quarter, the picker's bottom row, running warm-to-violet from its left (D-189) |
-| `color.swatch.8` | color | `#C75A74` | P | S1 | the colour picker's swatch 8 of eleven — muted a quarter, the picker's bottom row, running warm-to-violet from its left (D-189) |
-| `color.swatch.9` | color | `#D06352` | P | S1 | the colour picker's swatch 9 of eleven — muted a quarter, the picker's bottom row, running warm-to-violet from its left (D-189) |
-| `color.swatch.10` | color | `#D68A3D` | P | S1 | the colour picker's swatch 10 of eleven — muted a quarter, the picker's bottom row, running warm-to-violet from its left (D-189) |
+| `color.swatch.2` | color | `#6196BD` | P | S1 | the colour picker's swatch 2 of eleven — muted **twice** — a quarter of the saturation twice over, the picker's top row, running cool from the page's blue (D-189) |
+| `color.swatch.3` | color | `#4C9690` | P | S1 | the colour picker's swatch 3 of eleven — muted **twice** — a quarter of the saturation twice over, the picker's top row, running cool from the page's blue (D-189) |
+| `color.swatch.4` | color | `#50976F` | P | S1 | the colour picker's swatch 4 of eleven — muted **twice** — a quarter of the saturation twice over, the picker's top row, running cool from the page's blue (D-189) |
+| `color.swatch.5` | color | `#88A85D` | P | S1 | the colour picker's swatch 5 of eleven — muted **twice** — a quarter of the saturation twice over, the picker's top row, running cool from the page's blue (D-189) |
+| `color.swatch.6` | color | `#8F75B6` | P | S1 | the colour picker's swatch 6 of eleven — muted **twice** — a quarter of the saturation twice over, the picker's bottom row, running warm-to-violet from its left (D-189) |
+| `color.swatch.7` | color | `#B0739E` | P | S1 | the colour picker's swatch 7 of eleven — muted **twice** — a quarter of the saturation twice over, the picker's bottom row, running warm-to-violet from its left (D-189) |
+| `color.swatch.8` | color | `#B9687B` | P | S1 | the colour picker's swatch 8 of eleven — muted **twice** — a quarter of the saturation twice over, the picker's bottom row, running warm-to-violet from its left (D-189) |
+| `color.swatch.9` | color | `#C06E62` | P | S1 | the colour picker's swatch 9 of eleven — muted **twice** — a quarter of the saturation twice over, the picker's bottom row, running warm-to-violet from its left (D-189) |
+| `color.swatch.10` | color | `#C38A50` | P | S1 | the colour picker's swatch 10 of eleven — muted **twice** — a quarter of the saturation twice over, the picker's bottom row, running warm-to-violet from its left (D-189) |
 | `color.sheetInk` | color | `#5E6B77` | P | S1 | the plan sheet's one ink: every label **and** every divider use it (founder, 6 Dec; D-168) |
 | `chrome.sheet.glow` | dimension | `40pt` | P | S1 | the blur radius of the glow that rims the sheet's curve — 18 measured as an outline at 15 pt, so it spreads four times as far at two-thirds the weight (D-155, D-196) |
 | `chrome.sheet.height` | dimension | `698pt` | P | S1 | the plan sheet's height, measured from the screen's top edge; its bottom edge is the curve (D-151) |
@@ -180,4 +183,4 @@ the screen to make.
 | Retired | Replaced by | Date |
 |---|---|---|
 | — | — | — |
-| `color.swatch.11` | color | `#D0B443` | P | S1 | the colour picker's swatch 11 of eleven — muted a quarter, the picker's bottom row, running warm-to-violet from its left (D-189) |
+| `color.swatch.11` | color | `#BEA955` | P | S1 | the colour picker's swatch 11 of eleven — muted **twice** — a quarter of the saturation twice over, the picker's bottom row, running warm-to-violet from its left (D-189) |

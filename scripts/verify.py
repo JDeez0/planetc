@@ -237,10 +237,11 @@ def main(argv):
         check("bottom row y", bot_y, bottom[0][1])
     check("swatches found", 10, len(found))
 
-    # the first swatch is the page's own colour, so it must match the surface beside it: the sheet's
-    # gradient drawn in page coordinates and clipped to the disc (D-197). A derivation that has drifted
-    # — the one number here that is derived rather than stated — shows up as a step; nothing else in
-    # this file measures colour, and four renders of geometry could not see it.
+    # the first swatch is the **panel's** own colour, so it must match the surface beside it: the box's
+    # gradient drawn in the box's coordinates and clipped to the disc (D-197, D-203). A derivation that
+    # has drifted — `distanceFromBoxTop` is the one number here that is derived rather than stated —
+    # shows up as a step; nothing else in this file measures colour, and four renders of geometry could
+    # not see it. It is also what will catch the box's fill and the disc's paint parting company.
     one_x = rail_l + label_w + gap + swatch / 2
     disc, near = shot.rgb(one_x, top_y), shot.rgb(one_x + 26, top_y)
     if disc and near:

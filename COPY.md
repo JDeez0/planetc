@@ -39,6 +39,8 @@ From the S5 demonstration table. These are the only field labels that exist.
 
 | ID | String | Notes |
 |---|---|---|
+| C-071 | `study` | S5b plan sheet | The Title field **filled in**, so the sheet shows a value rather than a prompt — black ink, founder's word (6 Dec; D-203) |
+| C-072 | `math` | S5b plan sheet | The Description field filled in, same treatment and same day (D-203) |
 | C-021 | `Title?` | S5 plan sheet | The Title input's placeholder, in the wordmark size (founder, 6 Dec); a question since the same day |
 | C-022 | `Description?` | S5 plan sheet | The Description field's placeholder, body size; a question since 6 Dec |
 | C-023 | **No longer placed:** split into `Day` and `time` columns on 6 Dec (D-156). |

@@ -66,6 +66,12 @@ enum Copy {
     /// C-020 · S8 close
     static let c020 = "good luck."
 
+    /// C-071 · S5b plan sheet
+    static let c071 = "study"
+
+    /// C-072 · S5b plan sheet
+    static let c072 = "math"
+
     /// C-021 · S5 plan sheet
     static let c021 = "Title?"
 

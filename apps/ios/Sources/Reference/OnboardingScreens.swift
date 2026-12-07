@@ -74,8 +74,9 @@ struct OnboardingScreen: View {
         case .planetBorn:
             // S6: the same sky and the same sun as everywhere else, with a planet arriving **orbiting**
             // it — `planet.born` across, on an orbit of `planet.orbit.radius` at `planet.orbit.angle`,
-            // so it sits near the sun and never on top of it (founder, 6 Dec; D-169). The colour is the
-            // sheet's, because the new thing is the sheet's blue and not a planet from the palette.
+            // so it sits near the sun and never on top of it (founder, 6 Dec; D-169). Its colour is the
+            // swatch S5b has selected, so the thing that was just made is visibly the thing that was
+            // chosen — a red plan, a red planet (D-203).
             StarField(size: canvas).opacity(0.5)
             bornOrbit
             sunAvatar
@@ -85,7 +86,7 @@ struct OnboardingScreen: View {
             // Size is unchanged: the gradient shades the disc, it does not resize it.
             PlanetBody(
                 radius: Tokens.Planet.born / 2,
-                colour: Tokens.Palette.sheet,
+                colour: chosenSwatchColour,
                 isSpent: false
             )
             .position(orbitingPlanetCentre)
@@ -441,13 +442,23 @@ struct OnboardingScreen: View {
                     // `12 × cell` and the form is `6 × chrome.field.height` — two expressions that are
                     // equal only while a section is two cells, which is the relationship D-177 records.
                     ZStack(alignment: .bottom) {
+                        // The box is a **panel**, not an outline: a fill a touch lighter than the sheet
+                        // it sits on, running from its far end to its near end so the surface is smooth
+                        // rather than flat, with the hairline kept as its edge (founder, 6 Dec; D-203).
                         RoundedRectangle(cornerRadius: Tokens.Chrome.fieldBoxRadius, style: .continuous)
-                            .strokeBorder(Tokens.Palette.sheetInk, lineWidth: Tokens.Chrome.separatorWidth)
+                            .fill(boxFill)
+                            .overlay {
+                                RoundedRectangle(
+                                    cornerRadius: Tokens.Chrome.fieldBoxRadius,
+                                    style: .continuous
+                                )
+                                .strokeBorder(Tokens.Palette.sheetInk, lineWidth: Tokens.Chrome.separatorWidth)
+                            }
                             .frame(
                                 width: 8 * Tokens.Grid.cell,
                                 // the box wraps the form, so its height is the form's: five sections
                                 // and the picker's taller one
-                                height: 5 * Tokens.Chrome.fieldHeight + Tokens.Chrome.fieldPickerHeight
+                                height: boxHeight
                             )
                         sheetForm
                     }
@@ -477,13 +488,20 @@ struct OnboardingScreen: View {
         // Five sections of `chrome.field.height` — two cells each — so **every divider falls on a 40 pt
         // line**, and each section's content is centred between the two lines that bound it. Bottom
         // up: Title, Description, the date pair, repeat, gate (founder, 6 Dec; D-168).
+        // S5b shows the sheet **filled in** — the Title reads `study` and the Description `math`, in the
+        // black of typed ink rather than the grey of a prompt — and the picker's red is chosen, so the
+        // panel being demonstrated is the one the next screen's planet is born from (founder, 6 Dec;
+        // D-203). Everything else on both beats is the same screen.
         VStack(spacing: 0) {
             section(colourPicker, height: Tokens.Chrome.fieldPickerHeight)
             section(row(Copy.c066))
             section(row(Copy.c024))
             section(datePair)
-            section(row(Copy.c022))
-            section(row(Copy.c021, large: true), dividerBelow: false)
+            section(row(beat == .sheetSkipped ? Copy.c072 : Copy.c022, typed: beat == .sheetSkipped))
+            section(
+                row(beat == .sheetSkipped ? Copy.c071 : Copy.c021, large: true, typed: beat == .sheetSkipped),
+                dividerBelow: false
+            )
         }
         .frame(maxWidth: .infinity)
     }
@@ -593,11 +611,12 @@ struct OnboardingScreen: View {
         ZStack {
             if index == 0 {
                 Rectangle()
-                    .fill(sheetFill)
-                    .frame(width: Tokens.Chrome.swatchSize, height: Tokens.Chrome.sheetHeight)
-                    // the gradient's top edge sits `distanceFromSheetTop` above the disc's centre, so
-                    // the disc lands on exactly the part of the page it sits over
-                    .offset(y: Tokens.Chrome.swatchSize / 2 - distanceFromSheetTop(row: row))
+                    .fill(boxFill)
+                    .frame(width: Tokens.Chrome.swatchSize, height: boxHeight)
+                    // the gradient's top edge sits `distanceFromBoxTop` above the disc's centre, so the
+                    // disc lands on exactly the part of the **box** it sits over — the picker is inside
+                    // the panel, so the page's colour at that place is the panel's, not the sheet's
+                    .offset(y: Tokens.Chrome.swatchSize / 2 - distanceFromBoxTop(row: row))
             } else {
                 Circle().fill(colour)
             }
@@ -609,8 +628,32 @@ struct OnboardingScreen: View {
         }
     }
 
-    /// The selected swatch: the first, because it is the sheet's own blue (D-188).
-    private var selectedSwatch: Int { 0 }
+    /// The selected swatch. On S5 it is the first — the sheet's own blue (D-188). On S5b it is the
+    /// **red**, because the screen is demonstrating a plan being made and the next beat's planet is born
+    /// from that colour (founder, 6 Dec; D-203). The red is swatch 9, the warmest of the eleven.
+    private var selectedSwatch: Int { beat == .sheetSkipped ? 8 : 0 }
+
+    /// The colour a plan is made in, when the demonstration is filling the sheet in: the ninth swatch.
+    private var chosenSwatchColour: Color { Tokens.Palette.swatch9 }
+
+    /// The form's box, as a height and a fill. The box and the form share a bottom edge, so the box's
+    /// height is the form's: the picker's taller section and five full ones (D-177).
+    private var boxHeight: CGFloat {
+        5 * Tokens.Chrome.fieldHeight + Tokens.Chrome.fieldPickerHeight
+    }
+
+    /// The box's fill — a touch lighter than the sheet beneath it, from its far end to its near end, so
+    /// the panel reads as something laid **on** the surface rather than as a line drawn on it (D-203).
+    /// The first swatch paints itself with this value, for the same reason it paints itself with
+    /// `sheetFill`: a disc filled with the page's colour is only that colour if it is filled with the
+    /// page's own gradient (D-197).
+    private var boxFill: LinearGradient {
+        LinearGradient(
+            colors: [Tokens.Palette.sheetBoxDeep, Tokens.Palette.sheetBox],
+            startPoint: .top,
+            endPoint: .bottom
+        )
+    }
 
     /// The sheet's fill, from the far end at the top edge to the near end at the base — the page's own
     /// colour, and the source of the first swatch's paint (D-155, D-197).
@@ -626,6 +669,12 @@ struct OnboardingScreen: View {
     /// standoff from the base, the five full sections under the picker, the picker's own section, the
     /// padding above its block of swatches, and half a swatch to the row's centre. Written as those
     /// terms rather than as 126, so moving the picker moves the first swatch's colour with it.
+    /// The same distance, measured from the panel's own top edge — the box is `boxHeight` tall and its
+    /// bottom shares the form's, so the two are one subtraction apart.
+    private func distanceFromBoxTop(row: Int) -> CGFloat {
+        distanceFromSheetTop(row: row) - (Tokens.Chrome.sheetHeight - Tokens.Chrome.sheetBlockBottom - boxHeight)
+    }
+
     private func distanceFromSheetTop(row: Int) -> CGFloat {
         let block = 2 * Tokens.Chrome.swatchSize + Tokens.Chrome.swatchRowGap
         let above = Tokens.Chrome.sheetHeight - Tokens.Chrome.sheetBlockBottom
@@ -666,7 +715,10 @@ struct OnboardingScreen: View {
         }
     }
 
-    private func row(_ label: String, large: Bool = false) -> some View {
+    /// One field's run. `typed` is the difference between a **prompt** and a **value**: a prompt is the
+    /// sheet's grey ink, a value is black — the same size and weight either way, so typing into the sheet
+    /// does not move a single thing (D-203).
+    private func row(_ label: String, large: Bool = false, typed: Bool = false) -> some View {
         Text(label)
             .padding(.horizontal, Tokens.Chrome.fieldInset)
             .typeStyle(
@@ -674,7 +726,7 @@ struct OnboardingScreen: View {
                 // 28 pt regular reads heavier than 22 pt regular, so the larger step takes the
                 // lighter weight and the two match stroke for stroke (founder, 6 Dec; D-171)
                 weight: large ? Tokens.TypeScale.Weight.light : Tokens.TypeScale.Weight.regular,
-                color: Tokens.Palette.sheetInk
+                color: typed ? Tokens.Palette.sheetTyped : Tokens.Palette.sheetInk
             )
             .frame(maxWidth: .infinity, alignment: .center)
     }
