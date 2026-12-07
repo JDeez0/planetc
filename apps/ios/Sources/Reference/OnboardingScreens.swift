@@ -470,16 +470,24 @@ struct OnboardingScreen: View {
             .frame(maxWidth: .infinity, alignment: .center)
     }
 
-    /// An option: a capsule, unselected, in the sheet's own ink.
+    /// An option: the same capsule as `continue` — its height, its stroke, its padding, its label
+    /// size and weight — in the sheet's own ink instead of the accent (founder, 6 Dec; D-166).
     private func chip(_ label: String) -> some View {
         Text(label)
-            .typeStyle(Tokens.TypeScale.statement, color: Tokens.Palette.base.opacity(0.75))
-            .padding(.horizontal, Tokens.Chrome.fieldGap)
-            .frame(height: Tokens.Chrome.fieldChipHeight)
-            .background(
-                Capsule().strokeBorder(Tokens.Palette.base.opacity(0.25), lineWidth: 1)
+            .typeStyle(
+                Tokens.TypeScale.buttonLabel,
+                weight: Tokens.TypeScale.Weight.regular,
+                color: Tokens.Palette.base.opacity(0.75)
             )
-            .frame(height: Tokens.Chrome.fieldHeight)   // centre the chip in the row it shares
+            .padding(.horizontal, Tokens.Chrome.buttonPadX)
+            .frame(height: Tokens.Chrome.buttonHeight)
+            .background(
+                Capsule().strokeBorder(
+                    Tokens.Palette.base.opacity(0.25),
+                    lineWidth: Tokens.Chrome.buttonStroke
+                )
+            )
+            .frame(height: Tokens.Chrome.fieldHeight)   // centre the capsule in its section
     }
 
     /// S6b: the semicircular arc, split into `me` and `Test`, above the held diamond.

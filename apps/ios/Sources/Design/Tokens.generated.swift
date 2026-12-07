@@ -94,12 +94,11 @@ enum Tokens {
         static let buttonHeight: CGFloat = 44
         static let buttonPadX: CGFloat = 14
         static let buttonStroke: CGFloat = 1
-        static let fieldChipHeight: CGFloat = 40
         static let fieldColumnLeft: CGFloat = 100
         static let fieldColumnRight: CGFloat = 300
         static let fieldGap: CGFloat = 48
-        static let fieldHeight: CGFloat = 56
-        static let fieldTitleHeight: CGFloat = 72
+        static let fieldHeight: CGFloat = 100
+        static let fieldTitleHeight: CGFloat = 100
         static let gutter: CGFloat = 24
         static let pillPadX: CGFloat = 26
         static let pillPadY: CGFloat = 14

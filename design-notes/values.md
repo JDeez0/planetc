@@ -71,9 +71,8 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `chrome.badge.radius` | `4 pt` | P | S1 |
 | `chrome.sheet.height` | `654 pt` | P | S1 |
 | `chrome.sheet.glow` | `18 pt` | P | S1 |
-| `chrome.field.height` | `56 pt` | P | S1 |
-| `chrome.field.titleHeight` | `72 pt` | P | S1 |
-| `chrome.field.chipHeight` | `40 pt` | P | S1 |
+| `chrome.field.height` | `100 pt` | P | S1 |
+| `chrome.field.titleHeight` | `100 pt` | P | S1 |
 | `chrome.field.gap` | `48 pt` | P | S1 |
 | `chrome.sheet.blockBottom` | `96 pt` | P | S1 |
 | `chrome.separator.width` | `0.5 pt` | P | S1 |

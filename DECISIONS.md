@@ -185,6 +185,7 @@ may be built on them.
 163. 2026-12-06 — S4 says `a W`, with the break kept
 164. 2026-12-06 — The sheet's pairs take fixed columns at 2.5 and 7.5
 165. 2026-12-06 — The score sits on the x = 9 line
+166. 2026-12-06 — Sections are 100 pt, and the chips are the `continue` capsule
 
 ## Current truth (read first)
 
@@ -4125,5 +4126,33 @@ asked for the line, and two right edges four points apart read as an error).
 **Consequences.** The count moves 18 pt left, and its badge moves with it. The row is `count` in the
 manifest, shared by both screens, so "across all screens" is structural rather than repeated. Nothing
 else moves; this is a position, not a re-composition.
+
+**Status:** decided by founder (6 Dec).
+
+## 2026-12-06 — Sections are 100 pt, and the chips are the `continue` capsule
+
+**Decision.** Two changes to S5's form:
+
+1. **Every field section is 100 pt tall** — `chrome.field.height` and `chrome.field.titleHeight` are both
+   100; only the Title's *type* is larger.
+2. **The `repeat` / `gate` chips are the `continue` capsule** in every respect but colour: capsule shape,
+   `chrome.button.height` (44), `chrome.button.stroke` (1), `chrome.button.padX` (14), and the label at
+   `buttonLabel` (21 pt) in regular weight — drawn in the sheet's ink instead of the accent.
+   `chrome.field.chipHeight` is deleted, since the chip is no longer a thing of its own size.
+
+**Why.** The founder, 6 Dec: *"make each field section of s5 be 100pts tall. make the pills around repeat
+and gate match the shape/style/height/other spacing (except color) of the pill excapsulating 'continue'."*
+
+**Alternatives.** Keep a 40 pt chip and add padding to match the optical gap (rejected: the founder named
+the capsule as the reference, and matching its numbers is the only version that stays matched when the
+capsule changes). Keep `field.titleHeight` at 72 (rejected: "each field section" is not "most of them").
+
+**Consequences.** The sheet's form now runs on two numbers — a section is 100, and the gap between
+sections is 48 — so the block is roughly 4 × 148 = 592 tall before its standing-off-the-curve inset,
+which is most of the 654 pt sheet. It fits today because the Title's section is the last one and sits
+above nothing; if a fifth section is ever added it will not, and that is the number to revisit rather
+than the sheet's height. The chips at 21 pt are now a point smaller than the `Day`/`time` labels beside
+them at 22, which is what "match `continue`" means and is worth checking on the render: if the pairs look
+mismatched, the honest fix is the pairs, not the chip. Compile gate green.
 
 **Status:** decided by founder (6 Dec).

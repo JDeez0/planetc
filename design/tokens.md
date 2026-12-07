@@ -87,9 +87,8 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `chrome.pillPadY` | dimension | `14pt` | P | S1 | the pill's vertical padding; its label's baseline is placed through it |
 | `chrome.pillRadius` | dimension | `14pt` | P | S1 | the pill's corner radius |
 | `avatar.diameter` | dimension | `56pt` | P | S1→S12 | the five circles offered in onboarding S2, and the sun's avatar thereafter |
-| `chrome.field.height` | dimension | `56pt` | P | S1 | a form row — the minimum touch target, so a row is also a thing you can hit (D-156) |
-| `chrome.field.titleHeight` | dimension | `72pt` | P | S1 | the Title row, which carries larger type |
-| `chrome.field.chipHeight` | dimension | `40pt` | P | S1 | the `repeat` / `gate` chips |
+| `chrome.field.height` | dimension | `100pt` | P | S1 | a field section's height on the plan sheet — a section, not a row (D-166) |
+| `chrome.field.titleHeight` | dimension | `100pt` | P | S1 | the Title section, the same height as the others; only its type is larger |
 | `chrome.field.gap` | dimension | `48pt` | P | S1 | the gap between two things side by side |
 | `chrome.sheet.blockBottom` | dimension | `96pt` | P | S1 | the sheet's form block stands this far off its curved base |
 | `chrome.field.columnLeft` | dimension | `100pt` | P | S1 | the left of a pair — the centre of the first button, at 2.5 cells (D-164) |

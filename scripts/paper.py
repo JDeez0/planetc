@@ -454,12 +454,15 @@ def main(argv):
                 title_size = token(tokens, "type.size.wordmark.size", 28)
                 row_h = token(tokens, "chrome.field.height", 56)
                 title_h = token(tokens, "chrome.field.titleHeight", 72)
-                chip_h = token(tokens, "chrome.field.chipHeight", 40)
+                chip_h = token(tokens, "chrome.button.height", 44)
                 gap = token(tokens, "chrome.field.gap", 48)
                 sep_w = token(tokens, "chrome.separator.width", 0.5)
                 sep_colour = token(tokens, "color.separator", "#D6DEE5")
                 col_left = token(tokens, "chrome.field.columnLeft", 100)
                 col_right = token(tokens, "chrome.field.columnRight", 300)
+                chip_pad = token(tokens, "chrome.button.padX", 14)
+                chip_stroke = token(tokens, "chrome.button.stroke", 1)
+                chip_label = token(tokens, "type.size.statement.size", 22) - 1
 
                 def text_at(top, text, size, colour, x, width, align):
                     texts.append(
@@ -488,12 +491,12 @@ def main(argv):
                 y -= gap + row_h
                 chip_y = y + (row_h - chip_h) / 2
                 for label, cx in (("repeat", col_left), ("gate", col_right)):
-                    cw = body_size * 2.9
+                    cw = chip_label * 2.9 + chip_pad * 2      # the continue capsule's own geometry
                     body.append(
                         f'<rect x="{cx - cw / 2:g}" y="{chip_y:g}" width="{cw:g}" height="{chip_h:g}" '
-                        f'rx="{chip_h / 2:g}" fill="none" stroke="#0B0B1040" stroke-width="1"/>'
+                        f'rx="{chip_h / 2:g}" fill="none" stroke="#0B0B1040" stroke-width="{chip_stroke:g}"/>'
                     )
-                    text_at(chip_y + (chip_h - body_size * 1.41) / 2, label, body_size, "#0B0B10cc",
+                    text_at(chip_y + (chip_h - chip_label * 1.41) / 2, label, chip_label, "#0B0B10cc",
                             cx - 60, 120, "center")
                 notes.append(f"{element} — the surface, its rim, and the form")
             elif kind == "arc":
