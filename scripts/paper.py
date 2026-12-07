@@ -508,10 +508,11 @@ def main(argv):
                         gap = token(tokens, "chrome.swatch.gap", 12)
                         label_w = token(tokens, "chrome.swatch.labelWidth", 70)
                         inset = token(tokens, "chrome.field.inset", 16)
-                        block_h = sw * 2 + gap
+                        row_gap = token(tokens, "chrome.swatch.rowGap", 8)
+                        block_h = sw * 2 + row_gap
                         btop = y + (sec_here - block_h) / 2
                         rail_l = Tokens_cell + inset
-                        cy1, cy2 = btop + sw / 2, btop + sw + gap + sw / 2
+                        cy1, cy2 = btop + sw / 2, btop + sw + row_gap + sw / 2
                         text_at(cy1 - line_h / 2, words.get("C-069", "Color:"), body_size, ink,
                                 rail_l, label_w, "left")
                         grid_x = rail_l + label_w + gap

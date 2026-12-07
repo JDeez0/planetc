@@ -99,6 +99,7 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `chrome.swatch.gap` | `16 pt` | P | S1 |
 | `chrome.swatch.labelWidth` | `68 pt` | P | S1 |
 | `chrome.swatch.ring` | `8 pt` | P | S1 |
+| `chrome.swatch.rowGap` | `8 pt` | P | S1 |
 | `avatar.diameter` | `56 pt` | P | S1→S12 |
 | `grid.cell` | `40 pt` | P | S1 |
 | `dub.width` | `200 pt` | P | S1 |

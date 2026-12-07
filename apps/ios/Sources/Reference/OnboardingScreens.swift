@@ -472,7 +472,9 @@ struct OnboardingScreen: View {
     /// 4 × 12 is the 290 pt rail exactly; 32 + 12 + 32 is 76 inside 100, leaving 12 above and below.
     /// One value, no exceptions.
     private var colourPicker: some View {
-        VStack(spacing: Tokens.Chrome.swatchGap) {
+        // The rows are centred on y = 18.25 already, so "closer to it by the same amount" is a
+        // tighter row gap: 8 rather than the 16 between swatches (founder, 6 Dec; D-190).
+        VStack(spacing: Tokens.Chrome.swatchRowGap) {
             HStack(spacing: Tokens.Chrome.swatchGap) {
                 Text(Copy.c069)
                     .typeStyle(Tokens.TypeScale.statement, color: Tokens.Palette.sheetInk)

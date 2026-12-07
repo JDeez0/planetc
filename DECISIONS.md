@@ -209,6 +209,7 @@ may be built on them.
 187. 2026-12-06 — Every field on the sheet asks
 188. 2026-12-06 — The picker starts at the sheet's own blue, and it is selected
 189. 2026-12-06 — The bottom row reverses, the palette mutes, the first swatch is the page
+190. 2026-12-06 — Both rows step 4 toward y = 18.25, which they already centred on
 
 ## Current truth (read first)
 
@@ -4816,3 +4817,27 @@ whole row reads softer without any one swatch standing out. The ring alone now c
 is why D-188's ring was not decorative.
 
 **Status:** decided by founder (6 Dec); assistant applied the muting as one transform.
+
+## 2026-12-06 — Both rows step 4 toward y = 18.25, which they already centred on
+
+**Decision.** The row gap goes 16 → **8** (`chrome.swatch.rowGap`), so the top row lands at **748** and the
+bottom at **712** — each **4 pt closer to y = 730** (18.25 cells), the same amount, one down and one up.
+
+**Why.** The founder, 6 Dec: *"bring the swatches all (evenly) slightly closer to y=18.25. so the top row will
+move down slightly and the bottom row will move up slightly. all the same amount."*
+
+**What the arithmetic said first.** The two rows were **752 and 708**, and their midpoint is **730** — the
+block was already centred on y = 18.25 exactly, each row 22 pt away from it. So "closer by the same amount"
+cannot mean re-centring, which is a no-op: the only move that takes both rows toward that line by an equal
+amount is a **tighter gap**, and any such move leaves the midpoint where it is. Four points each is the
+project's own step.
+
+**Consequences.** There are now two vertical and horizontal numbers where there was one — `swatch.gap` 16
+across, `swatch.rowGap` 8 between the rows — which is a deliberate split, not a forgotten consolidation: the
+horizontal gap is fixed by the 44 pt pitch the swatches must keep, and the row gap is now a free value. The
+cost is that D-180's even-on-every-side is gone by a wider margin (margins 18, gap 8), and this is the second
+step away from it — the first was the smaller swatches in D-185. If exact evenness matters again, it wants a
+section height that fits the gap, not another nudge.
+
+**Status:** decided by founder (6 Dec); assistant reported that the pair was already centred and took the
+only reading that moves both.

@@ -96,6 +96,7 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `chrome.field.columnLeft` | dimension | `120pt` | P | S1 | the centre of a pair's left word, on x = 3 (D-182) |
 | `chrome.field.columnRight` | dimension | `280pt` | P | S1 | the centre of a pair's right word, on x = 7 (D-182) |
 | `chrome.swatch.size` | dimension | `28pt` | P | S1 | one swatch's circle in the picker — the pitch stays 44, so shrinking it widens the gaps rather than moving the swatches (D-185) |
+| `chrome.swatch.rowGap` | dimension | `8pt` | P | S1 | the gap between the two rows, tighter than the 16 between swatches so both rows sit 4 pt closer to y = 18.25 — which they were already centred on (D-190) |
 | `chrome.swatch.ring` | dimension | `8pt` | P | S1 | how much wider the selected swatch's ring is than the swatch — a hairline in the dividers' own style (D-188) |
 | `chrome.swatch.gap` | dimension | `16pt` | P | S1 | the one gap: between swatches, between rows, and above and below the block — so the spacing is even on every side (D-180) |
 | `chrome.swatch.labelWidth` | dimension | `68pt` | P | S1 | `Color:`'s column: 68 plus one gap of 16 is the 84 that holds the first swatch's centre at 154 (D-185) |
