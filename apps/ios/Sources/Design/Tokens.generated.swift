@@ -15,7 +15,7 @@ enum Tokens {
         static let point = SwiftUI.Color(hex: 0xE9CD8F)
         static let sheet = SwiftUI.Color(hex: 0xB6C8D8)
         static let sheetDeep = SwiftUI.Color(hex: 0x8FA5BA)
-        static let sheetInk = SwiftUI.Color(hex: 0x8E9BA6)
+        static let sheetInk = SwiftUI.Color(hex: 0x76838F)
         static let text = SwiftUI.Color(hex: 0xF2F2F5)
         static let textFaint = SwiftUI.Color(hex: 0x5F5F6C)
         static let textMuted = SwiftUI.Color(hex: 0x9C9CA8)
@@ -62,8 +62,10 @@ enum Tokens {
     }
 
     enum Planet {
-        static let born: CGFloat = 176
+        static let born: CGFloat = 50
         static let diameter: CGFloat = 64
+        static let orbitAngle: CGFloat = 35
+        static let orbitRadius: CGFloat = 64
     }
 
 

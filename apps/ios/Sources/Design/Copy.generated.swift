@@ -73,7 +73,7 @@ enum Copy {
     static let c022 = "Description"
 
     /// C-024 · S5 plan sheet
-    static let c024 = "repeat"
+    static let c024 = "Repeat"
 
     /// C-025 · **No longer placed:** the founder removed the plan sheet's field labels on 6 Dec (D-152).
     static let c025 = "streak?"
@@ -103,12 +103,12 @@ enum Copy {
     static let c033 = "Profile"
 
     /// C-066 · S5 plan sheet
-    static let c066 = "gate"
+    static let c066 = "Gate"
 
     /// C-067 · S5 plan sheet
     static let c067 = "Day"
 
     /// C-068 · S5 plan sheet
-    static let c068 = "time"
+    static let c068 = "Time"
 
 }

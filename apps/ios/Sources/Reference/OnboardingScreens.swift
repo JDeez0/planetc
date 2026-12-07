@@ -72,17 +72,16 @@ struct OnboardingScreen: View {
             sheet
 
         case .planetBorn:
-            // S6: the same sky and the same sun as everywhere else, with a planet arriving around
-            // it — in the sheet's colour, so the new thing is the sheet's blue and not a planet
-            // from the palette (founder, 6 Dec; D-162).
+            // S6: the same sky and the same sun as everywhere else, with a planet arriving **orbiting**
+            // it — 30 pt across, on an orbit of `planet.orbit.radius` at `planet.orbit.angle`, so it
+            // sits near the sun and never on top of it (founder, 6 Dec; D-169). The colour is the
+            // sheet's, because the new thing is the sheet's blue and not a planet from the palette.
             StarField(size: canvas).opacity(0.5)
+            sunAvatar
             Circle()
                 .fill(Tokens.Palette.sheet)
                 .frame(width: Tokens.Planet.born, height: Tokens.Planet.born)
-                .position(
-                    Layout.sun.point(size: CGSize(width: Tokens.Planet.born, height: Tokens.Planet.born))
-                )
-            sunAvatar
+                .position(orbitingPlanetCentre)
 
         case .arc:
             StarField(size: canvas).opacity(0.5)
@@ -167,6 +166,19 @@ struct OnboardingScreen: View {
                     )
                 )
             )
+    }
+
+    /// Where S6's planet sits: on the sun's orbit, `planet.orbit.radius` out at `planet.orbit.angle`
+    /// above the horizontal. One place for one orbit, so the sun and the planet cannot drift apart.
+    private var orbitingPlanetCentre: CGPoint {
+        let sun = Layout.sun.point(
+            size: CGSize(width: Tokens.Chrome.avatarDiameter * 1.35, height: Tokens.Chrome.avatarDiameter * 1.35)
+        )
+        let radians = Tokens.Planet.orbitAngle * .pi / 180
+        return CGPoint(
+            x: sun.x + Tokens.Planet.orbitRadius * cos(radians),
+            y: sun.y - Tokens.Planet.orbitRadius * sin(radians)
+        )
     }
 
     // MARK: - the copy

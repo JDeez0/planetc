@@ -94,7 +94,7 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `chrome.field.columnLeft` | dimension | `100pt` | P | S1 | the left of a pair — the centre of the first button, at 2.5 cells (D-164) |
 | `chrome.field.columnRight` | dimension | `300pt` | P | S1 | the right of a pair — the centre of the second button, at 7.5 cells |
 | `chrome.separator.width` | dimension | `0.5pt` | P | S1 | the hairline between form groups — a separator, not a rule |
-| `color.sheetInk` | color | `#8E9BA6` | P | S1 | the plan sheet's one ink: every label **and** every divider use it (founder, 6 Dec; D-168) |
+| `color.sheetInk` | color | `#76838F` | P | S1 | the plan sheet's one ink: every label **and** every divider use it (founder, 6 Dec; D-168) |
 | `chrome.sheet.glow` | dimension | `18pt` | P | S1 | the blur radius of the glow that rims the sheet's curve (D-155) |
 | `chrome.sheet.height` | dimension | `654pt` | P | S1 | the plan sheet's height, measured from the screen's top edge; its bottom edge is the curve (D-151) |
 | `chrome.sheet.padding` | dimension | — | O | S2 | |
@@ -125,7 +125,9 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `orbit.tilt` | number | `18` | P | S1→S3 | degrees of tilt either side of level; differing angles put some orbits in front of the sun and some behind (#18) |
 | `sun.y` | number | `0.34` | P | S1→S3 | the sun's centre as a fraction of screen height: the upper third (DESCRIPTION 4b) |
 | `sun.diameter` | dimension | `132pt` | P | S1→S3 | the sun's body; the highlight sits at 32% / 28% of it |
-| `planet.born` | dimension | `176pt` | P | S1 | the planet that appears around the sun on S6 — wider than it is deep, so the sun shows inside it (D-162) |
+| `planet.born` | dimension | `50pt` | P | S1 | the planet that arrives on S6 (founder, 6 Dec: 30 px, then 50 pt) |
+| `planet.orbit.radius` | dimension | `64pt` | P | S1 | how far S6's planet orbits from the sun's centre — near it, never on top of it (D-169) |
+| `planet.orbit.angle` | dimension | `35deg` | P | S1 | where on that orbit it sits: degrees above the horizontal, clockwise from +x |
 | `planet.diameter` | dimension | `64pt` | P | S1→S3 | the largest planet; smaller ones follow `orbit.scale` |
 | `arc.radius` | dimension | `150pt` | P | S1→S4 | provisional so the mid-flight screen can be rendered; S4 decides it |
 | `arc.sweep` | number | `180` | P | S1→S4 | degrees of the semicircle |

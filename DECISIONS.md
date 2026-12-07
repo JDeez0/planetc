@@ -188,6 +188,8 @@ may be built on them.
 166. 2026-12-06 — Sections are 100 pt, and the chips are the `continue` capsule
 167. 2026-12-06 — Every section's content sits the same distance off its line
 168. 2026-12-06 — Dividers on the 40 pt grid, content centred, one ink
+169. 2026-12-06 — S6's planet orbits the sun
+170. 2026-12-06 — A darker sheet ink, a 50 pt planet, capitalised words
 
 ## Current truth (read first)
 
@@ -4211,3 +4213,52 @@ below the 4.5:1 the HIG asks of content, which is worth knowing: if these are ev
 than placeholders, the ink must darken. Compile gate run after the rebuild.
 
 **Status:** decided by founder (6 Dec); assistant resolved the grid conflict and picked the ink.
+
+## 2026-12-06 — S6's planet orbits the sun
+
+**Decision.** S6's planet is **not concentric with the sun**: it is **30 pt** across and sits on an
+orbit of `planet.orbit.radius` (64 pt) at `planet.orbit.angle` (35° above the horizontal), so it is near
+the sun and never on top of it.
+
+**Why.** The founder, 6 Dec: *"by saying i want the planet 'around the sun' i meant orbiting around; so
+the planet should be 30 px in diameter and positioned near but not on top of the sun"*. The first reading
+— a disc enclosing the sun — was the wrong sense of "around", and the correction says so precisely.
+
+**Alternatives.** Keep the enclosing disc (rejected: the founder named the intent). Hard-code the
+offset in the view (rejected: a radius and an angle are two values that will be tried independently, and
+an orbit is exactly what they are).
+
+**Consequences.** The planet's centre is **computed** from the sun's, so the sun moving moves the planet
+with it, and its edge clears the sun's by about 11 pt at the 30 pt size. Two new tokens carry the orbit;
+the angle is in degrees because that is how an orbit is thought about. Both are at `P`; the size was
+later changed to 50 pt by D-170.
+
+**Status:** decided by founder (6 Dec); assistant chose the radius and the angle.
+
+---
+
+## 2026-12-06 — A darker sheet ink, a 50 pt planet, capitalised words
+
+**Decision.** Three directed corrections:
+
+1. `color.sheetInk` `#8E9BA6` → **`#76838F`** — the labels and dividers on S5 both darken, staying one
+   value.
+2. S6's orbiting planet is **50 pt** across (was 30).
+3. **Every word on S5's form is capitalised**: `Repeat` (C-024), `Gate` (C-066), `Time` (C-068);
+   `Title`, `Description` and `Day` already were.
+
+**Why.** The founder, 6 Dec: *"the text and field dividers on s5 need to be a bit darker. also make the
+planet on s6 50pts in diameter. capitalize the firt letter of all o fthe s5 field text words."*
+
+**Alternatives.** Give text and dividers separate values (rejected: the founder asked for them to match,
+and one ink is what makes them match). Title-case the whole word (rejected: "first letter" is what was
+asked, and `Repeat` is not `REPEAT`).
+
+**Consequences.** The ink is now about **2.6:1** on the sheet — still below the 4.5:1 the HIG asks of
+content, and intentionally so for ghosted placeholders; if these become real values, the ink must darken
+again or the sheet must lighten. The three re-cased words live in the register, so the app and the sheet
+both changed from one edit — which is what the copy rule is for. This turn also caught the sheet
+hard-coding its own field labels: `paper.py` now reads all six by id from the register, so a recased word
+cannot drift between the two surfaces again. Compile gate green.
+
+**Status:** decided by founder (6 Dec); assistant picked the darker ink.

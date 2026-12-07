@@ -20,6 +20,7 @@ A move is still checked one element at a time, against the real render:
 
 import html
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -469,9 +470,13 @@ def main(argv):
                         f' color:{colour}; text-align:{align}">{html.escape(text)}</div>'
                     )
 
+                # the words come from the register by id, so a recased word cannot drift here
                 rows = [
-                    ("gate", None), ("repeat", None), (("Day", "time"), None),
-                    ("Description", None), ("Title", title_size),
+                    (words.get("C-066", "Gate"), None),
+                    (words.get("C-024", "Repeat"), None),
+                    ((words.get("C-067", "Day"), words.get("C-068", "Time")), None),
+                    (words.get("C-022", "Description"), None),
+                    (words.get("C-021", "Title"), title_size),
                 ]
                 for i, (label, size) in enumerate(rows):
                     y = top + i * sec
@@ -499,12 +504,16 @@ def main(argv):
                 )
                 notes.append("the arc · derived, not placed")
             elif kind == "born":
-                # S6: the sheet-coloured planet arriving around the sun, which stays where it is
-                (cx, cy) = (layout["elements"]["sun"]["x"]["centre"], down(layout["elements"]["sun"]["y"]["centre"]))
-                born = token(tokens, "planet.born", 176)
-                body.append(f'<circle cx="{cx}" cy="{cy:g}" r="{born / 2:g}" fill="{sheet}"/>')
+                # S6: the sun where it always is, and a planet orbiting it — near, never on top (D-169)
+                cx = layout["elements"]["sun"]["x"]["centre"]
+                cy = down(layout["elements"]["sun"]["y"]["centre"])
+                born = token(tokens, "planet.born", 30)
+                orbit = token(tokens, "planet.orbit.radius", 64)
+                angle = float(token(tokens, "planet.orbit.angle", 35)) * math.pi / 180
+                body.append(f'<circle cx="{cx}" cy="{cy:g}" r="{avatar * 1.35 / 2:g}" fill="{planet}"/>')
                 body.append(
-                    f'<circle cx="{cx}" cy="{cy:g}" r="{avatar * 1.35 / 2:g}" fill="{planet}"/>'
+                    f'<circle cx="{cx + orbit * math.cos(angle):g}" cy="{cy - orbit * math.sin(angle):g}" '
+                    f'r="{born / 2:g}" fill="{sheet}"/>'
                 )
                 notes.append(item[2])
             elif kind == "marker":
