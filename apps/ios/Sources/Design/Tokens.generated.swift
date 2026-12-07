@@ -161,8 +161,10 @@ enum Tokens {
     }
 
     enum Drop {
-        static let share: CGFloat = 0.25
+        static let share: CGFloat = 0.75
         static let aspect: CGFloat = 0.62
+        static let inset: CGFloat = 0.88
+        static let angle: CGFloat = 45
     }
 
     enum Grid {

@@ -125,8 +125,10 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `dub.tilt` | `12` | P | S5 |
 | `dub.shoulder` | `0.58` | P | S5 |
 | `dub.rounding` | `0.24` | P | S5 |
-| `drop.share` | `0.25` | P | S5 |
+| `drop.share` | `0.75` | P | S5 |
 | `drop.aspect` | `0.62` | P | S5 |
+| `drop.inset` | `0.88` | P | S5 |
+| `drop.angle` | `45` | P | S5 |
 
 **Not tokens, held in the render code until S2/S3 name them** — an inset, a star's
 opacity ramp, a planet's inner shading: each is a value the render invents, and each is

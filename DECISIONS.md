@@ -260,6 +260,7 @@ may be built on them.
 215. 2026-12-07 — The shafts settle: aimed at the dub, and a falloff instead of a ramp
 216. 2026-12-07 — The inner wash eases into black, and its seam stays sharp
 217. 2026-12-07 — S7c: the drop lands, the score reads 2, and the arc is plain blue
+218. 2026-12-07 — S7c settles: a bigger drop on the planet's shoulder, and no arc at all
 
 ## Current truth (read first)
 
@@ -5714,3 +5715,29 @@ panels and the render test picks the beat up by itself.
 
 **Status:** decided by the founder, implemented by assistant. Verified on the served sheet: score 2, all-blue
 arc, the maroon drop on the planet's lower edge. Unrendered.
+
+## 2026-12-07 — S7c settles: a bigger drop on the planet's shoulder, and no arc at all
+
+**Decision.** S7c changes again, and one part of D-217 is withdrawn.
+
+1. **The drop triples**: `drop.share` 0.25 → **0.75**, so it is 37.5 pt on a 50 pt planet rather than 12.5.
+2. **It moves to the planet's top right and sits just inside the rim**: `drop.angle` 45° up from the right,
+   `drop.inset` 0.88 of the planet's radius — so its centre is inside the body and only its upper point
+   breaks the edge.
+3. **The arc and the dub are gone from S7c.** Not dimmed, not turned down: absent.
+
+**Why the arc goes entirely, having only just gone plain.** D-217 had it plain blue on the reasoning that the
+arrival was over. The founder's reading is stronger: if the throw is over, the gesture is over, and a plain
+arc is still a gesture. Removing it leaves the screen with what the event actually produced — a sun, the
+planet, and something on the planet — which is the first screen in this family that shows a *result* rather
+than an action. The dub goes with it for the same reason: it is the thing that was thrown.
+
+**Why the drop's position is two tokens.** Angle and inset are what separate "on the edge" from "on the
+shoulder"; both will move again, and neither should require re-deriving a coordinate by hand. `drop.inset` is
+also the only reason the drop reads as *part of the planet* rather than as a thing orbiting it.
+
+**Consequence.** `paper.py` drops the arc and dub markers from the beat, and computes the drop's centre from
+the planet's own placement plus `drop.angle`/`drop.inset` — the same two numbers the Swift uses. The sheet's
+S7c is now: sun, planet, oval, score, drop.
+
+**Status:** decided by the founder, implemented by assistant. Verified on the served sheet. Unrendered.

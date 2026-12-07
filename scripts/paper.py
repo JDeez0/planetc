@@ -92,11 +92,10 @@ BEATS = [
     ]),
     ("S7c", "arcScored", [
         ("born", "lift", "the same sun, planet and oval as S6, lifted"),
-        ("arc", "plain", "the whole arc in the sun's colour, no light on it and no second colour (D-217)"),
-        ("dub", "tilt", None),
         ("counter", "2", None),
-        ("drop", None, "a maroon raindrop on the planet's edge, a quarter of its diameter long (D-217)"),
-        ("marker", None, "S7c: the drop has landed, so the score reads 2 and the arc is plain blue again"),
+        ("drop", None, "a maroon raindrop three quarters of the planet's diameter, on its top right, just "
+                       "inside the rim (D-218)"),
+        ("marker", None, "S7c: the throw is over — no arc, no dub, and the score reads 2"),
     ]),
     ("S8", "close", [("marker", None, "S8 closes on a blurred System — the blur is the render's")]),
     ("S9", "open", [("counter", None), ("marker", None, "the tab bar appears — chrome, placed by tokens")]),
@@ -848,7 +847,7 @@ def main(argv):
             elif kind == "drop":
                 # A maroon raindrop on the planet's own edge: a quarter of its diameter long, its belly
                 # hanging below the rim (D-217).
-                length = token(tokens, "planet.born", 50) * float(token(tokens, "drop.share", 0.25))
+                length = token(tokens, "planet.born", 50) * float(token(tokens, "drop.share", 0.75))
                 width = length * float(token(tokens, "drop.aspect", 0.62))
                 maroon = token(tokens, "color.drop", "#6E2F3D")
                 cx = layout["elements"]["sun"]["x"]["centre"]
@@ -859,8 +858,14 @@ def main(argv):
                 tilt = float(token(tokens, "orbit.tilt", 18)) * math.pi / 180
                 ox = orbit * math.cos(angle)
                 oy = -orbit * aspect * math.sin(angle)
-                px = cx + ox * math.cos(tilt) - oy * math.sin(tilt)
-                py = cy + ox * math.sin(tilt) + oy * math.cos(tilt) + token(tokens, "planet.born", 50) / 2
+                # the planet's centre, then out along `drop.angle` by `drop.inset` of its radius — just
+                # inside the rim, at its top right (D-218)
+                pcx = cx + ox * math.cos(tilt) - oy * math.sin(tilt)
+                pcy = cy + ox * math.sin(tilt) + oy * math.cos(tilt)
+                reach = token(tokens, "planet.born", 50) / 2 * float(token(tokens, "drop.inset", 0.88))
+                heading = float(token(tokens, "drop.angle", 45)) * math.pi / 180
+                px = pcx + reach * math.cos(heading)
+                py = pcy - reach * math.sin(heading)
                 half_w = width / 2
                 belly = py + length / 2 - half_w
                 body.append(

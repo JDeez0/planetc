@@ -93,12 +93,15 @@ struct OnboardingScreen: View {
                 // one deep colour on the screen, sitting *on* the body rather than being part of it
                 // (founder, 6 Dec; D-217).
                 let length = Tokens.Planet.born * Tokens.Drop.share
+                let radius = Tokens.Planet.born / 2 * Tokens.Drop.inset
+                let angle = Tokens.Drop.angle * .pi / 180
                 Raindrop()
                     .fill(Tokens.Palette.drop)
                     .frame(width: length * Tokens.Drop.aspect, height: length)
                     .position(
-                        x: orbitingPlanetCentre.x,
-                        y: orbitingPlanetCentre.y + Tokens.Planet.born / 2
+                        // its centre sits just **inside** the rim, at the planet's top right
+                        x: orbitingPlanetCentre.x + radius * cos(angle),
+                        y: orbitingPlanetCentre.y - radius * sin(angle)
                     )
             }
             // Every screen that shows the System shows the score, in the one style the app has for it
@@ -124,16 +127,22 @@ struct OnboardingScreen: View {
                 // one deep colour on the screen, sitting *on* the body rather than being part of it
                 // (founder, 6 Dec; D-217).
                 let length = Tokens.Planet.born * Tokens.Drop.share
+                let radius = Tokens.Planet.born / 2 * Tokens.Drop.inset
+                let angle = Tokens.Drop.angle * .pi / 180
                 Raindrop()
                     .fill(Tokens.Palette.drop)
                     .frame(width: length * Tokens.Drop.aspect, height: length)
                     .position(
-                        x: orbitingPlanetCentre.x,
-                        y: orbitingPlanetCentre.y + Tokens.Planet.born / 2
+                        // its centre sits just **inside** the rim, at the planet's top right
+                        x: orbitingPlanetCentre.x + radius * cos(angle),
+                        y: orbitingPlanetCentre.y - radius * sin(angle)
                     )
             }
             ScoreCounter(value: beat == .arcScored ? "2" : "1", canvasWidth: canvas.width)
-            arcPicker
+            // S7c has no arc: the throw is over and the arc has gone (D-218).
+            if beat != .arcScored {
+                arcPicker
+            }
 
         case .close:
             SystemScreen(variant: .six, canvas: canvas, showsChrome: false, sunColour: chosen)
@@ -378,7 +387,11 @@ struct OnboardingScreen: View {
             .padding(.horizontal, Tokens.Chrome.gutter)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .trailing)
 
-        case .arc, .arcWide, .arcScored:
+        case .arcScored:
+            // Nothing: the dub went with the arc (D-218).
+            EmptyView()
+
+        case .arc, .arcWide:
             // The dub sits on the bottom, **centred**, exactly where S3b leaves it — one rule for the
             // dub's place in the hand, whichever screen is showing it (founder, 6 Dec; D-202). C-017 is
             // the line above it, right-aligned, so the words point at the thing they are about.
