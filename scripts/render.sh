@@ -85,7 +85,14 @@ while read -r url; do
   curl -sSL "$url" -H "x-auth-token: $CODEMAGIC_API_TOKEN" -o "$DEST/$name"
   # Codemagic zips a set of artifacts; unpack so the PNGs sit where you can look at them.
   if [[ "$name" == *.zip ]]; then
-    ( cd "$DEST" && unzip -o -q "$name" && find . -name '*.png' -print )
+    ( cd "$DEST" && unzip -o -q "$name" )
+    # the bundle unpacks under artifacts/ (plus an .xcresult and a build log); lift the PNGs out
+    if [[ -d "$DEST/artifacts" ]]; then
+      mv "$DEST"/artifacts/*.png "$DEST"/ 2>/dev/null || true
+      rm -rf "$DEST/artifacts"
+    fi
+    rm -f "$DEST/$name"
+    find "$DEST" -maxdepth 1 -name '*.png' -print
   fi
   echo "   $DEST/$name"
 done <<<"$urls"

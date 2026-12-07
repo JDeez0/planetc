@@ -136,7 +136,11 @@ def main(argv):
     else:
         made = sorted((ROOT / "design-notes" / "renders").iterdir())
         target = made[-1]
-    shot_path = target / "onboarding-08-sheet.png" if target.is_dir() else target
+    if target.is_dir():
+        found = sorted(target.rglob("onboarding-08-sheet.png"))
+        shot_path = found[0] if found else target / "onboarding-08-sheet.png"
+    else:
+        shot_path = target
     if not shot_path.exists():
         sys.exit(f"no render at {shot_path}")
 

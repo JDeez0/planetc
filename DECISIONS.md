@@ -213,6 +213,7 @@ may be built on them.
 191. 2026-12-06 — The render found two defects the sheet could not
 192. 2026-12-06 — `samples/` is the default environment of this stage
 193. 2026-12-06 — The render verifies itself: a third defect, and the instrument that finds it
+194. 2026-12-06 — S5 verified: sixteen measurements green, two questions for the founder
 
 ## Current truth (read first)
 
@@ -4934,3 +4935,24 @@ fixed, so the pull is now automatic again. The verifier covers S5 only; the othe
 worth checking yet, which is itself worth noticing.
 
 **Status:** built by assistant as tooling (D-150 is about composition, and this changes none).
+
+## 2026-12-06 — S5 verified: sixteen measurements green, two questions for the founder
+
+**Result.** The render at `design-notes/renders/20261206-201841/` passes every measurement: the box and its
+five seams within **0.3 pt**, the sheet's base 175.7 against 176, the `Date?`/`Time?` divider 199.8 against
+200, the picker's rows 748.2 and 712.2, its pitch 44.1, its diameter 27.7, and the bottom row's first swatch
+88.8 against 88. S5's geometry is now verified rather than asserted.
+
+**Two things the numbers cannot settle, and both are the founder's call.**
+
+1. **The glow is nearly invisible.** Measured across the panel's base: 181,198,216 inside, then a 3 pt
+   transition, then 27–46 outside against a background of 13–20. So a halo exists — roughly 15 points of
+   luminance within 6 pt — but it does not read as light. Either `chrome.sheet.glow` 18 at 0.45 opacity is too
+   faint against white-on-black, or the blurred silhouette is being clipped by the sheet's own frame. This is
+   a design question, not a bug to fix quietly.
+2. **The first swatch reads as unset.** An unpainted ring at the head of a picker looks like a hole or a
+   loading state rather than "the page's own colour, currently chosen". That is the literal consequence of
+   "exactly the same colour as the background", which is what was asked for — but a first-time user may read
+   it as *nothing selected*. The ring is doing all the work.
+
+**Status:** verified by assistant; both questions open for the founder.
