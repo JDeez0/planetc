@@ -243,6 +243,8 @@ may be built on them.
 198. 2026-12-07 — The gate's four rules: no zero, no look-first, one blocking state, an inert backspace
 199. 2026-12-07 — The gate's words are drafted, on the founder's delegation
 200. 2026-12-07 — S6's planet wears the System's own treatment, at S6's own size
+201. 2026-12-07 — No S6b: the arc is S7, on a System, with the score on every System screen
+202. 2026-12-07 — S6's orbit widens; the dub takes the bottom of S7, centred
 
 ## Current truth (read first)
 
@@ -5176,3 +5178,73 @@ hides its own bugs. The local is now `base_y` and all thirteen panels carry the 
 
 **Status:** decided by the founder, implemented by assistant. Unrendered — the sheet shows it now;
 the render is the arbiter when the next batch goes.
+
+## 2026-12-07 — No S6b: the arc is S7, on a System, with the score on every System screen
+
+**Decision.** Four changes, one reading of the onboarding's back half.
+
+1. **There is no S6b.** The minor-beat naming goes with it: the arc beat is **S7**, `good luck.` is
+   **S8**, and the bar appearing is **S9**. Thirteen beats still, and no screen deleted — the labels
+   move, and every document that named S6b names S7 instead.
+2. **S7 carries the System.** The arc no longer hangs under an empty sky with one hand-placed planet
+   at (300, 330): the sun and the System's six planets are behind it, and that stand-in is deleted,
+   because a screen whose subject is *aiming at a planet* has to have the planets.
+3. **The score is on every screen that shows the System** — S6, S7, S8, S9. It was `SystemScreen`'s
+   private `counter`, so a screen that drew a System without being `SystemScreen` — S6, the planet
+   being born — had no score at all. It is now `SystemCounter`, one element with one definition, and
+   S6 composes it.
+4. **Two defects from the previous pass are fixed.** S6's orbit is the System's **oval**
+   (`orbit.aspect` 0.42, tilted `orbit.tilt` 18°) rather than a circle, and the planet's centre is
+   computed on that same oval — the polar point, then the tilt, which is exactly what
+   `PlanetField.placements` does. And **the sun keeps its face and gains the System's light**:
+   `SunGlow` is now its own view, used by `SunBody` and by the onboarding sun, so the arcs are never
+   washed out and S6's sun stops looking like a different element from S8's.
+
+**Why the labels were worth moving rather than tolerating.** `S6b` described a screen that the founder
+says does not exist: the arc is not a sub-beat of the planet being born, it is the next screen after
+it, and a name that says otherwise is a claim the reading has to keep quietly overwriting. Renaming
+costs one sweep of five documents; leaving it costs every future session a correction.
+
+**Why the score is one definition and not two drawings.** `SystemCounter` and the onboarding `counter`
+(the `W` badge and the gold number, D-141) are **not the same element** and this decision does not
+merge them: the badge counts *this app's* points at the statement size, the counter states the
+lifetime number and the multiplier at 64 pt. That they both sit top right is the founder's
+composition, not a duplicate to collapse. Flagged here so a later pass does not "fix" one into the
+other without him.
+
+**Consequence.** `paper.py`'s beat list is S0…S9 with no S6b, and it now draws a `score` marker (the
+number and the multiplier, top right) on S6, S7 and S9. S7's six planets are **not** drawn on the
+sheet: they are `PlanetField`'s seeded field, and re-deriving that seed in Python would be a second
+source of truth for positions. The sheet draws the sun, the arc and the score, and says so.
+
+**Status:** decided by the founder, implemented by assistant. Unrendered — the sheet shows it now.
+
+## 2026-12-07 — S6's orbit widens; the dub takes the bottom of S7, centred
+
+**Decision.** Two moves.
+
+1. **S6's orbit is a wider oval.** `planet.orbit.radius` goes **80 → 130**, measured on the oval's
+   long axis; with `orbit.aspect` 0.42 that makes the orbit **260 × 109**, tilted 18°, and the planet
+   sits on it as before. Sizes of sun and planet unchanged.
+2. **S7 carries the dub on the bottom, centred** — the same white lozenge with the `W` inside it that
+   S3b shows, at the same place: bottom edge `chrome.topAir` off the floor, on the screen's middle.
+   C-017 stays above it, right-aligned.
+
+**Why the orbit needed the width.** At 80 the oval was 160 × 67 and it sat **inside the sun's own
+glow**, which reaches 1.45 × the sun's diameter — 102 pt from the centre — so the ring was drawn over
+light rather than over sky and read as a circle round a sphere. At 130 the long axis is 260, well past
+the glow, and the oval reads as the path the planet is on. The founder asked for a wider oval rather
+than a circle; the number is the assistant's, and it is the smallest change that makes the shape legible.
+
+**Why the dub's place is one rule.** S3b and S7 are showing the same object in the same hand, so it
+gets one position: centred, `chrome.topAir` off the bottom. S7 previously sat it bottom-trailing with
+its own 60 pt nudge, which is a second rule for the same thing — the kind of drift that costs a
+correction later. C-017's line moves up with it so the words sit above the object they are about.
+
+**Consequence.** `paper.py` draws S7's dub now, at the same centred position, so the sheet and the
+Swift agree on where the thing is. **The render on `design-notes/index.html` is a build behind all of
+D-200…D-202** — the S6 orbit there is still the old circle and S7's dub is still bottom-trailing — so
+none of this is proven until the next Codemagic run; the sheet is ahead of the renders, which is the
+order the environment is built for.
+
+**Status:** decided by the founder, implemented by assistant. Unrendered.

@@ -55,7 +55,7 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `type.size.counter.tracking` | `-1.5 pt` | P | S1 |
 | `planet.diameter` | `64 pt` | P | S1 |
 | `planet.born` | `50 pt` | P | S1 |
-| `planet.orbit.radius` | `80 pt` | P | S1 |
+| `planet.orbit.radius` | `130 pt` | P | S1 |
 | `planet.orbit.angle` | `35 pt` | P | S1 |
 | `orbit.radius.inner` | `96 pt` | P | S1→S3 |
 | `orbit.radius.outer` | `178 pt` | P | S1→S3 |

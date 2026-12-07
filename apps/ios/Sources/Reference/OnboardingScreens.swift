@@ -8,7 +8,7 @@ import SwiftUI
 /// D-107). Nothing here is animated: each case is one beat's **arrived** state, which is what a
 /// still render can honestly show (D-113, Tier A).
 ///
-/// The beats are `S0`…`S8` in the description; the ones written `S3b`, `S5b`, `S6b` are states the
+/// The beats are `S0`…`S9` in the description; the ones written `S3b` and `S5b` are states the
 /// description puts inside a single screen and that a founder judges separately.
 enum OnboardingBeat: String, CaseIterable, Sendable {
     case launch        // S0 — the wordmark
@@ -21,9 +21,9 @@ enum OnboardingBeat: String, CaseIterable, Sendable {
     case sheet         // S5 — the form, opened by demonstration
     case sheetSkipped  // S5b — blurred, `skip em for now`
     case planetBorn    // S6 — the blue region becomes a planet
-    case arc           // S6b — the `me` / `Test` arc under the hold
-    case close         // S7 — `good luck.`
-    case open          // S8 — the bar appears
+    case arc           // S7 — the `me` / `Test` arc under the hold, on the System
+    case close         // S8 — `good luck.`
+    case open          // S9 — the bar appears
 }
 
 struct OnboardingScreen: View {
@@ -89,14 +89,15 @@ struct OnboardingScreen: View {
                 isSpent: false
             )
             .position(orbitingPlanetCentre)
+            // Every screen that shows the System shows the score (founder, 6 Dec; D-201).
+            SystemCounter()
 
         case .arc:
-            StarField(size: canvas).opacity(0.5)
-            SystemScreen(variant: .empty, canvas: canvas, showsChrome: false, sunColour: chosen)
-                .overlay(alignment: .topLeading) {
-                    PlanetBody(radius: 22, colour: chosen, isSpent: false)
-                        .position(x: 300, y: 330)
-                }
+            // S7: the arc is aimed at a **System**, not at a lone planet on an empty sky — the sun and
+            // six planets are behind it, the same field S9 opens on, so the arc has something real to
+            // point at (founder, 6 Dec; D-201). The hand-placed planet this beat used to carry is gone:
+            // it was a stand-in for planets the System now draws for itself.
+            SystemScreen(variant: .six, canvas: canvas, showsChrome: false, sunColour: chosen)
             arcPicker
 
         case .close:
@@ -163,50 +164,64 @@ struct OnboardingScreen: View {
     }
 
     /// The sun, wherever a screen shows it: one size, one row of the manifest.
+    /// The sun, as every screen draws it: the user's icon (D-119), its face intact, and — because it
+    /// stands in the middle of a System — the same light `SunBody` gives off (founder, 6 Dec; D-201).
+    /// The glow is behind the face, so the arcs are never washed out by it.
     private var sunAvatar: some View {
-        Avatar(colour: chosen, diameter: Tokens.Chrome.avatarDiameter * 1.35)
-            .position(
-                Layout.sun.point(
-                    size: CGSize(
-                        width: Tokens.Chrome.avatarDiameter * 1.35,
-                        height: Tokens.Chrome.avatarDiameter * 1.35
-                    )
-                )
+        let diameter = Tokens.Chrome.avatarDiameter * 1.35
+        return ZStack {
+            SunGlow(colour: chosen, diameter: diameter)
+            Avatar(colour: chosen, diameter: diameter)
+        }
+        .position(
+            Layout.sun.point(
+                size: CGSize(width: diameter, height: diameter)
             )
+        )
     }
 
     /// Where S6's planet sits: on the sun's orbit, `planet.orbit.radius` out at `planet.orbit.angle`
     /// above the horizontal. One place for one orbit, so the sun and the planet cannot drift apart.
-    /// The orbit the born planet rides, drawn as the System draws its own (`OrbitRing`): a hairline in
-    /// `textFaint` at 0.16, the same ellipse family every planet in the System sits on. It is a **circle**
-    /// of `planet.orbit.radius`, not an ellipse, because that is the path the planet's own position is
-    /// computed on — a ring the planet does not sit on would be a drawing, not an orbit (D-200).
+    /// The orbit the born planet rides, drawn exactly as the System draws its own (`OrbitRing`): an
+    /// **oval at `orbit.aspect`, tilted `orbit.tilt`**, a hairline in `textFaint` at 0.16.
+    ///
+    /// It is an oval, and the planet's own centre is the same oval, because a ring the planet does not
+    /// sit on is a drawing of an orbit rather than an orbit (D-200, corrected by D-201). The first
+    /// reading of this drew a circle — the path the polar formula produced — which was honest but made
+    /// the one orbit on the screen the only circular one in the app.
     private var bornOrbit: some View {
-        Circle()
+        Ellipse()
             .strokeBorder(Tokens.Palette.textFaint.opacity(0.16), lineWidth: 1)
             .frame(
                 width: Tokens.Planet.orbitRadius * 2,
-                height: Tokens.Planet.orbitRadius * 2
+                height: Tokens.Planet.orbitRadius * 2 * Tokens.Orbit.aspect
             )
-            .position(
-                Layout.sun.point(
-                    size: CGSize(
-                        width: Tokens.Chrome.avatarDiameter * 1.35,
-                        height: Tokens.Chrome.avatarDiameter * 1.35
-                    )
-                )
-            )
+            .rotationEffect(.degrees(Double(Tokens.Orbit.tilt)))
+            .position(bornOrbitCentre)
     }
 
+    /// The sun's centre — where every orbit in the System is centred, S6's included.
+    private var bornOrbitCentre: CGPoint {
+        Layout.sun.point(
+            size: CGSize(
+                width: Tokens.Chrome.avatarDiameter * 1.35,
+                height: Tokens.Chrome.avatarDiameter * 1.35
+            )
+        )
+    }
+
+    /// The born planet's centre: the polar point `planet.orbit.angle` along the oval, rotated by the
+    /// oval's own `orbit.tilt` — the same two steps `PlanetField.placements` takes for every planet in
+    /// the System, so the planet and its ring can never disagree.
     private var orbitingPlanetCentre: CGPoint {
-        let sun = Layout.sun.point(
-            size: CGSize(width: Tokens.Chrome.avatarDiameter * 1.35, height: Tokens.Chrome.avatarDiameter * 1.35)
-        )
+        let sun = bornOrbitCentre
         let radians = Tokens.Planet.orbitAngle * .pi / 180
-        return CGPoint(
-            x: sun.x + Tokens.Planet.orbitRadius * cos(radians),
-            y: sun.y - Tokens.Planet.orbitRadius * sin(radians)
+        let onOval = CGPoint(
+            x: Tokens.Planet.orbitRadius * cos(radians),
+            y: -Tokens.Planet.orbitRadius * Tokens.Orbit.aspect * sin(radians)
         )
+        let tilted = PlanetField.rotate(onOval, byDegrees: Tokens.Orbit.tilt)
+        return CGPoint(x: sun.x + tilted.x, y: sun.y + tilted.y)
     }
 
     // MARK: - the copy
@@ -353,17 +368,20 @@ struct OnboardingScreen: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .trailing)
 
         case .arc:
-            VStack(alignment: .trailing, spacing: 14) {
-                Spacer(minLength: 0)
+            // The dub sits on the bottom, **centred**, exactly where S3b leaves it — one rule for the
+            // dub's place in the hand, whichever screen is showing it (founder, 6 Dec; D-202). C-017 is
+            // the line above it, right-aligned, so the words point at the thing they are about.
+            ZStack(alignment: .bottom) {
+                Diamond()
+                    .padding(.bottom, Tokens.Chrome.topAir)
                 Text(Copy.c017)
                     .typeStyle(Tokens.TypeScale.body, weight: Tokens.TypeScale.Weight.regular)
                     .multilineTextAlignment(.trailing)
-                Diamond()
-                    .padding(.trailing, 60)
+                    .padding(.trailing, Tokens.Chrome.gutter)
+                    .padding(.bottom, Tokens.Chrome.topAir + Tokens.Dub.height + 14)
+                    .frame(maxWidth: .infinity, alignment: .trailing)
             }
-            .padding(.horizontal, Tokens.Chrome.gutter)
-            .padding(.bottom, Tokens.Chrome.topAir)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
 
         case .close:
             Text(Copy.c020)
@@ -668,7 +686,7 @@ struct OnboardingScreen: View {
             .fixedSize()
     }
 
-    /// S6b: the semicircular arc, split into `me` and `Test`, above the held diamond.
+    /// S7: the semicircular arc, split into `me` and `Test`, above the held diamond.
     private var arcPicker: some View {
         VStack {
             Spacer(minLength: 0)

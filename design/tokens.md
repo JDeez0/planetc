@@ -145,7 +145,7 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `sun.y` | number | `0.34` | P | S1→S3 | the sun's centre as a fraction of screen height: the upper third (DESCRIPTION 4b) |
 | `sun.diameter` | dimension | `132pt` | P | S1→S3 | the sun's body; the highlight sits at 32% / 28% of it |
 | `planet.born` | dimension | `50pt` | P | S1 | the planet that arrives on S6 (founder, 6 Dec: 30 px, then 50 pt) |
-| `planet.orbit.radius` | dimension | `80pt` | P | S1 | how far S6's planet orbits from the sun's centre — near it, never on top of it (D-169) |
+| `planet.orbit.radius` | dimension | `130pt` | P | S1 | how far S6's planet orbits from the sun's centre, measured on the oval's **long** axis — near the sun, never on top of it, and wide enough that the orbit reads as an orbit rather than as a ring around the sun's glow (D-169, D-202) |
 | `planet.orbit.angle` | dimension | `35deg` | P | S1 | where on that orbit it sits: degrees above the horizontal, clockwise from +x |
 | `planet.diameter` | dimension | `64pt` | P | S1→S3 | the largest planet; smaller ones follow `orbit.scale` |
 | `arc.radius` | dimension | `150pt` | P | S1→S4 | provisional so the mid-flight screen can be rendered; S4 decides it |

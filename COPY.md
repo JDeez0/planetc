@@ -29,9 +29,9 @@ Verbatim. Flags are the founder's own text, not errors to fix.
 | C-015 | `test` | S5 plan sheet | The demonstration planet's title, typed into the sheet |
 | C-016 | `swipe up again` | S6 planet is born | Right-justified, middle of screen |
 | C-017 | `hold it and focus on the plan. now take the dub` | S6 planet is born | |
-| C-018 | `me` | S6 arc segment | The sun's segment |
-| C-019 | `Test` | S6 arc segment | The planet's segment. Capitalised — differs from C-015 |
-| C-020 | `good luck.` | S7 close | Centre justified, lowercase |
+| C-018 | `me` | S7 arc segment | The sun's segment |
+| C-019 | `Test` | S7 arc segment | The planet's segment. Capitalised — differs from C-015 |
+| C-020 | `good luck.` | S8 close | Centre justified, lowercase |
 
 ## Plan-sheet field labels
 

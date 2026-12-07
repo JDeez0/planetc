@@ -57,13 +57,13 @@ enum Copy {
     /// C-017 · S6 planet is born
     static let c017 = "hold it and focus on the plan. now take the dub"
 
-    /// C-018 · S6 arc segment
+    /// C-018 · S7 arc segment
     static let c018 = "me"
 
-    /// C-019 · S6 arc segment
+    /// C-019 · S7 arc segment
     static let c019 = "Test"
 
-    /// C-020 · S7 close
+    /// C-020 · S8 close
     static let c020 = "good luck."
 
     /// C-021 · S5 plan sheet

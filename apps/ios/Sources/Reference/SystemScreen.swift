@@ -22,7 +22,7 @@ enum SystemVariant: String, CaseIterable, Sendable {
 struct SystemScreen: View {
     var variant: SystemVariant
     var canvas: CGSize = CGSize(width: Layout.width, height: Layout.height)
-    /// Onboarding hides the tab bar; the app shows it (DESCRIPTION Part 1, S8).
+    /// Onboarding hides the tab bar; the app shows it (DESCRIPTION Part 1, S9).
     var showsChrome: Bool = false
     /// The colourway the user picked. The sun is their icon, so this is also the sun's colour
     /// (D-29, D-119) — blue until they choose otherwise.
@@ -79,7 +79,7 @@ struct SystemScreen: View {
                 FlightArc(from: target.point, to: centre, radius: target.radius)
             }
 
-            counter
+            SystemCounter()
 
             if showsChrome {
                 VStack {
@@ -92,8 +92,16 @@ struct SystemScreen: View {
         .clipped()
     }
 
-    /// Lifetime points, top right (DESCRIPTION §9 #6).
-    private var counter: some View {
+}
+
+/// Lifetime points, top right (DESCRIPTION §9 #6): the number, and the multiplier under it.
+///
+/// **One element, one definition.** It was private to `SystemScreen`, which meant a screen that showed
+/// the System without being `SystemScreen` — S6, where the planet is being born — had no score at all.
+/// The founder's instruction is that every screen showing the System shows it (D-201), so it is a view
+/// of its own and the screens that draw a System compose it rather than restate it.
+struct SystemCounter: View {
+    var body: some View {
         VStack(alignment: .trailing, spacing: 0) {
             Text("1,284")
                 .typeStyle(Tokens.TypeScale.counter, weight: Tokens.TypeScale.Weight.semibold)
@@ -107,6 +115,32 @@ struct SystemScreen: View {
         .padding(.horizontal, Tokens.Chrome.gutter)
         .padding(.top, Tokens.Chrome.topAir)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+    }
+}
+
+/// The light the sun gives off — a soft radial falloff at 2.9 × its diameter, drawn as a shape rather
+/// than a Core Animation shadow, which would be a placeholder in an `ImageRenderer` capture
+/// (PLANNING.md §1.2).
+///
+/// It is its own view because **the face keeps it too**: S6's sun is the user's icon, drawn with its
+/// arcs, and it sits inside the System, so it needs the System's light without the System's sphere
+/// replacement (founder, 6 Dec; D-201).
+struct SunGlow: View {
+    var colour: Color = Tokens.Palette.planet1
+    var diameter: CGFloat = Tokens.Sun.diameter
+
+    var body: some View {
+        Circle()
+            .fill(
+                RadialGradient(
+                    gradient: Gradient(colors: [colour.opacity(0.22), colour.opacity(0)]),
+                    center: .center,
+                    startRadius: diameter * 0.5,
+                    endRadius: diameter * 1.45
+                )
+            )
+            .frame(width: diameter * 2.9, height: diameter * 2.9)
+            .allowsHitTesting(false)
     }
 }
 
@@ -248,19 +282,7 @@ struct SunBody: View {
 
     var body: some View {
         ZStack {
-            Circle()
-                .fill(
-                    RadialGradient(
-                        gradient: Gradient(colors: [
-                            colour.opacity(0.22),
-                            colour.opacity(0),
-                        ]),
-                        center: .center,
-                        startRadius: diameter * 0.5,
-                        endRadius: diameter * 1.45
-                    )
-                )
-                .frame(width: diameter * 2.9, height: diameter * 2.9)
+            SunGlow(colour: colour, diameter: diameter)
 
             PlanetBody(radius: diameter / 2, colour: colour, isSpent: false)
                 .overlay(

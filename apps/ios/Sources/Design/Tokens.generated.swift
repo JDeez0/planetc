@@ -77,7 +77,7 @@ enum Tokens {
         static let born: CGFloat = 50
         static let diameter: CGFloat = 64
         static let orbitAngle: CGFloat = 35
-        static let orbitRadius: CGFloat = 80
+        static let orbitRadius: CGFloat = 130
     }
 
 

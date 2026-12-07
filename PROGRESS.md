@@ -7,7 +7,7 @@
 ## Where we are
 
 **The product model is closed.** Every object, every rule of the loop, the economy
-and the object set has a decision behind it: 200 entries, contiguous, none missing —
+and the object set has a decision behind it: 202 entries, contiguous, none missing —
 the product rules plus **D-100…D-116**, the method entries (design order, the
 onboarding composition, the copy protocol, the roles, the artifacts, the register,
 who authors, how the founder is prodded), the render pipeline's five (D-112…D-116),
@@ -41,7 +41,7 @@ be decided before the loop is built.
 What exists, provisionally: **one atmosphere** (56 tokens, 55 at `P`, one locked), **the
 pipeline that renders it** — the Xcode project, the Codemagic workflow, the token generator and
 the render test (D-112…D-116) — and **three passes of the screens**: the System at four N values and
-onboarding S0–S8 as thirteen beats, all rendered on a real device by CI from real SwiftUI.
+onboarding S0–S9 as thirteen beats (no S6b — the arc is S7, D-201), all rendered on a real device by CI from real SwiftUI.
 The latest nineteen PNGs are in `design-notes/renders/20261206-170415/` — the first render
 since 28 Nov, and the first taken on a **pinned** Xcode (26.6, D-146) — and the page is
 `design-notes/index.html`, and `design-notes/wireframes.html` holds box wireframes for Calendar,
@@ -85,7 +85,7 @@ sun is intentional; S2's statements hang left and `COPY.md` C-006 was the file t
 
 | # | Item | Owner |
 |---|---|---|
-| 1 | S6b: the dub is the same 200 × 120 object and no longer reads as *in flight* under the arc | assistant — needs a composition proposal |
+| 1 | S7: the dub is the same 200 × 120 object and no longer reads as *in flight* under the arc | assistant — needs a composition proposal |
 | 2 | The tab bar still shows `sun.max`, a literal sun, against D-119 — placeholder, S14's lexicon | assistant, at S14 |
 | 3 | The pass-2 debt table below is still open (sun vs inner orbit, two planets colliding, arc weight, `Te…` truncation) | assistant, S3/S4 |
 

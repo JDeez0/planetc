@@ -110,7 +110,7 @@ render judged; every open cell named with an owner and a cost.
 
 **Status, 27 Nov:** half done. The atmosphere is one set at `P` (58 tokens), the pipeline is built
 and used (D-112…D-116), and **pass 2 is rendered** — the System at four N values and onboarding
-S0–S8 as thirteen beats (`design-notes/index.html`). Outstanding: the founder's judgement on
+S0–S9 as thirteen beats, no S6b (`design-notes/index.html`, D-201). Outstanding: the founder's judgement on
 pass 2, **N-01**, and pass 3's seven named faults (listed in `PROGRESS.md`).
 
 ### S2 · Chrome, spacing, motion — wireframe + values · 1 session · ~15 min
