@@ -119,6 +119,7 @@ enum Tokens {
 
     enum Chrome {
         static let arcApex: CGFloat = 480
+        static let arcLower: CGFloat = 80
         static let avatarDiameter: CGFloat = 56
         static let badgeRadius: CGFloat = 4
         static let badgeSize: CGFloat = 20

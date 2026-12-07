@@ -267,6 +267,7 @@ may be built on them.
 222. 2026-12-07 — The first drop goes up: `drop.sunScale` 0.70 → 1.20
 223. 2026-12-07 — The arc grows wider, and S7c's system settles back down
 224. 2026-12-07 — The arc flattens: less curvature over the same 300 pt, not a bigger arc
+225. 2026-12-07 — S3b's arc drops 80 pt into its own composition
 
 ## Current truth (read first)
 
@@ -5892,3 +5893,17 @@ before they converge, and they still land on the `W` and on the planet.
 
 **Status:** decided by the founder (revert and retry), implemented by assistant. Verified on the served sheet:
 sagitta 41.8 against 63, same 300 pt width, same apex. Unrendered.
+
+## 2026-12-07 — S3b's arc drops 80 pt into its own composition
+
+**Decision.** S3b's arc sits **80 pt below** the apex S7 uses: `chrome.arcLower` = 80, so its apex is at 400
+up rather than 480. The arc itself is unchanged — same band, same radius, same span, same colour.
+
+**Why an offset and not a second apex.** S3b shows the sun in its own place, higher than the System's, and the
+dub lower; the arc has to sit in *that* composition rather than in S7's. One number says how far the shared
+arc moves for this beat, where a second apex value would be a second definition of the same thing — and the
+first time either moved, the two would disagree.
+
+**Consequence.** `paper.py` adds the same offset for the beat's `plain` arc. Nothing on S7, S7b or S7c moves.
+
+**Status:** decided by the founder, implemented by assistant. Unrendered.

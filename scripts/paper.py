@@ -696,6 +696,9 @@ def main(argv):
                 # The apex is pinned by `chrome.arcApex` (D-211): the arc's frame is `2 × radius` tall and
                 # its top is the apex, so the apex is the same on both beats however the radius moves.
                 apex = canvas["height"] - token(tokens, "chrome.arcApex", 480)
+                if plain:
+                    # S3b's copy sits `chrome.arcLower` further down (D-225)
+                    apex += token(tokens, "chrome.arcLower", 80)
                 mid_x = canvas["width"] / 2
 
                 def arc_point(t):

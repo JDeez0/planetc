@@ -823,7 +823,8 @@ struct OnboardingScreen: View {
             Spacer(minLength: 0)
             band(from: 0, to: 1, colour: chosen)
                 .frame(width: Tokens.Arc.span, height: 2 * Tokens.Arc.radius, alignment: .top)
-                .padding(.bottom, Tokens.Chrome.arcApex - 2 * Tokens.Arc.radius)
+                // S3b sits its arc `chrome.arcLower` below the apex S7 uses (D-225)
+                .padding(.bottom, Tokens.Chrome.arcApex - Tokens.Chrome.arcLower - 2 * Tokens.Arc.radius)
         }
     }
 

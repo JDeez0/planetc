@@ -119,6 +119,7 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `chrome.swatch.ring` | `8 pt` | P | S1 |
 | `chrome.swatch.rowGap` | `8 pt` | P | S1 |
 | `chrome.arcApex` | `480 pt` | P | S5 |
+| `chrome.arcLower` | `80 pt` | P | S5 |
 | `avatar.diameter` | `56 pt` | P | S1→S12 |
 | `grid.cell` | `40 pt` | P | S1 |
 | `dub.width` | `168 pt` | P | S1 |
