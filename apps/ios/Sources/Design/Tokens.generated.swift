@@ -167,7 +167,7 @@ enum Tokens {
         static let inset: CGFloat = 0.88
         static let angle: CGFloat = 45
         static let turn: CGFloat = 200
-        static let sunScale: CGFloat = 0.7
+        static let sunScale: CGFloat = 1.2
     }
 
     enum Grid {

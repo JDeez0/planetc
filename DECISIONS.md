@@ -264,6 +264,7 @@ may be built on them.
 219. 2026-12-07 — The drop is a teardrop, turned; and the sun wears one too
 220. 2026-12-07 — The arc is a thin band: hard outside, blending in; and S3b wears one
 221. 2026-12-07 — The drops shorten, and the sun's is measured against the planet
+222. 2026-12-07 — The first drop goes up: `drop.sunScale` 0.70 → 1.20
 
 ## Current truth (read first)
 
@@ -5821,5 +5822,22 @@ the planet instead, both drops are the same object at two sizes, and the first o
 **Consequence.** `paper.py` re-measures the sun's drop the same way and now recomputes its width *after* that
 re-measurement — the earlier draft took the width from the planet-sized length, which is why the sun's drop
 was the right height and too wide.
+
+**Status:** decided by the founder, implemented by assistant. Verified on the served sheet. Unrendered.
+
+## 2026-12-07 — The first drop goes up: `drop.sunScale` 0.70 → 1.20
+
+**Decision.** The sun's drop on S3c grows from **14 pt to 24 pt** — a fifth larger than the planet's 20 pt,
+and still a third of the sun's own diameter.
+
+**Why.** D-221 made it the smallest mark in the app on the reasoning that a motif should arrive quietly. The
+founder's reading is the opposite and it is the better one for this screen: S3c is the beat where a dub has
+just been thrown and the score has just moved to 1, so the drop is the *event* being told, not a detail
+ornamenting it. At 14 pt it read as a speck; at 24 pt it reads as a mark on the body without competing with
+the sun it sits on.
+
+**Why it does not go further.** The sup drop is placed on the sun's shoulder at `drop.inset` 0.88 of the
+radius, so its centre is inside the body and only its point breaks the rim. Much past this size and the belly
+starts to read as a second disc rather than as something falling on the sun.
 
 **Status:** decided by the founder, implemented by assistant. Verified on the served sheet. Unrendered.

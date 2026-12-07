@@ -112,7 +112,7 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `color.sheetBoxPlan` | color | `#F0DDCE` | P | S5 | the form's box on that sheet — **clearly** lighter than the orange surface beneath it, far enough to read as a panel rather than as a tint of the surface it sits on (D-211) |
 | `color.sheetBoxPlanDeep` | color | `#EED8C7` | P | S5 | the orange box's far end |
 | `drop.share` | number | `0.40` | P | S5 | the raindrop is **two fifths of the planet's diameter** long — an event on the body, not a second object (D-218, D-221) |
-| `drop.sunScale` | number | `0.70` | P | S5 | the sun's drop is this share of the planet's, measured against the **planet's** diameter rather than the sun's — so it stays small on the bigger body, and smallest where it first appears (D-221) |
+| `drop.sunScale` | number | `1.20` | P | S5 | the sun's drop is this share of the planet's, measured against the **planet's** diameter rather than the sun's — at 1.20 it is a little larger than the planet's, so the first appearance reads as an event rather than a speck (D-221, D-222) |
 | `drop.inset` | number | `0.88` | P | S5 | how far out the drop's centre sits, as a share of the planet's radius — **just inside** the rim rather than hanging off it (D-218) |
 | `drop.angle` | number | `45` | P | S5 | where on the planet the drop sits, in degrees up from the right: the top right (D-218) |
 | `drop.aspect` | number | `0.62` | P | S5 | the drop's width as a share of its length — a belly with a point, not a circle |

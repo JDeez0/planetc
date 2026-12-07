@@ -131,7 +131,7 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `drop.inset` | `0.88` | P | S5 |
 | `drop.angle` | `45` | P | S5 |
 | `drop.turn` | `200` | P | S5 |
-| `drop.sunScale` | `0.7` | P | S5 |
+| `drop.sunScale` | `1.2` | P | S5 |
 
 **Not tokens, held in the render code until S2/S3 name them** — an inset, a star's
 opacity ramp, a planet's inner shading: each is a value the render invents, and each is
