@@ -109,10 +109,10 @@ enum Tokens {
         static let span: CGFloat = 300
         static let sunSaturation: CGFloat = 0.75
         static let glowOuter: CGFloat = 6
-        static let glowReachIn: CGFloat = 0.92
-        static let glowReachOut: CGFloat = 0.2
-        static let glowAlphaIn: CGFloat = 0.95
-        static let glowAlphaOut: CGFloat = 0.85
+        static let glowReachIn: CGFloat = 0.55
+        static let glowReachOut: CGFloat = 0.16
+        static let glowAlphaIn: CGFloat = 0.32
+        static let glowAlphaOut: CGFloat = 0.3
     }
 
     enum Chrome {

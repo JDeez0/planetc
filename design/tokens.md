@@ -160,10 +160,10 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `arc.sunShare` | number | `0.6` | P | S5 | how much of the arc belongs to the sun: three fifths of it, measured from the left end over the top, in the sun's own colour — the rest is the planet's (D-208) |
 | `arc.sunSaturation` | number | `0.75` | P | S5 | how much saturation S7b keeps in the sun's half of the arc — it loses a quarter there, so the red's glow is the loudest thing on the screen |
 | `arc.glow.outer` | dimension | `6pt` | P | S5 | the outward leak: small on purpose, so the arc is lit from inside the cup and only faintly spills outside it |
-| `arc.glow.reachIn` | number | `0.92` | P | S5 | how far the inward shaft travels, as a fraction of the way from the orange segment to the `W` — the light goes **to the dub**, not to the side of the page (D-214) |
-| `arc.glow.reachOut` | number | `0.20` | P | S5 | how far the outward shaft travels toward the planet, as a fraction of the distance — short-reaching and strong, which is what a rim of light off a body looks like (D-214) |
-| `arc.glow.alphaIn` | number | `0.95` | P | S5 | the inward shaft's alpha where it leaves the arc |
-| `arc.glow.alphaOut` | number | `0.85` | P | S5 | the outward shaft's alpha at the arc |
+| `arc.glow.reachIn` | number | `0.55` | P | S5 | how far the inward shaft travels, as a fraction of the way from the orange segment to the `W` — the light goes **to the dub**, not to the side of the page (D-214) |
+| `arc.glow.reachOut` | number | `0.16` | P | S5 | how far the outward shaft travels toward the planet, as a fraction of the distance — short-reaching and strong, which is what a rim of light off a body looks like (D-214) |
+| `arc.glow.alphaIn` | number | `0.32` | P | S5 | the inward shaft's alpha where it leaves the arc — a wash, not a spotlight (D-215) |
+| `arc.glow.alphaOut` | number | `0.30` | P | S5 | the outward shaft's alpha at the arc — short, and gently short (D-215) |
 | `dub.shoulder` | number | `0.58` | P | S5 | where the dub is widest, measured from its top: the top half is a little longer than the bottom, which is the whole of the arrowhead it is abstracted from (D-212) |
 | `dub.rounding` | number | `0.24` | P | S5 | how far each of the dub's four corners is drawn in — very curved, and still a diamond rather than a lozenge (D-212) |
 | `dub.tilt` | number | `12` | P | S5 | how far the dub turns on S7b — clockwise, so its long axis points up the arc to the middle-right (D-209) |

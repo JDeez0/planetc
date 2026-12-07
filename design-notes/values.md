@@ -78,10 +78,10 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `arc.segment.width` | `22 pt` | P | S1 |
 | `arc.sunSaturation` | `0.75` | P | S5 |
 | `arc.glow.outer` | `6 pt` | P | S5 |
-| `arc.glow.reachIn` | `0.92` | P | S5 |
-| `arc.glow.reachOut` | `0.2` | P | S5 |
-| `arc.glow.alphaIn` | `0.95` | P | S5 |
-| `arc.glow.alphaOut` | `0.85` | P | S5 |
+| `arc.glow.reachIn` | `0.55` | P | S5 |
+| `arc.glow.reachOut` | `0.16` | P | S5 |
+| `arc.glow.alphaIn` | `0.32` | P | S5 |
+| `arc.glow.alphaOut` | `0.3` | P | S5 |
 | `motion.duration.death` | `2000 ms` | L | D-34 |
 | `sun.diameter` | `132 pt` | P | S1 |
 | `sun.y` | `0.34` | P | S1→S3 |

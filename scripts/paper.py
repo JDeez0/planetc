@@ -714,8 +714,9 @@ def main(argv):
                     # along that axis: one long, aimed at the `W`; one short and strong, aimed at the
                     # planet it is bound to.
                     top_air = token(tokens, "chrome.topAir", 64)
-                    apex_up = token(tokens, "chrome.arcApex", 480)
-                    dub_up = apex_up - top_air - dub_h / 2
+                    # the W's own centre, in the page's coordinates — not its distance below the apex,
+                    # which is a *frame* measurement and stopped the light short of the dub (D-215)
+                    dub_up = top_air + dub_h / 2
                     target_in = (mid_x, down(dub_up))
 
                     orbit = token(tokens, "planet.orbit.radius", 130)
@@ -751,11 +752,15 @@ def main(argv):
                         f'x1="{mid_x:g}" y1="{apex + radius + radius * math.sin(-math.pi / 2 + half):g}" '
                         f'x2="{target_in[0]:g}" y2="{target_in[1]:g}">'
                         f'<stop offset="0" stop-color="{red}" stop-opacity="{a_in:g}"/>'
+                        f'<stop offset="0.26" stop-color="{red}" stop-opacity="{a_in * 0.62:g}"/>'
+                        f'<stop offset="0.56" stop-color="{red}" stop-opacity="{a_in * 0.26:g}"/>'
                         f'<stop offset="1" stop-color="{red}" stop-opacity="0"/></linearGradient>'
                         f'<linearGradient id="shaftout-{uid_arc}" gradientUnits="userSpaceOnUse" '
                         f'x1="{target_out[0]:g}" y1="{target_out[1]:g}" '
                         f'x2="{mid_x:g}" y2="{apex + sagitta:g}">'
                         f'<stop offset="0" stop-color="{red}" stop-opacity="0"/>'
+                        f'<stop offset="0.44" stop-color="{red}" stop-opacity="{a_out * 0.26:g}"/>'
+                        f'<stop offset="0.74" stop-color="{red}" stop-opacity="{a_out * 0.62:g}"/>'
                         f'<stop offset="1" stop-color="{red}" stop-opacity="{a_out:g}"/></linearGradient>'
                         # the band's own soft edge: no hard outline on the orange side (D-213)
                         f'<filter id="shaftsoft-{uid_arc}" x="-40%" y="-60%" width="180%" height="220%">'

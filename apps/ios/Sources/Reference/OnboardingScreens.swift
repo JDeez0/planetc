@@ -753,6 +753,19 @@ struct OnboardingScreen: View {
             .stroke(planColour, style: StrokeStyle(lineWidth: width, lineCap: .butt))
     }
 
+    /// A **falloff**: four stops rather than two, so the light fades evenly into the black instead of
+    /// running into it on a straight ramp (founder, 6 Dec; D-215). The same curve is mirrored in
+    /// `paper.py`, so the sheet and the render fade alike.
+    private func falloff(from start: Color, to end: Color = .clear) -> [Gradient.Stop] {
+        let mid1 = start.opacity(0.62), mid2 = start.opacity(0.26)
+        return [
+            .init(color: start, location: 0),
+            .init(color: mid1, location: 0.26),
+            .init(color: mid2, location: 0.56),
+            .init(color: end, location: 1),
+        ]
+    }
+
     /// The height of the arc's own frame — the space every point inside `arcCup` is measured in.
     private var frameH: CGFloat { 2 * Tokens.Arc.radius }
 
@@ -799,7 +812,7 @@ struct OnboardingScreen: View {
                 )
                 .fill(
                     LinearGradient(
-                        colors: [planColour.opacity(Tokens.Arc.glowAlphaIn), planColour.opacity(0)],
+                        stops: falloff(from: planColour.opacity(Tokens.Arc.glowAlphaIn)),
                         startPoint: UnitPoint(x: 0.5, y: segY / frameH),
                         endPoint: UnitPoint(x: 0.5, y: dubCentre.y / frameH)
                     )
@@ -814,7 +827,7 @@ struct OnboardingScreen: View {
                 )
                 .fill(
                     LinearGradient(
-                        colors: [planColour.opacity(0), planColour.opacity(Tokens.Arc.glowAlphaOut)],
+                        stops: falloff(from: planColour.opacity(0), to: planColour.opacity(Tokens.Arc.glowAlphaOut)),
                         startPoint: UnitPoint(x: 0.5, y: planetCentre.y / frameH),
                         endPoint: UnitPoint(x: 0.5, y: segY / frameH)
                     )

@@ -257,6 +257,7 @@ may be built on them.
 212. 2026-12-07 — The dub is an abstracted arrowhead, still 200 × 120 and still stamped W
 213. 2026-12-07 — One orange: the plan, its sheet, its arc and its planet are one colour
 214. 2026-12-07 — The light has a direction: two shafts, one aimed at the dub and one at the planet
+215. 2026-12-07 — The shafts settle: aimed at the dub, and a falloff instead of a ramp
 
 ## Current truth (read first)
 
@@ -5635,3 +5636,28 @@ the Swift does. The `W`'s narrower width is a token, so S3b, S7 and S7b all narr
 
 **Status:** decided by the founder, implemented by assistant. Verified on the served sheet: a band of the
 arc's width, a long wash toward the dub, a short one toward the planet, one crisp seam. Unrendered.
+
+## 2026-12-07 — The shafts settle: aimed at the dub, and a falloff instead of a ramp
+
+**Decision.** The two shafts are toned down and re-aimed.
+
+1. **The inward shaft is aimed at the `W` itself**, and only **0.55** of the way there — it points at the dub,
+   but as a wash that fades before it lands rather than a beam that arrives. `arc.glow.alphaIn` 0.55 → **0.32**.
+2. **The outward shaft shrinks**: `reachOut` 0.20 → **0.16**, `alphaOut` 0.42 → **0.30**. Still aimed at the
+   planet, still strong enough to read as a rim, half the distance of before.
+3. **The falloff is a curve, not a ramp**: four stops at 0 / 0.26 / 0.56 / 1 with alphas `a`, `0.62a`, `0.26a`,
+   0 — so the light fades into the black evenly instead of hitting it on a straight line. One helper in the
+   Swift (`falloff(from:to:)`) and the same stops in `paper.py`, so the sheet and the render agree.
+
+**The bug this pass found, which explains what the founder saw.** `paper.py` aimed the inward shaft at
+`arcApex − topAir − dubHeight/2` — the dub's distance **below the arc's apex**, a *frame* measurement — and
+then used it as a *page* coordinate. The sheet's light therefore stopped about 190 pt high, pointing at the
+empty middle of the screen directly under the arc, which is precisely what the founder described. The
+correct value is the dub's own centre above the page's bottom, `topAir + dubHeight/2`, and the two spaces are
+now named in the comment so the next change cannot mix them again.
+
+**Why the numbers came down rather than the shape changing again.** The direction was right after D-214; what
+was wrong was how much light and how far it ran — the brief's own words are *"much more smooth/subtle"* and
+*"a much more even curve towards blackness"*, and both are properties of the alpha curve, not of the geometry.
+
+**Status:** decided by the founder, implemented by assistant. Verified on the served sheet. Unrendered.
