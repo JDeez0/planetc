@@ -122,7 +122,7 @@ finished slot. S15 is therefore a gap-check, not the first writing (D-110).
 | C-056 | No iCloud account — device-only data | Shop, log empty state (D-10, D-94) | none |
 | C-065 | Sync did not resolve — the app opened on this phone's data | Launch (D-94, Q-21) | none |
 | C-066 | `Gate` | S5 plan sheet | An option, in its own section; capitalised by the founder (6 Dec) |
-| C-067 | `Day` | S5 plan sheet | The left column of the date row (founder, 6 Dec) |
+| C-067 | `Date` | S5 plan sheet | The left column of the date row (founder, 6 Dec; renamed from `Day` the same day) |
 | C-068 | `Time` | S5 plan sheet | The right column of the date row; capitalised by the founder (6 Dec) |
 | C-069 | `Color:` | S5 plan sheet | The colour picker's label, leading its swatches (founder, 6 Dec) |
 | C-057 | A broken streak, if it is said at all (D-51) | Planet card | none |

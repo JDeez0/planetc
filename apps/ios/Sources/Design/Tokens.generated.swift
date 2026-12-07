@@ -108,8 +108,8 @@ enum Tokens {
         static let buttonPadX: CGFloat = 14
         static let buttonStroke: CGFloat = 1
         static let fieldBoxRadius: CGFloat = 20
-        static let fieldColumnLeft: CGFloat = 100
-        static let fieldColumnRight: CGFloat = 300
+        static let fieldColumnLeft: CGFloat = 120
+        static let fieldColumnRight: CGFloat = 280
         static let fieldGap: CGFloat = 48
         static let fieldHeight: CGFloat = 80
         static let fieldInset: CGFloat = 16

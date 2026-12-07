@@ -458,8 +458,8 @@ def main(argv):
                 sec = token(tokens, "chrome.field.height", 80)
                 sep_w = token(tokens, "chrome.separator.width", 0.5)
                 ink = token(tokens, "color.sheetInk", "#8E9BA6")
-                col_left = token(tokens, "chrome.field.columnLeft", 100)
-                col_right = token(tokens, "chrome.field.columnRight", 300)
+                col_left = token(tokens, "chrome.field.columnLeft", 120)
+                col_right = token(tokens, "chrome.field.columnRight", 280)
 
                 line_h = body_size * 1.41
                 picker_h = token(tokens, "chrome.field.pickerHeight", 100)
@@ -525,6 +525,11 @@ def main(argv):
                         for col in range(5):
                             dot(5 + col, grid_x2 + sw / 2 + col * (sw + gap), cy2)
                     elif isinstance(label, tuple):
+                        # the vertical divider at the halfway line, in the same style (D-182)
+                        body.append(
+                            f'<rect x="{5 * Tokens_cell - sep_w / 2:g}" y="{y:g}" '
+                            f'width="{sep_w:g}" height="{sec_here:g}" fill="{ink}"/>'
+                        )
                         for name, cx in zip(label, (col_left, col_right)):
                             text_at(bottom - (sec_here + line_h) / 2, name, body_size, ink, cx - 60, 120, "center")
                     else:

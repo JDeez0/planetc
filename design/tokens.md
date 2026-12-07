@@ -93,8 +93,8 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `chrome.field.titleHeight` | dimension | `80pt` | P | S1 | the Title section, the same height as the others; only its type is larger |
 | `chrome.field.gap` | dimension | `48pt` | P | S1 | the gap between two things side by side |
 | `chrome.sheet.blockBottom` | dimension | `70pt` | P | S1 | the sheet's form block stands this far off its curved base |
-| `chrome.field.columnLeft` | dimension | `100pt` | P | S1 | the left of a pair — the centre of the first button, at 2.5 cells (D-164) |
-| `chrome.field.columnRight` | dimension | `300pt` | P | S1 | the right of a pair — the centre of the second button, at 7.5 cells |
+| `chrome.field.columnLeft` | dimension | `120pt` | P | S1 | the centre of a pair's left word, on x = 3 (D-182) |
+| `chrome.field.columnRight` | dimension | `280pt` | P | S1 | the centre of a pair's right word, on x = 7 (D-182) |
 | `chrome.swatch.size` | dimension | `32pt` | P | S1 | one swatch's circle in the picker |
 | `chrome.swatch.gap` | dimension | `12pt` | P | S1 | the one gap: between swatches, between rows, and above and below the block — so the spacing is even on every side (D-180) |
 | `chrome.swatch.labelWidth` | dimension | `70pt` | P | S1 | `Color:`'s column: 70 + one gap of 12 + 5×32 + 4×12 = the 290 pt rail exactly — the gap after the label is the stack's own, not extra (D-180) |

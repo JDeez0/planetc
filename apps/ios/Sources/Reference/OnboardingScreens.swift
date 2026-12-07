@@ -516,9 +516,14 @@ struct OnboardingScreen: View {
         ]
     }
 
-    /// `Day` and `time` share a section, each centred on its own column: 2.5 and 7.5 cells.
+    /// `Date` and `time` share a section, each centred on its own column — x = 3 and x = 7 — with a
+    /// vertical divider in the horizontal dividers' own style at the halfway line, x = 5 (D-182).
     private var datePair: some View {
         ZStack {
+            Rectangle()
+                .fill(Tokens.Palette.sheetInk)
+                .frame(width: Tokens.Chrome.separatorWidth, height: Tokens.Chrome.fieldHeight)
+                .position(x: 5 * Tokens.Grid.cell, y: Tokens.Chrome.fieldHeight / 2)
             plain(Copy.c067).position(x: Tokens.Chrome.fieldColumnLeft, y: Tokens.Chrome.fieldHeight / 2)
             plain(Copy.c068).position(x: Tokens.Chrome.fieldColumnRight, y: Tokens.Chrome.fieldHeight / 2)
         }

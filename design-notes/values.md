@@ -89,8 +89,8 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `chrome.field.gap` | `48 pt` | P | S1 |
 | `chrome.sheet.blockBottom` | `70 pt` | P | S1 |
 | `chrome.separator.width` | `0.5 pt` | P | S1 |
-| `chrome.field.columnLeft` | `100 pt` | P | S1 |
-| `chrome.field.columnRight` | `300 pt` | P | S1 |
+| `chrome.field.columnLeft` | `120 pt` | P | S1 |
+| `chrome.field.columnRight` | `280 pt` | P | S1 |
 | `chrome.swatch.size` | `32 pt` | P | S1 |
 | `chrome.field.boxRadius` | `20 pt` | P | S1 |
 | `chrome.field.inset` | `16 pt` | P | S1 |

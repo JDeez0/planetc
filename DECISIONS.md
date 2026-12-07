@@ -201,6 +201,7 @@ may be built on them.
 179. 2026-12-06 — The picker's section is 100, and the label goes above
 180. 2026-12-06 — Ten swatches, one gap, even on every side
 181. 2026-12-06 — The bottom row is staggered half a pitch
+182. 2026-12-06 — `Date` and `time`, on x = 3 and x = 7, divided
 
 ## Current truth (read first)
 
@@ -4599,5 +4600,33 @@ is the only place left for it once the row has moved half a step.
 written as 22, so it stays half a pitch if the swatch size or the gap ever changes. Four of the five bottom
 swatches centre exactly on the top row's gaps; the fifth has no gap to sit in and takes the position one
 step further out, which is what a staggered grid does at its edge.
+
+**Status:** decided by founder (6 Dec).
+
+## 2026-12-06 — `Date` and `time`, on x = 3 and x = 7, divided
+
+**Decision.** Three changes to the date row, all inside the same 80 pt section:
+
+1. **`Day` becomes `Date`** — C-067 in `COPY.md`, so the sheet and the copy document cannot disagree.
+2. **The two words centre on x = 3 and x = 7** — 120 and 280 pt — instead of 2.5 and 7.5 cells, so each
+   word's centre sits on a whole cell.
+3. **A vertical divider at x = 5** — 200 pt — in the horizontal dividers' own style: `sheetInk`,
+   `chrome.separator.width` 0.5, full height of the section.
+
+**Why.** The founder, 6 Dec: *"on the sheet, change 'Day' to 'Date'. center the Date and Time words on x=3
+and x=7 respectively. and add a vertical divider line between the two in the same style as the other
+divider lines."*
+
+**What the divider is for, structurally.** It turns the section into two cells, which is what the words
+were already pretending to be: before, two centred words floated in one 320 pt field and the only thing
+separating them was air. With the divider at the halfway line, the row is a table row — and the wording of
+the request ("in the same style as the other divider lines") is what keeps it from becoming a second kind
+of line: same ink, same half-point, same full-height span, so it reads as part of the same lattice.
+
+**Consequences.** The divider spans the section's whole height, which means it meets the horizontal
+dividers at both ends — the crossings are the point (a table's cell boundaries meet), not an accident.
+`chrome.field.columnLeft` and `columnRight` move from 100/300 to 120/280, so any future pair reuses whole
+cells rather than half ones. The divider is written as `5 * Tokens.Grid.cell` rather than as 200, so it
+stays the halfway line if the grid ever changes.
 
 **Status:** decided by founder (6 Dec).

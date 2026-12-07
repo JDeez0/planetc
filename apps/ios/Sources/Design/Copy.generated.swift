@@ -106,7 +106,7 @@ enum Copy {
     static let c066 = "Gate"
 
     /// C-067 · S5 plan sheet
-    static let c067 = "Day"
+    static let c067 = "Date"
 
     /// C-068 · S5 plan sheet
     static let c068 = "Time"
