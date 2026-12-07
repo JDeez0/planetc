@@ -159,6 +159,20 @@ answer left open. The next question is the shortest path to the next thing you d
 - **Transcribe verbatim first**, then compile; ask only about what the compile leaves open.
 - **Stop when the sequence closes.** A closed sequence does not need a fifth question.
 
+## 2c-bis. The founder directs every screen
+
+**A screen changes on the founder's instruction, not on the assistant's judgement.** On 6 Dec the
+assistant rewrote S5's plan sheet — a stack turned into seven placed rows with its own spacing — as
+"continuing the design". That was a design decision taken without the person whose screens they are,
+and it was reverted (D-150).
+
+So, for every screen: **propose, do not redesign.** Proposing looks like a question, a board, or
+"here are two options with the trade-off" — anything the founder can answer. It does not look like a
+commit that has already changed the composition when they next look at it. Instrument values (type,
+colour, spacing) are the assistant's *inside* a decision the founder has made; they are never a
+licence to make the decision. The manifest makes a change cheap to type, which is exactly why the
+rule matters: cheap to change is not the same as mine to change.
+
 ## 2d. Build, render, check
 
 The project is generated, the render is one CI job, and the checks are local (D-112…D-115).

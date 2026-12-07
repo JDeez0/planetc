@@ -169,6 +169,7 @@ may be built on them.
 147. 2026-12-06 — An element's origin is the screen's origin, not its parent's
 148. 2026-12-06 — A compile-only workflow answers the question `check.sh` cannot
 149. 2026-12-06 — The plan sheet is seven placed rows, not a stack
+150. 2026-12-06 — S5 is the founder's to design; D-149 is reverted
 
 ## Current truth (read first)
 
@@ -3697,3 +3698,28 @@ render is one command away.
 
 **Status:** decided by the assistant (6 Dec) — spacing is an instrument value (D-109); the founder
 judges it on the render.
+
+## 2026-12-06 — S5 is the founder's to design; D-149 is reverted
+
+**Decision.** **D-149 is reverted in full.** The plan sheet goes back to being a `VStack` of fields
+inside its frame, with `placeholderField`/`toggleField` and the vertical padding it had; `plan.row1…7`
+and `chrome.row.height` are removed; the paper sheet draws S5's frame and its frame's copy only. The
+sheet's interior is **the founder's to design**, and changes to any screen come from their direction.
+
+**Why.** The founder, 6 Dec: *"i will give you the directions about what edits to make on the screens.
+dont change s5 without my direction! defer the design choices to me."* The assistant had rewritten S5
+the turn before — a stack turned into seven placed rows, spacing chosen at 44 pt, first row at 106 pt —
+under the heading "continue designing each screen". That is the one thing D-109 does not grant: the
+assistant picks *instrument values inside a decision*, which requires the decision to exist first.
+"Continuing the design" was an invitation to keep working, not a transfer of authorship.
+
+**Alternatives.** Keep D-149 and invite a correction (rejected: the founder would have had to argue
+against a composition already committed to the log, with the work already done). Keep the rows but
+leave them unrendered (rejected: a manifest row *is* a design decision, whether or not it is drawn).
+
+**Consequences.** The sheet's interior is once more un-instrumented, and the fractions (`0.075`,
+`0.16`) are back — recorded as debt, not as an invitation. `AGENTS.md` gains §2c-bis, which states the
+rule where it is read before a screen is touched: propose, do not redesign; a board or a question is a
+proposal, a commit is not. The panel outline from the same commit stands, since it was asked for.
+
+**Status:** decided by founder (6 Dec); assistant carried the revert.

@@ -337,79 +337,74 @@ struct OnboardingScreen: View {
     /// S5: a blue region that covers most of the screen, its top edge a minimal angled arc like a
     /// horizon line, filled with the seven fields the description names.
     private var sheet: some View {
-        // The frame's top edge is `plan.sheet`; its seven fields are `plan.row1…7`, each row's top on
-        // a 4 pt line, 44 pt apart — so the sheet is a list of placed rows rather than a stack with
-        // fractions (D-149). The height is still a fraction of the canvas; that is the last one.
-        ZStack(alignment: .top) {
-            HorizonShape()
-                .fill(Tokens.Palette.planet1)
-                .frame(height: canvas.height * 0.75)
-                .overlay(alignment: .top) {
-                    ZStack(alignment: .topLeading) {
-                        fields
-                            .blur(radius: beat == .sheetSkipped ? 7 : 0)
-                            .overlay {
-                                if beat == .sheetSkipped {
-                                    Tokens.Palette.planet1.opacity(0.35)
-                                }
-                            }
-                        if beat == .sheetSkipped {
-                            Placed(
-                                element: Layout.plan_row1,
-                                baseline: 0,
-                                canvasWidth: canvas.width
-                            ) { _ in
-                                Text(Copy.c015)
-                                    .typeStyle(
-                                        Tokens.TypeScale.counter,
-                                        weight: Tokens.TypeScale.Weight.semibold,
-                                        color: Tokens.Palette.base.opacity(0.85)
-                                    )
+        // The frame's top edge is `plan.sheet` in the manifest (D-129); its height is still a
+        // fraction of the canvas, because the sheet's interior is a stack rather than positions.
+        VStack(spacing: 0) {
+            Spacer(minLength: 0)
+            ZStack(alignment: .top) {
+                HorizonShape()
+                    .fill(Tokens.Palette.planet1)
+                    .frame(height: canvas.height * 0.75)
+                    .overlay(alignment: .top) {
+                        VStack(spacing: 0) {
+                            placeholderField(Copy.c021)
+                            placeholderField(Copy.c022)
+                            placeholderField(Copy.c023)
+                            toggleField(Copy.c024)
+                            toggleField(Copy.c025 + "  ·  " + Copy.c026)
+                            toggleField(Copy.c027)
+                            toggleField(Copy.c028)
+                            Spacer(minLength: 0)
+                        }
+                        .padding(.horizontal, Tokens.Chrome.gutter)
+                        .padding(.top, canvas.height * 0.075)
+                        .blur(radius: beat == .sheetSkipped ? 7 : 0)
+                        .overlay {
+                            if beat == .sheetSkipped {
+                                Tokens.Palette.planet1.opacity(0.35)
                             }
                         }
                     }
-                }
+                    .overlay(alignment: .top) {
+                        if beat == .sheetSkipped {
+                            Text(Copy.c015)
+                                .typeStyle(
+                                    Tokens.TypeScale.counter,
+                                    weight: Tokens.TypeScale.Weight.semibold,
+                                    color: Tokens.Palette.base.opacity(0.85)
+                                )
+                                .padding(.top, canvas.height * 0.16)
+                        }
+                    }
+            }
         }
-        .frame(maxHeight: .infinity, alignment: .bottom)
         .ignoresSafeArea()
     }
 
-    /// The seven fields, each a placed row: label left, rule or toggle right, `chrome.row.height`
-    /// tall. Nothing here is a fraction — the row's top comes from the manifest.
-    private var fields: some View {
-        ZStack(alignment: .topLeading) {
-            row(Layout.plan_row1, Copy.c021, rule: true)
-            row(Layout.plan_row2, Copy.c022, rule: true)
-            row(Layout.plan_row3, Copy.c023, rule: true)
-            row(Layout.plan_row4, Copy.c024, rule: false)
-            row(Layout.plan_row5, Copy.c025 + "  ·  " + Copy.c026, rule: false)
-            row(Layout.plan_row6, Copy.c027, rule: false)
-            row(Layout.plan_row7, Copy.c028, rule: false)
+    private func placeholderField(_ label: String) -> some View {
+        HStack {
+            Text(label)
+                .typeStyle(Tokens.TypeScale.body, color: Tokens.Palette.base.opacity(0.75))
+            Spacer(minLength: 0)
+        }
+        .padding(.vertical, 13)
+        .overlay(alignment: .bottom) {
+            Rectangle()
+                .fill(Tokens.Palette.base.opacity(0.22))
+                .frame(height: 1)
         }
     }
 
-    /// One field of the plan sheet: a label and either a hairline rule or a toggle.
-    private func row(_ element: Layout.Element, _ label: String, rule: Bool) -> some View {
-        Placed(element: element, baseline: 0, canvasWidth: canvas.width) { _ in
-            HStack(spacing: 0) {
-                Text(label)
-                    .typeStyle(Tokens.TypeScale.body, color: Tokens.Palette.base.opacity(0.75))
-                Spacer(minLength: 0)
-                if !rule {
-                    Capsule()
-                        .fill(Tokens.Palette.base.opacity(0.25))
-                        .frame(width: 34, height: 20)
-                }
-            }
-            .frame(height: Tokens.Chrome.rowHeight, alignment: .center)
-            .overlay(alignment: .bottom) {
-                if rule {
-                    Rectangle()
-                        .fill(Tokens.Palette.base.opacity(0.22))
-                        .frame(height: 1)
-                }
-            }
+    private func toggleField(_ label: String) -> some View {
+        HStack {
+            Text(label)
+                .typeStyle(Tokens.TypeScale.body, color: Tokens.Palette.base.opacity(0.75))
+            Spacer(minLength: 0)
+            Capsule()
+                .fill(Tokens.Palette.base.opacity(0.25))
+                .frame(width: 34, height: 20)
         }
+        .padding(.vertical, 11)
     }
 
     /// S6b: the semicircular arc, split into `me` and `Test`, above the held diamond.

@@ -65,7 +65,6 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `chrome.button.stroke` | `1 pt` | P | S1 |
 | `chrome.badge.size` | `20 pt` | P | S1 |
 | `chrome.badge.radius` | `4 pt` | P | S1 |
-| `chrome.row.height` | `44 pt` | P | S1 |
 | `avatar.diameter` | `56 pt` | P | S1→S12 |
 | `grid.cell` | `40 pt` | P | S1 |
 | `dub.width` | `200 pt` | P | S1 |

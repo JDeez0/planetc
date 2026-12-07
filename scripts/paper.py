@@ -425,41 +425,20 @@ def main(argv):
                 body.append(svg_text("1", num_x, baseline, size, 400, gold, "end"))
                 notes.append("the count · a W badge centred on the digit, in the point gold")
             elif kind == "sheet":
-                # the sheet's frame and its seven placed rows (D-149)
+                # the frame only: the fields inside are a stack and stay one until the founder says
+                # otherwise (D-150)
                 _, element, copy_id = item
-                row_e = layout["elements"][element]
-                top = down(row_e["y"]["top"])
+                row = layout["elements"][element]
+                (xa, xv), = [(k, v) for k, v in row["x"].items()]
+                (ya, yv), = [(k, v) for k, v in row["y"].items()]
+                top = down(yv)
                 body.append(
                     f'<path d="M 0 {top + 20:g} Q {canvas["width"] / 2:g} {top - 12:g} '
                     f'{canvas["width"]:g} {top + 20:g} L {canvas["width"]} {canvas["height"]} '
                     f'L 0 {canvas["height"]} Z" fill="{planet}"/>'
+                    + svg_text(words.get(copy_id, "?"), gutter, top + 70, 17, 400, "#14141A")
                 )
-                size = token(tokens, "type.size.body.size", 17)
-                row_h = token(tokens, "chrome.row.height", 44)
-                ink_dark = "#0B0B10"
-                for n in range(1, 8):
-                    r = layout["elements"][f"plan.row{n}"]
-                    (xa, xv), = [(k, v) for k, v in r["x"].items()]
-                    (ya, yv), = [(k, v) for k, v in r["y"].items()]
-                    y_top = down(yv)
-                    label = words.get(f"C-0{20 + n}", "")
-                    texts.append(
-                        f'<div class="copy" style="top:{y_top + (row_h - size * 1.41) / 2:g}px;'
-                        f' left:{xv:g}px; width:{canvas["width"] - 2 * xv:g}px; font-size:{size:g}px;'
-                        f' line-height:{size * 1.41:g}px; font-weight:400; color:{ink_dark}cc;'
-                        f' text-align:left; opacity:.75">{html.escape(label)}</div>'
-                    )
-                    if n <= 3:                      # a rule under the first three fields
-                        body.append(
-                            f'<rect x="{xv:g}" y="{y_top + row_h:g}" width="{canvas["width"] - 2 * xv:g}" '
-                            f'height="1" fill="{ink_dark}" opacity="0.22"/>'
-                        )
-                    else:                           # a toggle on the last four
-                        body.append(
-                            f'<rect x="{canvas["width"] - xv - 34:g}" y="{y_top + (row_h - 20) / 2:g}" '
-                            f'width="34" height="20" rx="10" fill="{ink_dark}" opacity="0.25"/>'
-                        )
-                notes.append(f"{copy_id} · {element} and plan.row1…7")
+                notes.append(f"{copy_id} · {element} (the frame only)")
             elif kind == "arc":
                 r = token(tokens, "arc.radius", 150)
                 cx, cy = canvas["width"] / 2, canvas["height"] * 0.62
