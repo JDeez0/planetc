@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Every screen as a live paper sheet — the layout, from the data, with no render.
 
-    scripts/paper.py                 write samples/ghost/index.html (thirteen beats, one page)
+    scripts/paper.py                 write samples/ghost/index.html (every beat, one page)
     scripts/paper.py S3b             same, but open on one beat (adds `?beat=S3b`)
     scripts/paper.py --open          write and print the URL
 
@@ -15,7 +15,6 @@ arc, the dub rising) and anything composited (the blur on S7) is drawn as a mark
 It answers *where things sit*, which is the question a layout edit asks.
 
 A move is still checked one element at a time, against the real render:
-    scripts/ghost.py wordmark 452 --says="planetc."
 """
 
 import colorsys
@@ -218,7 +217,6 @@ S5b beside S5, S7b and S7c beside S7. A variant is detail on its parent, not a n
   <button id="labelBtn" class="on">on</button>
   <span class="lbl">baselines</span>
   <button id="baseBtn" title="a hairline at every text baseline — off by default">B</button>
-  <a href="move.html" style="margin-left:14px;color:#6FB6FF;text-decoration:none">one move at a time →</a>
 </div>
 <div class="wrap">
 {panels}
@@ -480,51 +478,6 @@ def main(argv):
                     f'font-size="60" font-weight="500">W</text></g>'
                 )
                 notes.append("the dub · chrome.topAir")
-            elif kind == "pill":
-                _, element, copy_id = item
-                row = layout["elements"][element]
-                (xa, xv), = [(k, v) for k, v in row["x"].items()]
-                (ya, yv), = [(k, v) for k, v in row["y"].items()]
-                size = token(tokens, "type.size.body.size", 17)
-                w, h = 168, 56
-                x = xv - w if xa == "right" else xv
-                y = down(yv)
-                body.append(
-                    f'<rect x="{x:g}" y="{y:g}" width="{w}" height="{h}" rx="28" fill="{accent}"/>'
-                    + svg_text(words.get(copy_id, "?"), x + w / 2, y + h / 2 + size / 3,
-                               size, 400, "#14141A", "middle")
-                )
-                notes.append(f"{copy_id} · {element}")
-            elif kind == "swatches":
-                _, element = item
-                row = layout["elements"][element]
-                (xa, xv), = [(k, v) for k, v in row["x"].items()]
-                (ya, yv), = [(k, v) for k, v in row["y"].items()]
-                y = down(yv)
-                for i in range(5):
-                    cx = xv + avatar / 2 + i * (avatar + 18)
-                    body.append(
-                        f'<circle cx="{cx:g}" cy="{y + avatar / 2:g}" r="{avatar / 2:g}" '
-                        f'fill="{token(tokens, f"color.planet.{i + 1}", planet)}"/>'
-                    )
-                notes.append(f"five colourways · {element}")
-            elif kind == "button":
-                _, element, copy_id = item
-                row = layout["elements"][element]
-                (xa, xv), = [(k, v) for k, v in row["x"].items()]
-                (ya, yv), = [(k, v) for k, v in row["y"].items()]
-                # the label is the statement face one point smaller (D-142)
-                size = token(tokens, "type.size.statement.size", 22) - 1
-                height = token(tokens, "chrome.button.height", 44)
-                padx = token(tokens, "chrome.button.padX", 14)
-                inside = (height - size * 1.2727) / 2 + size * 0.945   # baseline inside the capsule
-                top = down(yv) - inside
-                buttons.append(
-                    f'<div class="cap" style="top:{top:g}px; right:{canvas["width"] - xv:g}px;'
-                    f' height:{height:g}px; padding:0 {padx:g}px; font-size:{size:g}px">'
-                    f'{html.escape(words.get(copy_id, "?"))} <span>→</span></div>'
-                )
-                notes.append(f"{copy_id} · {element} — capsule {height:g} pt tall, {size:g} pt label")
             elif kind == "counter":
                 # the count: a grey `W` tile, then the number in the point gold. The number sits on
                 # a grid baseline (`count`); the tile is centred on the number's optical middle, not
@@ -757,8 +710,7 @@ def main(argv):
                 # the left end over the top in the sun's, the rest in the planet's (D-208).
                 # S7b draws the same span from `arc.radiusWide`, so the apex holds still and the ends
                 # rise to a sagitta of 40, and lights the red from **inside** the cup (D-209).
-                wide = item[1] == "wide"        # S7b: lit
-                plain = item[1] == "plain"      # S7c: one colour, no light
+                wide = item[1] == "wide"        # S7b is the only lit arc
                 uid_arc = "S7b" if wide else "S7"   # one id per panel (D-207)
                 span = token(tokens, "arc.span", 300)          # fixed horizontal space (D-211)
                 radius = token(tokens, "arc.radius", 210)      # one shape, both beats (D-211)
@@ -770,9 +722,6 @@ def main(argv):
                 # The apex is pinned by `chrome.arcApex` (D-211): the arc's frame is `2 × radius` tall and
                 # its top is the apex, so the apex is the same on both beats however the radius moves.
                 apex = canvas["height"] - token(tokens, "chrome.arcApex", 480)
-                if plain:
-                    # S3b's copy sits `chrome.arcLower` further down (D-225)
-                    apex += token(tokens, "chrome.arcLower", 80)
                 mid_x = canvas["width"] / 2
 
                 def arc_point(t):
@@ -835,7 +784,7 @@ def main(argv):
                         sun_y + ox * math.sin(tilt) + oy * math.cos(tilt),
                     )
 
-                    seam_x, _seam_y = arc_point(share)     # the one edge that stays sharp (D-216)
+                    seam_x = arc_point(share)[0]     # the one edge that stays sharp (D-216)
 
                     def shaft(target, reach, inset):
                         # `inset` moves the near edge to the band's own edge, so the band stays a band
@@ -903,14 +852,13 @@ def main(argv):
                     f'<stop offset="1" stop-color="{red}" stop-opacity="1"/></radialGradient></defs>'
                 )
                 body.append(
-                    f'<path d="{band_path(0, 1 if plain else share, wide_width)}" '
+                    f'<path d="{band_path(0, share, wide_width)}" '
                     f'fill="url(#bandblue-{uid_arc})"/>'
                 )
-                if not plain:
-                    body.append(
-                        f'<path d="{band_path(share, 1, wide_width)}" '
-                        f'fill="url(#bandorange-{uid_arc})"/>'
-                    )
+                body.append(
+                    f'<path d="{band_path(share, 1, wide_width)}" '
+                    f'fill="url(#bandorange-{uid_arc})"/>'
+                )
                 notes.append(item[2] or "the arc · derived, not placed")
             elif kind == "born":
                 # S6: the sun where it always is, and a planet orbiting it — near, never on top (D-169).
@@ -1068,9 +1016,7 @@ def main(argv):
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(
         PAGE.format(
-            accent=accent,
             tint=tint,
-            sheet=sheet,
             stroke=stroke,
             base=base,
             panels="\n".join(_row_html(row) for row in panels),

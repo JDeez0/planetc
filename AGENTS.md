@@ -212,7 +212,7 @@ scripts/gen-copy.py --check           # the register and the Swift agree
 
 # moving an element: no render needed to see where it would land
 scripts/paper.py                       # every beat, 1:1, from COPY.md + layout.json + tokens
-scripts/ghost.py wordmark 440 --says="planetc." --step=wordmark
+scripts/paper.py  # edit design/ and reload; the one-move viewer is retired (D-238)
                                       # one move drawn at the real baseline: a layout change
                                       # with NO render. `w` / `n` cards mark committed vs proposed
 # both write into samples/ghost/ (gitignored); serve the repo root on :8766 and open
@@ -220,7 +220,6 @@ scripts/ghost.py wordmark 440 --says="planetc." --step=wordmark
 #                                                 U switches labels between 40 pt units and points,
 #                                                 L hides them; both rulers run up from the
 #                                                 bottom left, 0 at the top of the foot band
-#   http://localhost:8766/samples/ghost/move.html one move
 cd . && python3 -m http.server 8766   # then open http://localhost:8766/samples/ghost/
 
 # from Linux (needs CODEMAGIC_API_TOKEN and CODEMAGIC_APP_ID)

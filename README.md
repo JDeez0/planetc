@@ -6,11 +6,15 @@ once complete and vanish; things that repeat stay and dim for the rest of the da
 A lifetime score, a log of everything you threw, and no accounts — the data is
 yours, in your own iCloud.
 
-**Status:** planning. No product code — that is a decision (D-104, which narrows D-23), not
-an unfinished job. 237 decisions: the product rules plus the method entries and the render
-pipeline, D-100…D-116, plus the type scale, the baseline grid, what the sun is and the dub's shape, S2's one margin and the pass-3 verdict (D-117…D-194), the craft archive `reference/` (D-195), the sheet's glow and first swatch (D-196, D-197), the gate's four rules (D-198), the gate's five words (D-199), S6's planet in the System's treatment (D-200), the arc as S7 with the score on every System screen (D-201), S6's wider orbit with the dub on S7 (D-202), the filled panel with a red-muted palette (D-203), the score as one element (D-204), the sheet taking the plan's colour (D-205), S7's 120 pt lift (D-206), per-panel SVG ids on the sheet (D-207), the arc's two-colour split (D-208), S7b's lit arc (D-209), the fixed first swatch (D-210), the orange plan sheet with one arc shape (D-211), the dub as an abstracted arrowhead (D-212), one orange across plan, sheet, arc and planet (D-213), the light on the arc given two directions (D-214), the shafts settled to a falloff (D-215), the inner wash eased into black behind a sharp seam (D-216), S7c with its drop (D-217, settled by D-218, drawn as a teardrop by D-219), the arc as a thin band (D-220), shorter drops (D-221), the first drop enlarged (D-222), the arc flattened (D-224), S3b's arc placed 80 pt lower (D-225), the arc flattened again (D-226), one band across S7/S7b (D-227), the sheet arranged as a tree (D-228), S7c's planet vanishing as rays around a traced core (D-229…D-231). The loop is decided; the language is not: one reference screen and no
-judged render, one locked token. What is next is the loop told step by step in the founder's own
-words, the screens it compiles into, and one Codemagic run to judge the atmosphere in.
+**Status:** design. No product code — that is a decision (D-104, narrowing D-23), not an unfinished
+job. **238 decisions** in `DECISIONS.md`: the product rules (D-1…D-99), the method and the render
+pipeline (D-100…D-116), the atmosphere and the reference screens (D-117…D-194), the craft archive
+`reference/` (D-195), and the arc family's detail (D-196…D-237). Five screens are rendered and
+`scripts/verify.py` measures them; one token is locked. What is next is the loop told step by step in
+the founder's own words, the screens it compiles into, and one Codemagic run to judge the atmosphere in.
+
+What exists: one atmosphere (135 tokens, 134 at `P`, one `L`), one reference screen family
+rendered on real SwiftUI by CI, and the free paper sheet that mirrors it for layout.
 
 **Target:** iPhone 15 and later · SwiftUI · iOS 26 minimum · no accounts · no
 monetisation · no social · no notifications.
@@ -52,7 +56,6 @@ monetisation · no social · no notifications.
 | `FLOWS.md` | The founder's stories and the compiled transitions | What connects, and what each surface must carry |
 | `USER-FACING.md` | Element ledger | What is unspecified, element by element |
 | `QUESTIONS.md` | Open questions | What is unanswered, and who owes it |
-| `PROCESS-REVIEW.md` | Why the method changed | Method archaeology |
 | `INVENTORY.md` | Artifact 1: surface × state coverage | What is unspecified |
 | `COPY.md` | Wording | Every string |
 | `INVARIANTS.md` | Cross-cutting truths | Test coverage |
@@ -60,7 +63,6 @@ monetisation · no social · no notifications.
 | `PLANNING.md` | Risks and gaps | What is unverified |
 | `research/*.md` | Evidence | What the sources say |
 | `reference/*.md` | Craft archive (D-195) | Nothing — consult for a named element; never adds scope |
-| `TECH-DECISIONS.md` | **Void** — a web stack that was deleted (D-22) | Nothing. Archaeology |
 | `THIRDPARTY.md` | Asset and licence ledger | Licensing |
 | `SESSIONS.md` | One row per working session | History |
 

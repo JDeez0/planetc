@@ -280,6 +280,7 @@ may be built on them.
 235. 2026-12-07 — The score gets the vanish's language, quietly
 236. 2026-12-07 — The row's label goes above its screens, on one line
 237. 2026-12-07 — Every screen counts: the row's number includes its primary
+238. 2026-12-07 — The audit: what the project keeps, and what it stops carrying
 
 ## Current truth (read first)
 
@@ -6178,3 +6179,65 @@ the arrangement: a new sub-screen named `S4b` increments its parent's number by 
 
 **Status:** decided by the founder, implemented by assistant. Verified on the served sheet:
 1, 1, 1, 3, 1, 2, 1, 3, 1, 1 down the column.
+
+## 2026-12-07 — The audit: what the project keeps, and what it stops carrying
+
+**Decision.** A critical pass over the whole repository against two goals — **robustness** and **simplicity** —
+asking of each thing: does the project *act* on it, or only record it; is it a current need or a forecast; is it a
+second copy of something that already has a home. Verdicts below are the decision; the ones marked ✔ are executed
+in this commit.
+
+### The finding that matters most: HEAD did not compile
+
+Seven helpers (`band`, `falloff`, `seamX`, `frameH`, `segY`, `dubCentre`, `planetCentre`) were deleted with
+`redArc` in D-227 while their call sites stayed inside `arcCup`. **`scripts/check.sh` passed**, because it runs
+`swiftc -parse`, which checks syntax and not symbols; only a Mac build would have said so. They are restored, and
+the gate now holds the check that would have caught it — *every `Copy.cNNN` a view names must exist* (gate 14c) —
+the same trap as the token gate at 14b, one layer over. **A syntax gate is not a build gate, and this repo cannot
+run the build**; the comment in `check.sh` says so.
+
+### Deleted ✔
+
+| what | why |
+|---|---|
+| `PROCESS-REVIEW.md` (392 lines) | Self-declared *"Not canon"*. Every adopted item is D-105…D-110; `PROCESS.md` §2d states the method |
+| `TECH-DECISIONS.md` (194 lines) | Void since 23 Nov — D-20/D-21/D-22 are the record. A file that says it is void is a third copy of one fact |
+| `research/2D-ANIMATION.md` (571 lines) | Dead under D-123 (no third-party runtime) and the motion park. The rest of `research/` is cited by live work and stays |
+| `scripts/ghost.py` + `samples/ghost/move.html` (248 lines) | A second HTML page with its own anchor model, **34 pt off** the manifest's origin, serving a need `paper.py` already serves |
+| 11 dead tokens (+ rows, + generator lines) | `type.family`, `arc.sweep`, `chrome.field.gap`, `chrome.field.titleHeight`, `chrome.bottomAir`, `chrome.pillPadX/Y/Radius`, `motion.death` — nothing reads them; the pill went in D-139 |
+| `CupInterior`, `distanceFromSheetTop`, `allBlue` (Swift) | Unreferenced since the red-arc mask, the flat first swatch and S3b's arc left |
+| `paper.py`'s `pill` branch, `plain` path, `arcLower` path, two unused format args | No beat reaches them |
+| `WORKPLAN.md` §5 | A 20-row reprint of `QUESTIONS.md`; replaced by a pointer |
+| Two thirds of `SESSIONS.md` | 73 KB → 19 KB: one line per session, the decision range kept, the restatement gone |
+
+### Kept, deliberately
+
+`DESCRIPTION.md` (the founder's words, the only true source) · `DECISIONS.md` (the record) · `design/tokens.json`
+and its two views plus the three generators (one home per value, and the gate that holds it) · `QUESTIONS.md`,
+`EDGE-CASES.md`, `INVARIANTS.md`, `USER-FACING.md`, `COPY.md` (each a distinct axis, each edited) · `reference/`
+(an archive with no authority) · `research/` minus the dead file · the paper sheet and `verify.py` · `paper.py`'s
+copy, button, sheet, counter and marker kinds.
+
+### Corrected, because they said something false ✔
+
+`PROGRESS.md`'s *"the product model is closed"* (the score's origin is open, D-198) · `PLAN.md`'s keypad (parked) ·
+`PROCESS.md`'s *"103 entries"* and two *(not yet created)* rows that exist · `status.sh`'s phase (*"no code"*, on a
+repo that renders 21 screens) · `README`'s status paragraph and its recital of decision titles · the Swift comments
+quoting values that had moved (dub 200 → 168, the picker's ten/five/12/70/32, `chrome.field.gap`).
+
+### Not decided here, and why
+
+Three findings are **product calls**, so they are recorded and left:
+
+1. **`paper.py` is a second implementation of ~450 lines of Swift** (dub geometry, raindrop, vanish, swatch
+   stagger, orbit maths ×4). It earns its keep for *where things sit* and cannot be trusted for *how they look*;
+   the two stay equal only by a human retyping both. The honest cut is to strip it to the locator kinds and let the
+   render own shape — which removes the sheet's ability to show the arc and the dub, so it is the founder's call.
+2. **`DECISIONS.md` at 6,180 lines** is append-only by design, and ~118 entries are one-day micro-iterations whose
+   live state is now only in the tokens. Compaction into one as-built entry per surface would halve it and destroy
+   the reasoning trail the file exists for.
+3. **`INVENTORY.md` → `USER-FACING.md`**: two files answer *what is unspecified* on different axes. Merging is
+   right on every ground except cost, and the founder is mid-design.
+
+**Status:** executed by assistant after a two-agent audit; every deletion grep-verified before it was made, and
+`check.sh` green after each step. The three product calls are the founder's.

@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.." || exit 1
 row() { printf '%-26s %s\n' "$1" "$2"; }
 
 echo "planetc — $(date +%Y-%m-%d)"
-row "phase" "planning — no code (D-23, narrowed by proposal D-104)"
+row "phase" "design — reference screens, one render pipeline (D-23, narrowed by D-104; D-238)"
 row "branch" "$(git rev-parse --abbrev-ref HEAD 2>/dev/null)"
 echo
 

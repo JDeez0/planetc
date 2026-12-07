@@ -194,7 +194,6 @@ def swift(tokens):
         "            let tracking: CGFloat",
         "        }",
         "",
-        f"        static let family = \"{by_path['type.family'][2]}\"",
         "",
         "        enum Weight {",
         *weight_lines(tokens),
@@ -229,7 +228,6 @@ def swift(tokens):
         "",
         "    enum Arc {",
         f"        static let radius: CGFloat = {dimension(by_path['arc.radius'][2])}",
-        f"        static let sweep: CGFloat = {dimension(by_path['arc.sweep'][2])}",
         f"        static let width: CGFloat = {dimension(by_path['arc.segment.width'][2])}",
         # `arc` is still a hand-listed group: these four names are written out here rather than derived,
         # which is what D-145 meant to remove and did not finish. Adding a token to this group means

@@ -86,7 +86,7 @@ for f in README.md PROGRESS.md; do
 done
 
 # --- 10. "first pass" is not a status -------------------------------------------
-fp=$(grep -rniE 'first pass' --include='*.md' . | grep -v 'PROCESS-REVIEW.md' | grep -v 'first-pass' | wc -l)
+fp=$(grep -rniE 'first pass' --include='*.md' . | grep -v 'first-pass' | wc -l)
 if [ "$fp" -eq 0 ]; then pass "no artifact claims 'first pass' as a status"; else
   note "$fp mention(s) of 'first pass' — check each is history, not a live status"; fi
 
@@ -172,6 +172,26 @@ PY2
 if [ -z "$ghostnames" ]; then pass "tokens: every token a view names was generated"; else
   bad "tokens: named in the Swift and never generated — this would not compile:"
   printf '%s\n' "$ghostnames" | sed 's/^/       /'; fi
+
+# --- 14c. every copy slot a view names was generated --------------------------------
+# The same trap as 14b, one layer over: a view may name `Copy.c055` and no such slot exist, which is a
+# compile error on a Mac and invisible here — `swiftc -parse` is syntax only. This is the check that would
+# have caught HEAD naming seven helpers that had been deleted (D-238).
+ghostcopy=$(python3 - <<'PY3'
+import re, pathlib
+generated = pathlib.Path("apps/ios/Sources/Design/Copy.generated.swift").read_text()
+declared = set(re.findall(r"static let (c\d{3})\b", generated))
+used = set()
+for path in pathlib.Path("apps/ios/Sources").rglob("*.swift"):
+    if path.name.endswith(".generated.swift"):
+        continue
+    used |= set(re.findall(r"Copy\.(c\d{3})\b", path.read_text()))
+print("\n".join(sorted(used - declared)))
+PY3
+)
+if [ -z "$ghostcopy" ]; then pass "copy: every slot a view names was generated"; else
+  bad "copy: named in the Swift and never generated — this would not compile:"
+  printf '%s\n' "$ghostcopy" | sed 's/^/       /'; fi
 
 # --- 15. the words have one home too (D-128) ------------------------------------
 copyout=$(python3 scripts/gen-copy.py --check 2>&1)

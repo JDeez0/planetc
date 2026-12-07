@@ -67,7 +67,6 @@ enum Tokens {
             let tracking: CGFloat
         }
 
-        static let family = "SF Pro"
 
         enum Weight {
             static let light: Font.Weight = .light
@@ -105,7 +104,6 @@ enum Tokens {
 
     enum Arc {
         static let radius: CGFloat = 450
-        static let sweep: CGFloat = 180
         static let width: CGFloat = 10
         static let sunShare: CGFloat = 0.6
         static let span: CGFloat = 300
@@ -122,22 +120,16 @@ enum Tokens {
         static let avatarDiameter: CGFloat = 56
         static let badgeRadius: CGFloat = 4
         static let badgeSize: CGFloat = 20
-        static let bottomAir: CGFloat = 48
         static let buttonHeight: CGFloat = 44
         static let buttonPadX: CGFloat = 14
         static let buttonStroke: CGFloat = 1
         static let fieldBoxRadius: CGFloat = 20
         static let fieldColumnLeft: CGFloat = 120
         static let fieldColumnRight: CGFloat = 280
-        static let fieldGap: CGFloat = 48
         static let fieldHeight: CGFloat = 80
         static let fieldInset: CGFloat = 16
         static let fieldPickerHeight: CGFloat = 100
-        static let fieldTitleHeight: CGFloat = 80
         static let gutter: CGFloat = 24
-        static let pillPadX: CGFloat = 26
-        static let pillPadY: CGFloat = 14
-        static let pillRadius: CGFloat = 14
         static let separatorWidth: CGFloat = 0.5
         static let sheetBlockBottom: CGFloat = 104
         static let sheetGlow: CGFloat = 40

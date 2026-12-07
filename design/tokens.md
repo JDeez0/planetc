@@ -47,7 +47,6 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 
 | Token | Type | Value | Status | Session | Note |
 |---|---|---|---|---|---|
-| `type.family` | fontFamily | `SF Pro Display` / `SF Pro Text` (system) | P | S1 | one family, logo included (D-37); free, hinted for iOS, and the only family the browser cannot draw — which is why S1 renders it |
 | `type.weight.regular` | fontWeight | `400` | P | S1 | |
 | `type.weight.light` | fontWeight | `300` | P | S1 | the weight for type that grows, so a 28 pt Title has the same stroke as 22 pt copy (D-171) |
 | `type.weight.medium` | fontWeight | `500` | P | S1 | |
@@ -78,7 +77,6 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `chrome.arcApex` | dimension | `480pt` | P | S5 | how far up the page the arc's apex sits, on S7 and S7b alike — the one thing about the arc that a radius change cannot move (D-211) |
 | `chrome.topAir` | dimension | `64pt` | P | S1→S2 | air above the counter; S2 owns the chrome pack and may overrule |
 | `chrome.gutter` | dimension | `24pt` | P | S1→S2 | the left and right inset every surface shares |
-| `chrome.bottomAir` | dimension | `48pt` | P | S1→S2 | air below the lowest content, above the tab bar's floor |
 | `chrome.tabBar.height` | dimension | `84pt` | P | S1→S2 | includes the home-indicator inset; S2 owns the chrome pack |
 | `chrome.tabGlyph` | dimension | `22pt` | P | S1→S2 | the tab glyph's box; the glyphs themselves are S14's lexicon |
 | `chrome.badge.size` | dimension | `20pt` | P | S1 | the `W` badge that leads the point count; its tile is square |
@@ -86,14 +84,9 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `chrome.button.height` | dimension | `44pt` | P | S1 | the `continue` button's height — a capsule, so its radius is half of this |
 | `chrome.button.stroke` | dimension | `1pt` | P | S1 | the `continue` button's outline weight; the button has no fill |
 | `chrome.button.padX` | dimension | `14pt` | P | S1 | the `continue` button's horizontal padding, each side |
-| `chrome.pillPadX` | dimension | `26pt` | P | S1 | the `new plan` pill's horizontal padding |
-| `chrome.pillPadY` | dimension | `14pt` | P | S1 | the pill's vertical padding; its label's baseline is placed through it |
-| `chrome.pillRadius` | dimension | `14pt` | P | S1 | the pill's corner radius |
 | `avatar.diameter` | dimension | `56pt` | P | S1→S12 | the five circles offered in onboarding S2, and the sun's avatar thereafter |
 | `chrome.field.height` | dimension | `80pt` | P | S1 | a field section's height — two cells, so every divider falls on a 40 pt line (D-168) |
 | `chrome.field.pickerHeight` | dimension | `100pt` | P | S1 | the colour picker's section, 20 taller than the rest so its label can sit above two rows (D-179) |
-| `chrome.field.titleHeight` | dimension | `80pt` | P | S1 | the Title section, the same height as the others; only its type is larger |
-| `chrome.field.gap` | dimension | `48pt` | P | S1 | the gap between two things side by side |
 | `chrome.sheet.blockBottom` | dimension | `104pt` | P | S1 | the sheet's form block stands this far off its curved base |
 | `chrome.field.columnLeft` | dimension | `120pt` | P | S1 | the centre of a pair's left word, on x = 3 (D-182) |
 | `chrome.field.columnRight` | dimension | `280pt` | P | S1 | the centre of a pair's right word, on x = 7 (D-182) |
@@ -193,7 +186,6 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `dub.tilt` | number | `12` | P | S5 | how far the dub turns on S7b — clockwise, so its long axis points up the arc to the middle-right (D-209) |
 | `arc.span` | dimension | `300pt` | P | S5 | the arc's horizontal space — its **own** token, so a bigger radius makes the curve shallower instead of wider (D-211) |
 | `arc.radius` | dimension | `450pt` | P | S1→S4 | provisional so the mid-flight screen can be rendered; S4 decides it |
-| `arc.sweep` | number | `180` | P | S1→S4 | degrees of the semicircle |
 | `arc.segment.width` | dimension | `10pt` | P | S1→S4 | the band the aiming arc is drawn in |
 | `sky.stars` | number | `160` | P | S1→S3 | stars on one 402 × 874 screen; the field is seeded, so it is the same every render |
 

@@ -613,7 +613,8 @@ struct OnboardingScreen: View {
     /// The sheet's form, bottom up: the Title input in large type, a Description above it, the date
     /// row (Day beside time), then the two options (repeat beside gate) — hairline-separated, centred
     /// on the screen's middle, standing off the sheet's curve. Rows are `chrome.field.height`, which
-    /// is the minimum touch target, and the gaps are `chrome.field.gap` on an 8 pt grid (D-156).
+    /// is the minimum touch target and the sections butt together, so a divider is always on a 40 pt line
+    /// (D-156, D-168).
     private var sheetForm: some View {
         // Five sections of `chrome.field.height` — two cells each — so **every divider falls on a 40 pt
         // line**, and each section's content is centred between the two lines that bound it. Bottom
@@ -638,7 +639,7 @@ struct OnboardingScreen: View {
 
     /// A section: its content centred in `chrome.field.height`, with the hairline that closes it drawn
     /// *inside* the section — one line per boundary, and the grid stays exact because the line costs no
-    /// height.
+    /// height. Sections butt together: the form is a stack of them with no gap of its own.
     private func section<Content: View>(
         _ content: Content,
         height: CGFloat? = nil,
@@ -658,10 +659,10 @@ struct OnboardingScreen: View {
             }
     }
 
-    /// The colour picker: **ten swatches, five per row, in one gap of 12 pt on every side** — between
-    /// the swatches, between the rows, and above and below the block — with the **bottom row staggered
-    /// half a pitch left**, so each of its swatches sits in the gap above it rather than under a
-    /// neighbour (founder, 6 Dec; D-180/181).
+    /// The colour picker: **eleven swatches**, five on the top row and six staggered below, at
+    /// `chrome.swatch.size` 28, `swatch.gap` 16 and `swatch.rowGap` 8, with `Color:` taking
+    /// `swatch.labelWidth` 68 at the left (D-180…D-190; eleven since D-183). The numbers live in the
+    /// tokens, not here.
     ///
     /// The numbers are solved rather than chosen: the label's 70 plus one gap of 12 plus 5 × 32 plus
     /// 4 × 12 is the 290 pt rail exactly; 32 + 12 + 32 is 76 inside 100, leaving 12 above and below.
@@ -735,7 +736,6 @@ struct OnboardingScreen: View {
     /// swatch is indistinguishable from a hole**, and *that* is why it read as unset (D-194's question,
     /// answered D-197). The edge is what makes eleven chips read as eleven chips; the wider ring still
     /// says which is chosen. `scripts/verify.py` samples the disc against the surface beside it, so a
-    /// drifted derivation — which is what `distanceFromSheetTop` is — fails the render.
     @ViewBuilder
     private func swatch(index: Int, colour: Color, row: Int) -> some View {
         ZStack {
@@ -804,18 +804,6 @@ struct OnboardingScreen: View {
     /// colour, and the source of the first swatch's paint (D-155, D-197).
     private var sheetFill: LinearGradient {
         LinearGradient(colors: [sheetFar, sheetNear], startPoint: .top, endPoint: .bottom)
-    }
-
-    /// How far the picker's row sits below the sheet's top edge — the sheet's height less the block's
-    /// standoff from the base, the five full sections under the picker, the picker's own section, the
-    /// padding above its block of swatches, and half a swatch to the row's centre. Written as those
-    /// terms rather than as 126, so moving the picker moves the first swatch's colour with it.
-    private func distanceFromSheetTop(row: Int) -> CGFloat {
-        let block = 2 * Tokens.Chrome.swatchSize + Tokens.Chrome.swatchRowGap
-        let above = Tokens.Chrome.sheetHeight - Tokens.Chrome.sheetBlockBottom
-            - 5 * Tokens.Chrome.fieldHeight - Tokens.Chrome.fieldPickerHeight
-        return above + (Tokens.Chrome.fieldPickerHeight - block) / 2 + Tokens.Chrome.swatchSize / 2
-            + CGFloat(row) * (Tokens.Chrome.swatchSize + Tokens.Chrome.swatchRowGap)
     }
 
     /// Half the distance between one swatch's centre and the next — the stagger's own step.
@@ -891,6 +879,71 @@ struct OnboardingScreen: View {
     /// One shape serves both beats. With `radius` = half the span it is exactly the semicircle S7 has
     /// drawn since the first pass; with a bigger radius the same span is a shallower curve. The frame is
     /// the old circle's box either way — `span × 2 × arc.radius` — so the apex lands where it always did.
+    /// One length of the arc, as a band: hard at the outer edge, blending away towards the inside.
+    private func band(from: CGFloat, to: CGFloat, colour: Color) -> some View {
+        ArcBand(
+            radius: Tokens.Arc.radius,
+            span: Tokens.Arc.span,
+            from: from,
+            to: to,
+            thickness: Tokens.Arc.width
+        )
+        .fill(
+            RadialGradient(
+                stops: [
+                    .init(color: colour.opacity(0), location: 0),
+                    .init(color: colour.opacity(0.45), location: 0.45),
+                    .init(color: colour, location: 1),
+                ],
+                center: .center,
+                startRadius: Tokens.Arc.radius - Tokens.Arc.width,
+                endRadius: Tokens.Arc.radius
+            )
+        )
+    }
+
+    /// A **falloff**: six stops on a gentle curve, so the light eases into the black instead of meeting it
+    /// on a straight line (D-215, D-216). `paper.py` carries the same stops.
+    private func falloff(from start: Color, to end: Color = .clear) -> [Gradient.Stop] {
+        let curve: [(CGFloat, CGFloat)] = [(0, 1.0), (0.16, 0.78), (0.34, 0.56),
+                                           (0.54, 0.34), (0.78, 0.14), (1, 0)]
+        return curve.map { location, share in
+            .init(color: share > 0 ? start.opacity(share) : end, location: location)
+        }
+    }
+
+    /// Where the orange begins, in the arc frame's coordinates — the one edge that stays sharp.
+    private func seamX(radius: CGFloat, span: CGFloat) -> CGFloat {
+        CupArc.point(
+            radius: radius,
+            span: span,
+            at: Tokens.Arc.sunShare,
+            in: CGRect(x: 0, y: 0, width: span, height: 2 * radius)
+        ).x
+    }
+
+    /// The height of the arc's own frame — the space every point inside `arcCup` is measured in.
+    private var frameH: CGFloat { 2 * Tokens.Arc.radius }
+
+    /// The orange segment's own height below the frame's top: where the light starts.
+    private var segY: CGFloat { CupArc.sagitta(radius: Tokens.Arc.radius, span: Tokens.Arc.span) }
+
+    /// The `W`'s centre, in the arc frame's coordinates — the inward shaft's target.
+    private var dubCentre: CGPoint {
+        CGPoint(
+            x: Tokens.Arc.span / 2,
+            y: Tokens.Chrome.arcApex - Tokens.Chrome.topAir - Tokens.Dub.height / 2
+        )
+    }
+
+    /// The planet's centre, in the arc frame's coordinates — the outward shaft's target.
+    private var planetCentre: CGPoint {
+        let screen = orbitingPlanetCentre
+        let left = (Layout.width - Tokens.Arc.span) / 2
+        let top = Layout.height - Tokens.Chrome.arcApex
+        return CGPoint(x: screen.x - left, y: screen.y - top)
+    }
+
     private var arcCup: some View {
         // The span is its own token and does **not** follow the radius: the arc keeps the same horizontal
         // space on both beats while its radius sets how shallow it is (D-211).
@@ -898,8 +951,6 @@ struct OnboardingScreen: View {
         let radius = Tokens.Arc.radius   // one shape, both beats: the happy medium between a
                                          // semicircle and the wide arc S7b first drew (D-211)
         let sagitta = CupArc.sagitta(radius: radius, span: span)
-        // a screen whose arc is one colour: S3b's, and S7c's before the arc left it
-        let allBlue = beat == .dubSecond || beat == .arcScored
 
         return ZStack {
             if beat == .arcWide {   // S7c has none: its arc is plain blue (D-217)
@@ -951,11 +1002,9 @@ struct OnboardingScreen: View {
             // It is drawn as a **band**, not a stroke (D-220): 10 pt thick, hard on its outer edge,
             // blending away on its inner one — so it reads as light off an edge rather than as a line
             // with two ends. S7b takes a quarter of the sun's saturation out of its half.
-            band(from: 0, to: allBlue ? 1 : Tokens.Arc.sunShare, colour: chosen)
+            band(from: 0, to: Tokens.Arc.sunShare, colour: chosen)
                 .saturation(beat == .arcWide ? Tokens.Arc.sunSaturation : 1)
-            if !allBlue {
-                band(from: Tokens.Arc.sunShare, to: 1, colour: planColour)
-            }
+            band(from: Tokens.Arc.sunShare, to: 1, colour: planColour)
 
             // The two ends it joins: the user's icon at the apex, the planet at the right end.
             Avatar(colour: chosen, diameter: 26)
@@ -1159,30 +1208,6 @@ struct RightOf: Shape {
     }
 }
 
-/// The region **inside** the cup: below the arc, out to the frame's edges. A glow masked with this can
-/// reach as far as it likes into the hollow and not a point above the arc (D-209).
-struct CupInterior: Shape {
-    var radius: CGFloat
-    var span: CGFloat
-    /// Where the interior's left wall stands, as a fraction of the arc: 0 for the whole cup, `arc.sunShare`
-    /// for the red half, whose only hard edge is the join with the blue (D-211).
-    var from: CGFloat = 0
-
-    func path(in rect: CGRect) -> Path {
-        var path = CupArc.arc(radius: radius, span: span, from: from, to: 1, in: rect)
-        let wall = CupArc.point(radius: radius, span: span, at: from, in: rect)
-        // The walls and the floor run **well past the frame**: a mask that ended where the arc ends
-        // would put a straight edge on the bloom, which is what a hard edge on light looks like.
-        path.addLine(to: CGPoint(x: rect.maxX * 6, y: wall.y))
-        path.addLine(to: CGPoint(x: rect.maxX * 6, y: rect.maxY * 6))
-        path.addLine(to: CGPoint(x: wall.x, y: rect.maxY * 6))
-        path.closeSubpath()                 // straight up to `wall` — the seam, and the only edge
-        return path
-    }
-}
-
-/// A "very light / baby blue" region whose top edge is "a very minimal angled arc — like a
-/// horizon line" (DESCRIPTION Part 1, S5).
 struct UndersideShape: Shape {
     /// A "very light / baby blue" surface with **one curved edge, at its base** — the founder's
     /// correction of 6 Dec: the arc reads as the underside of a sphere, not a horizon at the top
@@ -1248,7 +1273,8 @@ struct Avatar: View {
 }
 
 /// "A diamond with a `W` on it" (DESCRIPTION Part 1, S3) — the dub itself.
-/// The dub, as it appears in the hand and in flight: a **wide** lozenge, 200 × 120 pt, with the
+/// The dub, as it appears in the hand and in flight: a **wide** lozenge, `dub.width` × `dub.height`
+/// (168 × 120 since D-214), with the
 /// `W` upright inside it. Not a rotated square — a square turned 45° is always as tall as it is
 /// wide, and the founder's dub is wider than it is tall (D-120).
 struct Diamond: View {
@@ -1273,12 +1299,13 @@ struct Diamond: View {
     }
 }
 
-/// A rhombus with rounded corners, sized to whatever frame it is given — so 200 × 120 is a
+/// A rhombus with rounded corners, sized to whatever frame it is given — so `dub.width` × `dub.height` is a
 /// lozenge and 58 × 58 would be the old rotated square. The corners are cut back by `rounding`
 /// along each edge and joined with a quad curve through the vertex.
 /// **The dub** — a diamond with very curved corners, its widest line a little below the middle, so the
 /// top half is longer than the bottom and the whole shape is a faint, abstracted arrowhead (D-212).
-/// It is still, at 200 × 120, wider than it is tall (D-120), and the `W` sits in the middle of it.
+/// It is wider than it is tall at `dub.width` × `dub.height` (D-120, D-212), and the `W` sits in the
+/// middle of it.
 struct Lozenge: Shape {
     var rounding: CGFloat = 0.22
     /// Where the shape is widest, as a fraction of its height from the top. 0.5 is the symmetric diamond;

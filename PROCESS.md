@@ -5,7 +5,7 @@
 iPhone app, so its stack sections are stale and its product sections remain
 proposals.
 
-Read `DECISIONS.md` first. It holds 103 entries and is the only place a decision counts.
+Read `DECISIONS.md` first. It is the only place a decision counts.
 
 ---
 
@@ -248,8 +248,8 @@ in `PROCESS-REVIEW.md` §6.
 | `DESCRIPTION.md` | The founder's words, recorded verbatim | Interpretation |
 | `PLAN.md` | Product description, revised as the founder explains it | Anything marked decided |
 | `AGENTS.md` | The behaviour contract for the agent, incl. MCP rules | Product choices |
-| `DESIGN.md` | *(not yet created)* Prose: the visual rules and the feel | Raw numbers only |
-| token file | *(not yet created)* The single source of every visual value | Rationale |
+| `design/tokens.md` | The typed values and their rationale — generated from the JSON | Raw numbers only |
+| `design/tokens.json` | The single source of every visual value | Its rationale |
 | `research/*.md` | What the evidence says, with sources | Recommendations stated as decisions |
 | `INVARIANTS.md` | Rules that must never break, testable | Wishes |
 | `EDGE-CASES.md` | Named hard cases and their expected behaviour | Guesses |

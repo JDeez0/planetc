@@ -111,9 +111,11 @@ the only moment a dub exists without having landed, and it lives in memory only
    - **Without a hold**, this same swipe throws at the **sun** instead: burst in the
      user's colourway, +1 at impact, and go to *On landing*.
 5. **The gate** — it appears where the dub stopped.
-   The **camera is full-screen**, the **score keypad is a sheet over a scrim** (D-98);
-   neither can fail (D-52, D-56). Cancelling, or leaving the app, cancels the whole
-   throw (D-66, D-97).
+   The **camera is full-screen** (D-98); it cannot fail (D-52, D-56). Cancelling, or
+   leaving the app, cancels the whole throw (D-66, D-97). **What happens after the
+   shutter is open**: the score is not typed into a keypad — the model says it is
+   determined when the dub is made — so the keypad this plan described is parked, and
+   the score's origin is the largest open rule (D-198, D-238).
 6. **Swipe a third time** — the dub flies **from where it stopped**, the remaining
    distance only (D-99), and lands: burst, **1 point at impact** (D-35).
 
@@ -214,8 +216,9 @@ this list is not blocked by the D-23/D-40 question in §2d.
 Ordered by how much the rest depends on them. Semantics for the gates are now
 settled (D-52, D-55–D-57, D-62, D-66); what is missing is layout.
 
-1. **The gate panels** — a full-screen camera that cannot fail, and a keypad for
-   1–999. Neither has a layout. Abandoning either cancels the throw.
+1. **The camera gate** — full-screen, cannot fail, no layout yet; abandoning it
+   cancels the throw (D-198). **The keypad is parked**, not designed: the score's
+   origin is open, so there is no keypad to lay out (D-238).
 2. **The planet card** — shape, size, dismissal. It now carries title, description,
    attribute symbols, a score-history button, day state and the streak count, which
    is a lot for a "small minimal card".

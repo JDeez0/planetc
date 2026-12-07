@@ -45,7 +45,6 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `color.swatch.11` | `#BEA955` | P | S1 |
 | `color.drop` | `#6E2F3D` | P | S5 |
 | `color.dropSun` | `#2F3A66` | P | S5 |
-| `type.family` | `SF Pro` | P | S1 |
 | `type.weight.regular` | `400` | P | S1 |
 | `type.weight.medium` | `500` | P | S1 |
 | `type.weight.semibold` | `600` | P | S1 |
@@ -76,7 +75,6 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `arc.sunShare` | `0.6` | P | S5 |
 | `arc.radius` | `450 pt` | P | S1 |
 | `arc.span` | `300 pt` | P | S5 |
-| `arc.sweep` | `180` | P | S1 |
 | `arc.segment.width` | `10 pt` | P | S1 |
 | `arc.sunSaturation` | `0.75` | P | S5 |
 | `arc.glow.outer` | `6 pt` | P | S5 |
@@ -90,12 +88,8 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `chrome.systemLift` | `120 pt` | P | S5 |
 | `chrome.topAir` | `64 pt` | P | S1→S2 |
 | `chrome.gutter` | `24 pt` | P | S1→S2 |
-| `chrome.bottomAir` | `48 pt` | P | S1→S2 |
 | `chrome.tabBar.height` | `84 pt` | P | S1→S2 |
 | `chrome.tabGlyph` | `22 pt` | P | S1→S2 |
-| `chrome.pillPadX` | `26 pt` | P | S1 |
-| `chrome.pillPadY` | `14 pt` | P | S1 |
-| `chrome.pillRadius` | `14 pt` | P | S1 |
 | `chrome.button.height` | `44 pt` | P | S1 |
 | `chrome.button.padX` | `14 pt` | P | S1 |
 | `chrome.button.stroke` | `1 pt` | P | S1 |
@@ -104,8 +98,6 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `chrome.sheet.height` | `698 pt` | P | S1 |
 | `chrome.sheet.glow` | `40 pt` | P | S1 |
 | `chrome.field.height` | `80 pt` | P | S1 |
-| `chrome.field.titleHeight` | `80 pt` | P | S1 |
-| `chrome.field.gap` | `48 pt` | P | S1 |
 | `chrome.sheet.blockBottom` | `104 pt` | P | S1 |
 | `chrome.separator.width` | `0.5 pt` | P | S1 |
 | `chrome.field.columnLeft` | `120 pt` | P | S1 |

@@ -293,30 +293,9 @@ Counts are the L3 rows; each will carry a state and a token reference after its 
 
 ## 5. Every rule hole, and where it is decided
 
-Nothing here may survive S16. **R** means a new `DECISIONS.md` entry, max five per session.
-
-| Hole | What is undecided | Session |
-|---|---|---|
-| D-88 | the sun's reaction: burst or wobble | S3 |
-| orbit rule | ellipse distribution and the scale-down law for N = 1…25 | S3 |
-| hold window | how short "very short" is | S4 |
-| stall point | where the dub stops, as a percentage | S4 |
-| sky | does it move | S3 |
-| D-62 | the `0` key | S5 |
-| camera denied | EC-THROW-006, no state exists | S5 |
-| D-69 | a time set with the date cleared | S8 |
-| form validation | is a title required, and what does save do without one | S8 |
-| EC-TIME-014 | week start: device locale or pinned | S9 |
-| EC-TIME-010/011 | DST skipped hour and repeated hour | S9 |
-| ON-09 | does the demonstration planet carry both gates | S12 |
-| D-94 | slow or failed sync resolution | S13 |
-| XC-01 | no iCloud account, device-only | S13 |
-| XC-04 | forced dark, stated as a rule | S13 |
-| XC-05 | orientation lock | S13 |
-| XC-06 | the Dynamic Type cap value | S13 |
-| EC-TIME-004 | clock tampering (accepted risk, or mitigated) | S13 |
-| EC-DATA-003 | two devices, one offline (sync merge) | deferred to build, named |
-| D-51 | how a broken streak looks | S6 |
+**`QUESTIONS.md` is the register** — one row per hole, owner and session included. This section used
+to reprint its twenty rows; that duplicate was deleted in D-238, because two lists of the same holes
+drift and the file that is edited is the one that should own them.
 
 ## 6. The micro-details nobody has decided
 
