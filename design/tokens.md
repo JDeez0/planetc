@@ -74,7 +74,6 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `dub.width` | dimension | `168pt` | P | S1 | the dub's W lozenge, wide: 200 × 120, not a rotated square |
 | `dub.height` | dimension | `120pt` | P | S1 | the lozenge's height; the W is set at 0.34 of it |
 | `size.hitTarget` | dimension | — | O | S2 | 44 pt minimum; exceptions named (XC-05) |
-| `chrome.arcLower` | dimension | `80pt` | P | S5 | how far below the arc's own apex S3b's copy sits — the same arc, dropped into the composition of that beat (D-225) |
 | `chrome.systemLift` | dimension | `120pt` | P | S5 | how far S7 lifts S6's whole system element — the sun, the oval and the planet together, never one of them — so the arc and the dub have room beneath it (D-206) |
 | `chrome.arcApex` | dimension | `480pt` | P | S5 | how far up the page the arc's apex sits, on S7 and S7b alike — the one thing about the arc that a radius change cannot move (D-211) |
 | `chrome.topAir` | dimension | `64pt` | P | S1→S2 | air above the counter; S2 owns the chrome pack and may overrule |

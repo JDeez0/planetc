@@ -58,7 +58,6 @@ BEATS = [
     ("S3b", "dubSecond", [
         ("copy", "s3.line1", "C-009"),
         ("sun", "sun"),
-        ("arc", "plain", None),
         ("dub", None),
     ]),
     ("S3c", "dubThrown", [
@@ -97,6 +96,7 @@ BEATS = [
         ("counter", "2", None),
         ("drop", None, "a maroon raindrop three quarters of the planet's diameter, on its top right, just "
                        "inside the rim (D-218)"),
+        ("button", "continueButton", "C-005"),
         ("marker", None, "S7c: the throw is over — no arc, no dub, and the score reads 2"),
     ]),
     ("S8", "close", [("marker", None, "S8 closes on a blurred System — the blur is the render's")]),

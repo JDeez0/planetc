@@ -64,11 +64,6 @@ struct OnboardingScreen: View {
             if beat == .dubThrown || beat == .plans {
                 ScoreCounter(canvasWidth: canvas.width)
             }
-            if beat == .dubSecond {
-                // S3b wears **the same arc as S7**, in the same place, in the sun's colour only — no
-                // second colour and no light, because no plan has arrived yet (founder, 6 Dec; D-220).
-                arcArc
-            }
             if beat == .dubThrown {
                 // The same drop, on the sun, in dark blue: the sun is the user's own icon, so the thing
                 // that has just landed on it is theirs (founder, 6 Dec; D-219).
@@ -416,8 +411,14 @@ struct OnboardingScreen: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .trailing)
 
         case .arcScored:
-            // Nothing: the dub went with the arc (D-218).
-            EmptyView()
+            // The throw is over, so the way on is `continue` — the same capsule, in the same place, that
+            // S1, S2 and S3c carry (founder, 6 Dec; D-227).
+            Placed(
+                element: Layout.continueButton,
+                baseline: Tokens.TypeScale.buttonLabel.firstBaseline,
+                canvasWidth: canvas.width
+            ) { alignment in continueAffordance.multilineTextAlignment(alignment) }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
 
         case .arc, .arcWide:
             // The dub sits on the bottom, **centred**, exactly where S3b leaves it — one rule for the
@@ -815,92 +816,6 @@ struct OnboardingScreen: View {
     /// One shape serves both beats. With `radius` = half the span it is exactly the semicircle S7 has
     /// drawn since the first pass; with a bigger radius the same span is a shallower curve. The frame is
     /// the old circle's box either way — `span × 2 × arc.radius` — so the apex lands where it always did.
-    /// The red segment as a stroke of its own, so every layer of its light is the same shape.
-    /// One length of the arc, as a band: hard at the outer edge, blending away towards the inside.
-    /// The arc **alone**, at S7's own place — the same band, the same apex, no markers and no light.
-    private var arcArc: some View {
-        VStack {
-            Spacer(minLength: 0)
-            band(from: 0, to: 1, colour: chosen)
-                .frame(width: Tokens.Arc.span, height: 2 * Tokens.Arc.radius, alignment: .top)
-                // S3b sits its arc `chrome.arcLower` below the apex S7 uses (D-225)
-                .padding(.bottom, Tokens.Chrome.arcApex - Tokens.Chrome.arcLower - 2 * Tokens.Arc.radius)
-        }
-    }
-
-    private func band(from: CGFloat, to: CGFloat, colour: Color) -> some View {
-        ArcBand(
-            radius: Tokens.Arc.radius,
-            span: Tokens.Arc.span,
-            from: from,
-            to: to,
-            thickness: Tokens.Arc.width
-        )
-        .fill(
-            RadialGradient(
-                stops: [
-                    .init(color: colour.opacity(0), location: 0),
-                    .init(color: colour.opacity(0.45), location: 0.45),
-                    .init(color: colour, location: 1),
-                ],
-                center: .center,
-                startRadius: Tokens.Arc.radius - Tokens.Arc.width,
-                endRadius: Tokens.Arc.radius
-            )
-        )
-    }
-
-    private func redArc(radius: CGFloat, span: CGFloat, width: CGFloat) -> some View {
-        CupArc(radius: radius, span: span, from: Tokens.Arc.sunShare, to: 1)
-            .stroke(planColour, style: StrokeStyle(lineWidth: width, lineCap: .butt))
-    }
-
-    /// A **falloff**: four stops rather than two, so the light fades evenly into the black instead of
-    /// running into it on a straight ramp (founder, 6 Dec; D-215). The same curve is mirrored in
-    /// `paper.py`, so the sheet and the render fade alike.
-    private func falloff(from start: Color, to end: Color = .clear) -> [Gradient.Stop] {
-        // Six stops on a gentle curve: every doubling of distance keeps more of the light than a linear
-        // ramp would, so the fade is even all the way into the black instead of falling off a ledge
-        // somewhere in the middle (founder, 6 Dec; D-216).
-        let curve: [(CGFloat, CGFloat)] = [(0, 1.0), (0.16, 0.78), (0.34, 0.56),
-                                           (0.54, 0.34), (0.78, 0.14), (1, 0)]
-        return curve.map { location, share in
-            .init(color: share > 0 ? start.opacity(share) : end, location: location)
-        }
-    }
-
-    /// Where the orange begins, in the arc frame's coordinates — the one edge that stays sharp.
-    private func seamX(radius: CGFloat, span: CGFloat) -> CGFloat {
-        CupArc.point(
-            radius: radius,
-            span: span,
-            at: Tokens.Arc.sunShare,
-            in: CGRect(x: 0, y: 0, width: span, height: 2 * radius)
-        ).x
-    }
-
-    /// The height of the arc's own frame — the space every point inside `arcCup` is measured in.
-    private var frameH: CGFloat { 2 * Tokens.Arc.radius }
-
-    /// The orange segment's own height below the frame's top: where the light starts.
-    private var segY: CGFloat { CupArc.sagitta(radius: Tokens.Arc.radius, span: Tokens.Arc.span) }
-
-    /// The `W`'s centre, in the arc frame's coordinates — the inward shaft's target.
-    private var dubCentre: CGPoint {
-        CGPoint(
-            x: Tokens.Arc.span / 2,
-            y: Tokens.Chrome.arcApex - Tokens.Chrome.topAir - Tokens.Dub.height / 2
-        )
-    }
-
-    /// The planet's centre, in the arc frame's coordinates — the outward shaft's target.
-    private var planetCentre: CGPoint {
-        let screen = orbitingPlanetCentre
-        let left = (Layout.width - Tokens.Arc.span) / 2
-        let top = Layout.height - Tokens.Chrome.arcApex
-        return CGPoint(x: screen.x - left, y: screen.y - top)
-    }
-
     private var arcCup: some View {
         // The span is its own token and does **not** follow the radius: the arc keeps the same horizontal
         // space on both beats while its radius sets how shallow it is (D-211).
@@ -951,10 +866,9 @@ struct OnboardingScreen: View {
                 )
                 .blur(radius: Tokens.Arc.glowOuter * 2)
                 .blendMode(.plusLighter)
-                // the band itself, soft-edged but the arc's own width
-                redArc(radius: radius, span: span, width: Tokens.Arc.width)
-                    .blur(radius: Tokens.Arc.glowOuter)
-                    .mask(CupInterior(radius: radius, span: span, from: Tokens.Arc.sunShare).fill(.white))
+                // The **line** is the same band every screen draws (D-227). S7b used to lay a blurred
+                // stroke over its orange half as well, which made that half read thicker and softer than
+                // S7's; only the shafts above are S7b's own.
             }
 
             // The arc is **the two things it connects**, in their own colours: three fifths of it from

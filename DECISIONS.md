@@ -269,6 +269,7 @@ may be built on them.
 224. 2026-12-07 — The arc flattens: less curvature over the same 300 pt, not a bigger arc
 225. 2026-12-07 — S3b's arc drops 80 pt into its own composition
 226. 2026-12-07 — Flatter again: `arc.radius` 290 → 450
+227. 2026-12-07 — One band, one thickness: S7 and S7b draw the same line
 
 ## Current truth (read first)
 
@@ -5923,5 +5924,30 @@ and 900 would only give 12.6. The radius is the cheap dial; the curvature is wha
 sends them a little further before they converge and they still land on the `W` and the planet. The band's
 frame grows to `2 × radius` (900 pt) and hangs below the page — it is empty space, and the apex pinning in
 D-211/D-225 makes the extra height inert.
+
+**Status:** decided by the founder, implemented by assistant. Verified on the served sheet. Unrendered.
+
+## 2026-12-07 — One band, one thickness: S7 and S7b draw the same line
+
+**Decision.** Three changes across the arc family.
+
+1. **S7b's line is S7's line.** S7b drew the band *and* laid a blurred 10 pt stroke over its orange half,
+   which made that half read thicker and softer than S7's. The extra stroke is gone; only the shafts above it
+   are S7b's own.
+2. **S3b's arc is removed.** The screen is the sun, the line and the dub again.
+3. **S7c gains `continue`** — the same capsule, in the same place, that S1, S2 and S3c carry.
+
+**Why the thickness mattered.** D-220 made the arc a band so that its outer edge would be hard and its inner
+one soft; a second blurred stroke on top of it softened the *outer* edge too, on one screen only. Two screens
+showing the same arc with different weight is the kind of difference that reads as an accident rather than as
+emphasis, and emphasis here belongs to the shafts, which are unmistakably S7b's.
+
+**Why S3b loses its arc.** It was added on the reasoning that the arc should appear where it is first learned.
+In place it competed with the beat's own line and the rising dub, and the screen has to read as *swipe up
+again*, not as a diagram of the arc. `chrome.arcLower` retires with it — it had one user and now has none.
+
+**Why S7c gets `continue`.** It is the first screen in the family that is a *result*, and a result needs a way
+on. The capsule is the app's one affordance for that, so it is the same view, in the same place, on the same
+baseline — not a new control styled to match.
 
 **Status:** decided by the founder, implemented by assistant. Verified on the served sheet. Unrendered.
