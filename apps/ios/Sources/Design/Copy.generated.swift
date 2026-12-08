@@ -129,6 +129,9 @@ enum Copy {
     /// C-092 · The charge row's label
     static let c092 = "points"
 
+    /// C-093 · The goal's period row, in the form
+    static let c093 = "Timeframe:"
+
     /// C-021 · S5 plan sheet
     static let c021 = "Title?"
 

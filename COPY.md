@@ -60,6 +60,7 @@ From the S5 demonstration table. These are the only field labels that exist.
 | C-090 | `due date` | The one-time side's toggle | The founder described "a due date toggle" but did not give its label — **flagged, not assumed** (Q-46) |
 | C-091 | `select` | The gate field, before any gate is chosen | Founder, 8 Dec — the word that fills an empty gate field so it is never blank, shown in the muted face like every default (D-250, Q-52) |
 | C-092 | `points` | The charge row's label | Founder, 8 Dec — the unit the charge multiplies, right-aligned on 160 like every other section's label |
+| C-093 | `Timeframe:` | The goal's period row, in the form | Founder, 8 Dec — with the colon, in the label column, and a menu value to its right like `Punishment:` |
 | C-021 | `Title?` | S5 plan sheet | The Title input's placeholder, in the wordmark size (founder, 6 Dec); a question since the same day |
 | C-022 | `Description?` | S5 plan sheet | The Description field's placeholder, body size; a question since 6 Dec |
 | C-023 | **No longer placed:** split into `Day` and `time` columns on 6 Dec (D-156). |

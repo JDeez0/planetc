@@ -963,7 +963,7 @@ def main(argv):
                     "goalOptions": (None, [
                         (W.get("C-077", "Goal"), "caption"),
                         ("", "numbers"),
-                        ("", "units"),
+                        (W.get("C-093", "Timeframe:"), "timeframe"),
                     ]),
                     "charge": (W.get("C-089", "charge"), [
                         (W.get("C-092", "points"), "charge_wheel"),
@@ -1171,6 +1171,12 @@ def main(argv):
                         # an option is a **list item**, not a label: it hangs on the left margin so a
                         # menu shares one left edge whatever each word's length
                         texts.append(row_div(y, f'<span class="opt-line">{esc(label)}</span>'))
+                    elif control == "timeframe":
+                        # **the same shape as S5j's bottom row** (founder, 8 Dec): the label in the label
+                        # column, and a menu value with its down arrow on the value edge
+                        texts.append(row_div(y, lab(label) + (
+                            f'<span class="pills"><span class="muted">'
+                            f'{esc(W.get("C-082", "days"))} ▾</span></span>')))
                     elif control in ("numbers", "units", "tens1", "tens2"):
                         # **A selector laid out flat**, so the possibilities are visible rather than
                         # implied. The strip takes **whatever the label leaves** — and when there is no

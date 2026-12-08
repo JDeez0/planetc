@@ -143,7 +143,7 @@ what is left open, is `PLAN.md` §2b and INV-016.
 | S5i | time: repeat, Streak on | `Time?` | the locked commitment |
 | S5j | time: repeat, Streak off | `Time?` | the person's own commitment |
 | S5k | the punishment menu | **none** | **what a missed turn costs** |
-| S5l | the goal's two selectors, laid out flat | **none** | **how many, over what** |
+| S5l | the goal: a caption, the counts, and the period row | **none** | **how many, over what** |
 | S5m | the goal's unit menu — four periods | **none** | **which period** |
 | S5n | the charge, as a wheel of three | `charge` | the value, 1–10 |
 
@@ -155,6 +155,11 @@ empty**, which is what a real wheel does at its end. Its row carries the label *
 on 160 like every other section's, and the column sits **right of it** with its numerals right-aligned too, so a
 value shares the value column's edge as it does in every other row. **The row is one standard section (80)**, not
 a taller one: the slots are 24.5 apart, which is what three of them need inside 80.
+
+**The goal's period row is S5j's punishment row, word for word** (founder, 8 Dec): the label `Timeframe:`
+(C-093) in the label column, and a menu value with its down arrow on the value edge — `days ▾`, muted, exactly as
+`Punishment:` carries `all lost ▾`. The row opens the unit menu (S5m), which is why that menu sits directly after
+it.
 
 **Two menus are centred, and one is not.** The punishment menu (S5k) and the new unit menu (S5m) centre their
 options in the row; the gate menu (S5d) still hangs them on the left margin. The unit menu is a **sub-sub menu** —
