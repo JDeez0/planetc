@@ -241,6 +241,10 @@ PAGE = """<!doctype html>
   .prow {{ position:absolute; display:flex; align-items:center; gap:{pillgap}px; box-sizing:border-box;
            font-family:-apple-system, system-ui, Segoe UI, sans-serif;
            font-size:{bodypx}px; line-height:{bodylead}px; font-weight:400; color:{inkcol} }}
+  /* A label is one line, always, and its right edge is the column edge. This rule was lost when the
+     block above was rewritten and the labels wrapped — `due date` became two lines — which is what the
+     founder saw on 8 Dec. It is separate from `.prow` so it cannot be lost the same way twice. */
+  .prow .lab {{ text-align:right; white-space:nowrap }}
   .pills {{ display:flex; align-items:center; gap:{pillgap}px; margin-left:auto }}
   .pill {{ display:inline-flex; align-items:center; justify-content:center;
            height:{pillh}px; padding:0 {pillpad}px; border-radius:{pillh}px;
@@ -919,7 +923,7 @@ def main(argv):
                 # keeps a block that tall out of the middle of the screen
                 # two sections sit on 15.5, not 15: the charge and time boxes moved **up 20 pt** on the
                 # founder's call (8 Dec), which is half a line
-                grid_line = 17 if is_calendar else {2: 15.5, 3: 16, 4: 17, 5: 18.5}.get(sections, 18.5)
+                grid_line = 18 if is_calendar else {2: 15.5, 3: 16, 4: 17, 5: 18.5}.get(sections, 18.5)
                 top = canvas["height"] - grid_line * 40
 
                 # **The screen keeps S5b's surface** (founder, 8 Dec): the same bottom shape in the same

@@ -116,7 +116,7 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `chrome.pill.padX` | `18 pt` | P | S8 |
 | `chrome.field.labelRight` | `160 pt` | P | S8 |
 | `chrome.field.valueRight` | `310 pt` | P | S8 |
-| `chrome.calendar.height` | `328 pt` | P | S8 |
+| `chrome.calendar.height` | `368 pt` | P | S8 |
 | `chrome.calendar.today` | `9` | P | S8 |
 | `chrome.field.margin` | `32 pt` | P | S8 |
 | `chrome.calendar.width` | `352 pt` | P | S8 |
