@@ -224,7 +224,8 @@ written, so the month grid has no header row yet.
 
 15. **A box's top sits on the 40 pt grid** (founder, 8 Dec), on the line its own size asks for, and **a
    section is counted including the title** — the title is a section like any other:
-   **five sections → y = 18.5**, **four → 17**, **three → 16**, **two → 15** (unchanged). Lines are counted
+   **five sections → y = 18.5**, **four → 17**, **three → 16**, **two → 15.5** (raised 20 pt from 15 on the
+   founder's call, 8 Dec — the charge and time boxes). Lines are counted
    up from the page's foot, the way every y in this document is, so a line is 40 pt and `top` is measured
    down from the canvas edge. Verified: every panel box lands on its line to the hundredth and no box
    overruns the canvas — the tallest (five sections) spans 134…534.
