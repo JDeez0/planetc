@@ -224,9 +224,13 @@ written, so the month grid has no header row yet.
    up from the page's foot, the way every y in this document is, so a line is 40 pt and `top` is measured
    down from the canvas edge. Verified: every panel box lands on its line to the hundredth and no box
    overruns the canvas — the tallest (five sections) spans 134…534.
-16. **The label column gets its own margin** (`chrome.field.labelInset`, 24 against the field inset's 16),
-   so a label is never jammed against the side it sits beside. `overflow:hidden` came off the label span in
-   the same change — it was clipping the longest label rather than moving it.
+16. **One margin, both sides** (`chrome.field.margin`, 24). Every element in a box starts and ends on the
+   same two edges: a label's column starts 24 pt in, a value ends 24 pt out, and the rail *is* that inset
+   rather than two absolute x positions — so the two cannot drift apart. The segmented control is the box's
+   content width exactly (256 = 304 − 2 × 24), the swatch grid is laid out **from the right** so its last disc
+   lands on the margin instead of the box's edge, and the month grid spans the same rail. Audited: rows run
+   73…329 in a panel and 64…336 on the sheet, and nothing crosses either edge. `overflow:hidden` came off the
+   label span in the same change — it was clipping the longest label rather than moving it.
 17. **S5c and S5h were the same surface in two states**, so they became one screen. The gate panel's opening
    state (three options, nothing chosen) and its set state (a gate chosen, and the field below it that opens
    the next) are the same box playing the same role — the S5d/S5e pattern. The founder's call was to keep the

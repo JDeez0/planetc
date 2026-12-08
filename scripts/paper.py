@@ -726,17 +726,22 @@ def main(argv):
                         sw = token(tokens, "chrome.swatch.size", 32)
                         gap = token(tokens, "chrome.swatch.gap", 12)
                         label_w = token(tokens, "chrome.swatch.labelWidth", 70)
-                        inset = token(tokens, "chrome.field.inset", 16)
+                        inset = token(tokens, "chrome.field.margin", 24)
                         row_gap = token(tokens, "chrome.swatch.rowGap", 8)
                         block_h = sw * 2 + row_gap
                         btop = y + (sec_here - block_h) / 2
                         rail_l = Tokens_cell + inset
+                        rail_r = 9 * Tokens_cell - inset
                         cy1, cy2 = btop + sw / 2, btop + sw + row_gap + sw / 2
                         text_at(cy1 - line_h / 2, words.get("C-069", "Color:"), body_size, ink,
                                 rail_l, label_w, "left")
-                        grid_x = rail_l + label_w + gap
-                        # the bottom row steps half a pitch left, into the gaps above (D-181)
-                        grid_x2 = grid_x - 1.5 * (sw + gap)      # eleven: one pitch more to the left
+                        # The eleven discs are laid out **from the right**, so the row ends on the same
+                        # 24 pt margin as every other element: six across the bottom, five above it,
+                        # stepped half a pitch so each disc sits in the gap below (D-181). Placing from
+                        # the left put the last disc on the box's edge instead of the margin.
+                        pitch = sw + gap
+                        grid_x2 = rail_r - sw - 5 * pitch        # the six-disc row
+                        grid_x = grid_x2 + pitch / 2             # the five-disc row, half a pitch right
 
                         ring = token(tokens, "chrome.swatch.ring", 8)
                         # S5 has the page's own blue chosen; S5b has the red, which is what the planet on
@@ -788,8 +793,9 @@ def main(argv):
                         # (160) and the value to `chrome.field.valueRight` (310) — the founder's two x
                         # positions, applied here and in every panel, so a label and its value end on
                         # the same two lines whatever section they belong to.
-                        rail_l_sheet = Tokens_cell + token(tokens, "chrome.field.inset", 16)
-                        rail_r_sheet = 9 * Tokens_cell - token(tokens, "chrome.field.inset", 16)
+                        m_sheet = token(tokens, "chrome.field.margin", 24)
+                        rail_l_sheet = Tokens_cell + m_sheet
+                        rail_r_sheet = 9 * Tokens_cell - m_sheet
                         lab_r = token(tokens, "chrome.field.labelRight", 160)
                         val_r = token(tokens, "chrome.field.valueRight", 310)
                         s_here = size or body_size
@@ -809,7 +815,7 @@ def main(argv):
                         texts.append(
                             f'<div class="prow" style="top:{y:g}px; left:{rail_l_sheet:g}px;'
                             f' width:{rail_r_sheet - rail_l_sheet:g}px; height:{sec_here:g}px;'
-                            f' padding-right:{rail_r_sheet - val_r:g}px">'
+                            f' padding-right:0px">'
                             f'<span class="lab" style="flex:0 0 {lab_r - rail_l_sheet:g}px">'
                             f'{html.escape(label)}</span>{value_html}</div>'
                         )
@@ -936,8 +942,9 @@ def main(argv):
                     f'fill="url(#panelbox-{uid})" stroke="{ink}" stroke-width="{sep_w:g}"/>'
                     f'<rect x="{px:g}" y="{top + sec:g}" width="{pw:g}" height="{sep_w:g}" fill="{ink}"/>'
                 )
-                rail_l = px + inset
-                rail_r = px + pw - inset
+                margin = token(tokens, "chrome.field.margin", 24)
+                rail_l = px + margin
+                rail_r = px + pw - margin
 
                 def label_at(cy, text, size=body_size, colour=None, x=None, width=None, align="left",
                              muted=False):
@@ -1016,10 +1023,12 @@ def main(argv):
                 def esc(t):
                     return html.escape(t)
 
+                # **One margin, both sides.** The rail is the box inset by `chrome.field.margin`, so a
+                # label's column starts 24 pt in and a value ends 24 pt out — the same number, and it
+                # cannot drift apart the way two absolute edges can (founder, 8 Dec).
                 lab_right = token(tokens, "chrome.field.labelRight", 160)
-                val_right = token(tokens, "chrome.field.valueRight", 310)
-                lab_w = lab_right - (px + token(tokens, "chrome.field.labelInset", 24))
-                pad_r = rail_r - val_right
+                lab_w = lab_right - rail_l
+                pad_r = 0
 
                 def row_div(y, inner, style=""):
                     # every row ends its label on 160 and its value on 310 — the two x positions the

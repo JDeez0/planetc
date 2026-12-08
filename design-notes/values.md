@@ -118,8 +118,8 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `chrome.field.valueRight` | `310 pt` | P | S8 |
 | `chrome.calendar.height` | `234 pt` | P | S8 |
 | `chrome.calendar.today` | `9` | P | S8 |
-| `chrome.segment.width` | `272 pt` | P | S8 |
-| `chrome.field.labelInset` | `24 pt` | P | S8 |
+| `chrome.segment.width` | `256 pt` | P | S8 |
+| `chrome.field.margin` | `24 pt` | P | S8 |
 | `avatar.diameter` | `56 pt` | P | S1→S12 |
 | `grid.cell` | `40 pt` | P | S1 |
 | `dub.width` | `168 pt` | P | S1 |
