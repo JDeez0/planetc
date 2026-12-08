@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 """Every screen as a live paper sheet — the layout, from the data, with no render.
 
+**What this is and is not** (D-239). It is a *locator*: the fastest way to answer "where does this sit" for
+free. It is **not** the arbiter of how anything looks — it re-implements the SwiftUI shapes by hand (the dub,
+the raindrop, the vanish, the swatch stagger, the arc light), so the two can drift, and only `scripts/verify.py`
+measuring a real render can settle a disagreement. The founder's ruling is that this cost is worth the instant
+preview; a later pass should read that ruling before proposing to delete any of it.
+
     scripts/paper.py                 write samples/ghost/index.html (every beat, one page)
     scripts/paper.py S3b             same, but open on one beat (adds `?beat=S3b`)
     scripts/paper.py --open          write and print the URL

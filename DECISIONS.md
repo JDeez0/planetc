@@ -281,6 +281,7 @@ may be built on them.
 236. 2026-12-07 — The row's label goes above its screens, on one line
 237. 2026-12-07 — Every screen counts: the row's number includes its primary
 238. 2026-12-07 — The audit: what the project keeps, and what it stops carrying
+239. 2026-12-07 — The audit closes: all three product calls stay as they are
 
 ## Current truth (read first)
 
@@ -6241,3 +6242,25 @@ Three findings are **product calls**, so they are recorded and left:
 
 **Status:** executed by assistant after a two-agent audit; every deletion grep-verified before it was made, and
 `check.sh` green after each step. The three product calls are the founder's.
+
+## 2026-12-07 — The audit closes: all three product calls stay as they are
+
+**Decision.** The three items D-238 recorded and left open are **closed by keeping them as built**:
+
+1. **`paper.py` stays.** It is not cut back to the locator kinds; the sheet keeps drawing the dub, the raindrop,
+   the vanish burst, the swatch stagger and the arc.
+2. **`DECISIONS.md` is not compacted.** The append-only log and its ~118 same-day micro-iterations stay whole.
+3. **`INVENTORY.md` and `USER-FACING.md` stay separate.** No merge.
+
+**What that means for how they are used, now that the risk is known and accepted.** The risk D-238 named is
+real and stays real: `paper.py` re-implements ~450 lines of Swift by hand, so the two can drift and only a human
+typing both keeps them equal. The founder's ruling is that the sheet's value as a free, instant mirror outweighs
+that. So the sheet's docstring now states its own authority explicitly — **it is a locator and a mirror, and the
+render is the arbiter of look** — and `verify.py` stays pointed at the render, not at the sheet. Nothing else
+changes: no file moves, no tokens, no layout.
+
+**Why an entry for three "no"s.** A recorded decision not to change something is the only thing that stops the
+same audit being run again in three weeks: the next pass will find the same duplication and can find the answer
+instead of re-deciding it.
+
+**Status:** decided by the founder, recorded by assistant.
