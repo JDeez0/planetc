@@ -1471,9 +1471,13 @@ def main(argv):
                     f'L {left + cw:g} {baseline:g}" fill="none" stroke="{ink}" '
                     f'stroke-width="{sep_w * 2:g}" stroke-linecap="round" stroke-linejoin="round"/>'
                 )
+                # the word sits **one space further right** than the gap alone would put it (founder,
+                # 8 Dec), and the chevron does not move — the space is measured off the type, so it is
+                # the same space the rest of the app uses at this size
+                space_w = size * 0.28
                 texts.append(
                     f'<div class="copy" style="top:{baseline - size * 1.41 * 0.78:g}px;'
-                    f' left:{left + cw + gap:g}px; width:{tw + 20:g}px; font-size:{size:g}px;'
+                    f' left:{left + cw + gap + space_w:g}px; width:{tw + 20:g}px; font-size:{size:g}px;'
                     f' line-height:{size * 1.41:g}px; color:{ink}; text-align:left">{html.escape(word)}</div>'
                 )
                 notes.append("the upward mark and `gen` — centred on 201, feet on the 20.5 line")
