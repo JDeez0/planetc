@@ -456,3 +456,47 @@ gutter at 24, is **`I make plans. You take Ws`** (C-103) in the onboarding's own
    end of onboarding).
 2. What the bar does while a planet card is open (S10) — stay, dim, or leave.
 
+---
+
+## B4 · A theoretical alternative to the plan sheet — the AI create screen
+
+**Status: concept, not plan.** `S11b` is **not** a screen the app will ship. It exists to make a counter-proposal
+legible: **the same job the plan sheet does, done by talking instead of by choosing.**
+
+### What the picture says
+
+The bar alone, and above it a mark — a circle of blended chartreuse and blue, chaotic rather than tidy — with one
+line beneath: **`I make plans. You take Ws`** (C-103). No fields, no sections, no switches. The claim the screen
+makes is that a planet can be *described* rather than *assembled*: the user says or types what they intend, and a
+model turns it into the title, the description, the time, the charge, the gates — the six sections of B1, inferred
+instead of entered.
+
+### Why it is worth drawing at all
+
+1. **It is the only alternative shape anyone has proposed** to D-205's hand-made form. Every other screen in this
+   repo is a refinement of the founder's description; this one is a rival description, and rivals are cheaper to
+   judge as pictures than as arguments.
+2. **It surfaces the questions the current form hides.** A form asks *what are the values*; a conversation asks
+   *who is asking, and in whose voice*. Those are different products even when they write the same record.
+3. **The mark is doing work the words can't.** A form has no face. If the create path is a conversation, the app
+   acquires one — and a face is a commitment that outlives the screen that introduced it.
+
+### What it forces into the open, later
+
+This is where **AI personification and branding** stop being a feature and become a decision. The screen is
+deliberately wordless about it, which is the honest state: whether the app speaks in the first person, whether that
+voice is the founder's or a character's, whether it has a name, whether the mark above is an avatar, a mood or
+just a shape — **none of it is decided, and none of it should be decided now.** The circle is a placeholder for a
+face the product has not chosen to have.
+
+**Deliberately not answered here:** whether this path exists at all. It is a late decision with a large blast
+radius — model cost, latency, failure modes, moderation, the privacy of a description typed in confidence, and the
+product question of whether an app that already refuses to speak aloud (D-91, Q-41) should speak in *this* register.
+`Q-57` holds it.
+
+### What it does not change
+
+Nothing in the shipped design. The plan sheet stays as B1 describes it; the six sections, their order, their
+defaults and their locks are unchanged. This file records the alternative so that the argument can be had on the
+merits rather than from memory.
+

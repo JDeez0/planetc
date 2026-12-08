@@ -140,9 +140,12 @@ BEATS = [
     # The planet card: what a planet says when it is clicked after it exists (founder, 8 Dec). Two
     # variants because a planet is one of two shapes — due once, or committed to a goal — and the
     # fourth line carries whichever gates it demands.
-    ("S11b", "systemBarMarked", [("blob", None, ""),
-                                 ("tabbar", None),
-                                 ("marker", None, "the bar alone, with the mark and its line")]),
+    ("S11b", "aiCreateConcept", [("marker", None,
+                                  "THEORETICAL ALTERNATIVE to the plan sheet (D-205's swiping-down form): the same "
+                                  "job done by describing the planet to an AI in voice or text, instead of the user "
+                                  "choosing fields. Not the plan — a concept, drawn to be argued with"),
+                                 ("blob", None, ""),
+                                 ("tabbar", None)]),
 
     ("S10", "planetCardDue", [("counter", None),
                               ("card", "plan.sheet", None, "due"),
@@ -175,7 +178,7 @@ ROLES = {
     "S8": "`good luck.` — the onboarding lets go",
     "S9": "the app itself, bar visible",
     "S11": "the main screen: the System, complete, with its bar",
-    "S11b": "the bar alone, with the mark and its line",
+    "S11b": "a theoretical alternative to the plan sheet: the planet described in words",
     "S10": "the planet card: a due planet, clicked in the System",
     "S10b": "the planet card: a repeat planet with its goal and its gates",
     "S5c": "the gate section, one gate set and the field for the next",
