@@ -1469,8 +1469,10 @@ def main(argv):
                 # the circle are the same colour. The line under it is the onboarding's own face.
                 size = token(tokens, "type.size.statement.size", 22)
                 ink = token(tokens, "color.sheetInk", "#5E6B77")
-                a = token(tokens, "color.blob.chartreuse", "#C9F227")
-                b = token(tokens, "color.blob.blue", "#5B8DEF")
+                # **a light saturated purple over a dark blue** (founder, 8 Dec): the disc reads dark
+                # and the purple passes over it, rather than two bright colours fighting
+                a = token(tokens, "color.blob.purple", "#A96BFF")
+                b = token(tokens, "color.blob.deep", "#1B3A8F")
                 uid = "blob"                          # this panel's own id space, as every branch keeps
                 # **80 pt across, its left edge on the x = 1 line** (founder, 8 Dec), and the line
                 # beneath it left-justified to the same edge — the two elements share one left column

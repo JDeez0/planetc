@@ -449,8 +449,9 @@ sun (circle + dot), a bag (rect + arc handle), and a head (circle + shoulders). 
 and weight and will be **replaced, not moved** — the lexicon is the founder's and nobody has drawn it.
 
 **`S11b` is the bar alone**, with one mark on it: a **circle of blended colour** at the topish left — **80 pt across** (`chrome.mark.diameter`), centre
-(80, 250), so its **left edge is on the x = 1 gridline at 40** — filled with the app's blue and a chartreuse that appears nowhere else (`color.blob.blue`,
-`color.blob.chartreuse`). The blend is **chaotic on purpose**: four blurred radials inside a circular clip, run
+(80, 250), so its **left edge is on the x = 1 gridline at 40** — filled with a **light saturated purple over a dark blue** (`color.blob.purple` `#A96BFF`,
+`color.blob.deep` `#1B3A8F`), so the disc reads dark and the purple passes over it rather than two bright colours
+fighting. The blend is **chaotic on purpose**: four blurred radials inside a circular clip, run
 through `feTurbulence` + `feDisplacementMap`, so no two points of the disc are the same colour. Beneath it, **80 pt below the circle's bottom** and **left-justified to the same x = 1 edge**, is **`I make plans. You take Ws`** (C-103) in **the intro's own type, exactly**: statement size 22,
 the intro's leading (1.27, not a form's 1.41), its −0.2 tracking, its muted ink `#9C9CA8`, weight 400, and the
 same 354 pt measure. Verified identical to an S1 line apart from its position.
