@@ -252,7 +252,9 @@ written, so the month grid has no header row yet.
 19. **The colour row stacks, because eleven discs and a word cannot share a line** (founder, 8 Dec). `Color:`
    takes its own line at the row's left margin; the discs take the **whole content width** beneath it — six
    across, five above them stepped half a pitch (D-181) — with the pitch computed so the six fill the width
-   exactly (72…328). The block is **centred vertically in its row**, and the row keeps the height it had, so the
+   exactly. **The row is released from the box's one margin** (founder, 8 Dec): it uses the narrower field inset
+   instead, so eleven discs get 288 pt of width rather than 256 (56…344 in a 40…360 box) and the extra goes into
+   spacing rather than into a margin nobody sees. The block is **centred vertically in its row**, and the row keeps the height it had, so the
    sheet's box stays on the line it was approved on; the vertical gap tightened 8 → 6 instead.
 
 **And the alignment rule:** nothing else inside a panel is centred. A descriptor goes **left**, its control goes

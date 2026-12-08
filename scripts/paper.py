@@ -730,7 +730,11 @@ def main(argv):
                         sw = token(tokens, "chrome.swatch.size", 32)
                         gap = token(tokens, "chrome.swatch.gap", 12)
                         label_w = token(tokens, "chrome.swatch.labelWidth", 70)
-                        inset = token(tokens, "chrome.field.margin", 24)
+                        # the colour row is **not** held to the box's one margin: the founder released
+                        # it (8 Dec), and the discs spend that on spacing instead. The label and the
+                        # grid use the narrower field inset, so eleven discs get 288 pt of width rather
+                        # than 256 and the row breathes without changing the box.
+                        inset = token(tokens, "chrome.field.inset", 16)
                         row_gap = token(tokens, "chrome.swatch.rowGap", 8)
                         rail_l = Tokens_cell + inset
                         rail_r = 9 * Tokens_cell - inset
