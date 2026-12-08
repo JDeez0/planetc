@@ -125,7 +125,7 @@ enum Tokens {
         static let buttonStroke: CGFloat = 1
         static let calendarHeight: CGFloat = 328
         static let calendarToday: CGFloat = 9
-        static let calendarWidth: CGFloat = 336
+        static let calendarWidth: CGFloat = 352
         static let fieldBoxRadius: CGFloat = 20
         static let fieldColumnLeft: CGFloat = 120
         static let fieldColumnRight: CGFloat = 280
@@ -133,13 +133,12 @@ enum Tokens {
         static let fieldHeight: CGFloat = 80
         static let fieldInset: CGFloat = 16
         static let fieldLabelRight: CGFloat = 160
-        static let fieldMargin: CGFloat = 24
+        static let fieldMargin: CGFloat = 32
         static let fieldPanelWidth: CGFloat = 304
         static let fieldPickerHeight: CGFloat = 100
         static let fieldValueRight: CGFloat = 310
         static let gutter: CGFloat = 24
         static let pillPadX: CGFloat = 18
-        static let segmentWidth: CGFloat = 256
         static let separatorWidth: CGFloat = 0.5
         static let sheetBlockBottom: CGFloat = 104
         static let sheetGlow: CGFloat = 40

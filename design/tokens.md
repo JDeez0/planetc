@@ -102,10 +102,9 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `chrome.field.labelRight` | dimension | `160pt` | P | S8 | the right edge of every section's **label** — labels are right-justified against it, so all of them end on one line (founder, 8 Dec) |
 | `chrome.field.valueRight` | dimension | `310pt` | P | S8 | the right edge of every section's **value** — a field, a default, a pill — so every input ends on one line too (founder, 8 Dec) |
 | `chrome.calendar.height` | dimension | `328pt` | P | S8 | the month view's block height — the title section plus six rows of 41 pt, so the days are evenly spaced across the whole block (founder, 8 Dec) |
-| `chrome.calendar.width` | dimension | `336pt` | P | S8 | the month view's own width — wider than the 304 pt panel, because seven columns of days need the room; its content rail keeps the same 24 pt margin |
+| `chrome.calendar.width` | dimension | `352pt` | P | S8 | the month view's own width — wider than the 304 pt panel, because seven columns of days need the room; 7 × 41 + 2 × 32 keeps its day cells square on the same margin |
 | `chrome.calendar.today` | number | `9` | P | S8 | which day number the ring sits on in the sheet's example month |
-| `chrome.segment.width` | dimension | `256pt` | P | S8 | the segmented control's own width — the box's content width exactly (304 − 2 × 24), so it sits on the same two margins as everything else and the inner pill is exactly half of it (founder, 8 Dec) |
-| `chrome.field.margin` | dimension | `24pt` | P | S8 | **the one inner margin of every box**, left and right: a label's column starts here and a value ends here, so both sides measure the same (founder, 8 Dec: "all the same, semi wide but not overkill") |
+| `chrome.field.margin` | dimension | `32pt` | P | S8 | **the one inner margin of every box**, left and right: a label's column starts here and a value ends here, so both sides measure the same (founder, 8 Dec — twice raised: "semi wide but not overkill", then "bigger everywhere") |
 | `chrome.field.boxRadius` | dimension | `20pt` | P | S1 | the corner radius of the hairline box the whole form sits in (D-177) |
 | `chrome.separator.width` | dimension | `0.5pt` | P | S1 | the hairline between form groups — a separator, not a rule |
 | `color.sheetBox` | color | `#C5D3E0` | P | S5 | the form's box, filled a touch lighter than the sheet it sits on, near end — the box is a panel of its own now, not an outline (D-203) |

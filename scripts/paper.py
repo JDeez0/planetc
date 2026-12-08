@@ -1521,7 +1521,9 @@ def main(argv):
             bodypx=token(tokens, "type.size.statement.size", 22),
             bodylead=token(tokens, "type.size.statement.size", 22) * 1.41,
             inkcol=token(tokens, "color.sheetInk", "#5E6B77"),
-            segw=token(tokens, "chrome.segment.width", 272),
+            # derived, not a token: the control is the box's content width, so it cannot drift from
+            # the margin it is meant to match
+            segw=token(tokens, "chrome.field.panelWidth", 304) - 2 * token(tokens, "chrome.field.margin", 32),
             pillr=token(tokens, "chrome.button.height", 44) / 2,
             halfsep=token(tokens, "chrome.separator.width", 0.5) / 2,
             sep=token(tokens, "chrome.separator.width", 0.5),
