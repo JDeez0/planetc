@@ -269,7 +269,13 @@ strip spreads its words evenly across what the label leaves, in the row's own ty
    spacing rather than into a margin nobody sees. The block is **centred vertically in its row**, and the row keeps the height it had, so the
    sheet's box stays on the line it was approved on; the vertical gap tightened 8 → 6 instead.
 
-20. **Centred means centred on the box** (founder, 8 Dec). Once the right margin became wider than the left,
+20. **A list of choices hangs on the left margin** (founder, 8 Dec). An option is not a label: right-aligning
+   them into the 79 pt label column made `comment` overflow it while `camera` and `score` sat inside, so the
+   three read as three different alignments. Options now start on **81** — the left margin — whatever their
+   length. A gate that *is* set keeps its pill, whose **border** sits on the same 81, and the empty field below
+   carries `select` in the same pill, so a gate panel reads as one list down one edge.
+
+21. **Centred means centred on the box** (founder, 8 Dec). Once the right margin became wider than the left,
    the rail's centre fell 4 pt left of the box's (197 against 201), and every title and the segmented control
    with it. A centred row now spans the **box**, not the rail, so all sixteen centred rows land on **201**; the
    control is the rail's width (232) and therefore sits 4 pt inside each margin rather than on them, which is

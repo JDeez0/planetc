@@ -275,6 +275,9 @@ PAGE = """<!doctype html>
   /* a strip of options: the row's own type, spread evenly across what the label leaves */
   .opts {{ display:flex; flex:1 1 auto; justify-content:space-between; align-items:center }}
   .opts .opt {{ text-align:center; min-width:0 }}
+  /* a list item and an empty field both hang on the left margin, like the pill above them */
+  .opt-line {{ flex:1 1 auto; text-align:left; white-space:nowrap }}
+  .pill.fill.muted {{ opacity:.78 }}
   .pills {{ display:flex; align-items:center; gap:{pillgap}px; margin-left:auto }}
   .pill {{ display:inline-flex; align-items:center; justify-content:center;
            height:{pillh}px; padding:0 {pillpad}px; border-radius:{pillh}px;
@@ -1218,9 +1221,12 @@ def main(argv):
                                      f'<span style="color:#000000">11:59 pm</span>')
                         texts.append(row_div(y, f'<span class="pills">{inner}</span>'))
                     elif control == "empty_field":
-                        # an empty gate field: the word that fills it, plain, no box
-                        texts.append(row_div(y, f'<span class="lab muted">'
-                                                f'{esc(W.get("C-091", "select"))}</span>'))
+                        # the field that appears when one gate is set (B1 §3). It is never blank: it
+                        # carries `select` in the muted face, and the word starts where the chosen
+                        # gate's pill starts, so the panel reads as one list
+                        texts.append(row_div(y, (
+                            f'<span class="pill fill muted"><span>'
+                            f'{esc(W.get("C-091", "select"))}</span></span>')))
                     elif control == "slider":
                         # the track is a shape, so it stays in the SVG; the value is text
                         label_at(cy := y + sec / 2, label, x=rail_l)
