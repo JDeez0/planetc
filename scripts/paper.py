@@ -140,10 +140,10 @@ BEATS = [
     # The planet card: what a planet says when it is clicked after it exists (founder, 8 Dec). Two
     # variants because a planet is one of two shapes — due once, or committed to a goal — and the
     # fourth line carries whichever gates it demands.
-    ("P0", "planetCardDue", [("card", "plan.sheet", None, "due"),
-                             ("marker", None, "title · description · due · gates, and the charge upper right")]),
-    ("P0b", "planetCardRepeat", [("card", "plan.sheet", None, "repeat"),
-                                 ("marker", None, "the same card with a repeat goal in place of the due line")]),
+    ("S10", "planetCardDue", [("card", "plan.sheet", None, "due"),
+                              ("marker", None, "title · description · Due · Gate, the charge upper right")]),
+    ("S10b", "planetCardRepeat", [("card", "plan.sheet", None, "repeat"),
+                                  ("marker", None, "the same card with a Goal in place of the Due line")]),
 ]
 
 # What each primary screen is for, in one line — the row header's third line (D-234). The variants
@@ -159,8 +159,8 @@ ROLES = {
     "S7": "the hold: the arc, and the dub in the hand",
     "S8": "`good luck.` — the onboarding lets go",
     "S9": "the app itself, bar visible",
-    "P0": "the planet card: a due planet, clicked in the System",
-    "P0b": "the planet card: a repeat planet with its goal and its gates",
+    "S10": "the planet card: a due planet, clicked in the System",
+    "S10b": "the planet card: a repeat planet with its goal and its gates",
     "S5c": "the gate section, one gate set and the field for the next",
     "S5d": "the gate menu, opened",
     "S5e": "the time card: one time, nothing due",
@@ -288,7 +288,10 @@ PAGE = """<!doctype html>
   /* a list item and an empty field both hang on the left margin, like the pill above them */
   .opt-line {{ flex:1 1 auto; text-align:left; white-space:nowrap }}
   .opt-centre {{ flex:1 1 auto; text-align:center; white-space:nowrap }}
+  .slash {{ white-space:nowrap; opacity:.78 }}
   .caption {{ flex:1 1 auto; text-align:left; white-space:nowrap; font-weight:400 }}
+  /* a label on the row's left edge rather than right-aligned on 160, when the value needs the width */
+  .lab-left {{ flex:1 1 auto; text-align:left; white-space:nowrap }}
   .pill.fill.muted {{ opacity:.78 }}
   .pills {{ display:flex; align-items:center; gap:{pillgap}px; margin-left:auto }}
   .pill {{ display:inline-flex; align-items:center; justify-content:center;
@@ -1253,22 +1256,28 @@ def main(argv):
                             f'<span class="seghalf">{esc(label)}</span>'
                             f'<span class="seghalf">{esc(other)}</span></span>')))
                     elif control == "goal_locked":
-                        # locked by the streak, so these are set values and they wear their pills
+                        # locked by the streak, so these are set values and they wear their pills. The
+                        # label sits on the row's left edge and the value is **`7x / week`** — the count
+                        # carries its `x`, and the slash is a cell of its own between the two pills, so
+                        # the gap either side of it is the same (founder, 8 Dec)
                         texts.append(row_div(y, (
-                            lab(label) +
-                            f'<span class="pills"><span class="pill">7</span>'
-                            f'<span class="pill">{esc(W.get("C-082", "days"))}</span></span>')))
+                            f'<span class="lab-left">{esc(label)}</span>'
+                            f'<span class="pills"><span class="pill">7x</span>'
+                            f'<span class="slash">/</span>'
+                            f'<span class="pill">{esc(W.get("C-095", "week"))}</span></span>')))
                     elif control == "locked_all_lost":
                         texts.append(row_div(y, (
                             lab(label) +
                             f'<span class="pills"><span class="pill">'
                             f'{esc(W.get("C-079", "all lost"))}</span></span>')))
                     elif control == "goal_open":
-                        # Streak off, so nothing is set yet: the defaults, in the lighter ink, no box
+                        # Streak off, so nothing is set yet: the defaults in the lighter ink, no box —
+                        # `1x / week`, in the same three cells as the locked row
                         texts.append(row_div(y, (
-                            lab(label) +
-                            f'<span class="pills"><span class="muted">1</span>'
-                            f'<span class="muted">{esc(W.get("C-082", "days"))}</span></span>')))
+                            f'<span class="lab-left">{esc(label)}</span>'
+                            f'<span class="pills"><span class="muted">1x</span>'
+                            f'<span class="slash">/</span>'
+                            f'<span class="muted">{esc(W.get("C-095", "week"))}</span></span>')))
                     elif control == "punishment_menu":
                         texts.append(row_div(y, (
                             lab(label) +
@@ -1456,10 +1465,12 @@ def main(argv):
 
                 pw = token(tokens, "chrome.field.panelWidth", 304)
                 px = (canvas["width"] - pw) / 2
-                ph = row_h * 4
+                pad_v = token(tokens, "chrome.card.padV", 20)   # the top and bottom margins of the text
+                ph = row_h * 4 + pad_v * 2
                 top = canvas["height"] - 17 * 40          # four lines, so the 17 line
                 rail_l = px + inset
                 rail_r = px + pw - margin_r
+                text_top = top + pad_v
 
                 rise = canvas["width"] * 0.09
                 path = (
@@ -1475,14 +1486,17 @@ def main(argv):
                     f'<linearGradient id="cardbox-{uid}" x1="0" y1="0" x2="0" y2="1">'
                     f'<stop offset="0" stop-color="{box_far}"/><stop offset="1" stop-color="{box_near}"/>'
                     f'</linearGradient></defs>'
-                    f'<path d="{path}" fill="{surf_near}" opacity="0.30" filter="url(#sheetglow-{uid})"/>'
-                    f'<path d="{path}" fill="url(#cardsurf-{uid})"/>'
+                    # **No sheet on this screen** (founder, 8 Dec): the card floats on the System's
+                    # own ground, darkened and blurred. The sheet draws no blur, so the darkening is
+                    # drawn and the blur is the render's.
+                    f'<rect width="100%" height="100%" fill="{token(tokens, "color.base", "#0B0B10")}" '
+                    f'opacity="0.55"/>'
                     f'<rect x="{px:g}" y="{top:g}" width="{pw:g}" height="{ph:g}" rx="{box_r:g}" '
                     f'fill="url(#cardbox-{uid})" stroke="{ink}" stroke-width="{sep_w:g}"/>'
                 )
 
                 def card_line(i, text, colour, size=body_size, x=None, width=None, align="left"):
-                    cy = top + row_h * (i + 0.5)
+                    cy = text_top + row_h * (i + 0.5)
                     xx = rail_l if x is None else x
                     ww = (rail_r - rail_l) if width is None else width
                     texts.append(
@@ -1495,14 +1509,23 @@ def main(argv):
                 card_line(0, W.get("C-071", "study"), typed)
                 card_line(0, "7" if which == "repeat" else "1", ink,
                           x=rail_r - 60, width=60, align="right")
-                # line 2: the description
-                card_line(1, W.get("C-072", "math"), typed)
-                # line 3: the due date, or the repeat goal — whichever this planet has
-                card_line(2, "8 Dec · 11:59 pm" if which == "due" else "7 days", ink)
-                # line 4: the gates it demands, as marks on the left edge
-                cy = top + row_h * 3.5
+                # line 2: the description, in the card's grey rather than the typed black
+                card_line(1, W.get("C-072", "math"), ink)
+                # line 3: the due date, or the repeat goal — **labelled**, and allowed to wrap
+                if which == "due":
+                    card_line(2, W.get("C-099", "Due: ") + "8 Dec · 11:59 pm", ink)
+                else:
+                    card_line(2, W.get("C-100", "Goal: ") + "1 time per day", ink)
+                # line 4: `Gate:` first, then the marks
+                cy = text_top + row_h * 3.5
+                gate_lbl = W.get("C-101", "Gate: ")
+                texts.append(
+                    f'<div class="copy" style="top:{cy - body_size * 0.7:g}px; left:{rail_l:g}px;'
+                    f' width:120px; font-size:{body_size:g}px; line-height:{body_size * 1.41:g}px;'
+                    f' color:{ink}; text-align:left">{html.escape(gate_lbl)}</div>'
+                )
                 marks = ("camera", "comment", "score") if which == "repeat" else ("camera",)
-                mx = rail_l
+                mx = rail_l + 80                              # clear of `Gate: `
                 for m in marks:
                     if m == "camera":
                         body.append(

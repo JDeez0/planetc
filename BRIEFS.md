@@ -369,13 +369,24 @@ Each is a question in `QUESTIONS.md`; none is answered here, and no drawing may 
 | 3 | **the due date** *or* **the repeat goal** — whichever this planet has |
 | 4 | **gate marks** — the symbols of the gates it demands, on the left edge |
 
-**A planet is one of two shapes**, so the card is two variants: `P0` (due, one gate) and `P0b` (repeat, all three
-gates). The fourth line carries whichever gates exist — that is the founder's "whichever the planet happens to
+**A planet is one of two shapes**, so the card is two variants: **`S10`** (due, one gate) and **`S10b`** (repeat,
+all three gates). It continues the `S` numbering — every row of screens starts with one (founder, 8 Dec). The fourth line carries whichever gates exist — that is the founder's "whichever the planet happens to
 have", and it is why the row has two screens rather than one with toggles.
 
-**Compact, not cramped.** The lines are `chrome.card.row` = **56** — shorter than a form's 80, because a card is
-read rather than filled in — and the box is 224 tall on the **17** line. Every margin is the form's: **32** left,
-**40** right, so the lines run 81…313 and anything right-aligned (the charge) ends on 313.
+**Compact, not cramped.** The lines are `chrome.card.row` = **64** — shorter than a form's 80, because a card is
+read rather than filled in — and the box carries `chrome.card.padV` = **20** above and below, so the text never
+touches the box's edge. The box is 296 tall on the **17** line. Every margin is the form's: **32** left, **40**
+right, so the lines run 81…313 and anything right-aligned (the charge) ends on 313.
+
+**Labelled lines.** The third line reads `Due: 8 Dec · 11:59 pm` or `Goal: 1 time per day` (C-099, C-100), and
+wraps if it must — the row is 64, so a second line fits. The fourth begins with **`Gate: `** (C-101) on the left
+margin, with the marks after it. **The description is the card's grey**, not the typed black: only the title keeps
+the value's ink.
+
+**The ground is the System's, not the sheet's.** The card draws no surface — the screen behind it is the System,
+darkened (a 0.55 scrim here; the blur is the render's). **The box is the same desaturated light colour, derived
+from the planet's own** — the two tokens the sheet's surface uses — so a red planet's card is the same light-red
+family and an orange planet's is this.
 
 **The gate marks are placeholders.** A camera (rect + lens), a comment (bubble + tail) and a score (three tally
 bars) are drawn as simple geometry, because the real lexicon is **S14's** and nobody has designed it. They are
