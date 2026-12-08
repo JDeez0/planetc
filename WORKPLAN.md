@@ -9,6 +9,12 @@ the eleven-package plan was replaced).
 accident. Every region, element, micro-part, state and behaviour gets a row, a session,
 and an instrument. If something is not on this list, it is not on the app.
 
+**Read `S<n>` as the session number.** The onboarding screens are also numbered `S0`…`S9`
+(`paper.py`'s `BEATS`, `ROLES`), so the two collide: **screen `S5` is the plan sheet, session
+`S5` is the two gate panels.** `BUILD.md` and `DESIGN.md` use the session number throughout, and
+`ROLES`/`BEATS`/`INVENTORY` use the screen number. When a doc says "S5" without a qualifier, the
+file it is in decides: a plan file means the session, a sheet file means the screen.
+
 ---
 
 ## 1. Five zoom levels
