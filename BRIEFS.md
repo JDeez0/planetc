@@ -143,7 +143,7 @@ what is left open, is `PLAN.md` §2b and INV-016.
 | S5i | time: repeat, Streak on | `Time?` | the locked commitment |
 | S5j | time: repeat, Streak off | `Time?` | the person's own commitment |
 | S5k | the punishment menu | **none** | **what a missed turn costs** |
-| S5l | the goal: a caption, the counts, and the period row | **none** | **how many, over what** |
+| S5l | the goal as a value wheel, its period button beside it | **none** | **how many, over what** |
 | S5m | the goal's unit menu — four periods | **none** | **which period** |
 | S5n | the charge, as a wheel of three | `charge` | the value, 1–10 |
 
@@ -156,10 +156,11 @@ on 160 like every other section's, and the column sits **right of it** with its 
 value shares the value column's edge as it does in every other row. **The row is one standard section (80)**, not
 a taller one: the slots are 24.5 apart, which is what three of them need inside 80.
 
-**The goal's period row is S5j's punishment row, word for word** (founder, 8 Dec): the label `Timeframe:`
-(C-093) in the label column, and a menu value with its down arrow on the value edge — `days ▾`, muted, exactly as
-`Punishment:` carries `all lost ▾`. The row opens the unit menu (S5m), which is why that menu sits directly after
-it.
+**The goal is a value wheel, and its period button sits beside it** (founder, 8 Dec). The wheel is the charge's
+shape — the value in force centred in full ink, the value above it at 0.78, the slot below empty at the foot of the
+range — with the period button (`days ▾`, C-082) on the value edge, and it is the button that opens the unit menu
+(S5m). The flat strips that stood here are gone: the same information is read as a value and a menu rather than as
+two rows of options, which is what the wheel and the button say more compactly.
 
 **Two menus are centred, and one is not.** The punishment menu (S5k) and the new unit menu (S5m) centre their
 options in the row; the gate menu (S5d) still hangs them on the left margin. The unit menu is a **sub-sub menu** —

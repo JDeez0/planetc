@@ -101,7 +101,7 @@ BEATS = [
     ("S5k", "punishmentOptions", [("panel", "plan.sheet", None, "punishmentOptions"),
                                   ("marker", None, "what a missed turn can cost: three options")]),
     ("S5l", "goalOptions", [("panel", "plan.sheet", None, "goalOptions"),
-                            ("marker", None, "the goal's two variables: how many, and over what")]),
+                            ("marker", None, "the goal as a value wheel, its period button beside it")]),
     ("S5m", "unitsMenu", [("panel", "plan.sheet", None, "unitsMenu"),
                           ("marker", None, "the goal's unit menu: four periods to commit over")]),
     ("S5n", "charge", [("panel", "plan.sheet", None, "charge"),
@@ -170,7 +170,7 @@ ROLES = {
     "S5i": "the time card: repeat, Streak on and locked",
     "S5j": "the time card: repeat, Streak off",
     "S5k": "the punishment menu, opened",
-    "S5l": "the goal's two selectors, laid out",
+    "S5l": "the goal as a value wheel, with its period button",
     "S5m": "the goal's unit menu, opened",
     "S5n": "the charge, as a wheel",
     "S6": "the plan becomes a planet in the System",
@@ -972,8 +972,7 @@ def main(argv):
                     ]),
                     "goalOptions": (None, [
                         (W.get("C-077", "Goal"), "caption"),
-                        ("", "numbers"),
-                        (W.get("C-093", "Timeframe:"), "timeframe"),
+                        ("", "goal_row"),
                     ]),
                     "charge": (W.get("C-089", "charge"), [
                         (W.get("C-092", "points"), "charge_wheel"),
@@ -1181,6 +1180,25 @@ def main(argv):
                         # an option is a **list item**, not a label: it hangs on the left margin so a
                         # menu shares one left edge whatever each word's length
                         texts.append(row_div(y, f'<span class="opt-line">{esc(label)}</span>'))
+                    elif control == "goal_row":
+                        # **The goal as a value wheel, with its period button beside it** (founder, 8 Dec):
+                        # the same three slots as the charge — the value in force centred, the value
+                        # above it shaded, the slot below empty at the foot of the range — and to its
+                        # right the menu that opens the unit list (S5m).
+                        col_w = 50.0
+                        cy = y + h_here / 2
+                        cx = rail_l
+                        dy_step = (sec - line_h) / 2
+                        for v, dy, strong in (("2", -dy_step, False), ("1", 0, True)):
+                            texts.append(
+                                f'<div class="copy" style="top:{cy + dy - body_size * 0.7:g}px;'
+                                f' left:{cx:g}px; width:{col_w:g}px; font-size:{body_size:g}px;'
+                                f' line-height:{body_size * 1.41:g}px; font-weight:400; color:{ink};'
+                                f' opacity:{1 if strong else 0.78}; text-align:center">{v}</div>'
+                            )
+                        texts.append(row_div(y, (
+                            f'<span class="pills"><span class="muted">'
+                            f'{esc(W.get("C-082", "days"))} ▾</span></span>')))
                     elif control == "timeframe":
                         # **the same shape as S5j's bottom row** (founder, 8 Dec): the label in the label
                         # column, and a menu value with its down arrow on the value edge
