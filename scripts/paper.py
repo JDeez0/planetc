@@ -236,8 +236,13 @@ PAGE = """<!doctype html>
   /* Two columns, and they are the only two x positions a section's contents may end on: labels
      right-justified to `chrome.field.labelRight` (160), values to `chrome.field.valueRight` (310).
      `padding-right` on the row is what makes the value column end there rather than at the box rail. */
-  .prow {{ position:absolute; display:flex; align-items:center; gap:{pillgap}px; box-sizing:border-box }}
-  .prow .lab {{ text-align:right; white-space:nowrap; overflow:hidden }}
+  /* A row carries the form's own type, not the page's. Without this the spans inherited the
+     document's 14 px near-white and were invisible on a pale box — which is what "practically
+     invisible" was, on every row of every panel and on both sheets (founder, 8 Dec). One rule, so
+     a row cannot drift from the rest of the form again. */
+  .prow {{ position:absolute; display:flex; align-items:center; gap:{pillgap}px; box-sizing:border-box;
+           font-family:-apple-system, system-ui, Segoe UI, sans-serif;
+           font-size:{bodypx}px; line-height:{bodylead}px; font-weight:400; color:{inkcol} }}
   .pills {{ display:flex; align-items:center; gap:{pillgap}px; margin-left:auto }}
   .pill {{ display:inline-flex; align-items:center; justify-content:center;
            height:{pillh}px; padding:0 {pillpad}px; border-radius:{pillh}px;
@@ -1443,6 +1448,9 @@ def main(argv):
             pillh=token(tokens, "chrome.button.height", 44),
             pillpad=token(tokens, "chrome.pill.padX", 18),
             pillgap=token(tokens, "chrome.swatch.gap", 16),
+            bodypx=token(tokens, "type.size.statement.size", 22),
+            bodylead=token(tokens, "type.size.statement.size", 22) * 1.41,
+            inkcol=token(tokens, "color.sheetInk", "#5E6B77"),
             sep=token(tokens, "chrome.separator.width", 0.5),
         )
     )

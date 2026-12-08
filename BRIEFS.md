@@ -197,6 +197,13 @@ written, so the month grid has no header row yet.
    of the ink gone — which is the form's one way of saying *this is what it will be unless you change it*.
    A dash is what the form used before this ruling and is being replaced wherever a default exists (Q-52).
 
+12. **A row carries the form's own type** (founder, 8 Dec). The rows' spans had no colour, size or
+   family of their own, so they inherited the *document's* 14 pt near-white and were invisible on a pale box —
+   which is what "practically invisible" was, on every row of every panel and on both sheets. `.prow` now
+   declares family, size, leading, weight and ink once, so a row cannot drift from the rest of the form. Audited
+   afterwards: every text element in the S5 family is **22 pt** (the sheet's title value 28), in one of exactly
+   two inks — the form's `#5E6B77` and a typed value's `#000000` — and nothing is under 20 pt.
+
 **And the alignment rule:** nothing else inside a panel is centred. A descriptor goes **left**, its control goes
 **right**; a lone option word goes left. The time wheel was moved to the right on this rule.
 
