@@ -253,12 +253,14 @@ PAGE = """<!doctype html>
      height, and it sits on whichever half is chosen. Each word is centred in its own half, so the
      inner pill centres a word perfectly without knowing which word it is. The whole control is
      centred in its row — not pushed to either side. */
-  .seg {{ position:relative; display:flex; height:{pillh}px; box-sizing:border-box;
-          border:{sep}px solid {tint}; border-radius:{pillh}px; margin:0 auto }}
+  .seg {{ position:relative; display:flex; height:{pillh}px; width:{segw}px; box-sizing:border-box;
+          border:{sep}px solid {tint}; border-radius:{pillr}px; margin:0 auto }}
   .seghalf {{ flex:1 1 50%; display:flex; align-items:center; justify-content:center;
               padding:0 {pillpad}px; white-space:nowrap; box-sizing:border-box }}
-  .segsel {{ position:absolute; top:0; bottom:0; left:0; width:50%; box-sizing:border-box;
-             border:{sep}px solid {tint}; border-radius:{pillh}px }}
+  /* the inner pill is the outer's exact height: it is inset by half the stroke on each side, so its
+     own edge lands on the outer's edge and the selected half reads as *outlined*, not *filled* */
+  .segsel {{ position:absolute; top:-{halfsep}px; bottom:-{halfsep}px; left:0; width:50%;
+             box-sizing:border-box; border:{sep}px solid {tint}; border-radius:{pillr}px }}
   .segsel.right {{ left:50% }}
   .pill.muted {{ opacity:.55; font-weight:300 }}
   .pill.dashed {{ border-style:dashed }}
@@ -868,11 +870,13 @@ def main(argv):
                         ("", "example_when"),
                     ]),
                     "repeatLocked": (W.get("C-068", "Time?"), [
+                        (W.get("C-074", "one time"), "segment_second"),
                         (W.get("C-076", "Streak"), "toggle_on"),
                         (W.get("C-077", "Goal"), "goal_locked"),
                         (W.get("C-078", "Punishment:"), "locked_all_lost"),
                     ]),
                     "repeatUnlocked": (W.get("C-068", "Time?"), [
+                        (W.get("C-074", "one time"), "segment_second"),
                         (W.get("C-076", "Streak"), "toggle_off"),
                         (W.get("C-077", "Goal"), "goal_open"),
                         (W.get("C-078", "Punishment:"), "punishment_menu"),
@@ -1049,15 +1053,18 @@ def main(argv):
                         texts.append(row_div(y, (
                             lab(label) +
                             f'<span class="pills"><span class="sw{" on" if on else ""}"></span></span>')))
-                    elif control == "segment_first":
+                    elif control in ("segment_first", "segment_second"):
                         # one pill holding both words, a half-width pill inside it on the chosen side,
                         # and the pair centred in the row (founder, 8 Dec)
                         other = W.get("C-075", "repeat")
                         texts.append(row_div(y, (
-                            f'<span class="seg"><span class="segsel{" right" if control.endswith("_right") else ""}">'
-                            f'</span><span class="seghalf">{esc(label)}</span>'
+                            f'<span class="seg"><span class="segsel'
+                            f'{" right" if control == "segment_second" else ""}"></span>'
+                            f'<span class="seghalf">{esc(label)}</span>'
                             f'<span class="seghalf">{esc(other)}</span></span>'),
-                            style=" justify-content:center"))
+                            # centred on the *screen*: the value column's padding is removed here, so
+                            # the row spans the whole rail and its centre is the canvas centre (201)
+                            style=" justify-content:center; padding-right:0"))
                     elif control == "goal_locked":
                         # locked by the streak, so these are set values and they wear their pills
                         texts.append(row_div(y, (
@@ -1477,6 +1484,9 @@ def main(argv):
             bodypx=token(tokens, "type.size.statement.size", 22),
             bodylead=token(tokens, "type.size.statement.size", 22) * 1.41,
             inkcol=token(tokens, "color.sheetInk", "#5E6B77"),
+            segw=token(tokens, "chrome.segment.width", 272),
+            pillr=token(tokens, "chrome.button.height", 44) / 2,
+            halfsep=token(tokens, "chrome.separator.width", 0.5) / 2,
             sep=token(tokens, "chrome.separator.width", 0.5),
         )
     )

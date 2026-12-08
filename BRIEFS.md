@@ -204,7 +204,12 @@ written, so the month grid has no header row yet.
    afterwards: every text element in the S5 family is **22 pt** (the sheet's title value 28), in one of exactly
    two inks — the form's `#5E6B77` and a typed value's `#000000` — and nothing is under 20 pt.
 
-13. **A segmented control is one pill with a second inside it** (founder, 8 Dec). The outer holds both
+13. **A segmented control is one pill with a second inside it** (founder, 8 Dec), **272 pt wide**
+   (`chrome.segment.width` — the full content rail, so both halves are wide and the inner pill is exactly
+   half of it), **centred on the screen** rather than on the value column: the row drops its right padding so
+   the control's centre is the canvas's (201). The inner pill is inset by **half the stroke** on each side, so
+   its own edge lands on the outer's and the chosen half reads as *outlined* rather than filled. It appears on
+   **both** time panels — the one-time side with `one time` chosen, the repeat side with `repeat` chosen. The outer holds both
    words in two **equal** halves; the inner is **exactly half the outer's width and exactly its height**,
    sitting on the chosen half; each word is centred in its own half, so the inner pill centres a word
    perfectly without knowing which word it is. And the control is **centred in its row** — `margin: 0 auto`
