@@ -167,7 +167,13 @@ written, so the month grid has no header row yet.
    title plus rows — is centred on the canvas above the home-indicator band (840 pt, so 420 from the top), not
    on the raw 874.
 
-**And the alignment rule:** nothing inside a panel is centred. A descriptor goes **left**, its control goes
+5. **The surface is the screen's background, not the panel's.** Corrected 8 Dec: the screen keeps
+   **S5b's surface** — the same bottom shape, the same two steps of the chosen colour, full width — and the
+   panel is **a box on it**, in the **lighter step only**, with **no darker colour inside it**. The title is
+   **centred** (the one line in a panel that is not a descriptor/control pair), the rows are all the same
+   height as the title's section, and the dividers run the full width of the box.
+
+**And the alignment rule:** nothing else inside a panel is centred. A descriptor goes **left**, its control goes
 **right**; a lone option word goes left. The time wheel was moved to the right on this rule.
 
 **Not drawn yet:** the populated gate section on the sheet itself (blocked by Q-49), `custom` punishment with its

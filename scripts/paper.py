@@ -835,21 +835,35 @@ def main(argv):
                 ph = sec * (1 + len(rows))                      # the title section, then the rows
                 usable = canvas["height"] - canvas["foot"]      # above the home-indicator band
                 top = usable / 2 - ph / 2                       # title + block, centred as one
+
+                # **The screen keeps S5b's surface** (founder, 8 Dec): the same bottom shape in the same
+                # two steps of the chosen colour, full width, anchored where the sheet's is. The panel is
+                # not a plate of its own — it is a box *on* that surface, and the surface is what the
+                # screen's background is.
+                (ya, yv), = [(k, v) for k, v in row["y"].items()]
+                base_y = down(yv)
+                rise = canvas["width"] * 0.09
+                path = (
+                    f'M 0 0 L {canvas["width"]} 0 L {canvas["width"]} {base_y - rise:g} '
+                    f'Q {canvas["width"] / 2:g} {base_y + rise * 0.15:g} 0 {base_y:g} Z'
+                )
                 body.append(
-                    f'<defs><linearGradient id="panelsurf-{uid}" x1="0" y1="0" x2="0" y2="1">'
+                    f'<defs><filter id="sheetglow-{uid}" x="-10%" y="-10%" width="120%" height="120%">'
+                    f'<feGaussianBlur stdDeviation="{token(tokens, "chrome.sheet.glow", 24) / 3:g}"/></filter>'
+                    f'<linearGradient id="panelsurf-{uid}" x1="0" y1="0" x2="0" y2="1">'
                     f'<stop offset="0" stop-color="{surf_far}"/><stop offset="1" stop-color="{surf_near}"/>'
                     f'</linearGradient>'
                     f'<linearGradient id="panelbox-{uid}" x1="0" y1="0" x2="0" y2="1">'
                     f'<stop offset="0" stop-color="{box_far}"/><stop offset="1" stop-color="{box_near}"/>'
                     f'</linearGradient></defs>'
-                    # the plate: the surface step, and the block's own edge
+                    f'<path d="{path}" fill="{surf_near}" opacity="0.30" filter="url(#sheetglow-{uid})"/>'
+                    f'<path d="{path}" fill="url(#panelsurf-{uid})"/>'
+                    # the box: **one colour only** — the lighter step, nothing darker inside it. Its
+                    # margins are the same on all four sides, and its rows are the same height as the
+                    # title's section, so the spacing is the grid's and not a set of exceptions.
                     f'<rect x="{px:g}" y="{top:g}" width="{pw:g}" height="{ph:g}" rx="{box_r:g}" '
-                    f'fill="url(#panelsurf-{uid})" stroke="{ink}" stroke-width="{sep_w:g}"/>'
-                    # the title's own section, and the line under it
+                    f'fill="url(#panelbox-{uid})" stroke="{ink}" stroke-width="{sep_w:g}"/>'
                     f'<rect x="{px:g}" y="{top + sec:g}" width="{pw:g}" height="{sep_w:g}" fill="{ink}"/>'
-                    # the rows, on the box step, inset inside the plate
-                    f'<rect x="{px + inset:g}" y="{top + sec + inset / 2:g}" width="{pw - 2 * inset:g}" '
-                    f'height="{ph - sec - inset:g}" rx="{box_r * 0.6:g}" fill="url(#panelbox-{uid})"/>'
                 )
                 rail_l = px + inset
                 rail_r = px + pw - inset
@@ -864,16 +878,17 @@ def main(argv):
                         f' font-weight:400; color:{col}; text-align:{align}">{html.escape(text)}</div>'
                     )
 
-                # the title, in its own section, left-aligned like every other line
-                label_at(top + sec / 2, title, colour=ink)
+                # the title, in its own section, **centred** (founder, 8 Dec) — the one line in a panel
+                # that is not a descriptor/control pair
+                label_at(top + sec / 2, title, colour=ink, x=px + inset,
+                         width=pw - 2 * inset, align="center")
 
                 for i, (label, control) in enumerate(rows):
                     y = top + sec + i * sec
-                    cy = y + sec / 2 + inset / 2
+                    cy = y + sec / 2
                     if i:
                         body.append(
-                            f'<rect x="{rail_l:g}" y="{y + inset / 2:g}" width="{rail_r - rail_l:g}" '
-                            f'height="{sep_w:g}" fill="{ink}"/>'
+                            f'<rect x="{px:g}" y="{y:g}" width="{pw:g}" height="{sep_w:g}" fill="{ink}"/>'
                         )
                     if control == "segment_first":
                         other = W.get("C-075", "repeat")
