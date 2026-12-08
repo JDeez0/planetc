@@ -214,7 +214,11 @@ written, so the month grid has no header row yet.
    sitting on the chosen half; each word is centred in its own half, so the inner pill centres a word
    perfectly without knowing which word it is. And the control is **centred in its row** — `margin: 0 auto`
    — not pushed to either side.
-14. **The month view is a block, not a strip.** Seven columns across the rail, six rows (the most weeks a
+14. **The month view is a block, not a strip**, and it is **wider than a panel** — 336 × 328 pt
+   (`chrome.calendar.width` / `.height`), because seven columns of days need the room. Seven columns across its
+   content rail (288 pt → 41.1 each) and six rows (41.3 each), with the example month's five rows **centred in
+   the block** so the space above and below is identical. It sits on **y = 17** whatever its section count. The
+   time wheel gained the **colon** between hour and minute, so it reads as a time rather than three numbers. Seven columns across the rail, six rows (the most weeks a
    month can need), and the row takes its own height so each cell is square and each numeral is centred in
    its cell.
 

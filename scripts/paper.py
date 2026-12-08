@@ -895,11 +895,16 @@ def main(argv):
                 }
                 title, rows = panels_spec[which]
 
-                pw = token(tokens, "chrome.field.panelWidth", 304)
+                # the month view is wider than a panel: seven columns of days need the room, and the
+                # founder asked for it explicitly (8 Dec). Everything else is 304.
+                is_calendar = any(c == "monthgrid" for (_, c) in rows)
+                pw = (token(tokens, "chrome.calendar.width", 336) if is_calendar
+                      else token(tokens, "chrome.field.panelWidth", 304))
                 px = (canvas["width"] - pw) / 2
                 # a row is one section tall, except the month view, which needs a block with
                 # proportions rather than a strip (founder, 8 Dec: "more of a proper square")
-                cal_h = token(tokens, "chrome.calendar.height", 234)
+                # the token is the block's whole height, so the row is the block less its title section
+                cal_h = token(tokens, "chrome.calendar.height", 328) - sec
                 heights = [cal_h if c == "monthgrid" else sec for (_, c) in rows]
                 ph = sec + sum(heights)                         # the title section, then the rows
 
@@ -910,7 +915,9 @@ def main(argv):
                 # (D-132), so a line is 40 pt above the one below it and `top` is measured down from
                 # the canvas's top edge.
                 sections = 1 + len(rows)                       # the title, then the fields
-                grid_line = {2: 15, 3: 16, 4: 17, 5: 18.5}.get(sections, 18.5)
+                # the month view sits on 17 whatever its section count — the founder's call, and it
+                # keeps a block that tall out of the middle of the screen
+                grid_line = 17 if is_calendar else {2: 15, 3: 16, 4: 17, 5: 18.5}.get(sections, 18.5)
                 top = canvas["height"] - grid_line * 40
 
                 # **The screen keeps S5b's surface** (founder, 8 Dec): the same bottom shape in the same
@@ -1132,21 +1139,25 @@ def main(argv):
                         )
                         texts.append(row_div(y, '<span class="pills"><span class="muted">1</span></span>'))
                     elif control == "monthgrid":
-                        # A month is a block, not a strip (founder, 8 Dec: "more of a proper square
-                        # with all the numbers properly spaced out"). Seven columns across the rail and
-                        # six rows — the most weeks a month can need — with the row's own height, so
-                        # every cell is square and every numeral sits in the middle of its cell.
+                        # Seven columns and six rows, each divided out of the block's whole content area
+                        # so the days are evenly spaced in both directions. Six rows is the capacity a
+                        # month can need; the example month uses five, and those five are **centred in
+                        # the block**, so the space above and below them is the same rather than all of
+                        # it falling at the foot (founder, 8 Dec).
                         cols, rows_n = 7, 6
+                        days = 31
+                        used = -(-days // cols)
                         gw = (rail_r - rail_l) / cols
                         gh = h_here / rows_n
                         cell = min(gw, gh)
-                        for r_i in range(rows_n):
+                        drop = (rows_n - used) * gh / 2
+                        for r_i in range(used):
                             for c_i in range(cols):
                                 n = r_i * cols + c_i + 1
-                                if n > 31:
+                                if n > days:
                                     continue
                                 pxd = rail_l + gw * (c_i + 0.5)
-                                pyd = y + gh * (r_i + 0.5)
+                                pyd = y + drop + gh * (r_i + 0.5)
                                 if n == token(tokens, "chrome.calendar.today", 9):
                                     body.append(
                                         f'<circle cx="{pxd:g}" cy="{pyd:g}" r="{cell * 0.40:g}" '
@@ -1164,6 +1175,14 @@ def main(argv):
                         col_w = 56.0
                         cols_x = [rail_r - 3 * col_w, rail_r - 2 * col_w, rail_r - col_w]
                         cy = y + h_here / 2
+                        # the colon between hour and minute, so the wheel reads as a time rather than
+                        # as three numbers (founder, 8 Dec)
+                        texts.append(
+                            f'<div class="copy" style="top:{cy - body_size * 0.7:g}px;'
+                            f' left:{cols_x[1] - 15:g}px; width:10px; font-size:{body_size:g}px;'
+                            f' line-height:{body_size * 1.41:g}px; color:{ink};'
+                            f' text-align:center">:</div>'
+                        )
                         for cxx, vals in zip(cols_x, (("11", "12", "10"), ("59",), ("pm",))):
                             for k, v in enumerate(vals):
                                 strong = k == 0

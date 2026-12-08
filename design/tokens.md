@@ -101,7 +101,8 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `chrome.pill.padX` | dimension | `18pt` | P | S8 | a pill's side padding — wider than the button's 14 so a word is never tight to its own edge (founder, 8 Dec: "a littleeee bit wider") |
 | `chrome.field.labelRight` | dimension | `160pt` | P | S8 | the right edge of every section's **label** — labels are right-justified against it, so all of them end on one line (founder, 8 Dec) |
 | `chrome.field.valueRight` | dimension | `310pt` | P | S8 | the right edge of every section's **value** — a field, a default, a pill — so every input ends on one line too (founder, 8 Dec) |
-| `chrome.calendar.height` | dimension | `234pt` | P | S8 | the month view's block height — six rows across the rail's seven columns, so each cell is square and the numerals are properly spaced (founder, 8 Dec) |
+| `chrome.calendar.height` | dimension | `328pt` | P | S8 | the month view's block height — the title section plus six rows of 41 pt, so the days are evenly spaced across the whole block (founder, 8 Dec) |
+| `chrome.calendar.width` | dimension | `336pt` | P | S8 | the month view's own width — wider than the 304 pt panel, because seven columns of days need the room; its content rail keeps the same 24 pt margin |
 | `chrome.calendar.today` | number | `9` | P | S8 | which day number the ring sits on in the sheet's example month |
 | `chrome.segment.width` | dimension | `256pt` | P | S8 | the segmented control's own width — the box's content width exactly (304 − 2 × 24), so it sits on the same two margins as everything else and the inner pill is exactly half of it (founder, 8 Dec) |
 | `chrome.field.margin` | dimension | `24pt` | P | S8 | **the one inner margin of every box**, left and right: a label's column starts here and a value ends here, so both sides measure the same (founder, 8 Dec: "all the same, semi wide but not overkill") |
