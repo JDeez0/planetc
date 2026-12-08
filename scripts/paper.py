@@ -140,13 +140,6 @@ BEATS = [
     # The planet card: what a planet says when it is clicked after it exists (founder, 8 Dec). Two
     # variants because a planet is one of two shapes — due once, or committed to a goal — and the
     # fourth line carries whichever gates it demands.
-    ("S11b", "aiCreateConcept", [("marker", None,
-                                  "THEORETICAL ALTERNATIVE to the plan sheet (D-205's swiping-down form): the same "
-                                  "job done by describing the planet to an AI in voice or text, instead of the user "
-                                  "choosing fields. Not the plan — a concept, drawn to be argued with"),
-                                 ("blob", None, ""),
-                                 ("tabbar", None)]),
-
     ("S10", "planetCardDue", [("counter", None),
                               ("card", "plan.sheet", None, "due"),
                               ("marker", None, "the counter stays because the card is a popup over the System")]),
@@ -161,6 +154,14 @@ BEATS = [
                           ("genmark", None),
                           ("tabbar", None),
                           ("marker", None, "the System, complete, with the five tabs of D-24 beneath it")]),
+
+    ("S11b", "aiCreateConcept", [("marker", None,
+                                  "THEORETICAL ALTERNATIVE to the plan sheet (D-205's swiping-down form): the same "
+                                  "job done by describing the planet to an AI in voice or text, instead of the user "
+                                  "choosing fields. Not the plan — a concept, drawn to be argued with"),
+                                 ("blob", None, ""),
+                                 ("tabbar", None)]),
+
 
 ]
 
@@ -1471,7 +1472,10 @@ def main(argv):
                 a = token(tokens, "color.blob.chartreuse", "#C9F227")
                 b = token(tokens, "color.blob.blue", "#5B8DEF")
                 uid = "blob"                          # this panel's own id space, as every branch keeps
-                cx, cy, r = 121.0, 250.0, 70.0        # topish left, on the canvas's own numbers
+                # **the circle is the sun's size** (founder, 8 Dec), so the mark and the app's own icon
+                # are the same measure; `sun.diameter` is where both come from
+                cx, cy = 121.0, 250.0
+                r = token(tokens, "sun.diameter", 132) / 2
                 word = W.get("C-103", "I make plans. You take Ws")
                 body.append(
                     f'<defs>'
@@ -1501,11 +1505,19 @@ def main(argv):
                     # a turbulence pass over the whole disc, so the blend is chaotic rather than tidy
                     f'</g>'
                 )
+                # **the intro's own type** (founder, 8 Dec): the statement size, the intro's leading
+                # (1.27, not 1.41), its tracking, its muted ink, and its gutter — so the line reads as
+                # the same voice as S1 and S2 rather than as a caption in the form's face
+                text_size = token(tokens, "type.size.statement.size", 22)
+                track = token(tokens, "type.size.statement.tracking", 0)
+                lead = text_size * 1.27
+                text_top = cy + r + 80                      # 80 pt below the circle
                 texts.append(
-                    f'<div class="copy" style="top:{cy + r + 34 - size * 1.41 * 0.78:g}px; left:24px;'
-                    f' width:{canvas["width"] - 48:g}px; font-size:{size:g}px;'
-                    f' line-height:{size * 1.41:g}px; color:{ink}; text-align:left">'
-                    f'{html.escape(word)}</div>'
+                    f'<div class="copy" style="top:{text_top:g}px; left:{gutter:g}px;'
+                    f' width:{canvas["width"] - 2 * gutter:g}px; font-size:{text_size:g}px;'
+                    f' line-height:{lead:g}px; font-weight:400; letter-spacing:{track:g}px;'
+                    f' color:{token(tokens, "color.text.muted", "#9C9CA8")};'
+                    f' text-align:left">{html.escape(word)}</div>'
                 )
                 notes.append("the mark: chartreuse and blue, blended and displaced; the line is C-103 in the onboarding's face")
 
