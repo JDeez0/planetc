@@ -1091,8 +1091,8 @@ def main(argv):
                 # the title, in its own section, **centred** (founder, 8 Dec) — and centred by the same
                 # flex row every other line uses, so its baseline cannot drift from theirs
                 texts.append(
-                    f'<div class="prow" style="top:{top:g}px; left:{rail_l:g}px;'
-                    f' width:{rail_r - rail_l:g}px; height:{sec:g}px; justify-content:center">'
+                    f'<div class="prow" style="top:{top:g}px; left:{px:g}px; width:{pw:g}px;'
+                    f' height:{sec:g}px; justify-content:center">'
                     f'<span class="lab">{html.escape(title)}</span></div>'
                 )
 
@@ -1121,6 +1121,14 @@ def main(argv):
                     return (f'<div class="prow" style="top:{y:g}px; left:{rail_l:g}px;'
                             f' width:{rail_r - rail_l:g}px; height:{sec:g}px;'
                             f' padding-right:{pad_r:g}px;{style}">{inner}</div>')
+
+                def row_div_box(y, inner, style=""):
+                    """A row that spans the **box**, not the rail. Anything centred goes through this, so
+                    it centres on the box's axis (201) rather than on a rail that is asymmetric by the
+                    wider right margin (197)."""
+                    return (f'<div class="prow" style="top:{y:g}px; left:{px:g}px;'
+                            f' width:{pw:g}px; height:{h_here:g}px; justify-content:center;{style}">'
+                            f'{inner}</div>')
 
                 def lab(text, muted=False):
                     return (f'<span class="lab{" muted" if muted else ""}" '
@@ -1168,14 +1176,11 @@ def main(argv):
                         # one pill holding both words, a half-width pill inside it on the chosen side,
                         # and the pair centred in the row (founder, 8 Dec)
                         other = W.get("C-075", "repeat")
-                        texts.append(row_div(y, (
+                        texts.append(row_div_box(y, (
                             f'<span class="seg"><span class="segsel'
                             f'{" right" if control == "segment_second" else ""}"></span>'
                             f'<span class="seghalf">{esc(label)}</span>'
-                            f'<span class="seghalf">{esc(other)}</span></span>'),
-                            # centred on the *screen*: the value column's padding is removed here, so
-                            # the row spans the whole rail and its centre is the canvas centre (201)
-                            style=" justify-content:center; padding-right:0"))
+                            f'<span class="seghalf">{esc(other)}</span></span>')))
                     elif control == "goal_locked":
                         # locked by the streak, so these are set values and they wear their pills
                         texts.append(row_div(y, (
@@ -1614,7 +1619,10 @@ def main(argv):
             inkcol=token(tokens, "color.sheetInk", "#5E6B77"),
             # derived, not a token: the control is the box's content width, so it cannot drift from
             # the margin it is meant to match
-            segw=token(tokens, "chrome.field.panelWidth", 304) - 2 * token(tokens, "chrome.field.margin", 32),
+            # the rail's width: the box less both margins, which are no longer equal
+            segw=token(tokens, "chrome.field.panelWidth", 304)
+                 - token(tokens, "chrome.field.margin", 32)
+                 - token(tokens, "chrome.field.marginRight", 40),
             pillr=token(tokens, "chrome.button.height", 44) / 2,
             halfsep=token(tokens, "chrome.separator.width", 0.5) / 2,
             sep=token(tokens, "chrome.separator.width", 0.5),

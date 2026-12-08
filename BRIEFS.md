@@ -269,6 +269,19 @@ strip spreads its words evenly across what the label leaves, in the row's own ty
    spacing rather than into a margin nobody sees. The block is **centred vertically in its row**, and the row keeps the height it had, so the
    sheet's box stays on the line it was approved on; the vertical gap tightened 8 → 6 instead.
 
+20. **Centred means centred on the box** (founder, 8 Dec). Once the right margin became wider than the left,
+   the rail's centre fell 4 pt left of the box's (197 against 201), and every title and the segmented control
+   with it. A centred row now spans the **box**, not the rail, so all sixteen centred rows land on **201**; the
+   control is the rail's width (232) and therefore sits 4 pt inside each margin rather than on them, which is
+   what being centred costs when the margins differ.
+
+**Audited, all fourteen figures:** labels end on **160** everywhere; values end on `box right − 40` (**313** in
+a panel, **320** on the sheet); centred rows on **201**; rows are 80 pt tall and flex-centred; one type size
+(22, the sheet's title value 28); two inks (`#5E6B77` and a typed value's `#000000`); two levels of "not in
+force" (`.muted` 0.78 for a default, `.off` 0.5 for a disabled line). **The one deliberate exception** is the
+`Color:` label: it is left-aligned on the left margin rather than right-aligned on 160, because the discs need
+the space beside it — and it is the only label that heads a picker rather than sitting opposite a value.
+
 **And the alignment rule:** nothing else inside a panel is centred. A descriptor goes **left**, its control goes
 **right**; a lone option word goes left. The time wheel was moved to the right on this rule.
 
