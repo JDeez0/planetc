@@ -41,6 +41,23 @@ From the S5 demonstration table. These are the only field labels that exist.
 |---|---|---|
 | C-071 | `study` | S5b plan sheet | The Title field **filled in**, so the sheet shows a value rather than a prompt — black ink, founder's word (6 Dec; D-203) |
 | C-072 | `math` | S5b plan sheet | The Description field filled in, same treatment and same day (D-203) |
+| C-074 | `one time` | The time card's toggle, left side | The founder's words, 8 Dec. Lowercase, as everything in the form's controls is |
+| C-075 | `repeat` | The time card's toggle, right side | Founder, 8 Dec. Lowercase |
+| C-076 | `Streak` | Repeat side, the first line | Capitalised by the founder, 8 Dec — the only capitalised control label in the form, and the toggle sits to its right |
+| C-077 | `Goal` | Repeat side, under Streak | Founder, 8 Dec. A number selector 1–7 with a unit selector beside it |
+| C-078 | `Punishment:` | Repeat side, under Goal | Founder, 8 Dec — **with the colon**, as `Color:` (C-069) has. The menu sits to its right |
+| C-079 | `all lost` | The punishment menu, first option | Founder, 8 Dec. Lowercase. Locked and preselected whenever Streak is on |
+| C-080 | `day(s) missed lost` | The punishment menu, second option | Founder, 8 Dec, verbatim including the parenthesised plural |
+| C-081 | `custom` | The punishment menu, third option | Founder, 8 Dec. Opens a number for how many points a missed turn costs |
+| C-082 | `days` | The goal's unit selector | Founder, 8 Dec |
+| C-083 | `weeks` | The goal's unit selector | Founder, 8 Dec |
+| C-084 | `month` | The goal's unit selector | Founder, 8 Dec — **singular**, where `days` and `weeks` are plural |
+| C-085 | `year` | The goal's unit selector | Founder, 8 Dec — singular, as `month` is |
+| C-086 | `camera` | The gate submenu, first option | Founder, 8 Dec. Attaches a camera gate; the photo is kept in history |
+| C-087 | `comment` | The gate submenu, second option | Founder, 8 Dec. The person writes the words the dub must be submitted with |
+| C-088 | `score` | The gate submenu, third option | Founder, 8 Dec. A number the person writes before submitting |
+| C-089 | `charge` | The box's fourth section | Founder, 8 Dec. 1–10, chosen on a slider; multiplies the payout |
+| C-090 | `due date` | The one-time side's toggle | The founder described "a due date toggle" but did not give its label — **flagged, not assumed** (Q-46) |
 | C-021 | `Title?` | S5 plan sheet | The Title input's placeholder, in the wordmark size (founder, 6 Dec); a question since the same day |
 | C-022 | `Description?` | S5 plan sheet | The Description field's placeholder, body size; a question since 6 Dec |
 | C-023 | **No longer placed:** split into `Day` and `time` columns on 6 Dec (D-156). |
@@ -133,7 +150,7 @@ finished slot. S15 is therefore a gap-check, not the first writing (D-110).
 | C-054 | Empty score history | Score-history sheet | none |
 | C-056 | No iCloud account — device-only data | Shop, log empty state (D-10, D-94) | none |
 | C-065 | Sync did not resolve — the app opened on this phone's data | Launch (D-94, Q-21) | none |
-| C-073 | `NSCameraUsageDescription` — the one sentence iOS shows inside the camera permission alert | S5, the first screen | **Three candidates, founder picks (Q-44, delegated once):** (a) `planetc uses the camera to keep the photo a dub asks for.` (b) `planetc needs the camera to take the photo a dub keeps.` (c) `Photo for the dub you take. Nothing else.` — recommended (a). **The only copy the system renders verbatim**, in its own typography, above a button we do not draw (`DESIGN.md` §3.1). Required since D-52 |
+| C-073 | `NSCameraUsageDescription` — the one sentence iOS shows inside the camera permission alert | S5, the first screen | **Wording (founder, 8 Dec): "Snap a photo to prove and record your W."** — replacing all three drafts. `W` is the founder's own register for a dub (C-011, `plan Ws`; PLAN §1 — a dub is a `W` diamond), so the sentence does what a permission string must and no more: it says what the camera is for, it promises nothing, and it teaches the app's word before the first screen. **The only copy the system renders verbatim**, in its own typography, above a button we do not draw (`DESIGN.md` §3.1). Required since D-52. **Not a generated slot** — `gen-copy.py` reads backticked cell 2 and this string belongs in the plist, not a view; when the plist arrives it gets its own route so the register and the build cannot disagree |
 | C-066 | `Gate?` | S5 plan sheet | An option, in its own section; capitalised by the founder (6 Dec), a question since |
 | C-067 | `Date?` | S5 plan sheet | The left column of the date row (founder, 6 Dec; renamed from `Day` the same day, a question since) |
 | C-068 | `Time?` | S5 plan sheet | The right column of the date row; capitalised by the founder (6 Dec), a question since |

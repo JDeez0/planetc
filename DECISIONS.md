@@ -291,6 +291,8 @@ may be built on them.
 246. 2026-12-08 — The design half of the research is written, and two registers disagree with it
 247. 2026-12-08 — Four rulings: what is behind the alert, whether the app speaks, one orientation, and the sentence
 248. 2026-12-08 — The render is batched by change-set, and the machine was never the scarce thing
+249. 2026-12-08 — The create-plan sheet: six sections, three gates, a commitment, and charge
+250. 2026-12-08 — The founder decides every design value; the assistant compiles
 
 ## Current truth (read first)
 
@@ -6665,3 +6667,87 @@ and because one run redraws everything, one batch clears it. **Copy still needs 
 changes** — a string is type, and the sheet cannot see a wrap.
 
 **Status:** decided by assistant, recorded for the founder to overrule. No workflow triggered.
+
+## 2026-12-08 — The create-plan sheet: six sections, three gates, a commitment, and charge
+
+**Decision, all founder, described across three messages on 8 Dec.** Transcribed verbatim in `BRIEFS.md` B1
+and compiled there field by field; this entry records only what changes in the canon.
+
+**The box has six sections**, top to bottom: **color, gate, time, charge, description, title**. The founder's
+list named five and then added description and title below it; asked which, they took six with **description
+above title**, which is the order the sheet already drew. An empty section is **its label and a faint dash** —
+not a hint sentence, and no copy is spent on saying what could be there.
+
+**The gate section holds up to three gates**, each `camera`, `comment` or `score`. `camera` attaches the photo
+gate D-52 already decided (the photo cannot fail, and it is kept in history). `comment` and `score` are
+**ordinary text fields the person fills in** before submitting — so a planet may demand words, and may demand
+three things at once. Entering one gate reveals another empty field, to a maximum of three.
+
+**The time section is a card with a toggle at the top, `one time` / `repeat`.**
+- `one time`: a **due date toggle**, and when on, a line of **two buttons** — a date opening a **month view
+  defaulting to today and offering the future**, and a time **defaulting to 11:59 pm**.
+- `repeat`: **`Streak`** with a toggle (**on by default**), then **Goal** (*n* × days|weeks|month|year), then
+  **`Punishment:`** with **all lost / day(s) missed lost / custom**. With Streak on, all three are
+  **preselected and locked**: **7 days/week**, **All lost**.
+
+**Charge is 1–10**, chosen on a slider, describing importance/difficulty, and it multiplies the payout.
+
+### The change this makes to the economy
+
+The founder added, and it supersedes a standing rule: **a dub can pay more than once per day** when the goal
+is more than once per day, and **once the goal is met the person can still throw and record dubs at that planet
+— they simply stop receiving major points from the charge multiplier.** So:
+
+- payment is **per completion, up to the goal** — `1 × multiplier × charge` each time;
+- past the goal, a throw still exists, still logs, still shows — it pays no multiplier points;
+- **nothing ever refuses a throw** (INV-012), which the goal rule now extends from the schedule to the payout.
+
+`PLAN.md` §2b/§2c and `INV-016` carry the rule; **INV-001 ("pays at most once per day")** is waived to it.
+That is a real economy change and the founder made it deliberately, to make the goal meaningful.
+
+**Drawn the same day** (`scripts/paper.py`): the six sections with label-and-dash, and five panels standing to
+the right of S5 in the same row — `S5c` gate menu, `S5d` one-time off, `S5e` one-time on with the button pair,
+`S5f` repeat with Streak on and locked at 7 days + All lost, `S5g` the charge slider. Eight founder strings
+entered into `COPY.md` (C-074…C-089), one flagged rather than assumed (C-090, the due-date toggle's label).
+
+**Still open, in `QUESTIONS.md`:** removing a gate (Q-45), the due-date label (Q-46), the goal's range per unit
+and the reading of "7 days/week" (Q-47), what `custom` punishment may be (Q-48), and what the gate section shows
+once a comment gate exists (Q-49). **The submenus for the month view, the time picker and `repeat` with Streak
+off are described but not yet drawn** — they are the next four panels.
+
+**Status:** decided by founder; compiled by assistant. Sheet regenerated, no Swift written, nothing rendered.
+
+---
+
+## 2026-12-08 — The founder decides every design value; the assistant compiles
+
+**Decision, founder.** *"Loop me in for EVERY decision… plan this build and design process around my
+perfectionism and need for 100% choice and control around everything related to design."*
+
+This is a rule about **where a value comes from**, not about who does the work. It sharpens D-109: instrument
+values are the assistant's *only inside a decision the founder has made*, and a decision the founder has not made
+has no instrument value at all.
+
+### The rule
+
+1. **The founder supplies every design value** — a position, a size, a weight, a colour, a word, a state, a
+   motion, an ordering. Not one of those is chosen by the assistant, not even provisionally, not even "for now".
+2. **The assistant compiles, and stops where a value would be needed.** A brief (`BRIEFS.md`) transcribes the
+   words, restates them as fields, and ends in **open items** — never in a proposed number.
+3. **A question is the deliverable, not a placeholder.** If a drawing needs a value nobody gave, the drawing
+   either omits it or marks it — the way the sheet now draws a faint dash for an unset section rather than an
+   invented default.
+4. **What the assistant still decides** (unchanged, and not design): the method, the gates, the file layout, the
+   generators, the research, the batching, and the implementation of a chosen value.
+5. **The founder's veto is unconditional** on anything the assistant writes, including this file.
+
+### Why it is a rule and not a courtesy
+
+The founder's stated need is total control, and it is not a preference to be managed — it is the constraint the
+process is built around. Two failures already exist in the record for its absence: D-150 (a sheet silently
+redesigned) and the assistant's three invented camera-alert sentences, all rejected, replaced by the founder's
+own line in ten words. The second is instructive: the failure was not bad writing, it was **writing at all**.
+
+**Recorded in `AGENTS.md`** §2c-bis, where a session will read it before proposing anything.
+
+**Status:** decided by founder. `BRIEFS.md` created as the instrument, `AGENTS.md` amended, nothing else changed.

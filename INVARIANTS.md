@@ -8,7 +8,8 @@ invisible from a single screenshot, which is exactly why they are here.
 
 | ID | Invariant | Status | Test or waiver |
 |---|---|---|---|
-| INV-001 | **A planet pays at most once per day.** Payout is *derived* from stored throws (is there an earlier throw at this planet with this day key), never from a stored "paid" flag | open | — |
+| INV-001 | ~~**A planet pays at most once per day.**~~ **Superseded by INV-016** (D-249): a planet now pays up to its goal per period, so "once per day" is only true for a goal of one. What survives, and still binds: payout is *derived* from stored throws, never from a stored "paid" flag | waived — see INV-016 | — |
+| INV-016 | **A planet pays per completion, up to its goal, and never refuses a throw.** For each period, the throws at that planet pay `1 × multiplier × charge` until the goal count is reached; the ones after it are **recorded and pay nothing from the multiplier**. Nothing about reaching the goal blocks, hides or disables a throw (INV-012) | open | — |
 | INV-002 | **Nothing runs at midnight.** Every day-derived fact — dim state, streak, payout, the sun's daily count — is recomputed on read from timestamps and the current day key | open | — |
 | INV-003 | **Points are integer half-points.** No `Float` accumulation; totals are exact and always end in `.0` or `.5` | open | — |
 | INV-004 | **A dub records what it earned and what it hit.** Multiplier, title and colour are snapshotted at throw time, so editing a planet never rewrites history | open | — |

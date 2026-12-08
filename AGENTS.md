@@ -190,6 +190,16 @@ assistant rewrote S5's plan sheet — a stack turned into seven placed rows with
 "continuing the design". That was a design decision taken without the person whose screens they are,
 and it was reverted (D-150).
 
+**Sharpened 8 Dec (D-250): the founder supplies every design value, and the assistant compiles.** A
+position, a size, a weight, a colour, a word, a state, an ordering, a motion — none of those is the
+assistant's, not provisionally, not "for now". What the assistant still decides is the method, the
+gates, the file layout, the generators, the research, the batching, and the implementation of a value
+the founder chose. **A brief is how a design arrives** (`BRIEFS.md`): transcribe the founder's words
+verbatim, restate them as fields, and end in open items — never in a proposed number. If a drawing
+needs a value nobody gave, it omits it or marks it; the sheet's faint dash in an unset section is the
+model. The record of what happens without this rule: D-150 (a sheet silently redesigned) and three
+invented camera-alert sentences, all rejected in favour of the founder's own ten words (D-247, Q-44).
+
 So, for every screen: **propose, do not redesign.** Proposing looks like a question, a board, or
 "here are two options with the trade-off" — anything the founder can answer. It does not look like a
 commit that has already changed the composition when they next look at it. Instrument values (type,

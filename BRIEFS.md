@@ -1,0 +1,164 @@
+# Briefs — the founder's description of a surface, then its compile
+
+**Status: brief, not decision.** The founder's words, quoted verbatim, followed by what they compile to —
+field by field, section by section — and the questions the words leave open. `DESCRIPTION.md` records the
+product; this records **surfaces in the resolution they were described in**, which is finer than the product
+needs and coarser than a drawing.
+
+**Why it exists.** The founder describes design continuously and expects **100% of design choices** to come
+from them. A brief is the instrument that makes that possible: it transcribes first, compiles second, and
+stops at the point where a value would have to be *invented*. Nothing in a compile is a design proposal —
+it is a restatement plus the constraints the platform and the canon impose.
+
+**The rule for every brief.** No section may contain a number, a colour, a size or a word the founder did
+not give. Where the compile needs one, the item goes to §"open" with the constraint attached.
+
+---
+
+## B1 · The create-plan sheet
+
+### 1. Verbatim
+
+> on the sheet with the planet info fields i want the time card to have a slection on the top that toggles
+> between "one time" and "repeat"; the one time side just has a due date toggle when, if turned on, makes
+> another line of two buttons appear, the first one for the date (which pops up a month-view date select tool
+> defaulting on the current day and providing days into the future) and to the right of that a time select
+> tool (defaulting on 11:59 pm). on the gate submenu there should just be a field to add a completion gate
+> which when pressed upens up a submenu with three options:camera, comment, and score. camera attaches tha
+> 'camera' attribute/gate to the planet so that when the user shoots a dub at it they need to snap a picture
+> in order to submit the dub (and the picture will be saved in the history which we have previously mentioned
+> but will also be gotten into more detail later. the other two fields will just be ordinary text fields that
+> the user is asked to write in before submitting the dub. when one completion gate field is entered another
+> empty one will pop up below it up to three completion gates on a planet, all three options selected.
+> whatever information/options are selected on the submenu should be properly displayed on the sections of
+> the sheetrectangle itself, with proper blanks or suggested/hinted stylizing when empty.
+
+> also to clarify: the box should have five sections. from top to bottom: color, gate, time, charge, and
+> title. color will have the color pallets/swatches we have already designed. gate will open the gate submenu
+> as previously discussed. time will open those menus/options as prevoiusly discussed. charge will open a
+> sliding number menu which the user can choose 1-10 numbers which represents the importance/difficulty of the
+> dub and will be multiplied against streak points or just whatever completed state the dub is worth. then
+> below that is description and title.
+
+> so the repeat side first /top will have a line saying "Streak" with a toggle on/off, then some fields below
+> it which i will describe. the fields below it are a Goal field with a number selector 1-7 and a unit
+> selector days, weeks, month, year so that the user can choose how many times a day or week etc they want to
+> commit to their dub taking. then below that the next line will be Punishment: and to the right of the text
+> will be a menu with three options: all lost, day(s) missed lost, and custom (which allows people to choose a
+> number of points lost if they miss turns on their frequency goal. if the streak toggle is switched on
+> (which it is by default), the preselected (and when the streak switche is flipped on impossible to change)
+> options for all of these input fields are 7 days/week, and punishment All lost.
+
+> whichever is most robust and simple however i want to note that the dub can aso give points multiple times
+> per day if the user selects int he 'repeat' menu that they want the dub goal to be more than once a day,
+> which is possible. and then once the dub number per day (or per week etc) is met the user wil be able to
+> still throw and record dubs on the planet, just not recieve major points from the charge multiplier.
+
+### 2. The box — six sections, and the answer to the count
+
+The founder's list named five and then added description and title below; **the answer taken (8 Dec) is six
+in the box**, with description *above* title, which is the order the sheet already draws. So:
+
+| # | Section | What it holds | Opens |
+|---|---|---|---|
+| 1 | **color** | the swatches already designed (two rows, five then six — `chrome.swatch.*`) | nothing; it *is* the picker |
+| 2 | **gate** | up to three completion gates, each `camera`, `comment` or `score` | a submenu (§4) |
+| 3 | **time** | the time card: a toggle at the top, `one time` / `repeat` | its own two sides (§5) |
+| 4 | **charge** | 1–10 | a sliding number menu |
+| 5 | **description** | text | the keyboard |
+| 6 | **title** | text | the keyboard |
+
+**Empty state: the label and a faint dash** (founder, 8 Dec). Not a hint sentence — the dash says *empty*
+without saying anything, and it costs no copy.
+
+### 3. The gates
+
+- A field to **add** a completion gate; pressing it opens a submenu with **three options: camera, comment, score**.
+- **camera** attaches a camera gate: shooting a dub at that planet requires a photo, and **the photo is kept in
+  history**.
+- **comment** and **score** are **ordinary text fields the user writes in** before submitting the dub.
+- When one gate is entered, **another empty field appears below it**, up to **three** gates on a planet, all
+  three types selectable.
+
+Two things the words settle that the canon did not: a planet may hold **three** gates rather than one, and two
+of the three are *words the user sets*, not system checks. The third is the gate D-52 already decided
+(the photo cannot fail).
+
+### 4. Time — one time
+
+- A toggle at the top of the card: **`one time`** / **`repeat`**.
+- The **one time** side holds a **due date toggle**. Off = the card is otherwise empty.
+- On = **a second line of two buttons appears**:
+  - the **date** button opens a **month-view date picker, defaulting on the current day, offering days into
+    the future**;
+  - the **time** button opens a time picker **defaulting on 11:59 pm**.
+
+### 5. Time — repeat
+
+Top to bottom, when `repeat` is selected:
+
+1. **`Streak`** with a toggle. **On by default.**
+2. **Goal** — a number selector **1–7** and a unit selector **days / weeks / month / year**, expressing how many
+   times the person commits to taking the dub in that period.
+3. **`Punishment:`** with a menu to the right of it, three options: **all lost**, **day(s) missed lost**,
+   **custom** (custom lets the person choose how many points are lost for missed turns).
+
+**And a lock:** with **Streak on — the default — all three fields are preselected and impossible to change**:
+**7 days/week**, and punishment **All lost**. So the locked state is a *fully specified* state, not an empty
+one: the sheet shows the values, and they do not respond.
+
+### 6. Charge, and the change it makes to the economy
+
+- **charge** opens a sliding number menu, **1–10**, "which represents the importance/difficulty of the dub".
+- It is "multiplied against streak points or just whatever completed state the dub is worth".
+
+**The founder's addition, which changes a standing rule.** The dub **can pay more than once a day**: if the
+repeat goal is more than once per period, each met completion pays. Once the goal number is met for the
+period, the person **can still throw and record dubs on that planet** — they simply **stop receiving major
+points from the charge multiplier**.
+
+That supersedes the old shape of "a planet pays once per day" (D-63, D-67, INV-001). What replaces it, and
+what is left open, is `PLAN.md` §2b and INV-016.
+
+### 7. Compile — what has to exist
+
+**Strings** (`COPY.md`, all found-founder words): `one time`, `repeat`, `Streak`, `Goal`, `Punishment:`,
+`all lost`, `day(s) missed lost`, `custom`, `charge`, `camera`, `comment`, `score`, and the units
+`days`, `weeks`, `month`, `year`.
+
+**Tokens** (names only; no value is proposed here): the section rows and their dividers already exist as
+`chrome.field.*`; new are the **toggle** (a two-word segmented control), the **slider** for charge, the
+**number selector**, the **unit selector**, and the **menu** that Punishment opens.
+
+**Drawings that do not exist yet**, and are therefore new variants to the right of S5:
+
+| id | The panel |
+|---|---|
+| S5c | the gate submenu — three options, and the empty-field-in-waiting |
+| S5d | the time card, `one time`, due-date toggle **off** |
+| S5e | the time card, `one time`, due-date toggle **on** — the date and time buttons |
+| S5f | the month-view date picker, current day, future only |
+| S5g | the time picker, 11:59 pm default |
+| S5h | the time card, `repeat`, Streak **on** — locked at 7 days/week + All lost |
+| S5i | the time card, `repeat`, Streak **off** — goal and punishment interactive |
+| S5j | the charge slider, 1–10 |
+
+### 8. Open — what the words do not settle
+
+Each is a question in `QUESTIONS.md`; none is answered here, and no drawing may fill it in.
+
+1. **How a gate is removed** once set, and whether the third empty field appears *before* the third is settled.
+2. **What the sheet says in the gate section** when a `comment` gate exists — the type only, or the words the
+   person wrote? The section has width for one line.
+3. **The units**: is 1–7 the range for *every* unit (7 weeks, 7 months, 7 years), or does the range depend on
+   the unit? "7 days/week" as the streak default implies per-week.
+4. **Punishment, custom**: how many points, what range, and can it be 0.
+5. **Charge's effect at 1** — whether a charge-1 planet is worth exactly what a planet is worth today.
+6. **Whether `repeat` still has an off state** — the toggle's two sides have no "off", so "no repeat" is
+   expressed by `one time` with the due-date toggle off; that needs confirming.
+
+## Passes
+
+- **2026-12-08** — created for the create-plan sheet, from the founder's description given across three
+  messages the same day, plus four rulings taken in the same exchange (six sections; the repeat side's
+  Streak/Goal/Punishment; charge as the payout multiplier; label-and-dash as the empty state).

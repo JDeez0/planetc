@@ -72,6 +72,57 @@ enum Copy {
     /// C-072 · S5b plan sheet
     static let c072 = "math"
 
+    /// C-074 · The time card's toggle, left side
+    static let c074 = "one time"
+
+    /// C-075 · The time card's toggle, right side
+    static let c075 = "repeat"
+
+    /// C-076 · Repeat side, the first line
+    static let c076 = "Streak"
+
+    /// C-077 · Repeat side, under Streak
+    static let c077 = "Goal"
+
+    /// C-078 · Repeat side, under Goal
+    static let c078 = "Punishment:"
+
+    /// C-079 · The punishment menu, first option
+    static let c079 = "all lost"
+
+    /// C-080 · The punishment menu, second option
+    static let c080 = "day(s) missed lost"
+
+    /// C-081 · The punishment menu, third option
+    static let c081 = "custom"
+
+    /// C-082 · The goal's unit selector
+    static let c082 = "days"
+
+    /// C-083 · The goal's unit selector
+    static let c083 = "weeks"
+
+    /// C-084 · The goal's unit selector
+    static let c084 = "month"
+
+    /// C-085 · The goal's unit selector
+    static let c085 = "year"
+
+    /// C-086 · The gate submenu, first option
+    static let c086 = "camera"
+
+    /// C-087 · The gate submenu, second option
+    static let c087 = "comment"
+
+    /// C-088 · The gate submenu, third option
+    static let c088 = "score"
+
+    /// C-089 · The box's fourth section
+    static let c089 = "charge"
+
+    /// C-090 · The one-time side's toggle
+    static let c090 = "due date"
+
     /// C-021 · S5 plan sheet
     static let c021 = "Title?"
 

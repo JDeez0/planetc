@@ -65,6 +65,25 @@ planet that was hit — except the sun's collapsed day row, which has no planet 
 and expands to the individual throws (D-80, D-84). **Deleting a planet does not delete its dubs
 (D-71)**, so a row must keep the planet's name as it was, not a live reference.
 
+## 2c. The commitment — streak, goal, punishment
+
+A repeating planet now carries three related fields, and they are the form of its promise (D-249):
+
+| Field | What it is | When `streak` is on (the default) |
+|---|---|---|
+| **streak** | a toggle; the planet's promise is *unbroken* | **on**, and the two below are locked |
+| **goal** | *n* × (days \| weeks \| month \| year) — how many times the person commits to taking the dub in that period | **7 per week** |
+| **punishment** | what a missed turn costs: **all lost**, **day(s) missed lost**, or **custom** (a number of points) | **all lost** |
+
+**The lock is a feature, not a restriction.** Choosing a streak is choosing a daily commitment, so the goal and
+the punishment are not decisions to be made next to it — they are what a streak *is*. Turning streak off is
+what makes them editable, and that is a bigger choice than the other two.
+
+**The economy follows the goal.** Payment is per completion, up to the goal (§2b), which is what lets a
+commitment be *twice* a day: the goal says how many completions pay, the charge says how much each pays, and
+the streak says what missing one costs. A planet past its goal still takes dubs — they just do not pay — so
+the system can never refuse a throw (D-70, INV-012).
+
 ## 2b. Rules
 
 Every screen obeys these.
@@ -72,7 +91,9 @@ Every screen obeys these.
 | Rule | Source |
 |---|---|
 | A day is the local calendar date, starting at midnight. No setting. | D-50 |
-| **A planet pays once per day.** The first throw at it that day pays `1 × multiplier` (see the ladder row); every later throw that day pays 0 — but is still allowed. | D-63, D-67 |
+| **A planet pays per completion, up to its goal.** The planet's `repeat` goal is *n* per period (a day, a week, a month, a year — §2c). The first *n* throws in that period pay `1 × multiplier × charge`; every throw after the goal is met **pays nothing from the charge multiplier but is still recorded**. This replaces "pays once per day" (D-63, D-67), which was written before goals existed. | D-63, D-249, INV-016 |
+| **Charge is 1–10** and is chosen when the planet is made. It represents importance/difficulty and multiplies the payout. | D-249 |
+| **Streak locks the commitment.** With `streak` **on**, the goal is **7 per week** and the punishment is **all lost**, and neither is editable. With it **off**, both are the person's. | D-249, D-82 |
 | Totals are sums of whole points and halves, so they end in `.0` or `.5`. Stored as half-points. | D-59, D-81 |
 | A scheduled day/time **never restricts a throw**. It places the planet on the calendar and sorts Plans. | D-70 |
 | A one-shot planet dies on its first throw. A repeating planet survives and dims for the rest of that day. | D-30, D-45, D-49 |
