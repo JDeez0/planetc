@@ -58,6 +58,7 @@ From the S5 demonstration table. These are the only field labels that exist.
 | C-088 | `score` | The gate submenu, third option | Founder, 8 Dec. A number the person writes before submitting |
 | C-089 | `charge` | The box's fourth section | Founder, 8 Dec. 1–10, chosen on a slider; multiplies the payout |
 | C-090 | `due date` | The one-time side's toggle | The founder described "a due date toggle" but did not give its label — **flagged, not assumed** (Q-46) |
+| C-091 | `select` | The gate field, before any gate is chosen | Founder, 8 Dec — the word that fills an empty gate field so it is never blank, shown in the muted face like every default (D-250, Q-52) |
 | C-021 | `Title?` | S5 plan sheet | The Title input's placeholder, in the wordmark size (founder, 6 Dec); a question since the same day |
 | C-022 | `Description?` | S5 plan sheet | The Description field's placeholder, body size; a question since 6 Dec |
 | C-023 | **No longer placed:** split into `Day` and `time` columns on 6 Dec (D-156). |

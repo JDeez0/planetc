@@ -123,6 +123,9 @@ enum Copy {
     /// C-090 · The one-time side's toggle
     static let c090 = "due date"
 
+    /// C-091 · The gate field, before any gate is chosen
+    static let c091 = "select"
+
     /// C-021 · S5 plan sheet
     static let c021 = "Title?"
 

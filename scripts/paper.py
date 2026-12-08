@@ -730,6 +730,23 @@ def main(argv):
                         )
                         for name, cx in zip(label, (col_left, col_right)):
                             text_at(bottom - (sec_here + line_h) / 2, name, body_size, ink, cx - 60, 120, "center")
+                    elif label in (words.get("C-066"), words.get("C-068"), words.get("C-089")):
+                        # a section that has a default shows it, muted — never a blank (Q-52)
+                        default_value = {words.get("C-066"): words.get("C-091", "select"),
+                                         words.get("C-068"): words.get("C-074", "one time"),
+                                         words.get("C-089"): "1"}[label]
+                        cy = bottom - sec_here / 2
+                        text_at(cy - line_h / 2, label, body_size, ink, gutter,
+                                canvas["width"] - 2 * gutter, "center")
+                        # the default, in the lighter face — the form's one way of saying "unless you
+                        # change it" (founder, 8 Dec)
+                        texts.append(
+                            f'<div class="copy" style="top:{cy - line_h / 2:g}px;'
+                            f' left:{canvas["width"] / 2 + 46:g}px; width:120px;'
+                            f' font-size:{body_size:g}px; line-height:{line_h:g}px; font-weight:300;'
+                            f' color:{ink}; opacity="0.55"; text-align:left">'
+                            f'{html.escape(default_value)}</div>'
+                        )
                     elif label not in (words.get("C-021"), words.get("C-022"),
                                        words.get("C-071"), words.get("C-072")):
                         # an unset section: the label, and a dash to its right in the same ink at half
@@ -965,12 +982,14 @@ def main(argv):
                         label_at(cy, label, x=rail_l)
                         pill(rail_r, cy, W.get("C-079", "all lost"))
                     elif control == "goal_open":
+                        # the founder's defaults with Streak off: **1 days**, muted until changed
                         label_at(cy, label, x=rail_l)
-                        unit_left = pill(rail_r, cy, "—", width=76)
-                        pill(unit_left - pill_gap, cy, "—", width=64)
+                        unit_left = pill(rail_r, cy, W.get("C-082", "days"), muted=True)
+                        pill(unit_left - pill_gap, cy, "1", muted=True)
                     elif control == "punishment_menu":
+                        # the founder's default with Streak off: **all lost**, muted
                         label_at(cy, label, x=rail_l)
-                        pill(rail_r, cy, "—   ▾", width=120)
+                        pill(rail_r, cy, W.get("C-079", "all lost") + "  ▾", muted=True)
                     elif control == "chosen":
                         pill_row(cy, label)
                         body.append(
@@ -980,12 +999,17 @@ def main(argv):
                             f'stroke-width="{sep_w * 3:g}" stroke-linecap="round"/>'
                         )
                     elif control == "empty_field":
-                        # one pill only, and dashed: it is a field waiting, not a choice made
+                        # the field that appears when one gate is set (B1 §3). It is never blank: it
+                        # carries `select` in the muted face, because a default is what will happen
+                        # unless it is changed (founder, 8 Dec; C-091)
+                        x0, x1 = rail_l, rail_r
                         body.append(
-                            f'<rect x="{rail_l:g}" y="{cy - pill_h / 2:g}" width="{rail_r - rail_l:g}" '
+                            f'<rect x="{x0:g}" y="{cy - pill_h / 2:g}" width="{x1 - x0:g}" '
                             f'height="{pill_h:g}" rx="{pill_r:g}" fill="none" stroke="{ink}" '
-                            f'stroke-width="{sep_w:g}" stroke-dasharray="4 4"/>'
+                            f'stroke-width="{sep_w:g}"/>'
                         )
+                        label_at(cy, W.get("C-091", "select"), colour=ink, x=x0 + pill_pad,
+                                 width=x1 - x0 - 2 * pill_pad, muted=True)
                     elif control == "example_when":
                         # **The example the founder asked to see** (8 Dec): the due date defaults to
                         # today and the time to 11:59 pm, and both are drawn right, in the pill style
@@ -1010,7 +1034,7 @@ def main(argv):
                             )
                     elif control == "slider":
                         label_at(cy, label, x=rail_l)
-                        value_left = pill(rail_r, cy, "—", width=64)
+                        value_left = pill(rail_r, cy, "1", width=64, muted=True)
                         track_r = value_left - pill_gap
                         track_l = track_r - 150
                         body.append(
