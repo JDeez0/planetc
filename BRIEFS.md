@@ -143,6 +143,19 @@ what is left open, is `PLAN.md` §2b and INV-016.
 | S5i | the time card, `repeat`, Streak **off** — goal and punishment interactive |
 | S5j | the charge slider, 1–10 |
 
+**Drawn on the sheet, 8 Dec** (the first nine of the list above): S5c gate menu · S5d one-time off · S5e
+one-time on with the date/time button pair · S5f repeat with Streak on and locked at 7 days + All lost · S5g the
+charge slider · S5h one gate set and the empty field that appears below it · S5i repeat with Streak **off** ·
+S5j the month view · S5k the time wheel at 11:59 pm.
+
+**What a panel contains is the founder's words from the register; where a *value* was never given, the panel
+draws a dash.** Two values are numerals rather than words and are drawn as such: the month's day numbers (the
+ring sits on today) and the time wheel (11 / 59 / pm). The weekday initials are C-048, which the founder has not
+written, so the month grid has no header row yet.
+
+**Not drawn yet:** the populated gate section on the sheet itself (blocked by Q-49), `custom` punishment with its
+number (blocked by Q-48), and `repeat`'s goal at a value other than the streak lock (blocked by Q-47).
+
 ### 8. Open — what the words do not settle
 
 Each is a question in `QUESTIONS.md`; none is answered here, and no drawing may fill it in.

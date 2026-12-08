@@ -88,6 +88,14 @@ BEATS = [
                              ("marker", None, "repeat with Streak on — locked at 7 days + all lost")]),
     ("S5g", "charge", [("panel", "plan.sheet", None, "charge"),
                        ("marker", None, "the charge slider, 1–10")]),
+    ("S5h", "gateSecond", [("panel", "plan.sheet", None, "gateSecond"),
+                           ("marker", None, "one gate set, and the empty field that appears below it")]),
+    ("S5i", "repeatUnlocked", [("panel", "plan.sheet", None, "repeatUnlocked"),
+                               ("marker", None, "repeat with Streak off — goal and punishment become the person's")]),
+    ("S5j", "datePicker", [("panel", "plan.sheet", None, "datePicker"),
+                           ("marker", None, "the month view: today, and the future. Weekday initials are C-048, unwritten")]),
+    ("S5k", "timePicker", [("panel", "plan.sheet", None, "timePicker"),
+                           ("marker", None, "the time wheel, 11:59 pm by default")]),
     ("S6", "planetBorn", [
         ("born", None, "the planet arriving around the sun"),
         ("counter", None),
@@ -138,6 +146,10 @@ ROLES = {
     "S5e": "the time card: one time, due date on",
     "S5f": "the time card: repeat, Streak on and locked",
     "S5g": "the charge slider",
+    "S5h": "one gate set, and the field that appears below it",
+    "S5i": "the time card: repeat, Streak off",
+    "S5j": "the date picker: a month, today ringed",
+    "S5k": "the time picker: a wheel at 11:59 pm",
 }
 
 PAGE = """<!doctype html>
@@ -791,6 +803,21 @@ def main(argv):
                     "charge": [
                         (W.get("C-089", "charge"), "slider"),
                     ],
+                    "gateSecond": [
+                        (W.get("C-086", "camera"), "chosen"),
+                        ("", "empty_field"),
+                    ],
+                    "repeatUnlocked": [
+                        (W.get("C-076", "Streak"), "toggle_off"),
+                        (W.get("C-077", "Goal"), "goal_open"),
+                        (W.get("C-078", "Punishment:"), "punishment_menu"),
+                    ],
+                    "datePicker": [
+                        ("", "monthgrid"),
+                    ],
+                    "timePicker": [
+                        ("", "wheel"),
+                    ],
                 }
                 rows = panels_spec[which]
                 form_h = sec * len(rows)
@@ -873,6 +900,82 @@ def main(argv):
                                 f'<rect x="{bx + bw / 2 - 14:g}" y="{cy - sep_w / 2:g}" width="28" '
                                 f'height="{sep_w:g}" fill="{ink}" opacity="0.45"/>'
                             )
+                    elif control == "chosen":
+                        # a gate that has been set: the word, and a tick mark — the register has no
+                        # sentence for "done", so this is a shape and not a word
+                        label_at(cy, label, x=rail_l)
+                        body.append(
+                            f'<path d="M {rail_r - 22:g} {cy:g} L {rail_r - 14:g} {cy + 8:g} '
+                            f'L {rail_r - 2:g} {cy - 8:g}" fill="none" stroke="{ink}" '
+                            f'stroke-width="{sep_w * 3:g}" stroke-linecap="round"/>'
+                        )
+                    elif control == "empty_field":
+                        # the field that appears when one gate is entered, up to three (B1 §3)
+                        body.append(
+                            f'<rect x="{rail_l:g}" y="{cy - 20:g}" width="{rail_r - rail_l:g}" '
+                            f'height="40" rx="10" fill="none" stroke="{ink}" stroke-width="{sep_w:g}" '
+                            f'stroke-dasharray="4 4"/>'
+                        )
+                    elif control == "goal_open":
+                        # Streak off, so the commitment is the person's own and still unset: dashes
+                        label_at(cy, label, x=rail_l)
+                        label_at(cy, "—", x=rail_r - 140, width=60, align="right")
+                        label_at(cy, "—", x=rail_r - 70, width=70, align="right")
+                    elif control == "punishment_menu":
+                        label_at(cy, label, x=rail_l)
+                        label_at(cy, "—  ▾", x=rail_r - 140, width=140, align="right")
+                    elif control == "monthgrid":
+                        # the month view: a current day and days into the future (B1 §4). Numerals only —
+                        # the weekday initials are C-048, which the founder has not written
+                        cols, rows_n = 7, 5
+                        gw = (rail_r - rail_l) / cols
+                        gh = (sec - 24) / rows_n
+                        cx0, cy0 = rail_l, cy
+                        for r_i in range(rows_n):
+                            for c_i in range(cols):
+                                n = r_i * cols + c_i + 1
+                                if n > 31:
+                                    continue
+                                px = cx0 + gw * (c_i + 0.5)
+                                py = cy0 - gh * rows_n / 2 + gh * (r_i + 0.5)
+                                today = n == token(tokens, "chrome.calendar.today", 9)
+                                if today:
+                                    body.append(
+                                        f'<circle cx="{px:g}" cy="{py:g}" r="{min(gw, gh) * 0.34:g}" '
+                                        f'fill="none" stroke="{ink}" stroke-width="{sep_w:g}"/>'
+                                    )
+                                texts.append(
+                                    f'<div class="copy" style="top:{py - body_size * 0.7:g}px;'
+                                    f' left:{px - gw / 2:g}px; width:{gw:g}px; font-size:{body_size:g}px;'
+                                    f' line-height:{body_size * 1.41:g}px; font-weight:400; color:{ink};'
+                                    f' text-align:center">{n}</div>'
+                                )
+                    elif control == "wheel":
+                        # a time wheel defaulting to 11:59 pm (B1 §4): three columns, the selected value
+                        # in the middle, its neighbours faint — numerals, no words
+                        mid = [("11", True), ("12", False), ("1", False)]
+                        cx_cols = [rail_l, rail_l + (rail_r - rail_l) / 2, rail_r - 40]
+                        for (v, strong), cxx in zip(mid, cx_cols):
+                            texts.append(
+                                f'<div class="copy" style="top:{cy - body_size * 0.7:g}px; left:{cxx:g}px;'
+                                f' width:40px; font-size:{body_size:g}px; line-height:{body_size * 1.41:g}px;'
+                                f' font-weight:{400 if strong else 300}; color:{ink};'
+                                f' opacity:{1 if strong else 0.45}; text-align:center">{v}</div>'
+                            )
+                        for v, frac, cxx in (("59", 0, cx_cols[1]), ("pm", 0, cx_cols[2])):
+                            pass
+                        texts.append(
+                            f'<div class="copy" style="top:{cy + body_size * 0.9:g}px;'
+                            f' left:{cx_cols[1] - 20:g}px; width:40px; font-size:{body_size:g}px;'
+                            f' line-height:{body_size * 1.41:g}px; color:{ink}; opacity:0.45;'
+                            f' text-align:center">59</div>'
+                        )
+                        texts.append(
+                            f'<div class="copy" style="top:{cy + body_size * 0.9:g}px;'
+                            f' left:{cx_cols[2] - 20:g}px; width:40px; font-size:{body_size:g}px;'
+                            f' line-height:{body_size * 1.41:g}px; color:{ink}; opacity:0.45;'
+                            f' text-align:center">pm</div>'
+                        )
                     elif control == "slider":
                         label_at(cy, label, x=rail_l)
                         track_l, track_r = rail_r - 190, rail_r - 40
