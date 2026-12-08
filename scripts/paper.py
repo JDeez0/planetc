@@ -144,6 +144,14 @@ BEATS = [
                               ("marker", None, "title · description · Due · Gate, the charge upper right")]),
     ("S10b", "planetCardRepeat", [("card", "plan.sheet", None, "repeat"),
                                   ("marker", None, "the same card with a Goal in place of the Due line")]),
+
+    # The main screen itself: the whole System, with the bar that D-24 gives it. Its own row, because
+    # every other row is a surface *of* the app and this is the app.
+    ("S11", "systemBar", [("born", None, ""),
+                          ("counter", None),
+                          ("tabbar", None),
+                          ("marker", None, "the System, complete, with the five tabs of D-24 beneath it")]),
+
 ]
 
 # What each primary screen is for, in one line — the row header's third line (D-234). The variants
@@ -159,6 +167,7 @@ ROLES = {
     "S7": "the hold: the arc, and the dub in the hand",
     "S8": "`good luck.` — the onboarding lets go",
     "S9": "the app itself, bar visible",
+    "S11": "the main screen: the System, complete, with its bar",
     "S10": "the planet card: a due planet, clicked in the System",
     "S10b": "the planet card: a repeat planet with its goal and its gates",
     "S5c": "the gate section, one gate set and the field for the next",
@@ -1436,6 +1445,64 @@ def main(argv):
                                 f' opacity:{1 if strong else 0.78}; text-align:right">{v}</div>'
                             )
                 notes.append(f"{which} — a panel the form opens: title section, both colour steps, centred")
+
+            elif kind == "tabbar":
+                # **The five tabs of D-24**, drawn to the app's own language: a hairline the width of the
+                # screen, no material, no blur, no glass — the bar is a rule and five marks, and the
+                # marks are the founder's to design (S14). Everything is on the grid: the bar's height
+                # is a token, its five columns divide the screen exactly, and each glyph sits on its
+                # column's centre.
+                bar_h = token(tokens, "chrome.tabBar.height", 84)
+                glyph = token(tokens, "chrome.tabGlyph", 22)
+                sep_w = token(tokens, "chrome.separator.width", 0.5)
+                ink = token(tokens, "color.sheetInk", "#5E6B77")
+                # the bar sits on the foot band, so its bottom edge is the top of that band
+                foot = canvas["foot"]
+                bar_top = canvas["height"] - foot - bar_h
+                cols = 5
+                col_w = canvas["width"] / cols
+                cy = bar_top + bar_h / 2
+
+                body.append(
+                    f'<rect x="0" y="{bar_top:g}" width="{canvas["width"]}" height="{sep_w:g}" '
+                    f'fill="{ink}" opacity="0.55"/>'
+                )
+
+                def glyph_at(cx, kind, active):
+                    g = glyph
+                    op = 1 if active else 0.45
+                    stroke = f'stroke="{ink}" stroke-width="{sep_w * 2:g}" fill="none" opacity="{op}"'
+                    if kind == "calendar":
+                        body.append(f'<rect x="{cx - g / 2:g}" y="{cy - g / 2:g}" width="{g:g}" '
+                                    f'height="{g * 0.86:g}" rx="2" {stroke}/>'
+                                    f'<line x1="{cx - g / 2:g}" y1="{cy - g / 2 + 5:g}" '
+                                    f'x2="{cx + g / 2:g}" y2="{cy - g / 2 + 5:g}" '
+                                    f'stroke="{ink}" stroke-width="{sep_w * 2:g}" opacity="{op}"/>')
+                    elif kind == "plans":
+                        body.append(f'<rect x="{cx - g / 2:g}" y="{cy - g / 2 + 3:g}" width="{g:g}" '
+                                    f'height="{g * 0.7:g}" rx="3" {stroke}/>'
+                                    f'<rect x="{cx - g / 2 + 3:g}" y="{cy - g / 2:g}" '
+                                    f'width="{g:g}" height="{g * 0.7:g}" rx="3" {stroke}/>')
+                    elif kind == "system":
+                        body.append(f'<circle cx="{cx:g}" cy="{cy:g}" r="{g / 2:g}" {stroke}/>'
+                                    f'<circle cx="{cx:g}" cy="{cy:g}" r="{g / 6:g}" fill="{ink}" '
+                                    f'opacity="{op}"/>')
+                    elif kind == "shop":
+                        body.append(f'<rect x="{cx - g / 2 + 1:g}" y="{cy - g / 2 + 5:g}" '
+                                    f'width="{g - 2:g}" height="{g * 0.65:g}" rx="2" {stroke}/>'
+                                    f'<path d="M {cx - g / 5:g} {cy - g / 2 + 5:g} '
+                                    f'Q {cx:g} {cy - g / 2 - 3:g} {cx + g / 5:g} {cy - g / 2 + 5:g}" '
+                                    f'{stroke}/>')
+                    else:
+                        body.append(f'<circle cx="{cx:g}" cy="{cy - g / 5:g}" r="{g / 5:g}" {stroke}/>'
+                                    f'<path d="M {cx - g / 2 + 2:g} {cy + g / 2:g} '
+                                    f'Q {cx:g} {cy + 1:g} {cx + g / 2 - 2:g} {cy + g / 2:g}" {stroke}/>')
+
+                # left to right: Calendar, Plans, **System**, Shop, Profile (D-24, D-89)
+                for i, kind in enumerate(("calendar", "plans", "system", "shop", "profile")):
+                    glyph_at(col_w * (i + 0.5), kind, active=(i == 2))
+                notes.append("the bar: five columns dividing 402 exactly, glyphs on their centres, "
+                             "System live — the marks are S14's to design")
 
             elif kind == "card":
                 # **The planet card** (founder, 8 Dec): four left-justified lines — title, description,

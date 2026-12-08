@@ -399,3 +399,36 @@ correct in position and size and will be replaced, not moved.
    dim state could be *said* rather than shown.
 3. Whether the four lines ever wrap: a long description has one 232 pt line here.
 
+---
+
+## B3 · The main screen and its bar
+
+### 1. Verbatim
+
+> add a new row of screens s11 that starts on the main system screen with everything included but it also has the
+> bottom nav bar with 5 icons as shown in s9 of design-notes, except build it to look ultra perfect within our
+> current design language
+
+### 2. Compiled
+
+**`S11` is its own row**, because every other row is a surface *of* the app and this is the app: the System
+complete — sun, an orbiting planet, the counter — with the bar beneath it.
+
+**The bar is a rule and five marks**, not a material. D-38 forbids glass that we draw, so there is no blur, no
+translucent fill and no shadow: a **hairline the width of the screen** at the bar's top edge, and five glyphs.
+`chrome.tabBar.height` (84) sits on the foot band, so the bar occupies 756…840 and the hairline is at 756.
+
+**Everything divides exactly.** Five columns of 402/5 = 80.4, each glyph centred on its column (40.2 · 120.6 ·
+201 · 281.4 · 361.8), at `chrome.tabGlyph` (22). The five are Calendar · Plans · **System** · Shop · Profile, left
+to right (D-24, with Profile deferred by D-89) — **System live**, the other four at 0.45.
+
+**The marks are placeholders and their language is S14's.** A calendar (rect + header line), two stacked cards, the
+sun (circle + dot), a bag (rect + arc handle), and a head (circle + shoulders). They are correct in position, size
+and weight and will be **replaced, not moved** — the lexicon is the founder's and nobody has drawn it.
+
+### 3. Open
+
+1. Whether the bar is *always* present on the System or only when there are planets (S9 draws it appearing at the
+   end of onboarding).
+2. What the bar does while a planet card is open (S10) — stay, dim, or leave.
+
