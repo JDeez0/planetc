@@ -7,7 +7,7 @@
 ## Where we are
 
 **The product model is closed apart from one open rule set** — the quest is open, which is the score's origin; D-198 parked the keypad and the scoring model is explicitly not decided. D-238 records this as the largest open item. Every object, every rule of the loop, the economy
-and the object set has a decision behind it: 242 entries, contiguous, none missing —
+and the object set has a decision behind it: 243 entries, contiguous, none missing —
 the product rules plus **D-100…D-116**, the method entries (design order, the
 onboarding composition, the copy protocol, the roles, the artifacts, the register,
 who authors, how the founder is prodded), the render pipeline's five (D-112…D-116),

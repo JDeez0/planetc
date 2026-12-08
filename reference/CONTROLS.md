@@ -207,12 +207,12 @@ is a cost to weigh every time we replace a system control with our own.
 
 ## 8. Gaps — do not quote these as established
 
-1. The **numeric keyboard cases** (`.numberPad`, `.decimalPad`) are named in `UIKeyboardType` but the retrieved
-   Apple page documents only `.emailAddress` and `.default` [11]. Treat the exact behaviour of the numeric
-   keyboards as known-by-use, not as documented here.
-2. `.insetGrouped`, `listRowInsets`, `listRowSeparator`, `submitLabel`, `scrollDismissesKeyboard` and
-   `presentationDetents` are **not** covered by the sources gathered — the detents page returned 404 [12].
-   Our own sheet already uses detents-free geometry, but a settings-style list will need these confirmed.
+1. ~~The numeric keyboard cases~~ **CLOSED** — see `API.md` §4: all twelve `UIKeyboardType` cases are documented,
+   including `.numberPad` *"a numeric keypad for PIN entry"*, `.decimalPad` *"numbers and a decimal point"* and
+   `.asciiCapableNumberPad` *"only ASCII digits"*. `UITextContentType.dateTime` exists and is the right hint for a
+   time field. The SwiftUI `keyboardType(_:)` and `textContentType(_:)` modifiers remain **UNCONFIRMED**.
+2. ~~`.insetGrouped` etc.~~ **CLOSED** — see `API.md` §1, §3, §4: all confirmed with signatures and defaults,
+   including `scrollDismissesKeyboard`'s documented defaults and `presentationDetents`' `.large`-only default.
 3. **Apple's own conventions for choosing a time** (Clock's wheel, Reminders' chips, Calendar's start/end rows)
    were not gathered. The wheel is documented as a style; *when Apple prefers it* is not.
 4. **DST specifics** (the skipped and the repeated hour) are unaddressed by every source here. Q-20 already owns

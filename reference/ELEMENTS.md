@@ -89,6 +89,10 @@ puts one tab on the bottom trailing edge [26a].
 **The rule underneath all of this**: the navigation layer is where **Liquid Glass** lives; the content layer is
 not ([`SURFACES.md`](SURFACES.md) §1) [19].
 
+**A correction worth having**: `sidebarAdaptable` is **not** a sidebar that becomes a tab bar — it is a tab bar
+that *can adapt into a sidebar on iPadOS*. On iOS it is a bottom tab bar, and on macOS/tvOS it is always a sidebar
+(`API.md` §2).
+
 ---
 
 ## 4. Alerts and action sheets
@@ -124,8 +128,13 @@ single `Identifiable.ID` for one, or a `Set` of them for many — and **multiple
 `listStyle(_:)` changes the whole list's style; `Form` is the settings-shaped container and applies platform styling
 to what it holds [24a][27].
 
-**Not confirmed in this pass and not to be quoted**: `.insetGrouped` by name, `listRowInsets`, `listRowSeparator`,
-`listRowBackground`, `swipeActions`, and the iOS 27 `Reorderable`/`swipeActionsContainer` APIs. See §9.
+**Now confirmed — see `API.md` §1 for the declarations.** `.insetGrouped` exists (`InsetGroupedListStyle`) and
+Apple's only description is a continuous background wrapping the section; **none of its metrics are published**.
+`listRowInsets`, `listRowSeparator(Tint)`, `listRowBackground`, `listSectionSeparator`, `listRowSpacing` and
+`listSectionSpacing` all exist, and the section-spacing rule is precise: **half above, half below, and a section's
+value overrides the list's**. `swipeActions` defaults to **trailing** with **full-swipe allowed**, and adding swipe
+actions **stops SwiftUI synthesising Delete** — you own the delete. `swipeActionsContainer()` coordinates rows
+outside a `List` and is a no-op inside one.
 
 ---
 
@@ -196,12 +205,15 @@ scope the animation tightly; stable `ForEach` ids or a moved row becomes a remov
 
 ## 9. Gaps — do not quote as established
 
-1. `.insetGrouped`, `listRowInsets`, `listRowSeparator`, `listRowBackground`, `swipeActions`, `editMode` beyond
-   `EditButton`, the iOS 27 `Reorderable`/`swipeActionsContainer`, and `EditButton`'s details **were not retrieved** —
-   the List HIG page came back as a stub [24a].
-2. `navigationTitle` display modes: the documentation endpoint **returned 404** [10].
-3. `searchSuggestions`, `sidebar`, `sidebarAdaptable`, `submitLabel`, `.ignoresSafeArea(.keyboard)` and drag-and-drop
-   (`draggable`/`dropDestination`) were not retrieved [10][15][18].
+1. ~~Lists~~ **CLOSED** (`API.md` §1) — but **the HIG Lists and Tables page is still a stub three passes running**,
+   so there is no HIG prose on row height, grouping or selection feedback.
+2. ~~Navigation title display modes~~ **HALF-CLOSED**: all three cases are confirmed (`.automatic` *inherits from the
+   previous item*), but **what each renders on iOS 26 is UNCONFIRMED**, and `navigationTitle(_:)`'s own signature
+   returned 404.
+3. ~~sidebarAdaptable, draggable/dropDestination, submitLabel~~ **CLOSED** (`API.md` §2). `SubmitLabel` has **nine**
+   cases including `.route`, and **no per-case keyboard behaviour is documented**. `searchSuggestions`,
+   `searchCompletion`, `isSearching`, the drawer's `.always`/`.automatic`, and `.ignoresSafeArea(.keyboard)` are
+   still **UNCONFIRMED**.
 4. `fullScreenCover`, `popover` in SwiftUI, `interactiveDismissDisabled` and `presentationBackground` are named in
    HIG pages but their API pages were not fetched — see `SURFACES.md` §9.
 5. The button guidance on **activity indicators inside buttons** (label changing from "Checkout" to "Checking

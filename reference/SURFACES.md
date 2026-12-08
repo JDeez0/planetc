@@ -21,9 +21,11 @@ structure to what sits beneath the glass [1][19].
 - **Variants**: `.regular` (blurs and adjusts background luminosity — the default for most system components,
   alerts, sidebars, popovers) and `.clear` (highly translucent, for floating over media). Over bright content,
   clear glass wants a **35% dark dimming layer**; AVKit's own controls supply theirs [1].
-- **Standard materials on iOS**: **ultra-thin, thin, regular (default), thick**, plus vibrant label/fill/separator
-  colours in levels from default (highest contrast) to quaternary (lowest) — and **quaternary over ultra-thin or
-  thin is too low-contrast to use** [1].
+- **Standard materials on iOS**: exactly **four** — ultra-thin, thin, regular (default), thick (SwiftUI:
+  `.ultraThinMaterial`, `.thinMaterial`, `.regularMaterial`, `.thickMaterial`). **There is no fifth "ultraThick"
+  material in the HIG**; `Material.bar` exists in SwiftUI but is not one of the HIG's four. Vibrancy levels for
+  labels are `label`, `secondaryLabel`, `tertiaryLabel`, `quaternaryLabel`; for fills `fill`, `secondaryFill`,
+  `tertiaryFill`; separators get one. **Quaternary is too low-contrast on ultra-thin and thin** [1].
 - **Thickness buys contrast**: thicker/opaque = better for text and fine detail; thinner = better for keeping
   context visible [1].
 - **Pick by semantic name, not by how it looks** — system settings change the appearance [1].
@@ -69,6 +71,30 @@ any size; for custom foreground/background pairs aim at **7:1** [3][20].
 **Colour spaces**: sRGB for accuracy on most displays; **Display P3** for wide-colour richness, exported as 16-bit
 PNG, with per-space assets in the asset catalogue [3].
 
+**The values themselves** (third pass — the HIG swatches carry RGB descriptions, and they are the closest thing to
+published values; still never hard-code them). Light / dark / increased-contrast-light / increased-contrast-dark:
+
+| | light | dark |
+|---|---|---|
+| red | `255,56,60` | `255,66,69` |
+| orange | `255,141,40` | `255,146,48` |
+| yellow | `255,204,0` | `255,214,0` |
+| green | `52,199,89` | `48,209,88` |
+| mint | `0,200,179` | `0,218,195` |
+| teal | `0,195,208` | `0,210,224` |
+| cyan | `0,192,232` | `60,211,254` |
+| blue | `0,136,255` | `0,145,255` |
+| indigo | `97,85,245` | `109,124,255` |
+| purple | `203,48,224` | `219,52,242` |
+| pink | `255,45,85` | `255,55,95` |
+| brown | `172,127,94` | `183,138,102` |
+
+The gray ramp runs `systemGray` `142,142,147` both appearances, then Gray2 `174,174,178`/`99,99,102`,
+Gray3 `199,199,204`/`72,72,74`, Gray4 `209,209,214`/`58,58,60`, Gray5 `229,229,234`/`44,44,46`,
+Gray6 `242,242,247`/`28,28,30` — each with its own increased-contrast pair. **In SwiftUI `Color.gray` is
+`systemGray`.** UIKit's *fixed* colours (`black`, `white`, `red`, `blue`, `green`, …) are **not** adaptable and are
+a different family from `systemRed` and friends.
+
 ---
 
 ## 3. Typography
@@ -92,10 +118,19 @@ for three or more lines** [4].
 the text, truncation minimised, and at large sizes rows stack and columns drop — while the information hierarchy
 stays recognisable [4].
 
-**Tracking** is tabulated per family, per size, for iOS/iPadOS/visionOS (SF Pro, SF Pro Rounded, New York) and
-watchOS (SF Compact) — the tables are in the HIG, not here [4].
+**The published tables** (third pass). At the **Large** default: largeTitle 34 / title 28 / title2 22 / title3 20 /
+headline 17 semibold / body 17 / callout 16 / subhead 15 / footnote 13 / caption 12 / caption2 11, with leading 41,
+34, 28, 25, 22, 22, 21, 20, 18, 16, 13. Across xSmall→xxxLarge, **body** runs 14, 15, 16, 17, 19, 21, 23; at the
+accessibility sizes **AX1–AX5** body runs 28, 33, 40, 47, 53 and largeTitle 44, 48, 52, 56, 60 — so **AX3 is
+already past 200%** and AX5 past 300%.
 
-**Not established in this pass**: numerals and **tabular figures**, and **Large Content Viewer** — §9.
+**Tracking** is published per family and size (1/1000 em and pt): SF Pro at 17 pt is **−26 (−0.43 pt)**, at 20 pt
+−23, at 24 pt +3, at 34 pt +12, and 0 from 80 pt up. SF Pro Rounded is much looser at small sizes; New York is
+−4 at 17 pt.
+
+**Large Content Viewer** = `UILargeContentViewerInteraction` — for elements *"such as tab bars"* that deliberately do
+not scale with Dynamic Type. **Tabular figures / `.monospacedDigit()` and the `.rounded`/`.monospaced` design cases
+remain UNCONFIRMED** — §9.
 
 ---
 
@@ -147,8 +182,15 @@ resized windows. **Design for all four combinations, and keep functionality cons
 **Text-size changes** must be anticipated: horizontally adjacent views may need to stack, rows grow, and anything
 that cannot grow truncates — deliberately [17].
 
-**Not established**: the commonly quoted **16 pt screen margin**, an **iPhone Duo** device, and the **keyboard-safe
-area** — §9.
+**Now established** (third pass): safe areas and layout guides are *defined* (§5 above), and the HIG's own change log
+confirms iPhone 17 / iPhone Air / iPhone 17 Pro / Pro Max specifications were **added on 9 Sept 2025** — but **no
+numeric inset, home-indicator height or status-bar height was in the retrieved content**, and **no 16 pt horizontal
+margin is documented anywhere in the HIG**. Treat "16 pt" as folklore: it is close to the real margin on a 402 pt
+screen and it is not a published rule.
+
+**tvOS grid numbers** (for completeness, since they are the only published grid): 2 columns 860 pt wide, 3 → 560,
+4 → 410, 5 → 320, 6 → 260, 7 → 217, 8 → 184, 9 → 160, all with **40 pt horizontal** and **100 pt minimum vertical**
+spacing, content inset **60 pt top/bottom and 80 pt sides**.
 
 ---
 
@@ -196,8 +238,16 @@ reloading content, and its title (if any) should say something *about the conten
 effect** (a blurred strip) to guarantee legibility. Hide it for full-screen media only, temporarily, and let a tap
 bring it back [7].
 
-**Not established**: empty states, loading/skeleton states and error states as HIG pages were not retrieved, nor
-notification badges — §9.
+**Loading has its own HIG page**, and its first line is the brief: *"the best content-loading experience finishes
+before people become aware of it."* Show something as soon as possible — placeholder text or graphics, not an empty
+screen, because an empty screen reads as a broken app. Let people do something else meanwhile; if it is unavoidably
+long, give them something worth looking at.
+
+**Empty, skeleton, "no content" and "search no results" have no HIG page at all** — a *confirmed* absence, three
+passes running, so those patterns are ours to design rather than Apple's to follow. **Notification badges** remain
+UNCONFIRMED: `UNUserNotificationCenter.setBadgeCount(_:withCompletionHandler:)` and
+`UIApplication.applicationIconBadgeNumber` both exist, but both pages were JavaScript shells and the deprecation
+status of the latter is not established.
 
 ---
 
@@ -227,24 +277,30 @@ key names are not quoted here from a primary source.
 
 ---
 
-## 9. Gaps — do not quote as established
+## 9. Gaps — what is still not established after three passes
 
-1. **Materials**: the HIG Materials page gave the iOS four (ultra-thin/thin/regular/thick) but the **full system
-   material list** and the vibrancy-level tables were not retrieved in full.
-2. **Colour**: the system-colour value tables rendered **empty** — no hex or point values are established here, only
-   the semantic names and rules.
-3. **Typography**: **numerals, tabular figures and Large Content Viewer** are absent from the retrieved page.
-4. **SF Symbols**: no confirmation of a **glass-aware symbol treatment**; RTL detail beyond automatic script
-   variants.
-5. **Layout**: the widely quoted **16 pt screen margin**, **iPhone Duo** and the **keyboard-safe area** were not
-   confirmed — the Layout page was updated 9 Sept 2026 and its spec tables did not survive the fetch.
-6. **Presentation**: `fullScreenCover`, `interactiveDismissDisabled`, `presentationBackground` and sheet
-   **backgroundCustomization** are named in HIG prose but their API pages were not fetched.
-7. **States**: **empty, loading and error states** and **notification badges** have no HIG page in this corpus.
-8. **Media**: the camera, scanner, document-picker and activity-view APIs, and the literal Info.plist key names,
-   are unconfirmed. The permission *conventions* in §8 are Apple's.
-9. **Sheets**: the 2026 inset-corner behaviour is from a practitioner comparison of the same binary on 17.5 vs
-   26.3, not from Apple's prose.
+1. ~~Materials~~ **CLOSED**: four iOS materials, the vibrancy levels, and the rule that quaternary is unusable on
+   ultra-thin/thin. `Material.bar` exists in SwiftUI but is not one of HIG's four; there is **no HIG
+   `ultraThickMaterial`**.
+2. ~~Colour values~~ **CLOSED** — the RGB descriptions are in §2 above. Still open: the **increased-contrast** pairs
+   for the twelve hues (only the grays' were captured).
+3. ~~Typography~~ **CLOSED** for sizes, leading and tracking. Still open: **tabular figures / `.monospacedDigit()`**
+   and whether the `.rounded` / `.monospaced` font designs are documented cases.
+4. **SF Symbols**: no *glass-specific* treatment is documented; RTL is now well covered (§4 above), but there is no
+   published list of which symbols auto-mirror.
+5. **Layout**: **no numeric safe-area insets, home-indicator height or status-bar height for iPhone 17-class
+   devices** were retrievable, and **no 16 pt horizontal margin is documented anywhere**. The keyboard-safe area is
+   still open.
+6. ~~Presentation~~ **CLOSED** for the APIs — see `API.md` §3 for every signature. **The iOS 26 sheet restyle
+   (inset corners, opaque at full height) is now explicitly UNCONFIRMED**; D-242 recorded it as fact on the strength
+   of one practitioner comparison, and no Apple source corroborates it.
+7. **States**: *loading* and *feedback* now have HIG pages; **empty, skeleton and "no results" states have none**.
+   Badges are UNCONFIRMED.
+8. **Media**: the camera, scanner, document-picker and activity-view APIs and the **literal Info.plist key names**
+   are still unconfirmed across three passes. The permission *conventions* in §8 are Apple's.
+9. **Date and time**: **all DST behaviour** (skipped hour, repeated hour, `DateComponents` resolution) and **Apple's
+   own time-picking conventions** (Clock's wheel, Reminders' chips, Calendar's start/end rows) are unconfirmed, and
+   they are the only two open items from `CONTROLS.md`'s §8.
 
 ## 10. Sources
 

@@ -285,6 +285,7 @@ may be built on them.
 240. 2026-12-07 — The master sheet: one page that says where the work is
 241. 2026-12-07 — The input vocabulary goes on disk before the controls are drawn
 242. 2026-12-07 — The rest of the platform goes on disk too: elements and surfaces
+243. 2026-12-07 — The remaining gaps close, and one of D-242's facts is withdrawn
 
 ## Current truth (read first)
 
@@ -6368,3 +6369,56 @@ Info.plist key names. A file that implied completeness would be worse than these
 
 **Status:** compiled by assistant (two depth-3 research passes), written into the archive with sources per claim and
 confidence flagged per section. No screen, token or copy changed.
+
+## 2026-12-07 — The remaining gaps close, and one of D-242's facts is withdrawn
+
+**Decision.** Three more research passes (~1,000 candidate sources, 66 analysed) close most of the eleven gaps D-242
+named, and add **`reference/API.md`** — the declarations themselves, so a session quotes a signature instead of
+remembering one.
+
+### Closed
+
+**Lists and rows** (`API.md` §1): `insetGrouped` exists as `InsetGroupedListStyle` and Apple's *only* description is
+a continuous background wrapping the section — **none of its metrics are published**; `listRowInsets`,
+`listRowSeparator(Tint)`, `listRowBackground`, `listSectionSeparator`, `listRowSpacing` and `listSectionSpacing` all
+exist, and the section rule is precise: **half above, half below, a section's value overriding the list's**;
+`swipeActions` defaults to **trailing** with **full-swipe allowed**, and **adding swipe actions stops SwiftUI
+synthesising Delete**.
+
+**Navigation, search, drag, reorder** (§2): the three title display modes (`.automatic` *inherits from the previous
+item*); six search placements including `toolbarPrincipal`; `sidebarAdaptable` — which is **a tab bar that can adapt
+into an iPadOS sidebar, not the reverse**; `draggable` preserving the item's id; `dropDestination`'s `([T], CGPoint)
+-> Bool` contract; and `SubmitLabel`'s **nine** cases, including `.route`, with **no per-case keyboard behaviour
+documented**.
+
+**Presentation** (§3): every signature for sheets, `fullScreenCover`, popovers, detents, drag indicator, corner
+radius, background, content interaction, sizing and adaptation, with the defaults that matter — detents default to
+** `.large` only**, sheets and popovers **become full-screen covers in compact height**, a **popover becomes a sheet
+on iPhone**, `presentationContentInteraction` defaults to *grow the sheet first*, and
+`interactiveDismissDisabled` has **no effect on programmatic dismissal**.
+
+**Text entry** (§4): all twelve `UIKeyboardType` cases with Apple's own descriptions, and `UITextContentType.dateTime`
+— the correct hint for a time field. **The SwiftUI modifiers around them remain UNCONFIRMED** (404s).
+
+**Colour, materials, type, RTL, loading, accessibility** (`SURFACES.md`): the twelve hue colours' light and dark RGB,
+the gray ramp, **four** iOS materials and their vibrancy levels, the full Dynamic Type table including **AX1–AX5**
+(so AX3 > 200%, AX5 > 300%), SF Pro tracking at every size, the detailed **RTL flip rules** (what flips, what must
+not, why a number's digits never reverse while a counting sequence does), the **Loading** HIG page's own opening line,
+and `UILargeContentViewerInteraction` as the answer for elements that must not scale.
+
+### Withdrawn, and why it matters
+
+**D-242 recorded "the iOS 26 sheet restyle — inset corners, opaque at full height" as fact.** Three passes could not
+corroborate it from any Apple source: it rests on one practitioner comparison of the same binary on iOS 17.5 and
+26.3. `SURFACES.md` §6 and §9 now mark it **UNCONFIRMED**. The rule this re-establishes is the file's own: a
+practitioner claim is a lead, not a fact — especially when it is the kind of claim a screen would be designed around.
+
+### Still open, deliberately
+
+Camera and photo APIs and the **literal Info.plist keys**; **all DST behaviour**; **Apple's own time-picking
+conventions**; tabular figures and `.monospacedDigit()`; a glass-specific symbol treatment; numeric safe-area insets
+for iPhone 17-class devices; empty/skeleton state guidance (which has **no HIG page at all** — a confirmed absence, so
+those patterns are ours); and the SwiftUI keyboard/focus modifiers. Nine items, each marked in place.
+
+**Status:** compiled by assistant; every claim in `API.md` and the three design files carries a source or an explicit
+UNCONFIRMED. No screen, token or copy changed.
