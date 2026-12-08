@@ -126,6 +126,7 @@ enum Tokens {
         static let calendarHeight: CGFloat = 368
         static let calendarToday: CGFloat = 9
         static let calendarWidth: CGFloat = 352
+        static let chargeHeight: CGFloat = 300
         static let fieldBoxRadius: CGFloat = 20
         static let fieldColumnLeft: CGFloat = 120
         static let fieldColumnRight: CGFloat = 280

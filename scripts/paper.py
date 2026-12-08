@@ -104,8 +104,6 @@ BEATS = [
                             ("marker", None, "the goal's two variables: how many, and over what")]),
     ("S5m", "charge", [("panel", "plan.sheet", None, "charge"),
                        ("marker", None, "the charge slider, 1–10")]),
-    ("S5n", "chargeOptions", [("panel", "plan.sheet", None, "chargeOptions"),
-                              ("marker", None, "the charge range laid out: ten steps, 1 to 10")]),
     ("S6", "planetBorn", [
         ("born", None, "the planet arriving around the sun"),
         ("counter", None),
@@ -162,7 +160,6 @@ ROLES = {
     "S5k": "the punishment menu, opened",
     "S5l": "the goal's two selectors, laid out",
     "S5m": "the charge slider",
-    "S5n": "the charge range, 1 to 10",
     "S6": "the plan becomes a planet in the System",
     "S7": "the hold: the arc, and the dub in the hand",
     "S8": "`good luck.` — the onboarding lets go",
@@ -943,27 +940,23 @@ def main(argv):
                         (W.get("C-077", "Goal"), "goal_open"),
                         (W.get("C-078", "Punishment:"), "punishment_menu"),
                     ]),
-                    "gateOptions": (W.get("C-066", "Gate?"), [
+                    "gateOptions": (None, [
                         (W.get("C-086", "camera"), "option"),
                         (W.get("C-087", "comment"), "option"),
                         (W.get("C-088", "score"), "option"),
                     ]),
-                    "punishmentOptions": (W.get("C-068", "Time?"), [
+                    "punishmentOptions": (None, [
                         (W.get("C-079", "all lost"), "option"),
                         (W.get("C-080", "day(s) missed lost"), "option"),
                         (W.get("C-081", "custom"), "option"),
                     ]),
-                    "goalOptions": (W.get("C-068", "Time?"), [
+                    "goalOptions": (None, [
                         (W.get("C-077", "Goal"), "caption"),
                         ("", "numbers"),
                         ("", "units"),
                     ]),
-                    "chargeOptions": (W.get("C-089", "charge"), [
-                        ("", "tens1"),
-                        ("", "tens2"),
-                    ]),
                     "charge": (W.get("C-089", "charge"), [
-                        (W.get("C-089", "charge"), "slider"),
+                        (W.get("C-089", "charge"), "vertical"),
                     ]),
                     "datePicker": (W.get("C-067", "Date?"), [
                         ("", "monthgrid"),
@@ -984,8 +977,13 @@ def main(argv):
                 # proportions rather than a strip (founder, 8 Dec: "more of a proper square")
                 # the token is the block's whole height, so the row is the block less its title section
                 cal_h = token(tokens, "chrome.calendar.height", 328) - sec
-                heights = [cal_h if c == "monthgrid" else sec for (_, c) in rows]
-                ph = sec + sum(heights)                         # the title section, then the rows
+                charge_h = token(tokens, "chrome.charge.height", 300)
+                heights = [(cal_h if c == "monthgrid" else
+                            charge_h if c == "vertical" else sec) for (_, c) in rows]
+                # a panel that is a **submenu of a submenu** carries no title (founder, 8 Dec): the
+                # thing that opened it already said what it is. Its box is then just its rows.
+                head = sec if title else 0
+                ph = head + sum(heights)
 
                 # **A box's top sits on the 40 pt grid** (founder, 8 Dec), on the line its own size asks
                 # for — and a section is counted **including the title**, which is a section like any
@@ -993,7 +991,7 @@ def main(argv):
                 # are counted up from the page's foot, which is how every y in this document is counted
                 # (D-132), so a line is 40 pt above the one below it and `top` is measured down from
                 # the canvas's top edge.
-                sections = 1 + len(rows)                       # the title, then the fields
+                sections = (1 if title else 0) + len(rows)     # the title counts, when there is one
                 # the month view sits on 17 whatever its section count — the founder's call, and it
                 # keeps a block that tall out of the middle of the screen
                 # two sections sit on 15.5, not 15: the charge and time boxes moved **up 20 pt** on the
@@ -1028,8 +1026,11 @@ def main(argv):
                     # title's section, so the spacing is the grid's and not a set of exceptions.
                     f'<rect x="{px:g}" y="{top:g}" width="{pw:g}" height="{ph:g}" rx="{box_r:g}" '
                     f'fill="url(#panelbox-{uid})" stroke="{ink}" stroke-width="{sep_w:g}"/>'
-                    f'<rect x="{px:g}" y="{top + sec:g}" width="{pw:g}" height="{sep_w:g}" fill="{ink}"/>'
                 )
+                if title:
+                    body.append(
+                        f'<rect x="{px:g}" y="{top + sec:g}" width="{pw:g}" height="{sep_w:g}" fill="{ink}"/>'
+                    )
                 margin = token(tokens, "chrome.field.margin", 32)
                 # the right margin is 8 pt wider than the left on every box but the month view
                 margin_r = (margin if is_calendar
@@ -1096,11 +1097,12 @@ def main(argv):
 
                 # the title, in its own section, **centred** (founder, 8 Dec) — and centred by the same
                 # flex row every other line uses, so its baseline cannot drift from theirs
-                texts.append(
-                    f'<div class="prow" style="top:{top:g}px; left:{px:g}px; width:{pw:g}px;'
-                    f' height:{sec:g}px; justify-content:center">'
-                    f'<span class="lab">{html.escape(title)}</span></div>'
-                )
+                if title:
+                    texts.append(
+                        f'<div class="prow" style="top:{top:g}px; left:{px:g}px; width:{pw:g}px;'
+                        f' height:{sec:g}px; justify-content:center">'
+                        f'<span class="lab">{html.escape(title)}</span></div>'
+                    )
 
                 # **Rows are laid out by the browser.** A pill's width used to be estimated from
                 # `len(text) * size * 0.42` while the browser drew a proportional font, so the gap
@@ -1140,7 +1142,7 @@ def main(argv):
                     return (f'<span class="lab{" muted" if muted else ""}" '
                             f'style="flex:0 0 {lab_w:g}px">{esc(text)}</span>')
 
-                acc = top + sec
+                acc = top + head
                 for i, (label, control) in enumerate(rows):
                     y = acc
                     h_here = heights[i]
@@ -1239,6 +1241,34 @@ def main(argv):
                         texts.append(row_div(y, (
                             f'<span class="pill fill muted"><span>'
                             f'{esc(W.get("C-091", "select"))}</span></span>')))
+                    elif control == "vertical":
+                        # **A vertical number slider** (founder, 8 Dec), in place of the horizontal
+                        # track and the separate range: ten steps down the row, 10 at the top, the
+                        # numerals beside their ticks on the row's own margins, and a knob on the value.
+                        steps = 10
+                        track_x = rail_l + 14
+                        num_x = rail_l + 44
+                        step_h = h_here / steps
+                        for i in range(steps):
+                            value = steps - i
+                            ty = y + step_h * (i + 0.5)
+                            body.append(
+                                f'<rect x="{rail_l:g}" y="{ty - sep_w / 2:g}" width="26" '
+                                f'height="{sep_w:g}" fill="{ink}" opacity="0.55"/>'
+                            )
+                            texts.append(
+                                f'<div class="copy" style="top:{ty - body_size * 0.7:g}px;'
+                                f' left:{num_x:g}px; width:60px; font-size:{body_size:g}px;'
+                                f' line-height:{body_size * 1.41:g}px; color:{ink};'
+                                f' text-align:left">{value}</div>'
+                            )
+                        # the track and the knob: the default is 1, so the knob starts at the foot
+                        body.append(
+                            f'<rect x="{track_x:g}" y="{y + step_h * 0.5:g}" width="{sep_w:g}" '
+                            f'height="{h_here - step_h:g}" fill="{ink}" opacity="0.55"/>'
+                            f'<circle cx="{track_x + sep_w / 2:g}" cy="{y + step_h * 9.5:g}" r="9" '
+                            f'fill="{knob}"/>'
+                        )
                     elif control == "slider":
                         # the track is a shape, so it stays in the SVG; the value is text
                         label_at(cy := y + sec / 2, label, x=rail_l)

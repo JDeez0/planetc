@@ -132,20 +132,26 @@ what is left open, is `PLAN.md` §2b and INV-016.
 
 **Drawings that do not exist yet**, and are therefore new variants to the right of S5:
 
-| id | The panel | What it answers |
-|---|---|---|
-| S5c | gate: one gate set, and the field below it | what a set gate looks like |
-| S5d | gate: the three options | **what can be chosen** |
-| S5e | time: one time, due date off | the card at rest |
-| S5f | time: one time, due date on | the values in force |
-| S5g | the month view | **which day** |
-| S5h | the time wheel | **what time** |
-| S5i | time: repeat, Streak on | the locked commitment |
-| S5j | time: repeat, Streak off | the person's own commitment |
-| S5k | the punishment menu | **what a missed turn costs** |
-| S5l | the goal's two selectors, laid out flat | **how many, over what** |
-| S5m | the charge slider | the value |
-| S5n | the charge range, 1–10 | **the whole range** |
+| id | The panel | Title | What it answers |
+|---|---|---|---|
+| S5c | gate: one gate set, and the field below it | `Gate?` | what a set gate looks like |
+| S5d | gate: the three options | **none** | **what can be chosen** |
+| S5e | time: one time, due date off | `Time?` | the card at rest |
+| S5f | time: one time, due date on | `Time?` | the values in force |
+| S5g | the month view | `Date?` | **which day** |
+| S5h | the time wheel | `Time?` | **what time** |
+| S5i | time: repeat, Streak on | `Time?` | the locked commitment |
+| S5j | time: repeat, Streak off | `Time?` | the person's own commitment |
+| S5k | the punishment menu | **none** | **what a missed turn costs** |
+| S5l | the goal's two selectors, laid out flat | **none** | **how many, over what** |
+| S5m | the charge, as a vertical number slider | `charge` | the value, 1–10 |
+
+**A submenu of a submenu carries no title** (founder, 8 Dec): the gate menu, the punishment menu and the goal's
+selectors are opened from a panel that already said what they are, so a title would be the same word twice. The
+panels opened straight from the sheet keep theirs. **The charge is one control, not two**: a **vertical number
+slider** — ten steps down the row, 10 at the top, each numeral beside its tick, a knob on the value — replacing
+the horizontal track and the separate range screen. Its row is `chrome.charge.height` (300), so each step has 30
+and the numerals are clear of each other.
 
 **Ordered by the box's own sections** (founder, 8 Dec): colour → gate → time → charge, and every select shows
 both its **state** and the **options** it opens. The two are separate variants because they answer different
