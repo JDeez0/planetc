@@ -40,6 +40,8 @@ already on disk.
 |---|---|
 | `LIQUID-GLASS.md` | The 2026 platform material: what it is, the API surface, its three variants, the rules and the anti-patterns, accessibility, measured costs, reception, the iOS 26→27 refinement, web approximations |
 | `MOTION-CRAFT.md` | Interaction design as an art: metaphors, interruptability, frequency, physics, gestures, implicit input. Complements `research/MOTION.md`, which holds tokens, APIs and frame costs |
+| `ELEMENTS.md` | **Everything you press or move through**: buttons and their roles, menus, navigation and chrome (stacks, split views, tab bars, search), alerts and action sheets, lists, sliders/gauges/progress, gestures, motion and transitions — with HIG's rules for each and the seven things this pass could not confirm (D-242) |
+| `SURFACES.md` | **What things are made of**: materials and where Liquid Glass is allowed, colour and dark mode, typography and Dynamic Type, SF Symbols, layout and safe areas, presentation (sheets, popovers, modality), progress furniture, privacy and the permission strings — with nine named gaps (D-242) |
 | `CONTROLS.md` | **The input vocabulary**: date, time, number, option and toggle — the platform's styles for each, HIG's rules (44 pt, contrast, colour never alone, haptics as reinforcement), the iOS 26/27 deltas, and the five things the sources do **not** cover (D-241) |
 | `DEPTH-COMPOSITION.md` | Making a 2-D frame read as deep — dirtying the frame, blur as depth of field, faded edges, choreography, staggered motion, affordance |
 | `PRACTICE.md` | The process, not the output: prototype in code, when *not* to animate, remove-before-add, the review passes, learning taste |

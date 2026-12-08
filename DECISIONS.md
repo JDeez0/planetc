@@ -284,6 +284,7 @@ may be built on them.
 239. 2026-12-07 — The audit closes: all three product calls stay as they are
 240. 2026-12-07 — The master sheet: one page that says where the work is
 241. 2026-12-07 — The input vocabulary goes on disk before the controls are drawn
+242. 2026-12-07 — The rest of the platform goes on disk too: elements and surfaces
 
 ## Current truth (read first)
 
@@ -6324,3 +6325,46 @@ and repeated hours.
 **Status:** compiled by assistant from two research passes (54 sources analysed, Apple's own documentation
 throughout), written into the archive with sources per claim and confidence flagged per section. No screen, token or
 copy changed.
+
+## 2026-12-07 — The rest of the platform goes on disk too: elements and surfaces
+
+**Decision.** Two more archive files, under the same D-195 rules as `CONTROLS.md`: **consultable for a named
+element, quotable in a decision's *Why*, never a reason to add scope.**
+
+- **`reference/ELEMENTS.md`** (219 lines) — buttons (three attributes, 44 × 44 pt, one prominent per view, the four
+  roles, the styles, the `.plain` press-state trap), menus (labels, grouping, a menu of unavailable items still
+  opens), navigation and chrome (stacks, split views collapsing to a stack, the 2026 floating tab bar, toolbar
+  overflow APIs, searchable), alerts and action sheets (when an alert is warranted, anatomy, copy rules, button
+  placement, four-button cap), lists, sliders/gauges/progress, gestures, and the motion ladder — springs and their
+  retargeting, transitions, `PhaseAnimator`/`KeyframeAnimator`, `matchedGeometryEffect`, the 2026 `@Animatable`
+  macro, and Reduce Motion as *fade instead of travel*.
+- **`reference/SURFACES.md`** (255 lines) — materials (**Liquid Glass is the navigation layer's material and not the
+  content layer's**; the four iOS standard materials; vibrancy levels; `GlassEffectContainer` because glass cannot
+  sample glass), colour (semantic-first, never hard-code a system colour, glass takes its colour from behind, dark
+  mode is not an inversion, contrast targets), typography (variable SF/NY, 17 pt default and 11 pt minimum, text
+  styles, Dynamic Type obligations, tracking tables), SF Symbols (four rendering modes, nine weights, three scales,
+  outline-vs-fill by context, variable colour = change and hierarchical = depth, the animation set), layout (safe
+  areas, size classes *not* device or orientation, the scroll edge effect instead of a painted bar), presentation
+  (sheets and detents, the grabber's VoiceOver role, popovers' one-at-a-time rule, modality's "no hierarchy inside a
+  modal"), progress furniture, status bar, and privacy — including the purpose-string conventions in Apple's own
+  examples.
+
+**Why this is the same job as D-241 and not scope.** These are the parts of an iPhone app that are *not* a control:
+what a button is, where a sheet may be dismissed, what a glass surface may cover. Every one of them is Apple's
+answer already, and every one has a rule that a screen can violate by accident. The archive exists so a screen is
+drawn against the platform rather than beside it — and D-195's discipline (no authority, no backlog) is what keeps
+that from becoming a redesign of the app.
+
+**What the reading changed in our own plan, without designing anything.** Three of our decisions now sit against a
+named platform rule rather than a preference: **modality** ("no hierarchy inside a modal") bears on S5's sheet and
+S8's form; **`Form`/`List` section patterns** bear on the same form; and **the scroll edge effect instead of a
+painted bar** bears on S9's tab bar, which we have drawn as a plain bar since pass 2. None of those is changed here.
+
+**Why eleven gaps are written down.** Two passes, ~435 candidate sources, 52 analysed. What did *not* survive is
+named in each file's final section — the full system-material list, the system-colour value tables (they rendered
+empty), numerals and tabular figures, Large Content Viewer, the 16 pt margin and the keyboard-safe area, the sheet
+`presentationBackground` APIs, empty/loading/error states, the camera and document-picker APIs, and literal
+Info.plist key names. A file that implied completeness would be worse than these three.
+
+**Status:** compiled by assistant (two depth-3 research passes), written into the archive with sources per claim and
+confidence flagged per section. No screen, token or copy changed.
