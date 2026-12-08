@@ -1339,10 +1339,12 @@ def main(argv):
                         gap = 10.0
                         colon_w = 12.0
                         cy = y + h_here / 2
+                        # laid out from the right: **the colon sits between the minute and the meridiem**
+                        # (founder, 8 Dec), not between the hour and the minute
                         pm_x = rail_r - col_w
-                        min_x = pm_x - gap - col_w
-                        colon_x = min_x - colon_w
-                        hour_x = colon_x - col_w
+                        colon_x = pm_x - gap - colon_w
+                        min_x = colon_x - gap - col_w
+                        hour_x = min_x - col_w
 
                         def column(x, vals, align="right", width=None):
                             w = width if width is not None else col_w
@@ -1356,7 +1358,8 @@ def main(argv):
                                     f' opacity:{1 if strong else 0.78}; text-align:{align}">{v}</div>'
                                 )
 
-                        column(hour_x, ("11", "12", "10"))
+                        # the hour column reversed (founder, 8 Dec): 10 above the selected 11, 12 below
+                        column(hour_x, ("11", "10", "12"))
                         column(min_x, ("59",))
                         column(pm_x, ("pm",))
                         texts.append(
