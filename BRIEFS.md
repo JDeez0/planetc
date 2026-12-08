@@ -373,13 +373,21 @@ Each is a question in `QUESTIONS.md`; none is answered here, and no drawing may 
 all three gates). It continues the `S` numbering — every row of screens starts with one (founder, 8 Dec). The fourth line carries whichever gates exist — that is the founder's "whichever the planet happens to
 have", and it is why the row has two screens rather than one with toggles.
 
-**Compact, not cramped.** The lines are `chrome.card.row` = **64** — shorter than a form's 80, because a card is
-read rather than filled in — and the box carries `chrome.card.padV` = **20** above and below, so the text never
-touches the box's edge. The box is 296 tall on the **17** line. Every margin is the form's: **32** left, **40**
-right, so the lines run 81…313 and anything right-aligned (the charge) ends on 313.
+**The baselines sit on the grid, and the box follows them.** Each of the four lines has its baseline on a
+**40 pt gridline** — 15, 14, 13, 12 counting up from the foot — and `chrome.card.padV` (**20**) is measured from the
+first line's ascender and the last line's descender, so the border above and below is the same 20 either way. The
+box is **191** tall (229.8…420.8) and every margin is the form's: **32** left, **40** right, so the lines run
+81…313 and anything right-aligned ends on 313. The type was not nudged to fit a box; the box was derived from the
+type.
 
-**Labelled lines.** The third line reads `Due: 8 Dec · 11:59 pm` or `Goal: 1 time per day` (C-099, C-100), and
-wraps if it must — the row is 64, so a second line fits. The fourth begins with **`Gate: `** (C-101) on the left
+**The charge wears the counter's `W`.** The grey tile — `chrome.badge.size`, `chrome.badge.radius`, the same grey as
+the counter's — sits to the **left of the charge digit**, so the two read as one language. And **the counter itself
+is on the card's screen**: the card is a popup over the System, so the gold total with its `W` stays in the top
+right where the System keeps it.
+
+**Labelled lines.** The third line reads `Due:   8 Dec · 11:59 pm` or `Goal:   1 time per day` — C-099 and
+C-100 each carry **three spaces** after the colon (the founder's "two more spaces"), and the card's text preserves
+them — and it wraps if it must. The fourth begins with **`Gate: `** (C-101) on the left
 margin, with the marks after it. **The description is the card's grey**, not the typed black: only the title keeps
 the value's ink.
 

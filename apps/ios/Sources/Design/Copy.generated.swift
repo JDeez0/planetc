@@ -142,10 +142,10 @@ enum Copy {
     static let c098 = "time per"
 
     /// C-099 · The planet card, third line, before a due value
-    static let c099 = "Due: "
+    static let c099 = "Due:   "
 
     /// C-100 · The planet card, third line, before a repeat goal
-    static let c100 = "Goal: "
+    static let c100 = "Goal:   "
 
     /// C-101 · The planet card, fourth line, first thing
     static let c101 = "Gate: "

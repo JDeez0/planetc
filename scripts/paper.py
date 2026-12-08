@@ -140,9 +140,11 @@ BEATS = [
     # The planet card: what a planet says when it is clicked after it exists (founder, 8 Dec). Two
     # variants because a planet is one of two shapes — due once, or committed to a goal — and the
     # fourth line carries whichever gates it demands.
-    ("S10", "planetCardDue", [("card", "plan.sheet", None, "due"),
-                              ("marker", None, "title · description · Due · Gate, the charge upper right")]),
-    ("S10b", "planetCardRepeat", [("card", "plan.sheet", None, "repeat"),
+    ("S10", "planetCardDue", [("counter", None),
+                              ("card", "plan.sheet", None, "due"),
+                              ("marker", None, "the counter stays because the card is a popup over the System")]),
+    ("S10b", "planetCardRepeat", [("counter", None),
+                                  ("card", "plan.sheet", None, "repeat"),
                                   ("marker", None, "the same card with a Goal in place of the Due line")]),
 
     # The main screen itself: the whole System, with the bar that D-24 gives it. Its own row, because
@@ -1532,9 +1534,17 @@ def main(argv):
 
                 pw = token(tokens, "chrome.field.panelWidth", 304)
                 px = (canvas["width"] - pw) / 2
-                pad_v = token(tokens, "chrome.card.padV", 20)   # the top and bottom margins of the text
-                ph = row_h * 4 + pad_v * 2
-                top = canvas["height"] - 17 * 40          # four lines, so the 17 line
+                # **The four baselines sit on the 40 pt grid** (founder, 8 Dec), one per cell, and the
+                # box is derived from them: the padding above the first ascender and below the last
+                # descender is `chrome.card.padV`, so the borders follow the type instead of the type
+                # being nudged to fit a box.
+                line_h = body_size * 1.41
+                asc = line_h * 0.78                      # where the baseline sits inside the line box
+                pad_v = token(tokens, "chrome.card.padV", 20)
+                first_base = canvas["height"] - 15 * 40  # gridline 15, counting up from the foot
+                base = [first_base + 40 * i for i in range(4)]
+                top = base[0] - asc - pad_v
+                ph = (base[3] + line_h - asc + pad_v) - top
                 rail_l = px + inset
                 rail_r = px + pw - margin_r
                 text_top = top + pad_v
@@ -1563,19 +1573,36 @@ def main(argv):
                 )
 
                 def card_line(i, text, colour, size=body_size, x=None, width=None, align="left"):
-                    cy = text_top + row_h * (i + 0.5)
+                    # the line box is placed so its **baseline** lands on gridline i, and spaces are
+                    # preserved, because `Due:   ` carries three of them
                     xx = rail_l if x is None else x
                     ww = (rail_r - rail_l) if width is None else width
                     texts.append(
-                        f'<div class="copy" style="top:{cy - size * 1.41 / 2:g}px; left:{xx:g}px;'
+                        f'<div class="copy" style="top:{base[i] - size * 1.41 * 0.78:g}px; left:{xx:g}px;'
                         f' width:{ww:g}px; font-size:{size:g}px; line-height:{size * 1.41:g}px;'
-                        f' font-weight:400; color:{colour}; text-align:{align}">{html.escape(text)}</div>'
+                        f' font-weight:400; color:{colour}; white-space:pre-wrap;'
+                        f' text-align:{align}">{html.escape(text)}</div>'
                     )
 
                 # line 1: the title, and the charge in the upper right of the same line
                 card_line(0, W.get("C-071", "study"), typed)
-                card_line(0, "7" if which == "repeat" else "1", ink,
-                          x=rail_r - 60, width=60, align="right")
+                charge = "7" if which == "repeat" else "1"
+                card_line(0, charge, ink, x=rail_r - 60, width=60, align="right")
+                # **the `W` tile that the counter wears, to the left of the charge** (founder, 8 Dec):
+                # the same size, radius and grey as the counter's, so the two read as one language
+                side = token(tokens, "chrome.badge.size", 20)
+                radius = token(tokens, "chrome.badge.radius", 4)
+                tile = token(tokens, "color.text.faint", "#5F5F6C")
+                digit = body_size * 0.6
+                badge_x = rail_r - digit - 6 - side
+                badge_y = base[0] - body_size * 0.714 / 2 - side / 2
+                body.append(
+                    f'<rect x="{badge_x:g}" y="{badge_y:g}" width="{side:g}" height="{side:g}" '
+                    f'rx="{radius:g}" fill="{tile}"/>'
+                )
+                body.append(svg_text("W", badge_x + side / 2,
+                                     badge_y + side / 2 + side * 0.58 * 0.36,
+                                     side * 0.58, token(tokens, "color.base", "#0B0B10"), 700))
                 # line 2: the description, in the card's grey rather than the typed black
                 card_line(1, W.get("C-072", "math"), ink)
                 # line 3: the due date, or the repeat goal — **labelled**, and allowed to wrap
@@ -1584,7 +1611,7 @@ def main(argv):
                 else:
                     card_line(2, W.get("C-100", "Goal: ") + "1 time per day", ink)
                 # line 4: `Gate:` first, then the marks
-                cy = text_top + row_h * 3.5
+                cy = base[3] - asc + line_h / 2
                 gate_lbl = W.get("C-101", "Gate: ")
                 texts.append(
                     f'<div class="copy" style="top:{cy - body_size * 0.7:g}px; left:{rail_l:g}px;'

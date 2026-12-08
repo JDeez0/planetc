@@ -64,8 +64,8 @@ From the S5 demonstration table. These are the only field labels that exist.
 | C-094 | `day` | The unit menu's first option, and the goal's period button | Founder, 8 Dec — **singular**, because the row reads `1 time per day` |
 | C-095 | `week` | The unit menu's second option | Founder, 8 Dec — singular, as `day` is |
 | C-098 | `time per` | The goal wheel, beside the middle value | Founder, 8 Dec — so the row reads `1 time per day ▾` |
-| C-099 | `Due: ` | The planet card, third line, before a due value | Founder, 8 Dec — with the colon and a trailing space, so the value follows on the same line |
-| C-100 | `Goal: ` | The planet card, third line, before a repeat goal | Founder, 8 Dec. Written `Goal` without a colon; **given the colon** here for symmetry with `Due:` — say if it should go |
+| C-099 | `Due:   ` | The planet card, third line, before a due value | Founder, 8 Dec — with the colon and **three** spaces, so the value clears the label (founder, 8 Dec: "two more spaces") |
+| C-100 | `Goal:   ` | The planet card, third line, before a repeat goal | Founder, 8 Dec. Written `Goal` without a colon; **given the colon** for symmetry with `Due:`, and the same three spaces |
 | C-101 | `Gate: ` | The planet card, fourth line, first thing | Founder, 8 Dec — left-aligned, with the marks after it |
 | C-021 | `Title?` | S5 plan sheet | The Title input's placeholder, in the wordmark size (founder, 6 Dec); a question since the same day |
 | C-022 | `Description?` | S5 plan sheet | The Description field's placeholder, body size; a question since 6 Dec |
