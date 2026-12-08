@@ -266,6 +266,8 @@ PAGE = """<!doctype html>
      value. 0.78, not 0.55 — at 22 pt on this surface anything below ~0.7 stops being readable at a
      glance, which is what "almost imperceptible" was (founder, 8 Dec) */
   .muted {{ opacity:.78 }}
+  /* a field that is present but not in force — the date and time under a due-date toggle that is off */
+  .off {{ opacity:.5 }}
   .prow .tick {{ margin-left:auto }}
   /* the switch: a shape, not a field, so it keeps its pill */
   .sw {{ width:52px; height:30px; border-radius:30px; border:{sep}px solid {tint};
@@ -856,6 +858,7 @@ def main(argv):
                     "timeOneOff": (W.get("C-068", "Time?"), [
                         (W.get("C-074", "one time"), "segment_first"),
                         ("due date", "toggle_off"),
+                        ("", "example_when_off"),
                     ]),
                     "timeOneOn": (W.get("C-068", "Time?"), [
                         (W.get("C-074", "one time"), "segment_first"),
@@ -1088,15 +1091,20 @@ def main(argv):
                             lab(label) +
                             f'<span class="pills"><span class="muted">'
                             f'{esc(W.get("C-079", "all lost"))} ▾</span></span>')))
-                    elif control == "example_when":
-                        # the example the founder asked for: today, and 11:59 pm. Both defaults, so
-                        # both plain — the line shows what will happen, not a choice already made
+                    elif control in ("example_when", "example_when_off"):
+                        # the due line: today, and 11:59 pm. **With the toggle on they are the values in
+                        # force, so they are black; with it off the line is still there, greyed** — the
+                        # box keeps its three rows and its place on the grid either way (founder, 8 Dec)
                         import datetime
                         now = datetime.date.today()
                         when = f"{now.day} {now.strftime('%b')}"
-                        texts.append(row_div(y, (
-                            f'<span class="pills"><span class="muted">{esc(when)}</span>'
-                            f'<span class="muted">11:59 pm</span></span>')))
+                        if control == "example_when_off":
+                            inner = (f'<span class="off">{esc(when)}</span>'
+                                     f'<span class="off">11:59 pm</span>')
+                        else:
+                            inner = (f'<span style="color:#000000">{esc(when)}</span>'
+                                     f'<span style="color:#000000">11:59 pm</span>')
+                        texts.append(row_div(y, f'<span class="pills">{inner}</span>'))
                     elif control == "empty_field":
                         # an empty gate field: the word that fills it, plain, no box
                         texts.append(row_div(y, f'<span class="lab muted">'

@@ -233,6 +233,12 @@ written, so the month grid has no header row yet.
    state that shows a gate set; it now carries the id **S5c**, and the empty menu is one spec entry away if it
    is ever wanted back.
 
+18. **The due line is present in both states, and only its ink changes** (founder, 8 Dec). With the
+   due-date toggle **off**, the line still exists — greyed, `opacity .5` — so the card keeps three fields and
+   the same box as its neighbour; with it **on**, the values are **black**, because they are the values in
+   force. S5d and S5e are therefore the same 4-section box on the same line, one state apart, which is what
+   makes the pair judgeable at all.
+
 **And the alignment rule:** nothing else inside a panel is centred. A descriptor goes **left**, its control goes
 **right**; a lone option word goes left. The time wheel was moved to the right on this rule.
 
