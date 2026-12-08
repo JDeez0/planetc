@@ -201,6 +201,16 @@ rule matters: cheap to change is not the same as mine to change.
 
 The project is generated, the render is one CI job, and the checks are local (D-112…D-115).
 
+**First tab of every session** (D-240): serve the repository root and open the master sheet —
+
+```bash
+cd ~/projects/planetc && (pgrep -f "http.server 8766" >/dev/null || (setsid nohup python3 -m http.server 8766 >/tmp/planetc-paper.log 2>&1 &))
+# then open http://localhost:8766/   ← the master sheet: where the work is, where the truth is, how a change is made
+```
+
+It links the ghost sheet (where design happens), the render pass, and the truth table; it also states the two
+things that bite — the sheet is a locator and not a judge, and `check.sh` parses rather than builds.
+
 ```bash
 scripts/check.sh                      # the canon checks itself; run before every commit
 python3 scripts/gen-tokens.py         # tokens.json → Tokens.generated.swift + values.md

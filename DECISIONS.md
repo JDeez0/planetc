@@ -282,6 +282,7 @@ may be built on them.
 237. 2026-12-07 — Every screen counts: the row's number includes its primary
 238. 2026-12-07 — The audit: what the project keeps, and what it stops carrying
 239. 2026-12-07 — The audit closes: all three product calls stay as they are
+240. 2026-12-07 — The master sheet: one page that says where the work is
 
 ## Current truth (read first)
 
@@ -6264,3 +6265,30 @@ same audit being run again in three weeks: the next pass will find the same dupl
 instead of re-deciding it.
 
 **Status:** decided by the founder, recorded by assistant.
+
+## 2026-12-07 — The master sheet: one page that says where the work is
+
+**Decision.** `index.html` at the repository root is **the master sheet**, served at
+`http://localhost:8766/`, and it is **the first thing opened in a session**. `AGENTS.md` §2d carries the command
+that serves it and the instruction to open it.
+
+It holds five things: **where we are** (design phase; variants being built one at a time on the ghost sheet),
+**the working tabs** (ghost sheet, render pass, and the two older pages, each with what it is *for*), **where the
+truth lives** (a table: product, decisions, open questions, values, positions, words, coverage, edge cases,
+sessions, method — each with its one home), **how a change is made** (edit the data → regenerate → look for free →
+say why → gate → render only when look is in doubt), and **the screens and what each is for**, with their variants.
+
+**Why a page and not a paragraph in a readme.** The work alternates between five artefacts and eleven documents,
+and every session begins by re-establishing which is which. A master page makes that a glance instead of a
+re-reading, and — because it is served from the same root as everything else — one URL opens the whole
+environment: the master page, then any tab from it.
+
+**What it is careful to say.** Both lessons of the last two passes are on it, in the reader's words: *the ghost
+sheet is a locator and not a judge* (D-239), and *the gate parses, it does not build* (D-238). A page that lists
+only the tools would let both traps be walked into again.
+
+**Not generated.** It is one hand-written file of ~120 lines with no facts that a script owns: the counts and the
+screen roles are prose, and if they drift `check.sh` does not care — so it states no count that a checker already
+holds except in one "where we are" line, which is the line to update at the end of a session.
+
+**Status:** built by assistant, structure chosen to answer "where do I go next" in one screen.
