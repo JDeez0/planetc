@@ -552,9 +552,13 @@ def main(argv):
 
     missing = []
 
-    def svg_text(text, x, y, size, weight, colour, anchor="start", track=0):
+    def svg_text(text, x, y, size, weight, colour, anchor="start", track=0, baseline=None):
+        """`baseline` is the SVG `dominant-baseline`: pass `central` to centre a glyph on the point
+        instead of sitting it on a baseline, which is the only way to be *precisely* centred — the
+        cap-height arithmetic cannot know the font's real metrics."""
+        dom = f' dominant-baseline="{baseline}"' if baseline else ""
         return (
-            f'<text x="{x:g}" y="{y:g}" text-anchor="{anchor}" fill="{colour}" '
+            f'<text x="{x:g}" y="{y:g}" text-anchor="{anchor}" fill="{colour}"{dom} '
             f'font-family="-apple-system, system-ui, Segoe UI, sans-serif" '
             f'font-size="{size:g}" font-weight="{weight}" '
             f'letter-spacing="{track:g}">{html.escape(text)}</text>'
@@ -1625,13 +1629,17 @@ def main(argv):
                 digit = body_size * 0.6
                 badge_x = rail_r - digit - 6 - side
                 badge_y = base[0] - body_size * 0.7 / 2 - side / 2
+                # **The counter's grey, lightened, as a solid colour** (founder, 8 Dec): the same tile
+                # the System wears, one step lighter so it belongs on a light card, and *not* an
+                # opacity — a fill that borrowed the card behind it would change with the planet.
                 body.append(
                     f'<rect x="{badge_x:g}" y="{badge_y:g}" width="{side:g}" height="{side:g}" '
-                    f'rx="{radius:g}" fill="{ink}" opacity="0.16"/>'
+                    f'rx="{radius:g}" fill="{token(tokens, "color.text.faintLight", "#9A9AA4")}"/>'
                 )
-                body.append(svg_text("W", badge_x + side / 2,
-                                     badge_y + side / 2 + side * 0.58 * 0.36,
-                                     side * 0.58, ink, 700))
+                # and the letter is **centred on the tile's centre by the renderer** — cap-height
+                # arithmetic cannot know the font's real metrics, which is why it never looked exact
+                body.append(svg_text("W", badge_x + side / 2, badge_y + side / 2,
+                                     side * 0.58, 700, ink, anchor="middle", baseline="central"))
                 # line 2: the description, in the card's grey rather than the typed black
                 card_line(1, W.get("C-072", "math"), ink)
                 # line 3: the due date, or the repeat goal — **labelled**, and allowed to wrap

@@ -45,6 +45,7 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `color.swatch.11` | `#BEA955` | P | S1 |
 | `color.drop` | `#6E2F3D` | P | S5 |
 | `color.dropSun` | `#2F3A66` | P | S5 |
+| `color.text.faintLight` | `#9A9AA4` | P | S6 |
 | `type.weight.regular` | `400` | P | S1 |
 | `type.weight.medium` | `500` | P | S1 |
 | `type.weight.semibold` | `600` | P | S1 |

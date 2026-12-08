@@ -380,10 +380,13 @@ box is **191** tall (229.8…420.8) and every margin is the form's: **32** left,
 81…313 and anything right-aligned ends on 313. The type was not nudged to fit a box; the box was derived from the
 type.
 
-**The charge wears the counter's `W`, inverted for a light surface.** On the dark System the tile is grey and the
-letter near-black; on the card that is the wrong way round and the `W` disappears into its own square, so here the
-tile is the card's ink at **0.16** and the letter the ink itself. Tile and digit are both centred on the **optical
-middle** — the baseline less half a cap height — so they sit on one line rather than one riding high. And **the counter itself
+**The charge wears the counter's `W`, in the counter's own colour, one step lighter.** The tile is a **solid
+colour**, never an opacity — an opacity borrows whatever is behind it, so the same tile would change colour with the
+planet. `color.text.faintLight` (`#9A9AA4`) is the counter's `#5F5F6C` lightened 35 % toward white: same colour,
+less dark, still solid. The letter is **centred on the tile by the renderer** (`dominant-baseline="central"`),
+because cap-height arithmetic cannot know the font's real metrics — and that arithmetic was also why the letter
+looked wrong: **its weight and colour were being passed in the other's order**, so the `W` was drawn with
+`fill="700"`. And **the counter itself
 is on the card's screen**: the card is a popup over the System, so the gold total with its `W` stays in the top
 right where the System keeps it.
 

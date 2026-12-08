@@ -27,6 +27,7 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `color.text` | color | `#F2F2F5` | P | S1 | primary text on base |
 | `color.text.muted` | color | `#9C9CA8` | P | S1 | secondary |
 | `color.text.faint` | color | `#5F5F6C` | P | S1 | the spent state's word, if it exists (Q-02) |
+| `color.text.faintLight` | color | `#9A9AA4` | P | S6 | the counter's tile grey **lightened 35 % toward white, as a colour** — a solid fill for a light surface, where an opacity would borrow the thing behind it |
 | `color.sun.highlight` | number | `0.32` / `0.28` | P | S1 | where the sun's highlight sits. The sun has **no colour token**: it is the user's icon, so it is drawn in the colourway they picked (D-119) |
 | `color.accent` | color | `#BFD9FF` | P | S1→S5 | the `new plan` button's "very light / baby blue" (DESCRIPTION Part 1, S4) |
 | `color.sheet` | color | `#B6C8D8` | P | S1 | the plan sheet's surface, near end — low saturation so it reads as a surface, not a planet (D-154, D-155) |
