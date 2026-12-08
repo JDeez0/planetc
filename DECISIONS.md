@@ -287,6 +287,10 @@ may be built on them.
 242. 2026-12-07 — The rest of the platform goes on disk too: elements and surfaces
 243. 2026-12-07 — The remaining gaps close, and one of D-242's facts is withdrawn
 244. 2026-12-07 — Four gaps close and three platform myths die
+245. 2026-12-07 — The research becomes a build plan, and the check gets a beard
+246. 2026-12-08 — The design half of the research is written, and two registers disagree with it
+247. 2026-12-08 — Four rulings: what is behind the alert, whether the app speaks, one orientation, and the sentence
+248. 2026-12-08 — The render is batched by change-set, and the machine was never the scarce thing
 
 ## Current truth (read first)
 
@@ -6493,3 +6497,171 @@ than the symbol or text, never multiple controls, and ship both appearances even
 
 **Status:** compiled by assistant. Fourteen items remain in `API.md` §10, each marked as an absence. No screen, token
 or copy changed.
+
+## 2026-12-07 — The research becomes a build plan, and the check gets a beard
+
+**Decision.** `reference/` now holds the platform in high resolution and nothing said what it obliges, so **`BUILD.md`**
+is written: one page per place where a drawn value becomes a platform behaviour. It adds no surface, no element and no
+copy. It is a plan (D-195's rule: reference material never adds scope), and its own §13 names the risk that it becomes
+a backlog.
+
+The findings that changed something, rather than adding a paragraph:
+
+**1. The check cannot see the platform.** Gate 12 parses Swift; SwiftUI typechecks only on a Mac, and gate 14b checks
+*names*, not types. So `AVCaptureSession`, `DatePicker` and `PhotosPicker` are unverifiable here — and the next work
+introduces all three. `codemagic.yaml` already contains a second workflow running `xcodebuild build-for-testing`; it has
+been treated as a spare. **It is the compile gate**, to be run when a change introduces a platform type (S5, S8) and
+not per picture. Gate 12's note is to say *grammar, not semantics*.
+
+**2. The gate is five states, not one.** `.notDetermined` (the system prompts when the first `AVCaptureDeviceInput` is
+created, and does not block), `.denied`/`.restricted` (D-198's full-screen denial), live, **capturing** — the image
+arrives from an asynchronous delegate callback, so a step exists between shutter and the next screen whether or not one
+is designed — and **unavailable** (simulator, a render), which must look like a normal state. Until permission is
+granted the system vends **black frames**, so a black preview is ambiguous between three states and cannot be the
+drawing.
+
+**3. Q-14 changes shape.** D-198 said *straight to the keypad after the shutter*. The platform cannot deliver "no step",
+because the photo arrives from a callback. The founder's choice between looking first and going straight stands; the
+option "nothing at all" does not.
+
+**4. The day key must be a `(y,m,d)` triple** — `startOfDay` returns 01:00 where the clocks shift at midnight, so no
+instant is the boundary the model means (INV-014). And **DST is now nameable**: `.nextTimePreservingSmallerComponents`
++ `.first`, so 02:37 shows 03:37 rather than `.nextTime`'s 03:00, with no warning and no effect on throwing (INV-012).
+`Calendar.date(from:)` takes **no policy at all** and is banned as the slot-to-instant route.
+
+**5. The counter has a silent failure mode.** `monospacedDigit()` is `func monospacedDigit() -> Text` and does nothing
+if the face lacks fixed-width digits; there is no `Font.numerals`. A typeface choice can therefore produce a jittering
+counter on the screen where the number changing is the payoff. It is now Q-35 and a render test.
+
+**6. The System is illegible without sight.** No titles on the rings, silence at rest (D-91) — to VoiceOver that is a
+screen of unlabelled dots. An accessibility label is **not drawn**, so labels violate nothing the founder decided. Q-34
+asks it; INV-015 records it; S3 carries it, because that is where planets gain identity and 25 of them is too late.
+
+**7. Type scales, it never restacks.** `Layout` is absolute on a pinned canvas, so D-48's cap is a type-scale cap; at
+the cap body is 40 pt against 17 — 2.35× — and a scaled line box can collide with a pinned element. The composition is
+the invariant: if a bigger size breaks the arc, the cap moves, never the arc.
+
+**Also recorded:** the anti-checklist of platform vocabulary planetc does not adopt, so no session relitigates it (lists,
+system tab bar, `NavigationStack`, `.sheet` for the card, Liquid Glass on chrome, SF Symbols as the lexicon, system
+semantic colours, empty-state views) — with the one exception where matching the platform *is* the premium behaviour:
+the camera preview, the permission alert, the Settings link, the system keyboard, because there is no design in them.
+Six new questions (Q-32…Q-38), two invariants (INV-014, INV-015), three gate rows (EC-THROW-007…009), and the DST policy
+named in EC-TIME-010/011.
+
+**Not decided here**, and deliberately left to the founder: Increase Contrast (Q-32), the Dynamic Type wording (Q-33),
+labels (Q-34), the typeface test (Q-35), the minute interval (Q-36), the time picker's surface (Q-37), autocorrect on
+the title (Q-38). Each has a recommendation and a session. Nothing was built, rendered or run.
+
+**Status:** plan written by assistant; no screen, token or copy changed; no workflow triggered.
+
+## 2026-12-08 — The design half of the research is written, and two registers disagree with it
+
+**Decision.** `BUILD.md` answers *what the platform does on which screen*; `ARCHITECTURE.md` answers *what the app is
+made of*. Both refuse design, by design. That left the largest part of the research unplaced: **nine things the app
+must show that nobody has drawn**, and three places where the drawing as it stands contradicts a decision. `DESIGN.md`
+is the third half. It adds **no product rule, no element and no copy sentence**; every item ends at a constraint, a
+question, or something already drawn.
+
+### The finding that matters most, and it is a screen
+
+**The camera permission prompt has nothing behind it.** Until permission is granted, Apple's documented behaviour is
+that the system vends **black frames and silence** — and a black rectangle is equally the face of *denied* and of
+*session not started*. So unless we draw the backdrop, the first screen a new person ever sees is a black screen with a
+glass dialog on it, and that dialog is indistinguishable from a failure. `EC-THROW-007` already rules out a black
+preview; what was missing is the drawing that replaces it. It is now **Q-43**, and it lands in **S5, which is next**.
+
+**And the dialog's sentence is unwritten.** `NSCameraUsageDescription` is the one piece of copy the system renders
+verbatim, in its own typography, above a button we do not draw. It has been a recorded *requirement* since D-52 and has
+never been written. It is now **C-073** in `COPY.md` — the first copy slot that is an interface rather than a line —
+because the register is where an owed string becomes visible.
+
+### Two registers that disagree with the research, and neither was noticed
+
+1. **Q-33 and D-48 describe different projects.** D-48 says scaling is *capped, not supported* — *"sizes are pinned per
+   token"*, no scaling at all. Q-33 (and `BUILD.md` §8 as first written) said "a type-scale cap" at **2.35×**, which is
+   **AX3** — a size D-48 explicitly excludes. The published ramp is 17 → 23 (xxxLarge) → **28 (AX1, 1.65×)** → 33 →
+   40 (AX3). Corrected in both places: the choice is *pinned* or *a chosen cap*, and 2.35× is not an answer to a
+   question capped at AX1. The reasoning was always sound — a scaled line box can collide with a pinned element — only
+   the arithmetic was wrong.
+2. **INV-015 supersedes a decided exclusion.** D-48 item 3: *"Nothing else. No VoiceOver labelling pass… beyond what
+   SwiftUI gives for free."* INV-015 asserts labels on every interactive element. The invariant was written as though
+   ratified; it is `open`, and the row now says **it needs a founder's ruling** (Q-34, Q-41). And the labels are
+   **copy before they are code**: D-119 bans naming the centre a sun, so the first thing accessibility needs is a word.
+
+### The rest of the missing surfaces, named
+
+The gate is **five screens and three are blank** (prompt, capturing, unavailable — Q-39 owns the third). The dim state
+is **opacity only**, which is the one channel Increase Contrast exists to override, so the cheap mitigation is a
+non-opacity component (Q-32). The time picker has a **third option nobody had offered** — a wheel of our own, which
+D-205's hand-made form already permits (Q-37). The canvas is **402 × 874, which is iPhone 17 portrait**, so the app's
+orientation has been decided by a JSON file and never recorded (Q-42). And **glass** needs its rule narrowed: *no glass
+we draw*, because iOS 26 draws it for the alert, the keyboard and any picker we adopt — four screens where a paper sheet
+sits under borrowed glass and nobody has drawn the seam.
+
+**Also new, and about method:** `paper.py` draws type with its own metrics, so **text width is the third thing the
+sheet lies about** — after motion (D-191) and colour (D-193, D-194). The counter's digit width, line breaks and
+truncation cannot be judged on the sheet at all; they are render-only judgements.
+
+**Status:** plan written by assistant. Four new questions, one new copy slot, one invariant flagged for ratification,
+two corrections applied. **No screen, token, copy sentence or workflow changed; nothing was built, rendered or run;
+nothing committed.**
+
+## 2026-12-08 — Four rulings: what is behind the alert, whether the app speaks, one orientation, and the sentence
+
+**Decisions, all founder.** Four questions that S3 and S5 could not start without.
+
+**1. Behind the camera alert: the gate frame, inert (Q-43).** S5's own composition with the preview area
+empty and the shutter present but doing nothing. Chosen over a light field (a state S5 would not
+otherwise need) and over styled black (which concedes the app's first screen to the platform). The
+drawing problem is exact: **an empty rectangle has to look intentional**, because the black the platform
+vends until permission is granted is the same colour as a failure — and the same as *denied*.
+
+**2. VoiceOver: the minimum that complies, and no voice (Q-41, Q-34).** *"Whatever the minimum possible is
+to comply with Apple, but otherwise no voice, anything."* Every element we draw that responds to touch is
+reachable and activatable — a label and a trait — and **nothing announces**: the payout stays silent at
+impact, no hint text exists, and no accessibility copy is written, because a planet's label is its own
+title and the centre takes its colourway's name rather than the word D-119 bans. This **keeps D-48 item 3
+standing** rather than superseding it: `INV-015` is waived down to operability with that carve-out
+recorded, and the tonal objection the question existed to test is answered — the app will not speak at
+its quietest moment.
+
+**3. Portrait only, recorded (Q-42).** The composition is 402 × 874 and iPhone 17 is the device. Rotation
+is locked; iPhone Air and 17 Pro Max are **not supported in v1**, because they are different compositions
+rather than other sizes of this one. Written into `PLAN.md` §8b, where scope belongs, instead of being
+implied by `layout.json`.
+
+**4. The camera sentence: three drafts, founder picks (Q-44).** Delegated once, as the gate words were
+(D-199), with the veto intact. Three one-sentence candidates sit in `COPY.md` C-073 and `QUESTIONS.md`
+Q-44; all three say only what the camera is for, and none promises privacy, value or delight. Then the
+pick fills the slot and S5 can be rendered faithfully.
+
+**Status:** decided by founder. Two registers updated in place, `PLAN.md` §8b added, `DESIGN.md` §2.1/§3.2
+and `BUILD.md` §9 rewritten to the narrower rulings. No screen, token or workflow run; nothing built or
+rendered.
+
+---
+
+## 2026-12-08 — The render is batched by change-set, and the machine was never the scarce thing
+
+**Decision.** The batch rule in `AGENTS.md` §2d is now arithmetic, not taste. A render run costs ~9 min
+and renders **every** beat, because `RenderTests` walks `.allCases`; the month has 500 min, so ~55 runs;
+a compile run is ~2 min.
+
+**Two consequences, and the second is the point.**
+
+1. **Adding screens to a batch is free.** So the batch should be as wide as the pending judgement, and
+   hoarding changes to "save minutes" costs the same minutes while destroying attribution.
+2. **The machine is not scarce — a judgement is.** The aim is *one question per run*, not the fewest
+   runs. A render showing three wrong things from one commit cannot be read.
+
+**The rules.** The unit is a **change-set**: one row on the sheet (a primary and its variants) or one
+shared token family. **One axis per batch** — geometry, colour or type, never two — so a failure is
+attributable. **Always include the parent** of a variant, plus one known-good screen as a control, since
+a run draws everything and a control that moved means the change was global. **Never batched**: a change
+introducing a platform type (compile gate, ~2 min — a type error blocks all that follows), a question
+about a number (`verify.py` and the sheet), or a token value change with no shape change. **Staleness is
+a watermark**: the dated directory under `design-notes/renders/` is the last time anything was judged,
+and because one run redraws everything, one batch clears it. **Copy still needs a run when its length
+changes** — a string is type, and the sheet cannot see a wrap.
+
+**Status:** decided by assistant, recorded for the founder to overrule. No workflow triggered.

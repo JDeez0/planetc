@@ -133,6 +133,7 @@ finished slot. S15 is therefore a gap-check, not the first writing (D-110).
 | C-054 | Empty score history | Score-history sheet | none |
 | C-056 | No iCloud account — device-only data | Shop, log empty state (D-10, D-94) | none |
 | C-065 | Sync did not resolve — the app opened on this phone's data | Launch (D-94, Q-21) | none |
+| C-073 | `NSCameraUsageDescription` — the one sentence iOS shows inside the camera permission alert | S5, the first screen | **Three candidates, founder picks (Q-44, delegated once):** (a) `planetc uses the camera to keep the photo a dub asks for.` (b) `planetc needs the camera to take the photo a dub keeps.` (c) `Photo for the dub you take. Nothing else.` — recommended (a). **The only copy the system renders verbatim**, in its own typography, above a button we do not draw (`DESIGN.md` §3.1). Required since D-52 |
 | C-066 | `Gate?` | S5 plan sheet | An option, in its own section; capitalised by the founder (6 Dec), a question since |
 | C-067 | `Date?` | S5 plan sheet | The left column of the date row (founder, 6 Dec; renamed from `Day` the same day, a question since) |
 | C-068 | `Time?` | S5 plan sheet | The right column of the date row; capitalised by the founder (6 Dec), a question since |

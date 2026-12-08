@@ -7,7 +7,7 @@ A lifetime score, a log of everything you threw, and no accounts — the data is
 yours, in your own iCloud.
 
 **Status:** design. No product code — that is a decision (D-104, narrowing D-23), not an unfinished
-job. **244 decisions** in `DECISIONS.md`: the product rules (D-1…D-99), the method and the render
+job. **248 decisions** in `DECISIONS.md`: the product rules (D-1…D-99), the method and the render
 pipeline (D-100…D-116), the atmosphere and the reference screens (D-117…D-194), the craft archive
 `reference/` (D-195), and the arc family's detail (D-196…D-237). Five screens are rendered and
 `scripts/verify.py` measures them; one token is locked. What is next is the loop told step by step in
@@ -34,6 +34,7 @@ work is, where each kind of truth lives, and how a change is made. Open it first
 | 3 | `PLAN.md` | The derived product model: objects, rules, loop, surfaces, undesigned list |
 | 4 | `DESCRIPTION.md` | The founder's description, verbatim. The source everything derives from |
 | 5 | `PROCESS.md` | How work is done: gates, the seven artifacts (§2c), the perfectionism rule, the readiness bar (§2d) |
+| 5c | `ARCHITECTURE.md` | **How it is built**: targets, the gate as a type, concurrency, data, the four verification tiers, sequencing | `BUILD.md` |
 | 5b | `WORKPLAN.md` | **The plan**: seventeen sessions S0…S16, five zoom levels, seven instruments, every rule hole and micro-detail assigned |
 | 5c | `FLOWS.md` | The queue of narrations, the founder's step-by-step words, and every transition and content list compiled from them (D-110) |
 | 5c | `USER-FACING.md` | The element ledger: 172 elements and behaviours, each with its states and its session |

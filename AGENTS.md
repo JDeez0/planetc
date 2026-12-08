@@ -245,8 +245,42 @@ scripts/render.sh                        # ~9 min: triggers `ios-render`, pulls 
 - **A view holds no position.** It names an element of `design/layout.json`; one unit (pt), one
   origin (the bottom-left of the canvas — x from the left edge, y *up* from the top of the foot
   band). A move is one number in that file, then `scripts/gen-layout.py` (D-127).
-- **One run, several screens.** A visual pass is a batch of three to six screens in one Codemagic
-  job, never one screenshot per exchange (D-43, D-44).
+- **One run, several screens.** A visual pass is a batch of screens in one Codemagic job, never one
+  screenshot per exchange (D-43, D-44). The batch rule is now arithmetic rather than taste (D-248):
+
+  | | The number |
+  |---|---|
+  | a render run | ~9 min, and it renders **every** beat (`RenderTests` walks `.allCases`) |
+  | the month's budget | 500 min ⇒ ~55 runs |
+  | a compile run | ~2 min |
+
+  **So adding screens to a batch is free, and the machine is not what is scarce — a judgement is.** The
+  aim is therefore *one question per run*, not the fewest runs. Hoarding changes to "save minutes"
+  costs the same minutes and loses attribution.
+
+  **The unit of a batch is a change-set**, and a change-set is one of two things: **one row** on the
+  sheet (a primary and its variants), or **one shared token family** across every screen it touches.
+  Nothing else is a batch.
+
+  **One axis per batch.** Geometry, colour or type — never two in one run. A render showing three
+  wrong things caused by one commit is a render you cannot read.
+
+  **Always include the parent.** A variant is only meaningful against the screen it varies, so a batch
+  containing S7b or S7c contains S7. Because a run draws everything anyway, also name one known-good
+  screen as the control — if it moved, the change was global.
+
+  **What is never batched**, because each is cheap enough to answer on its own: a change that
+  introduces a **platform type** (the compile gate, ~2 min — a type error blocks everything after it);
+  a question about a **number** (`verify.py` and the sheet, seconds); a **token value** change with no
+  shape change (no run at all — but see staleness below).
+
+  **Staleness is a watermark, not a list.** The dated directory under `design-notes/renders/` is the
+  last time anything was judged. Every screen touched since is stale. Because one run redraws
+  everything, a single batch clears the whole watermark — which is the argument for batching rather
+  than for never batching.
+
+  **Copy still needs the render when length changes.** A string is type: if it can wrap, truncate or
+  collide at a pinned baseline, the sheet cannot tell you and the run can.
 - **Tier A only, for now.** A view that needs a material, a blur or a UIKit control fails the
   render test rather than lie about it; that is a Tier B screen and a cost to name (D-113).
 - **What costs what** (D-148, D-159). Three tiers, and most work needs none of them:
@@ -358,6 +392,7 @@ Canonical: playbook `METHOD.md` §2–3 and `STANDARD.md` §8.
 | How is work done? | `PROCESS.md` |
 | What is the product? | `PLAN.md` |
 | What does the evidence say? | `research/*.md` |
+| What will the platform *actually do*, and what does that oblige? | `BUILD.md` — plan, read when a screen touches a camera, a date, a digit, a colour or a type scale |
 | How do the best-looking apps get made? | `reference/` — archive, consult when a named element is being designed (D-195), never to add scope |
 | What happens, and what belongs on each screen? | `FLOWS.md` |
 | What does "good" mean? | playbook `STANDARD.md` |

@@ -248,6 +248,20 @@ settled (D-52, D-55–D-57, D-62, D-66); what is missing is layout.
     copy. Both paths now must exist (D-71, D-52).
 17. **The empty states** of every surface above.
 
+## 8b. Scope: one composition, one orientation
+
+**Decided 8 Dec (Q-42, D-247).** The app is **portrait only**, and the composition is pinned to a
+**402 × 874 pt canvas** — iPhone 17, the render device. Both halves are scope, not implementation:
+
+- **Portrait**: the arc's radius, the orbit field and the pinned baselines have no landscape form, and
+  the landscape safe-area insets differ (20 / 20 / 62 / 62 against 62 / 34 / 0 / 0). Rotation is locked
+  rather than supported badly.
+- **One canvas**: iPhone Air (420 × 912, a 68 pt top inset) and 17 Pro Max (440 × 956) are **not
+  supported in v1**. They are not "other sizes" of this composition; they are different compositions,
+  and serving them is a second design, not a resize.
+
+This is recorded because it was previously implied by a JSON file and by nothing else.
+
 ## 9. What is fixed
 
 Platform (D-7, D-20, D-21, D-8) · iCloud, no accounts (D-10) · exclusions (D-11…D-17,

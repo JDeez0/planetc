@@ -22,8 +22,8 @@ no single screen can see**.
 
 | ID | Case | Expected | Status |
 |---|---|---|---|
-| EC-TIME-010 | DST spring-forward: a 02:30 slot does not exist | Policy is the assistant's. RFC resolves 02:30→03:30; `Calendar` resolves 02:37→03:00 or 03:37 depending on matching policy | open |
-| EC-TIME-011 | DST fall-back: 01:30 happens twice | Unwritten | open |
+| EC-TIME-010 | DST spring-forward: a 02:30 slot does not exist | Policy is the assistant's and now has names (`BUILD.md` §5.2): **`.nextTimePreservingSmallerComponents` + `.first`**, so 02:37 shows 03:37, no warning, throw unaffected (INV-012). `.nextTime` — Apple's default — would collapse 02:37 to **03:00**, and `Calendar.date(from:)` cannot express either choice, so it is banned as the slot-to-instant route | open — recommendation made, decision not yet recorded |
+| EC-TIME-011 | DST fall-back: 01:30 happens twice | **`.first`** — the slot shows once, on the earlier occurrence, because the second is not a different plan. A day key is a `(y,m,d)` triple, so neither occurrence creates a second day (INV-014) | open — recommendation made |
 | EC-TIME-012 | A monthly plan on the 31st, in February | **Waived — moot.** `repeat` is `off / daily / weekly` only (D-82); no monthly rule exists, so there is no `BYMONTHDAY` case | waived |
 | EC-TIME-013 | 29 February on a yearly rule | **Waived — moot.** No yearly repeat in v1 (D-82) | waived |
 | EC-TIME-014 | Locale week start (Sunday vs Monday) | **Open for the month grid**, not for the rule engine: `Calendar.firstWeekday` is locale-derived and **settable** (`PROCESS.md` §2, `research/TIME.md` §weekdays), so the question is whether the Calendar grid follows the device locale or is pinned. Decided in WP-6 | open |
@@ -65,6 +65,9 @@ no single screen can see**.
 | EC-THROW-004 | Throw at the sun without holding | Pays 1. The arc never appears | D-73 |
 | EC-THROW-005 | Score keypad submitted empty | **Parked with the keypad** (process correction, 2026-12-07). The claim — that 1–999 with no zero key makes an empty submit impossible — holds only while the score is typed after the throw, which the founder has put in doubt | D-62, parked |
 | EC-THROW-006 | Camera gate with the device camera denied | A full-screen state: one line (C-055) and one button that opens Settings. The only blocking state in the app — the throw cannot proceed and the screen says so rather than offering a keypad that could never complete | D-198 |
+| EC-THROW-007 | Camera gate, permission not yet asked | The system's own alert appears when the first `AVCaptureDeviceInput` is created — not before — and it does not block the thread. Behind it is the gate's own frame, never a black preview (a black preview also means *denied* and *session not started*, so it cannot be the state) | `API.md` §6, `BUILD.md` §4 |
+| EC-THROW-008 | Camera gate with no camera at all (simulator, a render) | A normal drawing state, not an error: the gate frame renders without a preview, so S5 can be judged | `BUILD.md` §4 |
+| EC-THROW-009 | Shutter pressed, image not yet returned | The image arrives from an asynchronous delegate callback — `didFinishProcessingPhoto` — so a step exists between shutter and the next screen whether or not one is designed. It cannot be skipped | `API.md` §6, Q-14 |
 
 ## Data
 
