@@ -756,10 +756,15 @@ def main(argv):
                         text_at(cy1 - line_h / 2, words.get("C-069", "Color:"), body_size, ink,
                                 rail_l, label_w, "left")
                         grid_top = btop
+                        # **Ten discs, five to a row, as far apart as the stagger allows.** With the
+                        # half-pitch step (D-181) a five-disc row needs 4½ pitches plus one disc, so the
+                        # pitch is what is left over that: (206 − 28) / 4.5 = 39.6, a 11.6 pt gap against
+                        # the 7.6 that eleven discs allowed. One colour fewer buys a third more air,
+                        # and removing more would not widen it further — 4½ pitches is the ceiling.
                         grid_l = rail_l + label_w + gap         # the discs begin clear of the word
-                        pitch = (rail_r - grid_l - sw) / 5       # six discs fill what is left exactly
-                        grid_x2 = grid_l                        # the six-disc row
-                        grid_x = grid_l + pitch / 2             # the five-disc row, half a pitch in
+                        pitch = (rail_r - grid_l - sw) / 4.5
+                        grid_x2 = grid_l                        # the lower row
+                        grid_x = grid_l + pitch / 2             # the upper row, half a pitch in
 
                         ring = token(tokens, "chrome.swatch.ring", 8)
                         # S5 has the page's own blue chosen; S5b has the red, which is what the planet on
@@ -796,7 +801,7 @@ def main(argv):
                                 )
                         for col in range(5):
                             dot(col, grid_x + sw / 2 + col * pitch, cy1)
-                        for col in range(6):
+                        for col in range(5):
                             dot(5 + col, grid_x2 + sw / 2 + col * pitch, cy2)
                     elif isinstance(label, tuple):
                         # the vertical divider at the halfway line, in the same style (D-182)

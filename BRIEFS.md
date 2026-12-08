@@ -253,8 +253,11 @@ written, so the month grid has no header row yet.
    label on its own line cost the row its whole height, so the discs ran to the divider — *"not margined
    correctly from the bottom"*. Side by side the block is two rows tall (62 pt) in a 100 pt row and centres
    with **19 pt above and below**, exactly as it did before. The row stays released from the box margin
-   (field inset 16), so the word and eleven discs share 288 pt: the word takes 70, a 12 pt gap, and the six
-   discs divide the remaining 206 at a 35.6 pt pitch. `Color:`
+   (field inset 16), so the word and the discs share 288 pt: the word takes 70, a 12 pt gap, and the discs divide
+   the remaining 206. **Ten discs, five to a row** (founder, 8 Dec: "wider space between each dot"): with the
+   half-pitch step (D-181) a five-disc row needs 4½ pitches plus one disc, so the pitch is (206 − 28) / 4.5 =
+   **39.6** — a **11.6 pt gap** where eleven discs allowed only 7.6. Removing more would not widen it further;
+   4½ pitches is the ceiling while the stagger stays. `Color:`
    takes its own line at the row's left margin; the discs take the **whole content width** beneath it — six
    across, five above them stepped half a pitch (D-181) — with the pitch computed so the six fill the width
    exactly. **The row is released from the box's one margin** (founder, 8 Dec): it uses the narrower field inset
