@@ -376,8 +376,10 @@ have", and it is why the row has two screens rather than one with toggles.
 **The baselines sit on the grid, and the box follows them.** Each of the four lines has its baseline on a
 **40 pt gridline** — 15, 14, 13, 12 counting up from the foot — and `chrome.card.padV` (**20**) is measured from the
 first line's ascender and the last line's descender, so the border above and below is the same 20 either way. The
-box is **191** tall (229.8…420.8) and every margin is the form's: **32** left, **40** right, so the lines run
-81…313 and anything right-aligned ends on 313. The type was not nudged to fit a box; the box was derived from the
+box is **191** tall (229.8…420.8) and the lines run **81…320**: the left margin is the form's 32, but the right edge
+is the **x = 8 gridline** rather than the form's 40 pt margin, so everything right-aligned on the card — the charge,
+the W beside it, the due value, the goal value — nestles against 320 instead of stopping short of it (founder,
+8 Dec). The type was not nudged to fit a box; the box was derived from the
 type.
 
 **The charge wears the counter's `W`, in the counter's own colour, one step lighter.** The tile is a **solid

@@ -1636,7 +1636,9 @@ def main(argv):
                 top = base[0] - asc - pad_v
                 ph = (base[3] + line_h - asc + pad_v) - top
                 rail_l = px + inset
-                rail_r = px + pw - margin_r
+                # **the card's right edge is the x = 8 gridline** (founder, 8 Dec), so everything
+                # right-aligned on it nestles against 320 rather than stopping short of it
+                rail_r = 8 * 40
                 text_top = top + pad_v
 
                 rise = canvas["width"] * 0.09
