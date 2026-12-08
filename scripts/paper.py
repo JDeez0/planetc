@@ -1702,11 +1702,17 @@ def main(argv):
                                      side * 0.58, 700, ink, anchor="middle", baseline="central"))
                 # line 2: the description, in the card's grey rather than the typed black
                 card_line(1, W.get("C-072", "math"), ink)
-                # line 3: the due date, or the repeat goal — **labelled**, and allowed to wrap
+                # line 3: the due date, or the repeat goal. **The label hangs on the left margin and
+                # the value sits on the right edge** (founder, 8 Dec) — two elements on one baseline, so
+                # the two columns line up with every other right-aligned thing on the card.
                 if which == "due":
-                    card_line(2, W.get("C-099", "Due: ") + "8 Dec · 11:59 pm", ink)
+                    card_line(2, W.get("C-099", "Due:").rstrip(), ink)
+                    card_line(2, "8 Dec · 11:59 pm", ink, x=rail_l,
+                              width=rail_r - rail_l, align="right")
                 else:
-                    card_line(2, W.get("C-100", "Goal: ") + "1 time per day", ink)
+                    card_line(2, W.get("C-100", "Goal:").rstrip(), ink)
+                    card_line(2, "1 time per day", ink, x=rail_l,
+                              width=rail_r - rail_l, align="right")
                 # line 4: `Gate:` first, then the marks
                 # the marks are centred on the **word's optical middle**, which is the baseline less
                 # half a cap height — not on the line box's middle. That is the difference the founder

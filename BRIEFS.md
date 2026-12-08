@@ -390,9 +390,11 @@ looked wrong: **its weight and colour were being passed in the other's order**, 
 is on the card's screen**: the card is a popup over the System, so the gold total with its `W` stays in the top
 right where the System keeps it.
 
-**Labelled lines.** The third line reads `Due:   8 Dec · 11:59 pm` or `Goal:   1 time per day` — C-099 and
-C-100 each carry **three spaces** after the colon (the founder's "two more spaces"), and the card's text preserves
-them — and it wraps if it must. The fourth begins with **`Gate:`** (C-101) on the left
+**Labelled lines, split across the line.** The third line is **two elements on one baseline**: `Due:` or `Goal:`
+hangs on the **left margin**, and the value — `8 Dec · 11:59 pm` or `1 time per day` — sits on the **right edge**,
+so it lines up with the charge above it and every other right-aligned thing on the card. The label keeps its colon
+and nothing else; the trailing spaces that used to separate them are gone, because the separation is now the
+column. The fourth begins with **`Gate:`** (C-101) on the left
 margin — one space's distance to its marks, no trailing space — and the marks are centred on the **word's optical
 middle**, not on the line box's, which is the 1 pt of misalignment that showed. **The description is the card's grey**, not the typed black: only the title keeps
 the value's ink.
