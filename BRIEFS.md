@@ -249,6 +249,12 @@ written, so the month grid has no header row yet.
    force. S5d and S5e are therefore the same 4-section box on the same line, one state apart, which is what
    makes the pair judgeable at all.
 
+19. **The colour row stacks, because eleven discs and a word cannot share a line** (founder, 8 Dec). `Color:`
+   takes its own line at the row's left margin; the discs take the **whole content width** beneath it — six
+   across, five above them stepped half a pitch (D-181) — with the pitch computed so the six fill the width
+   exactly (72…328). The block is **centred vertically in its row**, and the row keeps the height it had, so the
+   sheet's box stays on the line it was approved on; the vertical gap tightened 8 → 6 instead.
+
 **And the alignment rule:** nothing else inside a panel is centred. A descriptor goes **left**, its control goes
 **right**; a lone option word goes left. The time wheel was moved to the right on this rule.
 

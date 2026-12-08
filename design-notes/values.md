@@ -109,7 +109,7 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `chrome.swatch.gap` | `16 pt` | P | S1 |
 | `chrome.swatch.labelWidth` | `68 pt` | P | S1 |
 | `chrome.swatch.ring` | `8 pt` | P | S1 |
-| `chrome.swatch.rowGap` | `8 pt` | P | S1 |
+| `chrome.swatch.rowGap` | `6 pt` | P | S1 |
 | `chrome.arcApex` | `480 pt` | P | S5 |
 | `chrome.field.panelWidth` | `304 pt` | P | S8 |
 | `chrome.field.dashWidth` | `28 pt` | P | S8 |

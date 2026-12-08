@@ -732,20 +732,29 @@ def main(argv):
                         label_w = token(tokens, "chrome.swatch.labelWidth", 70)
                         inset = token(tokens, "chrome.field.margin", 24)
                         row_gap = token(tokens, "chrome.swatch.rowGap", 8)
-                        block_h = sw * 2 + row_gap
-                        btop = y + (sec_here - block_h) / 2
                         rail_l = Tokens_cell + inset
                         rail_r = 9 * Tokens_cell - inset
-                        cy1, cy2 = btop + sw / 2, btop + sw + row_gap + sw / 2
-                        text_at(cy1 - line_h / 2, words.get("C-069", "Color:"), body_size, ink,
-                                rail_l, label_w, "left")
-                        # The eleven discs are laid out **from the right**, so the row ends on the same
-                        # 24 pt margin as every other element: six across the bottom, five above it,
-                        # stepped half a pitch so each disc sits in the gap below (D-181). Placing from
-                        # the left put the last disc on the box's edge instead of the margin.
-                        pitch = sw + gap
-                        grid_x2 = rail_r - sw - 5 * pitch        # the six-disc row
-                        grid_x = grid_x2 + pitch / 2             # the five-disc row, half a pitch right
+                        content_w = rail_r - rail_l
+
+                        # **The label has its own line, and the discs have the whole width.** Side by
+                        # side, eleven discs and a word cannot both fit: laid out from the right they
+                        # ran over `Color:` (founder, 8 Dec). So the word sits above, and the discs
+                        # divide the row's full content width — six across, five above them stepped
+                        # half a pitch, each disc in the gap below (D-181).
+                        # the block — a line for the word, then two rows of discs — is **centred
+                        # vertically in its row**, so it sits inside the margin rather than being
+                        # pinned to the top of it and spilling past the divider
+                        label_line = body_size * 1.41
+                        block_h = label_line + row_gap + sw * 2 + row_gap
+                        btop = y + (sec_here - block_h) / 2
+                        label_cy = btop + label_line / 2
+                        text_at(label_cy - line_h / 2, words.get("C-069", "Color:"), body_size, ink,
+                                rail_l, content_w, "left")
+                        grid_top = btop + label_line + row_gap
+                        cy1, cy2 = grid_top + sw / 2, grid_top + sw + row_gap + sw / 2
+                        pitch = (content_w - sw) / 5             # six discs fill the width exactly
+                        grid_x2 = rail_l                        # the six-disc row
+                        grid_x = rail_l + pitch / 2              # the five-disc row, half a pitch in
 
                         ring = token(tokens, "chrome.swatch.ring", 8)
                         # S5 has the page's own blue chosen; S5b has the red, which is what the planet on
@@ -781,9 +790,9 @@ def main(argv):
                                     f'fill="none" stroke="{ink}" stroke-width="{sep_w:g}"/>'
                                 )
                         for col in range(5):
-                            dot(col, grid_x + sw / 2 + col * (sw + gap), cy1)
+                            dot(col, grid_x + sw / 2 + col * pitch, cy1)
                         for col in range(6):
-                            dot(5 + col, grid_x2 + sw / 2 + col * (sw + gap), cy2)
+                            dot(5 + col, grid_x2 + sw / 2 + col * pitch, cy2)
                     elif isinstance(label, tuple):
                         # the vertical divider at the halfway line, in the same style (D-182)
                         body.append(

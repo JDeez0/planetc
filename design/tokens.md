@@ -86,7 +86,7 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `chrome.button.padX` | dimension | `14pt` | P | S1 | the `continue` button's horizontal padding, each side |
 | `avatar.diameter` | dimension | `56pt` | P | S1→S12 | the five circles offered in onboarding S2, and the sun's avatar thereafter |
 | `chrome.field.height` | dimension | `80pt` | P | S1 | a field section's height — two cells, so every divider falls on a 40 pt line (D-168) |
-| `chrome.field.pickerHeight` | dimension | `100pt` | P | S1 | the colour picker's section, 20 taller than the rest so its label can sit above two rows (D-179) |
+| `chrome.field.pickerHeight` | dimension | `100pt` | P | S8 | the colour row's height — unchanged, so the sheet's box stays on the line it was approved on; a line for `Color:` and two rows of discs fit inside it (founder, 8 Dec) |
 | `chrome.sheet.blockBottom` | dimension | `104pt` | P | S1 | the sheet's form block stands this far off its curved base |
 | `chrome.field.columnLeft` | dimension | `120pt` | P | S1 | the centre of a pair's left word, on x = 3 (D-182) |
 | `chrome.field.columnRight` | dimension | `280pt` | P | S1 | the centre of a pair's right word, on x = 7 (D-182) |
