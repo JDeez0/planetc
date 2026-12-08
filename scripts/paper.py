@@ -277,6 +277,7 @@ PAGE = """<!doctype html>
   .opts .opt {{ text-align:center; min-width:0 }}
   /* a list item and an empty field both hang on the left margin, like the pill above them */
   .opt-line {{ flex:1 1 auto; text-align:left; white-space:nowrap }}
+  .caption {{ flex:1 1 auto; text-align:left; white-space:nowrap; font-weight:400 }}
   .pill.fill.muted {{ opacity:.78 }}
   .pills {{ display:flex; align-items:center; gap:{pillgap}px; margin-left:auto }}
   .pill {{ display:inline-flex; align-items:center; justify-content:center;
@@ -953,11 +954,13 @@ def main(argv):
                         (W.get("C-081", "custom"), "option"),
                     ]),
                     "goalOptions": (W.get("C-068", "Time?"), [
-                        (W.get("C-077", "Goal"), "numbers"),
+                        (W.get("C-077", "Goal"), "caption"),
+                        ("", "numbers"),
                         ("", "units"),
                     ]),
                     "chargeOptions": (W.get("C-089", "charge"), [
-                        ("", "tens"),
+                        ("", "tens1"),
+                        ("", "tens2"),
                     ]),
                     "charge": (W.get("C-089", "charge"), [
                         (W.get("C-089", "charge"), "slider"),
@@ -1146,22 +1149,31 @@ def main(argv):
                         body.append(
                             f'<rect x="{px:g}" y="{y:g}" width="{pw:g}" height="{sep_w:g}" fill="{ink}"/>'
                         )
-                    if control == "option":
-                        # an option nobody has chosen: a word, no box
-                        texts.append(row_div(y, lab(label)))
-                    elif control in ("numbers", "units", "tens"):
+                    if control == "caption":
+                        # a word that heads the rows beneath it, hung on the left margin like the list
+                        # items it introduces (the shape `Color:` already uses over the discs)
+                        texts.append(row_div(y, f'<span class="caption">{esc(label)}</span>'))
+                    elif control == "option":
+                        # an option is a **list item**, not a label: it hangs on the left margin so a
+                        # menu shares one left edge whatever each word's length
+                        texts.append(row_div(y, f'<span class="opt-line">{esc(label)}</span>'))
+                    elif control in ("numbers", "units", "tens1", "tens2"):
                         # **A selector laid out flat**, so the possibilities are visible rather than
-                        # implied: the goal's seven counts, its four units, the charge's ten steps.
-                        # The label keeps its column; the options share what is left, evenly.
+                        # implied. The strip takes **whatever the label leaves** — and when there is no
+                        # label it takes the whole rail, which is what the units and the charge steps
+                        # need: four words and ten numerals do not fit in a column beside a word.
                         if control == "numbers":
                             opts = [str(n) for n in range(1, 8)]
                         elif control == "units":
                             opts = [W.get("C-082", "days"), W.get("C-083", "weeks"),
                                     W.get("C-084", "month"), W.get("C-085", "year")]
+                        elif control == "tens1":
+                            opts = [str(n) for n in range(1, 6)]
                         else:
-                            opts = [str(n) for n in range(1, 11)]
+                            opts = [str(n) for n in range(6, 11)]
                         cells = "".join(f'<span class="opt">{esc(o)}</span>' for o in opts)
-                        texts.append(row_div(y, lab(label) + f'<span class="opts">{cells}</span>'))
+                        texts.append(row_div(y, (lab(label) if label else "")
+                                                + f'<span class="opts">{cells}</span>'))
                     elif control == "chosen":
                         # a value that *is* set: the whole row is the pill, with its tick inside it
                         texts.append(row_div(y, (
