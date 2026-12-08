@@ -342,3 +342,47 @@ Each is a question in `QUESTIONS.md`; none is answered here, and no drawing may 
 - **2026-12-08** — created for the create-plan sheet, from the founder's description given across three
   messages the same day, plus four rulings taken in the same exchange (six sections; the repeat side's
   Streak/Goal/Punishment; charge as the payout multiplier; label-and-dash as the empty state).
+
+---
+
+## B2 · The planet card
+
+### 1. Verbatim
+
+> now when the corresponding planet in the System is clicked on after it has been created through this process (the
+> process is finished by the user swiping down for the second time) it will pop up a card with 4 lines of
+> left-justified text, title, description, duedate or repeat goal (whichever the planet has) and symbols for the 3
+> types of gates(whichever the planet happens to have ) and then the charge in the upper right. all with exactly
+> consistent and perfect margins as we have worked on before, but less tall of sections, more compact but still
+> spacious and even/consistent
+
+### 2. Compiled
+
+**Four lines, left-justified, in one box:**
+
+| line | What it holds |
+|---|---|
+| 1 | **title** — and the **charge** in the upper right of the same line |
+| 2 | **description** |
+| 3 | **the due date** *or* **the repeat goal** — whichever this planet has |
+| 4 | **gate marks** — the symbols of the gates it demands, on the left edge |
+
+**A planet is one of two shapes**, so the card is two variants: `P0` (due, one gate) and `P0b` (repeat, all three
+gates). The fourth line carries whichever gates exist — that is the founder's "whichever the planet happens to
+have", and it is why the row has two screens rather than one with toggles.
+
+**Compact, not cramped.** The lines are `chrome.card.row` = **56** — shorter than a form's 80, because a card is
+read rather than filled in — and the box is 224 tall on the **17** line. Every margin is the form's: **32** left,
+**40** right, so the lines run 81…313 and anything right-aligned (the charge) ends on 313.
+
+**The gate marks are placeholders.** A camera (rect + lens), a comment (bubble + tail) and a score (three tally
+bars) are drawn as simple geometry, because the real lexicon is **S14's** and nobody has designed it. They are
+correct in position and size and will be replaced, not moved.
+
+### 3. Open
+
+1. Whether the card is dismissed by tapping outside, by a swipe, or by a close mark — none of it is described.
+2. What a card shows for a planet that has been hit today (the dim state, D-49) — the card is the one place the
+   dim state could be *said* rather than shown.
+3. Whether the four lines ever wrap: a long description has one 232 pt line here.
+

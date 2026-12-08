@@ -136,6 +136,14 @@ BEATS = [
     ]),
     ("S8", "close", [("marker", None, "S8 closes on a blurred System — the blur is the render's")]),
     ("S9", "open", [("counter", None), ("marker", None, "the tab bar appears — chrome, placed by tokens")]),
+
+    # The planet card: what a planet says when it is clicked after it exists (founder, 8 Dec). Two
+    # variants because a planet is one of two shapes — due once, or committed to a goal — and the
+    # fourth line carries whichever gates it demands.
+    ("P0", "planetCardDue", [("card", "plan.sheet", None, "due"),
+                             ("marker", None, "title · description · due · gates, and the charge upper right")]),
+    ("P0b", "planetCardRepeat", [("card", "plan.sheet", None, "repeat"),
+                                 ("marker", None, "the same card with a repeat goal in place of the due line")]),
 ]
 
 # What each primary screen is for, in one line — the row header's third line (D-234). The variants
@@ -151,6 +159,8 @@ ROLES = {
     "S7": "the hold: the arc, and the dub in the hand",
     "S8": "`good luck.` — the onboarding lets go",
     "S9": "the app itself, bar visible",
+    "P0": "the planet card: a due planet, clicked in the System",
+    "P0b": "the planet card: a repeat planet with its goal and its gates",
     "S5c": "the gate section, one gate set and the field for the next",
     "S5d": "the gate menu, opened",
     "S5e": "the time card: one time, nothing due",
@@ -1392,6 +1402,107 @@ def main(argv):
                             )
                 notes.append(f"{which} — a panel the form opens: title section, both colour steps, centred")
 
+            elif kind == "card":
+                # **The planet card** (founder, 8 Dec): four left-justified lines — title, description,
+                # the due date *or* the repeat goal, and the gates it demands — with the charge in the
+                # upper right. The rows are shorter than a form's (chrome.card.row, 56) because a card
+                # is read rather than filled in, but every margin is the form's: the same 32 and 40, the
+                # same label-free left edge, the same right edge for anything right-aligned.
+                _, element, copy_id, which = item
+                row = layout["elements"][element]
+                (xa, xv), = [(k, v) for k, v in row["x"].items()]
+                (ya, yv), = [(k, v) for k, v in row["y"].items()]
+                base_y = down(yv)
+                uid = "card-" + which
+                inset = token(tokens, "chrome.field.margin", 32)
+                margin_r = token(tokens, "chrome.field.marginRight", 40)
+                row_h = token(tokens, "chrome.card.row", 56)
+                sep_w = token(tokens, "chrome.separator.width", 0.5)
+                ink = token(tokens, "color.sheetInk", "#5E6B77")
+                typed = token(tokens, "color.sheetTyped", "#000000")
+                body_size = token(tokens, "type.size.statement.size", 22)
+                line_h = body_size * 1.41
+                box_r = token(tokens, "chrome.field.boxRadius", 20)
+                surf_near = token(tokens, "color.sheetPlan", "#E3AC83")
+                surf_far = token(tokens, "color.sheetPlanDeep", "#D79463")
+                box_near = token(tokens, "color.sheetBoxPlan", "#F0DDCE")
+                box_far = token(tokens, "color.sheetBoxPlanDeep", "#EED8C7")
+
+                pw = token(tokens, "chrome.field.panelWidth", 304)
+                px = (canvas["width"] - pw) / 2
+                ph = row_h * 4
+                top = canvas["height"] - 17 * 40          # four lines, so the 17 line
+                rail_l = px + inset
+                rail_r = px + pw - margin_r
+
+                rise = canvas["width"] * 0.09
+                path = (
+                    f'M 0 0 L {canvas["width"]} 0 L {canvas["width"]} {base_y - rise:g} '
+                    f'Q {canvas["width"] / 2:g} {base_y + rise * 0.15:g} 0 {base_y:g} Z'
+                )
+                body.append(
+                    f'<defs><filter id="sheetglow-{uid}" x="-10%" y="-10%" width="120%" height="120%">'
+                    f'<feGaussianBlur stdDeviation="{token(tokens, "chrome.sheet.glow", 24) / 3:g}"/></filter>'
+                    f'<linearGradient id="cardsurf-{uid}" x1="0" y1="0" x2="0" y2="1">'
+                    f'<stop offset="0" stop-color="{surf_far}"/><stop offset="1" stop-color="{surf_near}"/>'
+                    f'</linearGradient>'
+                    f'<linearGradient id="cardbox-{uid}" x1="0" y1="0" x2="0" y2="1">'
+                    f'<stop offset="0" stop-color="{box_far}"/><stop offset="1" stop-color="{box_near}"/>'
+                    f'</linearGradient></defs>'
+                    f'<path d="{path}" fill="{surf_near}" opacity="0.30" filter="url(#sheetglow-{uid})"/>'
+                    f'<path d="{path}" fill="url(#cardsurf-{uid})"/>'
+                    f'<rect x="{px:g}" y="{top:g}" width="{pw:g}" height="{ph:g}" rx="{box_r:g}" '
+                    f'fill="url(#cardbox-{uid})" stroke="{ink}" stroke-width="{sep_w:g}"/>'
+                )
+
+                def card_line(i, text, colour, size=body_size, x=None, width=None, align="left"):
+                    cy = top + row_h * (i + 0.5)
+                    xx = rail_l if x is None else x
+                    ww = (rail_r - rail_l) if width is None else width
+                    texts.append(
+                        f'<div class="copy" style="top:{cy - size * 1.41 / 2:g}px; left:{xx:g}px;'
+                        f' width:{ww:g}px; font-size:{size:g}px; line-height:{size * 1.41:g}px;'
+                        f' font-weight:400; color:{colour}; text-align:{align}">{html.escape(text)}</div>'
+                    )
+
+                # line 1: the title, and the charge in the upper right of the same line
+                card_line(0, W.get("C-071", "study"), typed)
+                card_line(0, "7" if which == "repeat" else "1", ink,
+                          x=rail_r - 60, width=60, align="right")
+                # line 2: the description
+                card_line(1, W.get("C-072", "math"), typed)
+                # line 3: the due date, or the repeat goal — whichever this planet has
+                card_line(2, "8 Dec · 11:59 pm" if which == "due" else "7 days", ink)
+                # line 4: the gates it demands, as marks on the left edge
+                cy = top + row_h * 3.5
+                marks = ("camera", "comment", "score") if which == "repeat" else ("camera",)
+                mx = rail_l
+                for m in marks:
+                    if m == "camera":
+                        body.append(
+                            f'<rect x="{mx:g}" y="{cy - 7:g}" width="20" height="14" rx="3" '
+                            f'fill="none" stroke="{ink}" stroke-width="{sep_w:g}"/>'
+                            f'<circle cx="{mx + 10:g}" cy="{cy:g}" r="3.5" fill="none" '
+                            f'stroke="{ink}" stroke-width="{sep_w:g}"/>'
+                        )
+                    elif m == "comment":
+                        body.append(
+                            f'<rect x="{mx:g}" y="{cy - 8:g}" width="20" height="13" rx="3" '
+                            f'fill="none" stroke="{ink}" stroke-width="{sep_w:g}"/>'
+                            f'<path d="M {mx + 5:g} {cy + 5:g} L {mx + 5:g} {cy + 10:g} '
+                            f'L {mx + 11:g} {cy + 5:g}" fill="none" stroke="{ink}" '
+                            f'stroke-width="{sep_w:g}" stroke-linejoin="round"/>'
+                        )
+                    else:
+                        for k in range(3):
+                            body.append(
+                                f'<rect x="{mx + k * 6:g}" y="{cy - 7:g}" width="{sep_w * 3:g}" '
+                                f'height="14" fill="{ink}"/>'
+                            )
+                    mx += 32
+                notes.append(f"the planet card — {'a due planet' if which == 'due' else 'a repeat planet with its goal'}"
+                             f" · four lines, charge upper right, gates as marks (S14 draws the real ones)")
+
             elif kind == "arc":
                 # The arc is the two things it connects, in their own colours: `arc.sunShare` of it from
                 # the left end over the top in the sun's, the rest in the planet's (D-208).
@@ -1688,7 +1799,7 @@ def main(argv):
             f'</figure>'
         )
         # A primary beat (S0, S1, …) opens a row; a variant (S3b, S5b, S7c) joins the row it belongs to
-        primary = re.fullmatch(r"S\d+", beat_id) is not None
+        primary = re.fullmatch(r"[A-Z]+\d+", beat_id) is not None
         if primary or not panels:
             panels.append({"id": beat_id if primary else None, "panels": []})
         panels[-1]["panels"].append(panel)
