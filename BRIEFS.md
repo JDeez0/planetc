@@ -180,6 +180,15 @@ written, so the month grid has no header row yet.
    buttons are two of equal width; a row that is *itself* the target — a gate option, a chosen gate — is one
    full-width pill; and an empty gate field is the same pill, dashed, because it is waiting rather than chosen.
 
+7. **The due line shows the example, right-aligned, in pill style** (founder, 8 Dec): on the one-time
+   side with the due toggle on, the bottom line carries **the current day** and **11:59 pm**, both drawn in
+   the pills rather than as two equal boxes side by side, and both **muted** because both are defaults.
+8. **A pill's padding is its own** (`chrome.pill.padX`, 18 pt against the button's 14), so a word is never
+   tight against the edge of the pill that holds it — `one time` and `repeat` were the visible cases.
+9. **Nothing is left blank.** An unset field shows a **default in the lighter face** — weight 300 and a third
+   of the ink gone — which is the form's one way of saying *this is what it will be unless you change it*.
+   A dash is what the form used before this ruling and is being replaced wherever a default exists (Q-52).
+
 **And the alignment rule:** nothing else inside a panel is centred. A descriptor goes **left**, its control goes
 **right**; a lone option word goes left. The time wheel was moved to the right on this rule.
 

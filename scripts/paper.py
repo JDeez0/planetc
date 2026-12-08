@@ -806,7 +806,7 @@ def main(argv):
                     "timeOneOn": (W.get("C-068", "Time?"), [
                         (W.get("C-074", "one time"), "segment_first"),
                         ("due date", "toggle_on"),
-                        ("", "pair"),
+                        ("", "example_when"),
                     ]),
                     "repeatLocked": (W.get("C-068", "Time?"), [
                         (W.get("C-076", "Streak"), "toggle_on"),
@@ -868,14 +868,20 @@ def main(argv):
                 rail_l = px + inset
                 rail_r = px + pw - inset
 
-                def label_at(cy, text, size=body_size, colour=None, x=None, width=None, align="left"):
+                def label_at(cy, text, size=body_size, colour=None, x=None, width=None, align="left",
+                             muted=False):
+                    # `muted` is the form's one way of saying *default, not chosen*: the lighter face
+                    # and a third of the ink gone, never a different colour (founder, 8 Dec)
                     x = rail_l if x is None else x
                     width = (rail_r - rail_l) if width is None else width
                     col = ink if colour is None else colour
+                    weight = 300 if muted else 400
+                    opacity = ' opacity="0.55"' if muted else ''
                     texts.append(
                         f'<div class="copy" style="top:{cy - size * 1.41 / 2:g}px; left:{x:g}px;'
                         f' width:{width:g}px; font-size:{size:g}px; line-height:{size * 1.41:g}px;'
-                        f' font-weight:400; color:{col}; text-align:{align}">{html.escape(text)}</div>'
+                        f' font-weight:{weight}; color:{col};{opacity} text-align:{align}">'
+                        f'{html.escape(text)}</div>'
                     )
 
                 # **Anything a person can touch is a pill** (founder, 8 Dec): one thin hairline, one
@@ -883,24 +889,28 @@ def main(argv):
                 # The height and padding are the button's, the stroke is the separator's, so a pill
                 # cannot drift from the rest of the form.
                 pill_h = token(tokens, "chrome.button.height", 44)
-                pill_pad = token(tokens, "chrome.button.padX", 14)
+                pill_pad = token(tokens, "chrome.pill.padX", 18)
                 pill_gap = token(tokens, "chrome.swatch.gap", 16)
                 pill_r = pill_h / 2
 
                 def text_width(text, size=body_size):
                     return len(text) * size * 0.42
 
-                def pill(right_x, cy, text, size=body_size, dashed=False, align="right", width=None):
-                    """One pill around `text`, its right edge on `right_x`. Returns its left edge."""
+                def pill(right_x, cy, text, size=body_size, dashed=False, align="right",
+                         width=None, muted=False):
+                    """One pill around `text`, its right edge on `right_x`. Returns its left edge.
+                    `muted` draws the word in the lighter face: a **default**, not a choice."""
                     w = width if width is not None else text_width(text, size) + 2 * pill_pad
                     x = right_x - w
                     body.append(
                         f'<rect x="{x:g}" y="{cy - pill_h / 2:g}" width="{w:g}" height="{pill_h:g}" '
                         f'rx="{pill_r:g}" fill="none" stroke="{ink}" stroke-width="{sep_w:g}"'
+                        + (' opacity="0.55"' if muted else '')
                         + (' stroke-dasharray="4 4"' if dashed else '') + '/>'
                     )
                     if text:
-                        label_at(cy, text, size=size, colour=ink, x=x, width=w, align="center")
+                        label_at(cy, text, size=size, colour=ink, x=x, width=w,
+                                 align="center", muted=muted)
                     return x
 
                 def pill_row(cy, text):
@@ -976,6 +986,17 @@ def main(argv):
                             f'height="{pill_h:g}" rx="{pill_r:g}" fill="none" stroke="{ink}" '
                             f'stroke-width="{sep_w:g}" stroke-dasharray="4 4"/>'
                         )
+                    elif control == "example_when":
+                        # **The example the founder asked to see** (8 Dec): the due date defaults to
+                        # today and the time to 11:59 pm, and both are drawn right, in the pill style
+                        # rather than as two equal boxes. A date has no copy slot yet (C-048 is the
+                        # month header's format, unwritten), so the day and a short month are shown as
+                        # the value and the format is Q-53.
+                        import datetime
+                        now = datetime.date.today()
+                        when = f"{now.day} {now.strftime('%b')}"
+                        time_left = pill(rail_r, cy, "11:59 pm", muted=True)
+                        pill(time_left - pill_gap, cy, when, muted=True)
                     elif control == "pair":
                         bw = (rail_r - rail_l - pill_gap) / 2
                         for k in range(2):
