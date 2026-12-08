@@ -956,7 +956,7 @@ def main(argv):
                         ("", "units"),
                     ]),
                     "charge": (W.get("C-089", "charge"), [
-                        ("", "charge_wheel"),
+                        (W.get("C-092", "points"), "charge_wheel"),
                     ]),
                     "datePicker": (W.get("C-067", "Date?"), [
                         ("", "monthgrid"),
@@ -1348,21 +1348,21 @@ def main(argv):
                             f' text-align:center">:</div>'
                         )
                     elif control == "charge_wheel":
-                        # **The charge in the same style as the time wheel** (founder, 8 Dec): one
-                        # column of values, the one in force in full ink and its neighbours faded, laid
-                        # out on the same right edge. The default is 1, so it is the foot of the range
-                        # and there is nothing below it.
+                        # **The charge in the time wheel's style** (founder, 8 Dec): the value in force
+                        # is centred in the row, the value above it shaded, and — because 1 is the foot
+                        # of the range — the slot below is **empty**, which is what a real wheel does at
+                        # its end. The column sits **slightly left of the box's axis** so the `points`
+                        # label can be right-aligned on 160 like every other section's.
+                        texts.append(row_div(y, lab(label)))     # `points`, right-aligned on 160
                         col_w = 50.0
                         cy = y + h_here / 2
-                        cx = rail_r - col_w
-                        for k, v in enumerate(("3", "2", "1")):
-                            strong = v == "1"
-                            dy = (2 - k) * line_h
+                        cx = 197 - col_w / 2                    # centred on 197, four left of the box
+                        for v, dy, strong in (("2", -line_h, False), ("1", 0, True)):
                             texts.append(
-                                f'<div class="copy" style="top:{cy - dy - body_size * 0.7:g}px;'
-                                f' left:{cx:g}px; width:{col_w - 6:g}px; font-size:{body_size:g}px;'
+                                f'<div class="copy" style="top:{cy + dy - body_size * 0.7:g}px;'
+                                f' left:{cx:g}px; width:{col_w:g}px; font-size:{body_size:g}px;'
                                 f' line-height:{body_size * 1.41:g}px; font-weight:400; color:{ink};'
-                                f' opacity:{1 if strong else 0.78}; text-align:right">{v}</div>'
+                                f' opacity:{1 if strong else 0.78}; text-align:center">{v}</div>'
                             )
                 notes.append(f"{which} — a panel the form opens: title section, both colour steps, centred")
 

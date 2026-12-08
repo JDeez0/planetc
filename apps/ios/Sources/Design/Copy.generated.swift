@@ -126,6 +126,9 @@ enum Copy {
     /// C-091 · The gate field, before any gate is chosen
     static let c091 = "select"
 
+    /// C-092 · The charge row's label
+    static let c092 = "points"
+
     /// C-021 · S5 plan sheet
     static let c021 = "Title?"
 
