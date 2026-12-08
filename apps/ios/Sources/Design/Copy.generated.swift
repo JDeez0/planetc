@@ -150,6 +150,9 @@ enum Copy {
     /// C-101 · The planet card, fourth line, first thing
     static let c101 = "Gate: "
 
+    /// C-102 · The main screen, above the System
+    static let c102 = "gen"
+
     /// C-021 · S5 plan sheet
     static let c021 = "Title?"
 

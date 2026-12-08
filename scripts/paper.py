@@ -151,6 +151,7 @@ BEATS = [
     # every other row is a surface *of* the app and this is the app.
     ("S11", "systemBar", [("born", None, ""),
                           ("counter", None),
+                          ("genmark", None),
                           ("tabbar", None),
                           ("marker", None, "the System, complete, with the five tabs of D-24 beneath it")]),
 
@@ -1447,6 +1448,31 @@ def main(argv):
                                 f' opacity:{1 if strong else 0.78}; text-align:right">{v}</div>'
                             )
                 notes.append(f"{which} — a panel the form opens: title section, both colour steps, centred")
+
+            elif kind == "genmark":
+                # **The upward chevron and `gen`**, centred on the screen's axis with their feet on the
+                # y = 20.5 line (founder, 8 Dec). The chevron has **no base** — two strokes meeting at
+                # the apex — and the word follows it at the same baseline, so the pair reads as one mark.
+                size = token(tokens, "type.size.statement.size", 22)
+                ink = token(tokens, "color.sheetInk", "#5E6B77")
+                sep_w = token(tokens, "chrome.separator.width", 0.5)
+                word = W.get("C-102", "gen")
+                baseline = canvas["height"] - 20.5 * 40          # the y = 20.5 line
+                cw, gap = 18.0, 8.0                              # chevron width, and its gap to the word
+                tw = size * 0.55 * len(word)                     # near enough for a centred pair
+                left = canvas["width"] / 2 - (cw + gap + tw) / 2
+                apex = baseline - 14
+                body.append(
+                    f'<path d="M {left:g} {baseline:g} L {left + cw / 2:g} {apex:g} '
+                    f'L {left + cw:g} {baseline:g}" fill="none" stroke="{ink}" '
+                    f'stroke-width="{sep_w * 2:g}" stroke-linecap="round" stroke-linejoin="round"/>'
+                )
+                texts.append(
+                    f'<div class="copy" style="top:{baseline - size * 1.41 * 0.78:g}px;'
+                    f' left:{left + cw + gap:g}px; width:{tw + 20:g}px; font-size:{size:g}px;'
+                    f' line-height:{size * 1.41:g}px; color:{ink}; text-align:left">{html.escape(word)}</div>'
+                )
+                notes.append("the upward mark and `gen` — centred on 201, feet on the 20.5 line")
 
             elif kind == "tabbar":
                 # **The five tabs of D-24**, drawn to the app's own language: a hairline the width of the

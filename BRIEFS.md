@@ -430,6 +430,10 @@ translucent fill and no shadow: a **hairline the width of the screen** at the ba
 201 · 281.4 · 361.8), at `chrome.tabGlyph` (22). The five are Calendar · Plans · **System** · Shop · Profile, left
 to right (D-24, with Profile deferred by D-89) — **System live**, the other four at 0.45.
 
+**Above the System, one mark**: an upward chevron with **no base** — two strokes meeting at the apex — and the
+word **`gen`** (C-102) beside it. The pair is **centred on the screen's axis (201)** and its feet and baseline sit
+on the **y = 20.5 line** (54 from the top), so it belongs to the grid like everything else.
+
 **The marks are placeholders and their language is S14's.** A calendar (rect + header line), two stacked cards, the
 sun (circle + dot), a bag (rect + arc handle), and a head (circle + shoulders). They are correct in position, size
 and weight and will be **replaced, not moved** — the lexicon is the founder's and nobody has drawn it.
