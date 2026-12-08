@@ -114,6 +114,8 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `chrome.field.panelWidth` | `304 pt` | P | S8 |
 | `chrome.field.dashWidth` | `28 pt` | P | S8 |
 | `chrome.pill.padX` | `18 pt` | P | S8 |
+| `chrome.field.labelRight` | `160 pt` | P | S8 |
+| `chrome.field.valueRight` | `310 pt` | P | S8 |
 | `avatar.diameter` | `56 pt` | P | S1→S12 |
 | `grid.cell` | `40 pt` | P | S1 |
 | `dub.width` | `168 pt` | P | S1 |

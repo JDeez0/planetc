@@ -233,8 +233,11 @@ PAGE = """<!doctype html>
      between a word and its own edge varied by up to 8 pt from pill to pill — the inconsistency the
      founder saw on 8 Dec. A flex row and an inline-block pill cannot disagree with the text: the
      browser does the measuring, and the padding is exact at every word length. */
-  .prow {{ position:absolute; display:flex; align-items:center; gap:{pillgap}px }}
-  .prow .lab {{ flex:0 0 auto; white-space:nowrap }}
+  /* Two columns, and they are the only two x positions a section's contents may end on: labels
+     right-justified to `chrome.field.labelRight` (160), values to `chrome.field.valueRight` (310).
+     `padding-right` on the row is what makes the value column end there rather than at the box rail. */
+  .prow {{ position:absolute; display:flex; align-items:center; gap:{pillgap}px; box-sizing:border-box }}
+  .prow .lab {{ text-align:right; white-space:nowrap; overflow:hidden }}
   .pills {{ display:flex; align-items:center; gap:{pillgap}px; margin-left:auto }}
   .pill {{ display:inline-flex; align-items:center; justify-content:center;
            height:{pillh}px; padding:0 {pillpad}px; border-radius:{pillh}px;
@@ -242,9 +245,10 @@ PAGE = """<!doctype html>
   .pill.fill {{ flex:1 1 auto; justify-content:flex-start; padding-left:{pillpad}px }}
   .pill.muted {{ opacity:.55; font-weight:300 }}
   .pill.dashed {{ border-style:dashed }}
-  /* a default or an unchosen option: no box at all, and only a *very slightly* lighter ink than a
-     filled value — the pill is what says "set", so the colour does not have to shout it */
-  .muted {{ opacity:.72 }}
+  /* a default or an unchosen option: no box, and only a *very slightly* lighter ink than a filled
+     value. 0.78, not 0.55 — at 22 pt on this surface anything below ~0.7 stops being readable at a
+     glance, which is what "almost imperceptible" was (founder, 8 Dec) */
+  .muted {{ opacity:.78 }}
   .prow .tick {{ margin-left:auto }}
   /* the switch: a shape, not a field, so it keeps its pill */
   .sw {{ width:52px; height:30px; border-radius:30px; border:{sep}px solid {tint};
@@ -675,17 +679,21 @@ def main(argv):
                 # Six sections, in the founder's order (8 Dec, BRIEFS.md B1 §2): color, gate, time,
                 # charge, description, title. A section with nothing chosen shows its label and a faint
                 # dash, and nothing else — "label + faint dash", ruled the same day.
+                # (label, value, kind, size) — the label is the section's name and the value is what
+                # is in it, so a filled section shows both rather than replacing one with the other
                 rows = [
-                    ("swatches", None),
-                    (words.get("C-066", "Gate"), None),
-                    (words.get("C-068", "Time"), None),
-                    (words.get("C-089", "charge"), None),
-                    (words.get("C-072" if filled else "C-022", "Description"), None),
-                    (words.get("C-071" if filled else "C-021", "Title"), title_size),
+                    (words.get("C-069", "Color:"), None, "swatches", None),
+                    (words.get("C-066", "Gate?"), words.get("C-091", "select"), "default", None),
+                    (words.get("C-068", "Time?"), words.get("C-074", "one time"), "default", None),
+                    (words.get("C-089", "charge"), "1", "default", None),
+                    (words.get("C-022", "Description"),
+                     words.get("C-072") if filled else None, "field", None),
+                    (words.get("C-021", "Title"),
+                     words.get("C-071") if filled else None, "field", title_size),
                 ]
                 typed = token(tokens, "color.sheetTyped", "#000000")   # a value, not a prompt (D-203)
                 heights = [picker_h] + [sec] * 5
-                for i, (label, size) in enumerate(rows):
+                for i, (label, value, kind, size) in enumerate(rows):
                     y = top + sum(heights[:i])
                     sec_here = heights[i]
                     bottom = y + sec_here
@@ -694,7 +702,7 @@ def main(argv):
                             f'<rect x="{Tokens_cell:g}" y="{bottom:g}" '
                             f'width="{8 * Tokens_cell:g}" height="{sep_w:g}" fill="{ink}"/>'
                         )
-                    if label == "swatches":
+                    if kind == "swatches":
                         # ten swatches, five per row, one 12 pt gap on every side (D-180)
                         sw = token(tokens, "chrome.swatch.size", 32)
                         gap = token(tokens, "chrome.swatch.gap", 12)
@@ -756,44 +764,35 @@ def main(argv):
                         )
                         for name, cx in zip(label, (col_left, col_right)):
                             text_at(bottom - (sec_here + line_h) / 2, name, body_size, ink, cx - 60, 120, "center")
-                    elif label in (words.get("C-066"), words.get("C-068"), words.get("C-089")):
-                        # a section that has a default shows it, muted — never a blank (Q-52)
-                        default_value = {words.get("C-066"): words.get("C-091", "select"),
-                                         words.get("C-068"): words.get("C-074", "one time"),
-                                         words.get("C-089"): "1"}[label]
-                        cy = bottom - sec_here / 2
-                        text_at(cy - line_h / 2, label, body_size, ink, gutter,
-                                canvas["width"] - 2 * gutter, "center")
-                        # the default, in the lighter face — the form's one way of saying "unless you
-                        # change it" (founder, 8 Dec)
-                        texts.append(
-                            f'<div class="copy" style="top:{cy - line_h / 2:g}px;'
-                            f' left:{canvas["width"] / 2 + 46:g}px; width:120px;'
-                            f' font-size:{body_size:g}px; line-height:{line_h:g}px; font-weight:300;'
-                            f' color:{ink}; opacity="0.55"; text-align:left">'
-                            f'{html.escape(default_value)}</div>'
-                        )
-                    elif label not in (words.get("C-021"), words.get("C-022"),
-                                       words.get("C-071"), words.get("C-072")):
-                        # an unset section: the label, and a dash to its right in the same ink at half
-                        # strength. No hint sentence — the founder's ruling is that the form says what
-                        # is empty, not what could be there (BRIEFS.md B1 §2)
-                        dash_w = token(tokens, "chrome.field.dashWidth", 28)
-                        cy = bottom - sec_here / 2
-                        text_at(cy - line_h / 2, label, body_size, ink, gutter, canvas["width"] - 2 * gutter, "center")
-                        body.append(
-                            f'<rect x="{canvas["width"] / 2 + 46:g}" y="{cy - sep_w / 2:g}" '
-                            f'width="{dash_w:g}" height="{sep_w:g}" fill="{ink}" opacity="0.45"/>'
-                        )
                     else:
+                        # **Two columns.** The label is right-justified to `chrome.field.labelRight`
+                        # (160) and the value to `chrome.field.valueRight` (310) — the founder's two x
+                        # positions, applied here and in every panel, so a label and its value end on
+                        # the same two lines whatever section they belong to.
+                        rail_l_sheet = Tokens_cell + token(tokens, "chrome.field.inset", 16)
+                        rail_r_sheet = 9 * Tokens_cell - token(tokens, "chrome.field.inset", 16)
+                        lab_r = token(tokens, "chrome.field.labelRight", 160)
+                        val_r = token(tokens, "chrome.field.valueRight", 310)
                         s_here = size or body_size
-                        weight_here = 300 if size else 400      # the Title takes the lighter face (D-171)
-                        ink_here = typed if (filled and label in (words.get("C-071"), words.get("C-072"))) else ink
+                        # a typed value is the person's ink; a default is the muted ink; an empty
+                        # text field has nothing to show and no default to invent
+                        muted = kind == "default"
+                        ink_here = typed if (kind == "field" and filled and value) else ink
+                        value_html = ""
+                        if value:
+                            cls = "muted" if muted else ""
+                            value_html = (
+                                f'<span class="{cls}" style="margin-left:auto;'
+                                f' font-size:{s_here:g}px;'
+                                f' font-weight:{300 if (kind == "field" and size) else 400};'
+                                f' color:{ink_here}; text-align:right">{html.escape(value)}</span>'
+                            )
                         texts.append(
-                            f'<div class="copy" style="top:{bottom - (sec + s_here * 1.41) / 2:g}px;'
-                            f' left:{gutter:g}px; width:{canvas["width"] - 2 * gutter:g}px;'
-                            f' font-size:{s_here:g}px; line-height:{s_here * 1.41:g}px;'
-                            f' font-weight:{weight_here}; color:{ink_here}; text-align:center">{html.escape(label)}</div>'
+                            f'<div class="prow" style="top:{y:g}px; left:{rail_l_sheet:g}px;'
+                            f' width:{rail_r_sheet - rail_l_sheet:g}px; height:{sec_here:g}px;'
+                            f' padding-right:{rail_r_sheet - val_r:g}px">'
+                            f'<span class="lab" style="flex:0 0 {lab_r - rail_l_sheet:g}px">'
+                            f'{html.escape(label)}</span>{value_html}</div>'
                         )
                 notes.append(f"{element} — the surface, its rim, and the form")
             elif kind == "panel":
@@ -988,9 +987,21 @@ def main(argv):
                 def esc(t):
                     return html.escape(t)
 
+                lab_right = token(tokens, "chrome.field.labelRight", 160)
+                val_right = token(tokens, "chrome.field.valueRight", 310)
+                lab_w = lab_right - rail_l
+                pad_r = rail_r - val_right
+
                 def row_div(y, inner, style=""):
+                    # every row ends its label on 160 and its value on 310 — the two x positions the
+                    # founder named, and the only two a section's contents may end on
                     return (f'<div class="prow" style="top:{y:g}px; left:{rail_l:g}px;'
-                            f' width:{rail_r - rail_l:g}px; height:{sec:g}px;{style}">{inner}</div>')
+                            f' width:{rail_r - rail_l:g}px; height:{sec:g}px;'
+                            f' padding-right:{pad_r:g}px;{style}">{inner}</div>')
+
+                def lab(text, muted=False):
+                    return (f'<span class="lab{" muted" if muted else ""}" '
+                            f'style="flex:0 0 {lab_w:g}px">{esc(text)}</span>')
 
                 for i, (label, control) in enumerate(rows):
                     y = top + sec + i * sec
@@ -1000,7 +1011,7 @@ def main(argv):
                         )
                     if control == "option":
                         # an option nobody has chosen: a word, no box
-                        texts.append(row_div(y, f'<span class="lab">{esc(label)}</span>'))
+                        texts.append(row_div(y, lab(label)))
                     elif control == "chosen":
                         # a value that *is* set: the whole row is the pill, with its tick inside it
                         texts.append(row_div(y, (
@@ -1012,7 +1023,7 @@ def main(argv):
                     elif control.startswith("toggle_"):
                         on = control.endswith("on")
                         texts.append(row_div(y, (
-                            f'<span class="lab">{esc(label)}</span>'
+                            lab(label) +
                             f'<span class="pills"><span class="sw{" on" if on else ""}"></span></span>')))
                     elif control == "segment_first":
                         # the two sides of the toggle: the chosen one in a pill, the other plain
@@ -1023,23 +1034,23 @@ def main(argv):
                     elif control == "goal_locked":
                         # locked by the streak, so these are set values and they wear their pills
                         texts.append(row_div(y, (
-                            f'<span class="lab">{esc(label)}</span>'
+                            lab(label) +
                             f'<span class="pills"><span class="pill">7</span>'
                             f'<span class="pill">{esc(W.get("C-082", "days"))}</span></span>')))
                     elif control == "locked_all_lost":
                         texts.append(row_div(y, (
-                            f'<span class="lab">{esc(label)}</span>'
+                            lab(label) +
                             f'<span class="pills"><span class="pill">'
                             f'{esc(W.get("C-079", "all lost"))}</span></span>')))
                     elif control == "goal_open":
                         # Streak off, so nothing is set yet: the defaults, in the lighter ink, no box
                         texts.append(row_div(y, (
-                            f'<span class="lab">{esc(label)}</span>'
+                            lab(label) +
                             f'<span class="pills"><span class="muted">1</span>'
                             f'<span class="muted">{esc(W.get("C-082", "days"))}</span></span>')))
                     elif control == "punishment_menu":
                         texts.append(row_div(y, (
-                            f'<span class="lab">{esc(label)}</span>'
+                            lab(label) +
                             f'<span class="pills"><span class="muted">'
                             f'{esc(W.get("C-079", "all lost"))} ▾</span></span>')))
                     elif control == "example_when":
@@ -1105,7 +1116,7 @@ def main(argv):
                                     f'<div class="copy" style="top:{cy + dy - body_size * 0.7:g}px;'
                                     f' left:{cxx:g}px; width:{col_w - 6:g}px; font-size:{body_size:g}px;'
                                     f' line-height:{body_size * 1.41:g}px; font-weight:400; color:{ink};'
-                                    f' opacity:{1 if strong else 0.45}; text-align:right">{v}</div>'
+                                    f' opacity:{1 if strong else 0.78}; text-align:right">{v}</div>'
                                 )
                 notes.append(f"{which} — a panel the form opens: title section, both colour steps, centred")
 
