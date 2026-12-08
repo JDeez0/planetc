@@ -761,8 +761,12 @@ def main(argv):
                         # pitch is what is left over that: (206 − 28) / 4.5 = 39.6, a 11.6 pt gap against
                         # the 7.6 that eleven discs allowed. One colour fewer buys a third more air,
                         # and removing more would not widen it further — 4½ pitches is the ceiling.
+                        # the group sits a little **left of the content edge** (founder, 8 Dec): it
+                        # keeps its pitch and loses the flush right, which reads better than a row that
+                        # stops dead on the margin. The word's column and the gap give back the 14 pt.
                         grid_l = rail_l + label_w + gap         # the discs begin clear of the word
-                        pitch = (rail_r - grid_l - sw) / 4.5
+                        grid_r = rail_r - gap                   # and stop one gap short of the edge
+                        pitch = (grid_r - grid_l - sw) / 4.5
                         grid_x2 = grid_l                        # the lower row
                         grid_x = grid_l + pitch / 2             # the upper row, half a pitch in
 

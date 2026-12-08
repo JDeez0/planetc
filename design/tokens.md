@@ -94,7 +94,7 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `chrome.swatch.rowGap` | dimension | `8pt` | P | S1 | the gap between the two rows, tighter than the 16 between swatches so both rows sit 4 pt closer to y = 18.25 — which they were already centred on (D-190) |
 | `chrome.swatch.ring` | dimension | `8pt` | P | S1 | how much wider the selected swatch's ring is than the swatch — a hairline in the dividers' own style (D-188) |
 | `chrome.swatch.gap` | dimension | `16pt` | P | S1 | the one gap: between swatches, between rows, and above and below the block — so the spacing is even on every side (D-180) |
-| `chrome.swatch.labelWidth` | dimension | `68pt` | P | S1 | `Color:`'s column: 68 plus one gap of 16 is the 84 that holds the first swatch's centre at 154 (D-185) |
+| `chrome.swatch.labelWidth` | dimension | `60pt` | P | S8 | the `Color:` column's width — narrowed from 70 so the disc group could shift left without touching the word (founder, 8 Dec) |
 | `chrome.field.inset` | dimension | `16pt` | P | S1 | the form's inner rail, inside the box's edge — the dividers run the full box, the content stops here (D-178) |
 | `chrome.field.panelWidth` | dimension | `304pt` | P | S8 | the width of every sub-panel the form opens — 24 pt narrower than the 320 pt box it comes from, the same amount on all of them (founder, 8 Dec; D-249) |
 | `chrome.field.dashWidth` | dimension | `28pt` | P | S8 | the mark that stands in an unset section — the label and this, and nothing else (founder, 8 Dec: "label + faint dash") |

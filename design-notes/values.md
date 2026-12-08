@@ -107,7 +107,7 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `chrome.field.inset` | `16 pt` | P | S1 |
 | `chrome.field.pickerHeight` | `100 pt` | P | S1 |
 | `chrome.swatch.gap` | `16 pt` | P | S1 |
-| `chrome.swatch.labelWidth` | `68 pt` | P | S1 |
+| `chrome.swatch.labelWidth` | `60 pt` | P | S1 |
 | `chrome.swatch.ring` | `8 pt` | P | S1 |
 | `chrome.swatch.rowGap` | `6 pt` | P | S1 |
 | `chrome.arcApex` | `480 pt` | P | S5 |

@@ -254,7 +254,9 @@ written, so the month grid has no header row yet.
    correctly from the bottom"*. Side by side the block is two rows tall (62 pt) in a 100 pt row and centres
    with **19 pt above and below**, exactly as it did before. The row stays released from the box margin
    (field inset 16), so the word and the discs share 288 pt: the word takes 70, a 12 pt gap, and the discs divide
-   the remaining 206. **Ten discs, five to a row** (founder, 8 Dec: "wider space between each dot"): with the
+   the remaining 204. **The group stops one gap short of the content edge** (founder, 8 Dec) rather than
+   dying flush on it — it sits 132…328 in a 56…344 rail, and the word's column gave back 10 pt (70 → 60) so the
+   shift costs the label nothing. **Ten discs, five to a row** (founder, 8 Dec: "wider space between each dot"): with the
    half-pitch step (D-181) a five-disc row needs 4½ pitches plus one disc, so the pitch is (206 − 28) / 4.5 =
    **39.6** — a **11.6 pt gap** where eleven discs allowed only 7.6. Removing more would not widen it further;
    4½ pitches is the ceiling while the stagger stays. `Color:`
