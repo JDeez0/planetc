@@ -102,8 +102,10 @@ BEATS = [
                                   ("marker", None, "what a missed turn can cost: three options")]),
     ("S5l", "goalOptions", [("panel", "plan.sheet", None, "goalOptions"),
                             ("marker", None, "the goal's two variables: how many, and over what")]),
-    ("S5m", "charge", [("panel", "plan.sheet", None, "charge"),
-                       ("marker", None, "the charge slider, 1–10")]),
+    ("S5m", "unitsMenu", [("panel", "plan.sheet", None, "unitsMenu"),
+                          ("marker", None, "the goal's unit menu: four periods to commit over")]),
+    ("S5n", "charge", [("panel", "plan.sheet", None, "charge"),
+                       ("marker", None, "the charge: a wheel of three, the value in force centred")]),
     ("S6", "planetBorn", [
         ("born", None, "the planet arriving around the sun"),
         ("counter", None),
@@ -159,7 +161,8 @@ ROLES = {
     "S5j": "the time card: repeat, Streak off",
     "S5k": "the punishment menu, opened",
     "S5l": "the goal's two selectors, laid out",
-    "S5m": "the charge slider",
+    "S5m": "the goal's unit menu, opened",
+    "S5n": "the charge, as a wheel",
     "S6": "the plan becomes a planet in the System",
     "S7": "the hold: the arc, and the dub in the hand",
     "S8": "`good luck.` — the onboarding lets go",
@@ -274,6 +277,7 @@ PAGE = """<!doctype html>
   .opts .opt {{ text-align:center; min-width:0 }}
   /* a list item and an empty field both hang on the left margin, like the pill above them */
   .opt-line {{ flex:1 1 auto; text-align:left; white-space:nowrap }}
+  .opt-centre {{ flex:1 1 auto; text-align:center; white-space:nowrap }}
   .caption {{ flex:1 1 auto; text-align:left; white-space:nowrap; font-weight:400 }}
   .pill.fill.muted {{ opacity:.78 }}
   .pills {{ display:flex; align-items:center; gap:{pillgap}px; margin-left:auto }}
@@ -946,9 +950,15 @@ def main(argv):
                         (W.get("C-088", "score"), "option"),
                     ]),
                     "punishmentOptions": (None, [
-                        (W.get("C-079", "all lost"), "option"),
-                        (W.get("C-080", "day(s) missed lost"), "option"),
-                        (W.get("C-081", "custom"), "option"),
+                        (W.get("C-079", "all lost"), "option_c"),
+                        (W.get("C-080", "day(s) missed lost"), "option_c"),
+                        (W.get("C-081", "custom"), "option_c"),
+                    ]),
+                    "unitsMenu": (None, [
+                        (W.get("C-082", "days"), "option_c"),
+                        (W.get("C-083", "weeks"), "option_c"),
+                        (W.get("C-084", "month"), "option_c"),
+                        (W.get("C-085", "year"), "option_c"),
                     ]),
                     "goalOptions": (None, [
                         (W.get("C-077", "Goal"), "caption"),
@@ -977,9 +987,7 @@ def main(argv):
                 # proportions rather than a strip (founder, 8 Dec: "more of a proper square")
                 # the token is the block's whole height, so the row is the block less its title section
                 cal_h = token(tokens, "chrome.calendar.height", 328) - sec
-                charge_h = token(tokens, "chrome.charge.height", 120)
-                heights = [(cal_h if c == "monthgrid" else
-                            charge_h if c == "charge_wheel" else sec) for (_, c) in rows]
+                heights = [(cal_h if c == "monthgrid" else sec) for (_, c) in rows]
                 # a panel that is a **submenu of a submenu** carries no title (founder, 8 Dec): the
                 # thing that opened it already said what it is. Its box is then just its rows.
                 head = sec if title else 0
@@ -1155,6 +1163,10 @@ def main(argv):
                         # a word that heads the rows beneath it, hung on the left margin like the list
                         # items it introduces (the shape `Color:` already uses over the discs)
                         texts.append(row_div(y, f'<span class="caption">{esc(label)}</span>'))
+                    elif control == "option_c":
+                        # an option **centred** in its row (founder, 8 Dec) — the punishment menu and the
+                        # unit menu read as centred lists, where the gate menu stays hung on the margin
+                        texts.append(row_div(y, f'<span class="opt-centre">{esc(label)}</span>'))
                     elif control == "option":
                         # an option is a **list item**, not a label: it hangs on the left margin so a
                         # menu shares one left edge whatever each word's length
@@ -1354,15 +1366,20 @@ def main(argv):
                         # its end. The column sits **slightly left of the box's axis** so the `points`
                         # label can be right-aligned on 160 like every other section's.
                         texts.append(row_div(y, lab(label)))     # `points`, right-aligned on 160
+                        # the column sits a little further left than the box's axis, and its numerals are
+                        # right-aligned so they share the value column's edge like every other value
                         col_w = 50.0
                         cy = y + h_here / 2
-                        cx = 197 - col_w / 2                    # centred on 197, four left of the box
-                        for v, dy, strong in (("2", -line_h, False), ("1", 0, True)):
+                        cx = 160 - col_w / 2 + 20               # right edge on 200, clear of the label
+                        # the slots are a quarter of a section apart, so three of them fit inside a
+                        # standard 80 pt row — the charge is no taller than any other section
+                        dy_step = (sec - line_h) / 2
+                        for v, dy, strong in (("2", -dy_step, False), ("1", 0, True)):
                             texts.append(
                                 f'<div class="copy" style="top:{cy + dy - body_size * 0.7:g}px;'
                                 f' left:{cx:g}px; width:{col_w:g}px; font-size:{body_size:g}px;'
                                 f' line-height:{body_size * 1.41:g}px; font-weight:400; color:{ink};'
-                                f' opacity:{1 if strong else 0.78}; text-align:center">{v}</div>'
+                                f' opacity:{1 if strong else 0.78}; text-align:right">{v}</div>'
                             )
                 notes.append(f"{which} — a panel the form opens: title section, both colour steps, centred")
 

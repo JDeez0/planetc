@@ -144,16 +144,22 @@ what is left open, is `PLAN.md` §2b and INV-016.
 | S5j | time: repeat, Streak off | `Time?` | the person's own commitment |
 | S5k | the punishment menu | **none** | **what a missed turn costs** |
 | S5l | the goal's two selectors, laid out flat | **none** | **how many, over what** |
-| S5m | the charge, as a vertical number slider | `charge` | the value, 1–10 |
+| S5m | the goal's unit menu — four periods | **none** | **which period** |
+| S5n | the charge, as a wheel of three | `charge` | the value, 1–10 |
 
 **A submenu of a submenu carries no title** (founder, 8 Dec): the gate menu, the punishment menu and the goal's
 selectors are opened from a panel that already said what they are, so a title would be the same word twice. The
 panels opened straight from the sheet keep theirs. **The charge is one control, not two, and it wears the time wheel's style**: the value in force **centred in the
 row** in full ink, the value above it at 0.78, and — because 1 is the foot of the range — **the slot below
-empty**, which is what a real wheel does at its end. Its row also carries the label **`points`** (C-092), right-
-aligned on 160 like every other section's, and the column sits **centred on 197** — four points left of the box's
-axis — so the label has room and the wheel still reads as centred. Its row is `chrome.charge.height` (120),
-replacing the horizontal track, the ticks, the knob and the separate range screen. **The wheel's colon has a column of its own**: it used to sit over the hour's right edge, and now the
+empty**, which is what a real wheel does at its end. Its row carries the label **`points`** (C-092), right-aligned
+on 160 like every other section's, and the column sits **right of it** with its numerals right-aligned too, so a
+value shares the value column's edge as it does in every other row. **The row is one standard section (80)**, not
+a taller one: the slots are 24.5 apart, which is what three of them need inside 80.
+
+**Two menus are centred, and one is not.** The punishment menu (S5k) and the new unit menu (S5m) centre their
+options in the row; the gate menu (S5d) still hangs them on the left margin. The unit menu is a **sub-sub menu** —
+opened from the goal's selector, not from the sheet — so it carries no title, and it lists the four periods the
+way S5k lists the three punishments. **The wheel's colon has a column of its own**: it used to sit over the hour's right edge, and now the
 four columns are hour · colon · minute · meridiem with 6 pt either side of the colon.
 
 **Ordered by the box's own sections** (founder, 8 Dec): colour → gate → time → charge, and every select shows
