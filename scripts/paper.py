@@ -1616,19 +1616,22 @@ def main(argv):
                 card_line(0, charge, ink, x=rail_r - 60, width=60, align="right")
                 # **the `W` tile that the counter wears, to the left of the charge** (founder, 8 Dec):
                 # the same size, radius and grey as the counter's, so the two read as one language
+                # On a **light** card the counter's dark tile is the wrong way round: the grey must be
+                # light and the letter dark, or the `W` disappears into its own square. The tile is
+                # centred on the digit's **optical middle** — the baseline less half a cap height — so
+                # the two sit on one line, which is what the founder asked for (8 Dec).
                 side = token(tokens, "chrome.badge.size", 20)
                 radius = token(tokens, "chrome.badge.radius", 4)
-                tile = token(tokens, "color.text.faint", "#5F5F6C")
                 digit = body_size * 0.6
                 badge_x = rail_r - digit - 6 - side
-                badge_y = base[0] - body_size * 0.714 / 2 - side / 2
+                badge_y = base[0] - body_size * 0.7 / 2 - side / 2
                 body.append(
                     f'<rect x="{badge_x:g}" y="{badge_y:g}" width="{side:g}" height="{side:g}" '
-                    f'rx="{radius:g}" fill="{tile}"/>'
+                    f'rx="{radius:g}" fill="{ink}" opacity="0.16"/>'
                 )
                 body.append(svg_text("W", badge_x + side / 2,
                                      badge_y + side / 2 + side * 0.58 * 0.36,
-                                     side * 0.58, token(tokens, "color.base", "#0B0B10"), 700))
+                                     side * 0.58, ink, 700))
                 # line 2: the description, in the card's grey rather than the typed black
                 card_line(1, W.get("C-072", "math"), ink)
                 # line 3: the due date, or the repeat goal — **labelled**, and allowed to wrap
@@ -1637,15 +1640,19 @@ def main(argv):
                 else:
                     card_line(2, W.get("C-100", "Goal: ") + "1 time per day", ink)
                 # line 4: `Gate:` first, then the marks
-                cy = base[3] - asc + line_h / 2
-                gate_lbl = W.get("C-101", "Gate: ")
+                # the marks are centred on the **word's optical middle**, which is the baseline less
+                # half a cap height — not on the line box's middle. That is the difference the founder
+                # could see against `Gate:` (8 Dec).
+                cap = body_size * 0.7
+                cy = base[3] - cap / 2
+                gate_lbl = W.get("C-101", "Gate:")
                 texts.append(
                     f'<div class="copy" style="top:{cy - body_size * 0.7:g}px; left:{rail_l:g}px;'
                     f' width:120px; font-size:{body_size:g}px; line-height:{body_size * 1.41:g}px;'
                     f' color:{ink}; text-align:left">{html.escape(gate_lbl)}</div>'
                 )
                 marks = ("camera", "comment", "score") if which == "repeat" else ("camera",)
-                mx = rail_l + 80                              # clear of `Gate: `
+                mx = rail_l + 66 + 8                          # `Gate:` plus one space
                 for m in marks:
                     if m == "camera":
                         body.append(

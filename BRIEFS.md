@@ -380,15 +380,18 @@ box is **191** tall (229.8…420.8) and every margin is the form's: **32** left,
 81…313 and anything right-aligned ends on 313. The type was not nudged to fit a box; the box was derived from the
 type.
 
-**The charge wears the counter's `W`.** The grey tile — `chrome.badge.size`, `chrome.badge.radius`, the same grey as
-the counter's — sits to the **left of the charge digit**, so the two read as one language. And **the counter itself
+**The charge wears the counter's `W`, inverted for a light surface.** On the dark System the tile is grey and the
+letter near-black; on the card that is the wrong way round and the `W` disappears into its own square, so here the
+tile is the card's ink at **0.16** and the letter the ink itself. Tile and digit are both centred on the **optical
+middle** — the baseline less half a cap height — so they sit on one line rather than one riding high. And **the counter itself
 is on the card's screen**: the card is a popup over the System, so the gold total with its `W` stays in the top
 right where the System keeps it.
 
 **Labelled lines.** The third line reads `Due:   8 Dec · 11:59 pm` or `Goal:   1 time per day` — C-099 and
 C-100 each carry **three spaces** after the colon (the founder's "two more spaces"), and the card's text preserves
-them — and it wraps if it must. The fourth begins with **`Gate: `** (C-101) on the left
-margin, with the marks after it. **The description is the card's grey**, not the typed black: only the title keeps
+them — and it wraps if it must. The fourth begins with **`Gate:`** (C-101) on the left
+margin — one space's distance to its marks, no trailing space — and the marks are centred on the **word's optical
+middle**, not on the line box's, which is the 1 pt of misalignment that showed. **The description is the card's grey**, not the typed black: only the title keeps
 the value's ink.
 
 **The ground is the System's, not the sheet's.** The card draws no surface — the screen behind it is the System,

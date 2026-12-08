@@ -148,7 +148,7 @@ enum Copy {
     static let c100 = "Goal:   "
 
     /// C-101 · The planet card, fourth line, first thing
-    static let c101 = "Gate: "
+    static let c101 = "Gate:"
 
     /// C-102 · The main screen, above the System
     static let c102 = "gen"
