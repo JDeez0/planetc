@@ -154,6 +154,14 @@ pair. Four panels are new on this pass: the gate menu (three options), the punis
 two selectors laid out flat (1–7, and days / weeks / month / year), and the charge range (1–10). Each option
 strip spreads its words evenly across what the label leaves, in the row's own type.
 
+   **Three faults in that first pass, fixed 8 Dec:** the menu options were still being right-aligned into the
+   label column (so `camera` and `score` sat inside it and `comment` overflowed); the units and charge strips
+   were given a 79 pt *empty* label column they did not need, so four words and ten numerals overflowed the
+   rail; and the goal's two strips started at different x. Now: **options hang on 81**; a strip with **no label
+   takes the whole rail** (232); the charge range is **two rows of five** so each step has room; and the goal's
+   word is a **caption row above both strips**, the shape `Color:` already uses over the discs — so its numbers
+   and units share one left edge. Boxes: S5k and S5l on 17.00, S5n on 16.00.
+
 **Four rulings of 8 Dec, all applied to every panel:**
 
 1. **Colour follows the swatch.** Each panel takes **both steps of the colour chosen when the planet was made**
