@@ -101,6 +101,8 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `chrome.pill.padX` | dimension | `18pt` | P | S8 | a pill's side padding — wider than the button's 14 so a word is never tight to its own edge (founder, 8 Dec: "a littleeee bit wider") |
 | `chrome.field.labelRight` | dimension | `160pt` | P | S8 | the right edge of every section's **label** — labels are right-justified against it, so all of them end on one line (founder, 8 Dec) |
 | `chrome.field.valueRight` | dimension | `310pt` | P | S8 | the right edge of every section's **value** — a field, a default, a pill — so every input ends on one line too (founder, 8 Dec) |
+| `chrome.calendar.height` | dimension | `234pt` | P | S8 | the month view's block height — six rows across the rail's seven columns, so each cell is square and the numerals are properly spaced (founder, 8 Dec) |
+| `chrome.calendar.today` | number | `9` | P | S8 | which day number the ring sits on in the sheet's example month |
 | `chrome.field.boxRadius` | dimension | `20pt` | P | S1 | the corner radius of the hairline box the whole form sits in (D-177) |
 | `chrome.separator.width` | dimension | `0.5pt` | P | S1 | the hairline between form groups — a separator, not a rule |
 | `color.sheetBox` | color | `#C5D3E0` | P | S5 | the form's box, filled a touch lighter than the sheet it sits on, near end — the box is a panel of its own now, not an outline (D-203) |

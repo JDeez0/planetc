@@ -123,6 +123,8 @@ enum Tokens {
         static let buttonHeight: CGFloat = 44
         static let buttonPadX: CGFloat = 14
         static let buttonStroke: CGFloat = 1
+        static let calendarHeight: CGFloat = 234
+        static let calendarToday: CGFloat = 9
         static let fieldBoxRadius: CGFloat = 20
         static let fieldColumnLeft: CGFloat = 120
         static let fieldColumnRight: CGFloat = 280

@@ -248,6 +248,18 @@ PAGE = """<!doctype html>
            height:{pillh}px; padding:0 {pillpad}px; border-radius:{pillh}px;
            border:{sep}px solid {tint}; box-sizing:border-box; white-space:nowrap }}
   .pill.fill {{ flex:1 1 auto; justify-content:flex-start; padding-left:{pillpad}px }}
+  /* **A segmented control is one pill with a second pill inside it** (founder, 8 Dec): the outer
+     holds both words in two equal halves, the inner is exactly half the outer's width and exactly its
+     height, and it sits on whichever half is chosen. Each word is centred in its own half, so the
+     inner pill centres a word perfectly without knowing which word it is. The whole control is
+     centred in its row — not pushed to either side. */
+  .seg {{ position:relative; display:flex; height:{pillh}px; box-sizing:border-box;
+          border:{sep}px solid {tint}; border-radius:{pillh}px; margin:0 auto }}
+  .seghalf {{ flex:1 1 50%; display:flex; align-items:center; justify-content:center;
+              padding:0 {pillpad}px; white-space:nowrap; box-sizing:border-box }}
+  .segsel {{ position:absolute; top:0; bottom:0; left:0; width:50%; box-sizing:border-box;
+             border:{sep}px solid {tint}; border-radius:{pillh}px }}
+  .segsel.right {{ left:50% }}
   .pill.muted {{ opacity:.55; font-weight:300 }}
   .pill.dashed {{ border-style:dashed }}
   /* a default or an unchosen option: no box, and only a *very slightly* lighter ink than a filled
@@ -879,7 +891,11 @@ def main(argv):
 
                 pw = token(tokens, "chrome.field.panelWidth", 304)
                 px = (canvas["width"] - pw) / 2
-                ph = sec * (1 + len(rows))                      # the title section, then the rows
+                # a row is one section tall, except the month view, which needs a block with
+                # proportions rather than a strip (founder, 8 Dec: "more of a proper square")
+                cal_h = token(tokens, "chrome.calendar.height", 234)
+                heights = [cal_h if c == "monthgrid" else sec for (_, c) in rows]
+                ph = sec + sum(heights)                         # the title section, then the rows
                 usable = canvas["height"] - canvas["foot"]      # above the home-indicator band
                 top = usable / 2 - ph / 2                       # title + block, centred as one
 
@@ -1008,8 +1024,11 @@ def main(argv):
                     return (f'<span class="lab{" muted" if muted else ""}" '
                             f'style="flex:0 0 {lab_w:g}px">{esc(text)}</span>')
 
+                acc = top + sec
                 for i, (label, control) in enumerate(rows):
-                    y = top + sec + i * sec
+                    y = acc
+                    h_here = heights[i]
+                    acc += h_here
                     if i:
                         body.append(
                             f'<rect x="{px:g}" y="{y:g}" width="{pw:g}" height="{sep_w:g}" fill="{ink}"/>'
@@ -1031,11 +1050,14 @@ def main(argv):
                             lab(label) +
                             f'<span class="pills"><span class="sw{" on" if on else ""}"></span></span>')))
                     elif control == "segment_first":
-                        # the two sides of the toggle: the chosen one in a pill, the other plain
+                        # one pill holding both words, a half-width pill inside it on the chosen side,
+                        # and the pair centred in the row (founder, 8 Dec)
                         other = W.get("C-075", "repeat")
                         texts.append(row_div(y, (
-                            f'<span class="pills"><span class="pill">{esc(label)}</span>'
-                            f'<span class="muted">{esc(other)}</span></span>')))
+                            f'<span class="seg"><span class="segsel{" right" if control.endswith("_right") else ""}">'
+                            f'</span><span class="seghalf">{esc(label)}</span>'
+                            f'<span class="seghalf">{esc(other)}</span></span>'),
+                            style=" justify-content:center"))
                     elif control == "goal_locked":
                         # locked by the streak, so these are set values and they wear their pills
                         texts.append(row_div(y, (
@@ -1085,20 +1107,24 @@ def main(argv):
                         )
                         texts.append(row_div(y, '<span class="pills"><span class="muted">1</span></span>'))
                     elif control == "monthgrid":
-                        cols, rows_n = 7, 5
+                        # A month is a block, not a strip (founder, 8 Dec: "more of a proper square
+                        # with all the numbers properly spaced out"). Seven columns across the rail and
+                        # six rows — the most weeks a month can need — with the row's own height, so
+                        # every cell is square and every numeral sits in the middle of its cell.
+                        cols, rows_n = 7, 6
                         gw = (rail_r - rail_l) / cols
-                        gh = (sec - 20) / rows_n
-                        cy = y + sec / 2
+                        gh = h_here / rows_n
+                        cell = min(gw, gh)
                         for r_i in range(rows_n):
                             for c_i in range(cols):
                                 n = r_i * cols + c_i + 1
                                 if n > 31:
                                     continue
                                 pxd = rail_l + gw * (c_i + 0.5)
-                                pyd = cy - gh * rows_n / 2 + gh * (r_i + 0.5)
+                                pyd = y + gh * (r_i + 0.5)
                                 if n == token(tokens, "chrome.calendar.today", 9):
                                     body.append(
-                                        f'<circle cx="{pxd:g}" cy="{pyd:g}" r="{min(gw, gh) * 0.36:g}" '
+                                        f'<circle cx="{pxd:g}" cy="{pyd:g}" r="{cell * 0.40:g}" '
                                         f'fill="none" stroke="{ink}" stroke-width="{sep_w:g}"/>'
                                     )
                                 texts.append(
@@ -1112,7 +1138,7 @@ def main(argv):
                         # value belongs, and the selected one in full ink
                         col_w = 56.0
                         cols_x = [rail_r - 3 * col_w, rail_r - 2 * col_w, rail_r - col_w]
-                        cy = y + sec / 2
+                        cy = y + h_here / 2
                         for cxx, vals in zip(cols_x, (("11", "12", "10"), ("59",), ("pm",))):
                             for k, v in enumerate(vals):
                                 strong = k == 0

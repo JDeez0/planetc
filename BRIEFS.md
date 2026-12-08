@@ -204,6 +204,15 @@ written, so the month grid has no header row yet.
    afterwards: every text element in the S5 family is **22 pt** (the sheet's title value 28), in one of exactly
    two inks — the form's `#5E6B77` and a typed value's `#000000` — and nothing is under 20 pt.
 
+13. **A segmented control is one pill with a second inside it** (founder, 8 Dec). The outer holds both
+   words in two **equal** halves; the inner is **exactly half the outer's width and exactly its height**,
+   sitting on the chosen half; each word is centred in its own half, so the inner pill centres a word
+   perfectly without knowing which word it is. And the control is **centred in its row** — `margin: 0 auto`
+   — not pushed to either side.
+14. **The month view is a block, not a strip.** Seven columns across the rail, six rows (the most weeks a
+   month can need), and the row takes its own height so each cell is square and each numeral is centred in
+   its cell.
+
 **And the alignment rule:** nothing else inside a panel is centred. A descriptor goes **left**, its control goes
 **right**; a lone option word goes left. The time wheel was moved to the right on this rule.
 
