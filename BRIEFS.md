@@ -444,6 +444,12 @@ on the **y = 20.5 line** (54 from the top), so it belongs to the grid like every
 sun (circle + dot), a bag (rect + arc handle), and a head (circle + shoulders). They are correct in position, size
 and weight and will be **replaced, not moved** — the lexicon is the founder's and nobody has drawn it.
 
+**`S11b` is the bar alone**, with one mark on it: a **circle of blended colour** at the topish left — centre
+(121, 250), radius 70 — filled with the app's blue and a chartreuse that appears nowhere else (`color.blob.blue`,
+`color.blob.chartreuse`). The blend is **chaotic on purpose**: four blurred radials inside a circular clip, run
+through `feTurbulence` + `feDisplacementMap`, so no two points of the disc are the same colour. Beneath it, on the
+gutter at 24, is **`I make plans. You take Ws`** (C-103) in the onboarding's own face and weight.
+
 ### 3. Open
 
 1. Whether the bar is *always* present on the System or only when there are planets (S9 draws it appearing at the

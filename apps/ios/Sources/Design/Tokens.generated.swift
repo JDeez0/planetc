@@ -7,6 +7,8 @@ enum Tokens {
         static let accent = SwiftUI.Color(hex: 0xBFD9FF)
         static let accentMuted = SwiftUI.Color(hex: 0x92A6C2)
         static let base = SwiftUI.Color(hex: 0x0B0B10)
+        static let blobBlue = SwiftUI.Color(hex: 0x5B8DEF)
+        static let blobChartreuse = SwiftUI.Color(hex: 0xC9F227)
         static let drop = SwiftUI.Color(hex: 0x6E2F3D)
         static let dropSun = SwiftUI.Color(hex: 0x2F3A66)
         static let planet1 = SwiftUI.Color(hex: 0x5B8DEF)

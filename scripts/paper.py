@@ -140,6 +140,10 @@ BEATS = [
     # The planet card: what a planet says when it is clicked after it exists (founder, 8 Dec). Two
     # variants because a planet is one of two shapes — due once, or committed to a goal — and the
     # fourth line carries whichever gates it demands.
+    ("S11b", "systemBarMarked", [("blob", None, ""),
+                                 ("tabbar", None),
+                                 ("marker", None, "the bar alone, with the mark and its line")]),
+
     ("S10", "planetCardDue", [("counter", None),
                               ("card", "plan.sheet", None, "due"),
                               ("marker", None, "the counter stays because the card is a popup over the System")]),
@@ -171,6 +175,7 @@ ROLES = {
     "S8": "`good luck.` — the onboarding lets go",
     "S9": "the app itself, bar visible",
     "S11": "the main screen: the System, complete, with its bar",
+    "S11b": "the bar alone, with the mark and its line",
     "S10": "the planet card: a due planet, clicked in the System",
     "S10b": "the planet card: a repeat planet with its goal and its gates",
     "S5c": "the gate section, one gate set and the field for the next",
@@ -1452,6 +1457,54 @@ def main(argv):
                                 f' opacity:{1 if strong else 0.78}; text-align:right">{v}</div>'
                             )
                 notes.append(f"{which} — a panel the form opens: title section, both colour steps, centred")
+
+            elif kind == "blob":
+                # **A circle of blended colour, and a line beneath it** (founder, 8 Dec): chartreuse
+                # and the app's blue, blended chaotically rather than in a tidy gradient — several
+                # blurred radials inside a circular clip, displaced by turbulence so no two points of
+                # the circle are the same colour. The line under it is the onboarding's own face.
+                size = token(tokens, "type.size.statement.size", 22)
+                ink = token(tokens, "color.sheetInk", "#5E6B77")
+                a = token(tokens, "color.blob.chartreuse", "#C9F227")
+                b = token(tokens, "color.blob.blue", "#5B8DEF")
+                uid = "blob"                          # this panel's own id space, as every branch keeps
+                cx, cy, r = 121.0, 250.0, 70.0        # topish left, on the canvas's own numbers
+                word = W.get("C-103", "I make plans. You take Ws")
+                body.append(
+                    f'<defs>'
+                    f'<clipPath id="blobclip-{uid}"><circle cx="{cx:g}" cy="{cy:g}" r="{r:g}"/></clipPath>'
+                    f'<radialGradient id="blobA-{uid}"><stop offset="0" stop-color="{a}"/>'
+                    f'<stop offset="1" stop-color="{a}" stop-opacity="0"/></radialGradient>'
+                    f'<radialGradient id="blobB-{uid}"><stop offset="0" stop-color="{b}"/>'
+                    f'<stop offset="1" stop-color="{b}" stop-opacity="0"/></radialGradient>'
+                    # blur first, then displace with fractal noise — the blend is chaotic rather
+                    # than tidy, which is the whole point of this mark
+                    f'<filter id="blobSoft-{uid}" x="-30%" y="-30%" width="160%" height="160%">'
+                    f'<feGaussianBlur stdDeviation="8"/>'
+                    f'<feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="3" '
+                    f'seed="9" result="n"/>'
+                    f'<feDisplacementMap in="SourceGraphic" in2="n" scale="34" '
+                    f'xChannelSelector="R" yChannelSelector="G"/></filter>'
+                    f'</defs>'
+                    f'<g clip-path="url(#blobclip-{uid})">'
+                    f'<rect x="{cx - r:g}" y="{cy - r:g}" width="{r * 2:g}" height="{r * 2:g}" '
+                    f'fill="{b}" opacity="0.55"/>'
+                    f'<g filter="url(#blobSoft-{uid})">'
+                    f'<circle cx="{cx - r * 0.35:g}" cy="{cy - r * 0.3:g}" r="{r * 0.95:g}" fill="url(#blobA-{uid})"/>'
+                    f'<circle cx="{cx + r * 0.45:g}" cy="{cy + r * 0.2:g}" r="{r * 0.9:g}" fill="url(#blobB-{uid})"/>'
+                    f'<circle cx="{cx + r * 0.1:g}" cy="{cy + r * 0.55:g}" r="{r * 0.8:g}" fill="url(#blobA-{uid})"/>'
+                    f'<circle cx="{cx - r * 0.5:g}" cy="{cy + r * 0.45:g}" r="{r * 0.7:g}" fill="url(#blobB-{uid})"/>'
+                    f'</g>'
+                    # a turbulence pass over the whole disc, so the blend is chaotic rather than tidy
+                    f'</g>'
+                )
+                texts.append(
+                    f'<div class="copy" style="top:{cy + r + 34 - size * 1.41 * 0.78:g}px; left:24px;'
+                    f' width:{canvas["width"] - 48:g}px; font-size:{size:g}px;'
+                    f' line-height:{size * 1.41:g}px; color:{ink}; text-align:left">'
+                    f'{html.escape(word)}</div>'
+                )
+                notes.append("the mark: chartreuse and blue, blended and displaced; the line is C-103 in the onboarding's face")
 
             elif kind == "genmark":
                 # **The upward chevron and `gen`**, centred on the screen's axis with their feet on the

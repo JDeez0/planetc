@@ -68,6 +68,7 @@ From the S5 demonstration table. These are the only field labels that exist.
 | C-100 | `Goal:   ` | The planet card, third line, before a repeat goal | Founder, 8 Dec. Written `Goal` without a colon; **given the colon** for symmetry with `Due:`, and the same three spaces |
 | C-101 | `Gate:` | The planet card, fourth line, first thing | Founder, 8 Dec — left-aligned, the marks following it at one space's distance |
 | C-102 | `gen` | The main screen, above the System | Founder, 8 Dec — lowercase, beside an upward chevron, the pair centred on the screen's axis |
+| C-103 | `I make plans. You take Ws` | The main screen, beneath the mark | Founder, 8 Dec — the onboarding's own register, in the onboarding's own face |
 | C-021 | `Title?` | S5 plan sheet | The Title input's placeholder, in the wordmark size (founder, 6 Dec); a question since the same day |
 | C-022 | `Description?` | S5 plan sheet | The Description field's placeholder, body size; a question since 6 Dec |
 | C-023 | **No longer placed:** split into `Day` and `time` columns on 6 Dec (D-156). |

@@ -153,6 +153,9 @@ enum Copy {
     /// C-102 · The main screen, above the System
     static let c102 = "gen"
 
+    /// C-103 · The main screen, beneath the mark
+    static let c103 = "I make plans. You take Ws"
+
     /// C-021 · S5 plan sheet
     static let c021 = "Title?"
 
