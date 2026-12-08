@@ -228,6 +228,32 @@ PAGE = """<!doctype html>
   .cap span {{ opacity:.85 }}
   body[data-grid="on"] .origin {{ opacity:1 }}
 
+  /* **A panel row is laid out by the browser, not measured in Python.** The pill's width was
+     estimated from `len(text) * size * 0.42` while the browser drew a proportional font, so the gap
+     between a word and its own edge varied by up to 8 pt from pill to pill — the inconsistency the
+     founder saw on 8 Dec. A flex row and an inline-block pill cannot disagree with the text: the
+     browser does the measuring, and the padding is exact at every word length. */
+  .prow {{ position:absolute; display:flex; align-items:center; gap:{pillgap}px }}
+  .prow .lab {{ flex:0 0 auto; white-space:nowrap }}
+  .pills {{ display:flex; align-items:center; gap:{pillgap}px; margin-left:auto }}
+  .pill {{ display:inline-flex; align-items:center; justify-content:center;
+           height:{pillh}px; padding:0 {pillpad}px; border-radius:{pillh}px;
+           border:{sep}px solid {tint}; box-sizing:border-box; white-space:nowrap }}
+  .pill.fill {{ flex:1 1 auto; justify-content:flex-start; padding-left:{pillpad}px }}
+  .pill.muted {{ opacity:.55; font-weight:300 }}
+  .pill.dashed {{ border-style:dashed }}
+  /* a default or an unchosen option: no box at all, and only a *very slightly* lighter ink than a
+     filled value — the pill is what says "set", so the colour does not have to shout it */
+  .muted {{ opacity:.72 }}
+  .prow .tick {{ margin-left:auto }}
+  /* the switch: a shape, not a field, so it keeps its pill */
+  .sw {{ width:52px; height:30px; border-radius:30px; border:{sep}px solid {tint};
+         box-sizing:border-box; position:relative; display:inline-block }}
+  .sw::after {{ content:""; position:absolute; top:3px; left:3px; width:22px; height:22px;
+                border-radius:50%; background:{tint} }}
+  .sw.on {{ background:{tint} }}
+  .sw.on::after {{ left:auto; right:3px; background:{base} }}
+
   figcaption {{ color:#9C9CA8; font-size:12px; margin-top:8px; max-width:402px; line-height:1.55 }}
   figcaption b {{ color:#F2F2F5; font:600 12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace }}
   .small {{ color:#6E6E7A; font-size:12px; margin-top:16px; max-width:680px }}
@@ -942,99 +968,97 @@ def main(argv):
                     if text:
                         label_at(cy, text, colour=ink, x=x0 + pill_pad, width=x1 - x0 - 2 * pill_pad)
 
-                # the title, in its own section, **centred** (founder, 8 Dec) — the one line in a panel
-                # that is not a descriptor/control pair
-                label_at(top + sec / 2, title, colour=ink, x=px + inset,
-                         width=pw - 2 * inset, align="center")
+                # the title, in its own section, **centred** (founder, 8 Dec) — and centred by the same
+                # flex row every other line uses, so its baseline cannot drift from theirs
+                texts.append(
+                    f'<div class="prow" style="top:{top:g}px; left:{rail_l:g}px;'
+                    f' width:{rail_r - rail_l:g}px; height:{sec:g}px; justify-content:center">'
+                    f'<span class="lab">{html.escape(title)}</span></div>'
+                )
+
+                # **Rows are laid out by the browser.** A pill's width used to be estimated from
+                # `len(text) * size * 0.42` while the browser drew a proportional font, so the gap
+                # between a word and its own edge varied by up to 8 pt from pill to pill. A flex row
+                # cannot disagree with the text it holds.
+                #
+                # **Only a filled value carries a pill** (founder, 8 Dec). A default or an unchosen
+                # option is plain text in a very slightly lighter ink — no border, no box. So the pill
+                # marks *this is set*, and its absence marks *this is what it will be unless you touch
+                # it*. The ink difference is small on purpose: the pill does the saying.
+                def esc(t):
+                    return html.escape(t)
+
+                def row_div(y, inner, style=""):
+                    return (f'<div class="prow" style="top:{y:g}px; left:{rail_l:g}px;'
+                            f' width:{rail_r - rail_l:g}px; height:{sec:g}px;{style}">{inner}</div>')
 
                 for i, (label, control) in enumerate(rows):
                     y = top + sec + i * sec
-                    cy = y + sec / 2
                     if i:
                         body.append(
                             f'<rect x="{px:g}" y="{y:g}" width="{pw:g}" height="{sep_w:g}" fill="{ink}"/>'
                         )
-                    if control == "segment_first":
-                        # the two sides of the toggle, as two pills in one cluster at the right
-                        other = W.get("C-075", "repeat")
-                        left_of_other = pill(rail_r, cy, other)
-                        pill(left_of_other - pill_gap, cy, label)
-                    elif control == "option":
-                        # the line itself is the target, so the pill is the line
-                        pill_row(cy, label)
+                    if control == "option":
+                        # an option nobody has chosen: a word, no box
+                        texts.append(row_div(y, f'<span class="lab">{esc(label)}</span>'))
+                    elif control == "chosen":
+                        # a value that *is* set: the whole row is the pill, with its tick inside it
+                        texts.append(row_div(y, (
+                            f'<span class="pill fill"><span>{esc(label)}</span>'
+                            f'<svg class="tick" width="20" height="20" viewBox="0 0 20 20" '
+                            f'aria-hidden="true"><path d="M3 11 L8 16 L17 5" fill="none" '
+                            f'stroke="{ink}" stroke-width="{sep_w * 3:g}" stroke-linecap="round" '
+                            f'stroke-linejoin="round"/></svg></span>')))
                     elif control.startswith("toggle_"):
                         on = control.endswith("on")
-                        label_at(cy, label, x=rail_l)
-                        tw, th = 52.0, 30.0
-                        tx = rail_r - tw
-                        body.append(
-                            f'<rect x="{tx:g}" y="{cy - th / 2:g}" width="{tw:g}" height="{th:g}" '
-                            f'rx="{th / 2:g}" fill="{knob if on else "none"}" '
-                            f'stroke="{ink}" stroke-width="{sep_w:g}"/>'
-                            f'<circle cx="{tx + (tw - th / 2 if on else th / 2):g}" cy="{cy:g}" '
-                            f'r="{th / 2 - 3:g}" fill="{knob}"/>'
-                        )
+                        texts.append(row_div(y, (
+                            f'<span class="lab">{esc(label)}</span>'
+                            f'<span class="pills"><span class="sw{" on" if on else ""}"></span></span>')))
+                    elif control == "segment_first":
+                        # the two sides of the toggle: the chosen one in a pill, the other plain
+                        other = W.get("C-075", "repeat")
+                        texts.append(row_div(y, (
+                            f'<span class="pills"><span class="pill">{esc(label)}</span>'
+                            f'<span class="muted">{esc(other)}</span></span>')))
                     elif control == "goal_locked":
-                        label_at(cy, label, x=rail_l)
-                        unit_left = pill(rail_r, cy, W.get("C-082", "days"))
-                        pill(unit_left - pill_gap, cy, "7")
+                        # locked by the streak, so these are set values and they wear their pills
+                        texts.append(row_div(y, (
+                            f'<span class="lab">{esc(label)}</span>'
+                            f'<span class="pills"><span class="pill">7</span>'
+                            f'<span class="pill">{esc(W.get("C-082", "days"))}</span></span>')))
                     elif control == "locked_all_lost":
-                        label_at(cy, label, x=rail_l)
-                        pill(rail_r, cy, W.get("C-079", "all lost"))
+                        texts.append(row_div(y, (
+                            f'<span class="lab">{esc(label)}</span>'
+                            f'<span class="pills"><span class="pill">'
+                            f'{esc(W.get("C-079", "all lost"))}</span></span>')))
                     elif control == "goal_open":
-                        # the founder's defaults with Streak off: **1 days**, muted until changed
-                        label_at(cy, label, x=rail_l)
-                        unit_left = pill(rail_r, cy, W.get("C-082", "days"), muted=True)
-                        pill(unit_left - pill_gap, cy, "1", muted=True)
+                        # Streak off, so nothing is set yet: the defaults, in the lighter ink, no box
+                        texts.append(row_div(y, (
+                            f'<span class="lab">{esc(label)}</span>'
+                            f'<span class="pills"><span class="muted">1</span>'
+                            f'<span class="muted">{esc(W.get("C-082", "days"))}</span></span>')))
                     elif control == "punishment_menu":
-                        # the founder's default with Streak off: **all lost**, muted
-                        label_at(cy, label, x=rail_l)
-                        pill(rail_r, cy, W.get("C-079", "all lost") + "  ▾", muted=True)
-                    elif control == "chosen":
-                        pill_row(cy, label)
-                        body.append(
-                            f'<path d="M {rail_r - pill_pad - 20:g} {cy:g} '
-                            f'L {rail_r - pill_pad - 12:g} {cy + 8:g} '
-                            f'L {rail_r - pill_pad:g} {cy - 8:g}" fill="none" stroke="{ink}" '
-                            f'stroke-width="{sep_w * 3:g}" stroke-linecap="round"/>'
-                        )
-                    elif control == "empty_field":
-                        # the field that appears when one gate is set (B1 §3). It is never blank: it
-                        # carries `select` in the muted face, because a default is what will happen
-                        # unless it is changed (founder, 8 Dec; C-091)
-                        x0, x1 = rail_l, rail_r
-                        body.append(
-                            f'<rect x="{x0:g}" y="{cy - pill_h / 2:g}" width="{x1 - x0:g}" '
-                            f'height="{pill_h:g}" rx="{pill_r:g}" fill="none" stroke="{ink}" '
-                            f'stroke-width="{sep_w:g}"/>'
-                        )
-                        label_at(cy, W.get("C-091", "select"), colour=ink, x=x0 + pill_pad,
-                                 width=x1 - x0 - 2 * pill_pad, muted=True)
+                        texts.append(row_div(y, (
+                            f'<span class="lab">{esc(label)}</span>'
+                            f'<span class="pills"><span class="muted">'
+                            f'{esc(W.get("C-079", "all lost"))} ▾</span></span>')))
                     elif control == "example_when":
-                        # **The example the founder asked to see** (8 Dec): the due date defaults to
-                        # today and the time to 11:59 pm, and both are drawn right, in the pill style
-                        # rather than as two equal boxes. A date has no copy slot yet (C-048 is the
-                        # month header's format, unwritten), so the day and a short month are shown as
-                        # the value and the format is Q-53.
+                        # the example the founder asked for: today, and 11:59 pm. Both defaults, so
+                        # both plain — the line shows what will happen, not a choice already made
                         import datetime
                         now = datetime.date.today()
                         when = f"{now.day} {now.strftime('%b')}"
-                        time_left = pill(rail_r, cy, "11:59 pm", muted=True)
-                        pill(time_left - pill_gap, cy, when, muted=True)
-                    elif control == "pair":
-                        bw = (rail_r - rail_l - pill_gap) / 2
-                        for k in range(2):
-                            bx = rail_l + k * (bw + pill_gap)
-                            body.append(
-                                f'<rect x="{bx:g}" y="{cy - pill_h / 2:g}" width="{bw:g}" '
-                                f'height="{pill_h:g}" rx="{pill_r:g}" fill="none" stroke="{ink}" '
-                                f'stroke-width="{sep_w:g}"/>'
-                                f'<rect x="{bx + bw / 2 - 14:g}" y="{cy - sep_w / 2:g}" width="28" '
-                                f'height="{sep_w:g}" fill="{ink}" opacity="0.45"/>'
-                            )
+                        texts.append(row_div(y, (
+                            f'<span class="pills"><span class="muted">{esc(when)}</span>'
+                            f'<span class="muted">11:59 pm</span></span>')))
+                    elif control == "empty_field":
+                        # an empty gate field: the word that fills it, plain, no box
+                        texts.append(row_div(y, f'<span class="lab muted">'
+                                                f'{esc(W.get("C-091", "select"))}</span>'))
                     elif control == "slider":
-                        label_at(cy, label, x=rail_l)
-                        value_left = pill(rail_r, cy, "1", width=64, muted=True)
+                        # the track is a shape, so it stays in the SVG; the value is text
+                        label_at(cy := y + sec / 2, label, x=rail_l)
+                        value_left = rail_r - 46
                         track_r = value_left - pill_gap
                         track_l = track_r - 150
                         body.append(
@@ -1043,10 +1067,12 @@ def main(argv):
                             f'opacity="0.55"/>'
                             f'<circle cx="{(track_l + track_r) / 2:g}" cy="{cy:g}" r="9" fill="{knob}"/>'
                         )
+                        texts.append(row_div(y, '<span class="pills"><span class="muted">1</span></span>'))
                     elif control == "monthgrid":
                         cols, rows_n = 7, 5
                         gw = (rail_r - rail_l) / cols
                         gh = (sec - 20) / rows_n
+                        cy = y + sec / 2
                         for r_i in range(rows_n):
                             for c_i in range(cols):
                                 n = r_i * cols + c_i + 1
@@ -1066,29 +1092,21 @@ def main(argv):
                                     f' text-align:center">{n}</div>'
                                 )
                     elif control == "wheel":
-                        # three wheels — hour, minute, meridiem — each a column of numerals that reads
-                        # as a value, so they sit at the right, where every input sits (founder, 8 Dec:
-                        # "the word can be left aligned and input right")
+                        # three wheels, each a column of numerals reading as a value: right, where a
+                        # value belongs, and the selected one in full ink
                         col_w = 56.0
                         cols_x = [rail_r - 3 * col_w, rail_r - 2 * col_w, rail_r - col_w]
-                        for cxx in cols_x:
-                            for v, strong, dy in (("11", True, 0.0),
-                                                  ("12", False, -line_h),
-                                                  ("10", False, line_h)):
-                                if cxx == cols_x[0] and v not in ("11", "12", "10"):
-                                    continue
+                        cy = y + sec / 2
+                        for cxx, vals in zip(cols_x, (("11", "12", "10"), ("59",), ("pm",))):
+                            for k, v in enumerate(vals):
+                                strong = k == 0
+                                dy = 0 if strong else (-line_h if k == 1 else line_h)
                                 texts.append(
                                     f'<div class="copy" style="top:{cy + dy - body_size * 0.7:g}px;'
                                     f' left:{cxx:g}px; width:{col_w - 6:g}px; font-size:{body_size:g}px;'
-                                    f' line-height:{body_size * 1.41:g}px; font-weight:{400 if strong else 300};'
-                                    f' color:{ink}; opacity:{1 if strong else 0.45}; text-align:right">{v}</div>'
+                                    f' line-height:{body_size * 1.41:g}px; font-weight:400; color:{ink};'
+                                    f' opacity:{1 if strong else 0.45}; text-align:right">{v}</div>'
                                 )
-                        for cxx, v in ((cols_x[1], "59"), (cols_x[2], "pm")):
-                            texts.append(
-                                f'<div class="copy" style="top:{cy - body_size * 0.7:g}px;'
-                                f' left:{cxx:g}px; width:{col_w - 6:g}px; font-size:{body_size:g}px;'
-                                f' line-height:{body_size * 1.41:g}px; color:{ink}; text-align:right">{v}</div>'
-                            )
                 notes.append(f"{which} — a panel the form opens: title section, both colour steps, centred")
 
             elif kind == "arc":
@@ -1410,6 +1428,11 @@ def main(argv):
             w=int(canvas["width"]),
             h=int(canvas["height"]),
             foot=int(canvas["foot"]),
+            # one set of metrics for every pill and every cluster in the document
+            pillh=token(tokens, "chrome.button.height", 44),
+            pillpad=token(tokens, "chrome.pill.padX", 18),
+            pillgap=token(tokens, "chrome.swatch.gap", 16),
+            sep=token(tokens, "chrome.separator.width", 0.5),
         )
     )
 

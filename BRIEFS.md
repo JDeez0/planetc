@@ -185,7 +185,15 @@ written, so the month grid has no header row yet.
    the pills rather than as two equal boxes side by side, and both **muted** because both are defaults.
 8. **A pill's padding is its own** (`chrome.pill.padX`, 18 pt against the button's 14), so a word is never
    tight against the edge of the pill that holds it — `one time` and `repeat` were the visible cases.
-9. **Nothing is left blank.** An unset field shows a **default in the lighter face** — weight 300 and a third
+9. **A pill means *set*.** Corrected 8 Dec: only a **filled** value carries a pill. A default or an
+   unchosen option is **plain text in a very slightly lighter ink** — no border, no box — so the pill is what
+   says "this is chosen" and the ink difference stays subtle instead of doing the same job twice.
+10. **Every row is laid out by the browser.** The pill's width used to be *estimated* in Python
+   (`len(text) × size × 0.42`) while the browser drew a proportional font, so the gap between a word and its own
+   edge varied by up to 8 pt between pills — the inconsistency visible on 8 Dec. Rows are now flex containers
+   with the browser doing the measuring, which is why all 26 rows share one left edge (65), one width (272), one
+   height (80) and tops on an exact 80 pt rhythm.
+11. **Nothing is left blank.** An unset field shows a **default in the lighter face** — weight 300 and a third
    of the ink gone — which is the form's one way of saying *this is what it will be unless you change it*.
    A dash is what the form used before this ruling and is being replaced wherever a default exists (Q-52).
 
