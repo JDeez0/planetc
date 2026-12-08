@@ -132,6 +132,15 @@ enum Copy {
     /// C-093 · The goal's period row, in the form
     static let c093 = "Timeframe:"
 
+    /// C-094 · The unit menu's first option, and the goal's period button
+    static let c094 = "day"
+
+    /// C-095 · The unit menu's second option
+    static let c095 = "week"
+
+    /// C-098 · The goal wheel, beside the middle value
+    static let c098 = "time per"
+
     /// C-021 · S5 plan sheet
     static let c021 = "Title?"
 

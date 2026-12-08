@@ -158,8 +158,9 @@ a taller one: the slots are 24.5 apart, which is what three of them need inside 
 
 **The goal is a value wheel, and its period button sits beside it** (founder, 8 Dec). The wheel is the charge's
 shape — the value in force centred in full ink, the value above it at 0.78, the slot below empty at the foot of the
-range — with the period button (`days ▾`, C-082) on the value edge, and it is the button that opens the unit menu
-(S5m). The flat strips that stood here are gone: the same information is read as a value and a menu rather than as
+range — with the words **`time per`** (C-098) beside the middle value and the period button (**`day ▾`**, C-094) on the
+value edge — so the line reads **`1 time per day ▾`** — and it is the button that opens the unit menu (S5m). The
+menu's four options are **singular** (`day` · `week` · `month` · `year`), because they complete that phrase. The flat strips that stood here are gone: the same information is read as a value and a menu rather than as
 two rows of options, which is what the wheel and the button say more compactly.
 
 **Two menus are centred, and one is not.** The punishment menu (S5k) and the new unit menu (S5m) centre their

@@ -965,8 +965,8 @@ def main(argv):
                         (W.get("C-081", "custom"), "option_c"),
                     ]),
                     "unitsMenu": (None, [
-                        (W.get("C-082", "days"), "option_c"),
-                        (W.get("C-083", "weeks"), "option_c"),
+                        (W.get("C-094", "day"), "option_c"),
+                        (W.get("C-095", "week"), "option_c"),
                         (W.get("C-084", "month"), "option_c"),
                         (W.get("C-085", "year"), "option_c"),
                     ]),
@@ -1196,9 +1196,17 @@ def main(argv):
                                 f' line-height:{body_size * 1.41:g}px; font-weight:400; color:{ink};'
                                 f' opacity:{1 if strong else 0.78}; text-align:center">{v}</div>'
                             )
+                        # **"time per" beside the middle value** (founder, 8 Dec), so the line reads
+                        # `1 time per day ▾` — the number, the phrase, then the period it is per
+                        texts.append(
+                            f'<div class="copy" style="top:{cy - body_size * 0.7:g}px;'
+                            f' left:{cx + col_w + 10:g}px; width:120px; font-size:{body_size:g}px;'
+                            f' line-height:{body_size * 1.41:g}px; color:{ink};'
+                            f' text-align:left">{html.escape(W.get("C-098", "time per"))}</div>'
+                        )
                         texts.append(row_div(y, (
                             f'<span class="pills"><span class="muted">'
-                            f'{esc(W.get("C-082", "days"))} ▾</span></span>')))
+                            f'{esc(W.get("C-094", "day"))} ▾</span></span>')))
                     elif control == "timeframe":
                         # **the same shape as S5j's bottom row** (founder, 8 Dec): the label in the label
                         # column, and a menu value with its down arrow on the value edge
