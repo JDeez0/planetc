@@ -249,7 +249,12 @@ written, so the month grid has no header row yet.
    force. S5d and S5e are therefore the same 4-section box on the same line, one state apart, which is what
    makes the pair judgeable at all.
 
-19. **The colour row stacks, because eleven discs and a word cannot share a line** (founder, 8 Dec). `Color:`
+19. **The colour row keeps its word beside the discs, and its bottom margin** (founder, 8 Dec). Stacking the
+   label on its own line cost the row its whole height, so the discs ran to the divider — *"not margined
+   correctly from the bottom"*. Side by side the block is two rows tall (62 pt) in a 100 pt row and centres
+   with **19 pt above and below**, exactly as it did before. The row stays released from the box margin
+   (field inset 16), so the word and eleven discs share 288 pt: the word takes 70, a 12 pt gap, and the six
+   discs divide the remaining 206 at a 35.6 pt pitch. `Color:`
    takes its own line at the row's left margin; the discs take the **whole content width** beneath it — six
    across, five above them stepped half a pitch (D-181) — with the pitch computed so the six fill the width
    exactly. **The row is released from the box's one margin** (founder, 8 Dec): it uses the narrower field inset

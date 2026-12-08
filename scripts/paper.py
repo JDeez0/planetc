@@ -745,20 +745,21 @@ def main(argv):
                         # ran over `Color:` (founder, 8 Dec). So the word sits above, and the discs
                         # divide the row's full content width — six across, five above them stepped
                         # half a pitch, each disc in the gap below (D-181).
-                        # the block — a line for the word, then two rows of discs — is **centred
-                        # vertically in its row**, so it sits inside the margin rather than being
-                        # pinned to the top of it and spilling past the divider
-                        label_line = body_size * 1.41
-                        block_h = label_line + row_gap + sw * 2 + row_gap
+                        # **The word sits beside the discs again, and the block keeps its bottom
+                        # margin.** Stacking the label cost the row its whole height, so the discs ran
+                        # to the divider — which is what "not margined correctly from the bottom" was
+                        # (founder, 8 Dec). Side by side the block is two rows tall (62 pt) in a 100 pt
+                        # row, so it centres with ~19 pt above and below, as it did before.
+                        block_h = sw * 2 + row_gap
                         btop = y + (sec_here - block_h) / 2
-                        label_cy = btop + label_line / 2
-                        text_at(label_cy - line_h / 2, words.get("C-069", "Color:"), body_size, ink,
-                                rail_l, content_w, "left")
-                        grid_top = btop + label_line + row_gap
-                        cy1, cy2 = grid_top + sw / 2, grid_top + sw + row_gap + sw / 2
-                        pitch = (content_w - sw) / 5             # six discs fill the width exactly
-                        grid_x2 = rail_l                        # the six-disc row
-                        grid_x = rail_l + pitch / 2              # the five-disc row, half a pitch in
+                        cy1, cy2 = btop + sw / 2, btop + sw + row_gap + sw / 2
+                        text_at(cy1 - line_h / 2, words.get("C-069", "Color:"), body_size, ink,
+                                rail_l, label_w, "left")
+                        grid_top = btop
+                        grid_l = rail_l + label_w + gap         # the discs begin clear of the word
+                        pitch = (rail_r - grid_l - sw) / 5       # six discs fill what is left exactly
+                        grid_x2 = grid_l                        # the six-disc row
+                        grid_x = grid_l + pitch / 2             # the five-disc row, half a pitch in
 
                         ring = token(tokens, "chrome.swatch.ring", 8)
                         # S5 has the page's own blue chosen; S5b has the red, which is what the planet on
