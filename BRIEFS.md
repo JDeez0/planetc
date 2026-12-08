@@ -218,11 +218,12 @@ written, so the month grid has no header row yet.
    month can need), and the row takes its own height so each cell is square and each numeral is centred in
    its cell.
 
-15. **A box's top sits on the 40 pt grid** (founder, 8 Dec), on the line its own size asks for:
-   **four fields → y = 17**, **three → 16**, **two → 15.5**, **one → 15** (the last extrapolated by the same
-   half-line step). Lines are counted up from the page's foot, the way every y in this document is, so a
-   line is 40 pt and `top` is measured down from the canvas edge. Verified: every panel box lands on a
-   line to the hundredth, and no box overruns the canvas.
+15. **A box's top sits on the 40 pt grid** (founder, 8 Dec), on the line its own size asks for, and **a
+   section is counted including the title** — the title is a section like any other:
+   **five sections → y = 18.5**, **four → 17**, **three → 16**, **two → 15** (unchanged). Lines are counted
+   up from the page's foot, the way every y in this document is, so a line is 40 pt and `top` is measured
+   down from the canvas edge. Verified: every panel box lands on its line to the hundredth and no box
+   overruns the canvas — the tallest (five sections) spans 134…534.
 16. **The label column gets its own margin** (`chrome.field.labelInset`, 24 against the field inset's 16),
    so a label is never jammed against the side it sits beside. `overflow:hidden` came off the label span in
    the same change — it was clipping the longest label rather than moving it.

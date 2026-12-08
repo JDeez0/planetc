@@ -894,12 +894,14 @@ def main(argv):
                 heights = [cal_h if c == "monthgrid" else sec for (_, c) in rows]
                 ph = sec + sum(heights)                         # the title section, then the rows
 
-                # **A box's top sits on the 40 pt grid** (founder, 8 Dec), on the line its own size
-                # asks for: four fields on y = 17, three on 16, two on 15.5, one on 15 (the last
-                # extrapolated by the same half-line step). Lines are counted up from the page's foot,
-                # which is how every y in this document is counted (D-132), so a line is 40 pt above
-                # the one below it and `top` is measured down from the canvas's top edge.
-                grid_line = {1: 15, 2: 15.5, 3: 16, 4: 17}.get(len(rows), 17)
+                # **A box's top sits on the 40 pt grid** (founder, 8 Dec), on the line its own size asks
+                # for — and a section is counted **including the title**, which is a section like any
+                # other: five sections on y = 18.5, four on 17, three on 16, and two stay on 15. Lines
+                # are counted up from the page's foot, which is how every y in this document is counted
+                # (D-132), so a line is 40 pt above the one below it and `top` is measured down from
+                # the canvas's top edge.
+                sections = 1 + len(rows)                       # the title, then the fields
+                grid_line = {2: 15, 3: 16, 4: 17, 5: 18.5}.get(sections, 18.5)
                 top = canvas["height"] - grid_line * 40
 
                 # **The screen keeps S5b's surface** (founder, 8 Dec): the same bottom shape in the same
