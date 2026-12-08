@@ -40,6 +40,7 @@ already on disk.
 |---|---|
 | `LIQUID-GLASS.md` | The 2026 platform material: what it is, the API surface, its three variants, the rules and the anti-patterns, accessibility, measured costs, reception, the iOS 26→27 refinement, web approximations |
 | `MOTION-CRAFT.md` | Interaction design as an art: metaphors, interruptability, frequency, physics, gestures, implicit input. Complements `research/MOTION.md`, which holds tokens, APIs and frame costs |
+| `CONTROLS.md` | **The input vocabulary**: date, time, number, option and toggle — the platform's styles for each, HIG's rules (44 pt, contrast, colour never alone, haptics as reinforcement), the iOS 26/27 deltas, and the five things the sources do **not** cover (D-241) |
 | `DEPTH-COMPOSITION.md` | Making a 2-D frame read as deep — dirtying the frame, blur as depth of field, faded edges, choreography, staggered motion, affordance |
 | `PRACTICE.md` | The process, not the output: prototype in code, when *not* to animate, remove-before-add, the review passes, learning taste |
 | `TOOLING.md` | Design-to-code in 2026: Figma Dev Mode / MCP / Code Connect, Apple's Icon Composer · Pass Designer · SF Symbols 8 · Reality Composer Pro, and what the web approximations are not |

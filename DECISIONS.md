@@ -283,6 +283,7 @@ may be built on them.
 238. 2026-12-07 — The audit: what the project keeps, and what it stops carrying
 239. 2026-12-07 — The audit closes: all three product calls stay as they are
 240. 2026-12-07 — The master sheet: one page that says where the work is
+241. 2026-12-07 — The input vocabulary goes on disk before the controls are drawn
 
 ## Current truth (read first)
 
@@ -6292,3 +6293,34 @@ screen roles are prose, and if they drift `check.sh` does not care — so it sta
 holds except in one "where we are" line, which is the line to update at the end of a session.
 
 **Status:** built by assistant, structure chosen to answer "where do I go next" in one screen.
+
+## 2026-12-07 — The input vocabulary goes on disk before the controls are drawn
+
+**Decision.** `reference/CONTROLS.md` (239 lines) enters the archive under D-195's rules: **consultable for a named
+element, quotable in a decision's *Why*, never a reason to add scope.** It covers the five families the next pass
+needs — **date, time, number, option, toggle** — as: the platform's styles for each and when HIG suggests them, the
+SwiftUI API surface, the accessibility each control arrives with, the cross-cutting rules (44 × 44 pt, contrast,
+colour never alone, Reduce Motion/Transparency, haptics), the iOS 26/27 deltas that change a system control's look
+for free, and a section of **five named gaps**.
+
+**Why before and not during.** The next work is a form: a date, a time, a repeat choice, a toggle, a number. Each
+has four to six system styles, a documented HIG rule about which to use, and accessibility already spoken aloud —
+and each is easy to hand-draw badly. Two research passes cost $0.09 and an hour; discovering mid-screen that a
+`DatePicker` cannot express *no time* costs the screen.
+
+**What the material already changed, without designing anything.** Three things landed on existing open questions
+rather than on new ones: (a) a `Date` is always an instant, so **Q-18's cleared time** needs its own representation
+before a control is picked; (b) the streak toggle is a **dependent** control (D-32/D-82 make it available only
+when repeat is daily), and disabling-with-a-reason is the one toggle behaviour HIG does not illustrate; (c) the
+**parked keypad**'s rationale is now written down — an app builds its own keypad when it must guarantee the shape
+of a value, not when it merely wants a number — which is a fact about D-62/D-63 that D-198's parking did not record.
+
+**Why the gaps are written into the file.** "One hundred percent thorough" is not available from two passes, and a
+document that implies otherwise is worse than a shorter honest one. So §8 names what is *not* established: the
+numeric keyboard cases (Apple's page documents only `.emailAddress` and `.default`), `.insetGrouped` and the row
+inset/separator family, the detents page (404), **Apple's own conventions for choosing a time**, and DST's skipped
+and repeated hours.
+
+**Status:** compiled by assistant from two research passes (54 sources analysed, Apple's own documentation
+throughout), written into the archive with sources per claim and confidence flagged per section. No screen, token or
+copy changed.

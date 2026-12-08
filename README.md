@@ -7,7 +7,7 @@ A lifetime score, a log of everything you threw, and no accounts — the data is
 yours, in your own iCloud.
 
 **Status:** design. No product code — that is a decision (D-104, narrowing D-23), not an unfinished
-job. **240 decisions** in `DECISIONS.md`: the product rules (D-1…D-99), the method and the render
+job. **241 decisions** in `DECISIONS.md`: the product rules (D-1…D-99), the method and the render
 pipeline (D-100…D-116), the atmosphere and the reference screens (D-117…D-194), the craft archive
 `reference/` (D-195), and the arc family's detail (D-196…D-237). Five screens are rendered and
 `scripts/verify.py` measures them; one token is locked. What is next is the loop told step by step in
@@ -22,6 +22,10 @@ monetisation · no social · no notifications.
 **Repo:** `github.com/JDeez0/planetc` · **Playbook:** `~/projects/playbook`
 
 ## Start here
+
+**The master sheet** — `index.html`, served at `http://localhost:8766/` from the repository root — says where the
+work is, where each kind of truth lives, and how a change is made. Open it first; this file is the map underneath it.
+
 
 | Order | File | Why |
 |---|---|---|
