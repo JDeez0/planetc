@@ -754,16 +754,21 @@ def main(argv):
                         )
                 notes.append(f"{element} — the surface, its rim, and the form")
             elif kind == "panel":
-                # The sub-panels the form opens, drawn on the same surface as the sheet (BRIEFS.md B1
-                # §3–§6). Every label here is a founder string from the register; nothing in this branch
-                # invents a word, and a control with no described value is drawn as a dash rather than a
-                # guess.
+                # The sub-panels the form opens, drawn from the founder's description (BRIEFS.md B1
+                # §3–§6) and four rulings of 8 Dec:
+                #   • every panel is 304 pt wide — 24 narrower than the sheet's 320 pt box, the same
+                #     amount on all of them
+                #   • a **title section** at the top, full section height, carrying the section's own
+                #     word from the register (`Gate?`, `Date?`, `Time?`, `charge`)
+                #   • **both colour steps of the chosen swatch**, as the sheet uses them: the plate is
+                #     the surface step, the rows sit on the box step
+                #   • the title and the block are **one block, centred in the usable area** — the
+                #     canvas above the home-indicator band, not the raw 874
+                # Content is left- or right-aligned only: a descriptor goes left, its control goes
+                # right, and nothing is centred.
                 _, element, copy_id, which = item
                 row = layout["elements"][element]
                 (xa, xv), = [(k, v) for k, v in row["x"].items()]
-                (ya, yv), = [(k, v) for k, v in row["y"].items()]
-                base_y = down(yv)
-                uid = which
                 cell = 40.0
                 inset = token(tokens, "chrome.field.inset", 16)
                 sec = token(tokens, "chrome.field.height", 80)
@@ -771,75 +776,87 @@ def main(argv):
                 ink = token(tokens, "color.sheetInk", "#8E9BA6")
                 body_size = token(tokens, "type.size.statement.size", 22)
                 line_h = body_size * 1.41
-                surface = token(tokens, "color.sheet", "#B6C8D8")
-                box = token(tokens, "color.sheetBox", "#C5D3E0")
                 box_r = token(tokens, "chrome.field.boxRadius", 20)
-                rise = canvas["width"] * 0.09
-                knob_on = token(tokens, "color.sheetInk", "#8E9BA6")
+                knob = ink
+                uid = which
 
-                # The panels, in the founder's words (B1 §3–§6). `control` is what sits in the value
-                # column: a plain row (an option), a toggle, a dash, a pair of buttons, a slider.
+                # the two steps of the colour the swatch set — the demonstration's, which is the red
+                # S5b chooses and the planet is then born in (D-203). Changing the swatch changes both.
+                surf_near = token(tokens, "color.sheetPlan", "#E3AC83")
+                surf_far = token(tokens, "color.sheetPlanDeep", "#D79463")
+                box_near = token(tokens, "color.sheetBoxPlan", "#F0DDCE")
+                box_far = token(tokens, "color.sheetBoxPlanDeep", "#EED8C7")
+
                 W = words
+                # (title, rows) — a row is (label, control); every word here is from the register
                 panels_spec = {
-                    "gateMenu": [
+                    "gateMenu": (W.get("C-066", "Gate?"), [
                         (W.get("C-086", "camera"), "option"),
                         (W.get("C-087", "comment"), "option"),
                         (W.get("C-088", "score"), "option"),
-                    ],
-                    "timeOneOff": [
+                    ]),
+                    "gateSecond": (W.get("C-066", "Gate?"), [
+                        (W.get("C-086", "camera"), "chosen"),
+                        ("", "empty_field"),
+                    ]),
+                    "timeOneOff": (W.get("C-068", "Time?"), [
                         (W.get("C-074", "one time"), "segment_first"),
                         ("due date", "toggle_off"),
-                    ],
-                    "timeOneOn": [
+                    ]),
+                    "timeOneOn": (W.get("C-068", "Time?"), [
                         (W.get("C-074", "one time"), "segment_first"),
                         ("due date", "toggle_on"),
                         ("", "pair"),
-                    ],
-                    "repeatLocked": [
+                    ]),
+                    "repeatLocked": (W.get("C-068", "Time?"), [
                         (W.get("C-076", "Streak"), "toggle_on"),
                         (W.get("C-077", "Goal"), "goal_locked"),
                         (W.get("C-078", "Punishment:"), "locked_all_lost"),
-                    ],
-                    "charge": [
-                        (W.get("C-089", "charge"), "slider"),
-                    ],
-                    "gateSecond": [
-                        (W.get("C-086", "camera"), "chosen"),
-                        ("", "empty_field"),
-                    ],
-                    "repeatUnlocked": [
+                    ]),
+                    "repeatUnlocked": (W.get("C-068", "Time?"), [
                         (W.get("C-076", "Streak"), "toggle_off"),
                         (W.get("C-077", "Goal"), "goal_open"),
                         (W.get("C-078", "Punishment:"), "punishment_menu"),
-                    ],
-                    "datePicker": [
+                    ]),
+                    "charge": (W.get("C-089", "charge"), [
+                        (W.get("C-089", "charge"), "slider"),
+                    ]),
+                    "datePicker": (W.get("C-067", "Date?"), [
                         ("", "monthgrid"),
-                    ],
-                    "timePicker": [
+                    ]),
+                    "timePicker": (W.get("C-068", "Time?"), [
                         ("", "wheel"),
-                    ],
+                    ]),
                 }
-                rows = panels_spec[which]
-                form_h = sec * len(rows)
-                block_bottom = token(tokens, "chrome.sheet.blockBottom", 64)
-                top = base_y - block_bottom - form_h
-                path = (
-                    f'M 0 0 L {canvas["width"]} 0 L {canvas["width"]} {base_y - rise:g} '
-                    f'Q {canvas["width"] / 2:g} {base_y + rise * 0.15:g} 0 {base_y:g} Z'
-                )
+                title, rows = panels_spec[which]
+
+                pw = token(tokens, "chrome.field.panelWidth", 304)
+                px = (canvas["width"] - pw) / 2
+                ph = sec * (1 + len(rows))                      # the title section, then the rows
+                usable = canvas["height"] - canvas["foot"]      # above the home-indicator band
+                top = usable / 2 - ph / 2                       # title + block, centred as one
                 body.append(
-                    f'<path d="{path}" fill="{surface}" opacity="0.30" '
-                    f'filter="url(#sheetglow-{uid})"/>'
-                    f'<defs><filter id="sheetglow-{uid}" x="-10%" y="-10%" width="120%" height="120%">'
-                    f'<feGaussianBlur stdDeviation="{token(tokens, "chrome.sheet.glow", 24) / 3:g}"/></filter></defs>'
-                    f'<path d="{path}" fill="{surface}"/>'
-                    f'<rect x="{cell:g}" y="{top:g}" width="{8 * cell:g}" height="{form_h:g}" '
-                    f'rx="{box_r:g}" fill="{box}" stroke="{ink}" stroke-width="{sep_w:g}"/>'
+                    f'<defs><linearGradient id="panelsurf-{uid}" x1="0" y1="0" x2="0" y2="1">'
+                    f'<stop offset="0" stop-color="{surf_far}"/><stop offset="1" stop-color="{surf_near}"/>'
+                    f'</linearGradient>'
+                    f'<linearGradient id="panelbox-{uid}" x1="0" y1="0" x2="0" y2="1">'
+                    f'<stop offset="0" stop-color="{box_far}"/><stop offset="1" stop-color="{box_near}"/>'
+                    f'</linearGradient></defs>'
+                    # the plate: the surface step, and the block's own edge
+                    f'<rect x="{px:g}" y="{top:g}" width="{pw:g}" height="{ph:g}" rx="{box_r:g}" '
+                    f'fill="url(#panelsurf-{uid})" stroke="{ink}" stroke-width="{sep_w:g}"/>'
+                    # the title's own section, and the line under it
+                    f'<rect x="{px:g}" y="{top + sec:g}" width="{pw:g}" height="{sep_w:g}" fill="{ink}"/>'
+                    # the rows, on the box step, inset inside the plate
+                    f'<rect x="{px + inset:g}" y="{top + sec + inset / 2:g}" width="{pw - 2 * inset:g}" '
+                    f'height="{ph - sec - inset:g}" rx="{box_r * 0.6:g}" fill="url(#panelbox-{uid})"/>'
                 )
+                rail_l = px + inset
+                rail_r = px + pw - inset
 
                 def label_at(cy, text, size=body_size, colour=None, x=None, width=None, align="left"):
-                    x = gutter if x is None else x
-                    width = (canvas["width"] - 2 * gutter) if width is None else width
+                    x = rail_l if x is None else x
+                    width = (rail_r - rail_l) if width is None else width
                     col = ink if colour is None else colour
                     texts.append(
                         f'<div class="copy" style="top:{cy - size * 1.41 / 2:g}px; left:{x:g}px;'
@@ -847,26 +864,28 @@ def main(argv):
                         f' font-weight:400; color:{col}; text-align:{align}">{html.escape(text)}</div>'
                     )
 
-                rail_l = cell + inset
-                rail_r = 9 * cell - inset
+                # the title, in its own section, left-aligned like every other line
+                label_at(top + sec / 2, title, colour=ink)
+
                 for i, (label, control) in enumerate(rows):
-                    y = top + i * sec
-                    cy = y + sec / 2
+                    y = top + sec + i * sec
+                    cy = y + sec / 2 + inset / 2
                     if i:
                         body.append(
-                            f'<rect x="{cell:g}" y="{y:g}" width="{8 * cell:g}" height="{sep_w:g}" fill="{ink}"/>'
+                            f'<rect x="{rail_l:g}" y="{y + inset / 2:g}" width="{rail_r - rail_l:g}" '
+                            f'height="{sep_w:g}" fill="{ink}"/>'
                         )
                     if control == "segment_first":
-                        # the toggle at the top of the time card: the chosen side in ink, the other faint
                         other = W.get("C-075", "repeat")
-                        label_at(cy, label, colour=ink, x=rail_l)
-                        label_at(cy, other, colour=ink, x=rail_r - 120, width=120, align="right")
+                        label_at(cy, label, x=rail_l)
+                        label_at(cy, other, x=rail_r - 120, width=120, align="right")
                         body.append(
                             f'<rect x="{rail_l:g}" y="{cy + line_h * 0.55:g}" '
                             f'width="{len(label) * body_size * 0.42:g}" height="{sep_w:g}" fill="{ink}"/>'
                         )
                     elif control == "option":
-                        label_at(cy, label, x=gutter, width=canvas["width"] - 2 * gutter, align="center")
+                        # a single word: left, where every descriptor sits
+                        label_at(cy, label, x=rail_l)
                     elif control.startswith("toggle_"):
                         on = control.endswith("on")
                         label_at(cy, label, x=rail_l)
@@ -874,22 +893,39 @@ def main(argv):
                         tx = rail_r - tw
                         body.append(
                             f'<rect x="{tx:g}" y="{cy - th / 2:g}" width="{tw:g}" height="{th:g}" '
-                            f'rx="{th / 2:g}" fill="{"none" if not on else knob_on}" '
+                            f'rx="{th / 2:g}" fill="{knob if on else "none"}" '
                             f'stroke="{ink}" stroke-width="{sep_w:g}"/>'
                             f'<circle cx="{tx + (tw - th / 2 if on else th / 2):g}" cy="{cy:g}" '
-                            f'r="{th / 2 - 3:g}" fill="{knob_on}"/>'
+                            f'r="{th / 2 - 3:g}" fill="{knob}"/>'
                         )
                     elif control == "goal_locked":
-                        # 7 days/week — the founder's locked default when Streak is on (B1 §5)
                         label_at(cy, label, x=rail_l)
                         label_at(cy, "7", x=rail_r - 120, width=40, align="right")
                         label_at(cy, W.get("C-082", "days"), x=rail_r - 70, width=70, align="right")
                     elif control == "locked_all_lost":
                         label_at(cy, label, x=rail_l)
                         label_at(cy, W.get("C-079", "all lost"), x=rail_r - 140, width=140, align="right")
+                    elif control == "goal_open":
+                        label_at(cy, label, x=rail_l)
+                        label_at(cy, "—", x=rail_r - 140, width=60, align="right")
+                        label_at(cy, "—", x=rail_r - 70, width=70, align="right")
+                    elif control == "punishment_menu":
+                        label_at(cy, label, x=rail_l)
+                        label_at(cy, "—  ▾", x=rail_r - 140, width=140, align="right")
+                    elif control == "chosen":
+                        label_at(cy, label, x=rail_l)
+                        body.append(
+                            f'<path d="M {rail_r - 22:g} {cy:g} L {rail_r - 14:g} {cy + 8:g} '
+                            f'L {rail_r - 2:g} {cy - 8:g}" fill="none" stroke="{ink}" '
+                            f'stroke-width="{sep_w * 3:g}" stroke-linecap="round"/>'
+                        )
+                    elif control == "empty_field":
+                        body.append(
+                            f'<rect x="{rail_l:g}" y="{cy - 20:g}" width="{rail_r - rail_l:g}" '
+                            f'height="40" rx="10" fill="none" stroke="{ink}" stroke-width="{sep_w:g}" '
+                            f'stroke-dasharray="4 4"/>'
+                        )
                     elif control == "pair":
-                        # the date button and the time button, side by side (B1 §4). Their values are a
-                        # date and a time, not words, so each shows a dash until one is chosen.
                         gap = token(tokens, "chrome.swatch.gap", 12)
                         bw = (rail_r - rail_l - gap) / 2
                         for k in range(2):
@@ -900,92 +936,63 @@ def main(argv):
                                 f'<rect x="{bx + bw / 2 - 14:g}" y="{cy - sep_w / 2:g}" width="28" '
                                 f'height="{sep_w:g}" fill="{ink}" opacity="0.45"/>'
                             )
-                    elif control == "chosen":
-                        # a gate that has been set: the word, and a tick mark — the register has no
-                        # sentence for "done", so this is a shape and not a word
-                        label_at(cy, label, x=rail_l)
-                        body.append(
-                            f'<path d="M {rail_r - 22:g} {cy:g} L {rail_r - 14:g} {cy + 8:g} '
-                            f'L {rail_r - 2:g} {cy - 8:g}" fill="none" stroke="{ink}" '
-                            f'stroke-width="{sep_w * 3:g}" stroke-linecap="round"/>'
-                        )
-                    elif control == "empty_field":
-                        # the field that appears when one gate is entered, up to three (B1 §3)
-                        body.append(
-                            f'<rect x="{rail_l:g}" y="{cy - 20:g}" width="{rail_r - rail_l:g}" '
-                            f'height="40" rx="10" fill="none" stroke="{ink}" stroke-width="{sep_w:g}" '
-                            f'stroke-dasharray="4 4"/>'
-                        )
-                    elif control == "goal_open":
-                        # Streak off, so the commitment is the person's own and still unset: dashes
-                        label_at(cy, label, x=rail_l)
-                        label_at(cy, "—", x=rail_r - 140, width=60, align="right")
-                        label_at(cy, "—", x=rail_r - 70, width=70, align="right")
-                    elif control == "punishment_menu":
-                        label_at(cy, label, x=rail_l)
-                        label_at(cy, "—  ▾", x=rail_r - 140, width=140, align="right")
-                    elif control == "monthgrid":
-                        # the month view: a current day and days into the future (B1 §4). Numerals only —
-                        # the weekday initials are C-048, which the founder has not written
-                        cols, rows_n = 7, 5
-                        gw = (rail_r - rail_l) / cols
-                        gh = (sec - 24) / rows_n
-                        cx0, cy0 = rail_l, cy
-                        for r_i in range(rows_n):
-                            for c_i in range(cols):
-                                n = r_i * cols + c_i + 1
-                                if n > 31:
-                                    continue
-                                px = cx0 + gw * (c_i + 0.5)
-                                py = cy0 - gh * rows_n / 2 + gh * (r_i + 0.5)
-                                today = n == token(tokens, "chrome.calendar.today", 9)
-                                if today:
-                                    body.append(
-                                        f'<circle cx="{px:g}" cy="{py:g}" r="{min(gw, gh) * 0.34:g}" '
-                                        f'fill="none" stroke="{ink}" stroke-width="{sep_w:g}"/>'
-                                    )
-                                texts.append(
-                                    f'<div class="copy" style="top:{py - body_size * 0.7:g}px;'
-                                    f' left:{px - gw / 2:g}px; width:{gw:g}px; font-size:{body_size:g}px;'
-                                    f' line-height:{body_size * 1.41:g}px; font-weight:400; color:{ink};'
-                                    f' text-align:center">{n}</div>'
-                                )
-                    elif control == "wheel":
-                        # a time wheel defaulting to 11:59 pm (B1 §4): three columns, the selected value
-                        # in the middle, its neighbours faint — numerals, no words
-                        mid = [("11", True), ("12", False), ("1", False)]
-                        cx_cols = [rail_l, rail_l + (rail_r - rail_l) / 2, rail_r - 40]
-                        for (v, strong), cxx in zip(mid, cx_cols):
-                            texts.append(
-                                f'<div class="copy" style="top:{cy - body_size * 0.7:g}px; left:{cxx:g}px;'
-                                f' width:40px; font-size:{body_size:g}px; line-height:{body_size * 1.41:g}px;'
-                                f' font-weight:{400 if strong else 300}; color:{ink};'
-                                f' opacity:{1 if strong else 0.45}; text-align:center">{v}</div>'
-                            )
-                        for v, frac, cxx in (("59", 0, cx_cols[1]), ("pm", 0, cx_cols[2])):
-                            pass
-                        texts.append(
-                            f'<div class="copy" style="top:{cy + body_size * 0.9:g}px;'
-                            f' left:{cx_cols[1] - 20:g}px; width:40px; font-size:{body_size:g}px;'
-                            f' line-height:{body_size * 1.41:g}px; color:{ink}; opacity:0.45;'
-                            f' text-align:center">59</div>'
-                        )
-                        texts.append(
-                            f'<div class="copy" style="top:{cy + body_size * 0.9:g}px;'
-                            f' left:{cx_cols[2] - 20:g}px; width:40px; font-size:{body_size:g}px;'
-                            f' line-height:{body_size * 1.41:g}px; color:{ink}; opacity:0.45;'
-                            f' text-align:center">pm</div>'
-                        )
                     elif control == "slider":
                         label_at(cy, label, x=rail_l)
                         track_l, track_r = rail_r - 190, rail_r - 40
                         body.append(
                             f'<rect x="{track_l:g}" y="{cy - sep_w / 2:g}" width="{track_r - track_l:g}" '
                             f'height="{sep_w:g}" fill="{ink}" opacity="0.55"/>'
-                            f'<circle cx="{(track_l + track_r) / 2:g}" cy="{cy:g}" r="9" fill="{knob_on}"/>'
+                            f'<circle cx="{(track_l + track_r) / 2:g}" cy="{cy:g}" r="9" fill="{knob}"/>'
                         )
                         label_at(cy, "—", x=rail_r - 30, width=30, align="right")
-                notes.append(f"{which} — a panel the form opens; words from the register, values as dashes")
+                    elif control == "monthgrid":
+                        cols, rows_n = 7, 5
+                        gw = (rail_r - rail_l) / cols
+                        gh = (sec - 20) / rows_n
+                        for r_i in range(rows_n):
+                            for c_i in range(cols):
+                                n = r_i * cols + c_i + 1
+                                if n > 31:
+                                    continue
+                                pxd = rail_l + gw * (c_i + 0.5)
+                                pyd = cy - gh * rows_n / 2 + gh * (r_i + 0.5)
+                                if n == token(tokens, "chrome.calendar.today", 9):
+                                    body.append(
+                                        f'<circle cx="{pxd:g}" cy="{pyd:g}" r="{min(gw, gh) * 0.36:g}" '
+                                        f'fill="none" stroke="{ink}" stroke-width="{sep_w:g}"/>'
+                                    )
+                                texts.append(
+                                    f'<div class="copy" style="top:{pyd - body_size * 0.7:g}px;'
+                                    f' left:{pxd - gw / 2:g}px; width:{gw:g}px; font-size:{body_size:g}px;'
+                                    f' line-height:{body_size * 1.41:g}px; font-weight:400; color:{ink};'
+                                    f' text-align:center">{n}</div>'
+                                )
+                    elif control == "wheel":
+                        # three wheels — hour, minute, meridiem — each a column of numerals that reads
+                        # as a value, so they sit at the right, where every input sits (founder, 8 Dec:
+                        # "the word can be left aligned and input right")
+                        col_w = 56.0
+                        cols_x = [rail_r - 3 * col_w, rail_r - 2 * col_w, rail_r - col_w]
+                        for cxx in cols_x:
+                            for v, strong, dy in (("11", True, 0.0),
+                                                  ("12", False, -line_h),
+                                                  ("10", False, line_h)):
+                                if cxx == cols_x[0] and v not in ("11", "12", "10"):
+                                    continue
+                                texts.append(
+                                    f'<div class="copy" style="top:{cy + dy - body_size * 0.7:g}px;'
+                                    f' left:{cxx:g}px; width:{col_w - 6:g}px; font-size:{body_size:g}px;'
+                                    f' line-height:{body_size * 1.41:g}px; font-weight:{400 if strong else 300};'
+                                    f' color:{ink}; opacity:{1 if strong else 0.45}; text-align:right">{v}</div>'
+                                )
+                        for cxx, v in ((cols_x[1], "59"), (cols_x[2], "pm")):
+                            texts.append(
+                                f'<div class="copy" style="top:{cy - body_size * 0.7:g}px;'
+                                f' left:{cxx:g}px; width:{col_w - 6:g}px; font-size:{body_size:g}px;'
+                                f' line-height:{body_size * 1.41:g}px; color:{ink}; text-align:right">{v}</div>'
+                            )
+                notes.append(f"{which} — a panel the form opens: title section, both colour steps, centred")
+
             elif kind == "arc":
                 # The arc is the two things it connects, in their own colours: `arc.sunShare` of it from
                 # the left end over the top in the sun's, the rest in the planet's (D-208).

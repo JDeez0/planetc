@@ -153,6 +153,23 @@ draws a dash.** Two values are numerals rather than words and are drawn as such:
 ring sits on today) and the time wheel (11 / 59 / pm). The weekday initials are C-048, which the founder has not
 written, so the month grid has no header row yet.
 
+**Four rulings of 8 Dec, all applied to every panel:**
+
+1. **Colour follows the swatch.** Each panel takes **both steps of the colour chosen when the planet was made**
+   — the plate is the surface step, the rows sit on the box step — exactly as the sheet uses them. The
+   demonstration's colour is the red S5b chooses, so the panels are red; changing the swatch changes the panel.
+2. **A title section at the top.** Each panel's own name, as a **full-height section** of the panel rather than
+   a caption, carrying the section's existing word from the register: `Gate?`, `Date?`, `Time?`, `charge`. No
+   new copy.
+3. **304 pt wide**, every panel, the same amount narrower on all of them (24 pt less than the sheet's 320 pt
+   box; 48 pt margins). `chrome.field.panelWidth`.
+4. **Centred in the usable area**, with the title section treated as part of the block: the whole panel —
+   title plus rows — is centred on the canvas above the home-indicator band (840 pt, so 420 from the top), not
+   on the raw 874.
+
+**And the alignment rule:** nothing inside a panel is centred. A descriptor goes **left**, its control goes
+**right**; a lone option word goes left. The time wheel was moved to the right on this rule.
+
 **Not drawn yet:** the populated gate section on the sheet itself (blocked by Q-49), `custom` punishment with its
 number (blocked by Q-48), and `repeat`'s goal at a value other than the streak lock (blocked by Q-47).
 

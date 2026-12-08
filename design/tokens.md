@@ -96,6 +96,8 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `chrome.swatch.gap` | dimension | `16pt` | P | S1 | the one gap: between swatches, between rows, and above and below the block — so the spacing is even on every side (D-180) |
 | `chrome.swatch.labelWidth` | dimension | `68pt` | P | S1 | `Color:`'s column: 68 plus one gap of 16 is the 84 that holds the first swatch's centre at 154 (D-185) |
 | `chrome.field.inset` | dimension | `16pt` | P | S1 | the form's inner rail, inside the box's edge — the dividers run the full box, the content stops here (D-178) |
+| `chrome.field.panelWidth` | dimension | `304pt` | P | S8 | the width of every sub-panel the form opens — 24 pt narrower than the 320 pt box it comes from, the same amount on all of them (founder, 8 Dec; D-249) |
+| `chrome.field.dashWidth` | dimension | `28pt` | P | S8 | the mark that stands in an unset section — the label and this, and nothing else (founder, 8 Dec: "label + faint dash") |
 | `chrome.field.boxRadius` | dimension | `20pt` | P | S1 | the corner radius of the hairline box the whole form sits in (D-177) |
 | `chrome.separator.width` | dimension | `0.5pt` | P | S1 | the hairline between form groups — a separator, not a rule |
 | `color.sheetBox` | color | `#C5D3E0` | P | S5 | the form's box, filled a touch lighter than the sheet it sits on, near end — the box is a panel of its own now, not an outline (D-203) |
