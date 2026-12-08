@@ -173,6 +173,13 @@ written, so the month grid has no header row yet.
    **centred** (the one line in a panel that is not a descriptor/control pair), the rows are all the same
    height as the title's section, and the dividers run the full width of the box.
 
+6. **Every touchable thing is a pill** (founder, 8 Dec): one hairline, one radius (half the height, so
+   it is a true pill at every size), one padding, one gap. The height and padding are the **button's** and
+   the stroke is the **separator's**, so a pill cannot drift from the rest of the form. The two sides of a
+   toggle are two pills in one cluster; `7` and `days` are two pills; `all lost` is one; the date and time
+   buttons are two of equal width; a row that is *itself* the target — a gate option, a chosen gate — is one
+   full-width pill; and an empty gate field is the same pill, dashed, because it is waiting rather than chosen.
+
 **And the alignment rule:** nothing else inside a panel is centred. A descriptor goes **left**, its control goes
 **right**; a lone option word goes left. The time wheel was moved to the right on this rule.
 

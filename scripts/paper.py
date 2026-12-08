@@ -878,6 +878,43 @@ def main(argv):
                         f' font-weight:400; color:{col}; text-align:{align}">{html.escape(text)}</div>'
                     )
 
+                # **Anything a person can touch is a pill** (founder, 8 Dec): one thin hairline, one
+                # radius (half the height, so it is a true pill at every size), one padding, one gap.
+                # The height and padding are the button's, the stroke is the separator's, so a pill
+                # cannot drift from the rest of the form.
+                pill_h = token(tokens, "chrome.button.height", 44)
+                pill_pad = token(tokens, "chrome.button.padX", 14)
+                pill_gap = token(tokens, "chrome.swatch.gap", 16)
+                pill_r = pill_h / 2
+
+                def text_width(text, size=body_size):
+                    return len(text) * size * 0.42
+
+                def pill(right_x, cy, text, size=body_size, dashed=False, align="right", width=None):
+                    """One pill around `text`, its right edge on `right_x`. Returns its left edge."""
+                    w = width if width is not None else text_width(text, size) + 2 * pill_pad
+                    x = right_x - w
+                    body.append(
+                        f'<rect x="{x:g}" y="{cy - pill_h / 2:g}" width="{w:g}" height="{pill_h:g}" '
+                        f'rx="{pill_r:g}" fill="none" stroke="{ink}" stroke-width="{sep_w:g}"'
+                        + (' stroke-dasharray="4 4"' if dashed else '') + '/>'
+                    )
+                    if text:
+                        label_at(cy, text, size=size, colour=ink, x=x, width=w, align="center")
+                    return x
+
+                def pill_row(cy, text):
+                    """A pill that *is* the row: the full inner width, its word to the left. Used where
+                    the whole line is the thing you touch, rather than a value at the end of a line."""
+                    x0, x1 = rail_l, rail_r
+                    body.append(
+                        f'<rect x="{x0:g}" y="{cy - pill_h / 2:g}" width="{x1 - x0:g}" '
+                        f'height="{pill_h:g}" rx="{pill_r:g}" fill="none" stroke="{ink}" '
+                        f'stroke-width="{sep_w:g}"/>'
+                    )
+                    if text:
+                        label_at(cy, text, colour=ink, x=x0 + pill_pad, width=x1 - x0 - 2 * pill_pad)
+
                 # the title, in its own section, **centred** (founder, 8 Dec) — the one line in a panel
                 # that is not a descriptor/control pair
                 label_at(top + sec / 2, title, colour=ink, x=px + inset,
@@ -891,16 +928,13 @@ def main(argv):
                             f'<rect x="{px:g}" y="{y:g}" width="{pw:g}" height="{sep_w:g}" fill="{ink}"/>'
                         )
                     if control == "segment_first":
+                        # the two sides of the toggle, as two pills in one cluster at the right
                         other = W.get("C-075", "repeat")
-                        label_at(cy, label, x=rail_l)
-                        label_at(cy, other, x=rail_r - 120, width=120, align="right")
-                        body.append(
-                            f'<rect x="{rail_l:g}" y="{cy + line_h * 0.55:g}" '
-                            f'width="{len(label) * body_size * 0.42:g}" height="{sep_w:g}" fill="{ink}"/>'
-                        )
+                        left_of_other = pill(rail_r, cy, other)
+                        pill(left_of_other - pill_gap, cy, label)
                     elif control == "option":
-                        # a single word: left, where every descriptor sits
-                        label_at(cy, label, x=rail_l)
+                        # the line itself is the target, so the pill is the line
+                        pill_row(cy, label)
                     elif control.startswith("toggle_"):
                         on = control.endswith("on")
                         label_at(cy, label, x=rail_l)
@@ -915,51 +949,55 @@ def main(argv):
                         )
                     elif control == "goal_locked":
                         label_at(cy, label, x=rail_l)
-                        label_at(cy, "7", x=rail_r - 120, width=40, align="right")
-                        label_at(cy, W.get("C-082", "days"), x=rail_r - 70, width=70, align="right")
+                        unit_left = pill(rail_r, cy, W.get("C-082", "days"))
+                        pill(unit_left - pill_gap, cy, "7")
                     elif control == "locked_all_lost":
                         label_at(cy, label, x=rail_l)
-                        label_at(cy, W.get("C-079", "all lost"), x=rail_r - 140, width=140, align="right")
+                        pill(rail_r, cy, W.get("C-079", "all lost"))
                     elif control == "goal_open":
                         label_at(cy, label, x=rail_l)
-                        label_at(cy, "—", x=rail_r - 140, width=60, align="right")
-                        label_at(cy, "—", x=rail_r - 70, width=70, align="right")
+                        unit_left = pill(rail_r, cy, "—", width=76)
+                        pill(unit_left - pill_gap, cy, "—", width=64)
                     elif control == "punishment_menu":
                         label_at(cy, label, x=rail_l)
-                        label_at(cy, "—  ▾", x=rail_r - 140, width=140, align="right")
+                        pill(rail_r, cy, "—   ▾", width=120)
                     elif control == "chosen":
-                        label_at(cy, label, x=rail_l)
+                        pill_row(cy, label)
                         body.append(
-                            f'<path d="M {rail_r - 22:g} {cy:g} L {rail_r - 14:g} {cy + 8:g} '
-                            f'L {rail_r - 2:g} {cy - 8:g}" fill="none" stroke="{ink}" '
+                            f'<path d="M {rail_r - pill_pad - 20:g} {cy:g} '
+                            f'L {rail_r - pill_pad - 12:g} {cy + 8:g} '
+                            f'L {rail_r - pill_pad:g} {cy - 8:g}" fill="none" stroke="{ink}" '
                             f'stroke-width="{sep_w * 3:g}" stroke-linecap="round"/>'
                         )
                     elif control == "empty_field":
+                        # one pill only, and dashed: it is a field waiting, not a choice made
                         body.append(
-                            f'<rect x="{rail_l:g}" y="{cy - 20:g}" width="{rail_r - rail_l:g}" '
-                            f'height="40" rx="10" fill="none" stroke="{ink}" stroke-width="{sep_w:g}" '
-                            f'stroke-dasharray="4 4"/>'
+                            f'<rect x="{rail_l:g}" y="{cy - pill_h / 2:g}" width="{rail_r - rail_l:g}" '
+                            f'height="{pill_h:g}" rx="{pill_r:g}" fill="none" stroke="{ink}" '
+                            f'stroke-width="{sep_w:g}" stroke-dasharray="4 4"/>'
                         )
                     elif control == "pair":
-                        gap = token(tokens, "chrome.swatch.gap", 12)
-                        bw = (rail_r - rail_l - gap) / 2
+                        bw = (rail_r - rail_l - pill_gap) / 2
                         for k in range(2):
-                            bx = rail_l + k * (bw + gap)
+                            bx = rail_l + k * (bw + pill_gap)
                             body.append(
-                                f'<rect x="{bx:g}" y="{cy - 22:g}" width="{bw:g}" height="44" '
-                                f'rx="10" fill="none" stroke="{ink}" stroke-width="{sep_w:g}"/>'
+                                f'<rect x="{bx:g}" y="{cy - pill_h / 2:g}" width="{bw:g}" '
+                                f'height="{pill_h:g}" rx="{pill_r:g}" fill="none" stroke="{ink}" '
+                                f'stroke-width="{sep_w:g}"/>'
                                 f'<rect x="{bx + bw / 2 - 14:g}" y="{cy - sep_w / 2:g}" width="28" '
                                 f'height="{sep_w:g}" fill="{ink}" opacity="0.45"/>'
                             )
                     elif control == "slider":
                         label_at(cy, label, x=rail_l)
-                        track_l, track_r = rail_r - 190, rail_r - 40
+                        value_left = pill(rail_r, cy, "—", width=64)
+                        track_r = value_left - pill_gap
+                        track_l = track_r - 150
                         body.append(
-                            f'<rect x="{track_l:g}" y="{cy - sep_w / 2:g}" width="{track_r - track_l:g}" '
-                            f'height="{sep_w:g}" fill="{ink}" opacity="0.55"/>'
+                            f'<rect x="{track_l:g}" y="{cy - sep_w / 2:g}" '
+                            f'width="{track_r - track_l:g}" height="{sep_w:g}" fill="{ink}" '
+                            f'opacity="0.55"/>'
                             f'<circle cx="{(track_l + track_r) / 2:g}" cy="{cy:g}" r="9" fill="{knob}"/>'
                         )
-                        label_at(cy, "—", x=rail_r - 30, width=30, align="right")
                     elif control == "monthgrid":
                         cols, rows_n = 7, 5
                         gw = (rail_r - rail_l) / cols
