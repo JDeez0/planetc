@@ -105,6 +105,7 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `chrome.calendar.width` | dimension | `352pt` | P | S8 | the month view's own width — wider than the 304 pt panel, because seven columns of days need the room; 7 × 41 + 2 × 32 keeps its day cells square on the same margin |
 | `chrome.calendar.today` | number | `9` | P | S8 | which day number the ring sits on in the sheet's example month |
 | `chrome.field.margin` | dimension | `32pt` | P | S8 | **the one inner margin of every box**, left and right: a label's column starts here and a value ends here, so both sides measure the same (founder, 8 Dec — twice raised: "semi wide but not overkill", then "bigger everywhere") |
+| `chrome.field.marginRight` | dimension | `40pt` | P | S8 | the right margin of every box except the month view — 8 pt wider than the left, so a row's values stop a little short of the edge (founder, 8 Dec) |
 | `chrome.field.boxRadius` | dimension | `20pt` | P | S1 | the corner radius of the hairline box the whole form sits in (D-177) |
 | `chrome.separator.width` | dimension | `0.5pt` | P | S1 | the hairline between form groups — a separator, not a rule |
 | `color.sheetBox` | color | `#C5D3E0` | P | S5 | the form's box, filled a touch lighter than the sheet it sits on, near end — the box is a panel of its own now, not an outline (D-203) |

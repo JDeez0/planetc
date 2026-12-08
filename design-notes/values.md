@@ -120,6 +120,7 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `chrome.calendar.today` | `9` | P | S8 |
 | `chrome.field.margin` | `32 pt` | P | S8 |
 | `chrome.calendar.width` | `352 pt` | P | S8 |
+| `chrome.field.marginRight` | `40 pt` | P | S8 |
 | `avatar.diameter` | `56 pt` | P | S1→S12 |
 | `grid.cell` | `40 pt` | P | S1 |
 | `dub.width` | `168 pt` | P | S1 |

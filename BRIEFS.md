@@ -132,26 +132,27 @@ what is left open, is `PLAN.md` §2b and INV-016.
 
 **Drawings that do not exist yet**, and are therefore new variants to the right of S5:
 
-| id | The panel |
-|---|---|
-| S5c | the gate submenu — three options, and the empty-field-in-waiting |
-| S5d | the time card, `one time`, due-date toggle **off** |
-| S5e | the time card, `one time`, due-date toggle **on** — the date and time buttons |
-| S5f | the month-view date picker, current day, future only |
-| S5g | the time picker, 11:59 pm default |
-| S5h | the time card, `repeat`, Streak **on** — locked at 7 days/week + All lost |
-| S5i | the time card, `repeat`, Streak **off** — goal and punishment interactive |
-| S5j | the charge slider, 1–10 |
+| id | The panel | What it answers |
+|---|---|---|
+| S5c | gate: one gate set, and the field below it | what a set gate looks like |
+| S5d | gate: the three options | **what can be chosen** |
+| S5e | time: one time, due date off | the card at rest |
+| S5f | time: one time, due date on | the values in force |
+| S5g | the month view | **which day** |
+| S5h | the time wheel | **what time** |
+| S5i | time: repeat, Streak on | the locked commitment |
+| S5j | time: repeat, Streak off | the person's own commitment |
+| S5k | the punishment menu | **what a missed turn costs** |
+| S5l | the goal's two selectors, laid out flat | **how many, over what** |
+| S5m | the charge slider | the value |
+| S5n | the charge range, 1–10 | **the whole range** |
 
-**Drawn on the sheet, 8 Dec** (the first nine of the list above): S5c gate menu · S5d one-time off · S5e
-one-time on with the date/time button pair · S5f repeat with Streak on and locked at 7 days + All lost · S5g the
-charge slider · S5h one gate set and the empty field that appears below it · S5i repeat with Streak **off** ·
-S5j the month view · S5k the time wheel at 11:59 pm.
-
-**What a panel contains is the founder's words from the register; where a *value* was never given, the panel
-draws a dash.** Two values are numerals rather than words and are drawn as such: the month's day numbers (the
-ring sits on today) and the time wheel (11 / 59 / pm). The weekday initials are C-048, which the founder has not
-written, so the month grid has no header row yet.
+**Ordered by the box's own sections** (founder, 8 Dec): colour → gate → time → charge, and every select shows
+both its **state** and the **options** it opens. The two are separate variants because they answer different
+questions — what it looks like when set, and what can be chosen — which is the same reason S5d/S5e exist as a
+pair. Four panels are new on this pass: the gate menu (three options), the punishment menu (three), the goal's
+two selectors laid out flat (1–7, and days / weeks / month / year), and the charge range (1–10). Each option
+strip spreads its words evenly across what the label leaves, in the row's own type.
 
 **Four rulings of 8 Dec, all applied to every panel:**
 
@@ -230,7 +231,8 @@ written, so the month grid has no header row yet.
    down from the canvas edge. Verified: every panel box lands on its line to the hundredth and no box
    overruns the canvas — the tallest (five sections) spans 134…534.
 16. **One margin, both sides** (`chrome.field.margin`, **32** — raised twice: "semi wide but not overkill", then
-   "bigger everywhere"). Every element in a box starts and ends on the
+   "bigger everywhere") — **except the right, which is 40** (`chrome.field.marginRight`, 8 pt wider) on every box
+   but the month view, so a row's values stop a little short of the edge (founder, 8 Dec). Every element in a box starts and ends on the
    same two edges: a label's column starts 24 pt in, a value ends 24 pt out, and the rail *is* that inset
    rather than two absolute x positions — so the two cannot drift apart. The segmented control is the box's
    content width exactly (256 = 304 − 2 × 24), the swatch grid is laid out **from the right** so its last disc

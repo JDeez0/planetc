@@ -79,22 +79,33 @@ BEATS = [
     ("S5", "sheet", [("sheet", "plan.sheet", "C-013", "S5"), ("marker", None, "the seven fields are a stack")]),
     ("S5b", "sheetSkipped", [("sheet", "plan.sheet", "C-014", "S5b"), ("marker", None, "blurred — Tier B, the render's")]),
 
+    # Ordered by the box's own sections — colour, gate, time, charge — and every select shows both its
+    # state and the options it opens (founder, 8 Dec). State and options are separate variants because
+    # they answer different questions: what it looks like when set, and what can be chosen.
     ("S5c", "gateSet", [("panel", "plan.sheet", None, "gateSecond"),
                         ("marker", None, "one gate set, and the field below it that opens the next one")]),
-    ("S5d", "timeOneOff", [("panel", "plan.sheet", None, "timeOneOff"),
-                           ("marker", None, "one time, due date off — the card is otherwise empty")]),
-    ("S5e", "timeOneOn", [("panel", "plan.sheet", None, "timeOneOn"),
-                          ("marker", None, "one time, due date on — the date and time buttons appear")]),
-    ("S5f", "repeatLocked", [("panel", "plan.sheet", None, "repeatLocked"),
-                             ("marker", None, "repeat with Streak on — locked at 7 days + all lost")]),
-    ("S5g", "charge", [("panel", "plan.sheet", None, "charge"),
-                       ("marker", None, "the charge slider, 1–10")]),
-    ("S5i", "repeatUnlocked", [("panel", "plan.sheet", None, "repeatUnlocked"),
-                               ("marker", None, "repeat with Streak off — goal and punishment become the person's")]),
-    ("S5j", "datePicker", [("panel", "plan.sheet", None, "datePicker"),
+    ("S5d", "gateOptions", [("panel", "plan.sheet", None, "gateOptions"),
+                            ("marker", None, "the gate menu: the three things a dub can be made to answer")]),
+    ("S5e", "timeOneOff", [("panel", "plan.sheet", None, "timeOneOff"),
+                           ("marker", None, "one time, due date off — the due line greyed, not gone")]),
+    ("S5f", "timeOneOn", [("panel", "plan.sheet", None, "timeOneOn"),
+                          ("marker", None, "one time, due date on — the date and time in force")]),
+    ("S5g", "datePicker", [("panel", "plan.sheet", None, "datePicker"),
                            ("marker", None, "the month view: today, and the future. Weekday initials are C-048, unwritten")]),
-    ("S5k", "timePicker", [("panel", "plan.sheet", None, "timePicker"),
+    ("S5h", "timePicker", [("panel", "plan.sheet", None, "timePicker"),
                            ("marker", None, "the time wheel, 11:59 pm by default")]),
+    ("S5i", "repeatLocked", [("panel", "plan.sheet", None, "repeatLocked"),
+                             ("marker", None, "repeat with Streak on — locked at 7 days + all lost")]),
+    ("S5j", "repeatUnlocked", [("panel", "plan.sheet", None, "repeatUnlocked"),
+                               ("marker", None, "repeat with Streak off — goal and punishment become the person's")]),
+    ("S5k", "punishmentOptions", [("panel", "plan.sheet", None, "punishmentOptions"),
+                                  ("marker", None, "what a missed turn can cost: three options")]),
+    ("S5l", "goalOptions", [("panel", "plan.sheet", None, "goalOptions"),
+                            ("marker", None, "the goal's two variables: how many, and over what")]),
+    ("S5m", "charge", [("panel", "plan.sheet", None, "charge"),
+                       ("marker", None, "the charge slider, 1–10")]),
+    ("S5n", "chargeOptions", [("panel", "plan.sheet", None, "chargeOptions"),
+                              ("marker", None, "the charge range laid out: ten steps, 1 to 10")]),
     ("S6", "planetBorn", [
         ("born", None, "the planet arriving around the sun"),
         ("counter", None),
@@ -136,6 +147,22 @@ ROLES = {
     "S3": "the first swipe up — taking a dub",
     "S4": "what a plan is, and its second swipe",
     "S5": "the plan sheet, opened by demonstration",
+    "S6": "the plan becomes a planet in the System",
+    "S7": "the hold: the arc, and the dub in the hand",
+    "S8": "`good luck.` — the onboarding lets go",
+    "S9": "the app itself, bar visible",
+    "S5c": "the gate section, one gate set and the field for the next",
+    "S5d": "the gate menu, opened",
+    "S5e": "the time card: one time, nothing due",
+    "S5f": "the time card: one time, due date on",
+    "S5g": "the date picker: a month, today ringed",
+    "S5h": "the time picker: a wheel at 11:59 pm",
+    "S5i": "the time card: repeat, Streak on and locked",
+    "S5j": "the time card: repeat, Streak off",
+    "S5k": "the punishment menu, opened",
+    "S5l": "the goal's two selectors, laid out",
+    "S5m": "the charge slider",
+    "S5n": "the charge range, 1 to 10",
     "S6": "the plan becomes a planet in the System",
     "S7": "the hold: the arc, and the dub in the hand",
     "S8": "`good luck.` — the onboarding lets go",
@@ -245,6 +272,9 @@ PAGE = """<!doctype html>
      block above was rewritten and the labels wrapped — `due date` became two lines — which is what the
      founder saw on 8 Dec. It is separate from `.prow` so it cannot be lost the same way twice. */
   .prow .lab {{ text-align:right; white-space:nowrap }}
+  /* a strip of options: the row's own type, spread evenly across what the label leaves */
+  .opts {{ display:flex; flex:1 1 auto; justify-content:space-between; align-items:center }}
+  .opts .opt {{ text-align:center; min-width:0 }}
   .pills {{ display:flex; align-items:center; gap:{pillgap}px; margin-left:auto }}
   .pill {{ display:inline-flex; align-items:center; justify-content:center;
            height:{pillh}px; padding:0 {pillpad}px; border-radius:{pillh}px;
@@ -737,7 +767,7 @@ def main(argv):
                         inset = token(tokens, "chrome.field.inset", 16)
                         row_gap = token(tokens, "chrome.swatch.rowGap", 8)
                         rail_l = Tokens_cell + inset
-                        rail_r = 9 * Tokens_cell - inset
+                        rail_r = 9 * Tokens_cell - token(tokens, "chrome.field.marginRight", 40)
                         content_w = rail_r - rail_l
 
                         # **The label has its own line, and the discs have the whole width.** Side by
@@ -820,9 +850,8 @@ def main(argv):
                         # (160) and the value to `chrome.field.valueRight` (310) — the founder's two x
                         # positions, applied here and in every panel, so a label and its value end on
                         # the same two lines whatever section they belong to.
-                        m_sheet = token(tokens, "chrome.field.margin", 24)
-                        rail_l_sheet = Tokens_cell + m_sheet
-                        rail_r_sheet = 9 * Tokens_cell - m_sheet
+                        rail_l_sheet = Tokens_cell + token(tokens, "chrome.field.margin", 32)
+                        rail_r_sheet = 9 * Tokens_cell - token(tokens, "chrome.field.marginRight", 40)
                         lab_r = token(tokens, "chrome.field.labelRight", 160)
                         val_r = token(tokens, "chrome.field.valueRight", 310)
                         s_here = size or body_size
@@ -910,6 +939,23 @@ def main(argv):
                         (W.get("C-077", "Goal"), "goal_open"),
                         (W.get("C-078", "Punishment:"), "punishment_menu"),
                     ]),
+                    "gateOptions": (W.get("C-066", "Gate?"), [
+                        (W.get("C-086", "camera"), "option"),
+                        (W.get("C-087", "comment"), "option"),
+                        (W.get("C-088", "score"), "option"),
+                    ]),
+                    "punishmentOptions": (W.get("C-068", "Time?"), [
+                        (W.get("C-079", "all lost"), "option"),
+                        (W.get("C-080", "day(s) missed lost"), "option"),
+                        (W.get("C-081", "custom"), "option"),
+                    ]),
+                    "goalOptions": (W.get("C-068", "Time?"), [
+                        (W.get("C-077", "Goal"), "numbers"),
+                        ("", "units"),
+                    ]),
+                    "chargeOptions": (W.get("C-089", "charge"), [
+                        ("", "tens"),
+                    ]),
                     "charge": (W.get("C-089", "charge"), [
                         (W.get("C-089", "charge"), "slider"),
                     ]),
@@ -978,9 +1024,12 @@ def main(argv):
                     f'fill="url(#panelbox-{uid})" stroke="{ink}" stroke-width="{sep_w:g}"/>'
                     f'<rect x="{px:g}" y="{top + sec:g}" width="{pw:g}" height="{sep_w:g}" fill="{ink}"/>'
                 )
-                margin = token(tokens, "chrome.field.margin", 24)
+                margin = token(tokens, "chrome.field.margin", 32)
+                # the right margin is 8 pt wider than the left on every box but the month view
+                margin_r = (margin if is_calendar
+                            else token(tokens, "chrome.field.marginRight", 40))
                 rail_l = px + margin
-                rail_r = px + pw - margin
+                rail_r = px + pw - margin_r
 
                 def label_at(cy, text, size=body_size, colour=None, x=None, width=None, align="left",
                              muted=False):
@@ -1089,6 +1138,19 @@ def main(argv):
                     if control == "option":
                         # an option nobody has chosen: a word, no box
                         texts.append(row_div(y, lab(label)))
+                    elif control in ("numbers", "units", "tens"):
+                        # **A selector laid out flat**, so the possibilities are visible rather than
+                        # implied: the goal's seven counts, its four units, the charge's ten steps.
+                        # The label keeps its column; the options share what is left, evenly.
+                        if control == "numbers":
+                            opts = [str(n) for n in range(1, 8)]
+                        elif control == "units":
+                            opts = [W.get("C-082", "days"), W.get("C-083", "weeks"),
+                                    W.get("C-084", "month"), W.get("C-085", "year")]
+                        else:
+                            opts = [str(n) for n in range(1, 11)]
+                        cells = "".join(f'<span class="opt">{esc(o)}</span>' for o in opts)
+                        texts.append(row_div(y, lab(label) + f'<span class="opts">{cells}</span>'))
                     elif control == "chosen":
                         # a value that *is* set: the whole row is the pill, with its tick inside it
                         texts.append(row_div(y, (
