@@ -144,6 +144,7 @@ enum Tokens {
         static let fieldPickerHeight: CGFloat = 100
         static let fieldValueRight: CGFloat = 310
         static let gutter: CGFloat = 24
+        static let markDiameter: CGFloat = 80
         static let pillPadX: CGFloat = 18
         static let separatorWidth: CGFloat = 0.5
         static let sheetBlockBottom: CGFloat = 104

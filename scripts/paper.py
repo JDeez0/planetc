@@ -1472,10 +1472,11 @@ def main(argv):
                 a = token(tokens, "color.blob.chartreuse", "#C9F227")
                 b = token(tokens, "color.blob.blue", "#5B8DEF")
                 uid = "blob"                          # this panel's own id space, as every branch keeps
-                # **the circle is the sun's size** (founder, 8 Dec), so the mark and the app's own icon
-                # are the same measure; `sun.diameter` is where both come from
-                cx, cy = 121.0, 250.0
-                r = token(tokens, "sun.diameter", 132) / 2
+                # **80 pt across, its left edge on the x = 1 line** (founder, 8 Dec), and the line
+                # beneath it left-justified to the same edge — the two elements share one left column
+                r = token(tokens, "chrome.mark.diameter", 80) / 2
+                left_edge = 40.0                              # x = 1, the gridline
+                cx, cy = left_edge + r, 250.0
                 word = W.get("C-103", "I make plans. You take Ws")
                 body.append(
                     f'<defs>'
@@ -1513,8 +1514,8 @@ def main(argv):
                 lead = text_size * 1.27
                 text_top = cy + r + 80                      # 80 pt below the circle
                 texts.append(
-                    f'<div class="copy" style="top:{text_top:g}px; left:{gutter:g}px;'
-                    f' width:{canvas["width"] - 2 * gutter:g}px; font-size:{text_size:g}px;'
+                    f'<div class="copy" style="top:{text_top:g}px; left:{left_edge:g}px;'
+                    f' width:{canvas["width"] - 2 * left_edge:g}px; font-size:{text_size:g}px;'
                     f' line-height:{lead:g}px; font-weight:400; letter-spacing:{track:g}px;'
                     f' color:{token(tokens, "color.text.muted", "#9C9CA8")};'
                     f' text-align:left">{html.escape(word)}</div>'
