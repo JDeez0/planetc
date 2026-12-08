@@ -148,10 +148,12 @@ what is left open, is `PLAN.md` §2b and INV-016.
 
 **A submenu of a submenu carries no title** (founder, 8 Dec): the gate menu, the punishment menu and the goal's
 selectors are opened from a panel that already said what they are, so a title would be the same word twice. The
-panels opened straight from the sheet keep theirs. **The charge is one control, not two**: a **vertical number
-slider** — ten steps down the row, 10 at the top, each numeral beside its tick, a knob on the value — replacing
-the horizontal track and the separate range screen. Its row is `chrome.charge.height` (300), so each step has 30
-and the numerals are clear of each other.
+panels opened straight from the sheet keep theirs. **The charge is one control, not two, and it wears the time wheel's style**: a column of three values, the one
+in force in full ink and its neighbours at 0.78, laid out on the same right edge as the wheel's. The default is 1,
+so it is the foot of the range and there is nothing below it. Its row is `chrome.charge.height` (120) — three
+lines of 31 with room around them — replacing the horizontal track, the ticks, the knob and the separate range
+screen. **The wheel's colon has a column of its own**: it used to sit over the hour's right edge, and now the
+four columns are hour · colon · minute · meridiem with 6 pt either side of the colon.
 
 **Ordered by the box's own sections** (founder, 8 Dec): colour → gate → time → charge, and every select shows
 both its **state** and the **options** it opens. The two are separate variants because they answer different

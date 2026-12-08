@@ -956,7 +956,7 @@ def main(argv):
                         ("", "units"),
                     ]),
                     "charge": (W.get("C-089", "charge"), [
-                        (W.get("C-089", "charge"), "vertical"),
+                        ("", "charge_wheel"),
                     ]),
                     "datePicker": (W.get("C-067", "Date?"), [
                         ("", "monthgrid"),
@@ -977,9 +977,9 @@ def main(argv):
                 # proportions rather than a strip (founder, 8 Dec: "more of a proper square")
                 # the token is the block's whole height, so the row is the block less its title section
                 cal_h = token(tokens, "chrome.calendar.height", 328) - sec
-                charge_h = token(tokens, "chrome.charge.height", 300)
+                charge_h = token(tokens, "chrome.charge.height", 120)
                 heights = [(cal_h if c == "monthgrid" else
-                            charge_h if c == "vertical" else sec) for (_, c) in rows]
+                            charge_h if c == "charge_wheel" else sec) for (_, c) in rows]
                 # a panel that is a **submenu of a submenu** carries no title (founder, 8 Dec): the
                 # thing that opened it already said what it is. Its box is then just its rows.
                 head = sec if title else 0
@@ -1314,29 +1314,56 @@ def main(argv):
                                     f' text-align:center">{n}</div>'
                                 )
                     elif control == "wheel":
-                        # three wheels, each a column of numerals reading as a value: right, where a
-                        # value belongs, and the selected one in full ink
-                        col_w = 56.0
-                        cols_x = [rail_r - 3 * col_w, rail_r - 2 * col_w, rail_r - col_w]
+                        # Three values down each column — the selected in full ink, its neighbours at
+                        # 0.78 — laid out from the right, with the **colon in a column of its own**
+                        # between the hour and the minute. It used to sit over the hour's right edge.
+                        col_w = 50.0
+                        gap = 10.0
+                        colon_w = 12.0
                         cy = y + h_here / 2
-                        # the colon between hour and minute, so the wheel reads as a time rather than
-                        # as three numbers (founder, 8 Dec)
-                        texts.append(
-                            f'<div class="copy" style="top:{cy - body_size * 0.7:g}px;'
-                            f' left:{cols_x[1] - 15:g}px; width:10px; font-size:{body_size:g}px;'
-                            f' line-height:{body_size * 1.41:g}px; color:{ink};'
-                            f' text-align:center">:</div>'
-                        )
-                        for cxx, vals in zip(cols_x, (("11", "12", "10"), ("59",), ("pm",))):
+                        pm_x = rail_r - col_w
+                        min_x = pm_x - gap - col_w
+                        colon_x = min_x - colon_w
+                        hour_x = colon_x - col_w
+
+                        def column(x, vals, align="right", width=None):
+                            w = width if width is not None else col_w
                             for k, v in enumerate(vals):
                                 strong = k == 0
                                 dy = 0 if strong else (-line_h if k == 1 else line_h)
                                 texts.append(
                                     f'<div class="copy" style="top:{cy + dy - body_size * 0.7:g}px;'
-                                    f' left:{cxx:g}px; width:{col_w - 6:g}px; font-size:{body_size:g}px;'
+                                    f' left:{x:g}px; width:{w - 6:g}px; font-size:{body_size:g}px;'
                                     f' line-height:{body_size * 1.41:g}px; font-weight:400; color:{ink};'
-                                    f' opacity:{1 if strong else 0.78}; text-align:right">{v}</div>'
+                                    f' opacity:{1 if strong else 0.78}; text-align:{align}">{v}</div>'
                                 )
+
+                        column(hour_x, ("11", "12", "10"))
+                        column(min_x, ("59",))
+                        column(pm_x, ("pm",))
+                        texts.append(
+                            f'<div class="copy" style="top:{cy - body_size * 0.7:g}px;'
+                            f' left:{colon_x:g}px; width:{colon_w:g}px; font-size:{body_size:g}px;'
+                            f' line-height:{body_size * 1.41:g}px; color:{ink};'
+                            f' text-align:center">:</div>'
+                        )
+                    elif control == "charge_wheel":
+                        # **The charge in the same style as the time wheel** (founder, 8 Dec): one
+                        # column of values, the one in force in full ink and its neighbours faded, laid
+                        # out on the same right edge. The default is 1, so it is the foot of the range
+                        # and there is nothing below it.
+                        col_w = 50.0
+                        cy = y + h_here / 2
+                        cx = rail_r - col_w
+                        for k, v in enumerate(("3", "2", "1")):
+                            strong = v == "1"
+                            dy = (2 - k) * line_h
+                            texts.append(
+                                f'<div class="copy" style="top:{cy - dy - body_size * 0.7:g}px;'
+                                f' left:{cx:g}px; width:{col_w - 6:g}px; font-size:{body_size:g}px;'
+                                f' line-height:{body_size * 1.41:g}px; font-weight:400; color:{ink};'
+                                f' opacity:{1 if strong else 0.78}; text-align:right">{v}</div>'
+                            )
                 notes.append(f"{which} — a panel the form opens: title section, both colour steps, centred")
 
             elif kind == "arc":
