@@ -203,19 +203,20 @@ scope the animation tightly; stable `ForEach` ids or a moved row becomes a remov
 
 ---
 
-## 9. Gaps — do not quote as established
+## 9. Gaps — what is still open after four passes
 
-1. ~~Lists~~ **CLOSED** (`API.md` §1) — but **the HIG Lists and Tables page is still a stub three passes running**,
+1. ~~Lists~~ **CLOSED** (`API.md` §1) — but **the HIG Lists and Tables page is still a stub, four passes running**,
    so there is no HIG prose on row height, grouping or selection feedback.
 2. ~~Navigation title display modes~~ **HALF-CLOSED**: all three cases are confirmed (`.automatic` *inherits from the
    previous item*), but **what each renders on iOS 26 is UNCONFIRMED**, and `navigationTitle(_:)`'s own signature
    returned 404.
 3. ~~sidebarAdaptable, draggable/dropDestination, submitLabel~~ **CLOSED** (`API.md` §2). `SubmitLabel` has **nine**
-   cases including `.route`, and **no per-case keyboard behaviour is documented**. `searchSuggestions`,
-   `searchCompletion`, `isSearching`, the drawer's `.always`/`.automatic`, and `.ignoresSafeArea(.keyboard)` are
-   still **UNCONFIRMED**.
-4. `fullScreenCover`, `popover` in SwiftUI, `interactiveDismissDisabled` and `presentationBackground` are named in
-   HIG pages but their API pages were not fetched — see `SURFACES.md` §9.
+   cases including `.route`, and **no per-case behaviour is documented** — in particular **`.next` does not advance
+   focus**; Apple moves focus by assigning the `FocusState` binding (`API.md` §4).
+4. ~~fullScreenCover, popover, interactiveDismissDisabled, presentationBackground~~ **CLOSED** (`API.md` §3) — and
+   the two facts worth carrying: **a popover becomes a sheet on iPhone** and in compact height both sheets and
+   popovers become **full-screen covers**; `interactiveDismissDisabled` has **no effect on programmatic dismissal**.
+   `presentationPriority` and `presentationPreventsAppTermination` remain **UNCONFIRMED** (404).
 5. The button guidance on **activity indicators inside buttons** (label changing from "Checkout" to "Checking
    out…") is quoted from HIG but has no SwiftUI confirmation here [1].
 6. Practitioner sources, not Apple: the spring/transition API ladder in §8 [17][18][19].

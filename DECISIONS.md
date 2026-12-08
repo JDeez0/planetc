@@ -286,6 +286,7 @@ may be built on them.
 241. 2026-12-07 — The input vocabulary goes on disk before the controls are drawn
 242. 2026-12-07 — The rest of the platform goes on disk too: elements and surfaces
 243. 2026-12-07 — The remaining gaps close, and one of D-242's facts is withdrawn
+244. 2026-12-07 — Four gaps close and three platform myths die
 
 ## Current truth (read first)
 
@@ -6422,3 +6423,73 @@ those patterns are ours); and the SwiftUI keyboard/focus modifiers. Nine items, 
 
 **Status:** compiled by assistant; every claim in `API.md` and the three design files carries a source or an explicit
 UNCONFIRMED. No screen, token or copy changed.
+
+## 2026-12-07 — Four gaps close and three platform myths die
+
+**Decision.** Four more research passes (~1,000 candidate sources, 88 analysed) close most of what D-243 still listed.
+`reference/API.md` gains §5–§8: typography mechanics, media and permissions, dates and DST, and layout numbers. The
+theme this time is less "more facts" than **three things everyone believes that Apple does not say**.
+
+### Myth one: iOS has published safe-area numbers
+
+The HIG *Layout* page, **updated 2026-09-09**, carries **no numeric safe-area inset, no status-bar height and no
+home-indicator height for iOS or iPadOS**, and under Platform considerations says in emphasis *"No additional
+considerations for iOS or iPadOS."* Its only numbers are tvOS (>60 pt top/bottom, 80 pt sides; the 2–9-column widths)
+and visionOS (60 pt button centres). Its change log *claims* iPhone 17 / Air / 17 Pro / Pro Max specifications were
+added on 9 Sept 2025 — **the body contains no such table**. The 62/68/34/20 pt figures that circulate come from one
+third-party article (Use Your Loaf, 2025-10-13), now tabulated in `SURFACES.md` §5 with that caveat attached. **No
+16 pt or 20 pt horizontal margin is prescribed anywhere** — 16 pt is folklore that happens to be about right on a
+402 pt screen. Also settled: `UIScreen.safeAreaInsets` **does not exist** (the endpoint 404s and it is absent from
+`UIScreen`'s topic list), and a discrete home-indicator height is unpublished.
+
+### Myth two: symbols get a glass treatment in iOS 26
+
+The SF Symbols HIG page never says "Liquid Glass", has **no 2026 change-log entry**, and its newest is 2025-07-28
+(SF Symbols 7, Draw animations and gradient rendering). Liquid Glass appears only in non-symbol contexts. **UNCONFIRMED,
+after four passes.** What *is* documented is the four `SymbolRenderingMode` cases with their exact descriptions — and
+the detail that decides a design: **palette with only two colours on a three-level symbol makes the secondary and
+tertiary layers share the second colour**.
+
+### Myth three: `.submitLabel(.next)` advances focus
+
+Nothing in `submitLabel`, `onSubmit` or `focused(_:)` documents it, and **Apple's own login form moves focus by
+assigning the `FocusState` binding**. So D-198's "straight to keypad after the shutter" has to be implemented, not
+inherited from a label — the same shape as the gate's other four rules. Related: **`.numberPad`'s return key is
+undocumented** — whether it exists, and what it does — so on a numeric keypad our own commit affordance is not a nicety.
+
+### What closed
+
+**Text entry, completely** (`API.md` §4): every modifier with its declaration and default, including
+`textInputAutocapitalization` defaulting to **`.sentences`**, `autocorrectionDisabled` to **`true`**, `onSubmit`'s
+triggers to **`.text`**, and both `focused` variants. **Typography mechanics** (§5): `monospacedDigit()` is
+`func monospacedDigit() -> Text` with the caveat that *"if the base font… doesn't support fixed-width digits, the font
+remains unchanged"*; `Font.Design`'s four cases and `Font.Width`'s five confirmed; **no `Font.numerals` and no
+tabular-figures discussion exists** — `monospacedDigit()` is the only documented digit-width mechanism.
+
+**Media and permissions** (§6): the capture stack with its real gotchas — `startRunning()` is **blocking** and belongs
+on a serial queue; the settings object is **copied and cannot be reused** (duplicate `uniqueID` throws); the delegate
+**must** implement `didFinishProcessingPhoto` or the call raises; until permission, **black frames and silence**.
+`requestAccess(for:)` covers **video and audio only**, and creating the first `AVCaptureDeviceInput` **prompts
+automatically**. The four usage-description keys are confirmed literally, with Apple's one distinction: **read/write
+needs `…UsageDescription`, add-only needs `…AddUsageDescription` instead**. Plus `fileImporter`'s security-scoped URL
+requirement, `ShareLink`, and `PhotosPicker`'s **PNG/JPEG-only** `Transferable` conformance.
+
+**Dates and DST** (§7) — the item open since D-242. `MatchingPolicy`'s four cases with Apple's own worked example: a
+skipped 2:37 am resolves to **3:00 am** under `.nextTime` (default), **3:37 am** under
+`.nextTimePreservingSmallerComponents`, **1:37 am** under `.previousTimePreservingSmallerComponents`;
+`RepeatedTimePolicy` settles the fall-back hour `.first` or `.last`. **`date(from:)` takes no policy parameters at
+all**, so a wall-clock time that must survive a boundary has to go through `nextDate`/`dates(byMatching:)`. And
+`DatePickerComponents` has exactly **three** members — `date`, `hourAndMinute`, `hourMinuteAndSecond`, **no
+`.dateAndTime`** — with the HIG's usable rules: **compact is the style for constrained space**, a **minute interval
+must divide evenly into 60** (Apple's example is quarter-hours), and **countdown mode is unavailable in inline and
+compact**.
+
+**Colour, completely** (§`SURFACES.md`): the **increased-contrast pairs for all twelve hues** — the direction is the
+finding, *darker* in increased-contrast light and *lighter* in increased-contrast dark, which is why a hand-picked
+accent needs four values; the **two background sets** with their nesting rule; the **foreground roles by purpose**,
+including the answer to which separator to use over moving content (`separator` lets it show through,
+`opaqueSeparator` does not); and the **Liquid Glass colour rules** — colour the background of a primary action rather
+than the symbol or text, never multiple controls, and ship both appearances even if the app is single-mode.
+
+**Status:** compiled by assistant. Fourteen items remain in `API.md` §10, each marked as an absence. No screen, token
+or copy changed.

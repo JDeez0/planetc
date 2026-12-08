@@ -89,11 +89,51 @@ published values; still never hard-code them). Light / dark / increased-contrast
 | pink | `255,45,85` | `255,55,95` |
 | brown | `172,127,94` | `183,138,102` |
 
+**And the increased-contrast pairs** (fourth pass — previously only the grays had them). Each row is
+increased-contrast light / increased-contrast dark:
+
+| | increased light | increased dark |
+|---|---|---|
+| red | `233,21,45` | `255,97,101` |
+| orange | `197,83,0` | `255,160,86` |
+| yellow | `161,106,0` | `254,223,67` |
+| green | `0,137,50` | `74,217,104` |
+| mint | `0,133,117` | `84,223,203` |
+| teal | `0,129,152` | `59,221,236` |
+| cyan | `0,126,174` | `109,217,255` |
+| blue | `30,110,244` | `92,184,255` |
+| indigo | `86,74,222` | `167,170,255` |
+| purple | `176,47,194` | `234,141,255` |
+| pink | `231,18,77` | `255,138,196` |
+| brown | `149,109,81` | `219,166,121` |
+
+Note the direction: in increased-contrast **light** the hues get *darker*, in increased-contrast **dark** they get
+*lighter*. That is what "significantly higher visual differentiation" costs, and it is why a hand-picked accent colour
+needs four values, not two. **visionOS uses the default dark values.**
+
 The gray ramp runs `systemGray` `142,142,147` both appearances, then Gray2 `174,174,178`/`99,99,102`,
 Gray3 `199,199,204`/`72,72,74`, Gray4 `209,209,214`/`58,58,60`, Gray5 `229,229,234`/`44,44,46`,
 Gray6 `242,242,247`/`28,28,30` — each with its own increased-contrast pair. **In SwiftUI `Color.gray` is
 `systemGray`.** UIKit's *fixed* colours (`black`, `white`, `red`, `blue`, `green`, …) are **not** adaptable and are
 a different family from `systemRed` and friends.
+
+**The background sets**, which the HIG names explicitly: iOS defines **two** — *system* and *grouped* — each with
+primary, secondary and tertiary. Use the **grouped** set (`systemGroupedBackground`,
+`secondarySystemGroupedBackground`, `tertiarySystemGroupedBackground`) for a grouped table view and the **system**
+set otherwise. The nesting rule: primary for the overall view, **secondary for grouping content within the overall
+view, tertiary for grouping content within secondary elements**.
+
+**Foreground roles are defined by purpose, not appearance**: `label` (primary content), `secondaryLabel`,
+`tertiaryLabel`, `quaternaryLabel`, `placeholderText`, `separator` — *"allows some underlying content to be
+visible"* — `opaqueSeparator` — *"doesn't allow any underlying content to be visible"* — and `link`. That is the
+answer to which separator to use over something moving.
+
+**Liquid Glass colour rules** (HIG, updated 2025-12-16): the material *"has no inherent color, and instead takes on
+colors from the content directly behind it"*; the system applies the app accent colour **to the background** of
+prominent buttons such as Done; the guide is to **colour the background, not the symbol or text, when emphasising a
+primary action**, and **not to colour the backgrounds of multiple controls**. Over rich content, prefer a
+**monochromatic** toolbar or tab bar, or an accent with enough differentiation. And: *"even if your app ships in a
+single appearance mode, provide both light and dark colors to support Liquid Glass adaptivity."*
 
 ---
 
@@ -157,8 +197,25 @@ Draw Off. They must serve a purpose and match the app's tone [5].
 **Custom symbols**: export a template, keep paths simple, annotate layers so animations and variable colour work,
 **test every animation preset**, and provide an accessibility label [5].
 
-**Not established**: a glass-aware symbol treatment in iOS 26/27, and RTL/localisation detail beyond "script
-variants adapt automatically" — §9.
+**The four rendering modes**, confirmed as `SymbolRenderingMode`: `.monochrome` (*"a single layer filled with the
+foreground style"*), `.hierarchical` (*"multiple layers, with different opacities applied to the foreground style"*),
+`.palette` (*"multiple layers, with different styles applied to the layers"*), `.multicolor` (*"multiple layers with
+their inherit styles"*). The detail that decides a design: **palette with only two colours on a three-level symbol
+makes the secondary and tertiary layers share the second colour.** `.multicolor` carries *intrinsic* meaning —
+`leaf` is green because leaves are, `trash.slash` is red because deletion loses data — so it is not decoration.
+
+**No glass treatment is documented.** The SF Symbols HIG page has no 2026 change-log entry, never says "Liquid
+Glass", and its newest entry is 2025-07-28 (SF Symbols 7, Draw animations and gradient rendering). **So "iOS 26
+gives symbols a glass treatment" is UNCONFIRMED** — four passes, nothing.
+
+**RTL symbol mirroring is rule-based, not list-based.** *"When you use SF Symbols… you get variants for the RTL
+context and localized symbols for Arabic and Hebrew"*, and a custom symbol can declare directionality. **Flip**:
+icons representing text or reading direction; icons showing forward or backward motion — *"a speaker icon shows sound
+waves emanating forward, so waves come from the left in LTR and the icon flips in RTL to show them coming from the
+right"*. **Don't flip**: logos and universal marks (the checkmark), anything depicting a real-world object —
+*"clocks work the same everywhere"* — or a right-handed tool, because most people are right-handed. **Mixed
+components**: SF Symbols keeps the same backslash for prohibition in both directions, while a badge *depicting UI*
+must flip if the UI does. **No enumerated auto-mirroring list exists (UNCONFIRMED).**
 
 ---
 
@@ -182,11 +239,24 @@ resized windows. **Design for all four combinations, and keep functionality cons
 **Text-size changes** must be anticipated: horizontally adjacent views may need to stack, rows grow, and anything
 that cannot grow truncates — deliberately [17].
 
-**Now established** (third pass): safe areas and layout guides are *defined* (§5 above), and the HIG's own change log
-confirms iPhone 17 / iPhone Air / iPhone 17 Pro / Pro Max specifications were **added on 9 Sept 2025** — but **no
-numeric inset, home-indicator height or status-bar height was in the retrieved content**, and **no 16 pt horizontal
-margin is documented anywhere in the HIG**. Treat "16 pt" as folklore: it is close to the real margin on a 402 pt
-screen and it is not a published rule.
+**Now settled, four passes in: Apple publishes no iOS layout numbers at all.** The Layout page — updated 2026-09-09,
+its change log even claiming specifications were added for iPhone 17 / Air / 17 Pro / Pro Max on 9 Sept 2025 — carries
+**no safe-area inset, no status-bar height and no home-indicator height for iOS or iPadOS**, and under Platform
+considerations says in emphasis *"No additional considerations for iOS or iPadOS."* **No 16 pt or 20 pt horizontal
+margin is prescribed anywhere.** Treat "16 pt" as folklore: it is close to the real margin on a 402 pt screen and it
+is not a published rule.
+
+The figures designers quote come from one third-party article (Use Your Loaf, 2025-10-13):
+
+| | points | @3x | portrait t/b/l/r | landscape t/b/l/r |
+|---|---|---|---|---|
+| iPhone 17 / 17 Pro | 402 × 874 | 1206 × 2622 | 62 / 34 / 0 / 0 | 20 / 20 / 62 / 62 |
+| iPhone Air | 420 × 912 | 1260 × 2736 | **68** / 34 / 0 / 0 | 20 / **29** / 68 / 68 |
+| iPhone 17 Pro Max | 440 × 956 | 1320 × 2868 | 62 / 34 / 0 / 0 | 20 / 20 / 62 / 62 |
+
+Status bar **54 pt** on all four, and landscape now carries a **20 pt top inset** — the one genuinely surprising
+number. A discrete **home-indicator height is UNCONFIRMED**; 34 pt is the portrait bottom inset, not the indicator.
+The honest rule is to **read `safeAreaInsets` at runtime** and use this table as a sanity check.
 
 **tvOS grid numbers** (for completeness, since they are the only published grid): 2 columns 860 pt wide, 3 → 560,
 4 → 410, 5 → 320, 6 → 260, 7 → 217, 8 → 184, 9 → 160, all with **40 pt horizontal** and **100 pt minimum vertical**
@@ -270,7 +340,17 @@ or offer incentives [8].
 no network [14]; `ShareLink(item:)` for the share sheet, taking anything `Transferable`, with optional preview,
 subject and message [13].
 
-**Not established**: `AVCaptureSession`/`AVCaptureVideoPreviewLayer`, `DataScannerViewController`,
+**Now confirmed** (`API.md` §6 carries the declarations): `AVCaptureSession` + `AVCaptureVideoPreviewLayer` +
+`AVCapturePhotoOutput` with the real gotchas — `startRunning()` is blocking and belongs on a serial queue; the
+settings object passed to `capturePhoto(with:delegate:)` is copied and **cannot be reused** (a duplicate `uniqueID`
+throws); the delegate **must** implement `photoOutput(_:didFinishProcessingPhoto:error:)` or the call raises; and
+until permission is granted the system hands back **black frames and silence**. `requestAccess(for:)` is for **video
+and audio only**, and creating the first `AVCaptureDeviceInput` **prompts automatically**. `DataScannerViewController`
+is confirmed in shape (`isSupported`/`isAvailable`, `startScanning() throws`, `recognizedItems` as an
+`AsyncStream`). The four usage-description keys are confirmed literally, with Apple's one real distinction: **read/
+write access needs `…UsageDescription`, add-only needs `…AddUsageDescription` instead**.
+
+**Not established**: `DataScannerViewController`'s hardware requirements,
 `UIImagePickerController`, `fileImporter`, `UIActivityViewController`, and the literal Info.plist keys
 `NSCameraUsageDescription`/`NSPhotoLibraryUsageDescription` — §9. The *conventions* for the strings are solid; the
 key names are not quoted here from a primary source.

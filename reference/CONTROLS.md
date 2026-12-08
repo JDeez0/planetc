@@ -77,6 +77,22 @@ is chosen. That is a design question this file can inform but not answer.
 
 ---
 
+**The component that would render it, confirmed** (`API.md` §7): `DatePickerComponents` has exactly three members —
+`date`, `hourAndMinute`, `hourMinuteAndSecond` — and **no `.dateAndTime`**; the default is `[.hourAndMinute, .date]`,
+so a time-only field must say `displayedComponents: .hourAndMinute` explicitly or it shows a date too. Six styles
+exist (`automatic`, `compact`, `field`, `graphical`, `stepperField`, `wheel`); Apple steers `.field` toward
+`.stepperField` *"unless your app requires hiding the stepper"*. The HIG's four iOS styles are **Compact** (*"a
+button that displays editable date and time content in a modal view"*), **Inline**, **Wheels**, **Automatic**, and
+its rule for our case is direct: **compact is the style when space is constrained**, and inside it *"people can make
+multiple edits… before tapping outside the view to confirm"*. **A minute interval must divide evenly into 60** —
+Apple's own example is quarter-hours. And the countdown mode is unavailable in inline and compact.
+
+**The DST rule, now documented** (`API.md` §7): a skipped 2:37 am resolves to **3:00 am** under `.nextTime` (the
+default), to **3:37 am** under `.nextTimePreservingSmallerComponents`, to **1:37 am** under
+`.previousTimePreservingSmallerComponents`; a repeated fall-back hour is settled by `.first` (default) or `.last`.
+But `Calendar.current.date(from:)` takes **no policy parameters at all**, so it cannot express either choice — a
+stored wall-clock time that must survive a DST boundary has to go through `nextDate`/`dates(byMatching:)`.
+
 ## 3. Number
 
 **What the platform gives.** Three shapes, and the choice between them is the decision:
@@ -205,22 +221,24 @@ is a cost to weigh every time we replace a system control with our own.
 
 ---
 
-## 8. Gaps — do not quote these as established
+## 8. Gaps — what is still open after four passes
 
-1. ~~The numeric keyboard cases~~ **CLOSED** — see `API.md` §4: all twelve `UIKeyboardType` cases are documented,
-   including `.numberPad` *"a numeric keypad for PIN entry"*, `.decimalPad` *"numbers and a decimal point"* and
-   `.asciiCapableNumberPad` *"only ASCII digits"*. `UITextContentType.dateTime` exists and is the right hint for a
-   time field. The SwiftUI `keyboardType(_:)` and `textContentType(_:)` modifiers remain **UNCONFIRMED**.
-2. ~~`.insetGrouped` etc.~~ **CLOSED** — see `API.md` §1, §3, §4: all confirmed with signatures and defaults,
-   including `scrollDismissesKeyboard`'s documented defaults and `presentationDetents`' `.large`-only default.
-3. **Apple's own conventions for choosing a time** (Clock's wheel, Reminders' chips, Calendar's start/end rows)
-   were not gathered. The wheel is documented as a style; *when Apple prefers it* is not.
-4. **DST specifics** (the skipped and the repeated hour) are unaddressed by every source here. Q-20 already owns
-   that question and this file does not answer it.
-5. The **custom keypad trade-off** in §3 is reasoned from the documented APIs, not quoted from Apple. Apple does not
-   say "build a keypad"; it says what the system keyboards are.
-
----
+1. ~~The numeric keyboard cases~~ **CLOSED** — all twelve `UIKeyboardType` cases are documented with Apple's own
+   descriptions (plus a `static var alphabet`), `UITextContentType.dateTime` is the right hint for a time field, and
+   **every SwiftUI modifier around them is now confirmed** (`API.md` §4) — including that
+   `textInputAutocapitalization` **defaults to `.sentences`** and `autocorrectionDisabled` **defaults to `true`**.
+2. ~~`.insetGrouped`, `listRow*`, `submitLabel`, `scrollDismissesKeyboard`, `presentationDetents`~~ **CLOSED.**
+3. **`.numberPad`'s return key** — no Apple source states whether it has one, or what it does. The only documented
+   rule is general: a `TextField` fires `onSubmit` *"when the user hits the hardware or software return key"*, with
+   **no exception for keyboard types**. On a numeric keypad our own commit affordance is therefore not a nicety.
+4. **`.next` does not advance focus.** Nothing in `submitLabel`, `onSubmit` or `focused` documents it, and Apple's own
+   login form moves focus by **assigning the `FocusState` binding**. D-198's "straight to keypad after shutter" has to
+   be implemented, not inherited from a label.
+5. **Apple's own time-picking conventions** — Clock's alarm wheel, Reminders' chips, Calendar's start/end rows — and
+   **whether a compact time field expands into a wheel** are unconfirmed. The *component* rules in §2 are documented;
+   the conventions in Apple's apps are not.
+6. The **custom keypad trade-off** in §3 is reasoned from documented APIs, not quoted from Apple. Apple does not say
+   "build a keypad"; it says what the system keyboards are.
 
 ## 9. Sources
 
