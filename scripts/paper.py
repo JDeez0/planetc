@@ -78,8 +78,9 @@ BEATS = [
     ]),
     ("S5", "sheet", [("sheet", "plan.sheet", "C-013", "S5"), ("marker", None, "the seven fields are a stack")]),
     ("S5b", "sheetSkipped", [("sheet", "plan.sheet", "C-014", "S5b"), ("marker", None, "blurred — Tier B, the render's")]),
-    ("S5c", "gateMenu", [("panel", "plan.sheet", None, "gateMenu"),
-                         ("marker", None, "the gate submenu: camera · comment · score (BRIEFS.md B1 §3)")]),
+
+    ("S5c", "gateSet", [("panel", "plan.sheet", None, "gateSecond"),
+                        ("marker", None, "one gate set, and the field below it that opens the next one")]),
     ("S5d", "timeOneOff", [("panel", "plan.sheet", None, "timeOneOff"),
                            ("marker", None, "one time, due date off — the card is otherwise empty")]),
     ("S5e", "timeOneOn", [("panel", "plan.sheet", None, "timeOneOn"),
@@ -88,8 +89,6 @@ BEATS = [
                              ("marker", None, "repeat with Streak on — locked at 7 days + all lost")]),
     ("S5g", "charge", [("panel", "plan.sheet", None, "charge"),
                        ("marker", None, "the charge slider, 1–10")]),
-    ("S5h", "gateSecond", [("panel", "plan.sheet", None, "gateSecond"),
-                           ("marker", None, "one gate set, and the empty field that appears below it")]),
     ("S5i", "repeatUnlocked", [("panel", "plan.sheet", None, "repeatUnlocked"),
                                ("marker", None, "repeat with Streak off — goal and punishment become the person's")]),
     ("S5j", "datePicker", [("panel", "plan.sheet", None, "datePicker"),
@@ -141,12 +140,11 @@ ROLES = {
     "S7": "the hold: the arc, and the dub in the hand",
     "S8": "`good luck.` — the onboarding lets go",
     "S9": "the app itself, bar visible",
-    "S5c": "the gate submenu the gate section opens",
+    "S5c": "the gate section, one gate set and the field for the next",
     "S5d": "the time card: one time, nothing due",
     "S5e": "the time card: one time, due date on",
     "S5f": "the time card: repeat, Streak on and locked",
     "S5g": "the charge slider",
-    "S5h": "one gate set, and the field that appears below it",
     "S5i": "the time card: repeat, Streak off",
     "S5j": "the date picker: a month, today ringed",
     "S5k": "the time picker: a wheel at 11:59 pm",
@@ -851,11 +849,6 @@ def main(argv):
                 W = words
                 # (title, rows) — a row is (label, control); every word here is from the register
                 panels_spec = {
-                    "gateMenu": (W.get("C-066", "Gate?"), [
-                        (W.get("C-086", "camera"), "option"),
-                        (W.get("C-087", "comment"), "option"),
-                        (W.get("C-088", "score"), "option"),
-                    ]),
                     "gateSecond": (W.get("C-066", "Gate?"), [
                         (W.get("C-086", "camera"), "chosen"),
                         ("", "empty_field"),
@@ -900,8 +893,14 @@ def main(argv):
                 cal_h = token(tokens, "chrome.calendar.height", 234)
                 heights = [cal_h if c == "monthgrid" else sec for (_, c) in rows]
                 ph = sec + sum(heights)                         # the title section, then the rows
-                usable = canvas["height"] - canvas["foot"]      # above the home-indicator band
-                top = usable / 2 - ph / 2                       # title + block, centred as one
+
+                # **A box's top sits on the 40 pt grid** (founder, 8 Dec), on the line its own size
+                # asks for: four fields on y = 17, three on 16, two on 15.5, one on 15 (the last
+                # extrapolated by the same half-line step). Lines are counted up from the page's foot,
+                # which is how every y in this document is counted (D-132), so a line is 40 pt above
+                # the one below it and `top` is measured down from the canvas's top edge.
+                grid_line = {1: 15, 2: 15.5, 3: 16, 4: 17}.get(len(rows), 17)
+                top = canvas["height"] - grid_line * 40
 
                 # **The screen keeps S5b's surface** (founder, 8 Dec): the same bottom shape in the same
                 # two steps of the chosen colour, full width, anchored where the sheet's is. The panel is
@@ -1014,7 +1013,7 @@ def main(argv):
 
                 lab_right = token(tokens, "chrome.field.labelRight", 160)
                 val_right = token(tokens, "chrome.field.valueRight", 310)
-                lab_w = lab_right - rail_l
+                lab_w = lab_right - (px + token(tokens, "chrome.field.labelInset", 24))
                 pad_r = rail_r - val_right
 
                 def row_div(y, inner, style=""):

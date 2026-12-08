@@ -131,6 +131,7 @@ enum Tokens {
         static let fieldDashWidth: CGFloat = 28
         static let fieldHeight: CGFloat = 80
         static let fieldInset: CGFloat = 16
+        static let fieldLabelInset: CGFloat = 24
         static let fieldLabelRight: CGFloat = 160
         static let fieldPanelWidth: CGFloat = 304
         static let fieldPickerHeight: CGFloat = 100

@@ -218,6 +218,20 @@ written, so the month grid has no header row yet.
    month can need), and the row takes its own height so each cell is square and each numeral is centred in
    its cell.
 
+15. **A box's top sits on the 40 pt grid** (founder, 8 Dec), on the line its own size asks for:
+   **four fields → y = 17**, **three → 16**, **two → 15.5**, **one → 15** (the last extrapolated by the same
+   half-line step). Lines are counted up from the page's foot, the way every y in this document is, so a
+   line is 40 pt and `top` is measured down from the canvas edge. Verified: every panel box lands on a
+   line to the hundredth, and no box overruns the canvas.
+16. **The label column gets its own margin** (`chrome.field.labelInset`, 24 against the field inset's 16),
+   so a label is never jammed against the side it sits beside. `overflow:hidden` came off the label span in
+   the same change — it was clipping the longest label rather than moving it.
+17. **S5c and S5h were the same surface in two states**, so they became one screen. The gate panel's opening
+   state (three options, nothing chosen) and its set state (a gate chosen, and the field below it that opens
+   the next) are the same box playing the same role — the S5d/S5e pattern. The founder's call was to keep the
+   state that shows a gate set; it now carries the id **S5c**, and the empty menu is one spec entry away if it
+   is ever wanted back.
+
 **And the alignment rule:** nothing else inside a panel is centred. A descriptor goes **left**, its control goes
 **right**; a lone option word goes left. The time wheel was moved to the right on this rule.
 
