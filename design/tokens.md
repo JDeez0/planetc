@@ -105,7 +105,7 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `chrome.pill.padX` | dimension | `18pt` | P | S8 | a pill's side padding — wider than the button's 14 so a word is never tight to its own edge (founder, 8 Dec: "a littleeee bit wider") |
 | `chrome.field.labelRight` | dimension | `160pt` | P | S8 | the right edge of every section's **label** — labels are right-justified against it, so all of them end on one line (founder, 8 Dec) |
 | `chrome.field.valueRight` | dimension | `310pt` | P | S8 | the right edge of every section's **value** — a field, a default, a pill — so every input ends on one line too (founder, 8 Dec) |
-| `chrome.calendar.height` | dimension | `368pt` | P | S8 | the month view's block height — the title section plus six rows of 48 pt, so the days have more room than the panel margin alone allows (founder, 8 Dec) |
+| `chrome.calendar.height` | dimension | `348pt` | P | S8 | the month view's block height — the month row, the weekday row and six rows of 44.7, so the rule under the initials lands on 14 and the grid still divides evenly |
 | `chrome.calendar.weekdayRow` | dimension | `40pt` | P | S8 | the calendar's weekday row — one cell, so the initials sit close to the days they head |
 | `chrome.calendar.width` | dimension | `352pt` | P | S8 | the month view's own width — wider than the 304 pt panel, because seven columns of days need the room; 7 × 41 + 2 × 32 keeps its day cells square on the same margin |
 | `chrome.calendar.today` | number | `9` | P | S8 | which day number the ring sits on in the sheet's example month |

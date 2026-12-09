@@ -259,9 +259,10 @@ strip spreads its words evenly across what the label leaves, in the row's own ty
    month's length — with the month centred in a **120 pt box** between them, `nowrap`, wide enough for the longest
    name. The month is **`Dec`** — the same three-letter form as the dates below it — and the panel **lost its
    `Date?` title**, because the month row now says where you are. A **weekday row** sits above the grid: `S M T W
-   T F S` (C-104, the first half of C-048) in a 40 pt row. The **whole box moved down to 17.5** so that its three
-   lines land where they should: the rule above the initials on **15.5** (254), the one below on **14.5** (294), the
-   month row at 214, and the box 174…582, each initial on its column's centre — verified identical
+   T F S` (C-104, the first half of C-048) in a 40 pt row. The **whole box sits on 17** so that its three
+   lines land where they should: the rule above the initials on **15** (274), the one below on **14** (314), the
+   month row at 234, and the box 194…582 — the bottom unchanged, so the grid is the thing that got shorter (268, six
+   rows of 44.6), each initial on its column's centre — verified identical
    to the day columns beneath it (77.6 · 118.7 · 159.9 · 201 · 242.1 · 283.3 · 324.4).
 
 14. **The month view is a block, not a strip**, and it is **wider than a panel** — 336 × 328 pt

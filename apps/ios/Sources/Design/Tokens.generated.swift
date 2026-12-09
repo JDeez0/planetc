@@ -126,7 +126,7 @@ enum Tokens {
         static let buttonHeight: CGFloat = 44
         static let buttonPadX: CGFloat = 14
         static let buttonStroke: CGFloat = 1
-        static let calendarHeight: CGFloat = 368
+        static let calendarHeight: CGFloat = 348
         static let calendarToday: CGFloat = 9
         static let calendarWeekdayRow: CGFloat = 40
         static let calendarWidth: CGFloat = 352
