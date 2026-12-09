@@ -1396,10 +1396,15 @@ def main(argv):
                         cy = y + h_here / 2
                         gw, gh = 12.0, 14.0
                         month = "Dec"
-                        tw = body_size * 0.55 * len(month)
-                        cluster = gw + pill_gap + tw + pill_gap + gw
-                        left_x = canvas["width"] / 2 - cluster / 2
-                        right_x = left_x + cluster
+                        # **The chevrons never move** (founder, 8 Dec): their positions are fixed at the
+                        # box's axis ± 88, not derived from the month's length, so the row is identical
+                        # in May and September. The month is centred in a fixed 120 pt box between
+                        # them, wide enough for the longest name and set `nowrap` so a short one cannot
+                        # break across two lines — which `Dec` was doing at 36 pt wide.
+                        axis = canvas["width"] / 2
+                        left_x = axis - 88
+                        right_x = axis + 88
+                        month_w = 120.0
                         body.append(
                             f'<path d="M {left_x + gw:g} {cy - gh / 2:g} L {left_x:g} {cy:g} '
                             f'L {left_x + gw:g} {cy + gh / 2:g}" fill="none" stroke="{ink}" '
@@ -1412,9 +1417,10 @@ def main(argv):
                         )
                         texts.append(
                             f'<div class="copy" style="top:{cy - body_size * 0.7:g}px;'
-                            f' left:{left_x + gw + pill_gap:g}px; width:{tw:g}px;'
+                            f' left:{axis - month_w / 2:g}px; width:{month_w:g}px;'
                             f' font-size:{body_size:g}px; line-height:{body_size * 1.41:g}px;'
-                            f' color:{ink}; text-align:center">{html.escape(month)}</div>'
+                            f' color:{ink}; white-space:nowrap; text-align:center">'
+                            f'{html.escape(month)}</div>'
                         )
                     elif control == "weekdays":
                         # the seven initials, on the grid's own columns so a letter sits over its

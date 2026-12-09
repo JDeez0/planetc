@@ -253,8 +253,9 @@ strip spreads its words evenly across what the label leaves, in the row's own ty
    perfectly without knowing which word it is. And the control is **centred in its row** — `margin: 0 auto`
    — not pushed to either side.
 14b. **Switching months** (founder, 8 Dec): a chevron on each side of the month, the three reading as one
-   control centred on the box's axis (154.85 · Dec · 247.15, centre 201), with the row's own gap either side of
-   the word. The month is **`Dec`** — the same three-letter form as the dates below it — and the panel **lost its
+   control centred on the box's axis (154.85 · Dec · 247.15, centre 201), **at the box's axis ± 88** — fixed, so the row is identical in May and September, not derived from the
+   month's length — with the month centred in a **120 pt box** between them, `nowrap`, wide enough for the longest
+   name. The month is **`Dec`** — the same three-letter form as the dates below it — and the panel **lost its
    `Date?` title**, because the month row now says where you are. A **weekday row** sits above the grid: `S M T W
    T F S` (C-104, the first half of C-048) in a 40 pt row, each initial on its column's centre — verified identical
    to the day columns beneath it (77.6 · 118.7 · 159.9 · 201 · 242.1 · 283.3 · 324.4).
