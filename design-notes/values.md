@@ -127,7 +127,7 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `chrome.card.row` | `64 pt` | P | S6 |
 | `chrome.card.padV` | `20 pt` | P | S6 |
 | `chrome.mark.diameter` | `80 pt` | P | S11 |
-| `chrome.calendar.weekdayRow` | `60 pt` | P | S8 |
+| `chrome.calendar.weekdayRow` | `40 pt` | P | S8 |
 | `avatar.diameter` | `56 pt` | P | S1→S12 |
 | `grid.cell` | `40 pt` | P | S1 |
 | `dub.width` | `168 pt` | P | S1 |

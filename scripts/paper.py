@@ -1047,7 +1047,10 @@ def main(argv):
                 # keeps a block that tall out of the middle of the screen
                 # two sections sit on 15.5, not 15: the charge and time boxes moved **up 20 pt** on the
                 # founder's call (8 Dec), which is half a line
-                grid_line = 18 if is_calendar else {2: 15.5, 3: 16, 4: 17, 5: 18.5}.get(sections, 18.5)
+                # the calendar's top is **17.5** (founder, 8 Dec), which is what puts the rule above its
+                # weekday initials on 15.5 and the one below on 14.5 — the whole box moved down rather
+                # than the row between the rules growing
+                grid_line = 17.5 if is_calendar else {2: 15.5, 3: 16, 4: 17, 5: 18.5}.get(sections, 18.5)
                 top = canvas["height"] - grid_line * 40
 
                 # **The screen keeps S5b's surface** (founder, 8 Dec): the same bottom shape in the same
