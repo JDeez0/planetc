@@ -1467,15 +1467,16 @@ def main(argv):
                         # 0.78 — laid out from the right, with the **colon in a column of its own**
                         # between the hour and the minute. It used to sit over the hour's right edge.
                         col_w = 50.0
-                        gap = 10.0
                         colon_w = 12.0
+                        gap = 6.0        # minute to meridiem: tighter, so `59 pm` reads as one value
                         cy = y + h_here / 2
-                        # laid out from the right: **the colon sits between the minute and the meridiem**
-                        # (founder, 8 Dec), not between the hour and the minute
+                        # laid out from the right: **the colon sits between the hour and the minute**
+                        # (founder, 8 Dec), and the minute is drawn **closer to the meridiem** — the same
+                        # amount further from the hour, since the hour and the meridiem do not move
                         pm_x = rail_r - col_w
-                        colon_x = pm_x - gap - colon_w
-                        min_x = colon_x - gap - col_w
-                        hour_x = min_x - col_w
+                        min_x = pm_x - gap - col_w
+                        colon_x = min_x - colon_w
+                        hour_x = colon_x - col_w
 
                         def column(x, vals, align="right", width=None):
                             w = width if width is not None else col_w
