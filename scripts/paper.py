@@ -1497,9 +1497,14 @@ def main(argv):
                                 )
 
                         # the hour column reversed (founder, 8 Dec): 10 above the selected 11, 12 below
-                        column(hour_x, ("11", "10", "12"))
-                        column(min_x, ("59",))
-                        column(pm_x, ("pm",))
+                        # the hour column sits **two spaces further left** (founder, 8 Dec), so it has
+                        # room to breathe from the colon; the minute shows **58 above and 1 below** so
+                        # it reads as a wheel like the others rather than a lone number; and the
+                        # meridiem carries **`am` above its `pm`** in the same faded ink as every other
+                        # neighbour on the row
+                        column(hour_x - 2 * body_size * 0.28, ("11", "10", "12"))
+                        column(min_x, ("59", "58", "1"))
+                        column(pm_x, ("pm", "am"))
                         texts.append(
                             f'<div class="copy" style="top:{cy - body_size * 0.7:g}px;'
                             f' left:{colon_x:g}px; width:{colon_w:g}px; font-size:{body_size:g}px;'
