@@ -474,6 +474,12 @@ through `feTurbulence` + `feDisplacementMap`, so no two points of the disc are t
 the intro's leading (1.27, not a form's 1.41), its −0.2 tracking, its muted ink `#9C9CA8`, weight 400, and the
 same 354 pt measure. Verified identical to an S1 line apart from its position.
 
+**Under it, a second line** in the same type, colour and column: **`Swipe down again to make your own or tell me what
+you want to do.`** (C-105) — one leading below the first (370 → 397.9). It is the concept's whole thesis in one
+sentence: **the app speaking in the first person, offering both paths** — swipe to build it yourself, or say what you
+want. Nothing else on any screen in this repo speaks like that, which is the point of drawing it here rather than
+arguing it in prose.
+
 ### 3. Open
 
 1. Whether the bar is *always* present on the System or only when there are planets (S9 draws it appearing at the

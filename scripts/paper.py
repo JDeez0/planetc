@@ -1598,6 +1598,16 @@ def main(argv):
                     f' color:{token(tokens, "color.text.muted", "#9C9CA8")};'
                     f' text-align:left">{html.escape(word)}</div>'
                 )
+                # **a second line, in the same voice and the same type** (founder, 8 Dec), directly
+                # under the first — the concept's one sentence of instruction, spoken in the first
+                # person, which is exactly the thing this screen exists to test
+                texts.append(
+                    f'<div class="copy" style="top:{text_top + lead:g}px; left:{left_edge:g}px;'
+                    f' width:{canvas["width"] - 2 * left_edge:g}px; font-size:{text_size:g}px;'
+                    f' line-height:{lead:g}px; font-weight:400; letter-spacing:{track:g}px;'
+                    f' color:{token(tokens, "color.text.muted", "#9C9CA8")};'
+                    f' text-align:left">{html.escape(W.get("C-105", ""))}</div>'
+                )
                 notes.append("the mark: chartreuse and blue, blended and displaced; the line is C-103 in the onboarding's face")
 
             elif kind == "genmark":

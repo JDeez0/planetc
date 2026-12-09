@@ -159,6 +159,9 @@ enum Copy {
     /// C-104 · The calendar's weekday initials
     static let c104 = "S M T W T F S"
 
+    /// C-105 · The main screen, under C-103
+    static let c105 = "Swipe down again to make your own or tell me what you want to do."
+
     /// C-021 · S5 plan sheet
     static let c021 = "Title?"
 
