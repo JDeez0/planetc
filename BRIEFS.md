@@ -135,7 +135,7 @@ what is left open, is `PLAN.md` §2b and INV-016.
 | id | The panel | Title | What it answers |
 |---|---|---|---|
 | S5c | gate: one gate set, and the field below it | `Gate?` | what a set gate looks like |
-| S5d | gate: the three options | **none** | **what can be chosen** |
+| S5d | gate: the three options | **none** | **what can be chosen** — with `camera` lightened, because it is already in force |
 | S5e | time: one time, due date off | `Time?` | the card at rest |
 | S5f | time: one time, due date on | `Time?` | the values in force |
 | S5g | the month view | `Date?` | **which day** |
@@ -146,6 +146,10 @@ what is left open, is `PLAN.md` §2b and INV-016.
 | S5l | the goal as a value wheel, its period button beside it | **none** | **how many, over what** |
 | S5m | the goal's unit menu — four periods | **none** | **which period** |
 | S5n | the charge, as a wheel of three | `charge` | the value, 1–10 |
+
+**An option already in force is not offered again.** On the gate menu `camera` is lightened to the form's `.off`
+level, because it was chosen on the panel above and cannot be chosen twice — the same "not in force" ink the form
+already uses for a disabled line, so the state needs no new treatment and no new word.
 
 **A submenu of a submenu carries no title** (founder, 8 Dec): the gate menu, the punishment menu and the goal's
 selectors are opened from a panel that already said what they are, so a title would be the same word twice. The

@@ -983,7 +983,9 @@ def main(argv):
                         (W.get("C-078", "Punishment:"), "punishment_menu"),
                     ]),
                     "gateOptions": (None, [
-                        (W.get("C-086", "camera"), "option"),
+                        # `camera` is already set on the panel above, so it is **not available again** —
+                        # the word is lightened to say so (founder, 8 Dec)
+                        (W.get("C-086", "camera"), "option_used"),
                         (W.get("C-087", "comment"), "option"),
                         (W.get("C-088", "score"), "option"),
                     ]),
@@ -1200,6 +1202,11 @@ def main(argv):
                         # a word that heads the rows beneath it, hung on the left margin like the list
                         # items it introduces (the shape `Color:` already uses over the discs)
                         texts.append(row_div(y, f'<span class="caption">{esc(label)}</span>'))
+                    elif control == "option_used":
+                        # an option that cannot be chosen here, because it is already in force above.
+                        # Lightened to the `.off` level — the same "not in force" the form already uses
+                        # — so it reads as unavailable rather than as a default waiting to be taken.
+                        texts.append(row_div(y, f'<span class="opt-line off">{esc(label)}</span>'))
                     elif control == "option_c":
                         # an option **centred** in its row (founder, 8 Dec) — the punishment menu and the
                         # unit menu read as centred lists, where the gate menu stays hung on the margin
