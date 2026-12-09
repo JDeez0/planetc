@@ -1007,7 +1007,9 @@ def main(argv):
                     "charge": (W.get("C-089", "charge"), [
                         (W.get("C-092", "points"), "charge_wheel"),
                     ]),
-                    "datePicker": (W.get("C-067", "Date?"), [
+                    "datePicker": (None, [
+                        ("", "monthnav"),
+                        ("", "weekdays"),
                         ("", "monthgrid"),
                     ]),
                     "timePicker": (W.get("C-068", "Time?"), [
@@ -1026,7 +1028,9 @@ def main(argv):
                 # proportions rather than a strip (founder, 8 Dec: "more of a proper square")
                 # the token is the block's whole height, so the row is the block less its title section
                 cal_h = token(tokens, "chrome.calendar.height", 328) - sec
-                heights = [(cal_h if c == "monthgrid" else sec) for (_, c) in rows]
+                week_h = token(tokens, "chrome.calendar.weekdayRow", 40)
+                heights = [(cal_h if c == "monthgrid" else
+                            week_h if c == "weekdays" else sec) for (_, c) in rows]
                 # a panel that is a **submenu of a submenu** carries no title (founder, 8 Dec): the
                 # thing that opened it already said what it is. Its box is then just its rows.
                 head = sec if title else 0
@@ -1381,6 +1385,52 @@ def main(argv):
                             f'<circle cx="{(track_l + track_r) / 2:g}" cy="{cy:g}" r="9" fill="{knob}"/>'
                         )
                         texts.append(row_div(y, '<span class="pills"><span class="muted">1</span></span>'))
+                    elif control == "monthnav":
+                        # **Switching months** (founder, 8 Dec): a chevron on each content edge and the
+                        # month centred on the box's axis. The chevrons are the same two-stroke mark
+                        # used elsewhere — no fill, round caps, the separator's stroke — and both sit
+                        # on the rail, so the row obeys the same 81…313 as every other.
+                        # **Chevrons either side of the month**, the three reading as one control
+                        # (founder, 8 Dec), and the cluster centred on the box's axis. The gaps are
+                        # the row's own gap on both sides, so the word sits dead centre between them.
+                        cy = y + h_here / 2
+                        gw, gh = 12.0, 14.0
+                        month = "Dec"
+                        tw = body_size * 0.55 * len(month)
+                        cluster = gw + pill_gap + tw + pill_gap + gw
+                        left_x = canvas["width"] / 2 - cluster / 2
+                        right_x = left_x + cluster
+                        body.append(
+                            f'<path d="M {left_x + gw:g} {cy - gh / 2:g} L {left_x:g} {cy:g} '
+                            f'L {left_x + gw:g} {cy + gh / 2:g}" fill="none" stroke="{ink}" '
+                            f'stroke-width="{sep_w * 2:g}" stroke-linecap="round" '
+                            f'stroke-linejoin="round"/>'
+                            f'<path d="M {right_x - gw:g} {cy - gh / 2:g} L {right_x:g} {cy:g} '
+                            f'L {right_x - gw:g} {cy + gh / 2:g}" fill="none" stroke="{ink}" '
+                            f'stroke-width="{sep_w * 2:g}" stroke-linecap="round" '
+                            f'stroke-linejoin="round"/>'
+                        )
+                        texts.append(
+                            f'<div class="copy" style="top:{cy - body_size * 0.7:g}px;'
+                            f' left:{left_x + gw + pill_gap:g}px; width:{tw:g}px;'
+                            f' font-size:{body_size:g}px; line-height:{body_size * 1.41:g}px;'
+                            f' color:{ink}; text-align:center">{html.escape(month)}</div>'
+                        )
+                    elif control == "weekdays":
+                        # the seven initials, on the grid's own columns so a letter sits over its
+                        # column of days
+                        cy = y + h_here / 2
+                        gwid = (rail_r - rail_l) / 7
+                        initials = W.get("C-104", "S M T W T F S").split()
+                        for i, letter in enumerate(initials):
+                            cxx = rail_l + gwid * (i + 0.5)
+                            texts.append(
+                                f'<div class="copy" style="top:{cy - body_size * 0.7:g}px;'
+                                f' left:{cxx - gwid / 2:g}px; width:{gwid:g}px;'
+                                f' font-size:{body_size:g}px; line-height:{body_size * 1.41:g}px;'
+                                f' color:{ink}; opacity:.78; text-align:center">'
+                                f'{html.escape(letter)}</div>'
+                            )
                     elif control == "monthgrid":
                         # Seven columns and six rows, each divided out of the block's whole content area
                         # so the days are evenly spaced in both directions. Six rows is the capacity a

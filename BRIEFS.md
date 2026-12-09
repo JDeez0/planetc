@@ -138,7 +138,7 @@ what is left open, is `PLAN.md` §2b and INV-016.
 | S5d | gate: the three options | **none** | **what can be chosen** — with `camera` lightened, because it is already in force |
 | S5e | time: one time, due date off | `Time?` | the card at rest |
 | S5f | time: one time, due date on | `Time?` | the values in force |
-| S5g | the month view | `Date?` | **which day** |
+| S5g | the month view, with its month row and weekday row | **none** | **which day** |
 | S5h | the time wheel | `Time?` | **what time** |
 | S5i | time: repeat, Streak on | `Time?` | the locked commitment |
 | S5j | time: repeat, Streak off | `Time?` | the person's own commitment |
@@ -250,6 +250,13 @@ strip spreads its words evenly across what the label leaves, in the row's own ty
    sitting on the chosen half; each word is centred in its own half, so the inner pill centres a word
    perfectly without knowing which word it is. And the control is **centred in its row** — `margin: 0 auto`
    — not pushed to either side.
+14b. **Switching months** (founder, 8 Dec): a chevron on each side of the month, the three reading as one
+   control centred on the box's axis (154.85 · Dec · 247.15, centre 201), with the row's own gap either side of
+   the word. The month is **`Dec`** — the same three-letter form as the dates below it — and the panel **lost its
+   `Date?` title**, because the month row now says where you are. A **weekday row** sits above the grid: `S M T W
+   T F S` (C-104, the first half of C-048) in a 40 pt row, each initial on its column's centre — verified identical
+   to the day columns beneath it (77.6 · 118.7 · 159.9 · 201 · 242.1 · 283.3 · 324.4).
+
 14. **The month view is a block, not a strip**, and it is **wider than a panel** — 336 × 328 pt
    (`chrome.calendar.width` / `.height`), because seven columns of days need the room. Seven columns across its
    content rail (288 pt → 41.1 each) and six rows (41.3 each), with the example month's five rows **centred in
