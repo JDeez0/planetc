@@ -171,8 +171,10 @@ two rows of options, which is what the wheel and the button say more compactly.
 options in the row; the gate menu (S5d) still hangs them on the left margin. The unit menu is a **sub-sub menu** —
 opened from the goal's selector, not from the sheet — so it carries no title, and it lists the four periods the
 way S5k lists the three punishments. **The wheel reads 10 · 11 · 12 downward** — the lower number above the selected 11 and the higher below, reversed
-on the founder's call — and **the colon sits between the minute and the meridiem**, in a 12 pt column of its own:
-hour · minute · colon · pm.
+on the founder's call — and **the colon sits between the hour and the minute**, in a 12 pt column of its own:
+hour 145…189 · colon 195…207 · minute 207…251 · pm 263…307. The minute is drawn **6 pt from the meridiem** so
+`59 pm` reads as one value, and because neither the hour nor the meridiem moved, the minute gained exactly that
+distance from the hour. The colon's centre lands on **201**, the canvas axis.
 
 **Ordered by the box's own sections** (founder, 8 Dec): colour → gate → time → charge, and every select shows
 both its **state** and the **options** it opens. The two are separate variants because they answer different
