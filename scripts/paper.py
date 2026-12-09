@@ -1259,13 +1259,17 @@ def main(argv):
                         texts.append(row_div(y, (lab(label) if label else "")
                                                 + f'<span class="opts">{cells}</span>'))
                     elif control == "chosen":
-                        # a value that *is* set: the whole row is the pill, with its tick inside it
+                        # a value that *is* set: the whole row is the pill — and it carries a **✕**, not
+                        # a tick, because a set gate needs a way out and this is it (Q-45, founder, 8 Dec)
                         texts.append(row_div(y, (
                             f'<span class="pill fill"><span>{esc(label)}</span>'
                             f'<svg class="tick" width="20" height="20" viewBox="0 0 20 20" '
-                            f'aria-hidden="true"><path d="M3 11 L8 16 L17 5" fill="none" '
-                            f'stroke="{ink}" stroke-width="{sep_w * 3:g}" stroke-linecap="round" '
-                            f'stroke-linejoin="round"/></svg></span>')))
+                            f'aria-hidden="true">'
+                            f'<path d="M5 5 L15 15" fill="none" stroke="{ink}" '
+                            f'stroke-width="{sep_w * 3:g}" stroke-linecap="round"/>'
+                            f'<path d="M15 5 L5 15" fill="none" stroke="{ink}" '
+                            f'stroke-width="{sep_w * 3:g}" stroke-linecap="round"/>'
+                            f'</svg></span>')))
                     elif control.startswith("toggle_"):
                         on = control.endswith("on")
                         texts.append(row_div(y, (
@@ -1314,7 +1318,7 @@ def main(argv):
                         # box keeps its three rows and its place on the grid either way (founder, 8 Dec)
                         import datetime
                         now = datetime.date.today()
-                        when = f"{now.day} {now.strftime('%b')}"
+                        when = f"{now.strftime('%b')} {now.day}"
                         if control == "example_when_off":
                             inner = (f'<span class="off">{esc(when)}</span>'
                                      f'<span class="off">11:59 pm</span>')
@@ -1724,7 +1728,7 @@ def main(argv):
                 # the two columns line up with every other right-aligned thing on the card.
                 if which == "due":
                     card_line(2, W.get("C-099", "Due:").rstrip(), ink)
-                    card_line(2, "8 Dec · 11:59 pm", ink, x=rail_l,
+                    card_line(2, "Dec 8 · 11:59 pm", ink, x=rail_l,
                               width=rail_r - rail_l, align="right")
                 else:
                     card_line(2, W.get("C-100", "Goal:").rstrip(), ink)

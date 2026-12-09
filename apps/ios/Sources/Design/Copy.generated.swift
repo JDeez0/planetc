@@ -85,7 +85,7 @@ enum Copy {
     static let c077 = "Goal"
 
     /// C-078 · Repeat side, under Goal
-    static let c078 = "Punishment:"
+    static let c078 = "Penalty:"
 
     /// C-079 · The punishment menu, first option
     static let c079 = "all lost"

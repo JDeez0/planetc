@@ -45,7 +45,7 @@ From the S5 demonstration table. These are the only field labels that exist.
 | C-075 | `repeat` | The time card's toggle, right side | Founder, 8 Dec. Lowercase |
 | C-076 | `Streak` | Repeat side, the first line | Capitalised by the founder, 8 Dec — the only capitalised control label in the form, and the toggle sits to its right |
 | C-077 | `Goal` | Repeat side, under Streak | Founder, 8 Dec. A number selector 1–7 with a unit selector beside it |
-| C-078 | `Punishment:` | Repeat side, under Goal | Founder, 8 Dec — **with the colon**, as `Color:` (C-069) has. The menu sits to its right |
+| C-078 | `Penalty:` | Repeat side, under Goal | Founder, 8 Dec — **with the colon**, as `Color:` (C-069) has. The menu sits to its right. Renamed from `Punishment:` the same day: eight characters fit the 79 pt label column where eleven did not (Q-56) |
 | C-079 | `all lost` | The punishment menu, first option | Founder, 8 Dec. Lowercase. Locked and preselected whenever Streak is on |
 | C-080 | `day(s) missed lost` | The punishment menu, second option | Founder, 8 Dec, verbatim including the parenthesised plural |
 | C-081 | `custom` | The punishment menu, third option | Founder, 8 Dec. Opens a number for how many points a missed turn costs |
