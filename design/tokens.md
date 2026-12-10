@@ -33,6 +33,7 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `color.blob.deep` | color | `#1B3A8F` | P | S11 | the mark's ground — a dark blue, so the disc reads dark with purple passing over it |
 | `color.sun.highlight` | number | `0.32` / `0.28` | P | S1 | where the sun's highlight sits. The sun has **no colour token**: it is the user's icon, so it is drawn in the colourway they picked (D-119) |
 | `color.accent` | color | `#BFD9FF` | P | S1→S5 | the `new plan` button's "very light / baby blue" (DESCRIPTION Part 1, S4) |
+| `color.route` | color | `#E5484D` | P | S5 | the red a screen-changing button's letter is drawn in, and the same red on the screen that button opens (founder, 10 Dec, D-264); one token so a red mark never means *warning* or *destructive* anywhere else |
 | `color.sheet` | color | `#B6C8D8` | P | S1 | the plan sheet's surface, near end — low saturation so it reads as a surface, not a planet (D-154, D-155) |
 | `color.sheetDeep` | color | `#8FA5BA` | P | S1 | the sheet's far end; the fill runs between these two so the panel has depth (D-155) |
 | `color.point` | color | `#E9CD8F` | P | S1 | the point count's light gold — numbers, never chrome (D-141) |

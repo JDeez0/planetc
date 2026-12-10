@@ -48,6 +48,7 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `color.text.faintLight` | `#9A9AA4` | P | S6 |
 | `color.blob.purple` | `#A96BFF` | P | S11 |
 | `color.blob.deep` | `#1B3A8F` | P | S11 |
+| `color.route` | `#E5484D` | P | S5 |
 | `type.weight.regular` | `400` | P | S1 |
 | `type.weight.medium` | `500` | P | S1 |
 | `type.weight.semibold` | `600` | P | S1 |

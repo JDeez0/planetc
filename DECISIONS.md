@@ -7223,3 +7223,49 @@ allowance fits the tallest caption with 17 pt to spare.
 
 **Status:** decided by founder; frames, type, spacing and the `S7c → S7b` edge changed. No screen, word, corner
 choice or route changed otherwise.
+
+---
+
+## 2026-12-10 — Screens are numbered by frame and lettered by route
+
+**Decision, founder, in two parts.** *"we are going to get rid of the 'S' before the screen names and just have the
+label 'Screen '. so it will just be 'Screen 3' and then variants will be 'Screen 3a' etc rather than 'S3a'."* Then,
+sharpened: *"screen numbers are only to describe/identify the major sections of screens (ie the ones that get all put
+in the same frame together). the letters next to each button will then also be the label (like '5b' or whatever) of
+the corresponding/subsequent screen. the first screen in every frame will have the 'A' letter next to it to show that
+it is a screen in itself. then all the lettering to label the buttons will start with b, then go down the alphabet…
+if a screen is accessible from two different buttons within the app, those corresponding buttons will just be
+labelled with the number and letter of the screen they go to."*
+
+### The rule
+
+1. **A number is a frame, not a screen.** A frame is a major section of screens — everything drawn inside one box —
+   and it carries only its number: `5`.
+2. **A screen is the frame's number plus a letter**: `Screen 5A`. The first screen in a frame is always `A`, and
+   that `A` is the screen's own label, not a button's.
+3. **A button that opens a menu or a screen carries a red bold uppercase letter**, and the screen it opens carries
+   the same letter as its own. Letters run down the alphabet inside the frame, and a screen opened twice from
+   different places is labelled the same both times — the button quotes the destination, so a route can be read
+   from either end.
+4. **Only navigational controls are lettered.** The colour swatches, `Title` and `Description` carry none: choosing a
+   colour does not change the screen, and a text field is not a screen.
+5. **The red is one token, `color.route` `#E5484D`** (added to `design/tokens.json` and `tokens.md`), so a red mark
+   on this canvas never means *warning* or *destructive* anywhere else.
+
+### What changed in the canvas
+
+Every id is now `NA`-form: `S3`→`3A`, `S3b`→`3B`, `S5`→`5A`, `S11b`→`11B`. A frame's label is its number alone
+(`5`), and each screen's caption reads `Screen 5A`. The letters are **provisional and positional** for now — they
+follow the old drawing order — because assigning them by *route* is a change to the order the screens are reached,
+which is the founder's to give and is the next session's work on frame 5.
+
+### Also, from the same instruction
+
+- **The canvas's words are now the screens' own size**: captions, step ids, step notes and link labels all 22 pt,
+  matching `type.size.statement` inside the screens. The legend stays smaller because it is chrome, not a label.
+- **Each line pays only for its own captions.** The pitch was one allowance sized for the longest note in the
+  drawing, which left ~350 pt of nothing under a one-line caption; a line's height is now its own tallest caption
+  plus the gap, so a frame hugs its content.
+
+**Status:** decided by founder; ids, framing, type and pitch changed. `D-1…D-263` and `SESSIONS.md` keep the old
+`Snn` ids — they are history and are not rewritten.

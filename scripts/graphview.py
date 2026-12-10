@@ -22,6 +22,7 @@ Placement is the assistant's: it is the environment, not a design value (`D-250`
 
 import html
 import math
+import re
 
 
 def _esc(value):
@@ -70,6 +71,15 @@ def _points(s, c1, c2, t, n=18):
     return out
 
 
+def _caption_h(figure_html):
+    """The caption's height, estimated from its own words. A 22 pt line in the 402 pt column holds
+    about 34 characters, so the line count is the character count over that, with a little air."""
+    m = re.search(r"<figcaption>(.*?)</figcaption>", figure_html, re.S)
+    text = html.unescape(re.sub(r"<[^>]+>", " ", m.group(1))) if m else ""
+    text = " ".join(text.split())
+    return 24.0 + max(1, math.ceil(len(text) / 34.0)) * 33.0
+
+
 def layer(figures, canvas, graph):
     """`figures` is `{beat_id: figure html}`. Returns `(body_html, css, js)`."""
     screen_w = float(canvas["width"])
@@ -106,10 +116,16 @@ def layer(figures, canvas, graph):
             for i, beat_id in enumerate(line):
                 placed[beat_id] = (margin + i * (screen_w + gap_x), y)
             widest = max(widest, len(line) * screen_w + (len(line) - 1) * gap_x)
-            y += pitch
-        # **the frame is labelled with its screen, not with a count**: the row holding S3 says `S3`.
-        # A step number was a second numbering of the same thing, and the founder reads screens.
-        frames.append((ids[0], step, margin, top, widest, (y - gap_y) - top))
+            # **each line is only as tall as its own captions** (founder, 10 Dec: "less useless space
+            # below each screen within the frame"). One allowance sized for the longest note in the
+            # drawing left 350 pt of nothing under a one-line caption; the line now pays for what it
+            # prints and nothing else, so the frame hugs its content.
+            y += screen_h + max(_caption_h(figures[b]) for b in line) + gap_y
+        # **the frame carries the number; the screens inside carry the number and a letter** (D-264):
+        # the frame holding `5A`…`5N` says `5`, because the number identifies the group and the letter
+        # identifies the drawing. A frame is not a screen and no longer pretends to be one.
+        frame_number = "".join(ch for ch in ids[0] if ch.isdigit())
+        frames.append((frame_number, step, margin, top, widest, (y - gap_y) - top))
         y += step_gap
 
     world_w = max([margin + f[4] for f in frames] + [margin]) + margin
@@ -293,9 +309,9 @@ def layer(figures, canvas, graph):
      word crosses it, which is why the id and the note look painted over the edge rather than on it. */
   .rank { position:absolute; border:1px solid #FFFFFF3D; border-radius:18px;
           background:transparent }  .rankn { position:absolute; left:20px; top:-15px; padding:0 10px; background:#08080C;
-           font:600 19px/30px ui-monospace,SFMono-Regular,Menlo,monospace; color:#C6C6D8 }
+           font:600 22px/34px ui-monospace,SFMono-Regular,Menlo,monospace; color:#C6C6D8 }
   .rankd { position:absolute; left:76px; top:-11px; padding:0 10px; background:#08080C;
-           font:400 19px/28px -apple-system,system-ui,sans-serif; color:#7C7C90;
+           font:400 22px/32px -apple-system,system-ui,sans-serif; color:#7C7C90;
            white-space:nowrap }
 
   /* the figures keep their own markup; only the rulers leave, because a ruler per node is noise on
@@ -314,7 +330,7 @@ def layer(figures, canvas, graph):
   /* **the canvas chrome is one type size** (founder, 10 Dec): the id, the beat's name and its notes
      are all 12.5px, and only weight and ink separate them. The screens inside the nodes are
      untouched — their typography is judged and this change does not reopen it. */
-  .node figcaption, .node figcaption b { font-size:18px; line-height:1.5 }
+  .node figcaption, .node figcaption b { font-size:22px; line-height:1.5 }
   .node figcaption b { font-weight:600; letter-spacing:0 }
   .node figcaption { color:#8D8D99 }
 
@@ -342,7 +358,7 @@ def layer(figures, canvas, graph):
   /* a variant is a branch off its step's first screen: thinner, greyer, and arrowed, so the eye
      keeps the spine even when a line is four screens of variants wide */
   .link.branch { stroke-width:1; stroke:#5A5A6E }
-  .linkl { font:500 17px -apple-system,system-ui,Segoe UI,sans-serif; fill:#9FB6CE;
+  .linkl { font:500 22px -apple-system,system-ui,Segoe UI,sans-serif; fill:#9FB6CE;
            text-anchor:middle; paint-order:stroke; stroke:#08080C; stroke-width:4;
            stroke-linejoin:round }
   .linkl.v { fill:#4A4A57 }
@@ -351,7 +367,7 @@ def layer(figures, canvas, graph):
   #glegend { position:fixed; right:26px; top:22px; z-index:6;
              max-width:min(680px, calc(100vw - 60px));
              background:#0E0E15ED; border:1px solid #1D1D26; border-radius:12px;
-             padding:14px 18px; color:#9A9AA8; font-size:16px; line-height:1.62 }
+             padding:14px 18px; color:#9A9AA8; font-size:18px; line-height:1.6 }
   /* **zoom has its own control** (D-254): the wheel is left to scroll, so the one thing it cannot
      do is decide how big the drawing is. The percentage doubles as the reset */
   #zoom { position:fixed; right:22px; bottom:22px; z-index:7; display:flex; align-items:stretch;

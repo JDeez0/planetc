@@ -47,89 +47,89 @@ import graphview                                                    # noqa: E402
 # the few things a view draws rather than places: the sun, the dub, the pill, the swatches, the
 # counter. Beats with nothing yet in the manifest say so instead of guessing.
 BEATS = [
-    ("S0", "launch", [("copy", "wordmark", "C-001")]),
-    ("S1", "premise", [
+    ("0A", "launch", [("copy", "wordmark", "C-001")]),
+    ("1A", "premise", [
         ("copy", "left.line1", "C-002"),
         ("copy", "left.line2", "C-003"),
         ("copy", "left.line3", "C-004"),
         ("button", "continueButton", "C-005"),
     ]),
-    ("S2", "star", [
+    ("2A", "star", [
         ("copy", "left.line1", "C-006"),
         ("copy", "left.line2", "C-007"),
         ("copy", "s2.line3", "C-008"),
         ("swatches", "left.swatches"),
         ("button", "continueButton", "C-005"),
     ]),
-    ("S3", "dubFirst", [
+    ("3A", "dubFirst", [
         ("copy", "s3.line1", "C-009"),
         ("sun", "sun"),
     ]),
-    ("S3b", "dubSecond", [
+    ("3B", "dubSecond", [
         ("copy", "s3.line1", "C-009"),
         ("sun", "sun"),
         ("dub", None),
     ]),
-    ("S3c", "dubThrown", [
+    ("3C", "dubThrown", [
         ("sun", "sun"),
         ("drop", "sun", "the same drop, on the sun, in dark blue (D-219)"),
         ("button", "continueButton", "C-005"),
         ("counter", None),
     ]),
-    ("S4", "plans", [
+    ("4A", "plans", [
         ("copy", "plans.line1", "C-011"),
         ("sun", "sun"),
         ("counter", None),
     ]),
-    ("S5", "sheet", [("sheet", "plan.sheet", "C-013", "S5"), ("marker", None, "the seven fields are a stack")]),
-    ("S5b", "sheetSkipped", [("sheet", "plan.sheet", "C-014", "S5b"), ("marker", None, "blurred — Tier B, the render's")]),
+    ("5A", "sheet", [("sheet", "plan.sheet", "C-013", "5A"), ("marker", None, "the seven fields are a stack")]),
+    ("5B", "sheetSkipped", [("sheet", "plan.sheet", "C-014", "5B"), ("marker", None, "blurred — Tier B, the render's")]),
 
     # Ordered by the box's own sections — colour, gate, time, charge — and every select shows both its
     # state and the options it opens (founder, 8 Dec). State and options are separate variants because
     # they answer different questions: what it looks like when set, and what can be chosen.
-    ("S5c", "gateSet", [("panel", "plan.sheet", None, "gateSecond"),
+    ("5C", "gateSet", [("panel", "plan.sheet", None, "gateSecond"),
                         ("marker", None, "one gate set, and the field below it that opens the next one")]),
-    ("S5d", "gateOptions", [("panel", "plan.sheet", None, "gateOptions"),
+    ("5D", "gateOptions", [("panel", "plan.sheet", None, "gateOptions"),
                             ("marker", None, "the gate menu: the three things a dub can be made to answer")]),
-    ("S5e", "timeOneOff", [("panel", "plan.sheet", None, "timeOneOff"),
+    ("5E", "timeOneOff", [("panel", "plan.sheet", None, "timeOneOff"),
                            ("marker", None, "one time, due date off — the due line greyed, not gone")]),
-    ("S5f", "timeOneOn", [("panel", "plan.sheet", None, "timeOneOn"),
+    ("5F", "timeOneOn", [("panel", "plan.sheet", None, "timeOneOn"),
                           ("marker", None, "one time, due date on — the date and time in force")]),
-    ("S5g", "datePicker", [("panel", "plan.sheet", None, "datePicker"),
+    ("5G", "datePicker", [("panel", "plan.sheet", None, "datePicker"),
                            ("marker", None, "the month view: today, and the future. Weekday initials are C-048, unwritten")]),
-    ("S5h", "timePicker", [("panel", "plan.sheet", None, "timePicker"),
+    ("5H", "timePicker", [("panel", "plan.sheet", None, "timePicker"),
                            ("marker", None, "the time wheel, 11:59 pm by default")]),
-    ("S5i", "repeatLocked", [("panel", "plan.sheet", None, "repeatLocked"),
+    ("5I", "repeatLocked", [("panel", "plan.sheet", None, "repeatLocked"),
                              ("marker", None, "repeat with Streak on — locked at 7 days + all lost")]),
-    ("S5j", "repeatUnlocked", [("panel", "plan.sheet", None, "repeatUnlocked"),
+    ("5J", "repeatUnlocked", [("panel", "plan.sheet", None, "repeatUnlocked"),
                                ("marker", None, "repeat with Streak off — goal and punishment become the person's")]),
-    ("S5k", "punishmentOptions", [("panel", "plan.sheet", None, "punishmentOptions"),
+    ("5K", "punishmentOptions", [("panel", "plan.sheet", None, "punishmentOptions"),
                                   ("marker", None, "what a missed turn can cost: three options")]),
-    ("S5l", "goalOptions", [("panel", "plan.sheet", None, "goalOptions"),
+    ("5L", "goalOptions", [("panel", "plan.sheet", None, "goalOptions"),
                             ("marker", None, "the goal as a value wheel, its period button beside it")]),
-    ("S5m", "unitsMenu", [("panel", "plan.sheet", None, "unitsMenu"),
+    ("5M", "unitsMenu", [("panel", "plan.sheet", None, "unitsMenu"),
                           ("marker", None, "the goal's unit menu: four periods to commit over")]),
-    ("S5n", "charge", [("panel", "plan.sheet", None, "charge"),
+    ("5N", "charge", [("panel", "plan.sheet", None, "charge"),
                        ("marker", None, "the charge: a wheel of three, the value in force centred")]),
-    ("S6", "planetBorn", [
+    ("6A", "planetBorn", [
         ("born", None, "the planet arriving around the sun"),
         ("counter", None),
     ]),
-    ("S7", "arc", [
+    ("7A", "arc", [
         ("born", "lift", "the same sun, planet and oval as S6, lifted — S7 is S6 with the arc and the dub added"),
         ("arc", None, None),
         ("dub", None),
         ("counter", None),
         ("marker", None, "C-017 above the dub and C-018/C-019 in the arc's own picker are the render's stacks"),
     ]),
-    ("S7b", "arcWide", [
+    ("7B", "arcWide", [
         ("born", "lift", "the same sun, planet and oval as S6, lifted"),
         ("arc", "wide", None),
         ("dub", "tilt", None),
         ("counter", None),
         ("marker", None, "the arc from twice the radius over the same span, lit from inside the cup (D-209)"),
     ]),
-    ("S7c", "arcScored", [
+    ("7C", "arcScored", [
         ("born", "vanish", "the same sun and oval as S6, in its own place — and the planet drawn as a "
                           "burst: two small arcs at the middle and six rays pointing at it (D-229…D-233)"),
         ("scoreburst", None, "four short, faint rays around the score's digit (D-235)"),
@@ -139,28 +139,28 @@ BEATS = [
         ("button", "continueButton", "C-005"),
         ("marker", None, "S7c: the throw is over — no arc, no dub, and the score reads 2"),
     ]),
-    ("S8", "close", [("marker", None, "S8 closes on a blurred System — the blur is the render's")]),
-    ("S9", "open", [("counter", None), ("marker", None, "the tab bar appears — chrome, placed by tokens")]),
+    ("8A", "close", [("marker", None, "S8 closes on a blurred System — the blur is the render's")]),
+    ("9A", "open", [("counter", None), ("marker", None, "the tab bar appears — chrome, placed by tokens")]),
 
     # The planet card: what a planet says when it is clicked after it exists (founder, 8 Dec). Two
     # variants because a planet is one of two shapes — due once, or committed to a goal — and the
     # fourth line carries whichever gates it demands.
-    ("S10", "planetCardDue", [("counter", None),
+    ("10A", "planetCardDue", [("counter", None),
                               ("card", "plan.sheet", None, "due"),
                               ("marker", None, "the counter stays because the card is a popup over the System")]),
-    ("S10b", "planetCardRepeat", [("counter", None),
+    ("10B", "planetCardRepeat", [("counter", None),
                                   ("card", "plan.sheet", None, "repeat"),
                                   ("marker", None, "the same card with a Goal in place of the Due line")]),
 
     # The main screen itself: the whole System, with the bar that D-24 gives it. Its own row, because
     # every other row is a surface *of* the app and this is the app.
-    ("S11", "systemBar", [("born", None, ""),
+    ("11A", "systemBar", [("born", None, ""),
                           ("counter", None),
                           ("genmark", None),
                           ("tabbar", None),
                           ("marker", None, "the System, complete, with the five tabs of D-24 beneath it")]),
 
-    ("S11b", "aiCreateConcept", [("marker", None,
+    ("11B", "aiCreateConcept", [("marker", None,
                                   "THEORETICAL ALTERNATIVE to the plan sheet (D-205's swiping-down form): the same "
                                   "job done by describing the planet to an AI in voice or text, instead of the user "
                                   "choosing fields. Not the plan — a concept, drawn to be argued with"),
@@ -173,44 +173,44 @@ BEATS = [
 # What each primary screen is for, in one line — the row header's third line (D-234). The variants
 # carry their own notes; this is the role, not the detail.
 ROLES = {
-    "S0": "the wordmark, before anything else exists",
-    "S1": "the premise: what the app is for, in three lines",
-    "S2": "the user is the star; the colourway is chosen here",
-    "S3": "the first swipe up — taking a dub",
-    "S4": "what a plan is, and its second swipe",
-    "S5": "the plan sheet, opened by demonstration",
-    "S6": "the plan becomes a planet in the System",
-    "S7": "the hold: the arc, and the dub in the hand",
-    "S8": "`good luck.` — the onboarding lets go",
-    "S9": "the app itself, bar visible",
-    "S11": "the main screen: the System, complete, with its bar",
-    "S11b": "a theoretical alternative to the plan sheet: the planet described in words",
-    "S10": "the planet card: a due planet, clicked in the System",
-    "S10b": "the planet card: a repeat planet with its goal and its gates",
-    "S5c": "the gate section, one gate set and the field for the next",
-    "S5d": "the gate menu, opened",
-    "S5e": "the time card: one time, nothing due",
-    "S5f": "the time card: one time, due date on",
-    "S5g": "the date picker: a month, today ringed",
-    "S5h": "the time picker: a wheel at 11:59 pm",
-    "S5i": "the time card: repeat, Streak on and locked",
-    "S5j": "the time card: repeat, Streak off",
-    "S5k": "the punishment menu, opened",
-    "S5l": "the goal as a value wheel, with its period button",
-    "S5m": "the goal's unit menu, opened",
-    "S5n": "the charge, as a wheel",
-    "S6": "the plan becomes a planet in the System",
-    "S7": "the hold: the arc, and the dub in the hand",
-    "S8": "`good luck.` — the onboarding lets go",
-    "S9": "the app itself, bar visible",
-    "S5c": "the gate section, one gate set and the field for the next",
-    "S5d": "the time card: one time, nothing due",
-    "S5e": "the time card: one time, due date on",
-    "S5f": "the time card: repeat, Streak on and locked",
-    "S5g": "the charge slider",
-    "S5i": "the time card: repeat, Streak off",
-    "S5j": "the date picker: a month, today ringed",
-    "S5k": "the time picker: a wheel at 11:59 pm",
+    "0A": "the wordmark, before anything else exists",
+    "1A": "the premise: what the app is for, in three lines",
+    "2A": "the user is the star; the colourway is chosen here",
+    "3A": "the first swipe up — taking a dub",
+    "4A": "what a plan is, and its second swipe",
+    "5A": "the plan sheet, opened by demonstration",
+    "6A": "the plan becomes a planet in the System",
+    "7A": "the hold: the arc, and the dub in the hand",
+    "8A": "`good luck.` — the onboarding lets go",
+    "9A": "the app itself, bar visible",
+    "11A": "the main screen: the System, complete, with its bar",
+    "11B": "a theoretical alternative to the plan sheet: the planet described in words",
+    "10A": "the planet card: a due planet, clicked in the System",
+    "10B": "the planet card: a repeat planet with its goal and its gates",
+    "5C": "the gate section, one gate set and the field for the next",
+    "5D": "the gate menu, opened",
+    "5E": "the time card: one time, nothing due",
+    "5F": "the time card: one time, due date on",
+    "5G": "the date picker: a month, today ringed",
+    "5H": "the time picker: a wheel at 11:59 pm",
+    "5I": "the time card: repeat, Streak on and locked",
+    "5J": "the time card: repeat, Streak off",
+    "5K": "the punishment menu, opened",
+    "5L": "the goal as a value wheel, with its period button",
+    "5M": "the goal's unit menu, opened",
+    "5N": "the charge, as a wheel",
+    "6A": "the plan becomes a planet in the System",
+    "7A": "the hold: the arc, and the dub in the hand",
+    "8A": "`good luck.` — the onboarding lets go",
+    "9A": "the app itself, bar visible",
+    "5C": "the gate section, one gate set and the field for the next",
+    "5D": "the time card: one time, nothing due",
+    "5E": "the time card: one time, due date on",
+    "5F": "the time card: repeat, Streak on and locked",
+    "5G": "the charge slider",
+    "5I": "the time card: repeat, Streak off",
+    "5J": "the date picker: a month, today ringed",
+    "5K": "the time picker: a wheel at 11:59 pm",
 }
 
 PAGE = """<!doctype html>
@@ -2157,12 +2157,14 @@ def main(argv):
             f'</svg><div class="grid"></div>'
             f'<div class="origin" style="top:{down(0)}px"></div>'
             + "".join(buttons) + "".join(texts) + '</div></div>'
-            f'<figcaption><b>{beat_id}</b> · {beat}<br>{"<br>".join(html.escape(n) for n in notes)}</figcaption>'
+            f'<figcaption><b>Screen {beat_id}</b> · {beat}<br>'
+            f'{"<br>".join(html.escape(n) for n in notes)}</figcaption>'
             f'</figure>'
         )
         figures[beat_id] = panel
         # A primary beat (S0, S1, …) opens a row; a variant (S3b, S5b, S7c) joins the row it belongs to
-        primary = re.fullmatch(r"[A-Z]+\d+", beat_id) is not None
+        # a frame is a number with no letter; `3A` opens one and `3B` joins it
+        primary = re.fullmatch(r"\d+A", beat_id) is not None
         if primary or not panels:
             panels.append({"id": beat_id if primary else None, "panels": []})
         panels[-1]["panels"].append(panel)
