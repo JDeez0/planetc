@@ -412,3 +412,9 @@ Canonical: playbook `METHOD.md` §2–3 and `STANDARD.md` §8.
 | How do I work — delegation, research, tooling? | `~/.pi/agent/AGENTS.md`, the global directive |
 | How do I write a reply? | same file, § *Write replies for the way they are actually read* |
 | What is currently true? | `PROGRESS.md` |
+| **What does the design canvas look like, and what may I change?** | **`design/graph.json`** (frames, rows, links, five numbers) **+ `scripts/graphview.py`** (placement and the `.note` boxes). Read `DECISIONS.md` D-251→D-279 for the rules; screens are named `Screen 5A` and a button that opens a screen carries its `color.route` letter. |
+
+**Adding or changing a screen is data, not code**: one entry in `BEATS` (`scripts/paper.py`) and one `node` in
+`design/graph.json`, plus `edges` if it has them. `scripts/check.sh` fails if the two lists disagree, and
+`scripts/paper.py` refuses to generate. Nothing else needs editing — placement, arcs, sockets, captions and the
+commentary boxes all follow.

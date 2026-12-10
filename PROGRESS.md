@@ -263,10 +263,14 @@ testing (D-47) · recurrence semantics beyond daily/weekly · every word of copy
 
 ## How to resume in one minute
 
-1. `DECISIONS.md` — read the **Current truth** table, then D-45 onward, and D-109 last.
-2. `FLOWS.md` — the queue, the founder's words, and the compile below them where every
-   transition, every content list and every open cell is derived from.
-3. `PLAN.md` §2, §2b, §3 — objects, the rules, the loop.
-4. `PLANNING.md` §8 — the gap register and what it cost to find.
-5. `PROCESS.md` §2c — how a screen gets specified (seven artifacts, the compile protocol).
-6. `PROCESS.md` §2d — the readiness bar. `WORKPLAN.md` is the plan itself.
+1. **`AGENTS.md` §2d** — serve the repo, open the master sheet. It is one command.
+2. **`design/graph.json`** — the canvas: `nodes` (which screen, which frame), `edges` (which transition, which
+   gesture), and five numbers. That is the whole arrangement.
+3. **`DECISIONS.md`** — `D-251`→`D-279` are the canvas; read the **last** entry of a superseded pair, since several
+   reverse each other (`D-275`→`D-276`→`D-277`, `D-278`→`D-279`).
+4. **`scripts/graphview.py`** — placement, arcs, sockets, commentary boxes. No screen ids appear in it.
+5. **The rest of the canon** only when a screen needs it: `PLAN.md` §2–3 for the loop, `BRIEFS.md` for frame 5's
+   description, `COPY.md` for a string, `tokens.json` for a value.
+
+**What is open:** frame 5's red route letters — the founder is reordering it. The system is ready (the capsule draws,
+`color.route` exists, states share a letter, only navigational controls are lettered): it needs his order, not code.
