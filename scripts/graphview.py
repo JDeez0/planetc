@@ -44,7 +44,7 @@ def _curve(s, t, extra=0.0):
     control points sit at 40% and 60% of the span, so the curve leaves its corner in the direction it
     is travelling. `extra` shifts the bow when the default side turns out to be blocked."""
     dx, dy = t[0] - s[0], t[1] - s[1]
-    bow = -max(10.0, min(48.0, math.hypot(dx, dy) * 0.18)) + extra
+    bow = -max(12.0, min(62.0, math.hypot(dx, dy) * 0.24)) + extra
     if abs(dx) >= abs(dy):
         return (s[0] + dx * 0.4, s[1] + bow), (t[0] - dx * 0.4, t[1] + bow)
     return (s[0] + bow, s[1] + dy * 0.4), (t[0] + bow, t[1] - dy * 0.4)
@@ -239,8 +239,12 @@ def layer(figures, canvas, graph):
         if horizontal:
             links.append(f'<text class="{label_class}" x="{mx:g}" y="{my - 9:g}">{_esc(label)}</text>')
         else:
-            links.append(f'<text class="{label_class} vert" x="{mx - 13:g}" y="{my:g}"'
-                         f' transform="rotate(-90 {mx - 13:g} {my:g})">{_esc(label)}</text>')
+            # **inside the curve, not outside it.** A vertical label sat to the left of its arc, which
+            # put it within a few points of the frame's own edge — and a rotated 22 pt word is 26 pt
+            # tall across the page, so it crossed the border of the frame it belongs to. It now sits
+            # between its arc and the screen, where there is nothing but gutter. (D-270)
+            links.append(f'<text class="{label_class} vert" x="{mx + 20:g}" y="{my:g}"'
+                         f' transform="rotate(-90 {mx + 20:g} {my:g})">{_esc(label)}</text>')
 
     nodes = []
     for beat_id, html_text in figures.items():

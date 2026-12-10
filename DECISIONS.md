@@ -7390,3 +7390,31 @@ The lesson is D-261's, one layer along: a value that measures a *gap* has to be 
 grows, and this one was two decisions behind.
 
 **Status:** decided by founder; one number in `design/graph.json`.
+
+---
+
+## 2026-12-10 — A deeper arc, and the vertical label moves inside it
+
+**Decision, founder.** *"make the arc line's curvature slightly more (while remaining an even curve with even radius no
+oval) so that its label doesnt interesect/cross over with the frames of other screens etc."*
+
+### The fault
+
+A hand-off's label sat **outside** its arc — to the left of it — which put the label within a few points of the frame's
+own border. A rotated 22 pt word is 26 pt across the page, so the label crossed the border of the very frame it
+belonged to. Measured on the old geometry, the label's own extent straddled the frame's left edge.
+
+### The rule
+
+1. **The bow deepens a little**: `0.18` of the span → **`0.24`**, floor 12, cap 48 → **62**, giving a hand-off an apex of
+   46.5 pt instead of 36.
+2. **The curve stays an even arc.** One cubic with symmetric control points at 40 % and 60 % of the span and equal
+   perpendicular offsets — a circle-like bow, never an oval, which is what asymmetric control points would make.
+3. **A vertical label sits inside its arc, not outside it**: between the curve and the screen, where the only thing
+   behind it is gutter. It is **29.5 pt** clear of the frame border on every hand-off, so its 26 pt width can no longer
+   reach the edge, and 7 pt clear of its own curve.
+
+Verified across all seventeen links and all eleven vertical labels: nothing crosses a screen, and no label comes nearer
+than 29.5 pt to a frame border.
+
+**Status:** decided by founder; `_curve` and the label offset changed. No link, screen or route changed.
