@@ -15,7 +15,7 @@
     "stepGap": 130,
     "margin": 170,
     "maxLine": 5,
-    "captionHeight": 250
+    "captionHeight": 395
   },
   "steps": [
     {
@@ -282,11 +282,11 @@
       "source": "an alternative arc at twice the radius (D-209) — a variation, not a transition"
     },
     {
-      "from": "S7",
+      "from": "S7b",
       "to": "S7c",
       "trigger": null,
       "kind": "variant",
-      "source": "the arc scored — a variant of the same moment, and nothing names the step that reaches it"
+      "source": "the arc scored — the state after the throw. A row runs consecutively: S7c follows S7b rather than reaching back to S7, and nothing names the step that reaches it"
     },
     {
       "from": "S11",

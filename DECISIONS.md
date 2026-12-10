@@ -7187,3 +7187,39 @@ endpoints land 0.00 px from a ring centre** — no unmatched endpoint. Regenerat
 crosses a screen, and every endpoint is still exactly on a corner.
 
 **Status:** fault confirmed and fixed; type and spacing changed. No screen, word, corner choice or route changed.
+
+---
+
+## 2026-12-10 — A row runs consecutively, frames are outlines, and the words go up again
+
+**Decision, founder.** *"including the continue, swipe up hold, etc pieces of text. and the text you just adjusted
+should still be a bit bigger. also you can get rid of the background color of the frames around each screen section
+nd just have it be a grey outline similar to the outline of each screen (and be transparent when there are any words
+covering it) also screen s7 and all screens should all be using the visual format and format of consequtive screens
+not all stemming from the main screen but from the one in front of them."*
+
+### The rules
+
+1. **A row is consecutive screens.** Every screen in a line joins the one in front of it, not the line's first
+   screen: `S3 → S3b → S3c`, `S7 → S7b → S7c`, `S10 → S10b`, `S11 → S11b`. This supersedes the choice/sequence
+   distinction of D-255 — where a variant was a *choice* it branched from the anchor — in favour of one shape for
+   every row, which is also the shape that never claims a route skipping a state.
+2. **A step still leaves the page from its first screen** (D-253 item 1). Chaining is how a line's own screens join
+   up; it does not move the exit.
+3. **A frame is an outline, not a box.** `background` removed; a 1 pt border in the same ink as a screen's own edge
+   (`#FFFFFF3D`). The id and the note keep a page-coloured chip, so the outline is **broken wherever a word crosses
+   it** — the label reads as painted over the edge rather than sitting in a tab.
+4. **Every word the canvas owns is one step larger again**: a link's gesture label (including `continue`,
+   `swipe up · hold`) 14 → **17**, a step's id and note 16 → **19**, a screen's caption 15 → **18**, the legend
+   14 → **16**.
+5. **The room under a screen is measured, not guessed.** The allowance went 250 → **395**, because at 18 pt the
+   tallest caption is 378 world pt (`S7c`) — measured in the browser, not estimated.
+
+### Verified after the change
+
+33 rings (one more than before, because `S7c` now joins `S7b` and `S7b` needs an exit of its own), every ring
+**within 0.02 px** of the corner it names, **0** endpoints off a ring, and no link crossing a screen. The caption
+allowance fits the tallest caption with 17 pt to spare.
+
+**Status:** decided by founder; frames, type, spacing and the `S7c → S7b` edge changed. No screen, word, corner
+choice or route changed otherwise.

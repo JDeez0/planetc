@@ -287,11 +287,15 @@ def layer(figures, canvas, graph):
 
   /* a column is a step, and the frame around it is the group — Blender's frame node, in this
      page's ink. The step number is the only thing in the canvas allowed to be that quiet. */
-  .rank { position:absolute; border:1px solid #191922; border-radius:18px;
-          background:#0D0D13; }  .rankn { position:absolute; left:20px; top:-13px; padding:0 9px; background:#08080C;
-           font:600 16px/26px ui-monospace,SFMono-Regular,Menlo,monospace; color:#B9B9CC }
-  .rankd { position:absolute; left:64px; top:-10px; padding:0 9px; background:#08080C;
-           font:400 16px/24px -apple-system,system-ui,sans-serif; color:#6E6E80;
+  /* **a step is a faint outline, not a filled box** (founder, 10 Dec): the screens are the only
+     things on this canvas allowed to be solid, and a filled frame made fourteen boxes of one page.
+     The label sits in a page-coloured chip, so the outline is broken — transparent — wherever a
+     word crosses it, which is why the id and the note look painted over the edge rather than on it. */
+  .rank { position:absolute; border:1px solid #FFFFFF3D; border-radius:18px;
+          background:transparent }  .rankn { position:absolute; left:20px; top:-15px; padding:0 10px; background:#08080C;
+           font:600 19px/30px ui-monospace,SFMono-Regular,Menlo,monospace; color:#C6C6D8 }
+  .rankd { position:absolute; left:76px; top:-11px; padding:0 10px; background:#08080C;
+           font:400 19px/28px -apple-system,system-ui,sans-serif; color:#7C7C90;
            white-space:nowrap }
 
   /* the figures keep their own markup; only the rulers leave, because a ruler per node is noise on
@@ -310,7 +314,7 @@ def layer(figures, canvas, graph):
   /* **the canvas chrome is one type size** (founder, 10 Dec): the id, the beat's name and its notes
      are all 12.5px, and only weight and ink separate them. The screens inside the nodes are
      untouched — their typography is judged and this change does not reopen it. */
-  .node figcaption, .node figcaption b { font-size:15px; line-height:1.5 }
+  .node figcaption, .node figcaption b { font-size:18px; line-height:1.5 }
   .node figcaption b { font-weight:600; letter-spacing:0 }
   .node figcaption { color:#8D8D99 }
 
@@ -338,7 +342,7 @@ def layer(figures, canvas, graph):
   /* a variant is a branch off its step's first screen: thinner, greyer, and arrowed, so the eye
      keeps the spine even when a line is four screens of variants wide */
   .link.branch { stroke-width:1; stroke:#5A5A6E }
-  .linkl { font:500 14px -apple-system,system-ui,Segoe UI,sans-serif; fill:#9FB6CE;
+  .linkl { font:500 17px -apple-system,system-ui,Segoe UI,sans-serif; fill:#9FB6CE;
            text-anchor:middle; paint-order:stroke; stroke:#08080C; stroke-width:4;
            stroke-linejoin:round }
   .linkl.v { fill:#4A4A57 }
@@ -347,7 +351,7 @@ def layer(figures, canvas, graph):
   #glegend { position:fixed; right:26px; top:22px; z-index:6;
              max-width:min(680px, calc(100vw - 60px));
              background:#0E0E15ED; border:1px solid #1D1D26; border-radius:12px;
-             padding:13px 17px; color:#8E8E9C; font-size:14px; line-height:1.6 }
+             padding:14px 18px; color:#9A9AA8; font-size:16px; line-height:1.62 }
   /* **zoom has its own control** (D-254): the wheel is left to scroll, so the one thing it cannot
      do is decide how big the drawing is. The percentage doubles as the reset */
   #zoom { position:fixed; right:22px; bottom:22px; z-index:7; display:flex; align-items:stretch;
@@ -367,7 +371,7 @@ def layer(figures, canvas, graph):
   #glegend summary { cursor:pointer; color:#A9A9B6 }
   #glegend table { border-collapse:collapse; margin-top:8px; max-width:620px }
   #glegend td { padding:3px 12px 3px 0; vertical-align:top }
-  #glegend td:first-child { color:#DCDCE4; font:500 13.5px ui-monospace,SFMono-Regular,Menlo,monospace;
+  #glegend td:first-child { color:#DCDCE4; font:500 15px ui-monospace,SFMono-Regular,Menlo,monospace;
                             white-space:nowrap }
 """
 
