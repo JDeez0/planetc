@@ -260,7 +260,7 @@ PAGE = """<!doctype html>
      off — box-shadow rather than border, so it follows the corner radius and costs no layout */
   .panel {{ grid-column:2; grid-row:2; position:relative; width:402px; height:874px;
            border-radius:11px; overflow:hidden; background:{base};
-           box-shadow:0 6px 28px #000a, 0 0 0 1px #FFFFFF3D }}
+           box-shadow:0 6px 28px #000a, 0 0 0 3px #FFFFFF3D }}
   .rt i, .rl i {{ position:absolute; font:9.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
                  color:#7C8AA0; font-style:normal; white-space:nowrap }}
   .rt i {{ top:2px; transform:translateX(-50%) }}

@@ -142,6 +142,7 @@ def layer(figures, canvas, graph):
         return hits
 
     links = []
+    used_corners = {}          # beat id -> the corner names some link actually lands on
     for edge in graph.get("edges", []):
         src, dst = placed.get(edge.get("from")), placed.get(edge.get("to"))
         if not src or not dst:
@@ -176,6 +177,8 @@ def layer(figures, canvas, graph):
                         best = (cost, s_pt, t_pt, c1, c2, name_s, name_t, pts)
         _, s_pt, t_pt, c1, c2, name_s, name_t, pts = best
 
+        used_corners.setdefault(edge["from"], set()).add(name_s)
+        used_corners.setdefault(edge["to"], set()).add(name_t)
         path = (f"M {s_pt[0]:g} {s_pt[1]:g} C {c1[0]:g} {c1[1]:g} "
                 f"{c2[0]:g} {c2[1]:g} {t_pt[0]:g} {t_pt[1]:g}")
         if edge.get("kind") == "variant":
@@ -210,7 +213,12 @@ def layer(figures, canvas, graph):
         nx, ny = placed[beat_id]
         # the socket: one per screen, on the exact top-left corner, so a link begins and ends on
         # the screen's own edge and the direction is read from the flow rather than from a glyph
-        sockets = "".join(f'<i class="sock {c}"></i>' for c in ("tl", "tr", "bl", "br"))
+        # **only the corners with a line on them carry a socket** (D-260): an unconnected ring is a
+        # promise of a connection, and a screen nothing reaches should look like one. The thirteen
+        # unlinked panels of the plan sheet therefore show no rings at all, which is the same finding
+        # the legend states in words.
+        sockets = "".join(f'<i class="sock {c}"></i>'
+                          for c in ("tl", "tr", "bl", "br") if c in used_corners.get(beat_id, ()))
         marked = html_text.replace('<div class="shot">', f'<div class="shot">{sockets}', 1)
         nodes.append(
             f'<div class="node" data-beat="{_esc(beat_id)}" '

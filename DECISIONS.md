@@ -7092,3 +7092,35 @@ All seventeen links sampled at 140 points: **none passes through a screen**, and
 
 **Status:** decided by founder; `_curve` in `scripts/graphview.py` rebuilt. No screen, corner choice or label
 changed.
+
+---
+
+## 2026-12-10 — A socket is drawn only where a line lands, and the screen's edge is 3 pt
+
+**Decision, founder.** *"only show/have the transparent circles on the corners appear on the corner(s) that have
+lines; circles that arent connected to anything shouldnt be visible. also the very thin light grey outline on the
+edge of the screens should be 2pts wider/more thick (in the outwards direction, as to not mess up the screen
+content/grid etc)."*
+
+### The rule
+
+1. **Four corners are candidates; only the used ones are drawn.** D-258 put a ring on all four corners of every
+   screen so the drawing could show what it was *able* to connect. That is a promise the drawing cannot keep: a
+   ring with nothing on it says a line could arrive there and does not say why none has. The sockets are now
+   computed from the edges — a corner carries a ring only because some link chose it.
+2. **An unconnected screen therefore has no rings at all.** The thirteen panels of the plan sheet
+   (`S5b`…`S5n`) show none, which is the canvas saying the same thing as its legend, in the drawing rather than
+   in a sentence: nothing reaches them.
+3. **The screen's own edge goes from 1 pt to 3 pt, drawn outward.** It is a `box-shadow` spread, not a border, so
+   it grows outward from the screen's box and costs no layout — no cell moves, no baseline shifts, and the
+   content inside is untouched.
+
+### What the drawing now shows
+
+Thirty-two rings against thirty-one screens, because the corners that carry one are the ones with a route:
+`S3` has three — `tl` from `S2`, `tr` to `S3b`, `bl` to `S4` — while `S3c` has exactly one, at its top-left,
+which is the whole of its participation in the flow. No screen uses a bottom-right corner at all, which is what
+the geometry implies: the page is read down and across, never back to the right.
+
+**Status:** decided by founder; sockets and the screen edge changed in `scripts/graphview.py` and
+`scripts/paper.py`. The 3 pt edge applies to the row drawing too, since the screens are the same screens.
