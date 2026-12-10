@@ -86,6 +86,11 @@ Never paraphrased, never tidied.
 My work, from your words. `proposed` until your own sentence confirms it; a correction comes
 back as more narration and the compile is re-run rather than patched.
 
+> **Where this is compiled today.** The transitions this table was meant to hold live in
+> `design/graph.json`'s `edges` — each with the gesture that causes it and the document it came from — and
+> `scripts/graphview.py` draws them. Compile here when a narration is long enough to need prose; the edge list is
+> the machine-readable form of the same thing, and the two must not disagree.
+
 ### Transitions — one row per edge
 
 `Carries` is what the next screen needs to know; `Persists` is what outlives the throw;

@@ -7645,3 +7645,24 @@ data in two lists, and the checks fail if they disagree.** `PROGRESS.md`'s resum
 still pointed at a current-truth table that stops at `D-120`.
 
 **Status:** decided by founder; two files, no code.
+
+---
+
+## 2026-12-10 — The canvas is where flow is designed, and the notes say so
+
+**Decision, founder.** *"make sure our plan/notes are updated as we will continue to design screens' logic/flow in this
+space we just built."*
+
+Until now the canvas was a *view* — a picture of screens somebody had already specified. It is now the **instrument**:
+a screen's flow is designed by telling which controls lead where, and that telling is recorded as `edges` and
+`color.route` letters. Three notes were brought in line so no future session re-derives it:
+
+- `AGENTS.md`'s canon map gains the rule in one sentence: **a transition is an edge, a screen-changing control carries
+  the `color.route` letter of the screen it opens**, and neither needs code.
+- `FLOWS.md` §4, which has been empty since it was created, now says **where its compiled transitions live**:
+  `design/graph.json`'s `edges`. Prose compile there when a narration needs it; the edge list is the machine-readable
+  form of the same thing, and the two must not disagree.
+- `PROGRESS.md`'s **What is next** is rewritten: the work is screen flow, frame 5 is the worked example, and it is
+  unblocked apart from its order.
+
+**Status:** decided by founder; three documents, no code.

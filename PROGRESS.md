@@ -272,5 +272,11 @@ testing (D-47) · recurrence semantics beyond daily/weekly · every word of copy
 5. **The rest of the canon** only when a screen needs it: `PLAN.md` §2–3 for the loop, `BRIEFS.md` for frame 5's
    description, `COPY.md` for a string, `tokens.json` for a value.
 
-**What is open:** frame 5's red route letters — the founder is reordering it. The system is ready (the capsule draws,
-`color.route` exists, states share a letter, only navigational controls are lettered): it needs his order, not code.
+**What is next: screen flow, designed in the canvas.** The work from here is the *logic and flow* of each screen —
+which controls lead where, what each opens, what carries forward — told by the founder and recorded as `edges` plus
+`color.route` letters. Not renders, not prose: the drawing is the design.
+
+**Frame 5 is the worked example and it is unblocked apart from its order.** The founder is reordering it; the system is
+already built (a navigating control gets a red bold letter, the screen it opens wears that letter as its own label,
+states share their screen's letter, and `continue` finally draws). Give the order — screen by screen, which control
+leads where — and the letters and the drawing follow without code.
