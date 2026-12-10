@@ -7464,3 +7464,33 @@ no cross-check, so a new screen can silently vanish from the canvas — is the o
 added.
 
 **Status:** decided by founder, audited and repaired by assistant. Nothing about a screen's design changed.
+
+---
+
+## 2026-12-10 — One inventory, one computed answer, and a build that stops when they disagree
+
+**Decision, founder.** *"proceed and make sure everything is SIMPLE because we arent trying to code up a storm here we
+are just trying to ensure visual consistency and ability when moving forward after this to only focus on the content of
+the screens and not how they are logically/visually arranged and labeled."*
+
+The audit's three structural risks, each answered with the smallest thing that makes a silent fault loud.
+
+### The rule
+
+1. **The page and the canvas are compared before anything is drawn.** `BEATS` and `graph.json` are two lists of the same
+   screens; a screen added to one only used to vanish in silence from the other. `paper.py` now refuses to generate if
+   they differ, naming what is missing and from where, and `scripts/check.sh` makes the same comparison so the fault is
+   caught before a commit rather than at generation.
+2. **The unreachable set is computed from the edges.** `graph.json`'s hand-kept `unlinked` list restated what `edges`
+   already said, so adding an edge would have left the legend still claiming the screen was unreachable. The legend now
+   counts screens no edge touches: 13, derived.
+3. **A frame is an index on its screens.** The `steps` array existed to hold a note per frame and to count them; the
+   notes are gone (D-266) and the count is now `sorted({n["step"] …})`. `graph.json` is `canvas`, `nodes`, `edges`.
+4. **An unlisted section count stops the build** instead of falling into a default that moves a panel's box 60 pt
+   (the `grid_line` table).
+
+Nothing here is new machinery: two comparisons, one derived list, one raised `KeyError`, one array deleted.
+
+**Status:** decided by founder; four small changes. What remains — `paper.py`'s single 2,200-line `main()` with 23
+branches — is recorded in `SESSIONS.md` as debt with its cost, and is not worth paying until a screen actually needs a
+kind that does not exist.
