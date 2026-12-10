@@ -35,7 +35,12 @@ ROOT = Path(__file__).resolve().parent.parent
 LAYOUT = ROOT / "design/layout.json"
 TOKENS = ROOT / "design/tokens.json"
 COPY = ROOT / "COPY.md"
+# where each screen sits on the node canvas, and which transitions join them (D-251)
+GRAPH = ROOT / "design/graph.json"
 OUT = ROOT / "samples/ghost/index.html"
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import graphview                                                    # noqa: E402
 
 # What each beat puts on the screen. Copy is named by its `COPY.md` id, elements by their
 # `design/layout.json` key, so neither the words nor the numbers are repeated here. Markers are
@@ -353,6 +358,7 @@ PAGE = """<!doctype html>
   figcaption {{ color:#9C9CA8; font-size:12px; margin-top:8px; max-width:402px; line-height:1.55 }}
   figcaption b {{ color:#F2F2F5; font:600 12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace }}
   .small {{ color:#6E6E7A; font-size:12px; margin-top:16px; max-width:680px }}
+<!--GRAPHSTYLE-->
 </style>
 <body data-grid="off" data-labels="on">
 <h1>paper · every beat, from the data</h1>
@@ -373,6 +379,7 @@ S5b beside S5, S7b and S7c beside S7. A variant is detail on its parent, not a n
   <span class="lbl">baselines</span>
   <button id="baseBtn" title="a hairline at every text baseline — off by default">B</button>
 </div>
+<!--GRAPHBODY-->
 <div class="wrap">
 {panels}
 </div>
@@ -451,6 +458,7 @@ S5b beside S5, S7b and S7c beside S7. A variant is detail on its parent, not a n
   if (want) document.querySelector(`[data-beat="${{want}}"]`)?.scrollIntoView({{ block: 'start' }});
   paint();
 </script>
+<!--GRAPHJS-->
 """
 
 
@@ -574,6 +582,7 @@ def main(argv):
         )
 
     panels = []        # one entry per row: a primary screen followed by its variants
+    figures = {}       # the same figure html, keyed by beat, for the node canvas (D-251)
     for beat_id, beat, items in BEATS:
         body, notes, buttons, texts = [], [], [], []
         for item in items:
@@ -2151,6 +2160,7 @@ def main(argv):
             f'<figcaption><b>{beat_id}</b> · {beat}<br>{"<br>".join(html.escape(n) for n in notes)}</figcaption>'
             f'</figure>'
         )
+        figures[beat_id] = panel
         # A primary beat (S0, S1, …) opens a row; a variant (S3b, S5b, S7c) joins the row it belongs to
         primary = re.fullmatch(r"[A-Z]+\d+", beat_id) is not None
         if primary or not panels:
@@ -2165,8 +2175,7 @@ def main(argv):
     )
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(
-        PAGE.format(
+    page = PAGE.format(
             tint=tint,
             stroke=stroke,
             base=base,
@@ -2192,7 +2201,20 @@ def main(argv):
             halfsep=token(tokens, "chrome.separator.width", 0.5) / 2,
             sep=token(tokens, "chrome.separator.width", 0.5),
         )
-    )
+
+    # **the canvas and the rows are two views of one manifest** (D-251). The figures are already
+    # built above; the graph only places them and draws the links, so the two views cannot disagree
+    # about what a screen contains — and `V` switches between them.
+    if GRAPH.exists():
+        graph = json.loads(GRAPH.read_text())
+        gbody, gcss, gjs = graphview.layer(figures, canvas, graph)
+        page = (page
+                .replace("<!--GRAPHSTYLE-->", gcss)
+                .replace("<!--GRAPHBODY-->", gbody)
+                .replace("<!--GRAPHJS-->", gjs)
+                .replace('<body data-grid="off" data-labels="on">',
+                         '<body data-grid="off" data-labels="on" data-view="graph">'))
+    OUT.write_text(page)
 
     print(f"paper: {len(panels)} beats → {OUT.relative_to(ROOT)}")
     if missing:

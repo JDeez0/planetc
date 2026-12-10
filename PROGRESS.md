@@ -1,6 +1,6 @@
 # Progress
 
-**Last updated:** 2026-12-07
+**Last updated:** 2026-12-10
 **Phase:** planning — documents only, plus the one reference screen and its render pipeline (D-23, D-104)
 **Repo:** `github.com/JDeez0/planetc` (private), branch `master`
 
@@ -147,20 +147,22 @@ no run has been triggered, so nothing has been compiled or seen.
 
 ## Next
 
-**The plan is `WORKPLAN.md`** (D-106, amended by D-109 and D-110): seventeen sessions, S0…S16.
-S0 is done; S1 is half-done — the atmosphere and the render exist, the narration does not.
-**Three things pick up next session, in this order:**
+**Amended 2026-12-10, because every item this section listed on 7 Dec had already been finished.**
+The 6 Dec render was judged (`D-121`, `D-122`); the graphics research was answered
+(`research/RENDER-PATH.md`, `D-123`, `D-124`); and the loop is told in the founder's own words as far
+as the create form (`BRIEFS.md` B1, `D-249`). What replaced them, in this order:
 
-1. **The founder's judgement on the 6 Dec render** (`design-notes/index.html`, `renders/20261206-170415/`).
-   Pass 3 is the last of the three D-41 allows, so what it says now is either accepted as the
-   atmosphere or escalated as a method problem. The four items that need one word each are in
-   *Pass 3* above.
-2. **The research the founder asked for** — a light, versatile graphics library, in ultra depth.
-   Unstarted, and it starts by naming the field rather than guessing a product: see *Pass 3* §6.
-3. **N-01**, the loop told step by step — what's on screen, what you touch, what that does, what's
-   on screen next — compiled into `FLOWS.md` (§3 verbatim, §4 transitions, content lists, open
-   cells). Everything above is composition and the founder's own copy; the transitions are the
-   gap only the founder can close.
+1. **The transitions nobody has narrated.** The node canvas (`D-251`) draws the flow, and it shows
+   **15 of 31 screens with no link at all** — the whole plan sheet (`S5b…S5n`), `S10b`, `S7b`,
+   `S11b`, and both hand-offs after onboarding. A **dashed** link means no document names the action
+   that makes it. That block is the queue, stated in the founder's terms rather than the assistant's.
+2. **The registers, which read 0% while the work does not.** `USER-FACING.md` 0/172 locked,
+   `INVENTORY.md` 0/83 wireframes done, `COPY.md` 0 `chosen`, and the current-truth table in
+   `DECISIONS.md` still stops at **D-120** — 131 entries have no truth row, including `INV-016`'s
+   waiver of `INV-001` and the whole `D-249` economy change. Nothing from 8–10 Dec was written back.
+3. **One Codemagic run**, to bring `S5b…S5n`, `S10`, `S10b` and `S11` into Swift for the first time.
+   None of them has ever been rendered, and every precision claim on them was measured against the
+   sheet's browser font, which `DESIGN.md` §5 says lies about metrics, colour and glow.
 
 **Every later session opens with its surface's narration; nothing gets proposed before you have
 been prodded.**

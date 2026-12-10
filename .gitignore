@@ -28,3 +28,7 @@ apps/ios/Resources/Info.plist
 
 # render bundles (the PNGs beside them are kept)
 design-notes/renders/*/bundle.zip
+
+# python bytecode
+__pycache__/
+*.pyc

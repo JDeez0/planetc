@@ -1,0 +1,320 @@
+"""The node canvas — screens as nodes on a left-to-right flow (D-251).
+
+The figures are not redrawn: `paper.py` still builds one `<figure>` per beat, from `COPY.md`,
+`design/layout.json` and `design/tokens.json`, and this module only decides **where each figure
+sits** and **which links join them**. So the rows and the canvas are two views of one manifest,
+and neither can disagree with the other about what a screen contains.
+
+Three rules the drawing keeps, all of them so it can be read as evidence rather than as a picture:
+
+- **A link is a transition, never a grouping.** `D-250` gives the founder every design value, so a
+  line between two screens is only drawn where a document names the step and the gesture that
+  makes it, and the label quotes that document's own word.
+- **No trigger, no label.** A transition whose action nobody has named is drawn **dashed** with a
+  dash for a label — the sheet's own convention for an unset value — so the drawing states exactly
+  where `FLOWS.md` §4 is still empty instead of filling it in.
+- **An unlinked node is a finding.** The fourteen panels of the plan sheet sit in their column with
+  no line touching them, because no narration has ever said how one is opened. `graph.json`'s
+  `unlinked` block says so in words, and the legend prints them.
+
+Placement is the assistant's: it is the environment, not a design value (`D-250`).
+"""
+
+import html
+
+
+def _esc(value):
+    return html.escape(str(value or ""), quote=True)
+
+
+def layer(figures, canvas, graph):
+    """`figures` is `{beat_id: figure html}`. Returns `(body_html, css, js)`."""
+    screen_w = float(canvas["width"])
+    screen_h = float(canvas["height"])
+    cfg = graph.get("canvas", {})
+    gap_x = float(cfg.get("gapX", 130))
+    gap_y = float(cfg.get("gapY", 90))
+    sub_gap = float(cfg.get("subGap", 90))
+    margin = float(cfg.get("margin", 170))
+    max_column = int(cfg.get("maxColumn", 6))
+    # the caption is type, and the browser's type is not SF Pro: an estimate, deliberately generous,
+    # so a long note never lands on the screen beneath it
+    caption_h = float(cfg.get("captionHeight", 130))
+    pitch = screen_h + caption_h + gap_y
+
+    placed = {}
+    frames = []                      # one per column: its step number and its own box
+    x = margin
+
+    for index, column in enumerate(graph.get("columns", [])):
+        ids = [n["id"] for n in graph.get("nodes", [])
+               if n.get("column") == index and n["id"] in figures]
+        if not ids:
+            x += gap_x
+            continue
+        lanes = -(-len(ids) // max_column)              # ceil, without importing math
+        block_w = lanes * screen_w + (lanes - 1) * sub_gap
+        rows = -(-len(ids) // lanes)
+        block_h = (rows - 1) * pitch + screen_h + caption_h
+
+        for i, beat_id in enumerate(ids):
+            # **fill down a lane, then start the next**: dividing by `max_column` instead let a lane
+            # run one node past the height the frame was computed for, so the last row fell outside
+            # its own frame. A lane is `rows` deep and that is the number the frame is built from.
+            lane, row = i // rows, i % rows
+            placed[beat_id] = (x + lane * (screen_w + sub_gap), margin + row * pitch)
+
+        frames.append((index, column, x, block_w, block_h))
+        x += block_w + gap_x
+
+    world_w = x - gap_x + margin
+    world_h = max([margin + f[4] for f in frames] + [margin]) + margin
+
+    # ---- the world: frames, then links underneath, then the nodes themselves ----------------
+    body = []
+    for index, column, fx, fw, fh in frames:
+        body.append(
+            f'<div class="rank" style="left:{fx - 56:g}px; top:{margin - 74:g}px;'
+            f' width:{fw + 90:g}px; height:{fh + 108:g}px">'
+            f'<span class="rankn">{index + 1}</span>'
+            f'<span class="rankd">{_esc(column.get("note"))}</span></div>'
+        )
+
+    links = []
+    for edge in graph.get("edges", []):
+        start, end = placed.get(edge.get("from")), placed.get(edge.get("to"))
+        if not start or not end:
+            continue
+        x1, y1 = start
+        x2, y2 = end
+        trigger = edge.get("trigger")
+        title = edge.get("source") or ""
+        classes = "link" if trigger else "link void"
+        label = trigger if trigger else "—"
+        label_class = "linkl" + (" v" if not trigger else "")
+
+        if abs(x2 - x1) < 24:
+            # **a link inside one column has nowhere to arc to.** Both sockets are on the same
+            # vertical, so a vertical tangent draws a straight line that reads as a frame border.
+            # It bows into the frame's own gutter instead, and its label turns with it — which is
+            # how a vertical cable is labelled anywhere that has them.
+            bow = 34.0
+            path = f"M {x1:g} {y1:g} C {x1 - bow:g} {y1:g} {x2 - bow:g} {y2:g} {x2:g} {y2:g}"
+            mid_y = (y1 + y2) / 2
+            links.append(
+                f'<path class="{classes}" d="{path}"><title>{_esc(edge["from"])} → '
+                f'{_esc(edge["to"])}: {_esc(title)}</title></path>'
+            )
+            links.append(
+                f'<text class="{label_class} vert" x="{x1 - 44:g}" y="{mid_y:g}"'
+                f' transform="rotate(-90 {x1 - 44:g} {mid_y:g})">{_esc(label)}</text>'
+            )
+            continue
+
+        # a cubic with both tangents vertical: it leaves the corner upwards and arrives from above,
+        # which is the only shape that reads at a socket sitting on a node's top edge
+        rise = max(46.0, min(190.0, abs(x2 - x1) * 0.24))
+        path = f"M {x1:g} {y1:g} C {x1:g} {y1 - rise:g} {x2:g} {y2 - rise:g} {x2:g} {y2:g}"
+        links.append(
+            f'<path class="{classes}" d="{path}"><title>{_esc(edge["from"])} → '
+            f'{_esc(edge["to"])}: {_esc(title)}</title></path>'
+        )
+        links.append(
+            f'<text class="{label_class}" '
+            f'x="{(x1 + x2) / 2:g}" y="{(y1 + y2) / 2 - rise * 0.75 - 7:g}">{_esc(label)}</text>'
+        )
+
+    nodes = []
+    for beat_id, html_text in figures.items():
+        if beat_id not in placed:
+            continue
+        nx, ny = placed[beat_id]
+        # the socket: one per screen, on the exact top-left corner, so a link begins and ends on
+        # the screen's own edge and the direction is read from the flow rather than from a glyph
+        marked = html_text.replace('<div class="shot">', '<div class="shot"><i class="sock"></i>', 1)
+        nodes.append(
+            f'<div class="node" data-beat="{_esc(beat_id)}" '
+            f'style="left:{nx:g}px; top:{ny:g}px">{marked}</div>'
+        )
+
+    unlinked = graph.get("unlinked", {})
+    legend_rows = "".join(
+        f"<tr><td>{_esc(k)}</td><td>{_esc(v)}</td></tr>"
+        for k, v in unlinked.items() if k in figures
+    )
+
+    body_html = f"""
+<div id="graph" data-w="{world_w:g}" data-h="{world_h:g}">
+  <div id="world" style="width:{world_w:g}px; height:{world_h:g}px">
+    {''.join(body)}
+    <svg class="links" width="{world_w:g}" height="{world_h:g}"
+         viewBox="0 0 {world_w:g} {world_h:g}">{''.join(links)}</svg>
+    {''.join(nodes)}
+  </div>
+  <div id="glegend">
+    <b>the canvas</b>
+    <span><em>wheel</em> zoom · <em>drag</em> pan · <em>F</em> fit · <em>1</em> one to one ·
+      <em>0</em> reset · <em>V</em> rows</span>
+    <span>A line is a transition; the label is the gesture that makes it. A <b>dashed</b> line has
+      an action no document names — the dash is the label.</span>
+    <details><summary>unlinked screens ({len([k for k in unlinked if k in figures])}) — no
+      narration has said how they are reached</summary><table>{legend_rows}</table></details>
+  </div>
+</div>
+"""
+
+    css = """
+  /* ---- the node canvas (D-251) --------------------------------------------------------------
+     The rows and the canvas are two views of one manifest: the same <figure>, placed instead of
+     stacked. Nothing about a screen changes between them, which is what makes the canvas safe to
+     design on — it cannot state something the row drawing does not. */
+  body[data-view="graph"] h1,
+  body[data-view="graph"] p.sub,
+  body[data-view="graph"] p.small,
+  body[data-view="graph"] .bar,
+  body[data-view="graph"] .wrap { display:none }
+  #graph { position:fixed; inset:0; overflow:hidden; background:#08080C; cursor:grab;
+           z-index:5; touch-action:none }
+  /* the canvas is a fixed layer, so it has to be taken out of the way for the row drawing rather
+     than merely left underneath it */
+  body[data-view="rows"] #graph, body[data-view="rows"] #glegend { display:none }
+  #graph.drag { cursor:grabbing }
+  #world { position:absolute; left:0; top:0; transform-origin:0 0; will-change:transform }
+
+  /* a column is a step, and the frame around it is the group — Blender's frame node, in this
+     page's ink. The step number is the only thing in the canvas allowed to be that quiet. */
+  .rank { position:absolute; border:1px solid #191922; border-radius:18px;
+          background:#0D0D13; }
+  .rankn { position:absolute; left:20px; top:-11px; padding:0 8px; background:#08080C;
+           font:600 13px/22px ui-monospace,SFMono-Regular,Menlo,monospace; color:#5C5C6B }
+  .rankd { position:absolute; left:56px; top:-9px; padding:0 8px; background:#08080C;
+           font:400 13px/22px -apple-system,system-ui,sans-serif; color:#4B4B58;
+           white-space:nowrap }
+
+  /* the figures keep their own markup; only the rulers leave, because a ruler per node is noise on
+     a canvas whose job is placement. Turn them back on and the canvas still works. */
+  /* the two ruler tracks collapse to nothing, so the screen's own corner *is* the node's corner —
+     and the socket is placed as a grid item in the screen's cell, which makes it exact rather than
+     arithmetic. A figure's corner and its screen's corner being the same point is what lets every
+     link endpoint in graph.json mean one thing. */
+  body[data-view="graph"] .shot { grid-template-columns:0 402px; grid-template-rows:0 874px }
+  body[data-view="graph"] .rt, body[data-view="graph"] .rl { display:none }
+  .node { position:absolute; width:402px }
+  /* a <figure> carries the browser's own margin (`1em 40px`), which is enough to put the socket
+     off the screen's corner — so the canvas zeroes it and the corner is the corner */
+  .node, .node figure { margin:0 }
+  .node figcaption { margin:10px 0 0; max-width:402px }
+  /* **the canvas chrome is one type size** (founder, 10 Dec): the id, the beat's name and its notes
+     are all 12.5px, and only weight and ink separate them. The screens inside the nodes are
+     untouched — their typography is judged and this change does not reopen it. */
+  .node figcaption, .node figcaption b { font-size:12.5px; line-height:1.5 }
+  .node figcaption b { font-weight:600; letter-spacing:0 }
+  .node figcaption { color:#8D8D99 }
+
+  /* the socket: transparent, so the screen shows through it, with a hairline so the corner reads as
+     a jack. It is drawn above the links, so a cable looks plugged in rather than buried. */
+  .sock { grid-column:2; grid-row:2; justify-self:start; align-self:start;
+          transform:translate(-50%,-50%); position:relative; z-index:3;
+          width:14px; height:14px; border:1px solid #46465A; border-radius:50%;
+          background:transparent }
+
+  .links { position:absolute; left:0; top:0; overflow:visible; pointer-events:none }
+  .link { fill:none; stroke:#4E6B8C; stroke-width:1.4 }
+  .link.void { stroke:#33333F; stroke-dasharray:4 6 }
+  .linkl { font:500 11px -apple-system,system-ui,Segoe UI,sans-serif; fill:#9FB6CE;
+           text-anchor:middle; paint-order:stroke; stroke:#08080C; stroke-width:4;
+           stroke-linejoin:round }
+  .linkl.v { fill:#4A4A57 }
+  .linkl.vert { text-anchor:middle }
+
+  #glegend { position:fixed; left:26px; bottom:22px; z-index:6; max-width:640px;
+             background:#0E0E15ED; border:1px solid #1D1D26; border-radius:12px;
+             padding:12px 16px; color:#7E7E8C; font-size:12.5px; line-height:1.6 }
+  #glegend b { color:#DCDCE4; font-weight:600 }
+  #glegend em { color:#A9A9B6; font-style:normal; font-weight:500 }
+  #glegend span { display:block }
+  #glegend details { margin-top:6px }
+  #glegend summary { cursor:pointer; color:#A9A9B6 }
+  #glegend table { border-collapse:collapse; margin-top:8px; max-width:620px }
+  #glegend td { padding:3px 12px 3px 0; vertical-align:top }
+  #glegend td:first-child { color:#DCDCE4; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace;
+                            white-space:nowrap }
+"""
+
+    js = """
+<script>
+/* the canvas is a viewer, not an editor: nothing here writes anything (D-251) */
+(function () {
+  const g = document.getElementById('graph');
+  if (!g) return;
+  const world = document.getElementById('world');
+  const W = +g.dataset.w, H = +g.dataset.h;
+  let z = 1, tx = 0, ty = 0;
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+
+  function apply() {
+    world.style.transform = `translate(${tx}px,${ty}px) scale(${z})`;
+  }
+  function reset() {
+    // land on the spine rather than on the whole map: a third of a screen reads as a screen, and
+    // the whole canvas at fit is a shape rather than a drawing. `?z=` and `?x=`/`?y=` pin a view so
+    // one place on the canvas can be linked to instead of described.
+    const q = new URLSearchParams(location.search);
+    z = +(q.get('z') || 0.34); tx = +(q.get('x') || 40); ty = +(q.get('y') || 30); apply();
+  }
+  function fit() {
+    const vw = g.clientWidth, vh = g.clientHeight;
+    z = clamp(Math.min((vw - 100) / W, (vh - 100) / H), 0.02, 3);
+    tx = (vw - W * z) / 2; ty = (vh - H * z) / 2; apply();
+  }
+
+  g.addEventListener('wheel', e => {
+    e.preventDefault();
+    const r = g.getBoundingClientRect();
+    const mx = e.clientX - r.left, my = e.clientY - r.top;
+    const nz = clamp(z * Math.exp(-e.deltaY * 0.0016), 0.02, 3);
+    tx = mx - (mx - tx) * (nz / z);
+    ty = my - (my - ty) * (nz / z);
+    z = nz; apply();
+  }, { passive: false });
+
+  let drag = null;
+  g.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    drag = { x: e.clientX, y: e.clientY, tx, ty };
+    g.classList.add('drag');
+    g.setPointerCapture(e.pointerId);
+  });
+  g.addEventListener('pointermove', e => {
+    if (!drag) return;
+    tx = drag.tx + (e.clientX - drag.x);
+    ty = drag.ty + (e.clientY - drag.y);
+    apply();
+  });
+  const stop = () => { drag = null; g.classList.remove('drag'); };
+  g.addEventListener('pointerup', stop);
+  g.addEventListener('pointercancel', stop);
+
+  const view = name => { document.body.dataset.view = name; if (name === 'graph') apply(); };
+  document.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key.toLowerCase();
+    if (k === 'f') fit();
+    else if (k === '1') { z = 1; apply(); }
+    else if (k === '0') reset();
+    else if (k === 'v') {
+      const now = document.body.dataset.view === 'graph' ? 'rows' : 'graph';
+      view(now);
+      if (now === 'graph') apply();
+    }
+  });
+
+  // `?view=rows` starts on the row drawing, so either view can be linked to
+  const start = new URLSearchParams(location.search).get('view');
+  view(start === 'rows' ? 'rows' : 'graph');
+  reset();
+})();
+</script>
+"""
+
+    return body_html, css, js

@@ -6751,3 +6751,69 @@ own line in ten words. The second is instructive: the failure was not bad writin
 **Recorded in `AGENTS.md`** §2c-bis, where a session will read it before proposing anything.
 
 **Status:** decided by founder. `BRIEFS.md` created as the instrument, `AGENTS.md` amended, nothing else changed.
+---
+
+## 2026-12-10 — The design surface becomes a node canvas
+
+**Decision, founder.** *"our development approach/environment is going to get designed next. we are going to
+changed from our rows and collumns approach to a blender-nodes style sheet where elements can be connected to
+each other. details and labels and titles etc use similar sizes of text; screens remain intact but on the top
+left corner have a transparent circle connected to the line(s) which will connect all of the various screens."*
+
+Four answers settled the shape of it in the same exchange: a line is **a transition and carries the gesture that
+makes it** (not containment, not bare order); the canvas runs **strictly left to right**, one column per step, so
+a screen's column is the step it belongs to; **only the canvas chrome flattens to one type size** — the screens
+inside the nodes are untouched; and the canvas is **a view over the same manifest**, not a replacement for it.
+
+### The rule
+
+1. **One manifest, two views.** The rows and the canvas draw the *same* `<figure>` per beat, from `COPY.md`,
+   `design/layout.json` and `design/tokens.json`. The canvas decides only **where a figure sits** and **which
+   links join them**, so the two views cannot disagree about what a screen contains. `V` switches between them.
+2. **A screen keeps its 1:1 drawing.** 402 × 874, unchanged, with one 14 pt transparent socket on its exact
+   top-left corner as both ends of any link. A screen is a source and a target; direction is read from the flow,
+   never from a glyph.
+3. **A link is a transition, and its label is the gesture** — `continue`, `swipe up · hold`, `second swipe`,
+   `tap a planet`. Every link names the document its trigger came from, in `design/graph.json`.
+4. **No trigger, no label.** Where no document names the action, the link is drawn **dashed with a dash for a
+   label** — the sheet's own convention for an unset value — so the canvas states where `FLOWS.md` §4 is empty
+   instead of filling it in. A screen with no link at all is the same finding, stated more bluntly.
+5. **Placement is the assistant's; content is not.** A node's column and its position in that column are the
+   environment, which `D-250` item 4 leaves to the assistant. Everything a screen *says* remains the founder's.
+6. **The chrome is one type size.** The id, the beat's name and its notes are all 12.5 pt, separated by weight
+   and ink only. The screens' own typography is not reopened by this entry.
+7. **A column may wrap into lanes.** Fourteen panels in one step would be a wall 15,000 pt tall, so a column
+   deeper than six nodes fills down a lane and then starts another, inside one frame with the step number on it.
+
+### Why
+
+Two reasons, and the second is the one that mattered. The **method** reason is that the flow this project has
+never written down is the one thing only the founder can close, and the rows had nowhere to put it: an edge is a
+fact you cannot express by stacking. The **evidence** reason is what the canvas showed the moment it drew: **15
+of 31 screens have no narrated way in or out** — the whole plan sheet (`S5b`…`S5n`), the card's second variant,
+the alternative arc, and both hand-offs at the end of onboarding. That number was not visible before, and it is
+the honest state of the design phase.
+
+### Alternatives rejected
+
+- **Replace the rows wholesale.** Deletes a 143 KB generator's arrangement and every `SESSIONS.md` note that
+  refers to it by position, for no gain: the two views read the same manifest, so keeping both costs one CSS
+  class and a key.
+- **Clusters per family, connected** (onboarding, the form, the app) — the founder chose strict left-to-right.
+- **A free canvas** — same.
+- **Containment links** (variant → parent), which is what the rows already express by putting sub-beats to the
+  right. Rejected: the canvas is for transitions, and containment would have made it a nicer drawing of the old
+  arrangement rather than a different instrument.
+
+### Also recorded
+
+- `Sxx` now has two meanings in this repo — a **workplan session** (`WORKPLAN.md`, and the `Session` column of
+  `QUESTIONS.md`) and a **screen** (the sheet, `SESSIONS.md`, `BRIEFS.md`). The canvas's columns are called
+  **steps**, 1…10, and never `S`-anything, so a third sense is not introduced. The collision itself is left
+  alone here: renaming either family touches four documents and belongs in its own entry.
+- The generator gained `design/graph.json` (columns, nodes, edges, and a `unlinked` block that says in words why
+  each unlinked screen is unlinked) and `scripts/graphview.py`. `paper.py` still draws every figure; it now also
+  emits the canvas around them.
+
+**Status:** decided by founder; environment built by assistant. No design value changed, nothing re-rendered,
+the eighteen drawings of `D-249` carried across unaltered.
