@@ -7622,3 +7622,12 @@ absorbed a slot or two and a taller one would start competing with the row it an
 
 The rule is read off the box's own width, not off the row: `width <= one screen` → two thirds, otherwise one third. So
 it follows `maxLine` and the row shapes automatically, with no second table to keep.
+
+---
+
+## 2026-12-10 — Half, not two thirds
+
+**Decision, founder.** *"1/2 not 2/3rds actually."*
+
+A commentary box that is already a screen wide is **437 pt tall — half a screen** — not 582. The widened boxes keep a
+third. Supersedes D-278's height only; everything else about the boxes stands.
