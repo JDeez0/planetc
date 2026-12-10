@@ -7149,3 +7149,41 @@ D-253 and D-258, and it is why the factor is now written down with the spans it 
 
 **Status:** decided by founder; one constant changed in `_curve`. Verified at 140 samples per link: no link crosses a
 screen, and every link still curves — the smallest rise is 17.5 pt.
+
+---
+
+## 2026-12-10 — A corner ring sits on its corner, and the canvas's words get a size
+
+**Decision, founder.** *"some of the circles and lines arent actually connecting in the middle properly for instance
+the circles at the bottom left of screens into the line coming up from the screen below them doesnt connect fix all
+of these potential cases across it all. the words labelling the action/curved lines, the screen labels, etc need to
+be larger font size."*
+
+### The fault
+
+The rings were positioned with `justify-self`/`align-self` **and** a `translate(-50%,-50%)`. Those two do not
+compose: `align-self:end` already puts the box's *edge* on the corner, so translating it back by half its own
+height moved its centre a further half **above** the corner. Top-left looked right because `start`+`start` leaves
+the box's own corner on the corner, which the translate then centres correctly; every other corner was displaced
+by half a ring — `bl` sat 13 pt high, `tr` 13 pt left, `br` both. That is exactly the reported symptom: a line
+ending precisely on the bottom-left corner arriving at a ring that had floated above it.
+
+### The rule
+
+1. **A ring is centred by a negative margin of half its border box, one rule per corner**, so its centre is the
+   corner it names in both axes. `box-sizing:border-box` is declared too: without it `width:13px` excludes the 1 pt
+   border, the box is 15 pt, and half of it is 7.5 — which leaves a √2 px offset that is invisible at 40% zoom and
+   wrong at 100%.
+2. **The canvas's words are one size larger**: a link's gesture label 11 → **14**, a step's screen id and its note
+   13 → **16**, a screen's caption 12.5 → **15**, the legend 12.5 → **14**.
+3. **The room under a screen is measured, not guessed.** `captionHeight` went 130 → **250**, because the tallest
+   caption in the drawing is 247.5 world pt (`S7c`) and the old allowance would have let a line's screens touch the
+   captions above them.
+
+### Verified
+
+In a real browser, at 100 %: every one of the **32 rings sits 0.00 px from the corner it names**, and **all 34 link
+endpoints land 0.00 px from a ring centre** — no unmatched endpoint. Regenerated after the caption change: no link
+crosses a screen, and every endpoint is still exactly on a corner.
+
+**Status:** fault confirmed and fixed; type and spacing changed. No screen, word, corner choice or route changed.

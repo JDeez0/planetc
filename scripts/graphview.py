@@ -288,10 +288,10 @@ def layer(figures, canvas, graph):
   /* a column is a step, and the frame around it is the group — Blender's frame node, in this
      page's ink. The step number is the only thing in the canvas allowed to be that quiet. */
   .rank { position:absolute; border:1px solid #191922; border-radius:18px;
-          background:#0D0D13; }  .rankn { position:absolute; left:20px; top:-11px; padding:0 8px; background:#08080C;
-           font:600 13px/22px ui-monospace,SFMono-Regular,Menlo,monospace; color:#9A9AB0 }
-  .rankd { position:absolute; left:56px; top:-9px; padding:0 8px; background:#08080C;
-           font:400 13px/22px -apple-system,system-ui,sans-serif; color:#4B4B58;
+          background:#0D0D13; }  .rankn { position:absolute; left:20px; top:-13px; padding:0 9px; background:#08080C;
+           font:600 16px/26px ui-monospace,SFMono-Regular,Menlo,monospace; color:#B9B9CC }
+  .rankd { position:absolute; left:64px; top:-10px; padding:0 9px; background:#08080C;
+           font:400 16px/24px -apple-system,system-ui,sans-serif; color:#6E6E80;
            white-space:nowrap }
 
   /* the figures keep their own markup; only the rulers leave, because a ruler per node is noise on
@@ -310,7 +310,7 @@ def layer(figures, canvas, graph):
   /* **the canvas chrome is one type size** (founder, 10 Dec): the id, the beat's name and its notes
      are all 12.5px, and only weight and ink separate them. The screens inside the nodes are
      untouched — their typography is judged and this change does not reopen it. */
-  .node figcaption, .node figcaption b { font-size:12.5px; line-height:1.5 }
+  .node figcaption, .node figcaption b { font-size:15px; line-height:1.5 }
   .node figcaption b { font-weight:600; letter-spacing:0 }
   .node figcaption { color:#8D8D99 }
 
@@ -319,13 +319,18 @@ def layer(figures, canvas, graph):
   /* **every corner is a socket** (D-258), so a link can arrive at whichever corner it is coming
      from. They are placed as grid items in the screen's own cell, which is what makes a corner the
      corner rather than arithmetic that can drift. */
-  .sock { grid-column:2; grid-row:2; transform:translate(-50%,-50%); position:relative; z-index:3;
-          width:13px; height:13px; border:1px solid #3E3E4E; border-radius:50%;
-          background:transparent }
-  .sock.tl { justify-self:start; align-self:start }
-  .sock.tr { justify-self:end;   align-self:start }
-  .sock.bl { justify-self:start; align-self:end }
-  .sock.br { justify-self:end;   align-self:end }
+  /* **half the ring hangs outside its corner by a negative margin, not by a transform.** An
+     `align-self:end` box already sits with its *edge* on the corner, so translating it back by half
+     its own height moved it a further half above the corner — which is why the bottom-left rings sat
+     13 pt high and a line ending on the corner missed them. The margin puts each centre exactly on
+     the corner it names, in both axes, for all four. */
+  .sock { grid-column:2; grid-row:2; position:relative; z-index:3;
+          box-sizing:border-box; width:13px; height:13px;
+          border:1px solid #3E3E4E; border-radius:50%; background:transparent }
+  .sock.tl { justify-self:start; align-self:start; margin:-6.5px 0 0 -6.5px }
+  .sock.tr { justify-self:end;   align-self:start; margin:-6.5px -6.5px 0 0 }
+  .sock.bl { justify-self:start; align-self:end;   margin:0 0 -6.5px -6.5px }
+  .sock.br { justify-self:end;   align-self:end;   margin:0 -6.5px -6.5px 0 }
 
   .links { position:absolute; left:0; top:0; overflow:visible; pointer-events:none }
   .link { fill:none; stroke:#4E6B8C; stroke-width:1.4 }
@@ -333,15 +338,16 @@ def layer(figures, canvas, graph):
   /* a variant is a branch off its step's first screen: thinner, greyer, and arrowed, so the eye
      keeps the spine even when a line is four screens of variants wide */
   .link.branch { stroke-width:1; stroke:#5A5A6E }
-  .linkl { font:500 11px -apple-system,system-ui,Segoe UI,sans-serif; fill:#9FB6CE;
+  .linkl { font:500 14px -apple-system,system-ui,Segoe UI,sans-serif; fill:#9FB6CE;
            text-anchor:middle; paint-order:stroke; stroke:#08080C; stroke-width:4;
            stroke-linejoin:round }
   .linkl.v { fill:#4A4A57 }
   .linkl.vert { text-anchor:middle }
 
-  #glegend { position:fixed; right:26px; top:22px; z-index:6; max-width:620px;
+  #glegend { position:fixed; right:26px; top:22px; z-index:6;
+             max-width:min(680px, calc(100vw - 60px));
              background:#0E0E15ED; border:1px solid #1D1D26; border-radius:12px;
-             padding:12px 16px; color:#7E7E8C; font-size:12.5px; line-height:1.6 }
+             padding:13px 17px; color:#8E8E9C; font-size:14px; line-height:1.6 }
   /* **zoom has its own control** (D-254): the wheel is left to scroll, so the one thing it cannot
      do is decide how big the drawing is. The percentage doubles as the reset */
   #zoom { position:fixed; right:22px; bottom:22px; z-index:7; display:flex; align-items:stretch;
@@ -361,7 +367,7 @@ def layer(figures, canvas, graph):
   #glegend summary { cursor:pointer; color:#A9A9B6 }
   #glegend table { border-collapse:collapse; margin-top:8px; max-width:620px }
   #glegend td { padding:3px 12px 3px 0; vertical-align:top }
-  #glegend td:first-child { color:#DCDCE4; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace;
+  #glegend td:first-child { color:#DCDCE4; font:500 13.5px ui-monospace,SFMono-Regular,Menlo,monospace;
                             white-space:nowrap }
 """
 
