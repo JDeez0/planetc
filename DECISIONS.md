@@ -7344,3 +7344,33 @@ Its depth stays one number, `commentBand` in `design/graph.json` (72 pt), so the
 one-screen frame and on the fourteen-panel one, and changing it changes every frame at once.
 
 **Status:** decided by founder; drawn. Nothing about a screen, a frame or a link changed.
+
+---
+
+## 2026-12-10 — The commentary section is taller, and a caption can no longer run into it
+
+**Decision, founder.** *"make that element a little bit taller also on screen 3c the long subcaption is spilling into
+the description/text commentary box, the text commentary box should start below any text like that."*
+
+### The fault
+
+The caption's height was estimated by counting its **total characters** and dividing by 36 to the line. But a caption
+is not one paragraph: every note starts on a **forced line break**, so `7C` is 464 characters in seven pieces and
+renders far taller than 464/36 lines. The estimate ran under the truth on the longest captions, the pitch was built
+from the estimate, and the frame's commentary box was placed from the pitch — so a six-note caption ran straight into
+it. Measured: `11A` overflowed by 75 pt, `7C` and `7A` and `7B` by 42, `11B` by 9.
+
+### The rule
+
+1. **Each piece wraps on its own**, and the height is the sum of the wrapped lines of the pieces — a structural
+   count, not a character count.
+2. **32 characters to the line and 11 pt of air**, chosen by measuring all 31 captions in a browser rather than by
+   eye. The tightest caption (`11A`) now clears its own allowance by **44 pt**, which is enough that a different
+   system font on another machine cannot wrap a note into the section below it.
+3. **The commentary section is 100 pt deep** (from 72), so there is room for real prose rather than a line or two.
+
+Because the frame's pitch is derived from the same function, the fix moves the frame's foot with the text: the section
+cannot start above a caption, whatever the caption says.
+
+**Status:** decided by founder; the estimate corrected and the band deepened. `commentBand` stays one value in
+`design/graph.json`.

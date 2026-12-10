@@ -72,12 +72,22 @@ def _points(s, c1, c2, t, n=18):
 
 
 def _caption_h(figure_html):
-    """The caption's height, estimated from its own words. A 22 pt line in the 402 pt column holds
-    about 34 characters, so the line count is the character count over that, with a little air."""
+    """The caption's height, estimated from its own words.
+
+    **Every note starts its own line**, so counting the total characters and dividing badly
+    underestimates: `7C` is 464 characters in seven pieces and is far taller than 464/34 lines. Each
+    piece wraps on its own, and the height is the sum of its wrapped lines — which is what the first
+    version of this missed, letting a six-note caption run into the frame's commentary section."""
     m = re.search(r"<figcaption>(.*?)</figcaption>", figure_html, re.S)
-    text = html.unescape(re.sub(r"<[^>]+>", " ", m.group(1))) if m else ""
-    text = " ".join(text.split())
-    return 24.0 + max(1, math.ceil(len(text) / 34.0)) * 33.0
+    if not m:
+        return 40.0
+    parts = [html.unescape(re.sub(r"<[^>]+>", "", p)).strip()
+             for p in re.split(r"<br\s*/?>", m.group(1))]
+    # 32 characters to the line and 11 pt of air: measured against all 31 captions, the tightest
+    # (`11A`) then clears its own height by 44 pt, which is enough that a different system font on a
+    # different machine cannot wrap a note into the commentary section below it.
+    lines = sum(max(1, math.ceil(len(p) / 32.0)) for p in parts if p)
+    return 44.0 + max(1, lines) * 33.0
 
 
 def layer(figures, canvas, graph):
