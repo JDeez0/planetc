@@ -214,18 +214,6 @@
     },
     {
       "from": "S3",
-      "to": "S3b",
-      "trigger": "swipe up",
-      "source": "D-95 step 1 — a W rises from the bottom"
-    },
-    {
-      "from": "S3b",
-      "to": "S3c",
-      "trigger": "swipe up · no hold",
-      "source": "D-95 step 4 — without a hold the same swipe throws at the sun; D-219 draws the drop on it"
-    },
-    {
-      "from": "S3c",
       "to": "S4",
       "trigger": "continue",
       "source": "S3c draws C-005"
@@ -250,12 +238,6 @@
     },
     {
       "from": "S7",
-      "to": "S7c",
-      "trigger": "swipe up",
-      "source": "D-95 step 6 — the third swipe sends the dub out"
-    },
-    {
-      "from": "S7c",
       "to": "S8",
       "trigger": "continue",
       "source": "S7c draws C-005"
@@ -274,39 +256,51 @@
     },
     {
       "from": "S11",
-      "to": "S7",
-      "trigger": "swipe up · hold",
-      "source": "D-95 steps 1–2, on the System itself — this is the loop, not onboarding"
-    },
-    {
-      "from": "S7c",
-      "to": "S11",
-      "trigger": "impact",
-      "source": "D-95 step 6 — the dub lands and the System is at rest again"
-    },
-    {
-      "from": "S11",
       "to": "S10",
       "trigger": "tap a planet",
       "source": "BRIEFS B2 — what a planet says when it is clicked after it exists"
     },
     {
-      "from": "S10",
-      "to": "S11",
+      "from": "S3",
+      "to": "S3b",
+      "trigger": "swipe up · hold",
+      "kind": "variant",
+      "source": "D-95 step 1 — a W rises from the bottom"
+    },
+    {
+      "from": "S3",
+      "to": "S3c",
+      "trigger": "swipe up · no hold",
+      "kind": "variant",
+      "source": "D-95 step 4 — without a hold the same swipe throws at the sun; D-219 draws the drop on it. (S3b was drawn as the intermediate swipe, and it is not a step's first screen, so it cannot be the source of a branch.)"
+    },
+    {
+      "from": "S7",
+      "to": "S7b",
       "trigger": null,
-      "source": "B2 §3 item 1 — dismissal is undecided: tapping out, a swipe, or a close mark"
+      "kind": "variant",
+      "source": "an alternative arc at twice the radius (D-209) — a variation, not a transition"
+    },
+    {
+      "from": "S7",
+      "to": "S7c",
+      "trigger": null,
+      "kind": "variant",
+      "source": "the arc scored — a variant of the same moment, and nothing names the step that reaches it"
     },
     {
       "from": "S11",
-      "to": "S10b",
-      "trigger": "tap a repeat planet",
-      "source": "BRIEFS B2 — the same card for a planet committed to a goal"
+      "to": "S11b",
+      "trigger": null,
+      "kind": "variant",
+      "source": "theoretical alternative to the plan sheet (BRIEFS B4) — a rival description, not a flow"
     },
     {
-      "from": "S10b",
-      "to": "S11",
+      "from": "S10",
+      "to": "S10b",
       "trigger": null,
-      "source": "B2 §3 item 1 — dismissal is undecided"
+      "kind": "variant",
+      "source": "the same card for a planet committed to a goal — a variation, not a transition"
     }
   ],
   "unlinked": {

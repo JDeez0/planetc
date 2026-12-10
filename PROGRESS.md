@@ -154,8 +154,9 @@ as the create form (`BRIEFS.md` B1, `D-249`). What replaced them, in this order:
 
 1. **The transitions nobody has narrated.** The node canvas (`D-251`, laid out as steps down the page by
    `D-252`) draws the flow, and it shows
-   **15 of 31 screens with no link at all** — the whole plan sheet (`S5b…S5n`), `S10b`, `S7b`,
-   `S11b`, and both hand-offs after onboarding. A **dashed** link means no document names the action
+   **13 of 31 screens with no line to them** — the whole plan sheet (`S5b…S5n`, thirteen
+   panels) — plus two hand-offs whose gesture no document names (after the wordmark, after `good luck.`).
+   The variants `S3b`, `S3c`, `S7b`, `S7c`, `S10b` and `S11b` are branches off their step's anchor (`D-253`). A **dashed** link means no document names the action
    that makes it. That block is the queue, stated in the founder's terms rather than the assistant's.
 2. **The registers, which read 0% while the work does not.** `USER-FACING.md` 0/172 locked,
    `INVENTORY.md` 0/83 wireframes done, `COPY.md` 0 `chosen`, and the current-truth table in

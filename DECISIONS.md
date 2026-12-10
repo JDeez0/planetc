@@ -6866,3 +6866,40 @@ which is a property the columns never had.
   (`?z=&x=&y=`), and still switches to the rows with `V` or `?view=rows`.
 
 **Status:** decided by founder; layout rebuilt by assistant. No screen, link or string changed.
+
+---
+
+## 2026-12-10 — A step's hand-off comes from its first screen, and a variant branches off it
+
+**Decision, founder.** *"if a screen has multiple variants it shouldnt be the last screen that is connected to
+the next row; it should just be connected by the first screen and then the variants are connected to the first
+screen in their row but dont necessarily connect to any other rows etc."*
+
+D-252 gave each step a line; it left the hand-off between lines attached to whichever screen was drawn last, so
+`S3c` carried the step to `S4` and `S7c` carried it to `S8`. That made a variant look like the end of a step. It
+is not: a variant is a **detail of the same moment**, and the moment is the step's first screen.
+
+### The rule
+
+1. **A step leaves the page from its first screen, and from nowhere else.** `S3 → S4`, `S7 → S8`,
+   `S11 → S10`, `S9 → S11`. The first screen of a line is the step's **anchor**, and the anchor is what the
+   next step's socket receives.
+2. **A variant branches off the anchor, and connects to no other step.** It is drawn as a **thinner, greyer,
+   arrowed** line leaving the anchor along a horizontal just above the two screens' shared top edge, so a
+   variant being present never changes where the next line comes from.
+3. **A variant is never a source for another step** — and, by the same rule, never a source for another variant.
+   With `S3b` sitting between `S3` and `S3c`, `S3c` was branching off a variant; that link now comes from the
+   anchor too (`S3 → S3c`), and the reading is that the sun-throw is a choice at the same moment rather than a
+   third thing that follows a second thing.
+4. **A step's line may have one anchor and one or more branches**, so the row's shape says which screen is the
+   moment and which are the variations on it — without reading a single caption.
+
+### What this changed
+
+`S3 → S4` now leaves `S3`, not `S3c`; `S7 → S8` leaves `S7`, not `S7c`. Six branches are drawn:
+`S3 → S3b`, `S3 → S3c`, `S7 → S7b`, `S7 → S7c`, `S11 → S11b`, `S10 → S10b`. `S7b` and `S11b` stop being
+unlinked screens — their gap was never "nobody knows how to get here", it was "nobody has said how to get
+here", and a variant is reached by being a variant.
+
+**Status:** decided by founder; the canvas's routing rebuilt by assistant. No screen, string or edge label
+changed.

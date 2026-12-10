@@ -89,22 +89,42 @@ def layer(figures, canvas, graph):
         x2, y2 = end
         trigger = edge.get("trigger")
         title = edge.get("source") or ""
-        classes = "link" if trigger else "link void"
+        where = f'{_esc(edge["from"])} → {_esc(edge["to"])}: {_esc(title)}'
         label = trigger if trigger else "—"
         label_class = "linkl" + (" v" if not trigger else "")
+        arrow = ('<defs><marker id="variants" viewBox="0 0 8 8" refX="7" refY="4" '
+                 'markerWidth="6" markerHeight="6" orient="auto-start-reverse">'
+                 '<path d="M 0 0 L 8 4 L 0 8 z" fill="#5A5A6E"/></marker></defs>')
 
+        # **a variant is a branch, not a step** (D-253). It leaves its step's first screen along a
+        # horizontal, just above the two screens' shared top edge, and goes to the variant beside it.
+        # So a variant never touches a screen in another step, and a step's hand-off is always drawn
+        # from the first screen — never from whichever variant happened to be drawn last.
+        if edge.get("kind") == "variant" or abs(y2 - y1) < 1:
+            rise = 30.0
+            path = f"M {x1:g} {y1:g} C {x1:g} {y1 - rise:g} {x2:g} {y2 - rise:g} {x2:g} {y2:g}"
+            links.append(
+                f'<path class="link branch" d="{path}" marker-end="url(#variants)"'
+                f'><title>{where}</title></path>'
+            )
+            links.append(
+                f'<text class="{label_class}" x="{(x1 + x2) / 2:g}" y="{y1 - rise - 8:g}">'
+                f'{_esc(label)}</text>'
+            )
+            if arrow not in links:
+                links.append(arrow)
+            continue
+
+        classes = "link" if trigger else "link void"
         if abs(x2 - x1) < 24:
-            # **a link inside one column has nowhere to arc to.** Both sockets are on the same
-            # vertical, so a vertical tangent draws a straight line that reads as a frame border.
-            # It bows into the frame's own gutter instead, and its label turns with it — which is
-            # how a vertical cable is labelled anywhere that has them.
+            # **a link inside one step has nowhere to arc to.** Both sockets are on the same vertical,
+            # so a vertical tangent draws a straight line that reads as a frame border. It bows into
+            # the frame's own gutter instead, and its label turns with it — which is how a vertical
+            # cable is labelled anywhere that has them.
             bow = 34.0
             path = f"M {x1:g} {y1:g} C {x1 - bow:g} {y1:g} {x2 - bow:g} {y2:g} {x2:g} {y2:g}"
             mid_y = (y1 + y2) / 2
-            links.append(
-                f'<path class="{classes}" d="{path}"><title>{_esc(edge["from"])} → '
-                f'{_esc(edge["to"])}: {_esc(title)}</title></path>'
-            )
+            links.append(f'<path class="{classes}" d="{path}"><title>{where}</title></path>')
             links.append(
                 f'<text class="{label_class} vert" x="{x1 - 44:g}" y="{mid_y:g}"'
                 f' transform="rotate(-90 {x1 - 44:g} {mid_y:g})">{_esc(label)}</text>'
@@ -115,10 +135,7 @@ def layer(figures, canvas, graph):
         # which is the only shape that reads at a socket sitting on a node's top edge
         rise = max(46.0, min(190.0, abs(x2 - x1) * 0.24))
         path = f"M {x1:g} {y1:g} C {x1:g} {y1 - rise:g} {x2:g} {y2 - rise:g} {x2:g} {y2:g}"
-        links.append(
-            f'<path class="{classes}" d="{path}"><title>{_esc(edge["from"])} → '
-            f'{_esc(edge["to"])}: {_esc(title)}</title></path>'
-        )
+        links.append(f'<path class="{classes}" d="{path}"><title>{where}</title></path>')
         links.append(
             f'<text class="{label_class}" '
             f'x="{(x1 + x2) / 2:g}" y="{(y1 + y2) / 2 - rise * 0.75 - 7:g}">{_esc(label)}</text>'
@@ -220,6 +237,9 @@ def layer(figures, canvas, graph):
   .links { position:absolute; left:0; top:0; overflow:visible; pointer-events:none }
   .link { fill:none; stroke:#4E6B8C; stroke-width:1.4 }
   .link.void { stroke:#33333F; stroke-dasharray:4 6 }
+  /* a variant is a branch off its step's first screen: thinner, greyer, and arrowed, so the eye
+     keeps the spine even when a line is four screens of variants wide */
+  .link.branch { stroke-width:1; stroke:#5A5A6E; stroke-dasharray:3 5 }
   .linkl { font:500 11px -apple-system,system-ui,Segoe UI,sans-serif; fill:#9FB6CE;
            text-anchor:middle; paint-order:stroke; stroke:#08080C; stroke-width:4;
            stroke-linejoin:round }
