@@ -7631,3 +7631,17 @@ it follows `maxLine` and the row shapes automatically, with no second table to k
 
 A commentary box that is already a screen wide is **437 pt tall — half a screen** — not 582. The widened boxes keep a
 third. Supersedes D-278's height only; everything else about the boxes stands.
+
+---
+
+## 2026-12-10 — Resuming must be cheap: the canvas is named where a session already looks
+
+**Decision, founder.** *"okay lets compact and make sure as we continue our work we are not wasting any money."*
+
+A session's cost is the size of the context re-read on **every** turn, so the cheapest thing the repo can do is make the
+first read short. `AGENTS.md` is loaded anyway; its canon map now names the canvas — `design/graph.json` and
+`scripts/graphview.py`, the `D-251`→`D-279` range, and the one sentence that matters for the work ahead: **a screen is
+data in two lists, and the checks fail if they disagree.** `PROGRESS.md`'s resume list is rewritten to match, because it
+still pointed at a current-truth table that stops at `D-120`.
+
+**Status:** decided by founder; two files, no code.
