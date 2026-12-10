@@ -110,9 +110,8 @@ def layer(figures, canvas, graph):
     # always sits beside the row it is about — which is what the frame and its foot were for, without
     # a box around every group (founder, 10 Dec).
     placed = {}
-    notes = []                                   # (x, y, w, h) — one per line, at the line's end
+    rows = []                                    # (how many screens, y, row height)
     y = margin
-    world_w = margin
 
     steps = sorted({n.get("step", 0) for n in graph.get("nodes", [])})
     for index in steps:
@@ -124,29 +123,27 @@ def layer(figures, canvas, graph):
             line = ids[start_i:start_i + max_line]
             for i, beat_id in enumerate(line):
                 placed[beat_id] = (margin + i * (screen_w + gap_x), y)
-            content_w = len(line) * screen_w + (len(line) - 1) * gap_x
             # a line is only as tall as its own captions, so a short row does not pay for a long note
             row_h = screen_h + max(_caption_h(figures[b]) for b in line)
-            # **the box holds the width of a fourth screen's slot as a minimum.** A row of one or two
-            # would otherwise put its notes right beside its content, so every short row's box starts
-            # where the fourth screen would: a wall of comments down one column, with only a row of
-            # more than three letting its box move out past the content (founder, 10 Dec).
-            slot = max(3, len(line))
-            nx = margin + slot * (screen_w + gap_x)
-            notes.append((nx, y, note_w, note_h))
-            world_w = max(world_w, nx + note_w + margin)
+            rows.append((len(line), y, row_h))
             y += row_h + gap_y
 
     world_h = y - gap_y + margin
 
     body = []
-    for nx, ny, nw, nh in notes:
-        # empty, and nothing else: a place to write, drawn once per line
-        body.append(
-            f'<div class="note" style="left:{nx:g}px; top:{ny:g}px;'
-            f' width:{nw:g}px; height:{nh:g}px">'
-            f'<span class="nl">comments:</span></div>'
-        )
+    if rows:
+        # **every commentary box runs from its own row's last screen to one common right edge**, so
+        # the band under a short row is filled rather than left as a hole between the screen and its
+        # notes: a one-screen row's box absorbs the two-and-a-bit slots beside it (founder, 10 Dec).
+        right = margin + max(n for n, _, _ in rows) * (screen_w + gap_x) + note_w
+        for count, ny, nh in rows:
+            nx = margin + count * (screen_w + gap_x)
+            body.append(
+                f'<div class="note" style="left:{nx:g}px; top:{ny:g}px;'
+                f' width:{right - nx:g}px; height:{note_h:g}px">'
+                f'<span class="nl">comments:</span></div>'
+            )
+        world_w = right + margin
 
     rects = {bid: (px, py, screen_w, screen_h) for bid, (px, py) in placed.items()}
 

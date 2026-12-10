@@ -7554,3 +7554,28 @@ move natually according to how previously described."*
    at 2,298 and five at 2,830. The rule is `max(3, screens)`.
 
 **Status:** decided by founder. No other geometry changed; the canvas is 3,402 pt wide.
+
+---
+
+## 2026-12-10 — A commentary box fills the band from its own row to one right edge
+
+**Decision, founder.** *"make it so in those screens where there is now either 1 or two screens' worth of gap between the
+comment box and the first screen, adjust the width of the comment box so that the whole area, first box to the right of
+the screen and second and third is horizontally filled."*
+
+D-275 item 2 pushed every box out to a fourth screen's slot, which left a hole **between** a short row and its notes —
+two screens' worth for a one-screen row, one for a two. This supersedes that item.
+
+### The rule
+
+1. **A box begins immediately after its own row's last screen**, one gutter away, so nothing sits between a row and its
+   notes.
+2. **Every box ends on one common right edge** — `margin + widest row × (screen + gap) + box width`, which is 3,232 pt
+   here — so the band is filled rather than holed, and the boxes still read as one column down the page because their
+   right edge agrees.
+3. **The box's width is therefore the remainder**: 2,530 pt beside a one-screen row, 1,466 beside three, 934 beside
+   four, 402 beside five. Wide rows are unchanged; short rows absorb the slots beside them.
+4. `maxLine` decides the right edge, so adding a wider row moves every box's right edge together rather than breaking
+   the column.
+
+**Status:** decided by founder; supersedes D-275 item 2. The `comments:` label and the height rule stand.
