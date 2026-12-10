@@ -7608,3 +7608,17 @@ Rows of three or more are exactly as they were; only the two shapes that had a h
 wide, unchanged.
 
 **Status:** decided by founder; supersedes D-276. The `comments:` label and the height rule stand.
+
+---
+
+## 2026-12-10 — A screen-wide box is two thirds tall; a filled one stays a third
+
+**Decision, founder.** *"make it so all of the boxes that are only 1 screen widths' wide 2/3rds of a screen tall rather
+than 1/3rd."*
+
+A box that is already a screen wide (the rows of three, four and five) is now **582 pt tall — two thirds of a screen**,
+so it has room for real prose. The boxes that were widened to fill a hole keep a third (291 pt), because they already
+absorbed a slot or two and a taller one would start competing with the row it annotates.
+
+The rule is read off the box's own width, not off the row: `width <= one screen` → two thirds, otherwise one third. So
+it follows `maxLine` and the row shapes automatically, with no second table to keep.

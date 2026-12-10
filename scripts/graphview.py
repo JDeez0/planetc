@@ -142,9 +142,15 @@ def layer(figures, canvas, graph):
             nx = margin + count * (screen_w + gap_x)
             right = margin + max(3, count) * (screen_w + gap_x) + note_w
             rightmost = max(rightmost, right)
+            width = right - nx
+            # **a box that needed filling is a third of a screen tall; a box that is already a
+            # screen wide gets two thirds.** The narrow ones therefore have room for real prose
+            # without the wide ones (which swallowed two slots) growing into their row
+            # (founder, 10 Dec).
+            height = note_h * 2 if width <= note_w + 0.5 else note_h
             body.append(
                 f'<div class="note" style="left:{nx:g}px; top:{ny:g}px;'
-                f' width:{right - nx:g}px; height:{note_h:g}px">'
+                f' width:{width:g}px; height:{height:g}px">'
                 f'<span class="nl">comments:</span></div>'
             )
         world_w = rightmost + margin
