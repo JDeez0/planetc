@@ -7374,3 +7374,19 @@ cannot start above a caption, whatever the caption says.
 
 **Status:** decided by founder; the estimate corrected and the band deepened. `commentBand` stays one value in
 `design/graph.json`.
+
+---
+
+## 2026-12-10 — Frames are 92 pt apart, and the section is paid for
+
+**Decision, founder.** *"a bit more space/margin between frames."*
+
+`stepGap` was 130 and stayed 130 when the commentary section moved **outside** the frame in D-267, so the space a frame
+reserves grew by 100 pt while the gap between frames did not: measured, a commentary box ended **12 pt** above the next
+frame's top edge. `stepGap` is now **210**, which leaves **92 pt** of clear page between every section and the frame
+below it, on all eleven gaps.
+
+The lesson is D-261's, one layer along: a value that measures a *gap* has to be re-measured when the thing it separates
+grows, and this one was two decisions behind.
+
+**Status:** decided by founder; one number in `design/graph.json`.

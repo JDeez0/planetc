@@ -9,7 +9,7 @@
   "canvas": {
     "gapX": 130,
     "gapY": 90,
-    "stepGap": 130,
+    "stepGap": 210,
     "margin": 170,
     "maxLine": 5,
     "captionHeight": 395,
