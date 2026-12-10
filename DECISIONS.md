@@ -7520,3 +7520,16 @@ sits **at the end of the row it is about**.
 `noteWidth` (560) is one value in `design/graph.json`, beside `gapX`, `gapY`, `margin` and `maxLine`.
 
 **Status:** decided by founder; the frame layer deleted. Fourteen rows, fourteen boxes, nothing else changed.
+
+---
+
+## 2026-12-10 — The commentary box is a screen's width and a third of its height
+
+**Decision, founder.** *"boxs to type in on the right side smaler both in height and width; same width as the screens but
+1/3rd the hright."*
+
+Anchored to the screen it sits beside rather than to numbers of its own: **width `402`** (the screen's) and **height
+`874 / 3` `≈ 291`**. `noteWidth` is deleted from `design/graph.json` — the box now carries no value that could drift from
+the canvas, so changing the canvas changes the boxes.
+
+**Status:** decided by founder. The canvas config is `gapX`, `gapY`, `margin`, `maxLine`.

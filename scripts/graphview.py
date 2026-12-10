@@ -99,7 +99,10 @@ def layer(figures, canvas, graph):
     gap_y = float(cfg.get("gapY", 90))
     margin = float(cfg.get("margin", 170))
     max_line = int(cfg.get("maxLine", 5))
-    note_w = float(cfg.get("noteWidth", 560))
+    # the commentary box is a screen's width and a third of its height, so it reads as a footnote to
+    # the row rather than as another screen (founder, 10 Dec). Both come from the screen itself, so
+    # there is no second pair of numbers to keep in step with the canvas.
+    note_w, note_h = screen_w, screen_h / 3
 
     # **the flow reads downwards, like the lines of a book** (D-252), and **nothing is boxed**. A step
     # is one line, only as long as the step has screens; past `maxLine` the rest of the step starts a
@@ -124,7 +127,7 @@ def layer(figures, canvas, graph):
             content_w = len(line) * screen_w + (len(line) - 1) * gap_x
             # a line is only as tall as its own captions, so a short row does not pay for a long note
             row_h = screen_h + max(_caption_h(figures[b]) for b in line)
-            notes.append((margin + content_w + gap_x, y, note_w, row_h))
+            notes.append((margin + content_w + gap_x, y, note_w, note_h))
             world_w = max(world_w, margin + content_w + gap_x + note_w + margin)
             y += row_h + gap_y
 

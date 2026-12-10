@@ -10,8 +10,7 @@
     "gapX": 130,
     "gapY": 90,
     "margin": 170,
-    "maxLine": 5,
-    "noteWidth": 560
+    "maxLine": 5
   },
   "nodes": [
     {
