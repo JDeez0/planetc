@@ -7023,3 +7023,38 @@ which is rounding. Pinch over the legend is taken; a plain wheel over the legend
 taken; a plain wheel on the canvas is not.
 
 **Status:** defect confirmed by measurement and fixed; nothing else on the canvas changed.
+
+---
+
+## 2026-12-10 — Every corner is a socket, and a link picks the pair that fits
+
+**Decision, founder.** *"make the transparent circles on the top left of the screens on every corner of each screen
+and then make the lines connecting the screens connect to whatever nearest corners make sense for instance on s3b
+it should be top right and s3c it should be top left."*
+
+One socket on the top-left corner could only describe a flow that always leaves the same way. A screen has four
+corners and a link has a direction, so the corner is something to **choose**, not something to fix.
+
+### The rule
+
+1. **Four sockets, one per corner**, on every screen, always — 13 pt rings, transparent, joined to the screen's
+   own corners by grid placement rather than by arithmetic that can drift.
+2. **The corner pair is scored, not guessed.** All sixteen pairs are candidates, and each is scored on: how many
+   of the link's samples land inside **another screen** (a hundredfold penalty — a line through a screen is not a
+   short line, it is a wrong one), then the distance travelled, then a preference for the corner the link *ought*
+   to use: **down** `bl → tl`, **across** `tr → tl`, **back up** `tl → bl`. A clean pair always beats a tidy one,
+   and a tidy one beats nothing.
+3. **A blocked link bows rather than sits behind a screen.** If no pair is clean, the same pair is retried with its
+   control points pushed sideways — `S5`'s hand-off to `S6` needs this, because `S5`'s own fourteen panels stand
+   between it and `S6`. The bow is drawn from the gutter, which is 56 pt of frame, so the link clears the block
+   without leaving the step it belongs to.
+4. **A variant is no longer drawn as if its action were unknown.** The branch style keeps its thinner, greyer,
+   arrowed line but loses the dashes: dashes mean *no document names this action*, and `S3b → S3c` has a name.
+
+### Verified
+
+Every one of the seventeen links was sampled at 120 points and tested against every screen: **0 links pass
+through a screen.** The spine reads `bl → tl` for all eleven hand-offs, `S11 → S10` reads `tl → bl` because it goes
+back up the page, and all six variants read `tr → tl` — including the founder's own example, `S3b.tr → S3c.tl`.
+
+**Status:** decided by founder; routing rebuilt by assistant. No screen, word or step changed.

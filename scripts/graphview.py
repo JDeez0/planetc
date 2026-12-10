@@ -21,10 +21,52 @@ Placement is the assistant's: it is the environment, not a design value (`D-250`
 """
 
 import html
+import math
 
 
 def _esc(value):
     return html.escape(str(value or ""), quote=True)
+
+
+def _corners(x, y, w, h):
+    """The four corners of a screen, top-left first, clockwise."""
+    return [("tl", (x, y)), ("tr", (x + w, y)), ("bl", (x, y + h)), ("br", (x + w, y + h))]
+
+
+def _curve(s, t, bow=0.0):
+    """Control points, pushed along whichever axis the two corners are furthest apart on. Two corners
+    on the same horizontal get a straight line; two on the same vertical get a straight one; a
+    diagonal gets a bow that leaves its corner along its own edge and arrives the same way.
+
+    `bow` moves both control points sideways from that axis, which is the only way a link gets past a
+    screen standing between the two it joins — `S5`'s hand-off has its own fourteen panels below it."""
+    dx, dy = t[0] - s[0], t[1] - s[1]
+    if abs(dx) >= abs(dy):
+        k = max(60.0, min(240.0, abs(dx) * 0.35)) * (1 if dx >= 0 else -1)
+        return (s[0] + k, s[1] + bow), (t[0] - k, t[1] + bow)
+    k = max(48.0, min(210.0, abs(dy) * 0.3)) * (1 if dy >= 0 else -1)
+    return (s[0] + bow, s[1] + k), (t[0] + bow, t[1] - k)
+
+
+def _pref(name_s, name_t, dx, dy):
+    """The corners a link *should* use, given where it is going: down a page `bl → tl`, across a row
+    `tr → tl`, back up `tl → bl`. A mismatched corner is legal and costs a little, so a clean pair
+    always beats a tidy one but a tidy one beats nothing."""
+    if abs(dy) >= abs(dx):
+        ideal = ("bl", "tl") if dy > 0 else ("tl", "bl")
+    else:
+        ideal = ("tr", "tl") if dx > 0 else ("tl", "tr")
+    return (0 if name_s == ideal[0] else 250) + (0 if name_t == ideal[1] else 250)
+
+
+def _points(s, c1, c2, t, n=18):
+    out = []
+    for i in range(n + 1):
+        u = i / n
+        a, b, c, d = (1 - u) ** 3, 3 * (1 - u) ** 2 * u, 3 * (1 - u) * u ** 2, u ** 3
+        out.append((a * s[0] + b * c1[0] + c * c2[0] + d * t[0],
+                    a * s[1] + b * c1[1] + c * c2[1] + d * t[1]))
+    return out
 
 
 def layer(figures, canvas, graph):
@@ -82,66 +124,83 @@ def layer(figures, canvas, graph):
             f'<span class="rankd">{_esc(step.get("note"))}</span></div>'
         )
 
+    rects = {bid: (px, py, screen_w, screen_h) for bid, (px, py) in placed.items()}
+
+    def crossings(points, skip):
+        """How many of the curve's samples land inside some *other* screen. A link is picked to
+        avoid this first and to be short second, because a line that runs through a screen is not
+        a shorter line, it is a wrong one."""
+        hits = 0
+        for bid, (bx, by, bw, bh) in rects.items():
+            if bid in skip:
+                continue
+            for px, py in points:
+                if bx < px < bx + bw and by < py < by + bh:
+                    hits += 1
+                    break
+        return hits
+
     links = []
     for edge in graph.get("edges", []):
-        start, end = placed.get(edge.get("from")), placed.get(edge.get("to"))
-        if not start or not end:
+        src, dst = placed.get(edge.get("from")), placed.get(edge.get("to"))
+        if not src or not dst:
             continue
-        x1, y1 = start
-        x2, y2 = end
         trigger = edge.get("trigger")
         title = edge.get("source") or ""
         where = f'{_esc(edge["from"])} → {_esc(edge["to"])}: {_esc(title)}'
         label = trigger if trigger else "—"
         label_class = "linkl" + (" v" if not trigger else "")
-        arrow = ('<defs><marker id="variants" viewBox="0 0 8 8" refX="7" refY="4" '
-                 'markerWidth="6" markerHeight="6" orient="auto-start-reverse">'
-                 '<path d="M 0 0 L 8 4 L 0 8 z" fill="#5A5A6E"/></marker></defs>')
 
-        # **a variant is a branch, not a step** (D-253). It leaves its step's first screen along a
-        # horizontal, just above the two screens' shared top edge, and goes to the variant beside it.
-        # So a variant never touches a screen in another step, and a step's hand-off is always drawn
-        # from the first screen — never from whichever variant happened to be drawn last.
-        if edge.get("kind") == "variant" or abs(y2 - y1) < 1:
-            rise = 30.0
-            path = f"M {x1:g} {y1:g} C {x1:g} {y1 - rise:g} {x2:g} {y2 - rise:g} {x2:g} {y2:g}"
-            links.append(
-                f'<path class="link branch" d="{path}" marker-end="url(#variants)"'
-                f'><title>{where}</title></path>'
-            )
-            links.append(
-                f'<text class="{label_class}" x="{(x1 + x2) / 2:g}" y="{y1 - rise - 8:g}">'
-                f'{_esc(label)}</text>'
-            )
-            if arrow not in links:
-                links.append(arrow)
-            continue
+        # **every corner is a socket, and the pair is chosen rather than assumed** (D-258). Each of
+        # the sixteen corner pairs is scored on what the line would have to do: pass through another
+        # screen (fatal), then how far it travels. Two screens side by side therefore join
+        # `tr → tl`; two stacked join `bl → tl`; a link that would have to travel back up the page
+        # finds the corner nearest the thing it is going to.
+        best = None
+        for name_s, s_pt in _corners(*rects[edge["from"]]):
+            for name_t, t_pt in _corners(*rects[edge["to"]]):
+                dx_c, dy_c = t_pt[0] - s_pt[0], t_pt[1] - s_pt[1]
+                # a straight run first, then the same pair bowed either way: the bow is what gets a
+                # link round a screen standing in the gap
+                bows = (0.0,) if abs(dx_c) < 1 or abs(dy_c) < 1 and abs(dy_c) < 1 else (0.0,)
+                bows = (0.0, -70.0, 70.0) if abs(dy_c) >= abs(dx_c) else (0.0, -46.0, 46.0)
+                for bow in bows:
+                    c1, c2 = _curve(s_pt, t_pt, bow)
+                    pts = _points(s_pt, c1, c2, t_pt)
+                    hit = crossings(pts, {edge["from"], edge["to"]})
+                    travel = math.hypot(dx_c, dy_c)
+                    cost = (hit * 100000 + travel + _pref(name_s, name_t, dx_c, dy_c)
+                            + abs(bow) * 2)
+                    if best is None or cost < best[0]:
+                        best = (cost, s_pt, t_pt, c1, c2, name_s, name_t, pts)
+        _, s_pt, t_pt, c1, c2, name_s, name_t, pts = best
 
-        classes = "link" if trigger else "link void"
-        if abs(x2 - x1) < 24:
-            # **a link inside one step has nowhere to arc to.** Both sockets are on the same vertical,
-            # so a vertical tangent draws a straight line that reads as a frame border. It bows into
-            # the frame's own gutter instead, and its label turns with it — which is how a vertical
-            # cable is labelled anywhere that has them.
-            bow = 34.0
-            path = f"M {x1:g} {y1:g} C {x1 - bow:g} {y1:g} {x2 - bow:g} {y2:g} {x2:g} {y2:g}"
-            mid_y = (y1 + y2) / 2
-            links.append(f'<path class="{classes}" d="{path}"><title>{where}</title></path>')
-            links.append(
-                f'<text class="{label_class} vert" x="{x1 - 44:g}" y="{mid_y:g}"'
-                f' transform="rotate(-90 {x1 - 44:g} {mid_y:g})">{_esc(label)}</text>'
-            )
-            continue
+        path = (f"M {s_pt[0]:g} {s_pt[1]:g} C {c1[0]:g} {c1[1]:g} "
+                f"{c2[0]:g} {c2[1]:g} {t_pt[0]:g} {t_pt[1]:g}")
+        if edge.get("kind") == "variant":
+            classes = "link branch"
+            extra = ' marker-end="url(#variants)"'
+            if "<defs><marker" not in "".join(links):
+                links.append('<defs><marker id="variants" viewBox="0 0 8 8" refX="7" refY="4" '
+                             'markerWidth="6" markerHeight="6" orient="auto-start-reverse">'
+                             '<path d="M 0 0 L 8 4 L 0 8 z" fill="#5A5A6E"/></marker></defs>')
+        elif trigger:
+            classes = "link"
+            extra = ""
+        else:
+            classes = "link void"
+            extra = ""
+        links.append(f'<path class="{classes}" d="{path}"{extra}><title>{where}</title></path>')
 
-        # a cubic with both tangents vertical: it leaves the corner upwards and arrives from above,
-        # which is the only shape that reads at a socket sitting on a node's top edge
-        rise = max(46.0, min(190.0, abs(x2 - x1) * 0.24))
-        path = f"M {x1:g} {y1:g} C {x1:g} {y1 - rise:g} {x2:g} {y2 - rise:g} {x2:g} {y2:g}"
-        links.append(f'<path class="{classes}" d="{path}"><title>{where}</title></path>')
-        links.append(
-            f'<text class="{label_class}" '
-            f'x="{(x1 + x2) / 2:g}" y="{(y1 + y2) / 2 - rise * 0.75 - 7:g}">{_esc(label)}</text>'
-        )
+        # the label sits just off the line, on the side the line is not using: above a horizontal
+        # cable, turned with a vertical one — the same rule the spine always had
+        mx, my = pts[len(pts) // 2]
+        horizontal = abs(t_pt[0] - s_pt[0]) >= abs(t_pt[1] - s_pt[1])
+        if horizontal:
+            links.append(f'<text class="{label_class}" x="{mx:g}" y="{my - 9:g}">{_esc(label)}</text>')
+        else:
+            links.append(f'<text class="{label_class} vert" x="{mx - 13:g}" y="{my:g}"'
+                         f' transform="rotate(-90 {mx - 13:g} {my:g})">{_esc(label)}</text>')
 
     nodes = []
     for beat_id, html_text in figures.items():
@@ -150,7 +209,8 @@ def layer(figures, canvas, graph):
         nx, ny = placed[beat_id]
         # the socket: one per screen, on the exact top-left corner, so a link begins and ends on
         # the screen's own edge and the direction is read from the flow rather than from a glyph
-        marked = html_text.replace('<div class="shot">', '<div class="shot"><i class="sock"></i>', 1)
+        sockets = "".join(f'<i class="sock {c}"></i>' for c in ("tl", "tr", "bl", "br"))
+        marked = html_text.replace('<div class="shot">', f'<div class="shot">{sockets}', 1)
         nodes.append(
             f'<div class="node" data-beat="{_esc(beat_id)}" '
             f'style="left:{nx:g}px; top:{ny:g}px">{marked}</div>'
@@ -247,17 +307,23 @@ def layer(figures, canvas, graph):
 
   /* the socket: transparent, so the screen shows through it, with a hairline so the corner reads as
      a jack. It is drawn above the links, so a cable looks plugged in rather than buried. */
-  .sock { grid-column:2; grid-row:2; justify-self:start; align-self:start;
-          transform:translate(-50%,-50%); position:relative; z-index:3;
-          width:14px; height:14px; border:1px solid #46465A; border-radius:50%;
+  /* **every corner is a socket** (D-258), so a link can arrive at whichever corner it is coming
+     from. They are placed as grid items in the screen's own cell, which is what makes a corner the
+     corner rather than arithmetic that can drift. */
+  .sock { grid-column:2; grid-row:2; transform:translate(-50%,-50%); position:relative; z-index:3;
+          width:13px; height:13px; border:1px solid #3E3E4E; border-radius:50%;
           background:transparent }
+  .sock.tl { justify-self:start; align-self:start }
+  .sock.tr { justify-self:end;   align-self:start }
+  .sock.bl { justify-self:start; align-self:end }
+  .sock.br { justify-self:end;   align-self:end }
 
   .links { position:absolute; left:0; top:0; overflow:visible; pointer-events:none }
   .link { fill:none; stroke:#4E6B8C; stroke-width:1.4 }
   .link.void { stroke:#33333F; stroke-dasharray:4 6 }
   /* a variant is a branch off its step's first screen: thinner, greyer, and arrowed, so the eye
      keeps the spine even when a line is four screens of variants wide */
-  .link.branch { stroke-width:1; stroke:#5A5A6E; stroke-dasharray:3 5 }
+  .link.branch { stroke-width:1; stroke:#5A5A6E }
   .linkl { font:500 11px -apple-system,system-ui,Segoe UI,sans-serif; fill:#9FB6CE;
            text-anchor:middle; paint-order:stroke; stroke:#08080C; stroke-width:4;
            stroke-linejoin:round }
