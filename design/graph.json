@@ -304,8 +304,6 @@
     }
   ],
   "unlinked": {
-    "S7b": "an alternative arc at twice the radius (D-209) — a variation, not a transition",
-    "S11b": "theoretical alternative to the plan sheet (BRIEFS B4) — a rival description, not a flow",
     "S5b": "the same sheet with a plan in it — a state, and no document names the tap that fills it",
     "S5c": "every panel below S5 is opened from the sheet, and FLOWS.md §4 is empty: the taps exist in the drawings and in no narration",
     "S5d": "opened by the gate field (BRIEFS B1 §3) — the field is drawn, the tap is not narrated",

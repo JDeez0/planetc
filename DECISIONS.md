@@ -6903,3 +6903,42 @@ here", and a variant is reached by being a variant.
 
 **Status:** decided by founder; the canvas's routing rebuilt by assistant. No screen, string or edge label
 changed.
+
+---
+
+## 2026-12-10 — The canvas scrolls like a page, and zoom gets its own control
+
+**Decision, founder.** *"make it so scroll scrolls normally (and left and right and horizontally etc if possible
+too (to accomodate trackpad?) anyways find a different efficient means to scroll in/out control +- would be
+preferred but something else would be fine too."* Then, on the gesture: *"pinching/zooming on the trackpad would
+also work idk how that translates to mouse/keyboard etc just be smart."*
+
+### The rule
+
+1. **The scroll position pans; the scale does not.** The canvas is a natively scrollable element and the world's
+   box is set to the world **at this zoom**, so every scroll input the platform has — a wheel, a trackpad's two
+   axes, shift+wheel, the keyboard's scroll keys, a fling, the scrollbars — pans it, on both axes, with no code.
+2. **Zoom is `transform: scale()` and nothing else.** It is not a pan and it never moves the scroll position;
+   what changes is only how big the world is and where the box ends.
+3. **Zoom has a control of its own**: `−` `100%` `+` at the bottom right, the percentage doubling as
+   *reset to one-to-one*. `+`/`−` on the keyboard do a 1.25 step, `F` fits, `1` is one-to-one, `0` returns to
+   the opening view.
+4. **Pinch and ctrl+wheel zoom.** A trackpad pinch arrives as a wheel event with `ctrlKey` set, which is exactly
+   the case taken; a mouse's ctrl+wheel sends the same thing, so one handler serves both and both hold the point
+   under the cursor still. Every other wheel scrolls.
+5. **The opening view is unchanged** — the whole canvas fitted across the window, from the top.
+
+### The fault this was hiding
+
+The first version scrolled the container **and** translated the world by the scroll offset, which is a loop:
+the translate moved the world out of its own scroll range, the range collapsed towards the viewport, the scroll
+clamped back to zero, and the next scroll event read zero and translated nothing. Measured, not reasoned: at 50%
+`scrollTop` could be set to 7,622 and read back as `0` on the next event, and clicking `+` collapsed the
+translation to `translate(0px)`. The fix is to stop moving twice.
+
+The same measurement pass confirms the contract, which is why it is written down: a plain wheel is **not**
+cancelled (`defaultPrevented: false`), a ctrl+wheel **is** (`true`, 50% → 91%), the last pixel of the page is
+reachable (`scrollTop` 14,671 of a 14,671 maximum), the horizontal axis works at every zoom, and the transform is
+`scale()` with no translation.
+
+**Status:** decided by founder; rebuilt and measured by assistant. Nothing on the canvas itself changed.

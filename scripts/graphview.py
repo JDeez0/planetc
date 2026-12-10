@@ -170,12 +170,18 @@ def layer(figures, canvas, graph):
   </div>
   <div id="glegend">
     <b>the canvas</b>
-    <span><em>wheel</em> zoom · <em>drag</em> pan · <em>F</em> fit · <em>1</em> one to one ·
+    <span><em>scroll</em> pans, both ways · <em>drag</em> pans · <em>pinch</em> or <em>ctrl</em>+wheel
+      zooms · <em>⌘/ctrl</em> <em>+</em> <em>−</em> jump a step · <em>F</em> fit · <em>1</em> one to one ·
       <em>0</em> reset · <em>V</em> rows</span>
     <span>A line is a transition; the label is the gesture that makes it. A <b>dashed</b> line has
       an action no document names — the dash is the label.</span>
     <details><summary>unlinked screens ({len([k for k in unlinked if k in figures])}) — no
       narration has said how they are reached</summary><table>{legend_rows}</table></details>
+  </div>
+  <div id="zoom">
+    <button id="zout" title="smaller (−)" aria-label="zoom out">−</button>
+    <button id="zval" title="reset the view (0)">100%</button>
+    <button id="zin" title="bigger (+)" aria-label="zoom in">+</button>
   </div>
 </div>
 """
@@ -190,13 +196,23 @@ def layer(figures, canvas, graph):
   body[data-view="graph"] p.small,
   body[data-view="graph"] .bar,
   body[data-view="graph"] .wrap { display:none }
-  #graph { position:fixed; inset:0; overflow:hidden; background:#08080C; cursor:grab;
-           z-index:5; touch-action:none }
+  #graph { position:fixed; inset:0; overflow:auto; background:#08080C; cursor:grab;
+           touch-action:pan-x pan-y; overscroll-behavior:contain;
+           scrollbar-width:thin; scrollbar-color:#26262F #08080C }
+  #graph::-webkit-scrollbar { width:10px; height:10px }
+  #graph::-webkit-scrollbar-thumb { background:#26262F; border-radius:6px }
+  #graph::-webkit-scrollbar-track { background:#08080C }
   /* the canvas is a fixed layer, so it has to be taken out of the way for the row drawing rather
      than merely left underneath it */
   body[data-view="rows"] #graph, body[data-view="rows"] #glegend { display:none }
   #graph.drag { cursor:grabbing }
-  #world { position:absolute; left:0; top:0; transform-origin:0 0; will-change:transform }
+  #world { position:absolute; left:0; top:0; transform-origin:0 0; pointer-events:none;
+           /* the box is the world **at this zoom**, set in JS, because a transformed element does
+              not extend its parent's scroll range by itself — and the numbers must agree or the
+              canvas can only be panned as far as its unscaled size. Nothing inside the world takes
+              a pointer, so a drag anywhere on the canvas pans it, including over a screen. */
+           width:100px; height:100px }
+  .links { pointer-events:none }
 
   /* a column is a step, and the frame around it is the group — Blender's frame node, in this
      page's ink. The step number is the only thing in the canvas allowed to be that quiet. */
@@ -249,6 +265,18 @@ def layer(figures, canvas, graph):
   #glegend { position:fixed; left:26px; bottom:22px; z-index:6; max-width:640px;
              background:#0E0E15ED; border:1px solid #1D1D26; border-radius:12px;
              padding:12px 16px; color:#7E7E8C; font-size:12.5px; line-height:1.6 }
+  /* **zoom has its own control** (D-254): the wheel is left to scroll, so the one thing it cannot
+     do is decide how big the drawing is. The percentage doubles as the reset */
+  #zoom { position:fixed; right:22px; bottom:22px; z-index:7; display:flex; align-items:stretch;
+          background:#0E0E15ED; border:1px solid #1D1D26; border-radius:10px; overflow:hidden;
+          font:500 13px/1 -apple-system,system-ui,Segoe UI,sans-serif }
+  #zoom button { appearance:none; border:0; background:transparent; color:#C9C9D4; width:38px;
+                 height:34px; font:500 17px/1 -apple-system,system-ui,sans-serif; cursor:pointer }
+  #zoom button:hover { background:#1B1B24 }
+  #zoom button:active { background:#26262F }
+  #zoom #zval { border:0; background:transparent; color:#9A9AA8; width:56px; cursor:pointer;
+                font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+                border-left:1px solid #1D1D26; border-right:1px solid #1D1D26 }
   #glegend b { color:#DCDCE4; font-weight:600 }
   #glegend em { color:#A9A9B6; font-style:normal; font-weight:500 }
   #glegend span { display:block }
@@ -267,67 +295,105 @@ def layer(figures, canvas, graph):
   const g = document.getElementById('graph');
   if (!g) return;
   const world = document.getElementById('world');
+  const zoomIn = document.getElementById('zin');
+  const zoomOut = document.getElementById('zout');
+  const zoomVal = document.getElementById('zval');
   const W = +g.dataset.w, H = +g.dataset.h;
-  let z = 1, tx = 0, ty = 0;
+  // **pan is the scroll position, zoom is the scale** (D-254). The container scrolls natively, so a
+  // wheel, a trackpad's two axes, shift+wheel, the keyboard's scroll keys, a fling and the scrollbars
+  // all work and all agree. Only the scale is ours. An earlier version scrolled *and* translated the
+  // content by the scroll offset: the translate moved the world out of its own scroll range, the
+  // range collapsed, the scroll snapped to zero, and the canvas could not be panned at all.
+  let z = 1;
+  const MIN = 0.04, MAX = 3;
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
-  function apply() {
-    world.style.transform = `translate(${tx}px,${ty}px) scale(${z})`;
+  // the box is the world at this zoom, so `scrollLeft`/`scrollTop` can reach all of it
+  function scale() {
+    world.style.width = W * z + 'px';
+    world.style.height = H * z + 'px';
+    world.style.transform = `scale(${z})`;
+    void world.offsetHeight;          // commit the new scroll range before anything reads it
+    if (zoomVal) zoomVal.textContent = Math.round(z * 100) + '%';
+  }
+  const centre = () => ({
+    x: (g.scrollLeft + g.clientWidth / 2) / z,
+    y: (g.scrollTop + g.clientHeight / 2) / z,
+  });
+  function anchorTo(wx, wy) {
+    g.scrollLeft = wx * z - g.clientWidth / 2;
+    g.scrollTop = wy * z - g.clientHeight / 2;
+  }
+  function zoomTo(next, wx, wy) {
+    next = clamp(next, MIN, MAX);
+    if (next === z) return;
+    if (wx === undefined) { const c = centre(); wx = c.x; wy = c.y; }
+    z = next;
+    scale();
+    anchorTo(wx, wy);
   }
   function reset() {
-    // land on the spine rather than on the whole map: a third of a screen reads as a screen, and
-    // the whole canvas at fit is a shape rather than a drawing. `?z=` and `?x=`/`?y=` pin a view so
-    // one place on the canvas can be linked to instead of described.
+    // a book opens at a readable width: the whole canvas fitted across the window, at the top of
+    // the page. `?z=` and `?x=`/`?y=` still pin a view so a place can be linked to instead of
+    // described — there, x and y are world coordinates and that point is centred.
     const q = new URLSearchParams(location.search);
-    // **a book opens at a readable width**, so the default is the whole canvas fitted across the
-    // viewport rather than a fixed number that is wrong on every other screen size
-    z = +(q.get('z') || Math.min(0.72, (g.clientWidth - 60) / W));
-    tx = +(q.get('x') || 26); ty = +(q.get('y') || 34); apply();
+    z = clamp(+(q.get('z') || Math.min(0.72, (g.clientWidth - 60) / W)), MIN, MAX);
+    scale();
+    if (q.has('x') || q.has('y')) anchorTo(+(q.get('x') || 0), +(q.get('y') || 0));
+    else { g.scrollLeft = 0; g.scrollTop = 0; }
   }
   function fit() {
-    const vw = g.clientWidth, vh = g.clientHeight;
-    z = clamp(Math.min((vw - 100) / W, (vh - 100) / H), 0.02, 3);
-    tx = (vw - W * z) / 2; ty = (vh - H * z) / 2; apply();
+    z = clamp(Math.min((g.clientWidth - 80) / W, (g.clientHeight - 80) / H), MIN, MAX);
+    scale();
+    anchorTo(W / 2, H / 2);
   }
 
+  // **pinch and ctrl+wheel zoom; every other wheel scrolls.** A trackpad pinch arrives as a wheel
+  // event with `ctrlKey` set, which is the case worth taking — and it is also what a mouse sends for
+  // ctrl+wheel, so both gestures land here and both hold the point under the cursor still.
   g.addEventListener('wheel', e => {
+    if (!e.ctrlKey) return;
     e.preventDefault();
     const r = g.getBoundingClientRect();
-    const mx = e.clientX - r.left, my = e.clientY - r.top;
-    const nz = clamp(z * Math.exp(-e.deltaY * 0.0016), 0.02, 3);
-    tx = mx - (mx - tx) * (nz / z);
-    ty = my - (my - ty) * (nz / z);
-    z = nz; apply();
+    const wx = (g.scrollLeft + e.clientX - r.left) / z;
+    const wy = (g.scrollTop + e.clientY - r.top) / z;
+    zoomTo(z * Math.exp(-e.deltaY * (e.deltaMode === 1 ? 0.06 : 0.01)), wx, wy);
   }, { passive: false });
 
+  // dragging pans through the same scroll position, so a drag and a scrollbar cannot disagree
   let drag = null;
   g.addEventListener('pointerdown', e => {
     if (e.button !== 0) return;
-    drag = { x: e.clientX, y: e.clientY, tx, ty };
+    drag = { x: e.clientX, y: e.clientY, sl: g.scrollLeft, st: g.scrollTop };
     g.classList.add('drag');
     g.setPointerCapture(e.pointerId);
   });
   g.addEventListener('pointermove', e => {
     if (!drag) return;
-    tx = drag.tx + (e.clientX - drag.x);
-    ty = drag.ty + (e.clientY - drag.y);
-    apply();
+    g.scrollLeft = drag.sl - (e.clientX - drag.x);
+    g.scrollTop = drag.st - (e.clientY - drag.y);
   });
-  const stop = () => { drag = null; g.classList.remove('drag'); };
-  g.addEventListener('pointerup', stop);
-  g.addEventListener('pointercancel', stop);
+  const stopDrag = () => { drag = null; g.classList.remove('drag'); };
+  g.addEventListener('pointerup', stopDrag);
+  g.addEventListener('pointercancel', stopDrag);
 
-  const view = name => { document.body.dataset.view = name; if (name === 'graph') apply(); };
+  zoomIn.addEventListener('click', () => zoomTo(z * 1.25));
+  zoomOut.addEventListener('click', () => zoomTo(z / 1.25));
+  zoomVal.addEventListener('click', () => zoomTo(1));
+
+  const view = name => { document.body.dataset.view = name; if (name === 'graph') scale(); };
   document.addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
-    const k = e.key.toLowerCase();
-    if (k === 'f') fit();
-    else if (k === '1') { z = 1; apply(); }
+    const k = e.key;
+    // ctrl/⌘ + or − or 0 are the browser's own zoom and are deliberately left alone
+    if (k === '+' || k === '=') zoomTo(z * 1.25);
+    else if (k === '-' || k === '_') zoomTo(z / 1.25);
+    else if (k.toLowerCase() === 'f') fit();
+    else if (k === '1') zoomTo(1);
     else if (k === '0') reset();
-    else if (k === 'v') {
+    else if (k.toLowerCase() === 'v') {
       const now = document.body.dataset.view === 'graph' ? 'rows' : 'graph';
       view(now);
-      if (now === 'graph') apply();
     }
   });
 
