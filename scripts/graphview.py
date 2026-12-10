@@ -127,8 +127,14 @@ def layer(figures, canvas, graph):
             content_w = len(line) * screen_w + (len(line) - 1) * gap_x
             # a line is only as tall as its own captions, so a short row does not pay for a long note
             row_h = screen_h + max(_caption_h(figures[b]) for b in line)
-            notes.append((margin + content_w + gap_x, y, note_w, note_h))
-            world_w = max(world_w, margin + content_w + gap_x + note_w + margin)
+            # **the box holds the width of a fourth screen's slot as a minimum.** A row of one or two
+            # would otherwise put its notes right beside its content, so every short row's box starts
+            # where the fourth screen would: a wall of comments down one column, with only a row of
+            # more than three letting its box move out past the content (founder, 10 Dec).
+            slot = max(3, len(line))
+            nx = margin + slot * (screen_w + gap_x)
+            notes.append((nx, y, note_w, note_h))
+            world_w = max(world_w, nx + note_w + margin)
             y += row_h + gap_y
 
     world_h = y - gap_y + margin
@@ -138,7 +144,8 @@ def layer(figures, canvas, graph):
         # empty, and nothing else: a place to write, drawn once per line
         body.append(
             f'<div class="note" style="left:{nx:g}px; top:{ny:g}px;'
-            f' width:{nw:g}px; height:{nh:g}px"></div>'
+            f' width:{nw:g}px; height:{nh:g}px">'
+            f'<span class="nl">comments:</span></div>'
         )
 
     rects = {bid: (px, py, screen_w, screen_h) for bid, (px, py) in placed.items()}
@@ -317,6 +324,9 @@ def layer(figures, canvas, graph):
      always in the same ink as the screens' own edge. */
   .note { position:absolute; border:1px solid #FFFFFF3D; border-radius:18px;
           background:transparent }
+  /* the box says what it is, where the writing begins, in the same ink the screens' captions use */
+  .note .nl { position:absolute; left:24px; top:20px; color:#8D8D99;
+              font:400 22px/1.3 -apple-system,system-ui,Segoe UI,sans-serif }
 
   /* the figures keep their own markup; only the rulers leave, because a ruler per node is noise on
      a canvas whose job is placement. Turn them back on and the canvas still works. */

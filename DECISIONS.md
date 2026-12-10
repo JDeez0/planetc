@@ -7533,3 +7533,24 @@ Anchored to the screen it sits beside rather than to numbers of its own: **width
 the canvas, so changing the canvas changes the boxes.
 
 **Status:** decided by founder. The canvas config is `gapX`, `gapY`, `margin`, `maxLine`.
+
+---
+
+## 2026-12-10 — The boxes say `comments:`, and they start where a fourth screen would
+
+**Decision, founder.** *"label it comments: on the inside top left of it where the text will start being written to just
+clarify what the boxes are. make all of those comment boxes minimum the same position left as it is on 3a (positioned as
+if it would be the 4th screen) on all the screens except where there are more than three screens in which case it will
+move natually according to how previously described."*
+
+### The rule
+
+1. **Each box is labelled `comments:` inside its top-left**, where the writing begins, in the same 22 pt the screens'
+   captions use and a muted ink, so it reads as a field's label rather than as content.
+2. **A box starts no earlier than a fourth screen's slot** — `margin + 3 × (screen + gap)` = **1,766 pt**, which is
+   where row 3A's box already sat. A row of one or two therefore does not tuck its notes against its content, and the
+   boxes form a readable column down the page.
+3. **A row of more than three lets its box move out** to the slot after its own content, as before: four screens puts it
+   at 2,298 and five at 2,830. The rule is `max(3, screens)`.
+
+**Status:** decided by founder. No other geometry changed; the canvas is 3,402 pt wide.
