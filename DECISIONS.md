@@ -6817,3 +6817,52 @@ the honest state of the design phase.
 
 **Status:** decided by founder; environment built by assistant. No design value changed, nothing re-rendered,
 the eighteen drawings of `D-249` carried across unaltered.
+
+---
+
+## 2026-12-10 — The canvas reads downwards, like the lines of a book
+
+**Decision, founder.** *"it needs to be arranged vertically like lines in a book where each screen is a line
+and every line is only as long as the screen is complex/how many variants it has so screen1 needs to be below
+screen0 etc. if the horizontal progression needs to split because of different options etc, the next row/line
+will just start even lower down, give it all enough space it needs."*
+
+D-251 built the canvas left to right, one column per step. The **axis** was wrong, not the instrument: the steps
+run down the page, and a step's **line** runs across. This entry supersedes the placement in D-251 items 1 and 6
+only — the sockets, the links, the manifest, the type rule and the `unlinked` audit all stand.
+
+### The rule
+
+1. **A step is a line, read downwards.** `S0` is the first line, `S1` the second, `S2` the third, and so on: the
+   sequence is the y axis, in the order the founder numbered it.
+2. **A line is only as wide as the step has screens** — one screen for a step with no variants, three for the
+   arc, fourteen for the plan sheet. Width is the count, so the drawing says how complex a step is before
+   anything is read, and the frames are ragged rather than a grid.
+3. **A long line wraps down.** Past **five screens** the rest of the step starts the next line, lower on the
+   page, and the frame around the step covers every line it took — so a split step still reads as one step
+   (`S5` takes `S5…S5f` on one line and `S5g…S5n` on two more).
+4. **The canvas gets the space it needs.** 2,870 × 17,086 pt for 31 screens at 1:1, with `gapX` 130, `gapY` 90
+   between lines and `stepGap` 130 between steps. Nothing is scaled down to fit; the opening view is fitted
+   across the viewport (`min(0.72, …)`), because a book opens at a readable width rather than at a fixed
+   number that is wrong on every other monitor.
+5. **The steps are renumbered to the canonical order**: `1` wordmark · `2` premise · `3` star · `4` the first
+   dub · `5` what a plan is · `6` the plan sheet · `7` the plan becomes a planet · `8` the arc and the hand ·
+   `9` the letting go · `10` the app itself · **`11` the planet card** · **`12` the main screen and the
+   concept**. The card needs planets to click, so it follows the app rather than sharing its line.
+
+### Why
+
+Because the flow *is* chronological, and a horizontal strip made a 31-screen story read as a wall. Turning the
+axis costs nothing — the placement is the only thing that changed, and it changes in `graph.json` alone — and it
+buys the founder's own test of the drawing: **a step's line length is its complexity**, visible at a glance,
+which is a property the columns never had.
+
+### Also
+
+- The in-line and fine-print link labels were made readable earlier the same day: an in-line link now draws a
+  vertical bounding-box silhouette behind its label, because a link that steps back to the left passed
+  straight through its own words (`impact`, `resume the loop`).
+- `subGap` was removed from `graph.json` with the lanes it spaced. A view is still pinnable in the URL
+  (`?z=&x=&y=`), and still switches to the rows with `V` or `?view=rows`.
+
+**Status:** decided by founder; layout rebuilt by assistant. No screen, link or string changed.

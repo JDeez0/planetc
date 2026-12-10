@@ -152,7 +152,8 @@ The 6 Dec render was judged (`D-121`, `D-122`); the graphics research was answer
 (`research/RENDER-PATH.md`, `D-123`, `D-124`); and the loop is told in the founder's own words as far
 as the create form (`BRIEFS.md` B1, `D-249`). What replaced them, in this order:
 
-1. **The transitions nobody has narrated.** The node canvas (`D-251`) draws the flow, and it shows
+1. **The transitions nobody has narrated.** The node canvas (`D-251`, laid out as steps down the page by
+   `D-252`) draws the flow, and it shows
    **15 of 31 screens with no link at all** — the whole plan sheet (`S5b…S5n`), `S10b`, `S7b`,
    `S11b`, and both hand-offs after onboarding. A **dashed** link means no document names the action
    that makes it. That block is the queue, stated in the founder's terms rather than the assistant's.

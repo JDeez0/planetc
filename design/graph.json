@@ -1,120 +1,314 @@
 {
   "$comment": [
-    "The node canvas (D-251): where each screen sits, and which transitions join them.",
+    "The node canvas (D-251), laid out as lines (D-252): where each screen sits, and which",
+    "transitions join them.",
     "Placement is the assistant's — it is the environment, not a design value (D-250).",
-    "A link is a transition, and its label is the gesture that causes it. Every link names the",
-    "document its trigger came from. `trigger: null` means no document names it, and the link is",
-    "drawn dashed with a dash for a label: that is the audit, not a gap in the drawing.",
-    "A screen with no link at all is a screen nobody has narrated a way into (FLOWS.md §4 is empty)."
+    "A `step` is one line. The line is as long as the step has screens; past `maxLine` it wraps and",
+    "the rest of the step starts a line further down. A link is a transition, and its label is the",
+    "gesture that causes it. Every link names the document its trigger came from. `trigger: null`",
+    "means no document names it, and the link is drawn dashed with a dash for a label: that is the",
+    "audit, not a gap in the drawing."
   ],
-
   "canvas": {
     "gapX": 130,
     "gapY": 90,
-    "subGap": 90,
+    "stepGap": 130,
     "margin": 170,
-    "maxColumn": 6,
+    "maxLine": 5,
     "captionHeight": 130
   },
-
-  "columns": [
-    { "n": 1, "note": "the wordmark" },
-    { "n": 2, "note": "the premise" },
-    { "n": 3, "note": "the star" },
-    { "n": 4, "note": "the first dub" },
-    { "n": 5, "note": "what a plan is" },
-    { "n": 6, "note": "the plan sheet and every panel it opens" },
-    { "n": 7, "note": "the plan becomes a planet" },
-    { "n": 8, "note": "the arc and the hand" },
-    { "n": 9, "note": "the letting go" },
-    { "n": 10, "note": "the app itself" }
+  "steps": [
+    {
+      "n": 1,
+      "note": "the wordmark"
+    },
+    {
+      "n": 2,
+      "note": "the premise"
+    },
+    {
+      "n": 3,
+      "note": "the star"
+    },
+    {
+      "n": 4,
+      "note": "the first dub"
+    },
+    {
+      "n": 5,
+      "note": "what a plan is"
+    },
+    {
+      "n": 6,
+      "note": "the plan sheet, and every panel it opens"
+    },
+    {
+      "n": 7,
+      "note": "the plan becomes a planet"
+    },
+    {
+      "n": 8,
+      "note": "the arc and the hand"
+    },
+    {
+      "n": 9,
+      "note": "the letting go"
+    },
+    {
+      "n": 10,
+      "note": "the app itself, bar visible"
+    },
+    {
+      "n": 11,
+      "note": "the planet card"
+    },
+    {
+      "n": 12,
+      "note": "the main screen, and the concept"
+    }
   ],
-
   "nodes": [
-    { "id": "S0", "column": 0 },
-    { "id": "S1", "column": 1 },
-    { "id": "S2", "column": 2 },
-    { "id": "S3", "column": 3 },
-    { "id": "S3b", "column": 3 },
-    { "id": "S3c", "column": 3 },
-    { "id": "S4", "column": 4 },
-    { "id": "S5", "column": 5 },
-    { "id": "S5b", "column": 5 },
-    { "id": "S5c", "column": 5 },
-    { "id": "S5d", "column": 5 },
-    { "id": "S5e", "column": 5 },
-    { "id": "S5f", "column": 5 },
-    { "id": "S5g", "column": 5 },
-    { "id": "S5h", "column": 5 },
-    { "id": "S5i", "column": 5 },
-    { "id": "S5j", "column": 5 },
-    { "id": "S5k", "column": 5 },
-    { "id": "S5l", "column": 5 },
-    { "id": "S5m", "column": 5 },
-    { "id": "S5n", "column": 5 },
-    { "id": "S6", "column": 6 },
-    { "id": "S7", "column": 7 },
-    { "id": "S7b", "column": 7 },
-    { "id": "S7c", "column": 7 },
-    { "id": "S8", "column": 8 },
-    { "id": "S9", "column": 9 },
-    { "id": "S11", "column": 9 },
-    { "id": "S11b", "column": 9 },
-    { "id": "S10", "column": 9 },
-    { "id": "S10b", "column": 9 }
+    {
+      "id": "S0",
+      "step": 0
+    },
+    {
+      "id": "S1",
+      "step": 1
+    },
+    {
+      "id": "S2",
+      "step": 2
+    },
+    {
+      "id": "S3",
+      "step": 3
+    },
+    {
+      "id": "S3b",
+      "step": 3
+    },
+    {
+      "id": "S3c",
+      "step": 3
+    },
+    {
+      "id": "S4",
+      "step": 4
+    },
+    {
+      "id": "S5",
+      "step": 5
+    },
+    {
+      "id": "S5b",
+      "step": 5
+    },
+    {
+      "id": "S5c",
+      "step": 5
+    },
+    {
+      "id": "S5d",
+      "step": 5
+    },
+    {
+      "id": "S5e",
+      "step": 5
+    },
+    {
+      "id": "S5f",
+      "step": 5
+    },
+    {
+      "id": "S5g",
+      "step": 5
+    },
+    {
+      "id": "S5h",
+      "step": 5
+    },
+    {
+      "id": "S5i",
+      "step": 5
+    },
+    {
+      "id": "S5j",
+      "step": 5
+    },
+    {
+      "id": "S5k",
+      "step": 5
+    },
+    {
+      "id": "S5l",
+      "step": 5
+    },
+    {
+      "id": "S5m",
+      "step": 5
+    },
+    {
+      "id": "S5n",
+      "step": 5
+    },
+    {
+      "id": "S6",
+      "step": 6
+    },
+    {
+      "id": "S7",
+      "step": 7
+    },
+    {
+      "id": "S7b",
+      "step": 7
+    },
+    {
+      "id": "S7c",
+      "step": 7
+    },
+    {
+      "id": "S8",
+      "step": 8
+    },
+    {
+      "id": "S9",
+      "step": 9
+    },
+    {
+      "id": "S10",
+      "step": 10
+    },
+    {
+      "id": "S10b",
+      "step": 10
+    },
+    {
+      "id": "S11",
+      "step": 11
+    },
+    {
+      "id": "S11b",
+      "step": 11
+    }
   ],
-
   "edges": [
-    { "from": "S0", "to": "S1", "trigger": null,
-      "source": "nothing names the hand-off out of the wordmark" },
-
-    { "from": "S1", "to": "S2", "trigger": "continue",
-      "source": "S1 draws C-005" },
-    { "from": "S2", "to": "S3", "trigger": "continue",
-      "source": "S2 draws C-005" },
-
-    { "from": "S3", "to": "S3b", "trigger": "swipe up",
-      "source": "D-95 step 1 — a W rises from the bottom" },
-    { "from": "S3b", "to": "S3c", "trigger": "swipe up · no hold",
-      "source": "D-95 step 4 — without a hold the same swipe throws at the sun; D-219 draws the drop on it" },
-
-    { "from": "S3c", "to": "S4", "trigger": "continue",
-      "source": "S3c draws C-005" },
-
-    { "from": "S4", "to": "S5", "trigger": "second swipe",
-      "source": "S4's own role line — what a plan is, and its second swipe" },
-    { "from": "S5", "to": "S6", "trigger": "save",
-      "source": "Q-17 — a save exists and is disabled until a title does" },
-
-    { "from": "S6", "to": "S7", "trigger": "swipe up · hold",
-      "source": "D-95 steps 1–2" },
-    { "from": "S7", "to": "S7c", "trigger": "swipe up",
-      "source": "D-95 step 6 — the third swipe sends the dub out" },
-
-    { "from": "S7c", "to": "S8", "trigger": "continue",
-      "source": "S7c draws C-005" },
-    { "from": "S8", "to": "S9", "trigger": null,
-      "source": "S8 is `good luck.` and nothing names what follows it" },
-
-    { "from": "S9", "to": "S11", "trigger": null,
-      "source": "S9 and S11 are the same moment on two drawings; nothing names the hand-off" },
-
-    { "from": "S11", "to": "S7", "trigger": "swipe up · hold",
-      "source": "D-95 steps 1–2, on the System itself — this is the loop, not onboarding" },
-    { "from": "S7c", "to": "S11", "trigger": "impact",
-      "source": "D-95 step 6 — the dub lands and the System is at rest again" },
-
-    { "from": "S11", "to": "S10", "trigger": "tap a planet",
-      "source": "BRIEFS B2 — what a planet says when it is clicked after it exists" },
-    { "from": "S10", "to": "S11", "trigger": null,
-      "source": "B2 §3 item 1 — dismissal is undecided: tapping out, a swipe, or a close mark" },
-
-    { "from": "S11", "to": "S10b", "trigger": "tap a repeat planet",
-      "source": "BRIEFS B2 — the same card for a planet committed to a goal" },
-    { "from": "S10b", "to": "S11", "trigger": null,
-      "source": "B2 §3 item 1 — dismissal is undecided" }
+    {
+      "from": "S0",
+      "to": "S1",
+      "trigger": null,
+      "source": "nothing names the hand-off out of the wordmark"
+    },
+    {
+      "from": "S1",
+      "to": "S2",
+      "trigger": "continue",
+      "source": "S1 draws C-005"
+    },
+    {
+      "from": "S2",
+      "to": "S3",
+      "trigger": "continue",
+      "source": "S2 draws C-005"
+    },
+    {
+      "from": "S3",
+      "to": "S3b",
+      "trigger": "swipe up",
+      "source": "D-95 step 1 — a W rises from the bottom"
+    },
+    {
+      "from": "S3b",
+      "to": "S3c",
+      "trigger": "swipe up · no hold",
+      "source": "D-95 step 4 — without a hold the same swipe throws at the sun; D-219 draws the drop on it"
+    },
+    {
+      "from": "S3c",
+      "to": "S4",
+      "trigger": "continue",
+      "source": "S3c draws C-005"
+    },
+    {
+      "from": "S4",
+      "to": "S5",
+      "trigger": "second swipe",
+      "source": "S4's own role line — what a plan is, and its second swipe"
+    },
+    {
+      "from": "S5",
+      "to": "S6",
+      "trigger": "save",
+      "source": "Q-17 — a save exists and is disabled until a title does"
+    },
+    {
+      "from": "S6",
+      "to": "S7",
+      "trigger": "swipe up · hold",
+      "source": "D-95 steps 1–2"
+    },
+    {
+      "from": "S7",
+      "to": "S7c",
+      "trigger": "swipe up",
+      "source": "D-95 step 6 — the third swipe sends the dub out"
+    },
+    {
+      "from": "S7c",
+      "to": "S8",
+      "trigger": "continue",
+      "source": "S7c draws C-005"
+    },
+    {
+      "from": "S8",
+      "to": "S9",
+      "trigger": null,
+      "source": "S8 is `good luck.` and nothing names what follows it"
+    },
+    {
+      "from": "S9",
+      "to": "S11",
+      "trigger": null,
+      "source": "S9 and S11 are the same moment on two drawings; nothing names the hand-off"
+    },
+    {
+      "from": "S11",
+      "to": "S7",
+      "trigger": "swipe up · hold",
+      "source": "D-95 steps 1–2, on the System itself — this is the loop, not onboarding"
+    },
+    {
+      "from": "S7c",
+      "to": "S11",
+      "trigger": "impact",
+      "source": "D-95 step 6 — the dub lands and the System is at rest again"
+    },
+    {
+      "from": "S11",
+      "to": "S10",
+      "trigger": "tap a planet",
+      "source": "BRIEFS B2 — what a planet says when it is clicked after it exists"
+    },
+    {
+      "from": "S10",
+      "to": "S11",
+      "trigger": null,
+      "source": "B2 §3 item 1 — dismissal is undecided: tapping out, a swipe, or a close mark"
+    },
+    {
+      "from": "S11",
+      "to": "S10b",
+      "trigger": "tap a repeat planet",
+      "source": "BRIEFS B2 — the same card for a planet committed to a goal"
+    },
+    {
+      "from": "S10b",
+      "to": "S11",
+      "trigger": null,
+      "source": "B2 §3 item 1 — dismissal is undecided"
+    }
   ],
-
   "unlinked": {
     "S7b": "an alternative arc at twice the radius (D-209) — a variation, not a transition",
     "S11b": "theoretical alternative to the plan sheet (BRIEFS B4) — a rival description, not a flow",

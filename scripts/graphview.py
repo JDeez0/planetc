@@ -34,50 +34,50 @@ def layer(figures, canvas, graph):
     cfg = graph.get("canvas", {})
     gap_x = float(cfg.get("gapX", 130))
     gap_y = float(cfg.get("gapY", 90))
-    sub_gap = float(cfg.get("subGap", 90))
     margin = float(cfg.get("margin", 170))
-    max_column = int(cfg.get("maxColumn", 6))
+    max_line = int(cfg.get("maxLine", 5))
+    step_gap = float(cfg.get("stepGap", 130))
     # the caption is type, and the browser's type is not SF Pro: an estimate, deliberately generous,
     # so a long note never lands on the screen beneath it
     caption_h = float(cfg.get("captionHeight", 130))
     pitch = screen_h + caption_h + gap_y
 
+    # **the flow reads downwards, like the lines of a book** (D-252). A step is one line; the line is
+    # only as long as the step has screens, so a screen with no variants is one screen wide and a step
+    # of fourteen is five lines long before it wraps. When a line would run past `maxLine` the rest of
+    # the step starts a new line further down, and the frame around the step covers every line it
+    # took — so a split step still reads as one step rather than as several.
     placed = {}
-    frames = []                      # one per column: its step number and its own box
-    x = margin
+    frames = []                                  # one per step: number, box, and its own top
+    y = margin
 
-    for index, column in enumerate(graph.get("columns", [])):
+    for index, step in enumerate(graph.get("steps", [])):
         ids = [n["id"] for n in graph.get("nodes", [])
-               if n.get("column") == index and n["id"] in figures]
+               if n.get("step") == index and n["id"] in figures]
         if not ids:
-            x += gap_x
             continue
-        lanes = -(-len(ids) // max_column)              # ceil, without importing math
-        block_w = lanes * screen_w + (lanes - 1) * sub_gap
-        rows = -(-len(ids) // lanes)
-        block_h = (rows - 1) * pitch + screen_h + caption_h
+        lines = [ids[i:i + max_line] for i in range(0, len(ids), max_line)]
+        top = y
+        widest = 0.0
+        for line in lines:
+            for i, beat_id in enumerate(line):
+                placed[beat_id] = (margin + i * (screen_w + gap_x), y)
+            widest = max(widest, len(line) * screen_w + (len(line) - 1) * gap_x)
+            y += pitch
+        frames.append((index, step, margin, top, widest, (y - gap_y) - top))
+        y += step_gap
 
-        for i, beat_id in enumerate(ids):
-            # **fill down a lane, then start the next**: dividing by `max_column` instead let a lane
-            # run one node past the height the frame was computed for, so the last row fell outside
-            # its own frame. A lane is `rows` deep and that is the number the frame is built from.
-            lane, row = i // rows, i % rows
-            placed[beat_id] = (x + lane * (screen_w + sub_gap), margin + row * pitch)
-
-        frames.append((index, column, x, block_w, block_h))
-        x += block_w + gap_x
-
-    world_w = x - gap_x + margin
-    world_h = max([margin + f[4] for f in frames] + [margin]) + margin
+    world_w = max([margin + f[4] for f in frames] + [margin]) + margin
+    world_h = y - step_gap + margin
 
     # ---- the world: frames, then links underneath, then the nodes themselves ----------------
     body = []
-    for index, column, fx, fw, fh in frames:
+    for index, step, fx, fy, fw, fh in frames:
         body.append(
-            f'<div class="rank" style="left:{fx - 56:g}px; top:{margin - 74:g}px;'
+            f'<div class="rank" style="left:{fx - 56:g}px; top:{fy - 74:g}px;'
             f' width:{fw + 90:g}px; height:{fh + 108:g}px">'
             f'<span class="rankn">{index + 1}</span>'
-            f'<span class="rankd">{_esc(column.get("note"))}</span></div>'
+            f'<span class="rankd">{_esc(step.get("note"))}</span></div>'
         )
 
     links = []
@@ -184,8 +184,7 @@ def layer(figures, canvas, graph):
   /* a column is a step, and the frame around it is the group — Blender's frame node, in this
      page's ink. The step number is the only thing in the canvas allowed to be that quiet. */
   .rank { position:absolute; border:1px solid #191922; border-radius:18px;
-          background:#0D0D13; }
-  .rankn { position:absolute; left:20px; top:-11px; padding:0 8px; background:#08080C;
+          background:#0D0D13; }  .rankn { position:absolute; left:20px; top:-11px; padding:0 8px; background:#08080C;
            font:600 13px/22px ui-monospace,SFMono-Regular,Menlo,monospace; color:#5C5C6B }
   .rankd { position:absolute; left:56px; top:-9px; padding:0 8px; background:#08080C;
            font:400 13px/22px -apple-system,system-ui,sans-serif; color:#4B4B58;
@@ -260,7 +259,10 @@ def layer(figures, canvas, graph):
     // the whole canvas at fit is a shape rather than a drawing. `?z=` and `?x=`/`?y=` pin a view so
     // one place on the canvas can be linked to instead of described.
     const q = new URLSearchParams(location.search);
-    z = +(q.get('z') || 0.34); tx = +(q.get('x') || 40); ty = +(q.get('y') || 30); apply();
+    // **a book opens at a readable width**, so the default is the whole canvas fitted across the
+    // viewport rather than a fixed number that is wrong on every other screen size
+    z = +(q.get('z') || Math.min(0.72, (g.clientWidth - 60) / W));
+    tx = +(q.get('x') || 26); ty = +(q.get('y') || 34); apply();
   }
   function fit() {
     const vw = g.clientWidth, vh = g.clientHeight;
