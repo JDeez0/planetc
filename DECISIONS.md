@@ -7494,3 +7494,29 @@ Nothing here is new machinery: two comparisons, one derived list, one raised `Ke
 **Status:** decided by founder; four small changes. What remains — `paper.py`'s single 2,200-line `main()` with 23
 branches — is recorded in `SESSIONS.md` as debt with its cost, and is not worth paying until a screen actually needs a
 kind that does not exist.
+
+---
+
+## 2026-12-10 — No frames: a row ends in its own commentary box
+
+**Decision, founder.** *"remove the frames entirely and just put a box to type in to the right of every row, next to the
+right of wherever that row's content ends."*
+
+The frame was doing two jobs — naming a group and giving its commentary a place — and a third it was never asked for:
+drawing a box around every group, which made a page of screens read as a page of boxes. It is gone, and the commentary
+sits **at the end of the row it is about**.
+
+### The rule
+
+1. **Nothing is boxed but the screens and the commentary.** The `.rank` frame, its number label and the section at its
+   foot are all deleted, along with `commentBand` and `stepGap`.
+2. **Every row ends in one commentary box**, placed at that row's own right edge plus one gutter — so a one-screen row
+   has its box at 702 pt and a five-screen row at 2,830, immediately after wherever that row's content stops.
+3. **The box is as tall as the row it belongs to** (screen plus that row's own captions), so the note and its subject
+   are the same object to the eye and there is nothing to measure.
+4. **A group is read from the screen ids**, which is where it always was: `Screen 5A`…`Screen 5N` are one frame
+   because they share a number, and no drawing is needed to say so.
+
+`noteWidth` (560) is one value in `design/graph.json`, beside `gapX`, `gapY`, `margin` and `maxLine`.
+
+**Status:** decided by founder; the frame layer deleted. Fourteen rows, fourteen boxes, nothing else changed.

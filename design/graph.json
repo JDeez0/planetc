@@ -9,10 +9,9 @@
   "canvas": {
     "gapX": 130,
     "gapY": 90,
-    "stepGap": 210,
     "margin": 170,
     "maxLine": 5,
-    "commentBand": 100
+    "noteWidth": 560
   },
   "nodes": [
     {

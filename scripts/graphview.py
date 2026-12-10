@@ -99,65 +99,43 @@ def layer(figures, canvas, graph):
     gap_y = float(cfg.get("gapY", 90))
     margin = float(cfg.get("margin", 170))
     max_line = int(cfg.get("maxLine", 5))
-    # an inch of empty frame under the screens, spanning the whole frame, kept for the founder's
-    # commentary (founder, 10 Dec). It is inside the outline and holds nothing: a place to write,
-    # not a thing to draw.
-    band = float(cfg.get("commentBand", 72))
-    step_gap = float(cfg.get("stepGap", 130))
+    note_w = float(cfg.get("noteWidth", 560))
 
-    # **the flow reads downwards, like the lines of a book** (D-252). A step is one line; the line is
-    # only as long as the step has screens, so a screen with no variants is one screen wide and a step
-    # of fourteen is five lines long before it wraps. When a line would run past `maxLine` the rest of
-    # the step starts a new line further down, and the frame around the step covers every line it
-    # took — so a split step still reads as one step rather than as several.
+    # **the flow reads downwards, like the lines of a book** (D-252), and **nothing is boxed**. A step
+    # is one line, only as long as the step has screens; past `maxLine` the rest of the step starts a
+    # new line further down. Each line ends in a **commentary box** at its own right edge, so a note
+    # always sits beside the row it is about — which is what the frame and its foot were for, without
+    # a box around every group (founder, 10 Dec).
     placed = {}
-    frames = []                                  # one per step: number, box, and its own top
+    notes = []                                   # (x, y, w, h) — one per line, at the line's end
     y = margin
+    world_w = margin
 
-    # **a frame is just an index on its screens** — there is no separate list of steps to keep in
-    # step with them. The number a frame is labelled with is read from its first screen's id.
     steps = sorted({n.get("step", 0) for n in graph.get("nodes", [])})
     for index in steps:
         ids = [n["id"] for n in graph.get("nodes", [])
                if n.get("step", 0) == index and n["id"] in figures]
         if not ids:
             continue
-        lines = [ids[i:i + max_line] for i in range(0, len(ids), max_line)]
-        top = y
-        widest = 0.0
-        for line in lines:
+        for start_i in range(0, len(ids), max_line):
+            line = ids[start_i:start_i + max_line]
             for i, beat_id in enumerate(line):
                 placed[beat_id] = (margin + i * (screen_w + gap_x), y)
-            widest = max(widest, len(line) * screen_w + (len(line) - 1) * gap_x)
-            # **each line is only as tall as its own captions** (founder, 10 Dec: "less useless space
-            # below each screen within the frame"). One allowance sized for the longest note in the
-            # drawing left 350 pt of nothing under a one-line caption; the line now pays for what it
-            # prints and nothing else, so the frame hugs its content.
-            y += screen_h + max(_caption_h(figures[b]) for b in line) + gap_y
-        # **the frame carries the number; the screens inside carry the number and a letter** (D-264):
-        # the frame holding `5A`…`5N` says `5`, because the number identifies the group and the letter
-        # identifies the drawing. A frame is not a screen and no longer pretends to be one.
-        frame_number = "".join(ch for ch in ids[0] if ch.isdigit())
-        frames.append((frame_number, margin, top, widest, (y - gap_y) - top))
-        y += step_gap
+            content_w = len(line) * screen_w + (len(line) - 1) * gap_x
+            # a line is only as tall as its own captions, so a short row does not pay for a long note
+            row_h = screen_h + max(_caption_h(figures[b]) for b in line)
+            notes.append((margin + content_w + gap_x, y, note_w, row_h))
+            world_w = max(world_w, margin + content_w + gap_x + note_w + margin)
+            y += row_h + gap_y
 
-    world_w = max([margin + f[4] for f in frames] + [margin]) + margin
-    world_h = y - step_gap + band + margin
+    world_h = y - gap_y + margin
 
-    # ---- the world: frames, then links underneath, then the nodes themselves ----------------
     body = []
-    for label, fx, fy, fw, fh in frames:
+    for nx, ny, nw, nh in notes:
+        # empty, and nothing else: a place to write, drawn once per line
         body.append(
-            f'<div class="rank" style="left:{fx - 56:g}px; top:{fy - 74:g}px;'
-            f' width:{fw + 90:g}px; height:{fh + 108:g}px">'
-            f'<span class="rankn">{_esc(label)}</span></div>'
-        )
-        # **the commentary section hangs off the foot of the frame** — same width, same edge, its own
-        # box, so the reserved room is visible as a place to write rather than as empty space inside
-        # an outline. It carries nothing yet: the founder fills these in as the work goes on.
-        body.append(
-            f'<div class="comms" style="left:{fx - 56:g}px; top:{fy + fh + 34:g}px;'
-            f' width:{fw + 90:g}px; height:{band:g}px"></div>'
+            f'<div class="note" style="left:{nx:g}px; top:{ny:g}px;'
+            f' width:{nw:g}px; height:{nh:g}px"></div>'
         )
 
     rects = {bid: (px, py, screen_w, screen_h) for bid, (px, py) in placed.items()}
@@ -330,19 +308,12 @@ def layer(figures, canvas, graph):
            width:100px; height:100px }
   .links { pointer-events:none }
 
-  /* a column is a step, and the frame around it is the group — Blender's frame node, in this
-     page's ink. The step number is the only thing in the canvas allowed to be that quiet. */
-  /* **a step is a faint outline, not a filled box** (founder, 10 Dec): the screens are the only
-     things on this canvas allowed to be solid, and a filled frame made fourteen boxes of one page.
-     The label sits in a page-coloured chip, so the outline is broken — transparent — wherever a
-     word crosses it, which is why the id and the note look painted over the edge rather than on it. */
-  .rank { position:absolute; border:1px solid #FFFFFF3D; border-radius:18px 18px 0 0;
+  /* **a commentary box at the end of each line** (founder, 10 Dec). The frame that held a group of
+     screens, and the section at its foot, are both gone: a row ends in the place its notes go, and a
+     group is read from the screen ids rather than from a box drawn round them. The box is empty and
+     always in the same ink as the screens' own edge. */
+  .note { position:absolute; border:1px solid #FFFFFF3D; border-radius:18px;
           background:transparent }
-  /* the commentary section: the frame's foot, opened into a box. No top edge of its own, so the two
-     read as one frame with a footer rather than as two stacked boxes. */
-  .comms { position:absolute; border:1px solid #FFFFFF3D; border-top:none;
-           border-radius:0 0 18px 18px; background:transparent }  .rankn { position:absolute; left:20px; top:-15px; padding:0 10px; background:#08080C;
-           font:600 22px/34px ui-monospace,SFMono-Regular,Menlo,monospace; color:#C6C6D8 }
 
   /* the figures keep their own markup; only the rulers leave, because a ruler per node is noise on
      a canvas whose job is placement. Turn them back on and the canvas still works. */
