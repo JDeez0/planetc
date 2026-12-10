@@ -7579,3 +7579,32 @@ two screens' worth for a one-screen row, one for a two. This supersedes that ite
    the column.
 
 **Status:** decided by founder; supersedes D-275 item 2. The `comments:` label and the height rule stand.
+
+---
+
+## 2026-12-10 — The box grows leftwards only
+
+**Decision, founder.** *"you extended them further right than they already were which i didnt want. just those screens
+that had space between their comment box and the screens. keep the other logic."*
+
+D-276 gave every box one common right edge at the widest row's end, which pulled the three-screen and narrower rows
+**rightwards** past where they had been. That was not asked for.
+
+### The rule
+
+A box's **right edge never moves**. It is where it has always been: the fourth screen's slot for a row of three or
+fewer, and the row's own next slot for a wider one. Only the empty space **between** a short row and its notes is taken
+up, so the box grows leftwards to meet its row:
+
+| screens in the row | left | width | right |
+|---|---|---|---|
+| 1 | 702 | 1,466 | 2,168 |
+| 2 | 1,234 | 934 | 2,168 |
+| 3 | 1,766 | 402 | 2,168 |
+| 4 | 2,298 | 402 | 2,700 |
+| 5 | 2,830 | 402 | 3,232 |
+
+Rows of three or more are exactly as they were; only the two shapes that had a hole are filled. The canvas is 3,402 pt
+wide, unchanged.
+
+**Status:** decided by founder; supersedes D-276. The `comments:` label and the height rule stand.

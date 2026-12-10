@@ -132,18 +132,22 @@ def layer(figures, canvas, graph):
 
     body = []
     if rows:
-        # **every commentary box runs from its own row's last screen to one common right edge**, so
-        # the band under a short row is filled rather than left as a hole between the screen and its
-        # notes: a one-screen row's box absorbs the two-and-a-bit slots beside it (founder, 10 Dec).
-        right = margin + max(n for n, _, _ in rows) * (screen_w + gap_x) + note_w
+        # **a box grows leftwards, never rightwards.** Its right edge is where it always was — the
+        # fourth screen's slot for a row of three or fewer, the row's own next slot for a wider one —
+        # and only the empty space *between* a short row and its notes is taken up, so a one-screen
+        # row's box runs from its screen to that same right edge and fills the two slots beside it
+        # (founder, 10 Dec). Nothing that had no hole gets wider.
+        rightmost = 0.0
         for count, ny, nh in rows:
             nx = margin + count * (screen_w + gap_x)
+            right = margin + max(3, count) * (screen_w + gap_x) + note_w
+            rightmost = max(rightmost, right)
             body.append(
                 f'<div class="note" style="left:{nx:g}px; top:{ny:g}px;'
                 f' width:{right - nx:g}px; height:{note_h:g}px">'
                 f'<span class="nl">comments:</span></div>'
             )
-        world_w = right + margin
+        world_w = rightmost + margin
 
     rects = {bid: (px, py, screen_w, screen_h) for bid, (px, py) in placed.items()}
 
