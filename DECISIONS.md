@@ -7124,3 +7124,28 @@ the geometry implies: the page is read down and across, never back to the right.
 
 **Status:** decided by founder; sockets and the screen edge changed in `scripts/graphview.py` and
 `scripts/paper.py`. The 3 pt edge applies to the row drawing too, since the screens are the same screens.
+
+---
+
+## 2026-12-10 — The bow softens: 0.18 of the span, capped at 48
+
+**Decision, founder.** *"also the curvature of the curved lines is too strong now."*
+
+D-259 made the bow `distance × 0.3`, floored at 14 and capped at 70. With corners (D-258) the spans it multiplies
+shrank — a variant hop is 130 pt between adjacent corners, not the 532 pt it used to be across whole screens — so
+the same factor produced a much tighter arch over a much shorter gap, and the arc read as a hoop rather than as a
+route.
+
+### The rule
+
+The factor is **0.18**, the floor **10** and the cap **48**. Measured on the drawn links: a 130 pt variant hop now
+rises **17.5 pt** instead of 29, and a 350 pt hand-off rises **36 pt** instead of 52. The properties D-259 set are
+unchanged — the bow is still proportional to the distance, still perpendicular to the travel, still up for a link
+going across and left for one going down, and still shifted rather than flattened when a screen blocks it.
+
+**Why the number moved and the shape did not:** the curvature is a curve of the *distance*, so changing the layout
+that produces the distances changes the arcs without anyone touching the factor. That is what happened between
+D-253 and D-258, and it is why the factor is now written down with the spans it was judged against.
+
+**Status:** decided by founder; one constant changed in `_curve`. Verified at 140 samples per link: no link crosses a
+screen, and every link still curves — the smallest rise is 17.5 pt.

@@ -43,7 +43,7 @@ def _curve(s, t, extra=0.0):
     control points sit at 40% and 60% of the span, so the curve leaves its corner in the direction it
     is travelling. `extra` shifts the bow when the default side turns out to be blocked."""
     dx, dy = t[0] - s[0], t[1] - s[1]
-    bow = -max(14.0, min(70.0, math.hypot(dx, dy) * 0.3)) + extra
+    bow = -max(10.0, min(48.0, math.hypot(dx, dy) * 0.18)) + extra
     if abs(dx) >= abs(dy):
         return (s[0] + dx * 0.4, s[1] + bow), (t[0] - dx * 0.4, t[1] + bow)
     return (s[0] + bow, s[1] + dy * 0.4), (t[0] + bow, t[1] - dy * 0.4)
@@ -166,7 +166,7 @@ def layer(figures, canvas, graph):
                 # link round a screen standing in the gap
                 # the natural bow first, then the same pair pushed the other way if a screen stands
                 # in it — `extra` shifts the bow the curve already has, rather than replacing it
-                for extra in (0.0, -55.0, 55.0):
+                for extra in (0.0, -38.0, 38.0):
                     c1, c2 = _curve(s_pt, t_pt, extra)
                     pts = _points(s_pt, c1, c2, t_pt)
                     hit = crossings(pts, {edge["from"], edge["to"]})
