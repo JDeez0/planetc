@@ -140,8 +140,15 @@ def layer(figures, canvas, graph):
     for label, step, fx, fy, fw, fh in frames:
         body.append(
             f'<div class="rank" style="left:{fx - 56:g}px; top:{fy - 74:g}px;'
-            f' width:{fw + 90:g}px; height:{fh + 108 + band:g}px">'
+            f' width:{fw + 90:g}px; height:{fh + 108:g}px">'
             f'<span class="rankn">{_esc(label)}</span></div>'
+        )
+        # **the commentary section hangs off the foot of the frame** — same width, same edge, its own
+        # box, so the reserved room is visible as a place to write rather than as empty space inside
+        # an outline. It carries nothing yet: the founder fills these in as the work goes on.
+        body.append(
+            f'<div class="comms" style="left:{fx - 56:g}px; top:{fy + fh + 34:g}px;'
+            f' width:{fw + 90:g}px; height:{band:g}px"></div>'
         )
 
     rects = {bid: (px, py, screen_w, screen_h) for bid, (px, py) in placed.items()}
@@ -310,8 +317,12 @@ def layer(figures, canvas, graph):
      things on this canvas allowed to be solid, and a filled frame made fourteen boxes of one page.
      The label sits in a page-coloured chip, so the outline is broken — transparent — wherever a
      word crosses it, which is why the id and the note look painted over the edge rather than on it. */
-  .rank { position:absolute; border:1px solid #FFFFFF3D; border-radius:18px;
-          background:transparent }  .rankn { position:absolute; left:20px; top:-15px; padding:0 10px; background:#08080C;
+  .rank { position:absolute; border:1px solid #FFFFFF3D; border-radius:18px 18px 0 0;
+          background:transparent }
+  /* the commentary section: the frame's foot, opened into a box. No top edge of its own, so the two
+     read as one frame with a footer rather than as two stacked boxes. */
+  .comms { position:absolute; border:1px solid #FFFFFF3D; border-top:none;
+           border-radius:0 0 18px 18px; background:transparent }  .rankn { position:absolute; left:20px; top:-15px; padding:0 10px; background:#08080C;
            font:600 22px/34px ui-monospace,SFMono-Regular,Menlo,monospace; color:#C6C6D8 }
 
   /* the figures keep their own markup; only the rulers leave, because a ruler per node is noise on

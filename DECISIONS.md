@@ -7322,3 +7322,25 @@ the screen sitting underneath it, which is the one thing a reader does not need 
 4. **The head of a row keeps only the screen and its variant count** in the row drawing.
 
 **Status:** decided by founder; three layers removed. Nothing about a screen's name, position or content changed.
+
+---
+
+## 2026-12-10 — The commentary band becomes a section you can see
+
+**Decision, founder.** *"add that section attached/below each frame for me to add commentary in eventually as we work
+on this. im just trying to get everything visually arranged correctly beforehand."*
+
+D-265 reserved 72 pt at the foot of every frame and put it **inside** the frame's outline, where an empty band and an
+empty frame look identical — the room existed but could not be seen, so the layout could not be judged.
+
+### The rule
+
+The reservation is now its own box, **attached under the frame**: same left and right edges, the frame's own 1 pt
+ink, square where it meets the frame and rounded at its foot, no top edge of its own so the two read as one frame
+with a footer. One horizontal rule separates them. It holds nothing — it is a place to write, and what goes in it is
+the founder's to fill as the work goes on.
+
+Its depth stays one number, `commentBand` in `design/graph.json` (72 pt), so the section is the same height on a
+one-screen frame and on the fourteen-panel one, and changing it changes every frame at once.
+
+**Status:** decided by founder; drawn. Nothing about a screen, a frame or a link changed.
