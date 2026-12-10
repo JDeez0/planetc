@@ -268,11 +268,11 @@
       "source": "D-95 step 1 — a W rises from the bottom"
     },
     {
-      "from": "S3",
+      "from": "S3b",
       "to": "S3c",
       "trigger": "swipe up · no hold",
       "kind": "variant",
-      "source": "D-95 step 4 — without a hold the same swipe throws at the sun; D-219 draws the drop on it. (S3b was drawn as the intermediate swipe, and it is not a step's first screen, so it cannot be the source of a branch.)"
+      "source": "D-95 step 4 — without a hold the same swipe throws at the sun; D-219 draws the drop on it. S3c is the *next* state after the dub exists (S3b), not a second option alongside it, so it chains from S3b rather than branching from the step's anchor"
     },
     {
       "from": "S7",

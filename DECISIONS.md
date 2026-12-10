@@ -6942,3 +6942,52 @@ reachable (`scrollTop` 14,671 of a 14,671 maximum), the horizontal axis works at
 `scale()` with no translation.
 
 **Status:** decided by founder; rebuilt and measured by assistant. Nothing on the canvas itself changed.
+
+---
+
+## 2026-12-10 — A variant that follows a variant chains from it; only a choice branches
+
+**Decision, founder.** *"if a screen variant appears after another variant but isnt in a situation where there
+was more than one option to take etc, that screen's connection should be going to the previous variant that
+preceded it not the original screen variant (because then realistically that would mean that theres a way to
+get to the third screen while skipping the second. for instance on screen s3, s3c should not be connected to s3
+but instead s3b."*
+
+D-253 said a variant branches off its step's anchor and off nothing else. That was too wide: it made `S3c`
+reachable from `S3` directly, which claims a route that skips `S3b` — a route that does not exist. This entry
+supersedes D-253 item 3 only.
+
+### The rule
+
+1. **Two variants are two different things, and the drawing tells them apart.**
+   - **A choice** — several alternatives at the same moment, any one of which may be taken — branches off the
+     step's anchor, and the alternatives do not connect to each other. `S7 → S7b` (a wider arc) and
+     `S7 → S7c` (the throw landing) are choices at one moment; neither is a step on the way to the other.
+   - **A sequence** — the next state, which only exists because the previous one happened — **chains from the
+     variant that precedes it**. `S3 → S3b → S3c`: the dub has to exist before it can be thrown, so `S3c`
+     hangs off `S3b`, not off `S3`.
+2. **The test is whether the earlier state must be passed through.** If a line drawn from the anchor would
+   imply a route that skips a state, the line is wrong and belongs on the state before it.
+3. **A step's hand-off still leaves from its first screen** (D-253 item 1): chaining is how a step's *own*
+   states join up, and it never moves the exit.
+
+**Status:** decided by founder; `design/graph.json` corrected. `S3b → S3c` replaces `S3 → S3c`; no other edge
+changed.
+
+---
+
+## 2026-12-10 — A row is labelled with its screen, not with a count
+
+**Decision, founder.** *"we need to label the rows also according to the screen numbers so the row containing
+screen s3 should be labelled s3 etc."*
+
+A step's frame carried a step number, 1…12 — a second numbering of the same thing, and one nobody reads. The
+frame now carries **the id of the step's first screen**: the row holding `S3` says `S3`, the row holding `S11`
+says `S11`, and the plan sheet's three lines are all under `S5`. The frame's note stays beside it.
+
+The reason is that the screen id is what every other document in the repo already uses — `SESSIONS.md`,
+`BRIEFS.md`, `QUESTIONS.md`, `design/graph.json` — so a label that repeats it makes the canvas and the register
+speak the same language, and one that counts instead introduces a translation nobody needs.
+
+**Status:** decided by founder; `scripts/graphview.py` changed. The id is printed in the ink a name deserves,
+where the number was nearly invisible.

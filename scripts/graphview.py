@@ -64,7 +64,9 @@ def layer(figures, canvas, graph):
                 placed[beat_id] = (margin + i * (screen_w + gap_x), y)
             widest = max(widest, len(line) * screen_w + (len(line) - 1) * gap_x)
             y += pitch
-        frames.append((index, step, margin, top, widest, (y - gap_y) - top))
+        # **the frame is labelled with its screen, not with a count**: the row holding S3 says `S3`.
+        # A step number was a second numbering of the same thing, and the founder reads screens.
+        frames.append((ids[0], step, margin, top, widest, (y - gap_y) - top))
         y += step_gap
 
     world_w = max([margin + f[4] for f in frames] + [margin]) + margin
@@ -72,11 +74,11 @@ def layer(figures, canvas, graph):
 
     # ---- the world: frames, then links underneath, then the nodes themselves ----------------
     body = []
-    for index, step, fx, fy, fw, fh in frames:
+    for label, step, fx, fy, fw, fh in frames:
         body.append(
             f'<div class="rank" style="left:{fx - 56:g}px; top:{fy - 74:g}px;'
             f' width:{fw + 90:g}px; height:{fh + 108:g}px">'
-            f'<span class="rankn">{index + 1}</span>'
+            f'<span class="rankn">{_esc(label)}</span>'
             f'<span class="rankd">{_esc(step.get("note"))}</span></div>'
         )
 
@@ -218,7 +220,7 @@ def layer(figures, canvas, graph):
      page's ink. The step number is the only thing in the canvas allowed to be that quiet. */
   .rank { position:absolute; border:1px solid #191922; border-radius:18px;
           background:#0D0D13; }  .rankn { position:absolute; left:20px; top:-11px; padding:0 8px; background:#08080C;
-           font:600 13px/22px ui-monospace,SFMono-Regular,Menlo,monospace; color:#5C5C6B }
+           font:600 13px/22px ui-monospace,SFMono-Regular,Menlo,monospace; color:#9A9AB0 }
   .rankd { position:absolute; left:56px; top:-9px; padding:0 8px; background:#08080C;
            font:400 13px/22px -apple-system,system-ui,sans-serif; color:#4B4B58;
            white-space:nowrap }
@@ -262,7 +264,7 @@ def layer(figures, canvas, graph):
   .linkl.v { fill:#4A4A57 }
   .linkl.vert { text-anchor:middle }
 
-  #glegend { position:fixed; left:26px; bottom:22px; z-index:6; max-width:640px;
+  #glegend { position:fixed; right:26px; top:22px; z-index:6; max-width:620px;
              background:#0E0E15ED; border:1px solid #1D1D26; border-radius:12px;
              padding:12px 16px; color:#7E7E8C; font-size:12.5px; line-height:1.6 }
   /* **zoom has its own control** (D-254): the wheel is left to scroll, so the one thing it cannot
@@ -357,7 +359,9 @@ def layer(figures, canvas, graph):
     const r = g.getBoundingClientRect();
     const wx = (g.scrollLeft + e.clientX - r.left) / z;
     const wy = (g.scrollTop + e.clientY - r.top) / z;
-    zoomTo(z * Math.exp(-e.deltaY * (e.deltaMode === 1 ? 0.06 : 0.01)), wx, wy);
+    // a third of the first rate: a pinch arrives as a stream of small deltas, so the exponent is
+    // what decides whether the drawing creeps or leaps (founder, 10 Dec)
+    zoomTo(z * Math.exp(-e.deltaY * (e.deltaMode === 1 ? 0.02 : 0.0032)), wx, wy);
   }, { passive: false });
 
   // dragging pans through the same scroll position, so a drag and a scrollbar cannot disagree
