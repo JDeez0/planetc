@@ -322,17 +322,28 @@ def layer(figures, canvas, graph):
     x: (g.scrollLeft + g.clientWidth / 2) / z,
     y: (g.scrollTop + g.clientHeight / 2) / z,
   });
-  function anchorTo(wx, wy) {
+  // centre a world point in the view — for `fit`, `reset` and the zoom buttons, where "the middle"
+  // is the right thing to hold still
+  function centreOn(wx, wy) {
     g.scrollLeft = wx * z - g.clientWidth / 2;
     g.scrollTop = wy * z - g.clientHeight / 2;
   }
-  function zoomTo(next, wx, wy) {
+  /**
+   * **Zoom holds a point still where it already is, and never centres it.** `vx`/`vy` are the point's
+   * offset inside the viewport; a pinch or a ctrl+wheel passes the cursor's, so the drawing grows
+   * around the cursor and the picture does not move. Leaving them out centres the point instead,
+   * which is right for a button and wrong for a pinch: it drags the content toward the middle of the
+   * window on every event, which reads exactly like the canvas scrolling while it zooms.
+   */
+  function zoomTo(next, wx, wy, vx, vy) {
     next = clamp(next, MIN, MAX);
     if (next === z) return;
     if (wx === undefined) { const c = centre(); wx = c.x; wy = c.y; }
     z = next;
     scale();
-    anchorTo(wx, wy);
+    if (vx === undefined) { vx = g.clientWidth / 2; vy = g.clientHeight / 2; }
+    g.scrollLeft = wx * z - vx;
+    g.scrollTop = wy * z - vy;
   }
   function reset() {
     // a book opens at a readable width: the whole canvas fitted across the window, at the top of
@@ -341,13 +352,13 @@ def layer(figures, canvas, graph):
     const q = new URLSearchParams(location.search);
     z = clamp(+(q.get('z') || Math.min(0.72, (g.clientWidth - 60) / W)), MIN, MAX);
     scale();
-    if (q.has('x') || q.has('y')) anchorTo(+(q.get('x') || 0), +(q.get('y') || 0));
+    if (q.has('x') || q.has('y')) centreOn(+(q.get('x') || 0), +(q.get('y') || 0));
     else { g.scrollLeft = 0; g.scrollTop = 0; }
   }
   function fit() {
     z = clamp(Math.min((g.clientWidth - 80) / W, (g.clientHeight - 80) / H), MIN, MAX);
     scale();
-    anchorTo(W / 2, H / 2);
+    centreOn(W / 2, H / 2);
   }
 
   // **pinch and ctrl+wheel zoom; every other wheel scrolls.** A trackpad pinch arrives as a wheel
@@ -357,11 +368,12 @@ def layer(figures, canvas, graph):
     if (!e.ctrlKey) return;
     e.preventDefault();
     const r = g.getBoundingClientRect();
-    const wx = (g.scrollLeft + e.clientX - r.left) / z;
-    const wy = (g.scrollTop + e.clientY - r.top) / z;
+    const vx = e.clientX - r.left, vy = e.clientY - r.top;
+    const wx = (g.scrollLeft + vx) / z;
+    const wy = (g.scrollTop + vy) / z;
     // a third of the first rate: a pinch arrives as a stream of small deltas, so the exponent is
     // what decides whether the drawing creeps or leaps (founder, 10 Dec)
-    zoomTo(z * Math.exp(-e.deltaY * (e.deltaMode === 1 ? 0.02 : 0.0032)), wx, wy);
+    zoomTo(z * Math.exp(-e.deltaY * (e.deltaMode === 1 ? 0.02 : 0.0032)), wx, wy, vx, vy);
   }, { passive: false });
 
   // dragging pans through the same scroll position, so a drag and a scrollbar cannot disagree
@@ -380,6 +392,13 @@ def layer(figures, canvas, graph):
   const stopDrag = () => { drag = null; g.classList.remove('drag'); };
   g.addEventListener('pointerup', stopDrag);
   g.addEventListener('pointercancel', stopDrag);
+
+  // the legend and the zoom box are fixed siblings of the canvas, not children of it, so a pinch
+  // with the cursor over one of them never reaches the handler above and falls through to the
+  // browser's own page zoom. This catches that case and nothing else.
+  document.addEventListener('wheel', e => {
+    if (e.ctrlKey && document.body.dataset.view === 'graph') e.preventDefault();
+  }, { passive: false });
 
   zoomIn.addEventListener('click', () => zoomTo(z * 1.25));
   zoomOut.addEventListener('click', () => zoomTo(z / 1.25));

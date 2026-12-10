@@ -6991,3 +6991,35 @@ speak the same language, and one that counts instead introduces a translation no
 
 **Status:** decided by founder; `scripts/graphview.py` changed. The id is printed in the ink a name deserves,
 where the number was nearly invisible.
+
+---
+
+## 2026-12-10 — A pinch holds the point under the cursor, and only that point
+
+**Correction, from the founder.** *"now pinching zooms in and out but for some reason it also scrolls which needs to be
+fixed."*
+
+D-254 item 4 claimed a pinch held the point under the cursor still. It did not. `zoomTo` passed the cursor's world
+point to `anchorTo`, and `anchorTo` **centres** what it is given — correct for a button, where the middle of the
+window is the right thing to hold, and wrong for a pinch, where the content was being dragged from the cursor
+toward the centre of the window on every event. That reads as the canvas scrolling while it zooms, and it was the
+whole of the reported fault.
+
+The two operations are now separate functions with separate names, because they are not the same operation:
+
+- **`centreOn(wx, wy)`** puts a world point in the middle of the view — `fit`, `reset`, and the `−`/`+` buttons.
+- **`zoomTo(z, wx, wy, vx, vy)`** puts a world point back at the viewport offset it already had, so the drawing
+  grows around the cursor and the picture does not move. `vx`/`vy` default to the centre, which is what makes the
+  buttons keep working without a second code path.
+
+A second, smaller fault was fixed with it: a pinch with the cursor over the info box or the zoom control fell
+through to the **browser's own page zoom**, because those two panels are fixed siblings of the canvas rather than
+children of it and never reached the canvas's handler. A document-level listener now takes ctrl+wheel for the whole
+page while the canvas is the active view, and leaves a plain wheel alone.
+
+**Measured after the fix:** six consecutive pinch steps with the cursor at (150, 700), reading the exact scale from
+the transform rather than the rounded percentage — the world point under the cursor moved by at most **0.015 pt**,
+which is rounding. Pinch over the legend is taken; a plain wheel over the legend is not; pinch on the canvas is
+taken; a plain wheel on the canvas is not.
+
+**Status:** defect confirmed by measurement and fixed; nothing else on the canvas changed.
