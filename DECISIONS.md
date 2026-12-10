@@ -7418,3 +7418,49 @@ Verified across all seventeen links and all eleven vertical labels: nothing cros
 than 29.5 pt to a frame border.
 
 **Status:** decided by founder; `_curve` and the label offset changed. No link, screen or route changed.
+
+---
+
+## 2026-12-10 — The audit's blockers: four screens painting black, a sheet that was never filled, and 65 shared ids
+
+**Decision, founder.** *"examine everything thoroughly and critically to ensure that what we have created is a robust
+system… not that a rule is just applied to a specific screen… ready for many changes and should stay robust and visually
+coherent."*
+
+An independent read of the two generators found defects that were **already in the committed page**, not merely risks.
+Each was confirmed against the generated HTML before it was touched.
+
+### Fixed
+
+1. **Four screens painted black.** The card branch rebound `base` — the page's own background colour — to a list of
+   gridline numbers, so `10A`, `10B`, `11A` and `11B` emitted `fill="[274, 314, 354, 394]"` and fell back to SVG's
+   initial black. The identical fault had been found and fixed on the sheet branch as `base_y`; it survived 1,000 lines
+   later.
+2. **The demonstrated sheet was never filled.** `filled = which == "S5b"` compared against the id from **before** the
+   D-264 rename, so it could never be true: `5B` drew empty, with no red swatch, no `math`, no `study` — C-071 and
+   C-072 were never drawn, and `6A`'s note described a colour that screen never chose. It compares on the id's letter
+   now, and the branch validates its copy slot instead of discarding it.
+3. **65 of 147 SVG ids were duplicated.** Every figure is emitted **twice** (rows and canvas) and the branches kept
+   hand-written id spaces (`uid = "S6"`, `"blob"`, `"S7b"`), so `bornplanet-…` was defined six times and a gradient
+   could be answered by another screen's — the exact fault D-207 records. Ids are now the screen plus the branch, and
+   the canvas copy is suffixed at the embedding boundary. 0 duplicates, 0 unresolved references.
+4. **A missing token is now a build error.** 103 call sites still pass a hard-coded fallback, and several copies are
+   already stale (`arc.radius` 210 against the token's 450, `chrome.calendar.width` 336 against 352, `color.sheetPlan`
+   `#E3AC83` against `#DBAD8B`). No fallback is reachable today, so `token()` raises instead of reverting the drawing
+   to an abandoned value.
+5. **The page depended on the machine's clock.** `date.today()` and `strftime('%b')` meant the sheet changed daily and
+   its month name changed with the locale, while three other places hard-coded `Dec` and `8`. One `DEMO_DATE` feeds
+   all of them; two runs are byte-identical, and no longer only within one day.
+6. **Notes no longer attach to the wrong screen**: a sentence appended in `born` put "styled as the System's planets
+   are" on `11A`, the one screen where the planet is not. `steps[].n` — read by nothing, counted from 1 where its index
+   counted from 0 — is deleted.
+
+### Recorded, not fixed, and why
+
+`paper.py` is one 2,200-line `main()` with 23 per-kind branches and ~2,000 lines of shared mutable locals; the canvas
+layer is clean by comparison (no screen ids in it, deterministic, config-driven). The remaining structural debts are
+listed in `SESSIONS.md` with their cost, and the first of them — **two inventories** (`BEATS` and `graph.json`) with
+no cross-check, so a new screen can silently vanish from the canvas — is the one to fix before the next screen is
+added.
+
+**Status:** decided by founder, audited and repaired by assistant. Nothing about a screen's design changed.

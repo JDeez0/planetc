@@ -422,6 +422,17 @@ S5b beside S5, S7b and S7c beside S7. A variant is detail on its parent, not a n
 """
 
 
+# **every fallback is recorded, because a fallback is a silent lie about the manifest.** 103 call
+# sites still pass one, and several of those copies are already stale — `arc.radius` 210 against a
+# token of 450, `chrome.calendar.width` 336 against 352, `color.sheetPlan` `#E3AC83` against
+# `#DBAD8B`. Renaming a token would have reverted the drawing to an abandoned value with no error.
+TOKEN_FALLBACKS = []
+
+
+# the demonstrated date, wherever a screen shows one
+DEMO_DATE = {"month": "Dec", "day": 8}
+
+
 def token(node, path, default=None):
     """`design/tokens.json` mixes nested groups with dotted *keys* (`chrome.button.height`), so at
     each step the whole remaining path is tried as one key before it is split."""
@@ -438,7 +449,13 @@ def token(node, path, default=None):
         node = node.get("$value", default)
     if isinstance(node, dict):
         node = node.get("value", default)
-    return default if node is None else node
+    if node is None:
+        # No fallback is ever used today — all 103 call sites name tokens that exist — so this can be
+        # a build error rather than a warning: a renamed token must stop the generator instead of
+        # quietly reverting the drawing to a value someone abandoned.
+        TOKEN_FALLBACKS.append(path)
+        raise SystemExit(f"paper: token `{path}` does not exist in design/tokens.json")
+    return node
 
 
 def copies():
@@ -684,12 +701,17 @@ def main(argv):
             elif kind == "sheet":
                 # the surface (a blurred rim and a shaded fill) then the form inside it (D-155/156)
                 _, element, copy_id, which = item
-                filled = which == "S5b"      # the demonstrated plan: a title, a description, a red chosen
+                # **the demonstration is the second drawing of the sheet, and it is `5B`.** This
+                # compared against `S5b`, the id before D-264 renamed everything, so it was never
+                # true: the filled sheet has been drawing empty, with no red swatch, no `math` and
+                # no `study` (C-071, C-072), and 6A's note describing the colour it chose was about a
+                # choice that screen never made.
+                filled = which.endswith("B")   # the demonstrated plan: a title, a description, a red chosen
                 # Every id in this document is shared by all thirteen panels, and an SVG id is
                 # document-wide: with a bare `sheetfill`, S5's blue gradient answered for S5b's red one
                 # and the second sheet drew blue while the file said otherwise. The suffix makes each
                 # panel's defs its own (D-207).
-                uid = which
+                uid = f"{beat_id}-{which}"
                 row = layout["elements"][element]
                 (xa, xv), = [(k, v) for k, v in row["x"].items()]
                 (ya, yv), = [(k, v) for k, v in row["y"].items()]
@@ -1325,9 +1347,11 @@ def main(argv):
                         # the due line: today, and 11:59 pm. **With the toggle on they are the values in
                         # force, so they are black; with it off the line is still there, greyed** — the
                         # box keeps its three rows and its place on the grid either way (founder, 8 Dec)
-                        import datetime
-                        now = datetime.date.today()
-                        when = f"{now.strftime('%b')} {now.day}"
+                        # **the sheet must not depend on the machine's clock.** This was
+                        # `date.today()` and `strftime('%b')`, so the page changed daily and its month
+                        # name changed with the locale, while three other places hard-coded `Dec` and
+                        # `8`. One constant now feeds every demonstrated date (D-271).
+                        when = f"{DEMO_DATE['month']} {DEMO_DATE['day']}"
                         if control == "example_when_off":
                             inner = (f'<span class="off">{esc(when)}</span>'
                                      f'<span class="off">11:59 pm</span>')
@@ -1544,7 +1568,7 @@ def main(argv):
                 # and the purple passes over it, rather than two bright colours fighting
                 a = token(tokens, "color.blob.purple", "#A96BFF")
                 b = token(tokens, "color.blob.deep", "#1B3A8F")
-                uid = "blob"                          # this panel's own id space, as every branch keeps
+                uid = f"{beat_id}-blob"              # the id is the screen plus the branch (D-271)
                 # **80 pt across, its left edge on the x = 1 line** (founder, 8 Dec), and the line
                 # beneath it left-justified to the same edge — the two elements share one left column
                 r = token(tokens, "chrome.mark.diameter", 80) / 2
@@ -1703,7 +1727,7 @@ def main(argv):
                 (xa, xv), = [(k, v) for k, v in row["x"].items()]
                 (ya, yv), = [(k, v) for k, v in row["y"].items()]
                 base_y = down(yv)
-                uid = "card-" + which
+                uid = f"{beat_id}-card-{which}"
                 inset = token(tokens, "chrome.field.margin", 32)
                 margin_r = token(tokens, "chrome.field.marginRight", 40)
                 row_h = token(tokens, "chrome.card.row", 56)
@@ -1728,9 +1752,12 @@ def main(argv):
                 asc = line_h * 0.78                      # where the baseline sits inside the line box
                 pad_v = token(tokens, "chrome.card.padV", 20)
                 first_base = canvas["height"] - 15 * 40  # gridline 15, counting up from the foot
-                base = [first_base + 40 * i for i in range(4)]
-                top = base[0] - asc - pad_v
-                ph = (base[3] + line_h - asc + pad_v) - top
+                # **not `base`**: that is the page's own background colour, and rebinding it here
+                # made every card screen paint its `fill` with a list of gridline numbers. The same
+                # fault was found and fixed on the sheet branch as `base_y`; it survived here.
+                card_bases = [first_base + 40 * i for i in range(4)]
+                top = card_bases[0] - asc - pad_v
+                ph = (card_bases[3] + line_h - asc + pad_v) - top
                 rail_l = px + inset
                 # **the card's right edge is the x = 8 gridline** (founder, 8 Dec), so everything
                 # right-aligned on it nestles against 320 rather than stopping short of it
@@ -1766,7 +1793,7 @@ def main(argv):
                     xx = rail_l if x is None else x
                     ww = (rail_r - rail_l) if width is None else width
                     texts.append(
-                        f'<div class="copy" style="top:{base[i] - size * 1.41 * 0.78:g}px; left:{xx:g}px;'
+                        f'<div class="copy" style="top:{card_bases[i] - size * 1.41 * 0.78:g}px; left:{xx:g}px;'
                         f' width:{ww:g}px; font-size:{size:g}px; line-height:{size * 1.41:g}px;'
                         f' font-weight:400; color:{colour}; white-space:pre-wrap;'
                         f' text-align:{align}">{html.escape(text)}</div>'
@@ -1786,7 +1813,7 @@ def main(argv):
                 radius = token(tokens, "chrome.badge.radius", 4)
                 digit = body_size * 0.6
                 badge_x = rail_r - digit - 6 - side
-                badge_y = base[0] - body_size * 0.7 / 2 - side / 2
+                badge_y = card_bases[0] - body_size * 0.7 / 2 - side / 2
                 # **The counter's grey, lightened, as a solid colour** (founder, 8 Dec): the same tile
                 # the System wears, one step lighter so it belongs on a light card, and *not* an
                 # opacity — a fill that borrowed the card behind it would change with the planet.
@@ -1816,7 +1843,7 @@ def main(argv):
                 # half a cap height — not on the line box's middle. That is the difference the founder
                 # could see against `Gate:` (8 Dec).
                 cap = body_size * 0.7
-                cy = base[3] - cap / 2
+                cy = card_bases[3] - cap / 2
                 gate_lbl = W.get("C-101", "Gate:")
                 texts.append(
                     f'<div class="copy" style="top:{cy - body_size * 0.7:g}px; left:{rail_l:g}px;'
@@ -1857,7 +1884,7 @@ def main(argv):
                 # S7b draws the same span from `arc.radiusWide`, so the apex holds still and the ends
                 # rise to a sagitta of 40, and lights the red from **inside** the cup (D-209).
                 wide = item[1] == "wide"        # S7b is the only lit arc
-                uid_arc = "S7b" if wide else "S7"   # one id per panel (D-207)
+                uid_arc = f"{beat_id}-arc"          # unique per screen, not per variant (D-271)
                 span = token(tokens, "arc.span", 300)          # fixed horizontal space (D-211)
                 radius = token(tokens, "arc.radius", 210)      # one shape, both beats (D-211)
                 wide_width = token(tokens, "arc.segment.width", 22)
@@ -2029,7 +2056,7 @@ def main(argv):
                 # the planet is born in the colour S5b chose — the picker's red — so the plan that was
                 # just made and the body that appears from it are visibly the same thing (D-203)
                 born_colour = token(tokens, "color.sheetPlan", "#DBAD8B")   # the same orange as its sheet (D-213)
-                uid = "S7" if item[1] == "lift" else "S6"   # one id per panel, as above (D-207)
+                uid = f"{beat_id}-born"             # unique per screen, as above (D-271)
                 body.append(
                     f'<defs><radialGradient id="bornplanet-{uid}" cx="0.34" cy="0.30" r="0.9">'
                     f'<stop offset="0" stop-color="{born_colour}"/>'
@@ -2075,7 +2102,9 @@ def main(argv):
                     body.append(
                         f'<circle cx="{px:g}" cy="{py:g}" r="{born / 2:g}" fill="url(#bornplanet-{uid})"/>'
                     )
-                notes.append(item[2] + ("" if item[1] == "vanish" else " · styled as the System's planets are (D-200)"))
+                # the note belongs to its own item. Appending a sentence here put "styled as the
+                # System's planets are" on the one screen whose planet is not (11A).
+                notes.append(item[2] or "")
             elif kind == "drop":
                 # A teardrop on a body: a share of that body's diameter long, its centre `drop.inset` of
                 # the radius out at `drop.angle`, turned `drop.turn` clockwise (D-217…D-219). The planet's
@@ -2159,7 +2188,7 @@ def main(argv):
         panels[-1]["panels"].append(panel)
 
     unstaged = (
-        "Not drawn, by design: the star field, the planets, the sheet's stack, the blur, the tab bar. "
+        "Not drawn, by design: the star field, the sheet's stack, and every blur. "
         "They are derived or chrome, and the render is their truth."
         if not missing else
         "Missing from the data: " + html.escape(", ".join(missing))
@@ -2206,6 +2235,10 @@ def main(argv):
                 .replace('<body data-grid="off" data-labels="on">',
                          '<body data-grid="off" data-labels="on" data-view="graph">'))
     OUT.write_text(page)
+
+    if TOKEN_FALLBACKS:
+        for path in dict.fromkeys(TOKEN_FALLBACKS):
+            print(f"  TOKEN MISSING: {path} — fell back to a hard-coded value")
 
     print(f"paper: {len(panels)} beats → {OUT.relative_to(ROOT)}")
     if missing:

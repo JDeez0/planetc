@@ -104,10 +104,6 @@ def layer(figures, canvas, graph):
     # not a thing to draw.
     band = float(cfg.get("commentBand", 72))
     step_gap = float(cfg.get("stepGap", 130))
-    # the caption is type, and the browser's type is not SF Pro: an estimate, deliberately generous,
-    # so a long note never lands on the screen beneath it
-    caption_h = float(cfg.get("captionHeight", 130))
-    pitch = screen_h + caption_h + gap_y
 
     # **the flow reads downwards, like the lines of a book** (D-252). A step is one line; the line is
     # only as long as the step has screens, so a screen with no variants is one screen wide and a step
@@ -260,6 +256,12 @@ def layer(figures, canvas, graph):
         sockets = "".join(f'<i class="sock {c}"></i>'
                           for c in ("tl", "tr", "bl", "br") if c in used_corners.get(beat_id, ()))
         marked = html_text.replace('<div class="shot">', f'<div class="shot">{sockets}', 1)
+        # **the page holds every figure twice** — once in the row drawing, once here — so ids and the
+        # `url(#…)` references to them are suffixed for this copy. Without it the two copies shared a
+        # document-wide id space: 65 of 147 ids were duplicated and `bornplanet-…` was defined six
+        # times, so a gradient could be answered by another screen's (the fault D-207 records).
+        marked = re.sub(r'id="([^"]+)"', lambda m: f'id="{m.group(1)}-g"', marked)
+        marked = re.sub(r'url\(#([^)]+)\)', lambda m: f'url(#{m.group(1)}-g)', marked)
         nodes.append(
             f'<div class="node" data-beat="{_esc(beat_id)}" '
             f'style="left:{nx:g}px; top:{ny:g}px">{marked}</div>'

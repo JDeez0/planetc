@@ -12,58 +12,21 @@
     "stepGap": 210,
     "margin": 170,
     "maxLine": 5,
-    "captionHeight": 395,
     "commentBand": 100
   },
   "steps": [
-    {
-      "n": 1,
-      "note": "the wordmark"
-    },
-    {
-      "n": 2,
-      "note": "the premise"
-    },
-    {
-      "n": 3,
-      "note": "the star"
-    },
-    {
-      "n": 4,
-      "note": "the first dub"
-    },
-    {
-      "n": 5,
-      "note": "what a plan is"
-    },
-    {
-      "n": 6,
-      "note": "the plan sheet, and every panel it opens"
-    },
-    {
-      "n": 7,
-      "note": "the plan becomes a planet"
-    },
-    {
-      "n": 8,
-      "note": "the arc and the hand"
-    },
-    {
-      "n": 9,
-      "note": "the letting go"
-    },
-    {
-      "n": 10,
-      "note": "the app itself, bar visible"
-    },
-    {
-      "n": 11,
-      "note": "the planet card"
-    },
-    {
-      "n": 12,
-      "note": "the main screen, and the concept"
-    }
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {},
+    {}
   ],
   "nodes": [
     {

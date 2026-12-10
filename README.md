@@ -7,7 +7,7 @@ A lifetime score, a log of everything you threw, and no accounts — the data is
 yours, in your own iCloud.
 
 **Status:** design. No product code — that is a decision (D-104, narrowing D-23), not an unfinished
-job. **270 decisions** in `DECISIONS.md`: the product rules (D-1…D-99), the method and the render
+job. **271 decisions** in `DECISIONS.md`: the product rules (D-1…D-99), the method and the render
 pipeline (D-100…D-116), the atmosphere and the reference screens (D-117…D-194), the craft archive
 `reference/` (D-195), and the arc family's detail (D-196…D-237). Five screens are rendered and
 `scripts/verify.py` measures them; one token is locked. What is next is the loop told step by step in
