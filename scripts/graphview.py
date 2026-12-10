@@ -33,19 +33,20 @@ def _corners(x, y, w, h):
     return [("tl", (x, y)), ("tr", (x + w, y)), ("bl", (x, y + h)), ("br", (x + w, y + h))]
 
 
-def _curve(s, t, bow=0.0):
-    """Control points, pushed along whichever axis the two corners are furthest apart on. Two corners
-    on the same horizontal get a straight line; two on the same vertical get a straight one; a
-    diagonal gets a bow that leaves its corner along its own edge and arrives the same way.
+def _curve(s, t, extra=0.0):
+    """A cubic whose **bow is proportional to the distance it has to cover** — that is the curvature
+    the sheet has always had, and a link between two corners that happen to line up must still curve,
+    or the row reads as a rule rather than as a route.
 
-    `bow` moves both control points sideways from that axis, which is the only way a link gets past a
-    screen standing between the two it joins — `S5`'s hand-off has its own fourteen panels below it."""
+    The bow is perpendicular to the travel: **up** for a link going across, **left** for one going
+    down, which keeps every cable on the same side and lets the label sit on the outside of it. The
+    control points sit at 40% and 60% of the span, so the curve leaves its corner in the direction it
+    is travelling. `extra` shifts the bow when the default side turns out to be blocked."""
     dx, dy = t[0] - s[0], t[1] - s[1]
+    bow = -max(14.0, min(70.0, math.hypot(dx, dy) * 0.3)) + extra
     if abs(dx) >= abs(dy):
-        k = max(60.0, min(240.0, abs(dx) * 0.35)) * (1 if dx >= 0 else -1)
-        return (s[0] + k, s[1] + bow), (t[0] - k, t[1] + bow)
-    k = max(48.0, min(210.0, abs(dy) * 0.3)) * (1 if dy >= 0 else -1)
-    return (s[0] + bow, s[1] + k), (t[0] + bow, t[1] - k)
+        return (s[0] + dx * 0.4, s[1] + bow), (t[0] - dx * 0.4, t[1] + bow)
+    return (s[0] + bow, s[1] + dy * 0.4), (t[0] + bow, t[1] - dy * 0.4)
 
 
 def _pref(name_s, name_t, dx, dy):
@@ -162,15 +163,15 @@ def layer(figures, canvas, graph):
                 dx_c, dy_c = t_pt[0] - s_pt[0], t_pt[1] - s_pt[1]
                 # a straight run first, then the same pair bowed either way: the bow is what gets a
                 # link round a screen standing in the gap
-                bows = (0.0,) if abs(dx_c) < 1 or abs(dy_c) < 1 and abs(dy_c) < 1 else (0.0,)
-                bows = (0.0, -70.0, 70.0) if abs(dy_c) >= abs(dx_c) else (0.0, -46.0, 46.0)
-                for bow in bows:
-                    c1, c2 = _curve(s_pt, t_pt, bow)
+                # the natural bow first, then the same pair pushed the other way if a screen stands
+                # in it — `extra` shifts the bow the curve already has, rather than replacing it
+                for extra in (0.0, -55.0, 55.0):
+                    c1, c2 = _curve(s_pt, t_pt, extra)
                     pts = _points(s_pt, c1, c2, t_pt)
                     hit = crossings(pts, {edge["from"], edge["to"]})
                     travel = math.hypot(dx_c, dy_c)
                     cost = (hit * 100000 + travel + _pref(name_s, name_t, dx_c, dy_c)
-                            + abs(bow) * 2)
+                            + abs(extra) * 2)
                     if best is None or cost < best[0]:
                         best = (cost, s_pt, t_pt, c1, c2, name_s, name_t, pts)
         _, s_pt, t_pt, c1, c2, name_s, name_t, pts = best

@@ -7058,3 +7058,37 @@ through a screen.** The spine reads `bl → tl` for all eleven hand-offs, `S11 �
 back up the page, and all six variants read `tr → tl` — including the founder's own example, `S3b.tr → S3c.tl`.
 
 **Status:** decided by founder; routing rebuilt by assistant. No screen, word or step changed.
+
+---
+
+## 2026-12-10 — Every link curves, by an amount proportional to its own length
+
+**Decision, founder.** *"maintain the curvature style you had on the lines tho, every line should be curved the
+proper amount for its respective distance."*
+
+Choosing corners (D-258) had a side effect nobody asked for: when two corners lined up — which is most of them,
+since a row is horizontal and the spine is vertical — the curve collapsed to a **straight line**, and a column of
+`bl → tl` hand-offs read as a rule down the page rather than as a route. The old sheet had every link arcing.
+
+### The rule
+
+1. **The bow is proportional to the distance covered.** `bow = distance × 0.3`, floored at 14 so the shortest hop
+   is still visibly a hop, and capped at 70 so a long link does not swing out of its own step. Short variant hops
+   therefore curve a little and the hand-offs curve more — 29 pt of rise across a 130 pt gap, 52 pt across the
+   350 pt one.
+2. **The bow is perpendicular to the travel and always the same way**: **up** for a link going across,
+   **left** for one going down, which keeps every cable on one side of its route and puts the label on the
+   outside of the arc.
+3. **The control points sit at 40 % and 60 % of the span**, so a link leaves its corner travelling in the
+   direction it is going instead of doubling back, and the curve is symmetric.
+4. **A blocked link shifts its bow rather than losing it.** The fallback is the same curve pushed 55 pt the other
+   way, so it stays curved in every case.
+
+### Verified
+
+All seventeen links sampled at 140 points: **none passes through a screen**, and **none is effectively straight**
+— the smallest bow is 29.2 pt, and the flat-line check (deviation from the straight chord) returns no link under
+3 pt.
+
+**Status:** decided by founder; `_curve` in `scripts/graphview.py` rebuilt. No screen, corner choice or label
+changed.
