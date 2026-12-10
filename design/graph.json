@@ -12,7 +12,8 @@
     "stepGap": 130,
     "margin": 170,
     "maxLine": 5,
-    "captionHeight": 395
+    "captionHeight": 395,
+    "commentBand": 72
   },
   "steps": [
     {

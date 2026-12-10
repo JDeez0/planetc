@@ -623,6 +623,33 @@ def main(argv):
                     f'{re.sub(r"\*(.+?)\*", r"<em>\1</em>", re.sub(r"_(.+?)_", r"<u>\1</u>", html.escape(text).replace("\\n", "<br>")))}</div>'
                 )
                 notes.append(f"{copy_id} · {element}")
+            elif kind == "button":
+                # **the capsule** — the `continue` control, which four beats declared and no branch
+                # ever drew: `buttons` was created, joined into every figure and never appended to, so
+                # Screen 1A, 2A, 3C and 7C were all missing the only control they have.
+                # Drawn at life size from `chrome.button.height`, outline only (D-136), its right edge
+                # on the x = 9 line (`design/layout.json`), its label's baseline on the grid. The
+                # capsule is centred on the text's optical middle, which is half a cap height above a
+                # baseline — the same rule the counter's badge follows (D-143).
+                _, element, copy_id = item
+                row = layout["elements"].get(element)
+                text = words.get(copy_id)
+                if not row or text is None:
+                    missing.append(f"{beat_id}: {copy_id} / {element}")
+                    continue
+                (xa, xv), = [(k, v) for k, v in row["x"].items()]
+                (ya, yv), = [(k, v) for k, v in row["y"].items()]
+                pill_h = token(tokens, "chrome.button.height", 44)
+                size = token(tokens, "type.size.statement.size", 22)
+                pad = token(tokens, "chrome.pill.padX", 18)
+                centre = down(yv) - size * 0.34
+                buttons.append(
+                    f'<div class="cap" style="right:{canvas["width"] - xv:g}px;'
+                    f' top:{centre - pill_h / 2:g}px; height:{pill_h:g}px;'
+                    f' padding:0 {pad:g}px; font-size:{size:g}px">'
+                    f'<span>{html.escape(text)}</span></div>'
+                )
+                notes.append(f"{copy_id} · {element}")
             elif kind == "sun":
                 _, element = item
                 row = layout["elements"][element]

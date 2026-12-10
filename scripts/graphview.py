@@ -89,6 +89,10 @@ def layer(figures, canvas, graph):
     gap_y = float(cfg.get("gapY", 90))
     margin = float(cfg.get("margin", 170))
     max_line = int(cfg.get("maxLine", 5))
+    # an inch of empty frame under the screens, spanning the whole frame, kept for the founder's
+    # commentary (founder, 10 Dec). It is inside the outline and holds nothing: a place to write,
+    # not a thing to draw.
+    band = float(cfg.get("commentBand", 72))
     step_gap = float(cfg.get("stepGap", 130))
     # the caption is type, and the browser's type is not SF Pro: an estimate, deliberately generous,
     # so a long note never lands on the screen beneath it
@@ -129,14 +133,14 @@ def layer(figures, canvas, graph):
         y += step_gap
 
     world_w = max([margin + f[4] for f in frames] + [margin]) + margin
-    world_h = y - step_gap + margin
+    world_h = y - step_gap + band + margin
 
     # ---- the world: frames, then links underneath, then the nodes themselves ----------------
     body = []
     for label, step, fx, fy, fw, fh in frames:
         body.append(
             f'<div class="rank" style="left:{fx - 56:g}px; top:{fy - 74:g}px;'
-            f' width:{fw + 90:g}px; height:{fh + 108:g}px">'
+            f' width:{fw + 90:g}px; height:{fh + 108 + band:g}px">'
             f'<span class="rankn">{_esc(label)}</span>'
             f'<span class="rankd">{_esc(step.get("note"))}</span></div>'
         )

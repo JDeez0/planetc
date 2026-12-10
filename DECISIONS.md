@@ -7269,3 +7269,31 @@ which is the founder's to give and is the next session's work on frame 5.
 
 **Status:** decided by founder; ids, framing, type and pitch changed. `D-1…D-263` and `SESSIONS.md` keep the old
 `Snn` ids — they are history and are not rewritten.
+
+---
+
+## 2026-12-10 — The capsule gets drawn, and every frame keeps an inch for comment
+
+**Decision, founder.** *"put the continue buttons on… also add a inch-high space at the bottom of each frame (going across
+the whole frame not limited/separated to the screens) where i will be able to add lots of commentary about whats going on
+in the frame."*
+
+### The capsule
+
+`continue` had **never been drawn**. Four beats declared `("button", "continueButton", "C-005")`, the `.cap` style
+existed, and `buttons = []` was created and joined into every figure — but no `elif kind == "button"` branch was ever
+written, so the item fell through the chain in silence. Screens 1A, 2A, 3C and 7C were missing the only control they
+have, and the red route letters had nothing to attach to.
+
+The branch now draws it at life size from `chrome.button.height` (44), outline only (D-136), its right edge on the
+`x = 9` line from `design/layout.json`, and its label's baseline on the grid — the capsule centred on the text's
+optical middle, half a cap height above that baseline, which is the rule the counter's badge already follows (D-143).
+
+### The band
+
+**72 pt of empty frame at the foot of every frame, spanning its full width**, kept for the founder's commentary. It is
+inside the outline and holds nothing: a place to write, not a thing to draw. A frame's height is now its content plus
+108 (`74` above for the label, `34` below) **plus the band**, so the reserved room is the same on every frame however
+many screens it holds, and it reads across the whole frame rather than under each screen separately.
+
+**Status:** decided by founder; both drawn. `commentBand` is a `design/graph.json` value (72) so the depth is one number.
