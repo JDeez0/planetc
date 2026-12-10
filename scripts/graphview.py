@@ -141,8 +141,7 @@ def layer(figures, canvas, graph):
         body.append(
             f'<div class="rank" style="left:{fx - 56:g}px; top:{fy - 74:g}px;'
             f' width:{fw + 90:g}px; height:{fh + 108 + band:g}px">'
-            f'<span class="rankn">{_esc(label)}</span>'
-            f'<span class="rankd">{_esc(step.get("note"))}</span></div>'
+            f'<span class="rankn">{_esc(label)}</span></div>'
         )
 
     rects = {bid: (px, py, screen_w, screen_h) for bid, (px, py) in placed.items()}
@@ -314,9 +313,6 @@ def layer(figures, canvas, graph):
   .rank { position:absolute; border:1px solid #FFFFFF3D; border-radius:18px;
           background:transparent }  .rankn { position:absolute; left:20px; top:-15px; padding:0 10px; background:#08080C;
            font:600 22px/34px ui-monospace,SFMono-Regular,Menlo,monospace; color:#C6C6D8 }
-  .rankd { position:absolute; left:76px; top:-11px; padding:0 10px; background:#08080C;
-           font:400 22px/32px -apple-system,system-ui,sans-serif; color:#7C7C90;
-           white-space:nowrap }
 
   /* the figures keep their own markup; only the rulers leave, because a ruler per node is noise on
      a canvas whose job is placement. Turn them back on and the canvas still works. */

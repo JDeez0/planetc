@@ -7297,3 +7297,28 @@ inside the outline and holds nothing: a place to write, not a thing to draw. A f
 many screens it holds, and it reads across the whole frame rather than under each screen separately.
 
 **Status:** decided by founder; both drawn. `commentBand` is a `design/graph.json` value (72) so the depth is one number.
+
+---
+
+## 2026-12-10 — The invented names come off; a screen is called what it is
+
+**Decision, founder.** *"get rid of your weird titles/labels like 'the premise' 'the star' etc that arent adding real
+information just being weird across the whole thing."*
+
+Three layers of naming had accumulated on the canvas, and none of them was the founder's: a **frame note** ("the
+first dub", "what a plan is"), an **internal beat name** shown after the screen's id ("Screen 1A · premise"), and a
+**38-line `ROLES` table** of one-line summaries feeding the row headers. All three were the assistant's paraphrase of
+the screen sitting underneath it, which is the one thing a reader does not need and cannot verify.
+
+### The rule
+
+1. **A frame is labelled with its number and nothing else** — `5`, not `5 · the plan sheet, and every panel it opens`.
+2. **A screen's caption is its name and its provenance**: `Screen 5A`, then the copy slot and manifest element each
+   part of it comes from (`C-002 · left.line1`). Those are facts a reader can check against `COPY.md` and
+   `design/layout.json`.
+3. **The summaries are deleted, not hidden.** `ROLES` and the `note` fields are gone from the generator and from
+   `design/graph.json`, so nothing can render them again, and one link's provenance stopped quoting a role line that
+   no longer exists.
+4. **The head of a row keeps only the screen and its variant count** in the row drawing.
+
+**Status:** decided by founder; three layers removed. Nothing about a screen's name, position or content changed.

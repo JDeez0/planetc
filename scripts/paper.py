@@ -172,46 +172,6 @@ BEATS = [
 
 # What each primary screen is for, in one line — the row header's third line (D-234). The variants
 # carry their own notes; this is the role, not the detail.
-ROLES = {
-    "0A": "the wordmark, before anything else exists",
-    "1A": "the premise: what the app is for, in three lines",
-    "2A": "the user is the star; the colourway is chosen here",
-    "3A": "the first swipe up — taking a dub",
-    "4A": "what a plan is, and its second swipe",
-    "5A": "the plan sheet, opened by demonstration",
-    "6A": "the plan becomes a planet in the System",
-    "7A": "the hold: the arc, and the dub in the hand",
-    "8A": "`good luck.` — the onboarding lets go",
-    "9A": "the app itself, bar visible",
-    "11A": "the main screen: the System, complete, with its bar",
-    "11B": "a theoretical alternative to the plan sheet: the planet described in words",
-    "10A": "the planet card: a due planet, clicked in the System",
-    "10B": "the planet card: a repeat planet with its goal and its gates",
-    "5C": "the gate section, one gate set and the field for the next",
-    "5D": "the gate menu, opened",
-    "5E": "the time card: one time, nothing due",
-    "5F": "the time card: one time, due date on",
-    "5G": "the date picker: a month, today ringed",
-    "5H": "the time picker: a wheel at 11:59 pm",
-    "5I": "the time card: repeat, Streak on and locked",
-    "5J": "the time card: repeat, Streak off",
-    "5K": "the punishment menu, opened",
-    "5L": "the goal as a value wheel, with its period button",
-    "5M": "the goal's unit menu, opened",
-    "5N": "the charge, as a wheel",
-    "6A": "the plan becomes a planet in the System",
-    "7A": "the hold: the arc, and the dub in the hand",
-    "8A": "`good luck.` — the onboarding lets go",
-    "9A": "the app itself, bar visible",
-    "5C": "the gate section, one gate set and the field for the next",
-    "5D": "the time card: one time, nothing due",
-    "5E": "the time card: one time, due date on",
-    "5F": "the time card: repeat, Streak on and locked",
-    "5G": "the charge slider",
-    "5I": "the time card: repeat, Streak off",
-    "5J": "the date picker: a month, today ringed",
-    "5K": "the time picker: a wheel at 11:59 pm",
-}
 
 PAGE = """<!doctype html>
 <meta charset="utf-8">
@@ -536,8 +496,7 @@ def _row_html(row):
     count = "1 variant" if variants == 1 else f"{variants} variants"
     head = (
         f'<div class="rowhead"><b>{html.escape(row["id"] or "")}</b>'
-        f'<span class="n">{count}</span>'
-        f'<span class="d">{html.escape(ROLES.get(row["id"], ""))}</span></div>'
+        f'<span class="n">{count}</span></div>'
     )
     return ('<div class="row">' + head
             + '<div class="rowpanels">' + "".join(row["panels"]) + "</div></div>")
@@ -2184,8 +2143,11 @@ def main(argv):
             f'</svg><div class="grid"></div>'
             f'<div class="origin" style="top:{down(0)}px"></div>'
             + "".join(buttons) + "".join(texts) + '</div></div>'
-            f'<figcaption><b>Screen {beat_id}</b> · {beat}<br>'
-            f'{"<br>".join(html.escape(n) for n in notes)}</figcaption>'
+            # the caption is the screen's name and where each part of it comes from — a copy slot or a
+            # manifest element — and nothing else. The internal beat names (`premise`, `dubFirst`) and
+            # the frame notes (`the star`) were invented summaries that added no fact to the drawing.
+            f'<figcaption><b>Screen {beat_id}</b>'
+            f'{"<br>" if notes else ""}{"<br>".join(html.escape(n) for n in notes)}</figcaption>'
             f'</figure>'
         )
         figures[beat_id] = panel
