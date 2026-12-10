@@ -13,9 +13,9 @@ Three rules the drawing keeps, all of them so it can be read as evidence rather 
 - **No trigger, no label.** A transition whose action nobody has named is drawn **dashed** with a
   dash for a label — the sheet's own convention for an unset value — so the drawing states exactly
   where `FLOWS.md` §4 is still empty instead of filling it in.
-- **An unlinked node is a finding.** The fourteen panels of the plan sheet sit in their column with
-  no line touching them, because no narration has ever said how one is opened. `graph.json`'s
-  `unlinked` block says so in words, and the legend prints them.
+- **An unreachable node is a finding.** The plan sheet's panels sit in their column with no line
+  touching them, because no narration has ever said how one is opened. The legend counts them from
+  the edges themselves, so it cannot disagree with the drawing.
 
 Placement is the assistant's: it is the environment, not a design value (`D-250`).
 """
@@ -114,9 +114,12 @@ def layer(figures, canvas, graph):
     frames = []                                  # one per step: number, box, and its own top
     y = margin
 
-    for index, step in enumerate(graph.get("steps", [])):
+    # **a frame is just an index on its screens** — there is no separate list of steps to keep in
+    # step with them. The number a frame is labelled with is read from its first screen's id.
+    steps = sorted({n.get("step", 0) for n in graph.get("nodes", [])})
+    for index in steps:
         ids = [n["id"] for n in graph.get("nodes", [])
-               if n.get("step") == index and n["id"] in figures]
+               if n.get("step", 0) == index and n["id"] in figures]
         if not ids:
             continue
         lines = [ids[i:i + max_line] for i in range(0, len(ids), max_line)]
@@ -135,7 +138,7 @@ def layer(figures, canvas, graph):
         # the frame holding `5A`…`5N` says `5`, because the number identifies the group and the letter
         # identifies the drawing. A frame is not a screen and no longer pretends to be one.
         frame_number = "".join(ch for ch in ids[0] if ch.isdigit())
-        frames.append((frame_number, step, margin, top, widest, (y - gap_y) - top))
+        frames.append((frame_number, margin, top, widest, (y - gap_y) - top))
         y += step_gap
 
     world_w = max([margin + f[4] for f in frames] + [margin]) + margin
@@ -143,7 +146,7 @@ def layer(figures, canvas, graph):
 
     # ---- the world: frames, then links underneath, then the nodes themselves ----------------
     body = []
-    for label, step, fx, fy, fw, fh in frames:
+    for label, fx, fy, fw, fh in frames:
         body.append(
             f'<div class="rank" style="left:{fx - 56:g}px; top:{fy - 74:g}px;'
             f' width:{fw + 90:g}px; height:{fh + 108:g}px">'
@@ -267,11 +270,11 @@ def layer(figures, canvas, graph):
             f'style="left:{nx:g}px; top:{ny:g}px">{marked}</div>'
         )
 
-    unlinked = graph.get("unlinked", {})
-    legend_rows = "".join(
-        f"<tr><td>{_esc(k)}</td><td>{_esc(v)}</td></tr>"
-        for k, v in unlinked.items() if k in figures
-    )
+    # **the unreachable set is computed, not asserted.** A screen is unreachable when no edge touches
+    # it — which the edges already say, so a hand-kept list beside them could only drift from them.
+    linked = {e["from"] for e in graph.get("edges", [])} | {e["to"] for e in graph.get("edges", [])}
+    unlinked = [bid for bid in figures if bid not in linked]
+    legend_rows = "".join(f"<tr><td>{_esc(b)}</td></tr>" for b in unlinked)
 
     body_html = f"""
 <div id="graph" data-w="{world_w:g}" data-h="{world_h:g}">
@@ -288,8 +291,8 @@ def layer(figures, canvas, graph):
       <em>0</em> reset · <em>V</em> rows</span>
     <span>A line is a transition; the label is the gesture that makes it. A <b>dashed</b> line has
       an action no document names — the dash is the label.</span>
-    <details><summary>unlinked screens ({len([k for k in unlinked if k in figures])}) — no
-      narration has said how they are reached</summary><table>{legend_rows}</table></details>
+    <details><summary>unreachable screens ({len(unlinked)}) — nothing points at them
+      </summary><table>{legend_rows}</table></details>
   </div>
   <div id="zoom">
     <button id="zout" title="smaller (−)" aria-label="zoom out">−</button>

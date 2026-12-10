@@ -14,20 +14,6 @@
     "maxLine": 5,
     "commentBand": 100
   },
-  "steps": [
-    {},
-    {},
-    {},
-    {},
-    {},
-    {},
-    {},
-    {},
-    {},
-    {},
-    {},
-    {}
-  ],
   "nodes": [
     {
       "id": "0A",
@@ -263,20 +249,5 @@
       "kind": "variant",
       "source": "the same card for a planet committed to a goal — a variation, not a transition"
     }
-  ],
-  "unlinked": {
-    "5B": "the same sheet with a plan in it — a state, and no document names the tap that fills it",
-    "5C": "every panel below Screen 5A is opened from the sheet, and FLOWS.md §4 is empty: the taps exist in the drawings and in no narration",
-    "5D": "opened by the gate field (BRIEFS B1 §3) — the field is drawn, the tap is not narrated",
-    "5E": "the time card, one time, nothing due — no narration",
-    "5F": "the time card, due date on — no narration",
-    "5G": "the month view — no narration",
-    "5H": "the time wheel — no narration",
-    "5I": "repeat, Streak on and locked — no narration",
-    "5J": "repeat, Streak off — no narration",
-    "5K": "the punishment menu — no narration",
-    "5L": "the goal as a value wheel — no narration",
-    "5M": "the unit menu — no narration",
-    "5N": "the charge as a wheel — no narration"
-  }
+  ]
 }

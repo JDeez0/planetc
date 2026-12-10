@@ -240,6 +240,28 @@ if [ -z "$dup" ]; then pass "copy: no register string is written back into a vie
   bad "copy: a string in COPY.md is hard-coded again — name the row instead"
   printf '%s\n' "$dup" | sed 's/^/       /'; fi
 
+# the page and the canvas must list the same screens, in steps that exist (D-271). They are two
+# inventories of one thing, and a screen added to only one of them used to vanish in silence.
+screens=$(python3 - <<'PY2'
+import json, pathlib, re
+beats = list(dict.fromkeys(re.findall(r'^\s+\("([0-9]+[A-Z])", "',
+                                      pathlib.Path("scripts/paper.py").read_text(), re.M)))
+graph = json.loads(pathlib.Path("design/graph.json").read_text())
+ids = [n["id"] for n in graph.get("nodes", [])]
+out = []
+only_page = [b for b in beats if b not in ids]
+only_canvas = [i for i in ids if i not in beats]
+stray = [n["id"] for n in graph.get("nodes", []) if not isinstance(n.get("step"), int) or n["step"] < 0]
+if only_page:   out.append("in paper.py only: " + ", ".join(only_page))
+if only_canvas: out.append("in graph.json only: " + ", ".join(only_canvas))
+if stray:       out.append("no valid frame: " + ", ".join(stray))
+print("; ".join(out))
+PY2
+)
+if [ -z "$screens" ]; then pass "canvas: the page and the canvas list the same screens"; else
+  bad "canvas: the two screen inventories disagree"
+  printf '%s\n' "$screens" | sed 's/^/       /'; fi
+
 echo
 if [ "$fail" -eq 0 ]; then echo "check: clean"; else echo "check: FAILURES above"; fi
 exit "$fail"

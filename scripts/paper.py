@@ -545,6 +545,23 @@ def main(argv):
 
     missing = []
 
+    # **`BEATS` and `graph.json` are two lists of the same screens, so they are compared before
+    # anything is drawn.** A screen added to one and not the other used to vanish in silence — from the
+    # canvas, or from the page — and nothing would say so. One check here makes that impossible.
+    if GRAPH.exists():
+        listed = json.loads(GRAPH.read_text()).get("nodes", [])
+        here = [b[0] for b in BEATS]
+        there = [n["id"] for n in listed]
+        only_here = [b for b in here if b not in there]
+        only_there = [b for b in there if b not in here]
+        if only_here or only_there:
+            raise SystemExit(
+                "paper: `BEATS` and `design/graph.json` disagree about which screens exist — "
+                f"in paper.py only: {only_here or 'none'}; in graph.json only: {only_there or 'none'}")
+        stray = [n["id"] for n in listed if not isinstance(n.get("step"), int) or n["step"] < 0]
+        if stray:
+            raise SystemExit(f"paper: these screens have no valid frame: {stray}")
+
     def svg_text(text, x, y, size, weight, colour, anchor="start", track=0, baseline=None):
         """`baseline` is the SVG `dominant-baseline`: pass `central` to centre a glyph on the point
         instead of sitting it on a baseline, which is the only way to be *precisely* centred — the
@@ -1067,7 +1084,13 @@ def main(argv):
                 # the calendar's top is **17** (founder, 8 Dec), which puts the rule above its weekday
                 # initials on 15 and the one below on 14 — the whole box moved down rather than the row
                 # between the rules growing
-                grid_line = 17 if is_calendar else {2: 15.5, 3: 16, 4: 17, 5: 18.5}.get(sections, 18.5)
+                # the box top for each section count, hand-fitted on 8 Dec. An unlisted count used to
+                # fall through to 18.5 and move the box 60 pt without a word; it stops the build now,
+                # because the number is the only thing standing between a panel and the grid.
+                if is_calendar:
+                    grid_line = 17
+                else:
+                    grid_line = {2: 15.5, 3: 16, 4: 17, 5: 18.5}[sections]
                 top = canvas["height"] - grid_line * 40
 
                 # **The screen keeps S5b's surface** (founder, 8 Dec): the same bottom shape in the same
