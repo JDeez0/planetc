@@ -7880,3 +7880,29 @@ is right is the founder's to say, and it is not a change to make quietly on a sh
 
 **Status:** decided by founder; `scripts/paper.py` (the missing branch), `design/layout.json` (its note). No token,
 string or position changed.
+
+---
+
+## 2026-12-10 — 2A is five big discs of the app's own colourways, the sun's blue chosen
+
+**Decision, founder.** *"on have five of them, different colors as the current swatches, big circles laid out with
+appropriate margins side-by-side, the blue of the current sun/star included/selected."*
+
+**`2A` asks a different question from the plan sheet, so it gets a different control.** The sheet's colour row picks
+the colour *a plan* is made in, drawn small because it sits inside a form; `2A` asks what colour *you* are, and your
+colour is the colour of the star you throw at. Supersedes D-290's ten-disc grid on this screen only — the sheet keeps
+its row.
+
+- **Five discs, not ten** — one per colourway, and there are five: `color.planet.1…5`, the very tokens the sun and
+  the planets are already painted with. No second palette: a personalised colour that is not the sun's colour would
+  be two sources of truth for one product.
+- **The first one is the sun's own blue** (`#5B8DEF`) and it is **chosen** — a hairline ring 4 pt clear of the disc,
+  in the muted ink, the sheet's own way of saying a swatch is in force (D-188).
+- **Big, and derived rather than sized by a new token:** five 58 pt discs and four 16 pt gaps across the measure the
+  copy is set on, so the row is **symmetric about 201** and lands on the 24 gutter at both ends. Centres 53 · 127 ·
+  201 · 275 · 349. A literal `58` would have been a value with no rule behind it; `(402 − 48 − 64) / 5` is the rule.
+- **Placed where the ten were**, on the element's own y (top 514), so the third line keeps its air above and
+  `continue` its air below.
+
+**Status:** decided by founder; `scripts/paper.py` and one note in `design/layout.json`. The pitch drift D-290 recorded
+is now the sheet's alone — `2A` no longer copies it.

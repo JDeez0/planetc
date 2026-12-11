@@ -704,38 +704,33 @@ def main(argv):
                 body.append(svg_text(item[1] or "1", num_x, baseline, size, 400, gold, "end"))
                 notes.append("the count · a W badge centred on the digit, in the point gold")
             elif kind == "swatches":
-                # **The picker's ten discs, the same grid the plan sheet's colour row draws** (D-290).
-                # 2A asks the question the sheet's first section answers, so the person meets this
-                # control here and must recognise it there: ten colours, five to a row, the upper row
-                # stepped half a pitch, every disc wearing the hairline edge that stops the first one
-                # reading as a hole in the ground (D-197).
-                #
-                # **The pitch is the sheet's drawn 32, not the 44 the token implies** — `chrome.swatch.gap`
-                # says 16 against a 28 pt disc, while 6A renders 32 apart. Copying the drawing rather than
-                # the token is the point of this screen; which of the two is right is the founder's call,
-                # and the drift is recorded in D-290 rather than quietly fixed on a judged sheet.
+                # **Five big discs, side by side, and the sun's own blue is one of them** (D-291). This
+                # is not the plan sheet's picker: 2A asks what colour *you* are, and your colour is the
+                # colour of the star you throw dubs at. So the five are the app's five colourways —
+                # `color.planet.1…5`, the same tokens the sun and the planets are painted with — and the
+                # first of them **is** the sun's current blue, wearing the ring that marks it chosen
+                # (D-188). A palette invented here would be a second source of colour for one product.
                 row = layout["elements"][item[1]]
                 (xa, xv), = [(k, v) for k, v in row["x"].items()]
                 (ya, yv), = [(k, v) for k, v in row["y"].items()]
-                sw = token(tokens, "chrome.swatch.size", 28)
-                pitch = 32.0                     # 6A's own drawn pitch
-                row_gap = 34.0 - sw              # 6A's rows sit 34 apart, centre to centre
-                ink = token(tokens, "color.sheetInk", "#5E6B77")
+                # the discs are **derived from the screen**, not sized by a new token: five discs and
+                # four gaps across the measure the copy is set on, so the row is symmetric about 201 and
+                # lands on the gutter at both ends. A 58 pt disc with a 16 pt gap is what falls out.
+                gutter = float(xv)
+                gap = token(tokens, "chrome.swatch.gap", 16)
+                d = (canvas["width"] - 2 * gutter - 4 * gap) / 5
+                cy = down(yv) + d / 2
                 sep = token(tokens, "chrome.separator.width", 0.5)
-                top = down(yv)
-                # the first disc is the app's own pale blue — the surface's colour on the sheet, and
-                # the same value here, so the two grids are one set of ten rather than two palettes
-                fills = [token(tokens, "color.sheet", "#B6C8D8")] + [
-                    token(tokens, f"color.swatch.{i}", "#5B8DEF") for i in range(2, 11)]
-                for i in range(10):
-                    # the upper row is stepped half a pitch in, which is what makes two rows of five
-                    # read as one block instead of two lines (D-181)
-                    cx = xv + sw / 2 + (pitch / 2 if i < 5 else 0) + pitch * (i if i < 5 else i - 5)
-                    cy = top + (sw / 2 if i < 5 else sw + row_gap + sw / 2)
-                    colour = fills[i]
-                    body.append(f'<circle cx="{cx:g}" cy="{cy:g}" r="{sw / 2:g}" fill="{colour}"/>')
-                    body.append(f'<circle cx="{cx:g}" cy="{cy:g}" r="{sw / 2 - sep:g}" fill="none" '
-                                f'stroke="{ink}" stroke-width="{sep:g}"/>')
+                ring_ink = token(tokens, "color.text.muted", "#9C9CA8")
+                for i in range(5):
+                    cx = gutter + d / 2 + i * (d + gap)
+                    colour = token(tokens, f"color.planet.{i + 1}", "#5B8DEF")
+                    body.append(f'<circle cx="{cx:g}" cy="{cy:g}" r="{d / 2:g}" fill="{colour}"/>')
+                    if i == 0:
+                        # the sun's blue, chosen — a hairline ring 4 pt clear of the disc, the sheet's
+                        # own way of saying this one is in force (D-188)
+                        body.append(f'<circle cx="{cx:g}" cy="{cy:g}" r="{d / 2 + 4:g}" fill="none" '
+                                    f'stroke="{ring_ink}" stroke-width="{sep * 2:g}"/>')
                 notes.append(item[2] if len(item) > 2 and item[2] else "")
             elif kind == "scoreburst":
                 # the vanish's language around the score's digit: four short, faint rays, stopping clear of
