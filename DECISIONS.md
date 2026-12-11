@@ -7811,3 +7811,21 @@ that — commentary about the design is not user-facing copy, and the entry says
 lose.
 
 **Status:** decided by founder; `design/graph.json`, `scripts/graphview.py`, no screen touched.
+
+---
+
+## 2026-12-10 — `We make plans. You take Ws`
+
+**Decision, founder.** *"\"We make plans\" not I make plans"*
+
+C-103 is **`We make plans. You take Ws`**, superseding the 8 Dec `I make plans. You take Ws` on screen `5A` — and it
+is the whole of the change; C-105 keeps its `me`, because the two are not the same grammatical person on purpose. The
+plans are **joint**: Gen and the user make them together, which is what gives her a reason to be on the screen at all.
+The offer to stop making them by hand is **hers alone**, so she asks in the singular. One slot in `COPY.md`, one string
+in `Copy.generated.swift`, and a corrected note on C-105's row that now names its screen rather than a concept.
+
+Read against D-285, this sharpens rather than contradicts it: Gen's voice is **the first person plural when she speaks
+for the pair, and singular when she offers**, which is a more useful description of a host than "the first person".
+
+**Status:** decided by founder; `COPY.md` and the generated Swift. No drawing changes — the line is one word shorter
+and fits its 322 pt measure as it did.

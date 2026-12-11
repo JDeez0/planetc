@@ -68,9 +68,9 @@ From the S5 demonstration table. These are the only field labels that exist.
 | C-100 | `Goal:   ` | The planet card, third line, before a repeat goal | Founder, 8 Dec. Written `Goal` without a colon; **given the colon** for symmetry with `Due:`, and the same three spaces |
 | C-101 | `Gate:` | The planet card, fourth line, first thing | Founder, 8 Dec — left-aligned, the marks following it at one space's distance |
 | C-102 | `gen` | The main screen, above the System | Founder, 8 Dec — lowercase, beside an upward chevron, the pair centred on the screen's axis |
-| C-103 | `I make plans. You take Ws` | The main screen, beneath the mark | Founder, 8 Dec — the onboarding's own register, in the onboarding's own face |
+| C-103 | `We make plans. You take Ws` | Screen 5A (Gen's introduction), beneath the mark | Founder, 10 Dec, superseding the 8 Dec `I make plans` — **`we`**: Gen and the user. The onboarding's own register, in the onboarding's own face |
 | C-104 | `S M T W T F S` | The calendar's weekday initials | Founder, 8 Dec — the first half of C-048, written so the grid can carry a header; one slot, split on its spaces |
-| C-105 | `Swipe down again to make your own or tell me what you want to do.` | The main screen, under C-103 | Founder, 8 Dec — the AI speaking in the first person, which is the whole of what this concept is testing |
+| C-105 | `Swipe down again to make your own or tell me what you want to do.` | Screen 5A, under C-103 | Founder, 8 Dec — Gen's own voice, `me` against C-103's `we` (D-288): the plans are joint, the offer to stop making them by hand is hers |
 | C-021 | `Title?` | S5 plan sheet | The Title input's placeholder, in the wordmark size (founder, 6 Dec); a question since the same day |
 | C-022 | `Description?` | S5 plan sheet | The Description field's placeholder, body size; a question since 6 Dec |
 | C-023 | **No longer placed:** split into `Day` and `time` columns on 6 Dec (D-156). |

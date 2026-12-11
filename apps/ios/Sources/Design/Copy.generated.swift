@@ -153,13 +153,13 @@ enum Copy {
     /// C-102 · The main screen, above the System
     static let c102 = "gen"
 
-    /// C-103 · The main screen, beneath the mark
-    static let c103 = "I make plans. You take Ws"
+    /// C-103 · Screen 5A (Gen's introduction), beneath the mark
+    static let c103 = "We make plans. You take Ws"
 
     /// C-104 · The calendar's weekday initials
     static let c104 = "S M T W T F S"
 
-    /// C-105 · The main screen, under C-103
+    /// C-105 · Screen 5A, under C-103
     static let c105 = "Swipe down again to make your own or tell me what you want to do."
 
     /// C-021 · S5 plan sheet
