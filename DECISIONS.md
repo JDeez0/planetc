@@ -7829,3 +7829,27 @@ for the pair, and singular when she offers**, which is a more useful description
 
 **Status:** decided by founder; `COPY.md` and the generated Swift. No drawing changes — the line is one word shorter
 and fits its 322 pt measure as it did.
+
+---
+
+## 2026-12-10 — The bar comes off Gen's screen, and a copy of it waits at the foot of the canvas
+
+**Decision, founder.** *"make a copy of screen 5a and put it on the bottom. then remove the bottom bar and all of the
+associated elements."* — asked which screen carried the bar, and where the copy goes: **it was `5A`**, and **a new row
+at the bottom of the canvas**.
+
+Two changes, and they are one thought:
+
+- **`5A` loses the tab bar and every element of it** — the hairline at 756, the five glyphs at 798 and their two levels
+  of opacity. It came with 11B's figure and was never asked for on this beat: an onboarding screen should not wear the
+  app's chrome. The mark and Gen's two lines are all that is left.
+- **`13A` is a copy of that screen**, in a frame of its own after `12A`, at the foot of the canvas. It keeps the bar,
+  because the copy was taken before the bar came off, and it is deliberately empty of anything new — a place to build
+  the next beat into rather than a proposal. It has no edges, so it joins the list the legend prints from the edges
+  (14 unreachable screens: the thirteen sheet panels and this one).
+
+The canvas therefore now runs 32 screens in 16 rows, and `13A` is the first frame created for construction rather than
+for narration — which is exactly what D-281 said the canvas was for.
+
+**Status:** decided by founder; `design/graph.json` (one node), `scripts/paper.py` (one element removed, one beat
+added). No token, string or link changed.

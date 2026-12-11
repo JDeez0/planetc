@@ -85,11 +85,13 @@ BEATS = [
     # face the blended mark, her line the first person. It was drawn as a concept screen arguing with
     # the plan sheet; it is now an onboarding beat that leads nowhere until the founder narrates the
     # way out. The sheet therefore begins at 6A (D-285's renumber).
+    # **no bar on Gen's screen** (founder, 10 Dec): the tab bar came with 11B's figure and was never
+    # asked for on this beat — a screen inside onboarding should not carry the app's chrome. The mark
+    # and her two lines are all that is left, which is what the beat is for.
     ("5A", "meetGen", [("marker", None,
                           "Gen, the app's personified host: her face is the mark, her voice the first "
                           "person. Nothing yet leaves this screen"),
-                         ("blob", None, ""),
-                         ("tabbar", None)]),
+                         ("blob", None, "")]),
     ("6A", "sheet", [("sheet", "plan.sheet", "C-013", "6A"), ("marker", None, "the seven fields are a stack")]),
     ("6B", "sheetSkipped", [("sheet", "plan.sheet", "C-014", "6B"), ("marker", None, "blurred — Tier B, the render's")]),
 
@@ -168,6 +170,15 @@ BEATS = [
                           ("genmark", None),
                           ("tabbar", None),
                           ("marker", None, "the System, complete, with the five tabs of D-24 beneath it")]),
+
+    # **a copy of Gen's screen, at the foot of the canvas** (founder, 10 Dec): the same drawing placed
+    # last of all, so the next beat has somewhere to be built from. It keeps the bar 5A lost, because
+    # the copy was taken before the bar came off, and it holds nothing new of its own.
+    ("13A", "genDraft", [("marker", None,
+                          "a copy of Screen 5A, placed at the foot of the canvas as somewhere to build "
+                          "the next beat; the bar came off 5A and stayed here"),
+                         ("blob", None, ""),
+                         ("tabbar", None)]),
 ]
 
 # What each primary screen is for, in one line — the row header's third line (D-234). The variants
