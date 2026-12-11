@@ -35,8 +35,8 @@ enum Layout {
     static let left_line2 = Element(x: .left(24), y: .baseline(520), note: "the second left-justified phrase")
     /// S1, S2 — the third left-justified phrase
     static let left_line3 = Element(x: .left(24), y: .baseline(360), note: "the third left-justified phrase")
-    /// S2 — the five colourways, below S2's third phrase
-    static let left_swatches = Element(x: .left(24), y: .top(360), note: "the five colourways, below S2's third phrase")
+    /// S2 — the ten colourways, below S2's third phrase — the same ten discs at the same pitch the plan sheet's colour row draws (D-290)
+    static let left_swatches = Element(x: .left(24), y: .top(360), note: "the ten colourways, below S2's third phrase — the same ten discs at the same pitch the plan sheet's colour row draws (D-290)")
     /// S1, S2, S3c — `continue` — one place on every screen that shows it, right edge on the x = 9 line
     static let continueButton = Element(x: .right(360), y: .baseline(200), note: "`continue` — one place on every screen that shows it, right edge on the x = 9 line")
     /// S5, S5b — the sheet's base — its curved edge, 698 pt down from the top; the surface runs up to the screen's top edge, and the form hangs from this edge so the two move independently (D-184, D-186)

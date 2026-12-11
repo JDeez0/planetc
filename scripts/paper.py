@@ -703,6 +703,40 @@ def main(argv):
                                      side * 0.58, 700, base, "middle"))
                 body.append(svg_text(item[1] or "1", num_x, baseline, size, 400, gold, "end"))
                 notes.append("the count · a W badge centred on the digit, in the point gold")
+            elif kind == "swatches":
+                # **The picker's ten discs, the same grid the plan sheet's colour row draws** (D-290).
+                # 2A asks the question the sheet's first section answers, so the person meets this
+                # control here and must recognise it there: ten colours, five to a row, the upper row
+                # stepped half a pitch, every disc wearing the hairline edge that stops the first one
+                # reading as a hole in the ground (D-197).
+                #
+                # **The pitch is the sheet's drawn 32, not the 44 the token implies** — `chrome.swatch.gap`
+                # says 16 against a 28 pt disc, while 6A renders 32 apart. Copying the drawing rather than
+                # the token is the point of this screen; which of the two is right is the founder's call,
+                # and the drift is recorded in D-290 rather than quietly fixed on a judged sheet.
+                row = layout["elements"][item[1]]
+                (xa, xv), = [(k, v) for k, v in row["x"].items()]
+                (ya, yv), = [(k, v) for k, v in row["y"].items()]
+                sw = token(tokens, "chrome.swatch.size", 28)
+                pitch = 32.0                     # 6A's own drawn pitch
+                row_gap = 34.0 - sw              # 6A's rows sit 34 apart, centre to centre
+                ink = token(tokens, "color.sheetInk", "#5E6B77")
+                sep = token(tokens, "chrome.separator.width", 0.5)
+                top = down(yv)
+                # the first disc is the app's own pale blue — the surface's colour on the sheet, and
+                # the same value here, so the two grids are one set of ten rather than two palettes
+                fills = [token(tokens, "color.sheet", "#B6C8D8")] + [
+                    token(tokens, f"color.swatch.{i}", "#5B8DEF") for i in range(2, 11)]
+                for i in range(10):
+                    # the upper row is stepped half a pitch in, which is what makes two rows of five
+                    # read as one block instead of two lines (D-181)
+                    cx = xv + sw / 2 + (pitch / 2 if i < 5 else 0) + pitch * (i if i < 5 else i - 5)
+                    cy = top + (sw / 2 if i < 5 else sw + row_gap + sw / 2)
+                    colour = fills[i]
+                    body.append(f'<circle cx="{cx:g}" cy="{cy:g}" r="{sw / 2:g}" fill="{colour}"/>')
+                    body.append(f'<circle cx="{cx:g}" cy="{cy:g}" r="{sw / 2 - sep:g}" fill="none" '
+                                f'stroke="{ink}" stroke-width="{sep:g}"/>')
+                notes.append(item[2] if len(item) > 2 and item[2] else "")
             elif kind == "scoreburst":
                 # the vanish's language around the score's digit: four short, faint rays, stopping clear of
                 # the `W` badge to its left (D-235)

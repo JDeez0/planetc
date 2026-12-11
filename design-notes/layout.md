@@ -13,7 +13,7 @@ a multiple of 4 and a whole cell is a multiple of 40.
 | `left.line1` | S1, S2 | left 24 | baseline **640** | 234 | the first left-justified phrase |
 | `left.line2` | S1, S2 | left 24 | baseline **520** | 354 | the second left-justified phrase |
 | `left.line3` | S1, S2 | left 24 | baseline **360** | 514 | the third left-justified phrase |
-| `left.swatches` | S2 | left 24 | top **360** | 514 | the five colourways, below S2's third phrase |
+| `left.swatches` | S2 | left 24 | top **360** | 514 | the ten colourways, below S2's third phrase — the same ten discs at the same pitch the plan sheet's colour row draws (D-290) |
 | `continueButton` | S1, S2, S3c | right 360 | baseline **200** | 674 | `continue` — one place on every screen that shows it, right edge on the x = 9 line |
 | `plan.sheet` | S5, S5b | left 0 | bottom **176** | 698 | the sheet's base — its curved edge, 698 pt down from the top; the surface runs up to the screen's top edge, and the form hangs from this edge so the two move independently (D-184, D-186) |
 | `s2.line3` | S2 | left 24 | baseline **400** | 474 | `What's your color?` — S2 only, 20 pt above S1's third line |

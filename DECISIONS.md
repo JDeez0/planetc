@@ -7853,3 +7853,30 @@ for narration — which is exactly what D-281 said the canvas was for.
 
 **Status:** decided by founder; `design/graph.json` (one node), `scripts/paper.py` (one element removed, one beat
 added). No token, string or link changed.
+
+---
+
+## 2026-12-10 — 2A draws the picker's ten discs, and none of them were being drawn at all
+
+**Decision, founder.** *"add the proper color swatches to screen 2a based on work we did on the previous canvas to
+this one."*
+
+**The swatches declared on `2A` had never been drawn.** `BEATS` carried `("swatches", "left.swatches")`,
+`design/layout.json` carried the element at 24 / 360 with a note about "the five colourways", the token set carried
+eleven swatch colours — and `scripts/paper.py` had no branch for `kind == "swatches"` at the top level, so the item
+fell through every `elif` and the screen rendered three lines of copy and nothing else. Fixed by drawing it, not by
+declaring it again.
+
+The grid is **the plan sheet's own**, because the question 2A asks is the question 6A's first section answers and the
+person must recognise one in the other: **ten discs, five to a row, the upper row stepped half a pitch** (D-181), a
+28 pt disc 32 apart with the rows 34 apart, every disc wearing the hairline edge that stops the first reading as a
+hole in the ground (D-197), and the same ten colours in the same order — the surface's pale blue first, then
+`color.swatch.2` … `color.swatch.10`. The block sits on the 24 gutter beneath 2A's third phrase: top row 40…196,
+bottom row 24…180.
+
+**One drift is recorded rather than fixed:** `chrome.swatch.gap` says 16, which against a 28 pt disc means a 44 pt
+pitch, while the sheet renders **32**. 2A copies the drawing, so the two grids agree today; which of the two numbers
+is right is the founder's to say, and it is not a change to make quietly on a sheet that has been judged.
+
+**Status:** decided by founder; `scripts/paper.py` (the missing branch), `design/layout.json` (its note). No token,
+string or position changed.
