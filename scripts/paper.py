@@ -91,7 +91,8 @@ BEATS = [
     ("5A", "meetGen", [("marker", None,
                           "Gen, the app's personified host: her face is the mark, her voice the first "
                           "person. Nothing yet leaves this screen"),
-                         ("blob", None, "")]),
+                         ("blob", None, ""),
+                          ("prompt", None, None)]),
     ("6A", "sheet", [("sheet", "plan.sheet", "C-013", "6A"), ("marker", None, "the seven fields are a stack")]),
     ("6B", "sheetSkipped", [("sheet", "plan.sheet", "C-014", "6B"), ("marker", None, "blurred — Tier B, the render's")]),
 
@@ -178,6 +179,7 @@ BEATS = [
                           "a copy of Screen 5A, placed at the foot of the canvas as somewhere to build "
                           "the next beat; the bar came off 5A and stayed here"),
                          ("blob", None, ""),
+                         ("prompt", None, None),
                          ("tabbar", None)]),
 ]
 
@@ -1636,8 +1638,11 @@ def main(argv):
                 # beneath it left-justified to the same edge — the two elements share one left column
                 r = token(tokens, "chrome.mark.diameter", 80) / 2
                 # **the mark moves 40 pt right, to the x = 2 line** (founder, 10 Dec), which puts its
-                # right edge on x = 4 — where her name begins, one line up (D-293)
-                left_edge = 80.0                              # x = 2, the gridline
+                # right edge on x = 4 — where her name begins, one line up (D-293). **Only the mark
+                # moved**: the two sentences below stayed on the x = 1 line, so the words hang 40 pt
+                # left of the circle rather than following it (founder, 10 Dec, D-294).
+                left_edge = 80.0                              # the mark: x = 2, the gridline
+                text_left = 40.0                              # the words: x = 1, where they always were
                 cx, cy = left_edge + r, 250.0
                 word = words.get("C-103", "I make plans. You take Ws")
                 body.append(
@@ -1686,8 +1691,8 @@ def main(argv):
                 text_top = text_baseline - text_size * 0.945
                 muted_ink = token(tokens, "color.text.muted", "#9C9CA8")
                 texts.append(
-                    f'<div class="copy" style="top:{text_top:g}px; left:{left_edge:g}px;'
-                    f' width:{canvas["width"] - 2 * left_edge:g}px; font-size:{text_size:g}px;'
+                    f'<div class="copy" style="top:{text_top:g}px; left:{text_left:g}px;'
+                    f' width:{canvas["width"] - 2 * text_left:g}px; font-size:{text_size:g}px;'
                     f' line-height:{lead:g}px; font-weight:400; letter-spacing:{track:g}px;'
                     f' color:{muted_ink};'
                     f' text-align:left">{html.escape(word)}</div>'
@@ -1697,8 +1702,8 @@ def main(argv):
                 # person, which is exactly the thing this screen exists to test
                 second_top = on_rhythm(text_baseline + 2 * lead) - text_size * 0.945
                 texts.append(
-                    f'<div class="copy" style="top:{second_top:g}px; left:{left_edge:g}px;'
-                    f' width:{canvas["width"] - 2 * left_edge:g}px; font-size:{text_size:g}px;'
+                    f'<div class="copy" style="top:{second_top:g}px; left:{text_left:g}px;'
+                    f' width:{canvas["width"] - 2 * text_left:g}px; font-size:{text_size:g}px;'
                     f' line-height:{lead:g}px; font-weight:400; letter-spacing:{track:g}px;'
                     f' color:{muted_ink};'
                     f' text-align:left">{html.escape(words.get("C-105", ""))}</div>'
@@ -1714,6 +1719,48 @@ def main(argv):
                     f' text-align:left">{html.escape(words.get("C-106", "I\'m Gen."))}</div>'
                 )
                 notes.append("the mark: purple over deep blue, blended and displaced — Gen's face; the line is C-103 in the onboarding's face")
+
+            elif kind == "prompt":
+                # **`type something...`, and a blue-to-purple rule beneath it** (founder, 10 Dec): the
+                # invitation to answer Gen, in the body size because a placeholder is not narration
+                # (D-117), centred on the screen's axis with its baseline on the y = 6.5 line, and the
+                # rule 10 pt below the words — the one element on this screen that answers rather than
+                # speaks. The colours are the mark's own two, so the field belongs to her.
+                # **The placement is inline, not a `layout.json` element, on purpose**: the register
+                # admits an element only once a Swift view places it, and `5A` has never been built in
+                # Swift (the sheet and the System have). The numbers are still named rather than buried:
+                # centre **201**, the screen's axis; baseline **260** — the y = 6.5 line, 260 pt up from
+                # the page's foot. When Gen's screen reaches the render, this moves into the register
+                # unchanged and the inline pair goes.
+                cx = 201.0
+                baseline = down(260)
+                body_size = token(tokens, "type.size.body.size", 17)
+                muted_ink = token(tokens, "color.text.muted", "#9C9CA8")
+                word = words.get("C-107", "type something...")
+                texts.append(
+                    f'<div class="copy" style="top:{baseline - body_size * 0.945:g}px; left:0;'
+                    f' width:{canvas["width"]:g}px; font-size:{body_size:g}px;'
+                    f' line-height:{body_size * 1.41:g}px; font-weight:400; letter-spacing:0;'
+                    f' color:{muted_ink}; text-align:center">{html.escape(word)}</div>'
+                )
+                # the rule: half the width of the copy above it, centred, hairlines at both ends so it
+                # dissolves rather than stopping dead — subtle is a shape here, not only an opacity
+                half = 120.0
+                rule_y = baseline + 10
+                blue = token(tokens, "color.planet.1", "#5B8DEF")
+                purple = token(tokens, "color.blob.purple", "#A96BFF")
+                grad = f"promptrule-{beat_id}"
+                body.append(
+                    f'<defs><linearGradient id="{grad}" x1="0" y1="0" x2="1" y2="0">'
+                    f'<stop offset="0" stop-color="{blue}" stop-opacity="0"/>'
+                    f'<stop offset="0.3" stop-color="{blue}" stop-opacity="0.85"/>'
+                    f'<stop offset="0.7" stop-color="{purple}" stop-opacity="0.85"/>'
+                    f'<stop offset="1" stop-color="{purple}" stop-opacity="0"/>'
+                    f'</linearGradient></defs>'
+                    f'<rect x="{cx - half:g}" y="{rule_y:g}" width="{half * 2:g}" height="1.5" rx="0.75" '
+                    f'fill="url(#{grad})"/>'
+                )
+                notes.append("C-107 · the prompt")
 
             elif kind == "genmark":
                 # **The upward chevron and `gen`**, centred on the screen's axis with their feet on the

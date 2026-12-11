@@ -7944,3 +7944,28 @@ Three changes on `5A`, all of them placement:
 The copy at `13A` follows, because it is the same drawing.
 
 **Status:** decided by founder; `scripts/paper.py`, `COPY.md` (C-106), the generated Swift. No token changed.
+
+---
+
+## 2026-12-10 — Only the mark moved; and a prompt on the y = 6.5 line
+
+**Decision, founder.** *"also i only wanted the gen circle to move rightwards, not the text below it"* — and, in the
+same instruction, a new element: *"add a 'type something...' word with subtle blue/purple gradients line under it
+centered at y=6.5"*.
+
+**The words go back to the x = 1 line** (left 40), where they were before D-293 moved them with the mark. The mark
+alone stands on x = 2 (left 80, centre 120), so the sentences hang 40 pt to its left; the baselines D-293 snapped —
+**392** and **448**, one empty line between — are unchanged, and so is `I'm Gen.` at x = 4 on line 18.
+
+**The prompt** is new: **C-107 `type something...`**, body size (a placeholder is not narration, D-117), centred on the
+axis **201** with its baseline on the **y = 6.5 line** — 260 pt up from the page's foot, screen 614 — and a rule
+**10 pt beneath the words**: 240 pt wide, centred, **blue `#5B8DEF` to purple `#A96BFF`** — the mark's own two colours —
+with both ends fading to nothing so it dissolves rather than stopping dead, at 0.85 opacity between.
+
+One deliberate compromise, stated because it bends a rule: **the placement is inline in `scripts/paper.py` (201 and
+260), not an element in `design/layout.json`.** The register admits an element only once a Swift view places it —
+`check.sh` fails on an orphan — and Gen's screen has never been built in Swift, unlike the sheet and the System. The
+two numbers are named and commented, and they move into the register unchanged the day `5A` reaches the render.
+
+**Status:** decided by founder; `scripts/paper.py` (the mark's left edge, the words' left edge, a new `prompt` branch),
+`COPY.md` (C-107), the generated Swift. `13A` follows, being the same drawing plus the bar.
