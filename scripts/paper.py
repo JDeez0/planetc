@@ -1635,7 +1635,9 @@ def main(argv):
                 # **80 pt across, its left edge on the x = 1 line** (founder, 8 Dec), and the line
                 # beneath it left-justified to the same edge — the two elements share one left column
                 r = token(tokens, "chrome.mark.diameter", 80) / 2
-                left_edge = 40.0                              # x = 1, the gridline
+                # **the mark moves 40 pt right, to the x = 2 line** (founder, 10 Dec), which puts its
+                # right edge on x = 4 — where her name begins, one line up (D-293)
+                left_edge = 80.0                              # x = 2, the gridline
                 cx, cy = left_edge + r, 250.0
                 word = words.get("C-103", "I make plans. You take Ws")
                 body.append(
@@ -1672,23 +1674,44 @@ def main(argv):
                 text_size = token(tokens, "type.size.statement.size", 22)
                 track = token(tokens, "type.size.statement.tracking", 0)
                 lead = text_size * 1.27
-                text_top = cy + r + 80                      # 80 pt below the circle
+                # **both sentences start on baselines, with one empty line between them** (founder,
+                # 10 Dec). A baseline is legal only on the 4 pt rhythm (D-118), which on an 874 pt
+                # screen with a 34 pt foot band means a baseline is a multiple of 4 — so the pair is
+                # snapped rather than nudged: 392, then one *double* lead below it at 448, the empty
+                # line sitting between them. `0.945` is the offset the placed copy uses everywhere.
+                def on_rhythm(y):
+                    return round(y / 4.0) * 4.0
+
+                text_baseline = on_rhythm(cy + r + 80 + text_size * 0.945)   # 80 pt below the circle
+                text_top = text_baseline - text_size * 0.945
+                muted_ink = token(tokens, "color.text.muted", "#9C9CA8")
                 texts.append(
                     f'<div class="copy" style="top:{text_top:g}px; left:{left_edge:g}px;'
                     f' width:{canvas["width"] - 2 * left_edge:g}px; font-size:{text_size:g}px;'
                     f' line-height:{lead:g}px; font-weight:400; letter-spacing:{track:g}px;'
-                    f' color:{token(tokens, "color.text.muted", "#9C9CA8")};'
+                    f' color:{muted_ink};'
                     f' text-align:left">{html.escape(word)}</div>'
                 )
                 # **a second line, in the same voice and the same type** (founder, 8 Dec), directly
                 # under the first — the concept's one sentence of instruction, spoken in the first
                 # person, which is exactly the thing this screen exists to test
+                second_top = on_rhythm(text_baseline + 2 * lead) - text_size * 0.945
                 texts.append(
-                    f'<div class="copy" style="top:{text_top + lead:g}px; left:{left_edge:g}px;'
+                    f'<div class="copy" style="top:{second_top:g}px; left:{left_edge:g}px;'
                     f' width:{canvas["width"] - 2 * left_edge:g}px; font-size:{text_size:g}px;'
                     f' line-height:{lead:g}px; font-weight:400; letter-spacing:{track:g}px;'
-                    f' color:{token(tokens, "color.text.muted", "#9C9CA8")};'
+                    f' color:{muted_ink};'
                     f' text-align:left">{html.escape(words.get("C-105", ""))}</div>'
+                )
+                # **`I'm Gen.` — her name, at x = 4 and on line 18** (founder, 10 Dec): 160 pt from the
+                # left, its baseline 720 pt up from the page's bottom edge (screen y 154), in her own
+                # face and ink. It is the one place she says who she is.
+                texts.append(
+                    f'<div class="copy" style="top:{154 - text_size * 0.945:g}px; left:160px;'
+                    f' width:{canvas["width"] - 160 - 24:g}px; font-size:{text_size:g}px;'
+                    f' line-height:{lead:g}px; font-weight:400; letter-spacing:{track:g}px;'
+                    f' color:{muted_ink};'
+                    f' text-align:left">{html.escape(words.get("C-106", "I\'m Gen."))}</div>'
                 )
                 notes.append("the mark: purple over deep blue, blended and displaced — Gen's face; the line is C-103 in the onboarding's face")
 

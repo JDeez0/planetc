@@ -156,6 +156,9 @@ enum Copy {
     /// C-103 · Screen 5A (Gen's introduction), beneath the mark
     static let c103 = "We make plans. You take Ws"
 
+    /// C-106 · Screen 5A, on line 18 at x = 4, above the mark
+    static let c106 = "I'm Gen."
+
     /// C-104 · The calendar's weekday initials
     static let c104 = "S M T W T F S"
 

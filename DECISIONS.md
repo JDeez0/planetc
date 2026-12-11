@@ -7922,3 +7922,25 @@ The 32 is a **layout value, not a code one**: `design/layout.json`'s `left.swatc
 lives where the other placement values live and the generator reads it rather than holding it in the drawing code.
 
 **Status:** decided by founder; `design/layout.json` and its generated Swift and markdown.
+
+---
+
+## 2026-12-10 — Gen moves to the x = 2 line, says her name, and her two sentences sit on baselines
+
+**Decision, founder.** *"move the 'gen' circle 40pt to the right and put a text (starting at x=4y=18) saying \"I'm Gen.\"
+then put a line space between you take dubs and swipe down again sentences, start it on baselines."*
+
+Three changes on `5A`, all of them placement:
+
+- **The mark moves 40 pt right**, its left edge from the x = 1 line to the **x = 2 line** (40 → 80), so its centre is
+  120 and its right edge sits on **x = 4** — the x her name begins on, one line above it.
+- **`I'm Gen.`** (new slot **C-106**, the founder's own string) starts at **x = 4, line 18**: left 160, baseline
+  **154** screen (720 pt up from the page's foot), in the onboarding's own face and muted ink.
+- **A blank line between the two sentences, and both on baselines.** A baseline is legal only on the 4 pt rhythm
+  (D-118), which on this 874 pt screen with a 34 pt foot band means **a baseline is a multiple of 4** — so the pair is
+  snapped, not nudged: **392** and **448**, one *double* lead apart, the empty line sitting between them. Each line's
+  box is set at `baseline − 22 × 0.945`, the offset the placed copy uses everywhere.
+
+The copy at `13A` follows, because it is the same drawing.
+
+**Status:** decided by founder; `scripts/paper.py`, `COPY.md` (C-106), the generated Swift. No token changed.

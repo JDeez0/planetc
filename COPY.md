@@ -69,6 +69,7 @@ From the S5 demonstration table. These are the only field labels that exist.
 | C-101 | `Gate:` | The planet card, fourth line, first thing | Founder, 8 Dec — left-aligned, the marks following it at one space's distance |
 | C-102 | `gen` | The main screen, above the System | Founder, 8 Dec — lowercase, beside an upward chevron, the pair centred on the screen's axis |
 | C-103 | `We make plans. You take Ws` | Screen 5A (Gen's introduction), beneath the mark | Founder, 10 Dec, superseding the 8 Dec `I make plans` — **`we`**: Gen and the user. The onboarding's own register, in the onboarding's own face |
+| C-106 | `I'm Gen.` | Screen 5A, on line 18 at x = 4, above the mark | Founder, 10 Dec — her name, and the only place she introduces herself |
 | C-104 | `S M T W T F S` | The calendar's weekday initials | Founder, 8 Dec — the first half of C-048, written so the grid can carry a header; one slot, split on its spaces |
 | C-105 | `Swipe down again to make your own or tell me what you want to do.` | Screen 5A, under C-103 | Founder, 8 Dec — Gen's own voice, `me` against C-103's `we` (D-288): the plans are joint, the offer to stop making them by hand is hers |
 | C-021 | `Title?` | S5 plan sheet | The Title input's placeholder, in the wordmark size (founder, 6 Dec); a question since the same day |
