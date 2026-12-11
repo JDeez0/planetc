@@ -7969,3 +7969,21 @@ two numbers are named and commented, and they move into the register unchanged t
 
 **Status:** decided by founder; `scripts/paper.py` (the mark's left edge, the words' left edge, a new `prompt` branch),
 `COPY.md` (C-107), the generated Swift. `13A` follows, being the same drawing plus the bar.
+
+---
+
+## 2026-12-10 — The prompt hangs on x = 2 with Gen, and its rule stops at its own edges
+
+**Decision, founder.** *"the bar under type something less saturated and have solid side edges, and the type something
+text should be left justified on x=2"*
+
+- **`type something...` is left-justified on the x = 2 line** (80), not centred: it shares a left edge with the mark,
+  so the prompt reads as Gen's own line rather than a caption floating mid-screen. Its baseline stays on y = 6.5.
+- **The rule under it takes the same left edge** — 80…320 at 240 wide, 10 pt below the words — so text and rule start
+  on one line rather than the rule being centred under centred words.
+- **Muted, and solid at both ends.** The colours become the picker's own **`color.swatch.2` `#6196BD`** and
+  **`color.swatch.6` `#8F75B6`** — the mark's two hues taken down a quarter twice over (D-189) — and the fade to
+  transparent at each end is gone. A line that dissolves reads as an effect; a line that stops on its edges reads as
+  somewhere to type.
+
+**Status:** decided by founder; `scripts/paper.py` only. No copy, token or manifest value changed.
