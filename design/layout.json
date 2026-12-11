@@ -49,13 +49,13 @@
     },
     "left.swatches": {
       "x": {
-        "left": 24
+        "left": 32
       },
       "y": {
         "top": 360
       },
       "screen": "S2",
-      "note": "the five colourways — five 58 pt discs on the 24 gutter, 16 apart, symmetric about 201, the sun's own blue first and ringed as chosen (D-291)"
+      "note": "the five colourways — five 54.8 pt discs on the 32 gutter, 16 apart, symmetric about 201, the sun's own blue first and ringed as chosen (D-292)"
     },
     "continueButton": {
       "x": {

@@ -7906,3 +7906,19 @@ its row.
 
 **Status:** decided by founder; `scripts/paper.py` and one note in `design/layout.json`. The pitch drift D-290 recorded
 is now the sheet's alone — `2A` no longer copies it.
+
+---
+
+## 2026-12-10 — The five discs come in a little, and the screen gives them room
+
+**Decision, founder.** *"slightly smaller, slightly more margins on each side of the screen."*
+
+Two numbers move and nothing else: the row's margin goes **24 → 32** (`chrome.field.margin`'s own value, so the discs
+now stand where a form's content stands), and the disc falls out of the arithmetic at **58 → 54.8**, since the size is
+the measure minus the margins and the gaps, divided by five. Centres **59.4 · 130.2 · 201 · 271.8 · 342.6** — still
+symmetric about the axis, still 16 apart, still on the gutter at both ends.
+
+The 32 is a **layout value, not a code one**: `design/layout.json`'s `left.swatches` now carries x = 32, so the number
+lives where the other placement values live and the generator reads it rather than holding it in the drawing code.
+
+**Status:** decided by founder; `design/layout.json` and its generated Swift and markdown.
