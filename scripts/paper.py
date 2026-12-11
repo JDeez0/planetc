@@ -81,55 +81,64 @@ BEATS = [
         ("sun", "sun"),
         ("counter", None),
     ]),
-    ("5A", "sheet", [("sheet", "plan.sheet", "C-013", "5A"), ("marker", None, "the seven fields are a stack")]),
-    ("5B", "sheetSkipped", [("sheet", "plan.sheet", "C-014", "5B"), ("marker", None, "blurred — Tier B, the render's")]),
+    # **Gen's introduction, and the sequence's fifth beat** (D-285): the app's personified host, her
+    # face the blended mark, her line the first person. It was drawn as a concept screen arguing with
+    # the plan sheet; it is now an onboarding beat that leads nowhere until the founder narrates the
+    # way out. The sheet therefore begins at 6A (D-285's renumber).
+    ("5A", "meetGen", [("marker", None,
+                          "Gen, the app's personified host: her face is the mark, her voice the first "
+                          "person. Nothing yet leaves this screen"),
+                         ("blob", None, ""),
+                         ("tabbar", None)]),
+    ("6A", "sheet", [("sheet", "plan.sheet", "C-013", "6A"), ("marker", None, "the seven fields are a stack")]),
+    ("6B", "sheetSkipped", [("sheet", "plan.sheet", "C-014", "6B"), ("marker", None, "blurred — Tier B, the render's")]),
 
     # Ordered by the box's own sections — colour, gate, time, charge — and every select shows both its
     # state and the options it opens (founder, 8 Dec). State and options are separate variants because
     # they answer different questions: what it looks like when set, and what can be chosen.
-    ("5C", "gateSet", [("panel", "plan.sheet", None, "gateSecond"),
+    ("6C", "gateSet", [("panel", "plan.sheet", None, "gateSecond"),
                         ("marker", None, "one gate set, and the field below it that opens the next one")]),
-    ("5D", "gateOptions", [("panel", "plan.sheet", None, "gateOptions"),
+    ("6D", "gateOptions", [("panel", "plan.sheet", None, "gateOptions"),
                             ("marker", None, "the gate menu: the three things a dub can be made to answer")]),
-    ("5E", "timeOneOff", [("panel", "plan.sheet", None, "timeOneOff"),
+    ("6E", "timeOneOff", [("panel", "plan.sheet", None, "timeOneOff"),
                            ("marker", None, "one time, due date off — the due line greyed, not gone")]),
-    ("5F", "timeOneOn", [("panel", "plan.sheet", None, "timeOneOn"),
+    ("6F", "timeOneOn", [("panel", "plan.sheet", None, "timeOneOn"),
                           ("marker", None, "one time, due date on — the date and time in force")]),
-    ("5G", "datePicker", [("panel", "plan.sheet", None, "datePicker"),
+    ("6G", "datePicker", [("panel", "plan.sheet", None, "datePicker"),
                            ("marker", None, "the month view: today, and the future. Weekday initials are C-048, unwritten")]),
-    ("5H", "timePicker", [("panel", "plan.sheet", None, "timePicker"),
+    ("6H", "timePicker", [("panel", "plan.sheet", None, "timePicker"),
                            ("marker", None, "the time wheel, 11:59 pm by default")]),
-    ("5I", "repeatLocked", [("panel", "plan.sheet", None, "repeatLocked"),
+    ("6I", "repeatLocked", [("panel", "plan.sheet", None, "repeatLocked"),
                              ("marker", None, "repeat with Streak on — locked at 7 days + all lost")]),
-    ("5J", "repeatUnlocked", [("panel", "plan.sheet", None, "repeatUnlocked"),
+    ("6J", "repeatUnlocked", [("panel", "plan.sheet", None, "repeatUnlocked"),
                                ("marker", None, "repeat with Streak off — goal and punishment become the person's")]),
-    ("5K", "punishmentOptions", [("panel", "plan.sheet", None, "punishmentOptions"),
+    ("6K", "punishmentOptions", [("panel", "plan.sheet", None, "punishmentOptions"),
                                   ("marker", None, "what a missed turn can cost: three options")]),
-    ("5L", "goalOptions", [("panel", "plan.sheet", None, "goalOptions"),
+    ("6L", "goalOptions", [("panel", "plan.sheet", None, "goalOptions"),
                             ("marker", None, "the goal as a value wheel, its period button beside it")]),
-    ("5M", "unitsMenu", [("panel", "plan.sheet", None, "unitsMenu"),
+    ("6M", "unitsMenu", [("panel", "plan.sheet", None, "unitsMenu"),
                           ("marker", None, "the goal's unit menu: four periods to commit over")]),
-    ("5N", "charge", [("panel", "plan.sheet", None, "charge"),
+    ("6N", "charge", [("panel", "plan.sheet", None, "charge"),
                        ("marker", None, "the charge: a wheel of three, the value in force centred")]),
-    ("6A", "planetBorn", [
+    ("7A", "planetBorn", [
         ("born", None, "the planet arriving around the sun"),
         ("counter", None),
     ]),
-    ("7A", "arc", [
+    ("8A", "arc", [
         ("born", "lift", "the same sun, planet and oval as S6, lifted — S7 is S6 with the arc and the dub added"),
         ("arc", None, None),
         ("dub", None),
         ("counter", None),
         ("marker", None, "C-017 above the dub and C-018/C-019 in the arc's own picker are the render's stacks"),
     ]),
-    ("7B", "arcWide", [
+    ("8B", "arcWide", [
         ("born", "lift", "the same sun, planet and oval as S6, lifted"),
         ("arc", "wide", None),
         ("dub", "tilt", None),
         ("counter", None),
         ("marker", None, "the arc from twice the radius over the same span, lit from inside the cup (D-209)"),
     ]),
-    ("7C", "arcScored", [
+    ("8C", "arcScored", [
         ("born", "vanish", "the same sun and oval as S6, in its own place — and the planet drawn as a "
                           "burst: two small arcs at the middle and six rays pointing at it (D-229…D-233)"),
         ("scoreburst", None, "four short, faint rays around the score's digit (D-235)"),
@@ -139,35 +148,26 @@ BEATS = [
         ("button", "continueButton", "C-005"),
         ("marker", None, "S7c: the throw is over — no arc, no dub, and the score reads 2"),
     ]),
-    ("8A", "close", [("marker", None, "S8 closes on a blurred System — the blur is the render's")]),
-    ("9A", "open", [("counter", None), ("marker", None, "the tab bar appears — chrome, placed by tokens")]),
+    ("9A", "close", [("marker", None, "S8 closes on a blurred System — the blur is the render's")]),
+    ("10A", "open", [("counter", None), ("marker", None, "the tab bar appears — chrome, placed by tokens")]),
 
     # The planet card: what a planet says when it is clicked after it exists (founder, 8 Dec). Two
     # variants because a planet is one of two shapes — due once, or committed to a goal — and the
     # fourth line carries whichever gates it demands.
-    ("10A", "planetCardDue", [("counter", None),
+    ("11A", "planetCardDue", [("counter", None),
                               ("card", "plan.sheet", None, "due"),
                               ("marker", None, "the counter stays because the card is a popup over the System")]),
-    ("10B", "planetCardRepeat", [("counter", None),
+    ("11B", "planetCardRepeat", [("counter", None),
                                   ("card", "plan.sheet", None, "repeat"),
                                   ("marker", None, "the same card with a Goal in place of the Due line")]),
 
     # The main screen itself: the whole System, with the bar that D-24 gives it. Its own row, because
     # every other row is a surface *of* the app and this is the app.
-    ("11A", "systemBar", [("born", None, ""),
+    ("12A", "systemBar", [("born", None, ""),
                           ("counter", None),
                           ("genmark", None),
                           ("tabbar", None),
                           ("marker", None, "the System, complete, with the five tabs of D-24 beneath it")]),
-
-    ("11B", "aiCreateConcept", [("marker", None,
-                                  "THEORETICAL ALTERNATIVE to the plan sheet (D-205's swiping-down form): the same "
-                                  "job done by describing the planet to an AI in voice or text, instead of the user "
-                                  "choosing fields. Not the plan — a concept, drawn to be argued with"),
-                                 ("blob", None, ""),
-                                 ("tabbar", None)]),
-
-
 ]
 
 # What each primary screen is for, in one line — the row header's third line (D-234). The variants
@@ -1597,7 +1597,7 @@ def main(argv):
                 r = token(tokens, "chrome.mark.diameter", 80) / 2
                 left_edge = 40.0                              # x = 1, the gridline
                 cx, cy = left_edge + r, 250.0
-                word = W.get("C-103", "I make plans. You take Ws")
+                word = words.get("C-103", "I make plans. You take Ws")
                 body.append(
                     f'<defs>'
                     f'<clipPath id="blobclip-{uid}"><circle cx="{cx:g}" cy="{cy:g}" r="{r:g}"/></clipPath>'
@@ -1648,9 +1648,9 @@ def main(argv):
                     f' width:{canvas["width"] - 2 * left_edge:g}px; font-size:{text_size:g}px;'
                     f' line-height:{lead:g}px; font-weight:400; letter-spacing:{track:g}px;'
                     f' color:{token(tokens, "color.text.muted", "#9C9CA8")};'
-                    f' text-align:left">{html.escape(W.get("C-105", ""))}</div>'
+                    f' text-align:left">{html.escape(words.get("C-105", ""))}</div>'
                 )
-                notes.append("the mark: chartreuse and blue, blended and displaced; the line is C-103 in the onboarding's face")
+                notes.append("the mark: purple over deep blue, blended and displaced — Gen's face; the line is C-103 in the onboarding's face")
 
             elif kind == "genmark":
                 # **The upward chevron and `gen`**, centred on the screen's axis with their feet on the

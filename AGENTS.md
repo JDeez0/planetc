@@ -412,7 +412,7 @@ Canonical: playbook `METHOD.md` §2–3 and `STANDARD.md` §8.
 | How do I work — delegation, research, tooling? | `~/.pi/agent/AGENTS.md`, the global directive |
 | How do I write a reply? | same file, § *Write replies for the way they are actually read* |
 | What is currently true? | `PROGRESS.md` |
-| **What does the design canvas look like, and what may I change?** | **`design/graph.json`** (frames, rows, links, five numbers) **+ `scripts/graphview.py`** (placement and the `.note` boxes). Read `DECISIONS.md` D-251→D-279 for the rules; screens are named `Screen 5A` and a button that opens a screen carries its `color.route` letter. |
+| **What does the design canvas look like, and what may I change?** | **`design/graph.json`** (`nodes`, `edges`, `notes`, four canvas numbers) **+ `scripts/graphview.py`** (placement and the `comments:` boxes). A row's commentary is a `notes` entry keyed by the row's **first screen**, in the founder's words, tightened (D-287); a box grows to fit its prose rather than clipping it. Read `DECISIONS.md` D-251→D-287 for the rules; screens are named `Screen 5A` and a button that opens a screen carries its `color.route` letter |
 
 **The canvas is where a screen's flow is designed, not just where it is shown.** A transition is an entry in
 `design/graph.json`'s `edges`, labelled with the gesture that causes it, and a screen-changing control carries a red

@@ -46,59 +46,59 @@
       "step": 5
     },
     {
-      "id": "5B",
-      "step": 5
-    },
-    {
-      "id": "5C",
-      "step": 5
-    },
-    {
-      "id": "5D",
-      "step": 5
-    },
-    {
-      "id": "5E",
-      "step": 5
-    },
-    {
-      "id": "5F",
-      "step": 5
-    },
-    {
-      "id": "5G",
-      "step": 5
-    },
-    {
-      "id": "5H",
-      "step": 5
-    },
-    {
-      "id": "5I",
-      "step": 5
-    },
-    {
-      "id": "5J",
-      "step": 5
-    },
-    {
-      "id": "5K",
-      "step": 5
-    },
-    {
-      "id": "5L",
-      "step": 5
-    },
-    {
-      "id": "5M",
-      "step": 5
-    },
-    {
-      "id": "5N",
-      "step": 5
-    },
-    {
       "id": "6A",
+      "step": 6
+    },
+    {
+      "id": "6B",
+      "step": 6
+    },
+    {
+      "id": "6C",
+      "step": 6
+    },
+    {
+      "id": "6D",
+      "step": 6
+    },
+    {
+      "id": "6E",
+      "step": 6
+    },
+    {
+      "id": "6F",
+      "step": 6
+    },
+    {
+      "id": "6G",
+      "step": 6
+    },
+    {
+      "id": "6H",
+      "step": 6
+    },
+    {
+      "id": "6I",
+      "step": 6
+    },
+    {
+      "id": "6J",
+      "step": 6
+    },
+    {
+      "id": "6K",
+      "step": 6
+    },
+    {
+      "id": "6L",
+      "step": 6
+    },
+    {
+      "id": "6M",
+      "step": 6
+    },
+    {
+      "id": "6N",
       "step": 6
     },
     {
@@ -106,15 +106,15 @@
       "step": 7
     },
     {
-      "id": "7B",
-      "step": 7
-    },
-    {
-      "id": "7C",
-      "step": 7
-    },
-    {
       "id": "8A",
+      "step": 8
+    },
+    {
+      "id": "8B",
+      "step": 8
+    },
+    {
+      "id": "8C",
       "step": 8
     },
     {
@@ -126,16 +126,16 @@
       "step": 10
     },
     {
-      "id": "10B",
-      "step": 10
-    },
-    {
       "id": "11A",
       "step": 11
     },
     {
       "id": "11B",
       "step": 11
+    },
+    {
+      "id": "12A",
+      "step": 12
     }
   ],
   "edges": [
@@ -166,42 +166,42 @@
     {
       "from": "4A",
       "to": "5A",
-      "trigger": "second swipe",
-      "source": "narrated in onboarding; the gesture itself is D-95"
-    },
-    {
-      "from": "5A",
-      "to": "6A",
-      "trigger": "save",
-      "source": "Q-17 — a save exists and is disabled until a title does"
+      "trigger": null,
+      "source": "the sequence continues into Gen's introduction; nothing yet names what opens the plan sheet at 6A"
     },
     {
       "from": "6A",
       "to": "7A",
-      "trigger": "swipe up · hold",
-      "source": "D-95 steps 1–2"
+      "trigger": "save",
+      "source": "Q-17 — a save exists and is disabled until a title does"
     },
     {
       "from": "7A",
       "to": "8A",
-      "trigger": "continue",
-      "source": "Screen 7C draws C-005"
+      "trigger": "swipe up · hold",
+      "source": "D-95 steps 1–2"
     },
     {
       "from": "8A",
       "to": "9A",
+      "trigger": "continue",
+      "source": "Screen 7C draws C-005"
+    },
+    {
+      "from": "9A",
+      "to": "10A",
       "trigger": null,
       "source": "Screen 8A is `good luck.` and nothing names what follows it"
     },
     {
-      "from": "9A",
-      "to": "11A",
+      "from": "10A",
+      "to": "12A",
       "trigger": null,
       "source": "Screen 9A and Screen 11A are the same moment on two drawings; nothing names the hand-off"
     },
     {
-      "from": "11A",
-      "to": "10A",
+      "from": "12A",
+      "to": "11A",
       "trigger": "tap a planet",
       "source": "BRIEFS B2 — what a planet says when it is clicked after it exists"
     },
@@ -220,15 +220,15 @@
       "source": "D-95 step 4 — without a hold the same swipe throws at the sun; D-219 draws the drop on it. Screen 3C is the *next* state after the dub exists (Screen 3B), not a second option alongside it, so it chains from Screen 3B rather than branching from the step's anchor"
     },
     {
-      "from": "7A",
-      "to": "7B",
+      "from": "8A",
+      "to": "8B",
       "trigger": null,
       "kind": "variant",
       "source": "an alternative arc at twice the radius (D-209) — a variation, not a transition"
     },
     {
-      "from": "7B",
-      "to": "7C",
+      "from": "8B",
+      "to": "8C",
       "trigger": null,
       "kind": "variant",
       "source": "the arc scored — the state after the throw. A row runs consecutively: Screen 7C follows Screen 7B rather than reaching back to Screen 7A, and nothing names the step that reaches it"
@@ -238,14 +238,14 @@
       "to": "11B",
       "trigger": null,
       "kind": "variant",
-      "source": "theoretical alternative to the plan sheet (BRIEFS B4) — a rival description, not a flow"
-    },
-    {
-      "from": "10A",
-      "to": "10B",
-      "trigger": null,
-      "kind": "variant",
       "source": "the same card for a planet committed to a goal — a variation, not a transition"
     }
-  ]
+  ],
+  "notes": {
+    "0A": "planetc is a gamified personal-plans tracker: it motivates executive functioning by rebuilding the to-do list into an environment that rewards you — satisfying visuals, a smooth interface, points that mean something. Its theme is a solar system: you are the star, and each plan you make is a planet. Designed as a one-person experience first, aimed eventually at a social app that replaces Snapchat.",
+    "1A": "The positioning is health and wellness beside Opal and Finch — but aimed at a different person: someone who wants cool, popular, not taking themselves too seriously, fun at all hours. Not restriction, self-control or explicit mental-health themes. It is themed as a W / dub (slang for a win) tracker, and user ease is the point.",
+    "2A": "Personalisation is deliberately limited: the work is to find the most effective game-like collectible experience for setting and tracking goals, so colours carry what customisation otherwise would. `System` holds both meanings at once — the app's set way of helping you take dubs, and a model solar system with you at its centre. Your colour is the app's only real profile customisation.",
+    "3A": "The loop is a series of swipe-ups that always end in a satisfying animation. A dub is the object you wield: sleek, designed, never debris. Swipe up and a dub levitates in the lower third; swipe up again and you throw it at yourself, the sun. Once you have planets they take dubs too, and their fields add consistency goals, verification and gamification to the same loop. Cookie Clicker meets Strava — simple, intuitive, always rewarding, built to hold meaning. Screen 3 is tutorial only.",
+    "4A": "The next screen introduces the user to Gen, the app's personified host."
+  }
 }

@@ -491,7 +491,7 @@ arguing it in prose.
 
 ## B4 · A theoretical alternative to the plan sheet — the AI create screen
 
-**Status: concept, not plan.** `S11b` is **not** a screen the app will ship. It exists to make a counter-proposal
+**Status: superseded as a concept, kept as history.** The screen is now **`5A`, Gen's introduction**, and Gen is the app's decided host (`D-285`); the create-path question it raised is still open (`Q-57`). What follows is what the screen was for when it was drawn. It exists to make a counter-proposal
 legible: **the same job the plan sheet does, done by talking instead of by choosing.**
 
 ### What the picture says

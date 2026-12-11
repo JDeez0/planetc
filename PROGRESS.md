@@ -152,19 +152,24 @@ The 6 Dec render was judged (`D-121`, `D-122`); the graphics research was answer
 (`research/RENDER-PATH.md`, `D-123`, `D-124`); and the loop is told in the founder's own words as far
 as the create form (`BRIEFS.md` B1, `D-249`). What replaced them, in this order:
 
-1. **The transitions nobody has narrated.** The node canvas (`D-251`, laid out as steps down the page by
-   `D-252`) draws the flow, and it shows
-   **13 of 31 screens with no line to them** — the whole plan sheet (`S5b…S5n`, thirteen
-   panels) — plus two hand-offs whose gesture no document names (after the wordmark, after `good luck.`).
-   The variants `S3b`, `S3c`, `S7b`, `S7c`, `S10b` and `S11b` are branches off their step's anchor (`D-253`). A **dashed** link means no document names the action
-   that makes it. That block is the queue, stated in the founder's terms rather than the assistant's.
+1. **The way out of Gen's screen, and then the plan sheet's own fourteen edges.** `5A` is Gen's
+   introduction and **leads nowhere** (`D-285`): it has no edge out, and the sheet it precedes —
+   `6A…6N` since the renumber — has no edge in. Those two hand-offs are the founder's next narration,
+   and the fourteen panels behind them (`6B…6N`) are the block after it: each opens **over** the
+   sheet, which stays whole and dimmed behind it (`D-282`), so every one of them is `6A → panel` and
+   `panel → 6A`, never a chain leading away. **14 of 31 screens have no line to them** today, and the
+   canvas's legend prints them from the edges rather than from a list.
 2. **The registers, which read 0% while the work does not.** `USER-FACING.md` 0/172 locked,
    `INVENTORY.md` 0/83 wireframes done, `COPY.md` 0 `chosen`, and the current-truth table in
-   `DECISIONS.md` still stops at **D-120** — 131 entries have no truth row, including `INV-016`'s
+   `DECISIONS.md` still stops at **D-120** — 167 entries have no truth row, including `INV-016`'s
    waiver of `INV-001` and the whole `D-249` economy change. Nothing from 8–10 Dec was written back.
-3. **One Codemagic run**, to bring `S5b…S5n`, `S10`, `S10b` and `S11` into Swift for the first time.
+3. **One Codemagic run**, to bring `6B…6N`, `11A`, `11B` and `12A` into Swift for the first time.
    None of them has ever been rendered, and every precision claim on them was measured against the
    sheet's browser font, which `DESIGN.md` §5 says lies about metrics, colour and glow.
+
+**The commentary boxes are filled** — frames 0–4 carry the founder's own words, tightened
+(`D-287`), in `design/graph.json`'s `notes` keyed by each row's first screen. A box is a floor now: prose
+longer than the box grows it and pushes the rows below down.
 
 **Every later session opens with its surface's narration; nothing gets proposed before you have
 been prodded.**

@@ -7666,3 +7666,148 @@ a screen's flow is designed by telling which controls lead where, and that telli
   unblocked apart from its order.
 
 **Status:** decided by founder; three documents, no code.
+
+---
+
+## 2026-12-10 — A section opens a panel over the sheet, and the sheet keeps its place
+
+**Decision, founder.** *"to answer your question, the former"* — asked whether a section's submenu opens over the
+sheet or replaces it.
+
+Every panel in frame 5 — the gate menu, the two sides of the time card, the month view, the time wheel, the punishment
+and unit menus, the charge — opens **over the sheet**, which stays whole behind it, dimmed and holding its place.
+Nothing is navigated away from. So `5B…5N` are not a stack walked down and climbed back up: they are one screen with a
+panel in front of it, and closing a panel returns exactly the sheet that was underneath.
+
+This is what makes thirteen missing edges writable at all: each one is `5A → panel` opened by a control, and
+`panel → 5A` closed by choosing or dismissing, never a chain of panels leading away from the sheet.
+
+**Status:** decided by founder, in answer to the first question of frame 5's narration; the edges and `color.route`
+letters are compiled from the founder's walkthrough, not yet written.
+
+---
+
+## 2026-12-10 — The canvas's reference box folds away
+
+**Decision, founder.** *"make the top right panel in the samples/ghost expandable/retractable."*
+
+The box in the canvas's top right — the key list, the meaning of a line, and the unreachable screens — is a
+**reference, not something read every session**, so it is a `<details>` whose summary is a one-line chip that stays
+in the corner. Open it is what it was; closed it is `the canvas` and a chevron, and the drawing under it is
+unobstructed. The state is kept in `localStorage` (`planetc.legend`, so it survives the reload), and **`I`** toggles
+it from the keyboard beside `V`, which changes the view. Nothing about the drawing changed: same screens, same
+links, same boxes.
+
+Two smaller things that fell out of it: a drag begun inside the legend or the zoom control no longer pans the
+canvas, because pointer capture on the canvas was swallowing those clicks; and the box's own hint line now names
+`I`, so the control is discoverable without this entry.
+
+**Status:** decided by founder; `scripts/graphview.py` only, no manifest and no screen touched.
+
+---
+
+## 2026-12-10 — A three-screen row gets two slots of commentary
+
+**Decision, founder.** *"make the comment boxes that are three wide just two boxes wide, still arranged closeish
+to the screens to the boxes' left."*
+
+The box beside a row of three moves out **one slot**: 402 wide → **934**, the same width the box beside a two-screen
+row already is, ending on a slot's own right edge (2,700) like every other box. It still **begins one gutter after its
+own last screen**, so it stays beside the row it is about instead of sliding out to a common right edge — D-277's rule
+holds, only the slot count for three changes: `max(3, count)` plus one when the row is three wide.
+
+What follows from the width rules already in force, and is worth naming because it was not asked for: a box is half a
+screen tall only while it is a screen wide (D-279), so these two boxes go from 437 to **291 — a third**, the same as
+the widened ones. If a three-screen row's notes want the half-screen height instead, that is one line and a new rule.
+
+Verified: the two three-screen rows (frame 3 and frame 7) are 934 × 291 ending on 2,700, the four-screen row already
+ended there, and **no link passes through any of the fourteen boxes**.
+
+**Status:** decided by founder; `scripts/graphview.py` only — no screen, link, string or manifest value changed.
+
+---
+
+## 2026-12-10 — Gen is the host, and her introduction is the fifth beat
+
+**Decision, founder.** *"the next screen in the onboarding/tutorial screen is to introduce the user to the concept
+of the app's personified host, Gen."* — asked whether that makes Gen a decided character rather than the concept
+`BRIEFS.md` B4 describes: **"Yes — Gen is decided, record it."**
+
+So the app has a **host, and her name is Gen**. Her **face is the mark** — the blended purple-over-deep-blue circle
+that B4 drew as "a placeholder for a face the product has not chosen to have" — and her **voice is the first person**,
+which the two lines that screen already carried state plainly: `I make plans. You take Ws` and `Swipe down again to
+make your own or tell me what you want to do.` What B4 left as an open question ("whether the app speaks in the first
+person, whether that voice is the founder's or a character's, whether it has a name") is now answered: a character,
+with a name, in the first person.
+
+Three things this does **not** decide, and the entry states them so nothing later is read into it:
+
+- **The create path is still open.** The screen offers a conversation as one way to make a planet, but Gen's
+  introduction `5A` **leads nowhere** until the founder narrates the way out, so `Q-57` (does an AI-authored create
+  path exist) stays deferred. Gen is a host the app has; how much of the app she does is not yet told.
+- **The app still does not speak aloud.** D-91 and Q-41 stand: Gen is text on a screen, not a voice.
+- **Nothing about her is drawn beyond what was already there** — no portrait, no new mark, no new string. The screen
+  is the concept screen, relabelled and re-placed.
+
+**Status:** decided by founder. Recorded here; `BRIEFS.md` B4 keeps its status line as a historical entry about what
+the screen was for when it was a rival, and points at this decision for what it is for now.
+
+---
+
+## 2026-12-10 — The sequence is renumbered: 11B becomes 5A and everything from the sheet moves down one
+
+**Decision, founder.** *"5 we will replace with screen 11b and push the other screens down so 5 becomes 6 etc."* —
+asked where the plan sheet goes: **"Sheet to 6, but 5A leads nowhere yet."**
+
+The onboarding acquires a beat and every later frame moves down one. This is the whole map, because a renumber that
+is not written down is a renumber somebody will get wrong:
+
+| Was | Is | What it is |
+|---|---|---|
+| — | **5A** | Gen's introduction (was `11B`, the concept screen) |
+| `5A…5N` | **`6A…6N`** | the plan sheet, all fourteen panels |
+| `6A` | `7A` | the planet born |
+| `7A/7B/7C` | `8A/8B/8C` | the arc, its wide variant, the throw scored |
+| `8A` | `9A` | `good luck.` |
+| `9A` | `10A` | the System moment |
+| `10A/10B` | `11A/11B` | the planet card, both shapes |
+| `11A` | `12A` | the main screen, with the bar |
+
+Consequences, each deliberate:
+
+- **`4A → 5A` is a dashed link.** The sequence continues into Gen's introduction and nothing names the action that
+  makes it; `4A`'s old edge pointed straight at the sheet with *second swipe*, which is the sheet's gesture and not
+  Gen's.
+- **The sheet is unreachable for now** — `6A` has no edge into it, and `5A` has none out. The unreachable list the
+  legend prints goes from 13 to 14. That is the honest state, not a fault: the way out of `5A` is the next thing the
+  founder narrates.
+- **`11A → 11B`, the edge that made the concept a variant of the main screen, is deleted.** A screen in the sequence
+  cannot also be a variant of the screen twelve beats later.
+- **The ids are data**: `design/graph.json`'s nodes and edges, and `BEATS` in `scripts/paper.py`. Nothing about a
+  screen's drawing changed, and `check.sh` proves the two lists still agree.
+
+**Status:** decided by founder; data only. `PROGRESS.md`, `QUESTIONS.md` and `AGENTS.md`'s references to the old
+numbers are corrected in the same pass.
+
+---
+
+## 2026-12-10 — The commentary boxes are filled, and a box grows to fit its prose
+
+**Decision, founder.** *"tighten the prose and grow box to fit the words if needed."*
+
+Each row's box now carries the founder's commentary for that row, in his voice and tightened — his structure, his
+claims, his register, with the repetition cut. The prose lives in `design/graph.json`'s **`notes`**, keyed by the
+row's **first screen** (`0A`, `1A`, `2A`, `3A`, `4A`), so a note is data beside the screens it is about and the
+generator carries it without code.
+
+**The height rules are now floors, not heights.** A box is half a screen beside a narrow row and a third beside a wide
+one (D-279, D-284), and where the prose needs more the box grows and **pushes the rows below it down** — so a row is
+never shorter than its own commentary. The estimate wraps each paragraph on its own at 12.2 px to the character, the
+same method the captions use, and over-provisions rather than letting a note run into the row beneath: measured, the
+canvas is 18,868 pt tall, no box overlaps a screen, and the tightest row still clears the next by 769 pt.
+
+One truth the tightening preserves on purpose: the founder writes the app's strings (D-107) and this does not change
+that — commentary about the design is not user-facing copy, and the entry says so because the difference is easy to
+lose.
+
+**Status:** decided by founder; `design/graph.json`, `scripts/graphview.py`, no screen touched.

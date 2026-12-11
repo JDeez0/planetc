@@ -71,6 +71,44 @@ def _points(s, c1, c2, t, n=18):
     return out
 
 
+def _note_w(margin, count, screen_w, gap_x, note_w):
+    """A commentary box's width, from the row it sits beside and no second table.
+
+    Its left edge is one gutter after the row's last screen, so a note is always beside its subject;
+    its right edge is a slot's own right edge — the fourth slot's for a row of three or fewer, so every
+    short row's notes agree on where they end, and **one slot further out when the row is three wide**
+    (founder, 10 Dec), because the longest content on the canvas was paying for the narrowest note."""
+    base = max(3, count) + (1 if count == 3 else 0)
+    return (base - count) * (screen_w + gap_x) + note_w
+
+
+def _note_h(text, width):
+    """The commentary box's height, estimated from its own words.
+
+    **A box is a minimum height, not a height** (founder, 10 Dec): the rule still says half a screen
+    beside a narrow row and a third beside a wide one, but prose longer than that grows the box and
+    pushes the rows below it down. So the row is measured before it is placed — overestimate the
+    wrap and the canvas pays a few points of air; underestimate it and the note runs into the row
+    underneath. 12.2 px to the character is measured against the captions' own 22 pt face, and the
+    line box is the 33 pt they use."""
+    if not text:
+        return 0.0
+    inner = max(120.0, width - 48.0)
+    per_line = inner / 12.2
+    lines = 0
+    for para in text.split("\n"):
+        lines += max(1, math.ceil(len(para) / per_line))
+    # 20 above the label, the label's own line, its gap, then the prose, then 24 below
+    return 20.0 + 33.0 + 12.0 + lines * 33.0 + 24.0
+
+
+def _note_html(text):
+    """Backticks become emphasis, everything else is escaped: a note is data, never markup."""
+    parts = text.split("`")
+    out = "".join(f"<em>{_esc(p)}</em>" if i % 2 else _esc(p) for i, p in enumerate(parts))
+    return out
+
+
 def _caption_h(figure_html):
     """The caption's height, estimated from its own words.
 
@@ -112,6 +150,7 @@ def layer(figures, canvas, graph):
     placed = {}
     rows = []                                    # (how many screens, y, row height)
     y = margin
+    notes = graph.get("notes", {}) or {}
 
     steps = sorted({n.get("step", 0) for n in graph.get("nodes", [])})
     for index in steps:
@@ -125,7 +164,12 @@ def layer(figures, canvas, graph):
                 placed[beat_id] = (margin + i * (screen_w + gap_x), y)
             # a line is only as tall as its own captions, so a short row does not pay for a long note
             row_h = screen_h + max(_caption_h(figures[b]) for b in line)
-            rows.append((len(line), y, row_h))
+            # **and no row is shorter than the commentary beside it** (founder, 10 Dec): the box is
+            # sized from its own prose first, so growing words push the next row down instead of
+            # overflowing into it.
+            note_w_here = _note_w(margin, len(line), screen_w, gap_x, note_w)
+            row_h = max(row_h, _note_h(notes.get(line[0], ""), note_w_here))
+            rows.append((len(line), y, row_h, line[0]))
             y += row_h + gap_y
 
     world_h = y - gap_y + margin
@@ -138,19 +182,22 @@ def layer(figures, canvas, graph):
         # row's box runs from its screen to that same right edge and fills the two slots beside it
         # (founder, 10 Dec). Nothing that had no hole gets wider.
         rightmost = 0.0
-        for count, ny, nh in rows:
+        for count, ny, nh, anchor in rows:
             nx = margin + count * (screen_w + gap_x)
-            right = margin + max(3, count) * (screen_w + gap_x) + note_w
-            rightmost = max(rightmost, right)
-            width = right - nx
+            width = _note_w(margin, count, screen_w, gap_x, note_w)
+            right = nx + width
             # **a box that needed filling is a third of a screen tall; a box that is already a
             # screen wide gets half.** The narrow ones therefore have room for real prose without the
             # wide ones (which swallowed two slots) growing into their row (founder, 10 Dec).
             height = screen_h / 2 if width <= note_w + 0.5 else note_h
+            height = max(height, _note_h(notes.get(anchor, ""), width))
+            prose = notes.get(anchor, "")
             body.append(
                 f'<div class="note" style="left:{nx:g}px; top:{ny:g}px;'
                 f' width:{width:g}px; height:{height:g}px">'
-                f'<span class="nl">comments:</span></div>'
+                f'<span class="nl">comments:</span>'
+                + (f'<div class="nb">{_note_html(prose)}</div>' if prose else "")
+                + '</div>'
             )
         world_w = rightmost + margin
 
@@ -278,16 +325,18 @@ def layer(figures, canvas, graph):
          viewBox="0 0 {world_w:g} {world_h:g}">{''.join(links)}</svg>
     {''.join(nodes)}
   </div>
-  <div id="glegend">
-    <b>the canvas</b>
-    <span><em>scroll</em> pans, both ways · <em>drag</em> pans · <em>pinch</em> or <em>ctrl</em>+wheel
-      zooms · <em>⌘/ctrl</em> <em>+</em> <em>−</em> jump a step · <em>F</em> fit · <em>1</em> one to one ·
-      <em>0</em> reset · <em>V</em> rows</span>
-    <span>A line is a transition; the label is the gesture that makes it. A <b>dashed</b> line has
-      an action no document names — the dash is the label.</span>
-    <details><summary>unreachable screens ({len(unlinked)}) — nothing points at them
-      </summary><table>{legend_rows}</table></details>
-  </div>
+  <details id="glegend" open>
+    <summary><b>the canvas</b><i class="chev" aria-hidden="true">▾</i></summary>
+    <div class="gbody">
+      <span><em>scroll</em> pans, both ways · <em>drag</em> pans · <em>pinch</em> or <em>ctrl</em>+wheel
+        zooms · <em>⌘/ctrl</em> <em>+</em> <em>−</em> jump a step · <em>F</em> fit · <em>1</em> one to one ·
+        <em>0</em> reset · <em>V</em> rows · <em>I</em> this box</span>
+      <span>A line is a transition; the label is the gesture that makes it. A <b>dashed</b> line has
+        an action no document names — the dash is the label.</span>
+      <details class="unreach"><summary>unreachable screens ({len(unlinked)}) — nothing points at them
+        </summary><table>{legend_rows}</table></details>
+    </div>
+  </details>
   <div id="zoom">
     <button id="zout" title="smaller (−)" aria-label="zoom out">−</button>
     <button id="zval" title="reset the view (0)">100%</button>
@@ -333,6 +382,12 @@ def layer(figures, canvas, graph):
   /* the box says what it is, where the writing begins, in the same ink the screens' captions use */
   .note .nl { position:absolute; left:24px; top:20px; color:#8D8D99;
               font:400 22px/1.3 -apple-system,system-ui,Segoe UI,sans-serif }
+  /* **the note itself** (founder, 10 Dec): the founder's own words, one type size under the label's
+     and in a brighter ink, measured by the box's own height so it never runs past the foot */
+  .note .nb { position:absolute; left:24px; right:24px; top:65px; color:#C4C4D0;
+              font:400 22px/1.5 -apple-system,system-ui,Segoe UI,sans-serif;
+              letter-spacing:-0.1px }
+  .note .nb em { font-style:italic; color:#DCDCE4 }
 
   /* the figures keep their own markup; only the rulers leave, because a ruler per node is noise on
      a canvas whose job is placement. Turn them back on and the canvas still works. */
@@ -384,10 +439,24 @@ def layer(figures, canvas, graph):
   .linkl.v { fill:#4A4A57 }
   .linkl.vert { text-anchor:middle }
 
+  /* **the box folds** (founder, 10 Dec): it is a reference, not something to read every session, so
+     it is a <details> whose summary is the chip that stays. Collapsed it is one line in the corner
+     and the canvas underneath is unobstructed; the state is remembered, so a session sets it once.
+     `I` does the same from the keyboard. */
   #glegend { position:fixed; right:26px; top:22px; z-index:6;
              max-width:min(680px, calc(100vw - 60px));
              background:#0E0E15ED; border:1px solid #1D1D26; border-radius:12px;
-             padding:14px 18px; color:#9A9AA8; font-size:18px; line-height:1.6 }
+             color:#9A9AA8; font-size:18px; line-height:1.6 }
+  #glegend > summary { list-style:none; display:flex; align-items:center; gap:10px;
+                       padding:11px 16px; cursor:pointer; border-radius:12px;
+                       user-select:none }
+  #glegend > summary::-webkit-details-marker { display:none }
+  #glegend > summary:hover { background:#16161F }
+  #glegend[open] > summary { border-bottom:1px solid #1A1A22; border-radius:12px 12px 0 0 }
+  #glegend .chev { margin-left:auto; font-style:normal; color:#6E6E7C; font-size:15px;
+                   transition:transform .15s }
+  #glegend[open] .chev { transform:rotate(180deg) }
+  #glegend .gbody { padding:10px 16px 14px }
   /* **zoom has its own control** (D-254): the wheel is left to scroll, so the one thing it cannot
      do is decide how big the drawing is. The percentage doubles as the reset */
   #zoom { position:fixed; right:22px; bottom:22px; z-index:7; display:flex; align-items:stretch;
@@ -403,8 +472,8 @@ def layer(figures, canvas, graph):
   #glegend b { color:#DCDCE4; font-weight:600 }
   #glegend em { color:#A9A9B6; font-style:normal; font-weight:500 }
   #glegend span { display:block }
-  #glegend details { margin-top:6px }
-  #glegend summary { cursor:pointer; color:#A9A9B6 }
+  #glegend .unreach { margin-top:8px }
+  #glegend .unreach > summary { cursor:pointer; color:#A9A9B6 }
   #glegend table { border-collapse:collapse; margin-top:8px; max-width:620px }
   #glegend td { padding:3px 12px 3px 0; vertical-align:top }
   #glegend td:first-child { color:#DCDCE4; font:500 15px ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -501,6 +570,9 @@ def layer(figures, canvas, graph):
   let drag = null;
   g.addEventListener('pointerdown', e => {
     if (e.button !== 0) return;
+    // the legend and the zoom box sit inside the canvas element but are not the drawing: a drag
+    // begun on either should not pan, and pointer capture on the canvas would swallow their clicks
+    if (e.target.closest('#glegend, #zoom')) return;
     drag = { x: e.clientX, y: e.clientY, sl: g.scrollLeft, st: g.scrollTop };
     g.classList.add('drag');
     g.setPointerCapture(e.pointerId);
@@ -521,6 +593,17 @@ def layer(figures, canvas, graph):
     if (e.ctrlKey && document.body.dataset.view === 'graph') e.preventDefault();
   }, { passive: false });
 
+  // **the reference box folds and remembers** — it is a fixed layer over the canvas, so at full height
+  // it covers the top-right of the drawing; a session that does not need it collapses it once and the
+  // choice survives the reload. `I` toggles it from the keyboard, beside `V`, which changes the view.
+  const legend = document.getElementById('glegend');
+  try {
+    if (localStorage.getItem('planetc.legend') === 'closed') legend.open = false;
+  } catch (_) { /* storage denied: the box simply starts open */ }
+  legend.addEventListener('toggle', () => {
+    try { localStorage.setItem('planetc.legend', legend.open ? 'open' : 'closed'); } catch (_) {}
+  });
+
   zoomIn.addEventListener('click', () => zoomTo(z * 1.25));
   zoomOut.addEventListener('click', () => zoomTo(z / 1.25));
   zoomVal.addEventListener('click', () => zoomTo(1));
@@ -539,6 +622,7 @@ def layer(figures, canvas, graph):
       const now = document.body.dataset.view === 'graph' ? 'rows' : 'graph';
       view(now);
     }
+    else if (k.toLowerCase() === 'i') legend.open = !legend.open;
   });
 
   // `?view=rows` starts on the row drawing, so either view can be linked to

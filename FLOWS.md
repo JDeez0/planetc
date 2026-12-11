@@ -77,6 +77,55 @@ narration can be re-opened when a later answer contradicts it.
 Your words, verbatim, numbered by step, with the "what should exist" list beside each narration.
 Never paraphrased, never tidied.
 
+### N-00 · The founder's commentary on frames 0–4 — 2026-12-10
+
+Verbatim, as given. One block per screen; the prose that went into the canvas's commentary boxes is
+a tightened copy of the same words, and the tightening is the only place this file and the drawing
+differ — the meaning and the voice are his.
+
+**0A** — *so this app is named planetc because it will be used to make personal plans and motivate
+executive functioning by "gamifying" the normal to-do list trope in new ways through an environment
+that rewards users for doing things (through satisfying visuals, smooth user interface, meaningful
+points/improvement system, etc.) Themed around a solar system and planets, the user is represented
+as the star/sun, and the user's plans that they create are represented as planets. I will be
+designing this app, athough starting as a 1-person experience for individuals, to eventually become
+a full-fledged social media app to replace snapchat.*
+
+**1A** — *the branding/positioning of the app is within the health and wellness space similar to
+apps like opal, finch, etc, except this app is targeted explicitly towards a certain demographic
+that is much more concerned with coolness, popularity, not taking themselves too seriously, and
+being en vogue and maximizing their fun at all hours a day, rather than typical users/uses in the
+'self-health' space which focus on restriction, self-control, explicit mental health themes, etc. It
+will be themed as a "W"/"Dub" (colloquial for win) tracker, and will focus on user ease.*
+
+**2A** — *planetc is intended to be personalizable but only to a limited degree. the experience right
+now is about finding the most effective way to produce a game-like collectible experience for goal
+setting and tracking, so customization isnt needed but we will be using colors for any of those
+purposes. The system in mention is all combining the meanings of the term system (that we have a set
+way of helping you take dubs) and System (a model solar system) that we use and you're the center
+(star) of it all. the user's color will be the only real point of profile customization within the
+app*
+
+**3A** — *The main "loop" or whatever deepseek wants to call it is a series of swipe-ups that aways
+end in a satisfying visual animation. "Dubs" are the main object that the user wields, kind of like
+an asteroid or other small space debris except the 'dubs' objects in this game are uniformly sleek
+and designed. the user swipes up to bring a dub up to levitate in the lower half/third of the
+screen. then the user swipes up again to throw the dub at his or herself, represented/symbolized as
+the sun/star. that is the most basic interaction; once the user makes plan(et)s for themself the
+planets will be available to have the dub thrown at them as well. those planets will be assigned
+various 'fields' that can/will add certain levels of consistency goals, verification, gamification
+etc to tihs main loop. at the end of the day, this app is like a combination of Cookie Clicker and
+Strava. simple, intuitive and always rewarding yet designed to create and hold meaning. screen 3 is
+just a turorial screen so its not a fully functional screen attached to anything else we need to
+talk about at this moment.*
+
+**4A** — *the next screen in the onboarding/tutorial screen is to introduce the user to the concept
+of the app's personified host, Gen.*
+
+**Frame 5** — *5 we will replace with screen 11b and push the other screens down so 5 becomes 6 etc.*
+(Taken as: Gen's introduction takes the fifth beat, and every frame from the plan sheet onward moves
+down one — D-285.)
+
 ### N-00 · (none yet)
 
 ---
