@@ -7987,3 +7987,20 @@ text should be left justified on x=2"*
   somewhere to type.
 
 **Status:** decided by founder; `scripts/paper.py` only. No copy, token or manifest value changed.
+
+---
+
+## 2026-12-10 — D-295 reverted: the prompt is centred again, and half as loud
+
+**Decision, founder.** *"revert the type something change just make the previous one you had lighter"*
+
+D-295 is undone in full and the earlier shape is back, one step lighter:
+
+- **`type something...` centred on the axis again**, its baseline still on the y = 6.5 line.
+- **The rule centred with it** — 240 pt, 81…321 — in the mark's own **blue `#5B8DEF` into purple `#A96BFF`**, fading
+  to nothing at both ends, which is what D-295 had replaced with muted colour and hard edges.
+- **Lighter than it ever was:** the solid span sits at **0.5 where D-294 had 0.85**. It reads as the hint of an edge
+  rather than as an underline.
+
+**Status:** decided by founder; `scripts/paper.py` only, and the D-295 entry is left standing as the record of a
+version that was tried and put back.

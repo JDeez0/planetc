@@ -1737,32 +1737,30 @@ def main(argv):
                 body_size = token(tokens, "type.size.body.size", 17)
                 muted_ink = token(tokens, "color.text.muted", "#9C9CA8")
                 word = words.get("C-107", "type something...")
-                # **left-justified on x = 2** (founder, 10 Dec), the line the mark stands on, so the
-                # prompt and the rule beneath it share one left edge with Gen rather than floating in
-                # the middle of the screen
-                prompt_left = 80.0
                 texts.append(
-                    f'<div class="copy" style="top:{baseline - body_size * 0.945:g}px; left:{prompt_left:g}px;'
-                    f' width:{canvas["width"] - prompt_left - 24:g}px; font-size:{body_size:g}px;'
+                    f'<div class="copy" style="top:{baseline - body_size * 0.945:g}px; left:0;'
+                    f' width:{canvas["width"]:g}px; font-size:{body_size:g}px;'
                     f' line-height:{body_size * 1.41:g}px; font-weight:400; letter-spacing:0;'
-                    f' color:{muted_ink}; text-align:left">{html.escape(word)}</div>'
+                    f' color:{muted_ink}; text-align:center">{html.escape(word)}</div>'
                 )
-                # **the rule: muted at both ends and solid at both ends** (founder, 10 Dec). The colours
-                # are the picker's own muted blue and muted purple — the same two hues as the mark, taken
-                # down a quarter twice over (D-189) — so the line belongs to Gen without competing with
-                # her. The fade is gone: it stops on its two edges rather than dissolving, which is what
-                # makes it read as an edge to type on.
-                rule_w = 240.0
+                # **the rule: centred, the mark's own two colours, and lighter than it was** (founder,
+                # 10 Dec). D-295's muted, hard-edged line is reverted: this is the earlier shape — a
+                # 240 pt rule centred on the axis, blue `#5B8DEF` into purple `#A96BFF`, fading out at
+                # both ends — drawn at **0.5 where it had been 0.85**, so it reads as a hint of an edge
+                # rather than an underline.
+                half = 120.0
                 rule_y = baseline + 10
-                blue = token(tokens, "color.swatch.2", "#6196BD")
-                purple = token(tokens, "color.swatch.6", "#8F75B6")
+                blue = token(tokens, "color.planet.1", "#5B8DEF")
+                purple = token(tokens, "color.blob.purple", "#A96BFF")
                 grad = f"promptrule-{beat_id}"
                 body.append(
                     f'<defs><linearGradient id="{grad}" x1="0" y1="0" x2="1" y2="0">'
-                    f'<stop offset="0" stop-color="{blue}"/>'
-                    f'<stop offset="1" stop-color="{purple}"/>'
+                    f'<stop offset="0" stop-color="{blue}" stop-opacity="0"/>'
+                    f'<stop offset="0.3" stop-color="{blue}" stop-opacity="0.5"/>'
+                    f'<stop offset="0.7" stop-color="{purple}" stop-opacity="0.5"/>'
+                    f'<stop offset="1" stop-color="{purple}" stop-opacity="0"/>'
                     f'</linearGradient></defs>'
-                    f'<rect x="{prompt_left:g}" y="{rule_y:g}" width="{rule_w:g}" height="1.5" rx="0.75" '
+                    f'<rect x="{cx - half:g}" y="{rule_y:g}" width="{half * 2:g}" height="1.5" rx="0.75" '
                     f'fill="url(#{grad})"/>'
                 )
                 notes.append("C-107 · the prompt")
