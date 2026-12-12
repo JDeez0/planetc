@@ -8574,3 +8574,25 @@ new screen is typed into.
 
 **Status:** decided by founder; `scripts/paper.py` and `design/graph.json`, with the unreachable count in `PROGRESS.md`
 now 15 of 33.
+
+---
+
+## 2026-12-10 — The keyboard's space is filled with a drawing of the keyboard
+
+**Decision, founder.** *"put a pic of a darkgrey or grey ios keyboard where it should be on 6c"*
+
+The 336 pt band on `6C` is no longer empty: it carries **a drawing of the iOS keyboard**, so the composition can be
+judged with the space occupied rather than with a hole in it.
+
+- **Its shape is iOS's own on a 402 pt screen**: four rows of keys, the second indented half a key, `⇧` and `⌫` at the
+  ends of the third, and `123` · 🌐 · `space` · `return` along the foot, with the home indicator below them.
+- **Its colour is the system's dark grey, mixed toward the page** so it sits in the app's black rather than on top of
+  it: letter keys `#282829`, the special keys `#141415`, glyphs `#C6C6C8`, all derived — nothing here is a new hex.
+- Key height 42, gap 6, pitch `width / 10`, one 5 pt radius on every key: the platform's geometry at this size, not a
+  hand-feel.
+
+**This is a picture of a keyboard, not the keyboard.** The real one is glass, arrives from the platform, and is not ours
+to draw (D-38, `DESIGN.md` §7); the drawing exists so the screen can be read. When `6C` is built it disappears and the
+system's own takes its place.
+
+**Status:** decided by founder; `scripts/paper.py` — the typing block gains a keyboard.
