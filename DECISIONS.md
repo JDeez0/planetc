@@ -8142,3 +8142,14 @@ can\""*
 register takes the real wording; nothing else changes but the one string.
 
 **Status:** decided by founder; `COPY.md` and the generated Swift. `5A` and `13A` both follow.
+
+---
+
+## 2026-12-10 — A full stop after `I can`
+
+**Decision, founder.** *"but add a period after that last sentence too"*
+
+**C-105** ends **`...tell me wtm is and I can.`** — a full stop, and nothing else changes. D-305's warning stands: the
+sentence is bound by its own punctuation rather than by a finished thought.
+
+**Status:** decided by founder; `COPY.md` and the generated Swift.

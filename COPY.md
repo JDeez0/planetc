@@ -72,7 +72,7 @@ From the S5 demonstration table. These are the only field labels that exist.
 | C-107 | `type something...` | Screen 5A, centred on the y = 6.5 line under Gen's two sentences | Founder, 10 Dec — the invitation to answer her, with a blue-to-purple rule beneath it. Written with three full stops, lowercase, as given |
 | C-106 | `It's me, Gen.` | Screen 5A, on line 18 at x = 4, above the mark | Founder, 10 Dec, superseding `I'm Gen.` — she says who she is as if she has just arrived, which is what the screen shows |
 | C-104 | `S M T W T F S` | The calendar's weekday initials | Founder, 8 Dec — the first half of C-048, written so the grid can carry a header; one slot, split on its spaces |
-| C-105 | `Swipe down again to make it yourself or tell me wtm is and I can` | Screen 5A, under C-103 | Founder, 10 Dec, superseding the 8 Dec `...make your own or tell me what you want to do.` — Gen's own voice, `me` against C-103's `we`. **Taken verbatim, `wtm` included**; the sentence stops at `I can` (D-305) |
+| C-105 | `Swipe down again to make it yourself or tell me wtm is and I can.` | Screen 5A, under C-103 | Founder, 10 Dec, superseding the 8 Dec `...make your own or tell me what you want to do.` — Gen's own voice, `me` against C-103's `we`. **Taken verbatim, `wtm` included**, and punctuated with a full stop (D-306) |
 | C-021 | `Title?` | S5 plan sheet | The Title input's placeholder, in the wordmark size (founder, 6 Dec); a question since the same day |
 | C-022 | `Description?` | S5 plan sheet | The Description field's placeholder, body size; a question since 6 Dec |
 | C-023 | **No longer placed:** split into `Day` and `time` columns on 6 Dec (D-156). |
