@@ -8196,3 +8196,15 @@ content untouched:
   moved. Any other reading would need the glow to hold a hex, which is the thing that decision avoided.
 
 **Status:** decided by founder; `design/tokens.json` and everything generated from it.
+
+---
+
+## 2026-12-10 — A third more light on 4A, and the same shape
+
+**Decision, founder.** *"mow make the purple glow on top of screen 4 more noticeable still subtle"*
+
+The four stops go **0.30 · 0.12 · 0.03 · 0 → 0.40 · 0.165 · 0.04 · 0**. Same colour, same ellipse, same fall-off — a
+third more light at every point, which is the difference between a wash you notice and a shape you read. Still nothing
+blurred: the gradient is the whole of the effect.
+
+**Status:** decided by founder; `scripts/paper.py` only.

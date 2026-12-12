@@ -1726,8 +1726,10 @@ def main(argv):
                 # **ellipse, not a circle**, and its centre sits above the screen: the light therefore
                 # reaches 80 pt down in the middle and only 34 pt at the two edges, which is the curve it
                 # is for — a sky with a horizon, rather than a band ruled across the screen. One radial
-                # gradient in the mark's own light purple, stopped at 0.30 · 0.12 · 0.03 · 0 so the fade
-                # is smooth by construction and nothing has to be blurred to hide an edge.
+                # gradient in the mark's own light purple, stopped at **0.40 · 0.165 · 0.04 · 0** (founder,
+                # 10 Dec: more noticeable, still subtle — the same shape and fall-off, a third more light
+                # at every point) so the fade is smooth by construction and nothing has to be blurred to
+                # hide an edge.
                 cx = canvas["width"] / 2
                 # **shorter than D-300, and still across the whole top** (founder, 10 Dec): the ellipse
                 # reaches **150 pt** down the axis and **101 pt** at each side — 49 pt of curve between
@@ -1760,9 +1762,9 @@ def main(argv):
                     f'cx="{cx:g}" cy="{cy:g}" r="{ry:g}" '
                     f'gradientTransform="translate({cx:g} {cy:g}) scale({rx / ry:g} 1) '
                     f'translate({-cx:g} {-cy:g})">'
-                    f'<stop offset="0" stop-color="{deep}" stop-opacity="0.30"/>'
-                    f'<stop offset="0.5" stop-color="{deep}" stop-opacity="0.12"/>'
-                    f'<stop offset="0.8" stop-color="{deep}" stop-opacity="0.03"/>'
+                    f'<stop offset="0" stop-color="{deep}" stop-opacity="0.40"/>'
+                    f'<stop offset="0.5" stop-color="{deep}" stop-opacity="0.165"/>'
+                    f'<stop offset="0.8" stop-color="{deep}" stop-opacity="0.04"/>'
                     f'<stop offset="1" stop-color="{deep}" stop-opacity="0"/>'
                     f'</radialGradient></defs>'
                     f'<ellipse cx="{cx:g}" cy="{cy:g}" rx="{ry:g}" ry="{ry:g}" fill="url(#{uid})"/>'
