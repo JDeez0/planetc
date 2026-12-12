@@ -8174,3 +8174,25 @@ everything else as it was.
 **C-105** loses `yourself` and nothing else: **`Swipe down again to make it or tell me wtm and I can.`**
 
 **Status:** decided by founder; `COPY.md` and the generated Swift.
+
+---
+
+## 2026-12-10 — The screens sit on pure black
+
+**Decision, founder.** *"make the backgrounds of all of the screens not that darkk blue but a pure black, leave all
+other content untouched"*
+
+`color.base` goes **`#0B0B10` → `#000000`**. It is one token and every screen's ground is painted from it, so all 32
+screens change together and nothing else in a drawing does — the same elements, positions, inks and strings.
+
+Two consequences, both followed rather than prevented, and both stated because the instruction was to leave other
+content untouched:
+
+- **The canvas page itself is now lighter than the screens it holds** — the page is `#08080C` and unchanged, so the
+  screens read as black panels on a near-black field. If that is unwanted, the page's two hexes are `paper.py`'s and
+  `graphview.py`'s CSS, not this token.
+- **`4A`'s purple light moves with it**, from `#472F6B` to **`#402961`**, because D-302 defined it as the mark's purple
+  mixed 0.62 *toward `color.base`* — the light is defined relative to the background on purpose, and the background
+  moved. Any other reading would need the glow to hold a hex, which is the thing that decision avoided.
+
+**Status:** decided by founder; `design/tokens.json` and everything generated from it.

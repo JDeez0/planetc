@@ -241,3 +241,4 @@ outcome is a pointer to it, not a second copy of it (D-238).
 | 2026-12-10 | A full stop after `I can` | D-306 | C-105 punctuated as given; nothing else changed |
 | 2026-12-10 | `is` out of C-105 | D-307 | The sentence reads `...tell me wtm and I can.` |
 | 2026-12-10 | `yourself` out of C-105 | D-308 | The sentence reads `Swipe down again to make it or tell me wtm and I can.` |
+| 2026-12-10 | The screens sit on pure black | D-309 | `color.base` `#0B0B10` → `#000000`: all 32 grounds change from one token, no element, position, ink or string touched. Recorded consequences: the canvas page stays `#08080C` and is now lighter than its screens, and 4A's light follows the background to `#402961` |

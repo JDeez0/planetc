@@ -6,7 +6,7 @@ enum Tokens {
     enum Palette {
         static let accent = SwiftUI.Color(hex: 0xBFD9FF)
         static let accentMuted = SwiftUI.Color(hex: 0x92A6C2)
-        static let base = SwiftUI.Color(hex: 0x0B0B10)
+        static let base = SwiftUI.Color(hex: 0x000000)
         static let blobDeep = SwiftUI.Color(hex: 0x1B3A8F)
         static let blobPurple = SwiftUI.Color(hex: 0xA96BFF)
         static let drop = SwiftUI.Color(hex: 0x6E2F3D)
