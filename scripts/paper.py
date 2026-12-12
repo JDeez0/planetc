@@ -1790,30 +1790,19 @@ def main(argv):
                 notes.append(f"the light across the top · color.blob.purple at 0.30, an ellipse rx {rx:g} ry {ry:g}")
 
             elif kind == "ledge":
-                # **the sheet's bottom edge, hung from the top of Gen's screen** (founder, 10 Dec). It is
-                # the same construction 6A uses — the same curve, the same two stops of pale blue, the
-                # same 0.30 glow behind it — shortened to a band: the surface runs from the top edge down
-                # to **94 pt**, so its deepest point — the left corner — lands on the **y = 19.5 line**
-                # (780 pt up from the page's foot), and everything below that line is the dark room. The
-                # geometry is the sheet's own, not a lookalike: `rise` is `width × 0.09` and the drawing is
-                # the identical path, moved up (founder, 10 Dec).
-                depth = 94.0
+                # **the sheet's edge, drawn as an edge** (founder, 10 Dec): its foot on the **y = 2.5 line**
+                # — 100 pt up from the page's foot — and **only a 2 pt outline**, no fill and no glow. What
+                # was a surface is now a line across the room: the same curve 6A cuts, with the same rise
+                # of `width × 0.09`, and nothing behind it but the dark purple.
+                depth = canvas["height"] - 100.0          # y = 2.5 lines: 100 pt up from the page's foot
                 rise = canvas["width"] * 0.09
-                uid = f"ledge-{beat_id}"
-                path = (
-                    f'M 0 0 L {canvas["width"]:g} 0 L {canvas["width"]:g} {depth - rise:g} '
-                    f'Q {canvas["width"] / 2:g} {depth + rise * 0.15:g} 0 {depth:g} Z'
-                )
+                curve = (f'M 0 {depth:g} Q {canvas["width"] / 2:g} {depth + rise * 0.15:g} '
+                         f'{canvas["width"]:g} {depth - rise:g}')
                 body.append(
-                    f'<defs><filter id="{uid}" x="-10%" y="-10%" width="120%" height="120%">'
-                    f'<feGaussianBlur stdDeviation="{glow / 3:g}"/></filter>'
-                    f'<linearGradient id="{uid}-fill" x1="0" y1="0" x2="0" y2="1">'
-                    f'<stop offset="0" stop-color="{sheet_deep}"/><stop offset="1" stop-color="{sheet}"/>'
-                    f'</linearGradient></defs>'
-                    f'<path d="{path}" fill="{sheet}" opacity="0.30" filter="url(#{uid})"/>'
-                    f'<path d="{path}" fill="url(#{uid}-fill)"/>'
+                    f'<path d="{curve}" fill="none" stroke="{sheet}" stroke-width="2" '
+                    f'stroke-linecap="butt"/>'
                 )
-                notes.append("the sheet's own edge, its foot on the y = 19.5 line: the surface, the curve and the glow of 6A")
+                notes.append("the sheet's edge on the y = 2.5 line · a 2 pt outline, unfilled")
 
             elif kind == "ground":
                 # **Gen's screen stands on a purple of its own** (founder, 10 Dec): the colour 4A's light

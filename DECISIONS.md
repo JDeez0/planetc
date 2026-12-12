@@ -8332,3 +8332,18 @@ the axis to **58 pt** at the right corner, keeping the sheet's own `rise` and sw
 dark room again: the mark, `It's me, Gen.`, her two sentences and the prompt are all in it, and nothing straddles.
 
 **Status:** decided by founder; `scripts/paper.py` — one number.
+
+---
+
+## 2026-12-10 — The sheet's edge is a line on y = 2.5, 2 pt, unfilled
+
+**Decision, founder.** *"make the bottom of it at 2.5 and make it only a 2pt outline not filled in"*
+
+The ledge becomes **an edge and nothing else**: its foot on the **y = 2.5 line** (100 pt up from the page's foot, screen
+774), kept at the sheet's own rise, and drawn as a **2 pt stroke in `color.sheet` `#B6C8D8` with no fill and no glow**.
+What was a surface hanging from the top is now a line across the room, 100 pt above the floor, curving the way the sheet
+cuts.
+
+Everything else on Gen's screen is now in the open: no element is inside a filled band, because there is no band.
+
+**Status:** decided by founder; `scripts/paper.py` — the branch's three numbers and a stroke.
