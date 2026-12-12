@@ -8400,3 +8400,42 @@ Five things this settles, which are the things to critique:
 `color.sheetInk` type, and the tab bar's ink is unchanged. Both are outside frame 6.
 
 **Status:** decided by founder; `scripts/paper.py` — one new function and the two branches that draw frame 6.
+
+---
+
+## 2026-12-10 — Four palettes, one per panel, to be judged rather than argued
+
+**Decision, founder.** *"everything needs to be much darker, and the sections' gradients shouldnt be so identical to
+their sheets'; maybe even not have a gradient etc at all … change up these variables according to my wants in order to
+do experiments on each of these variants and i will tell you which i like and then we apply that to all of them."*
+
+Everything drops closer to the black, and the panels become **a board of four experiments** instead of one treatment
+repeated twelve times. `_theme` takes a **preset**, and `PANEL_PALETTE` says which panel wears which — re-lettering the
+whole board is editing that one table.
+
+| | the rule | surface | box | edge | hair | glow |
+|---|---|---|---|---|---|---|
+| **A** · flat, barely there | no gradient; the box a shade above the sheet | tone 0.975 | 0.94 | 0.66 | 0.86 | 0.10 |
+| **B** · deep gradient | the sheet darkens toward its foot; box a shade above | 0.985 → 0.93 | 0.95 → 0.90 | 0.58 | 0.78 | 0.16 |
+| **C** · box darker than sheet | the surface lifts, the box sinks into it, outline stronger | 0.94 → 0.88 | 0.985 → 0.96 | 0.50 | 0.74 | 0.14 |
+| **D** · outline only, no fill | nothing is filled: the black ground *is* the sheet | none | none | 0.52 | 0.70 | none |
+
+Where each one is, and every panel's caption now says so:
+
+| panel | screen | palette |
+|---|---|---|
+| gate set · date picker · punishment menu | `6C` `6G` `6K` | **A** |
+| gate menu · time wheel · goal wheel | `6D` `6H` `6L` | **B** |
+| time, one-off · repeat locked · unit menu | `6E` `6I` `6M` | **C** |
+| time, one-on · repeat unlocked · charge | `6F` `6J` `6N` | **D** |
+
+**The sheets wear B**, the middle of the four, so `6A` and `6B` stay recognisably the same form as the panels they open
+— `6A`'s surface now runs `#030303 → #0D0E0F` and `6B`'s `#030302 → #0F0C0A`. The words are `#D0D0D3`, dimmed one
+step from before.
+
+**How this is judged, and what happens next:** say a letter, or a letter for the sheet and another for the panels, and
+that preset becomes the default for all fourteen — or name the variable instead (*"A but with C's darker box"*) and the
+presets get re-cut. Nothing in a preset is a hex: each is four amounts and two flags on the one `_theme` function, so a
+change moves every panel at once.
+
+**Status:** decided by founder; `scripts/paper.py` — `PRESETS`, `PANEL_PALETTE`, and `_theme`'s preset argument.

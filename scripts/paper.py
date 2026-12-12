@@ -51,35 +51,65 @@ def _mix(hex_a, hex_b, amount):
     return "#{:02X}{:02X}{:02X}".format(*[round(x + (y - x) * amount) for x, y in zip(a, b)])
 
 
-def _theme(tone, base):
-    """**The dark form system** (founder, 10 Dec). One tone — the plan's own colour — and the page's
-    black, and every role the plan sheet and its fourteen panels need, derived rather than listed:
+# **The form's four experiments** (founder, 10 Dec). Each is a complete set of the same roles, so a
+# panel's number and its palette together say exactly one thing, and swapping which panel wears which
+# is one line. `amount` is how far a role is mixed toward `color.base`; `flat` drops the gradient.
+PRESETS = {
+    # A · flat and barely there: no gradient anywhere, the box a shade above the sheet
+    "A": dict(surface=(0.975, 0.975), box=(0.94, 0.94), edge=0.66, hair=0.86, glow=0.10,
+              flat=True, label="flat, barely there"),
+    # B · a deep gradient: the sheet darkens toward its foot, the box a shade above it
+    "B": dict(surface=(0.985, 0.93), box=(0.95, 0.90), edge=0.58, hair=0.78, glow=0.16,
+              flat=False, label="deep gradient"),
+    # C · the box the darker of the two: the surface lifts, the box sinks into it, the outline stronger
+    "C": dict(surface=(0.94, 0.88), box=(0.985, 0.96), edge=0.50, hair=0.74, glow=0.14,
+              flat=False, label="box darker than sheet"),
+    # D · the line only: nothing is filled at all, so the black ground *is* the sheet
+    "D": dict(surface=(1.0, 1.0), box=(1.0, 1.0), edge=0.52, hair=0.70, glow=0.0,
+              flat=True, label="outline only, no fill"),
+}
 
-    | role | how it is made | where it goes |
+# which panel wears which experiment, so the whole board can be re-lettered by editing this table
+PANEL_PALETTE = {
+    "gateSecond": "A", "gateOptions": "B", "timeOneOff": "C", "timeOneOn": "D",
+    "datePicker": "A", "timePicker": "B", "repeatLocked": "C", "repeatUnlocked": "D",
+    "punishmentOptions": "A", "goalOptions": "B", "unitsMenu": "C", "charge": "D",
+}
+
+
+def _theme(tone, base, preset="B"):
+    """**The dark form system** (founder, 10 Dec). One tone — the plan's own colour — the page's black,
+    and a preset that says how each role is made. Nothing here is a new hex: every value is either
+    `tone` or `color.text`, mixed toward `color.base`, so a change to a colourway or to black moves the
+    whole form at once.
+
+    | role | what it is | what it draws |
     |---|---|---|
-    | `surface_far` / `surface_near` | tone 0.90 / 0.80 toward black | the sheet, top → bottom |
-    | `box_far` / `box_near` | tone 0.86 / 0.76 | the form box and every panel |
-    | `edge` | tone 0.45 | the box's outline, every pill |
-    | `hair` | tone 0.62 | the dividers between sections |
-    | `glow` | tone 0.60, drawn at 0.30 | the light behind the sheet |
-    | `ink` / `ink_muted` | the app's own text, 0.08 / 0.45 toward black | every word on the form |
-
-    The colour survives as **an outline light and a gradient dark**, which is the whole of the founder's
-    instruction: the form is themed like the rest of the app and the plan's colour still tells you which
-    plan you are editing. Nothing here is a new hex; every value is `tone` or `color.text` mixed toward
-    `color.base`, so a colourways change moves the whole system at once.
+    | `surface_far` / `surface_near` | the tone mixed toward black, by the preset's two amounts | the sheet and the panel ground, top → bottom |
+    | `box_far` / `box_near` | the same, by the box's two amounts | the form box and its rows |
+    | `edge` | the tone, closer to its own colour | the box's outline, every pill, every toggle ring |
+    | `hair` | the tone, nearer the black | the dividers between sections |
+    | `glow` + `glow_opacity` | the tone, behind the surface; 0 means no glow at all | the light under the sheet |
+    | `ink` / `ink_muted` | the app's own text, mixed toward black | every word on the form |
     """
+    p = PRESETS[preset]
+    sf, sn = p["surface"]
+    bf, bn = p["box"]
+    flat = p["flat"]
     return {
-        "tone": tone,
-        "surface_far": _mix(tone, base, 0.90),
-        "surface_near": _mix(tone, base, 0.80),
-        "box_far": _mix(tone, base, 0.86),
-        "box_near": _mix(tone, base, 0.76),
-        "edge": _mix(tone, base, 0.45),
-        "hair": _mix(tone, base, 0.62),
-        "glow": _mix(tone, base, 0.60),
-        "ink": _mix("#F2F2F5", base, 0.08),
-        "ink_muted": _mix("#F2F2F5", base, 0.45),
+        "preset": preset,
+        "label": p["label"],
+        "flat": flat,
+        "surface_far": _mix(tone, base, sf),
+        "surface_near": _mix(tone, base, sf if flat else sn),
+        "box_far": _mix(tone, base, bf),
+        "box_near": _mix(tone, base, bf if flat else bn),
+        "edge": _mix(tone, base, p["edge"]),
+        "hair": _mix(tone, base, p["hair"]),
+        "glow": _mix(tone, base, 0.70),
+        "glow_opacity": p["glow"],
+        "ink": _mix("#F2F2F5", base, 0.14),
+        "ink_muted": _mix("#F2F2F5", base, 0.52),
     }
 
 
@@ -844,8 +874,10 @@ def main(argv):
                 # it are all carried into that colour
                 # **the form is dark now** (founder, 10 Dec): the plan's colour is carried by an outline
                 # and by the gradient's tint rather than by a lit surface — see `_theme`
+                # **`6A` and `6B` wear B**, the middle of the four experiments, so the sheet and the
+                # panels it opens are recognisably one form (founder, 10 Dec)
                 tone = token(tokens, "color.sheetPlan", "#E3AC83") if filled else sheet
-                th = _theme(tone, base)
+                th = _theme(tone, base, "B")
                 near, far = th["surface_near"], th["surface_far"]
                 body.append(
                     f'<defs><filter id="sheetglow-{uid}" x="-10%" y="-10%" width="120%" height="120%">'
@@ -859,8 +891,9 @@ def main(argv):
                     f'x1="0" y1="0" x2="0" y2="{base_y:g}">'
                     f'<stop offset="0" stop-color="{far}"/><stop offset="1" stop-color="{near}"/>'
                     f'</linearGradient></defs>'
-                    f'<path d="{path}" fill="{th["glow"]}" opacity="0.30" filter="url(#sheetglow-{uid})"/>'
-                    f'<path d="{path}" fill="url(#sheetfill-{uid})"/>'
+                    + (f'<path d="{path}" fill="{th["glow"]}" opacity="{th["glow_opacity"]:g}" '
+                       f'filter="url(#sheetglow-{uid})"/>' if th["glow_opacity"] else '')
+                    + f'<path d="{path}" fill="url(#sheetfill-{uid})"/>'
                 )
                 # the block: five sections of two cells each, dividers on the boundaries, every run
                 # centred between its lines, all in the sheet's one ink (D-168)
@@ -1076,7 +1109,11 @@ def main(argv):
                 sec = token(tokens, "chrome.field.height", 80)
                 sep_w = token(tokens, "chrome.separator.width", 0.5)
                 # **the panel is dark too, and the same system as the sheet** (founder, 10 Dec)
-                th = _theme(token(tokens, "color.sheetPlan", "#E3AC83"), base)
+                preset = PANEL_PALETTE.get(which, "B")
+                th = _theme(token(tokens, "color.sheetPlan", "#E3AC83"), base, preset)
+                # the caption says which experiment this panel is wearing, so the board can be argued
+                # with by letter rather than by description (founder, 10 Dec)
+                notes.append(f"palette {preset} · {th['label']}")
                 ink = th["ink"]                       # every word
                 hair = th["hair"]                     # every divider and every pill's outline
                 body_size = token(tokens, "type.size.statement.size", 22)
@@ -1216,8 +1253,9 @@ def main(argv):
                     f'<linearGradient id="panelbox-{uid}" x1="0" y1="0" x2="0" y2="1">'
                     f'<stop offset="0" stop-color="{box_far}"/><stop offset="1" stop-color="{box_near}"/>'
                     f'</linearGradient></defs>'
-                    f'<path d="{path}" fill="{surf_near}" opacity="0.30" filter="url(#sheetglow-{uid})"/>'
-                    f'<path d="{path}" fill="url(#panelsurf-{uid})"/>'
+                    + (f'<path d="{path}" fill="{th["glow"]}" opacity="{th["glow_opacity"]:g}" '
+                       f'filter="url(#sheetglow-{uid})"/>' if th["glow_opacity"] else '')
+                    + f'<path d="{path}" fill="url(#panelsurf-{uid})"/>'
                     # the box: **one colour only** — the lighter step, nothing darker inside it. Its
                     # margins are the same on all four sides, and its rows are the same height as the
                     # title's section, so the spacing is the grid's and not a set of exceptions.
