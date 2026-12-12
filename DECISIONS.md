@@ -8094,3 +8094,14 @@ Mixed rather than hand-picked: if the purple or the page's black moves, the glow
 appearing anywhere in the file.
 
 **Status:** decided by founder; `scripts/paper.py` only, derived from two tokens that already exist.
+
+---
+
+## 2026-12-10 — A bit nearer the page still: 0.62
+
+**Decision, founder.** *"a bit moreso"*
+
+The mix goes **0.5 → 0.62** toward `color.base`, so the glow is **`#472F6B`** where it was `#5A3B88`. Same hue, a little
+further from the mark and nearer the black. Stops, shape and placement are untouched.
+
+**Status:** decided by founder; `scripts/paper.py` only — the mix amount is the one number.

@@ -235,3 +235,4 @@ outcome is a pointer to it, not a second copy of it (D-238).
 | 2026-12-10 | The light lies a good distance down the top of 4A | D-300 | Ellipse rx 400 · ry 320 centred 80 above the edge: 240 pt down the axis, 197 at the sides, 43 pt of curve between them, spanning −199…601 horizontally. Stops and purple unchanged |
 | 2026-12-10 | Shorter, and still edge to edge | D-301 | rx 320 · ry 220 with the centre 70 above the edge: 150 pt down the axis, 101 at the sides, 49 of curve, −119…521 across |
 | 2026-12-10 | The light sits half way to the page | D-302 | `color.blob.purple` mixed 50 % toward `color.base` → `#5A3B88`: the same hue, half the distance from black, so the glow reads as light rather than as an object. Derived, not a third hex |
+| 2026-12-10 | A bit nearer the page | D-303 | Mix 0.5 → 0.62 toward `color.base`: `#472F6B` where it was `#5A3B88` |

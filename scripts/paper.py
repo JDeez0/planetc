@@ -1737,13 +1737,13 @@ def main(argv):
                 cy = -rise
                 deep = token(tokens, "color.blob.purple", "#A96BFF")
                 # **the light sits closer to the page than the mark does** (founder, 10 Dec): the mark's
-                # purple, mixed **half toward `color.base`**, gives `#5A3B87` — the same hue at half the
-                # distance from black, so the glow reads as light on this background rather than as
+                # purple, mixed **0.62 toward `color.base`**, gives `#472F6B` — the same hue, a bit nearer
+                # the black than half way, so the glow reads as light on this background rather than as
                 # another object in front of it. Mixed rather than hand-picked, so it follows the two
                 # tokens if either moves.
                 ground = token(tokens, "color.base", "#0B0B10")
 
-                def toward_base(hex_colour, amount=0.5):
+                def toward_base(hex_colour, amount=0.62):
                     r, g, b = (int(hex_colour[i:i + 2], 16) for i in (1, 3, 5))
                     br, bg, bb = (int(ground[i:i + 2], 16) for i in (1, 3, 5))
                     blend = (round(r + (br - r) * amount), round(g + (bg - g) * amount),
