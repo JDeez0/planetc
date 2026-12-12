@@ -8347,3 +8347,18 @@ cuts.
 Everything else on Gen's screen is now in the open: no element is inside a filled band, because there is no band.
 
 **Status:** decided by founder; `scripts/paper.py` — the branch's three numbers and a stroke.
+
+---
+
+## 2026-12-10 — The edge stays at the top: foot on y = 20.5, still a 2 pt outline
+
+**Decision, founder.** *"no you changed it to be at the bottom it should have stayed at the top remember just moved up
+by 1 unit"*
+
+D-318's move to the foot was wrong: the ledge **still hangs from the top edge**, and `2.5` was read as **20.5** — the
+y = 19.5 line D-317 put it on, **one unit up**. So the curve's foot sits on the **y = 20.5 line**: 820 pt up from the
+page's foot, **54 pt down from the top edge**, running through ~**48 pt** at the axis to **18 pt** at the right corner.
+It keeps D-318's drawing — **fill `none`, a 2 pt stroke in `#B6C8D8`, no glow** — so what crosses the top of Gen's
+screen is a line rather than a surface.
+
+**Status:** decided by founder; `scripts/paper.py` — the depth expression and nothing else.

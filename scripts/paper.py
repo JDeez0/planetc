@@ -1790,11 +1790,12 @@ def main(argv):
                 notes.append(f"the light across the top · color.blob.purple at 0.30, an ellipse rx {rx:g} ry {ry:g}")
 
             elif kind == "ledge":
-                # **the sheet's edge, drawn as an edge** (founder, 10 Dec): its foot on the **y = 2.5 line**
-                # — 100 pt up from the page's foot — and **only a 2 pt outline**, no fill and no glow. What
-                # was a surface is now a line across the room: the same curve 6A cuts, with the same rise
-                # of `width × 0.09`, and nothing behind it but the dark purple.
-                depth = canvas["height"] - 100.0          # y = 2.5 lines: 100 pt up from the page's foot
+                # **the sheet's edge at the top, one unit higher than it was** (founder, 10 Dec): the curve
+                # still hangs from the top edge, its foot on the **y = 20.5 line** where D-317 had it on
+                # 19.5 — 820 pt up from the page's foot, 54 from the top — and drawn **only as a 2 pt
+                # outline, unfilled**: what was a surface is now a line, and the room is open above and
+                # below it. Same curve 6A cuts, same rise of `width × 0.09`.
+                depth = canvas["height"] - (20.5 * 40.0)   # y = 20.5 lines: 820 pt up from the page's foot
                 rise = canvas["width"] * 0.09
                 curve = (f'M 0 {depth:g} Q {canvas["width"] / 2:g} {depth + rise * 0.15:g} '
                          f'{canvas["width"]:g} {depth - rise:g}')
@@ -1802,7 +1803,7 @@ def main(argv):
                     f'<path d="{curve}" fill="none" stroke="{sheet}" stroke-width="2" '
                     f'stroke-linecap="butt"/>'
                 )
-                notes.append("the sheet's edge on the y = 2.5 line · a 2 pt outline, unfilled")
+                notes.append("the sheet's edge on the y = 20.5 line · a 2 pt outline, unfilled")
 
             elif kind == "ground":
                 # **Gen's screen stands on a purple of its own** (founder, 10 Dec): the colour 4A's light
