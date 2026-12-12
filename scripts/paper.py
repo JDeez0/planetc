@@ -99,6 +99,7 @@ BEATS = [
     # asked for on this beat — a screen inside onboarding should not carry the app's chrome. The mark
     # and her two lines are all that is left, which is what the beat is for.
     ("5A", "meetGen", [("ground", None, None),
+                        ("ledge", None, None),
                         ("glow", "bottom", None),
                         ("marker", None,
                           "Gen, the app's personified host: her face is the mark, her voice the first "
@@ -188,6 +189,7 @@ BEATS = [
     # last of all, so the next beat has somewhere to be built from. It keeps the bar 5A lost, because
     # the copy was taken before the bar came off, and it holds nothing new of its own.
     ("13A", "genDraft", [("ground", None, None),
+                         ("ledge", None, None),
                          ("glow", "bottom", None),
                          ("marker", None,
                           "a copy of Screen 5A, placed at the foot of the canvas as somewhere to build "
@@ -1786,6 +1788,31 @@ def main(argv):
                     f'fill="url(#{uid})"/>'
                 )
                 notes.append(f"the light across the top · color.blob.purple at 0.30, an ellipse rx {rx:g} ry {ry:g}")
+
+            elif kind == "ledge":
+                # **the sheet's bottom edge, hung from the top of Gen's screen** (founder, 10 Dec). It is
+                # the same construction 6A uses — the same curve, the same two stops of pale blue, the
+                # same 0.30 glow behind it — shortened to a band: the surface runs from the top edge down
+                # to **244 pt**, so the curve bulges down in the middle and Gen, her words and the prompt
+                # sit in the dark room below it. The geometry is the sheet's own, not a lookalike: `rise`
+                # is `width × 0.09` and the drawing is the identical path, moved up.
+                depth = 244.0
+                rise = canvas["width"] * 0.09
+                uid = f"ledge-{beat_id}"
+                path = (
+                    f'M 0 0 L {canvas["width"]:g} 0 L {canvas["width"]:g} {depth - rise:g} '
+                    f'Q {canvas["width"] / 2:g} {depth + rise * 0.15:g} 0 {depth:g} Z'
+                )
+                body.append(
+                    f'<defs><filter id="{uid}" x="-10%" y="-10%" width="120%" height="120%">'
+                    f'<feGaussianBlur stdDeviation="{glow / 3:g}"/></filter>'
+                    f'<linearGradient id="{uid}-fill" x1="0" y1="0" x2="0" y2="1">'
+                    f'<stop offset="0" stop-color="{sheet_deep}"/><stop offset="1" stop-color="{sheet}"/>'
+                    f'</linearGradient></defs>'
+                    f'<path d="{path}" fill="{sheet}" opacity="0.30" filter="url(#{uid})"/>'
+                    f'<path d="{path}" fill="url(#{uid}-fill)"/>'
+                )
+                notes.append("the sheet's own edge, 244 pt down: the surface, the curve and the glow of 6A")
 
             elif kind == "ground":
                 # **Gen's screen stands on a purple of its own** (founder, 10 Dec): the colour 4A's light

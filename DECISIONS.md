@@ -8298,3 +8298,24 @@ construction, and is not drawn.
 
 **Status:** decided by founder, in answer to a question about which way the curve should run; `scripts/paper.py` — one
 element, no numbers changed.
+
+---
+
+## 2026-12-10 — The plan sheet's bottom edge hangs from the top of Gen's screen
+
+**Decision, founder.** *"put the bottom of the sheet on 61 (the curve and the slightly filled in blue color (below y=6)
+onto the top of 5a"* — asked where it lands and which side is blue: **the curve 244 pt down from the top, the blue
+above it.**
+
+`5A` (and `13A`) now carries **the sheet's own edge, not a lookalike**: the identical path 6A draws — straight from the
+top corners, `rise` of `width × 0.09` at the right, a quadratic through `depth + rise × 0.15` at the axis — cut short at
+**244 pt**, filled with the same two stops of pale blue (`#8FA5BA` into `#B6C8D8`) and backed by the same **0.30 glow**
+blurred `glow / 3`. So the surface runs from the very top edge and its curve bulges down to about **237 pt** in the
+middle, 244 at the left corner and 208 at the right, exactly as the sheet's does 454 pt further down.
+
+What that does to what is already on the screen, stated because it was not asked: **`It's me, Gen.` (baseline 154) now
+sits on the blue**, and **the mark (210…290) straddles the curve** — its top 30 pt on the surface, the rest in the dark
+room. Her two sentences and the prompt stay wholly in the dark. If either should cross cleanly, the lever is the 244,
+or the element itself.
+
+**Status:** decided by founder; `scripts/paper.py` — one new branch, using the sheet's own numbers and colours.
