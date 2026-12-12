@@ -8004,3 +8004,19 @@ D-295 is undone in full and the earlier shape is back, one step lighter:
 
 **Status:** decided by founder; `scripts/paper.py` only, and the D-295 entry is left standing as the record of a
 version that was tried and put back.
+
+---
+
+## 2026-12-10 — Gen's screen has a light above it, in the plan sheet's own blue
+
+**Decision, founder.** *"add a slight, subtle, smooth-fading glow coming from the top of the screen on screen 5a the
+same color as the sheet on 6a"*
+
+`5A` (and its copy at `13A`) gains a glow from the top edge, drawn as **one radial gradient in `color.sheet`
+`#B6C8D8`** — the very colour 6A's surface is filled with — anchored at the top edge's centre, **cx 201, cy 0, r 560**,
+with four stops at **0.20 · 0.085 · 0.025 · 0**. A gradient rather than a blurred shape: the sheet's own glow is a
+blurred path at 0.30, and a blur would only approximate the fall-off this asks for. The screen therefore has a source
+of light without having an object casting it, and it is the same light the sheet stands in.
+
+**Status:** decided by founder; `scripts/paper.py` (one new branch, and the item added first on both Gen screens so
+everything else stands in front of it). No token or copy changed.

@@ -91,7 +91,8 @@ BEATS = [
     ("5A", "meetGen", [("marker", None,
                           "Gen, the app's personified host: her face is the mark, her voice the first "
                           "person. Nothing yet leaves this screen"),
-                         ("blob", None, ""),
+                         ("glow", None, None),
+                          ("blob", None, ""),
                           ("prompt", None, None)]),
     ("6A", "sheet", [("sheet", "plan.sheet", "C-013", "6A"), ("marker", None, "the seven fields are a stack")]),
     ("6B", "sheetSkipped", [("sheet", "plan.sheet", "C-014", "6B"), ("marker", None, "blurred — Tier B, the render's")]),
@@ -178,6 +179,7 @@ BEATS = [
     ("13A", "genDraft", [("marker", None,
                           "a copy of Screen 5A, placed at the foot of the canvas as somewhere to build "
                           "the next beat; the bar came off 5A and stayed here"),
+                         ("glow", None, None),
                          ("blob", None, ""),
                          ("prompt", None, None),
                          ("tabbar", None)]),
@@ -1719,6 +1721,30 @@ def main(argv):
                     f' text-align:left">{html.escape(words.get("C-106", "I\'m Gen."))}</div>'
                 )
                 notes.append("the mark: purple over deep blue, blended and displaced — Gen's face; the line is C-103 in the onboarding's face")
+
+            elif kind == "glow":
+                # **A light from above, in the sheet's own blue** (founder, 10 Dec). 6A's surface carries a
+                # glow of `color.sheet` at 0.30 behind its blurred rim; this is the same light, brought to
+                # the top of Gen's screen and spread out as a single smooth fall-off, so the screen has a
+                # source without having an object. A radial gradient rather than a blurred shape, because
+                # the fade is the point and a blur would only approximate it: four stops at 0.20 · 0.085 ·
+                # 0.025 · 0, spread over a 560 pt radius from the top edge's centre.
+                cx = canvas["width"] / 2
+                radius = 560.0
+                glow_ink = token(tokens, "color.sheet", "#B6C8D8")
+                uid = f"topglow-{beat_id}"
+                body.append(
+                    f'<defs><radialGradient id="{uid}" gradientUnits="userSpaceOnUse" '
+                    f'cx="{cx:g}" cy="0" r="{radius:g}">'
+                    f'<stop offset="0" stop-color="{glow_ink}" stop-opacity="0.20"/>'
+                    f'<stop offset="0.4" stop-color="{glow_ink}" stop-opacity="0.085"/>'
+                    f'<stop offset="0.75" stop-color="{glow_ink}" stop-opacity="0.025"/>'
+                    f'<stop offset="1" stop-color="{glow_ink}" stop-opacity="0"/>'
+                    f'</radialGradient></defs>'
+                    f'<rect x="0" y="0" width="{canvas["width"]:g}" height="{radius:g}" '
+                    f'fill="url(#{uid})"/>'
+                )
+                notes.append("the light from above · color.sheet at 0.20 falling to nothing by 560 pt")
 
             elif kind == "prompt":
                 # **`type something...`, and a blue-to-purple rule beneath it** (founder, 10 Dec): the
