@@ -8243,3 +8243,18 @@ The mirrored light is `("glow", "bottom", …)`, one branch serving both directi
 top of one screen and the foot of another.
 
 **Status:** decided by founder; `scripts/paper.py` only (a `_mix` helper, a `ground` branch, and the glow's `side`).
+
+---
+
+## 2026-12-10 — Gen's ground is a purple you can only just see
+
+**Decision, founder.** *"okay the purple needs to be WAY darker more close to black, just slightly off from black, super
+dark purple … the pruple thats on the background, just for clarification"*
+
+The **background** only: her ground goes from `#2D1D44` to **`#0D0813`** — the same derivation, `color.blob.purple` mixed
+**0.80** toward `color.base` (it was 0.30 past the light). A purple that reads as black until something black is next to
+it, which is what the light at her foot needs in order to read as light at all.
+
+The light itself, the mark, her three sentences and the prompt are untouched.
+
+**Status:** decided by founder; `scripts/paper.py` — one number in the derivation.

@@ -245,3 +245,4 @@ outcome is a pointer to it, not a second copy of it (D-238).
 | 2026-12-10 | A third more light on 4A | D-310 | Glow stops 0.30 · 0.12 · 0.03 · 0 → 0.40 · 0.165 · 0.04 · 0; colour, ellipse and fall-off unchanged |
 | 2026-12-10 | `again` out of C-105 | D-311 | The sentence reads `Swipe down to make it or tell me wtm and I can.` |
 | 2026-12-10 | Gen stands in the light 4A throws, from the other end | D-312 | 5A and 13A get a ground of `#2D1D44` (the light `#402961` taken 0.30 further toward black) and the 4A glow mirrored onto the foot — same ellipse, same stops, centre 70 below the edge, rising 150 up the axis and 101 at the sides. Mark, sentences, `It's me, Gen.` and the prompt unchanged |
+| 2026-12-10 | Gen's ground goes almost to black | D-313 | Background `#2D1D44` → `#0D0813`: the same derivation at 0.80 of the way to black, where it was 0.30 past the light. Her foot-light, mark, sentences and prompt untouched |
