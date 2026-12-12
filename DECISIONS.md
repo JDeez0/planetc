@@ -8164,3 +8164,13 @@ sentence is bound by its own punctuation rather than by a finished thought.
 everything else as it was.
 
 **Status:** decided by founder; `COPY.md` and the generated Swift.
+
+---
+
+## 2026-12-10 — `Swipe down again to make it or tell me wtm and I can.`
+
+**Decision, founder.** *"remove the word yourself"*
+
+**C-105** loses `yourself` and nothing else: **`Swipe down again to make it or tell me wtm and I can.`**
+
+**Status:** decided by founder; `COPY.md` and the generated Swift.

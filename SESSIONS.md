@@ -240,3 +240,4 @@ outcome is a pointer to it, not a second copy of it (D-238).
 | 2026-12-10 | Gen's two sentences, the second taken exactly as typed | D-305 | C-103 → `We make plans, you take Ws` (one sentence, comma-joined); C-105 → `Swipe down again to make it yourself or tell me wtm is and I can`, verbatim with `wtm` and stopping at `I can` — flagged as open rather than guessed at |
 | 2026-12-10 | A full stop after `I can` | D-306 | C-105 punctuated as given; nothing else changed |
 | 2026-12-10 | `is` out of C-105 | D-307 | The sentence reads `...tell me wtm and I can.` |
+| 2026-12-10 | `yourself` out of C-105 | D-308 | The sentence reads `Swipe down again to make it or tell me wtm and I can.` |

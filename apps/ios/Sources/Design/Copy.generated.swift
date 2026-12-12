@@ -166,7 +166,7 @@ enum Copy {
     static let c104 = "S M T W T F S"
 
     /// C-105 · Screen 5A, under C-103
-    static let c105 = "Swipe down again to make it yourself or tell me wtm and I can."
+    static let c105 = "Swipe down again to make it or tell me wtm and I can."
 
     /// C-021 · S5 plan sheet
     static let c021 = "Title?"
