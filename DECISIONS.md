@@ -8362,3 +8362,41 @@ It keeps D-318's drawing — **fill `none`, a 2 pt stroke in `#B6C8D8`, no glow*
 screen is a line rather than a surface.
 
 **Status:** decided by founder; `scripts/paper.py` — the depth expression and nothing else.
+
+---
+
+## 2026-12-10 — The form goes dark, and the plan's colour becomes an outline
+
+**Decision, founder.** *"make the sheets and sections of all of the variants of screen 6 (and their corresponding
+colors etc) themed dark like the rest, still keeping their colros through outlines and dark gradients etc, stay
+consistent, make a system that i will be able to critique effectively."*
+
+The sheet (`6A`, `6B`) and all fourteen panels (`6C…6N`) are drawn from **one function, `_theme(tone, base)`**, so the
+system is a table rather than a set of choices made screen by screen. Nothing in it is a new hex: every value is either
+the plan's own colour or `color.text`, mixed toward `color.base`.
+
+| role | how it is made | `6A` — the app's blue `#B6C8D8` | `6B…6N` — the plan's own `#DBAD8B` |
+|---|---|---|---|
+| `surface_far` → `surface_near` | tone 0.90 → 0.80 toward black | `#121416` → `#24282B` | `#16110E` → `#2C231C` |
+| `box_far` → `box_near` | tone 0.86 → 0.76 | `#191C1E` → `#2C3034` | `#1F1813` → `#352A21` |
+| `edge` | tone 0.45 — the box's outline and **every pill** | `#646E77` | `#785F4C` |
+| `hair` | tone 0.62 — **the dividers between sections** | `#454C52` | `#534235` |
+| `glow` | tone 0.60, drawn at 0.30 behind the surface | `#495056` | `#584538` |
+| `ink` / `ink_muted` | the app's text, 0.08 / 0.45 toward black | `#DFDFE1` / `#858587` | same |
+
+Five things this settles, which are the things to critique:
+
+1. **The surface is a dark gradient with the plan's tint**, not a lit plate — `#121416` at the top of `6A` to `#24282B`
+   at its foot, and warmer at every step on `6B`, so which plan you are editing is legible in the ground itself.
+2. **The plan's colour survives as an outline**: the box, every pill and every toggle's ring are `edge`, one hairline,
+   one value, so the form reads as drawn *in* the plan's colour rather than filled with it.
+3. **The dividers are `hair`** — the tone at 0.62 — so the six sections are separated by the plan's colour, faintly.
+4. **The words are the app's own text**, `#DFDFE1`, at one size and two inks: full for a value, `0.55` opacity for a
+   default or an unavailable option. No new type, no new colour.
+5. **The swatch grid keeps every colour it had**, and the first disc is now the plan's colour itself rather than a
+   painted surface — so the picker is the one place on the form that is not monochrome, and it is the one that should be.
+
+**Not themed here, and named so the omission is deliberate:** the planet card (`11A`, `11B`) is still a light card with
+`color.sheetInk` type, and the tab bar's ink is unchanged. Both are outside frame 6.
+
+**Status:** decided by founder; `scripts/paper.py` — one new function and the two branches that draw frame 6.

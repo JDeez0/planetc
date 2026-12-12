@@ -51,6 +51,38 @@ def _mix(hex_a, hex_b, amount):
     return "#{:02X}{:02X}{:02X}".format(*[round(x + (y - x) * amount) for x, y in zip(a, b)])
 
 
+def _theme(tone, base):
+    """**The dark form system** (founder, 10 Dec). One tone — the plan's own colour — and the page's
+    black, and every role the plan sheet and its fourteen panels need, derived rather than listed:
+
+    | role | how it is made | where it goes |
+    |---|---|---|
+    | `surface_far` / `surface_near` | tone 0.90 / 0.80 toward black | the sheet, top → bottom |
+    | `box_far` / `box_near` | tone 0.86 / 0.76 | the form box and every panel |
+    | `edge` | tone 0.45 | the box's outline, every pill |
+    | `hair` | tone 0.62 | the dividers between sections |
+    | `glow` | tone 0.60, drawn at 0.30 | the light behind the sheet |
+    | `ink` / `ink_muted` | the app's own text, 0.08 / 0.45 toward black | every word on the form |
+
+    The colour survives as **an outline light and a gradient dark**, which is the whole of the founder's
+    instruction: the form is themed like the rest of the app and the plan's colour still tells you which
+    plan you are editing. Nothing here is a new hex; every value is `tone` or `color.text` mixed toward
+    `color.base`, so a colourways change moves the whole system at once.
+    """
+    return {
+        "tone": tone,
+        "surface_far": _mix(tone, base, 0.90),
+        "surface_near": _mix(tone, base, 0.80),
+        "box_far": _mix(tone, base, 0.86),
+        "box_near": _mix(tone, base, 0.76),
+        "edge": _mix(tone, base, 0.45),
+        "hair": _mix(tone, base, 0.62),
+        "glow": _mix(tone, base, 0.60),
+        "ink": _mix("#F2F2F5", base, 0.08),
+        "ink_muted": _mix("#F2F2F5", base, 0.45),
+    }
+
+
 # What each beat puts on the screen. Copy is named by its `COPY.md` id, elements by their
 # `design/layout.json` key, so neither the words nor the numbers are repeated here. Markers are
 # the few things a view draws rather than places: the sun, the dub, the pill, the swatches, the
@@ -810,8 +842,11 @@ def main(argv):
                 # **the sheet takes the plan's colour** (founder, 6 Dec; D-205): on S5 it is the app's
                 # pale blue, on S5b — a plan being made in red — the surface, its glow and the box inside
                 # it are all carried into that colour
-                near = token(tokens, "color.sheetPlan", "#E3AC83") if filled else sheet
-                far = token(tokens, "color.sheetPlanDeep", "#D79463") if filled else sheet_deep
+                # **the form is dark now** (founder, 10 Dec): the plan's colour is carried by an outline
+                # and by the gradient's tint rather than by a lit surface — see `_theme`
+                tone = token(tokens, "color.sheetPlan", "#E3AC83") if filled else sheet
+                th = _theme(tone, base)
+                near, far = th["surface_near"], th["surface_far"]
                 body.append(
                     f'<defs><filter id="sheetglow-{uid}" x="-10%" y="-10%" width="120%" height="120%">'
                     f'<feGaussianBlur stdDeviation="{glow / 3:g}"/></filter>'
@@ -824,7 +859,7 @@ def main(argv):
                     f'x1="0" y1="0" x2="0" y2="{base_y:g}">'
                     f'<stop offset="0" stop-color="{far}"/><stop offset="1" stop-color="{near}"/>'
                     f'</linearGradient></defs>'
-                    f'<path d="{path}" fill="{near}" opacity="0.30" filter="url(#sheetglow-{uid})"/>'
+                    f'<path d="{path}" fill="{th["glow"]}" opacity="0.30" filter="url(#sheetglow-{uid})"/>'
                     f'<path d="{path}" fill="url(#sheetfill-{uid})"/>'
                 )
                 # the block: five sections of two cells each, dividers on the boundaries, every run
@@ -834,7 +869,8 @@ def main(argv):
                 title_size = token(tokens, "type.size.wordmark.size", 28)
                 sec = token(tokens, "chrome.field.height", 80)
                 sep_w = token(tokens, "chrome.separator.width", 0.5)
-                ink = token(tokens, "color.sheetInk", "#8E9BA6")
+                ink = th["ink"]                       # every word on the form, light on the dark
+                hair = th["hair"]                     # every divider — the plan's colour, faint
                 col_left = token(tokens, "chrome.field.columnLeft", 120)
                 col_right = token(tokens, "chrome.field.columnRight", 280)
 
@@ -845,8 +881,7 @@ def main(argv):
                 top = base_y - block_bottom - form_h   # the form, and the box around it (D-177…179)
                 # the box is a panel now: a fill a touch lighter than the sheet, far end to near end,
                 # with the hairline kept as its edge (D-203)
-                box = token(tokens, "color.sheetBoxPlan" if filled else "color.sheetBox", "#C5D3E0")
-                box_deep = token(tokens, "color.sheetBoxPlanDeep" if filled else "color.sheetBoxDeep", "#BDCDDB")
+                box, box_deep = th["box_near"], th["box_far"]
                 box_r = token(tokens, "chrome.field.boxRadius", 20)
                 body.append(
                     f'<defs><linearGradient id="boxfill-{uid}" x1="0" y1="0" x2="0" y2="1">'
@@ -870,7 +905,7 @@ def main(argv):
                     f'<rect x="{Tokens_cell:g}" y="{top:g}" '
                     f'width="{8 * Tokens_cell:g}" height="{form_h:g}" '
                     f'rx="{token(tokens, "chrome.field.boxRadius", 20):g}" fill="url(#boxfill-{uid})" '
-                    f'stroke="{ink}" stroke-width="{sep_w:g}"/>'
+                    f'stroke="{th["edge"]}" stroke-width="{sep_w:g}"/>'
                 )
 
                 # Six sections, in the founder's order (8 Dec, BRIEFS.md B1 §2): color, gate, time,
@@ -888,7 +923,7 @@ def main(argv):
                     (words.get("C-021", "Title"),
                      words.get("C-071") if filled else None, "field", title_size),
                 ]
-                typed = token(tokens, "color.sheetTyped", "#000000")   # a value, not a prompt (D-203)
+                typed = th["ink"]                     # a value, not a prompt (D-203)
                 heights = [picker_h] + [sec] * 5
                 for i, (label, value, kind, size) in enumerate(rows):
                     y = top + sum(heights[:i])
@@ -897,7 +932,7 @@ def main(argv):
                     if i < len(rows) - 1:        # every boundary carries a line
                         body.append(
                             f'<rect x="{Tokens_cell:g}" y="{bottom:g}" '
-                            f'width="{8 * Tokens_cell:g}" height="{sep_w:g}" fill="{ink}"/>'
+                            f'width="{8 * Tokens_cell:g}" height="{sep_w:g}" fill="{hair}"/>'
                         )
                     if kind == "swatches":
                         # ten swatches, five per row, one 12 pt gap on every side (D-180)
@@ -959,7 +994,7 @@ def main(argv):
                                 # a swatch painted "the surface's colour" would turn red with it
                                 body.append(
                                     f'<circle cx="{cx:g}" cy="{cy:g}" r="{sw / 2:g}" '
-                                    f'fill="{sheet}"/>'
+                                    f'fill="{tone}"/>'
                                 )
                             else:
                                 colour = token(tokens, f"color.swatch.{i + 1}", "#5B8DEF")
@@ -1040,7 +1075,10 @@ def main(argv):
                 inset = token(tokens, "chrome.field.inset", 16)
                 sec = token(tokens, "chrome.field.height", 80)
                 sep_w = token(tokens, "chrome.separator.width", 0.5)
-                ink = token(tokens, "color.sheetInk", "#8E9BA6")
+                # **the panel is dark too, and the same system as the sheet** (founder, 10 Dec)
+                th = _theme(token(tokens, "color.sheetPlan", "#E3AC83"), base)
+                ink = th["ink"]                       # every word
+                hair = th["hair"]                     # every divider and every pill's outline
                 body_size = token(tokens, "type.size.statement.size", 22)
                 line_h = body_size * 1.41
                 box_r = token(tokens, "chrome.field.boxRadius", 20)
@@ -1049,10 +1087,8 @@ def main(argv):
 
                 # the two steps of the colour the swatch set — the demonstration's, which is the red
                 # S5b chooses and the planet is then born in (D-203). Changing the swatch changes both.
-                surf_near = token(tokens, "color.sheetPlan", "#E3AC83")
-                surf_far = token(tokens, "color.sheetPlanDeep", "#D79463")
-                box_near = token(tokens, "color.sheetBoxPlan", "#F0DDCE")
-                box_far = token(tokens, "color.sheetBoxPlanDeep", "#EED8C7")
+                surf_near, surf_far = th["surface_near"], th["surface_far"]
+                box_near, box_far = th["box_near"], th["box_far"]
 
                 W = words
                 # (title, rows) — a row is (label, control); every word here is from the register
@@ -1186,11 +1222,11 @@ def main(argv):
                     # margins are the same on all four sides, and its rows are the same height as the
                     # title's section, so the spacing is the grid's and not a set of exceptions.
                     f'<rect x="{px:g}" y="{top:g}" width="{pw:g}" height="{ph:g}" rx="{box_r:g}" '
-                    f'fill="url(#panelbox-{uid})" stroke="{ink}" stroke-width="{sep_w:g}"/>'
+                    f'fill="url(#panelbox-{uid})" stroke="{th["edge"]}" stroke-width="{sep_w:g}"/>'
                 )
                 if title:
                     body.append(
-                        f'<rect x="{px:g}" y="{top + sec:g}" width="{pw:g}" height="{sep_w:g}" fill="{ink}"/>'
+                        f'<rect x="{px:g}" y="{top + sec:g}" width="{pw:g}" height="{sep_w:g}" fill="{hair}"/>'
                     )
                 margin = token(tokens, "chrome.field.margin", 32)
                 # the right margin is 8 pt wider than the left on every box but the month view
@@ -1966,10 +2002,8 @@ def main(argv):
                 body_size = token(tokens, "type.size.statement.size", 22)
                 line_h = body_size * 1.41
                 box_r = token(tokens, "chrome.field.boxRadius", 20)
-                surf_near = token(tokens, "color.sheetPlan", "#E3AC83")
-                surf_far = token(tokens, "color.sheetPlanDeep", "#D79463")
-                box_near = token(tokens, "color.sheetBoxPlan", "#F0DDCE")
-                box_far = token(tokens, "color.sheetBoxPlanDeep", "#EED8C7")
+                surf_near, surf_far = th["surface_near"], th["surface_far"]
+                box_near, box_far = th["box_near"], th["box_far"]
 
                 pw = token(tokens, "chrome.field.panelWidth", 304)
                 px = (canvas["width"] - pw) / 2
