@@ -56,17 +56,17 @@ def _mix(hex_a, hex_b, amount):
 # is one line. `amount` is how far a role is mixed toward `color.base`; `flat` drops the gradient.
 PRESETS = {
     # A · flat and barely there: no gradient anywhere, the box a shade above the sheet
-    "A": dict(surface=(0.975, 0.975), box=(0.94, 0.94), edge=0.66, hair=0.86, glow=0.10,
-              flat=True, label="flat, barely there"),
+    "A": dict(surface=(0.985, 0.985), box=(0.955, 0.955), edge=0.70, hair=0.88, glow=0.10,
+              flat=True, hold=0.0, label="flat, barely there"),
     # B · a deep gradient: the sheet darkens toward its foot, the box a shade above it
-    "B": dict(surface=(0.985, 0.93), box=(0.95, 0.90), edge=0.58, hair=0.78, glow=0.16,
-              flat=False, label="deep gradient"),
+    "B": dict(surface=(0.99, 0.95), box=(0.965, 0.925), edge=0.62, hair=0.82, glow=0.16,
+              flat=False, hold=0.55, label="deep gradient"),
     # C · the box the darker of the two: the surface lifts, the box sinks into it, the outline stronger
-    "C": dict(surface=(0.94, 0.88), box=(0.985, 0.96), edge=0.50, hair=0.74, glow=0.14,
-              flat=False, label="box darker than sheet"),
+    "C": dict(surface=(0.96, 0.91), box=(0.99, 0.975), edge=0.54, hair=0.78, glow=0.14,
+              flat=False, hold=0.55, label="box darker than sheet"),
     # D · the line only: nothing is filled at all, so the black ground *is* the sheet
-    "D": dict(surface=(1.0, 1.0), box=(1.0, 1.0), edge=0.52, hair=0.70, glow=0.0,
-              flat=True, label="outline only, no fill"),
+    "D": dict(surface=(1.0, 1.0), box=(1.0, 1.0), edge=0.56, hair=0.74, glow=0.0,
+              flat=True, hold=0.0, label="outline only, no fill"),
 }
 
 # which panel wears which experiment, so the whole board can be re-lettered by editing this table
@@ -100,6 +100,7 @@ def _theme(tone, base, preset="B"):
         "preset": preset,
         "label": p["label"],
         "flat": flat,
+        "hold": p["hold"],
         "surface_far": _mix(tone, base, sf),
         "surface_near": _mix(tone, base, sf if flat else sn),
         "box_far": _mix(tone, base, bf),
@@ -883,7 +884,12 @@ def main(argv):
                     f'<defs><filter id="sheetglow-{uid}" x="-10%" y="-10%" width="120%" height="120%">'
                     f'<feGaussianBlur stdDeviation="{glow / 3:g}"/></filter>'
                     f'<linearGradient id="sheetfill-{uid}" x1="0" y1="0" x2="0" y2="1">'
-                    f'<stop offset="0" stop-color="{far}"/><stop offset="1" stop-color="{near}"/>'
+                    f'<stop offset="0" stop-color="{far}"/>'
+                    # **the dark end holds** (founder, 10 Dec): the surface is the far colour for the
+                    # first 55 % of its height and only then turns toward the near one, so most of the
+                    # sheet is dark and the lighter end is a foot rather than a half
+                    f'<stop offset="{th["hold"]:g}" stop-color="{far}"/>'
+                    f'<stop offset="1" stop-color="{near}"/>'
                     f'</linearGradient>'
                     # the same fill in *page* coordinates, so anything that must be the page's own
                     # colour can take it verbatim instead of guessing a hex (D-197)
@@ -918,7 +924,9 @@ def main(argv):
                 box_r = token(tokens, "chrome.field.boxRadius", 20)
                 body.append(
                     f'<defs><linearGradient id="boxfill-{uid}" x1="0" y1="0" x2="0" y2="1">'
-                    f'<stop offset="0" stop-color="{box_deep}"/><stop offset="1" stop-color="{box}"/>'
+                    f'<stop offset="0" stop-color="{box_deep}"/>'
+                    f'<stop offset="{th["hold"]:g}" stop-color="{box_deep}"/>'
+                    f'<stop offset="1" stop-color="{box}"/>'
                     # `</defs>` was missing here, and an unclosed `<defs>` swallows every element after it:
                     # the panel, its dividers and the swatch edges all vanished while the page still parsed
                     f'</linearGradient></defs>'
@@ -1248,10 +1256,14 @@ def main(argv):
                     f'<defs><filter id="sheetglow-{uid}" x="-10%" y="-10%" width="120%" height="120%">'
                     f'<feGaussianBlur stdDeviation="{token(tokens, "chrome.sheet.glow", 24) / 3:g}"/></filter>'
                     f'<linearGradient id="panelsurf-{uid}" x1="0" y1="0" x2="0" y2="1">'
-                    f'<stop offset="0" stop-color="{surf_far}"/><stop offset="1" stop-color="{surf_near}"/>'
+                    f'<stop offset="0" stop-color="{surf_far}"/>'
+                    f'<stop offset="{th["hold"]:g}" stop-color="{surf_far}"/>'
+                    f'<stop offset="1" stop-color="{surf_near}"/>'
                     f'</linearGradient>'
                     f'<linearGradient id="panelbox-{uid}" x1="0" y1="0" x2="0" y2="1">'
-                    f'<stop offset="0" stop-color="{box_far}"/><stop offset="1" stop-color="{box_near}"/>'
+                    f'<stop offset="0" stop-color="{box_far}"/>'
+                    f'<stop offset="{th["hold"]:g}" stop-color="{box_far}"/>'
+                    f'<stop offset="1" stop-color="{box_near}"/>'
                     f'</linearGradient></defs>'
                     + (f'<path d="{path}" fill="{th["glow"]}" opacity="{th["glow_opacity"]:g}" '
                        f'filter="url(#sheetglow-{uid})"/>' if th["glow_opacity"] else '')

@@ -8439,3 +8439,27 @@ presets get re-cut. Nothing in a preset is a hex: each is four amounts and two f
 change moves every panel at once.
 
 **Status:** decided by founder; `scripts/paper.py` — `PRESETS`, `PANEL_PALETTE`, and `_theme`'s preset argument.
+
+---
+
+## 2026-12-10 — The dark end holds: most of every surface is the far colour
+
+**Decision, founder.** *"gradients need to happen quicker or just darker in general because the majority of the
+sheets/spaces its should be darker than they are … retain the variants for me to keep looking but just adjust all of
+them according to directions"*
+
+All four presets stay exactly as lettered, and every one of them gets darker in both ways at once:
+
+- **A hold point.** The gradient is no longer a straight top-to-bottom ramp: the surface is **the far colour for the
+  first 55 % of its height** and only then turns toward the near one — `hold = 0.55` on the gradient presets, `0` on
+  the flat ones, where the two stops are already identical. So the lighter end is a foot rather than a half, which is
+  what "happen quicker" asks for in the only way a gradient can do it.
+- **Every amount moves toward the black.** Surfaces `A 0.985 · B 0.99→0.95 · C 0.96→0.91`; boxes
+  `A 0.955 · B 0.965→0.925 · C 0.99→0.975`; edges and hairlines up by ~0.04 so the outline still separates a sheet from
+  its box at these values. `6A` now runs **`#020202` → `#090A0B`**, its box `#060708` → `#0E0F10`; `6B`
+  **`#020201` → `#0B0907`**. `D` stays unfilled and untouched, being the control.
+
+The lettering of the board is unchanged, so the answer is still a letter: **A** `6C 6G 6K`, **B** `6D 6H 6L`, **C**
+`6E 6I 6M`, **D** `6F 6J 6N`, with the sheets on **B**.
+
+**Status:** decided by founder; `scripts/paper.py` — four number sets and one shared stop offset.
