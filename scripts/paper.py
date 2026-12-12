@@ -42,6 +42,15 @@ OUT = ROOT / "samples/ghost/index.html"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import graphview                                                    # noqa: E402
 
+def _mix(hex_a, hex_b, amount):
+    """`amount` of the way from `hex_a` to `hex_b`. Colours are mixed where they are *derived* from
+    other colours, so a hue that belongs to the product has one home rather than two hexes that can
+    drift apart (D-302, D-312)."""
+    a = [int(hex_a[i:i + 2], 16) for i in (1, 3, 5)]
+    b = [int(hex_b[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#{:02X}{:02X}{:02X}".format(*[round(x + (y - x) * amount) for x, y in zip(a, b)])
+
+
 # What each beat puts on the screen. Copy is named by its `COPY.md` id, elements by their
 # `design/layout.json` key, so neither the words nor the numbers are repeated here. Markers are
 # the few things a view draws rather than places: the sun, the dub, the pill, the swatches, the
@@ -89,7 +98,9 @@ BEATS = [
     # **no bar on Gen's screen** (founder, 10 Dec): the tab bar came with 11B's figure and was never
     # asked for on this beat — a screen inside onboarding should not carry the app's chrome. The mark
     # and her two lines are all that is left, which is what the beat is for.
-    ("5A", "meetGen", [("marker", None,
+    ("5A", "meetGen", [("ground", None, None),
+                        ("glow", "bottom", None),
+                        ("marker", None,
                           "Gen, the app's personified host: her face is the mark, her voice the first "
                           "person. Nothing yet leaves this screen"),
                          ("blob", None, ""),
@@ -176,7 +187,9 @@ BEATS = [
     # **a copy of Gen's screen, at the foot of the canvas** (founder, 10 Dec): the same drawing placed
     # last of all, so the next beat has somewhere to be built from. It keeps the bar 5A lost, because
     # the copy was taken before the bar came off, and it holds nothing new of its own.
-    ("13A", "genDraft", [("marker", None,
+    ("13A", "genDraft", [("ground", None, None),
+                         ("glow", "bottom", None),
+                         ("marker", None,
                           "a copy of Screen 5A, placed at the foot of the canvas as somewhere to build "
                           "the next beat; the bar came off 5A and stayed here"),
                          ("blob", None, ""),
@@ -549,6 +562,12 @@ def main(argv):
     sheet = token(tokens, "color.sheet", "#B6C8D8")           # the plan sheet, near end (D-154/155)
     sheet_deep = token(tokens, "color.sheetDeep", "#8FA5BA")  # …and its far end
     glow = token(tokens, "chrome.sheet.glow", 18)             # the rim's blur radius
+    # **the two purples of the Gen screens** (D-312), both derived: 4A's light is the mark's purple a
+    # long way toward the page's black, and Gen's own ground is that light taken a little further
+    # still — so the screen she stands on is the colour her neighbour's light fades *out of*.
+    blob_purple = token(tokens, "color.blob.purple", "#A96BFF")
+    glow_purple = _mix(blob_purple, base, 0.62)
+    gen_ground = _mix(glow_purple, base, 0.30)
     stroke = token(tokens, "chrome.button.stroke", 1)
     planet = token(tokens, "color.planet.1", "#5B8DEF")
     dub_w = token(tokens, "dub.width", 200)
@@ -1730,29 +1749,18 @@ def main(argv):
                 # 10 Dec: more noticeable, still subtle — the same shape and fall-off, a third more light
                 # at every point) so the fade is smooth by construction and nothing has to be blurred to
                 # hide an edge.
+                side = item[1] if len(item) > 1 and item[1] else "top"
                 cx = canvas["width"] / 2
                 # **shorter than D-300, and still across the whole top** (founder, 10 Dec): the ellipse
                 # reaches **150 pt** down the axis and **101 pt** at each side — 49 pt of curve between
                 # them, where a band would be none — and it still spans **−119 … 521** horizontally, well
                 # past both edges. Covering the width is the point; covering the screen was too much.
                 rx, ry, rise = 320.0, 220.0, 70.0
-                cy = -rise
-                deep = token(tokens, "color.blob.purple", "#A96BFF")
-                # **the light sits closer to the page than the mark does** (founder, 10 Dec): the mark's
-                # purple, mixed **0.62 toward `color.base`**, gives `#472F6B` — the same hue, a bit nearer
-                # the black than half way, so the glow reads as light on this background rather than as
-                # another object in front of it. Mixed rather than hand-picked, so it follows the two
-                # tokens if either moves.
-                ground = token(tokens, "color.base", "#0B0B10")
-
-                def toward_base(hex_colour, amount=0.62):
-                    r, g, b = (int(hex_colour[i:i + 2], 16) for i in (1, 3, 5))
-                    br, bg, bb = (int(ground[i:i + 2], 16) for i in (1, 3, 5))
-                    blend = (round(r + (br - r) * amount), round(g + (bg - g) * amount),
-                             round(b + (bb - b) * amount))
-                    return "#{:02X}{:02X}{:02X}".format(*blend)
-
-                deep = toward_base(deep)
+                # **`bottom` is the same light turned over** (founder, 10 Dec): the ellipse's centre goes
+                # below the screen's foot instead of above its top, so the light rises from the bottom
+                # edge and curves the same way — one shape, one set of stops, mirrored by arithmetic.
+                cy = canvas["height"] + rise if side == "bottom" else -rise
+                deep = glow_purple
                 uid = f"topglow-{beat_id}"
                 # the gradient is circular and the light is not, so **the scale goes on the gradient**:
                 # one ellipse of radius `ry` in both axes, stretched `rx / ry` along x. The shape and the
@@ -1770,6 +1778,14 @@ def main(argv):
                     f'<ellipse cx="{cx:g}" cy="{cy:g}" rx="{ry:g}" ry="{ry:g}" fill="url(#{uid})"/>'
                 )
                 notes.append(f"the light across the top · color.blob.purple at 0.30, an ellipse rx {rx:g} ry {ry:g}")
+
+            elif kind == "ground":
+                # **Gen's screen stands on a purple of its own** (founder, 10 Dec): the colour 4A's light
+                # fades into, taken a little nearer the black, so the two screens read as one room lit
+                # from the same lamp — and her screen is the darker half.
+                body.append(f'<rect x="0" y="0" width="{canvas["width"]:g}" '
+                            f'height="{canvas["height"]:g}" fill="{gen_ground}"/>')
+                notes.append(f"the ground · {gen_ground}")
 
             elif kind == "prompt":
                 # **`type something...`, and a blue-to-purple rule beneath it** (founder, 10 Dec): the

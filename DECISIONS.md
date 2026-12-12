@@ -8218,3 +8218,28 @@ blurred: the gradient is the whole of the effect.
 **C-105** loses `again` and nothing else: **`Swipe down to make it or tell me wtm and I can.`**
 
 **Status:** decided by founder; `COPY.md` and the generated Swift.
+
+---
+
+## 2026-12-10 — Gen's screen is the purple 4A's light fades into, and the light comes from her foot
+
+**Decision, founder.** *"now make the background of the gen screen the dame purple that the fade on s4 fades into.
+except have it be a bit closer to black, and have the fade on screen 4 be mirrored onto the bottom of s5 so that it
+fades smoothly/subtly into the darker purple"*
+
+Three things on `5A` (and `13A`, which is its copy):
+
+- **Her ground is `#2D1D44`** — the colour 4A's light is, **`#402961`**, taken a further **0.30 toward `color.base`**.
+  Both are derived: `color.blob.purple` mixed 0.62 toward the page gives the light, and that light mixed 0.30 further
+  gives the ground. So the two screens are one room with one lamp, and hers is the darker half.
+- **The light is mirrored onto her foot** — the same ellipse, the same `#402961`, the same stops **0.40 · 0.165 ·
+  0.04 · 0**, turned over: its centre sits **70 pt below the bottom edge** instead of 70 above the top, so it rises 150
+  pt up the axis and 101 at the sides and curves the same way. It fades *into* the darker purple rather than out of a
+  black, which is what makes the join read as depth instead of as a band.
+- **Nothing else on the screen moved** — the mark, her two sentences, `It's me, Gen.` and the prompt all stand as they
+  were.
+
+The mirrored light is `("glow", "bottom", …)`, one branch serving both directions, so the shape cannot drift between the
+top of one screen and the foot of another.
+
+**Status:** decided by founder; `scripts/paper.py` only (a `_mix` helper, a `ground` branch, and the glow's `side`).
