@@ -8596,3 +8596,37 @@ to draw (D-38, `DESIGN.md` §7); the drawing exists so the screen can be read. W
 system's own takes its place.
 
 **Status:** decided by founder; `scripts/paper.py` — the typing block gains a keyboard.
+
+---
+
+## 2026-12-10 — The keyboard is drawn from measurements, not from a look
+
+**Decision, founder.** *"make sure most modern and correct spacing to the bottom of the keyboard and has the autocorrect
+bar and is completely accurate to what it would actually look like in current ios to have the keyboard up"*
+
+D-328's keyboard was a plausible QWERTY. It is now the measured iPhone 17 / 16 Pro keyboard at 402 × 874 on iOS 26, taken
+from a screenshot-measured reference (the `aere-keyboard` measurement notes, which measure simulator screenshots at 3×
+with a key-measuring tool; Apple publishes no numbers):
+
+| | measured | where it is on `6C` |
+|---|---|---|
+| platter top | **546** (so the keyboard is **328 pt** tall, not the 336 that stood in) | the band's top hairline |
+| suggestion bar | **52 pt**, two 1 pt hairlines × 24 pt tall at x **133** and **268** | the autocorrect bar, empty because nothing is typed |
+| rows | four on a **54 pt** pitch, tops at **598 · 652 · 706 · 760** | the letter rows |
+| letter key | **33.5 × 43**, 39.5 pitch, 6 pt gap, **6.7** side margin, 9.5 corner | rows 1–3 |
+| row 2 | nine keys **centred**, a half pitch either side (x 26.25) | `a…l` |
+| shift · delete | **45.3** and **45.7** wide | the ends of row 3 |
+| bottom row | `123` **92.7** · `space` **191.3** · `return` **93** | row 4, the last row's foot at **803** |
+| chin | **71 pt** — the system's globe and mic, then the home indicator | below the keys, exactly as iOS puts them |
+
+Colours are the system's dark set rather than the app's derived ones, because this is the platform's object and not ours:
+platter `#222223`, letter keys `#6B6B6B`, system keys `#474747`, glyphs `#F2F2F5`.
+
+**What this fixes beyond the look:** the previous drawing ended its rows 69 pt short and had no autocorrect bar, so the
+whole lower half of the screen was wrong. The field now sits 26 pt above a keyboard that is where the keyboard actually
+begins, and the space from the keys to the screen's foot is the chin iOS draws, not leftover.
+
+**Still true, and unchanged by the accuracy:** this is a picture. At build time `UIKeyboardLayoutGuide` gives the frame
+and the system's own glass keyboard takes the space (`BUILD.md` §10, `DESIGN.md` §7).
+
+**Status:** decided by founder; `scripts/paper.py`. The 328 replaces the 336 wherever the band is described.

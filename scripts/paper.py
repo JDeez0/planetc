@@ -1125,9 +1125,10 @@ def main(argv):
                         t.replace('style="top:', 'style="filter:blur(7px); top:', 1)
                         for t in texts[text_mark:]
                     ]
-                    # the keyboard: 336 pt of the bottom, the height the system keyboard takes on this
-                    # screen — a blocked space, darker than everything, with one hairline along its top
-                    kb = 336.0
+                    # **the keyboard's own height, measured** (founder, 10 Dec): its platter top sits at
+                    # 546 on this screen, so it takes 328 pt — not the 336 that was standing in for a
+                    # measurement. One hairline marks its top edge.
+                    kb = 328.0
                     kb_top = canvas["height"] - kb
                     keyboard_ink = _mix(tone, base, 0.965)
                     body.append(
@@ -1136,84 +1137,60 @@ def main(argv):
                         f'<rect x="0" y="{kb_top:g}" width="{canvas["width"]:g}" height="0.5" '
                         f'fill="{hair}"/>'
                     )
-                    # **the keyboard itself, drawn as a picture** (founder, 10 Dec): the system's own dark
-                    # grey, in the shape iOS uses on a 402 pt screen — four rows, the second indented half
-                    # a key, shift and delete on the third, and 123 · globe · space · return at the foot.
-                    # It is a *drawing of* the keyboard, not a specimen of the real one: nothing here is
-                    # the app's, and it exists so the composition can be judged with the space filled.
-                    key_fill = _mix("#8E8E93", base, 0.72)      # the letter keys: mid grey on the dark
-                    special_fill = _mix("#8E8E93", base, 0.86)  # shift, delete, 123, globe, return
-                    glyph = _mix("#F2F2F5", base, 0.18)
-                    key_h, key_gap, W = 42.0, 6.0, canvas["width"]
-                    pitch = W / 10.0
-                    key_w = pitch - key_gap
-                    rows = [
-                        (0, ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"]),
-                        (pitch / 2, ["a", "s", "d", "f", "g", "h", "j", "k", "l"]),
-                    ]
-                    for i, (offset, letters) in enumerate(rows):
-                        ky = kb_top + 10 + i * (key_h + key_gap)
-                        for j, letter in enumerate(letters):
-                            kx = offset + j * pitch + key_gap / 2
+                    # **the keyboard itself, drawn from measurements** (founder, 10 Dec): the iPhone 17 /
+                    # 16 Pro geometry at 402 × 874 on iOS 26, from a screenshot-measured reference —
+                    # platter top **546** (328 pt tall), a **52 pt** suggestion bar, four rows on a **54 pt**
+                    # pitch with tops at 598 · 652 · 706 · 760, letter keys **33.5 × 43** on a 39.5 pitch
+                    # with a 6 pt gap and 6.7 pt side margins, shift and delete 45.3 and 45.7, a bottom row of
+                    # 123 (92.7) · space (191.3) · return (93), the last row's foot at **803**, and a **71 pt
+                    # chin** carrying the globe and the mic above the home indicator.
+                    platter = "#222223"                      # the system's dark platter, measured
+                    key_fill = "#6B6B6B"                     # letter keys, dark
+                    special_fill = "#474747"                 # shift, delete, 123, return
+                    glyph = "#F2F2F5"
+                    bar_top, rows_top = kb_top, kb_top + 52.0
+                    key_w, key_h, pitch = 33.5, 43.0, 39.5
+                    margin = 6.7
+                    # the suggestion bar: three slots, two hairlines 24 pt tall, 1 pt wide
+                    for sx in (133.0, 268.0):
+                        body.append(f'<rect x="{sx:g}" y="{bar_top + 13:g}" width="1" height="24" '
+                                    f'fill="{glyph}" opacity="0.25"/>')
+                    def key(x, y, w, label, kind="letter", size=22.0):
+                        body.append(f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{key_h:g}" '
+                                    f'rx="9.5" fill="{special_fill if kind == "special" else key_fill}"/>')
+                        if label:
                             body.append(
-                                f'<rect x="{kx:g}" y="{ky:g}" width="{key_w:g}" height="{key_h:g}" '
-                                f'rx="5" fill="{key_fill}"/>'
-                                f'<text x="{kx + key_w / 2:g}" y="{ky + key_h / 2 + 6:g}" '
+                                f'<text x="{x + w / 2:g}" y="{y + key_h / 2 + size * 0.36:g}" '
                                 f'text-anchor="middle" fill="{glyph}" font-family="-apple-system, '
-                                f'system-ui, sans-serif" font-size="18">{letter}</text>'
+                                f'system-ui, sans-serif" font-size="{size:g}" font-weight="300">'
+                                f'{label}</text>'
                             )
-                    # third row: shift, seven letters, delete
-                    ky = kb_top + 10 + 2 * (key_h + key_gap)
-                    wide = pitch + key_gap
-                    body.append(f'<rect x="{key_gap / 2:g}" y="{ky:g}" width="{wide:g}" '
-                                f'height="{key_h:g}" rx="5" fill="{special_fill}"/>')
-                    body.append(f'<text x="{key_gap / 2 + wide / 2:g}" y="{ky + key_h / 2 + 5:g}" '
-                                f'text-anchor="middle" fill="{glyph}" font-family="-apple-system, '
-                                f'system-ui, sans-serif" font-size="14">⇧</text>')
+                    # row 1 · ten letters, the full width
+                    for j, letter in enumerate("qwertyuiop"):
+                        key(margin + j * pitch, rows_top, key_w, letter)
+                    # row 2 · nine letters, centred — a half pitch either side
+                    r2 = (canvas["width"] - (8 * pitch + key_w)) / 2
+                    for j, letter in enumerate("asdfghjkl"):
+                        key(r2 + j * pitch, rows_top + 54, key_w, letter)
+                    # row 3 · shift, seven letters, delete
+                    key(margin, rows_top + 108, 45.3, "⇧", "special", 16.0)
                     for j, letter in enumerate("zxcvbnm"):
-                        kx = key_gap / 2 + wide + key_gap + j * pitch
-                        body.append(
-                            f'<rect x="{kx:g}" y="{ky:g}" width="{key_w:g}" height="{key_h:g}" '
-                            f'rx="5" fill="{key_fill}"/>'
-                            f'<text x="{kx + key_w / 2:g}" y="{ky + key_h / 2 + 6:g}" '
-                            f'text-anchor="middle" fill="{glyph}" font-family="-apple-system, '
-                            f'system-ui, sans-serif" font-size="18">{letter}</text>'
-                        )
-                    body.append(f'<rect x="{W - key_gap / 2 - wide:g}" y="{ky:g}" width="{wide:g}" '
-                                f'height="{key_h:g}" rx="5" fill="{special_fill}"/>')
-                    body.append(f'<text x="{W - key_gap / 2 - wide / 2:g}" y="{ky + key_h / 2 + 5:g}" '
-                                f'text-anchor="middle" fill="{glyph}" font-family="-apple-system, '
-                                f'system-ui, sans-serif" font-size="14">⌫</text>')
-                    # the foot row: 123, the globe, the space bar, return
-                    ky = kb_top + 10 + 3 * (key_h + key_gap)
-                    small = 2.2 * pitch
-                    body.append(f'<rect x="{key_gap / 2:g}" y="{ky:g}" width="{small:g}" '
-                                f'height="{key_h:g}" rx="5" fill="{special_fill}"/>')
-                    body.append(f'<text x="{key_gap / 2 + small / 2:g}" y="{ky + key_h / 2 + 5:g}" '
-                                f'text-anchor="middle" fill="{glyph}" font-family="-apple-system, '
-                                f'system-ui, sans-serif" font-size="14">123</text>')
-                    globe_x = key_gap / 2 + small + key_gap
-                    body.append(f'<rect x="{globe_x:g}" y="{ky:g}" width="{pitch - key_gap:g}" '
-                                f'height="{key_h:g}" rx="5" fill="{special_fill}"/>')
-                    body.append(f'<text x="{globe_x + (pitch - key_gap) / 2:g}" y="{ky + key_h / 2 + 5:g}" '
-                                f'text-anchor="middle" fill="{glyph}" font-family="-apple-system, '
-                                f'system-ui, sans-serif" font-size="14">🌐</text>')
-                    ret_w = 2.6 * pitch
-                    space_x = globe_x + pitch
-                    space_w = W - key_gap / 2 - ret_w - key_gap - space_x
-                    body.append(f'<rect x="{space_x:g}" y="{ky:g}" width="{space_w:g}" '
-                                f'height="{key_h:g}" rx="5" fill="{key_fill}"/>')
-                    body.append(f'<text x="{space_x + space_w / 2:g}" y="{ky + key_h / 2 + 5:g}" '
-                                f'text-anchor="middle" fill="{glyph}" font-family="-apple-system, '
-                                f'system-ui, sans-serif" font-size="13">space</text>')
-                    body.append(f'<rect x="{W - key_gap / 2 - ret_w:g}" y="{ky:g}" width="{ret_w:g}" '
-                                f'height="{key_h:g}" rx="5" fill="{special_fill}"/>')
-                    body.append(f'<text x="{W - key_gap / 2 - ret_w / 2:g}" y="{ky + key_h / 2 + 5:g}" '
-                                f'text-anchor="middle" fill="{glyph}" font-family="-apple-system, '
-                                f'system-ui, sans-serif" font-size="13">return</text>')
-                    # the home indicator, which every iOS keyboard sits above
-                    body.append(f'<rect x="{(W - 140) / 2:g}" y="{canvas["height"] - 22:g}" width="140" '
-                                f'height="5" rx="2.5" fill="{glyph}" opacity="0.55"/>')
+                        key(margin + 45.3 + 6 + j * pitch, rows_top + 108, key_w, letter)
+                    key(canvas["width"] - margin - 45.7, rows_top + 108, 45.7, "⌫", "special", 16.0)
+                    # row 4 · 123, space, return — the globe and the mic are in the chin, not here
+                    key(margin, rows_top + 162, 92.7, "123", "special", 16.0)
+                    key(margin + 92.7 + 6, rows_top + 162, 191.3, "space", "letter", 16.0)
+                    key(margin + 92.7 + 6 + 191.3 + 6, rows_top + 162, 93.0, "return", "special", 15.0)
+                    # the chin: the system's globe and mic, then the home indicator
+                    chin_y = rows_top + 162 + key_h + 15
+                    body.append(f'<text x="30" y="{chin_y:g}" text-anchor="middle" fill="{glyph}" '
+                                f'font-family="-apple-system, system-ui, sans-serif" font-size="20" '
+                                f'opacity="0.8">🌐</text>')
+                    body.append(f'<text x="{canvas["width"] - 30:g}" y="{chin_y:g}" text-anchor="middle" '
+                                f'fill="{glyph}" font-family="-apple-system, system-ui, sans-serif" '
+                                f'font-size="20" opacity="0.8">🎙</text>')
+                    body.append(f'<rect x="{(canvas["width"] - 140) / 2:g}" y="{canvas["height"] - 22:g}" '
+                                f'width="140" height="5" rx="2.5" fill="{glyph}" opacity="0.55"/>')
                     # the field, one line above the keyboard: `Title?` over an orange rule — the same
                     # shape as 5A's prompt, in the plan's own colour
                     margin = token(tokens, "chrome.field.margin", 32)
