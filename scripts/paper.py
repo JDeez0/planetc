@@ -1728,9 +1728,11 @@ def main(argv):
                 # the top of Gen's screen and spread out as a single smooth fall-off, so the screen has a
                 # source without having an object. A radial gradient rather than a blurred shape, because
                 # the fade is the point and a blur would only approximate it: four stops at 0.20 · 0.085 ·
-                # 0.025 · 0, spread over a 560 pt radius from the top edge's centre.
+                # 0.025 · 0 over a **140 pt radius**, which puts the light out **before `I'm Gen.` begins**
+                # at 133 — by 0.95 of the radius it is 0.001, so the words sit in the dark above the pool
+                # rather than in the fall-off (founder, 10 Dec).
                 cx = canvas["width"] / 2
-                radius = 560.0
+                radius = 140.0
                 glow_ink = token(tokens, "color.sheet", "#B6C8D8")
                 uid = f"topglow-{beat_id}"
                 body.append(

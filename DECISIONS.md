@@ -8020,3 +8020,16 @@ of light without having an object casting it, and it is the same light the sheet
 
 **Status:** decided by founder; `scripts/paper.py` (one new branch, and the item added first on both Gen screens so
 everything else stands in front of it). No token or copy changed.
+
+---
+
+## 2026-12-10 — The light is a pool at the top edge, out before her name
+
+**Decision, founder.** *"smaller, fades out before the im gen words"*
+
+The glow's radius drops **560 → 140** and the fall-off tightens with it: 0.20 at the centre, **0.085 at 0.4 of the
+radius, 0.025 at 0.75**, nothing at 1 — so at y = 133, where `I'm Gen.` begins, it is **0.001**, which is to say gone.
+`I'm Gen.` and the mark below it sit in the dark above the pool rather than inside the fall-off, and the light reads as
+a source at the screen's edge instead of a wash over the whole surface.
+
+**Status:** decided by founder; `scripts/paper.py` only.
