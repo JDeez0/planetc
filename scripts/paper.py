@@ -1736,6 +1736,21 @@ def main(argv):
                 rx, ry, rise = 320.0, 220.0, 70.0
                 cy = -rise
                 deep = token(tokens, "color.blob.purple", "#A96BFF")
+                # **the light sits closer to the page than the mark does** (founder, 10 Dec): the mark's
+                # purple, mixed **half toward `color.base`**, gives `#5A3B87` — the same hue at half the
+                # distance from black, so the glow reads as light on this background rather than as
+                # another object in front of it. Mixed rather than hand-picked, so it follows the two
+                # tokens if either moves.
+                ground = token(tokens, "color.base", "#0B0B10")
+
+                def toward_base(hex_colour, amount=0.5):
+                    r, g, b = (int(hex_colour[i:i + 2], 16) for i in (1, 3, 5))
+                    br, bg, bb = (int(ground[i:i + 2], 16) for i in (1, 3, 5))
+                    blend = (round(r + (br - r) * amount), round(g + (bg - g) * amount),
+                             round(b + (bb - b) * amount))
+                    return "#{:02X}{:02X}{:02X}".format(*blend)
+
+                deep = toward_base(deep)
                 uid = f"topglow-{beat_id}"
                 # the gradient is circular and the light is not, so **the scale goes on the gradient**:
                 # one ellipse of radius `ry` in both axes, stretched `rx / ry` along x. The shape and the

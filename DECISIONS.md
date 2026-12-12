@@ -8079,3 +8079,18 @@ and 101 pt at each side** — **49 pt of curve** between them — and still runs
 edges. Covering the width is what the glow is for; covering that much of the screen was not. Stops and purple unchanged.
 
 **Status:** decided by founder; `scripts/paper.py` only.
+
+---
+
+## 2026-12-10 — The light is the mark's purple, half way to the page
+
+**Decision, founder.** *"make the color slightly more similar to the background color"*
+
+The glow's colour is now **`color.blob.purple` `#A96BFF` mixed half toward `color.base`**, which gives **`#5A3B88`** —
+the same hue at half the distance from black. Rendered at the same stops (0.30 · 0.12 · 0.03 · 0) it reads as light on
+this background rather than as another object in front of it.
+
+Mixed rather than hand-picked: if the purple or the page's black moves, the glow follows both without a third hex
+appearing anywhere in the file.
+
+**Status:** decided by founder; `scripts/paper.py` only, derived from two tokens that already exist.
