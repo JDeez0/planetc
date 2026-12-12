@@ -8542,3 +8542,35 @@ Both faults fixed in one move: the edge is now **a path of its own — the curve
 exactly one edge.
 
 **Status:** decided by founder; `scripts/paper.py` — three strokes become three curves.
+
+---
+
+## 2026-12-10 — Frame 6 gains the typing screen, and everything after it moves one letter
+
+**Decision, founder.** *"so on 6a it starts with the screen and then 6b the user selects the orange color and the
+background etc changes to that orange (dark) which is freat. then we should actually make a new screen that will be the
+user typing in the Title section … block out the proper amount of space where the ios keyboard will be on the bottom and
+then make an orange line similar to the line on sceen 5a next to text above it saying \"Title?\", add that as 6c after 6b
+adjust everything else labels accordingly"* — asked what is above the keyboard and what the field shows: **"the whole
+sheet and title except the sheet and other sections arent lifted theyre just blurred and then a separate line to type the
+title appears"**, and the field reads **`Title?`**.
+
+**`6C` is new**: the sheet, exactly where it stands, **blurred** — the SVG in one group at a `feGaussianBlur` of 7, the
+placed words one by one at `blur(7px)`, because they are HTML in a layer above the drawing — and two things drawn over it
+in focus:
+
+- **the keyboard's space blocked out**: 336 pt of the foot, `_mix(tone, base, 0.965)`, with one hairline along its top.
+  The 336 is the figure to correct when the keyboard is measured on a device; nothing else depends on it.
+- **the field, one line above the keyboard**: `Title?` on the form's 32 pt margin, over a **338 pt rule in the plan's
+  own orange**, drawn with 5A's shape — transparent at both ends, 0.55 through the middle — 26 pt under the keyboard's
+  top and 1.5 pt tall.
+
+The sheet on `6C` is `filled` like `6B`, so it is the same dark orange form: the colour chosen on `6B` is the colour the
+new screen is typed into.
+
+**Everything after it moves one letter**: old `6C…6N` become **`6D…6O`**, in `BEATS` and in `design/graph.json`, so frame
+6 is now fifteen screens and the canvas draws it as three lines of five. The presets' lettering (A `6D` `6H` `6L`, B
+`6E` `6I` `6M`, C `6F` `6J` `6N`, D `6G` `6K` `6O`) follows the panels they are keyed to, not the numbers.
+
+**Status:** decided by founder; `scripts/paper.py` and `design/graph.json`, with the unreachable count in `PROGRESS.md`
+now 15 of 33.

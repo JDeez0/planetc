@@ -175,29 +175,34 @@ BEATS = [
     # Ordered by the box's own sections — colour, gate, time, charge — and every select shows both its
     # state and the options it opens (founder, 8 Dec). State and options are separate variants because
     # they answer different questions: what it looks like when set, and what can be chosen.
-    ("6C", "gateSet", [("panel", "plan.sheet", None, "gateSecond"),
+    # **the title being typed** (founder, 10 Dec): the sheet stays exactly where it is and the form behind
+    # the field is **blurred**, the iOS keyboard's space is **blocked out** at the foot, and the field is
+    # one line above it — `Title?` and an orange rule, the same shape as 5A's prompt.
+    ("6C", "titleTyping", [("sheet", "plan.sheet", "C-013", "6C"),
+                            ("marker", None, "the form out of focus behind the field; the keyboard is 336 pt of blocked space")]),
+    ("6D", "gateSet", [("panel", "plan.sheet", None, "gateSecond"),
                         ("marker", None, "one gate set, and the field below it that opens the next one")]),
-    ("6D", "gateOptions", [("panel", "plan.sheet", None, "gateOptions"),
+    ("6E", "gateOptions", [("panel", "plan.sheet", None, "gateOptions"),
                             ("marker", None, "the gate menu: the three things a dub can be made to answer")]),
-    ("6E", "timeOneOff", [("panel", "plan.sheet", None, "timeOneOff"),
+    ("6F", "timeOneOff", [("panel", "plan.sheet", None, "timeOneOff"),
                            ("marker", None, "one time, due date off — the due line greyed, not gone")]),
-    ("6F", "timeOneOn", [("panel", "plan.sheet", None, "timeOneOn"),
+    ("6G", "timeOneOn", [("panel", "plan.sheet", None, "timeOneOn"),
                           ("marker", None, "one time, due date on — the date and time in force")]),
-    ("6G", "datePicker", [("panel", "plan.sheet", None, "datePicker"),
+    ("6H", "datePicker", [("panel", "plan.sheet", None, "datePicker"),
                            ("marker", None, "the month view: today, and the future. Weekday initials are C-048, unwritten")]),
-    ("6H", "timePicker", [("panel", "plan.sheet", None, "timePicker"),
+    ("6I", "timePicker", [("panel", "plan.sheet", None, "timePicker"),
                            ("marker", None, "the time wheel, 11:59 pm by default")]),
-    ("6I", "repeatLocked", [("panel", "plan.sheet", None, "repeatLocked"),
+    ("6J", "repeatLocked", [("panel", "plan.sheet", None, "repeatLocked"),
                              ("marker", None, "repeat with Streak on — locked at 7 days + all lost")]),
-    ("6J", "repeatUnlocked", [("panel", "plan.sheet", None, "repeatUnlocked"),
+    ("6K", "repeatUnlocked", [("panel", "plan.sheet", None, "repeatUnlocked"),
                                ("marker", None, "repeat with Streak off — goal and punishment become the person's")]),
-    ("6K", "punishmentOptions", [("panel", "plan.sheet", None, "punishmentOptions"),
+    ("6L", "punishmentOptions", [("panel", "plan.sheet", None, "punishmentOptions"),
                                   ("marker", None, "what a missed turn can cost: three options")]),
-    ("6L", "goalOptions", [("panel", "plan.sheet", None, "goalOptions"),
+    ("6M", "goalOptions", [("panel", "plan.sheet", None, "goalOptions"),
                             ("marker", None, "the goal as a value wheel, its period button beside it")]),
-    ("6M", "unitsMenu", [("panel", "plan.sheet", None, "unitsMenu"),
+    ("6N", "unitsMenu", [("panel", "plan.sheet", None, "unitsMenu"),
                           ("marker", None, "the goal's unit menu: four periods to commit over")]),
-    ("6N", "charge", [("panel", "plan.sheet", None, "charge"),
+    ("6O", "charge", [("panel", "plan.sheet", None, "charge"),
                        ("marker", None, "the charge: a wheel of three, the value in force centred")]),
     ("7A", "planetBorn", [
         ("born", None, "the planet arriving around the sun"),
@@ -853,7 +858,11 @@ def main(argv):
                 # true: the filled sheet has been drawing empty, with no red swatch, no `math` and
                 # no `study` (C-071, C-072), and 6A's note describing the colour it chose was about a
                 # choice that screen never made.
-                filled = which.endswith("B")   # the demonstrated plan: a title, a description, a red chosen
+                filled = which.endswith("B") or which.endswith("C")   # the plan whose colour was chosen
+                typing = which.endswith("C")    # **6C: the title being typed** (founder, 10 Dec)
+                # everything this figure draws is gathered so that, on 6C, it can be blurred as one
+                # object — the sheet does not move and nothing is lifted; only the focus changes
+                body_mark, text_mark = len(body), len(texts)
                 # Every id in this document is shared by all thirteen panels, and an SVG id is
                 # document-wide: with a bare `sheetfill`, S5's blue gradient answered for S5b's red one
                 # and the second sheet drew blue while the file said otherwise. The suffix makes each
@@ -1102,6 +1111,54 @@ def main(argv):
                             f'{html.escape(label)}</span>{value_html}</div>'
                         )
                 notes.append(f"{element} — the surface, its rim, and the form")
+                if typing:
+                    # **the form goes out of focus, not up the screen** (founder, 10 Dec): everything drawn
+                    # above is blurred where it stands — the SVG in a group, the placed words one by one,
+                    # because they are HTML in a layer above the drawing — and then two things are drawn on
+                    # top of it, in focus: the **keyboard's space, blocked out**, and the **field**.
+                    body[body_mark:] = [
+                        f'<defs><filter id="soften-{uid}" x="-5%" y="-5%" width="110%" height="110%">'
+                        f'<feGaussianBlur stdDeviation="7"/></filter></defs>'
+                        f'<g filter="url(#soften-{uid})">' + "".join(body[body_mark:]) + '</g>'
+                    ]
+                    texts[text_mark:] = [
+                        t.replace('style="top:', 'style="filter:blur(7px); top:', 1)
+                        for t in texts[text_mark:]
+                    ]
+                    # the keyboard: 336 pt of the bottom, the height the system keyboard takes on this
+                    # screen — a blocked space, darker than everything, with one hairline along its top
+                    kb = 336.0
+                    kb_top = canvas["height"] - kb
+                    keyboard_ink = _mix(tone, base, 0.965)
+                    body.append(
+                        f'<rect x="0" y="{kb_top:g}" width="{canvas["width"]:g}" height="{kb:g}" '
+                        f'fill="{keyboard_ink}"/>'
+                        f'<rect x="0" y="{kb_top:g}" width="{canvas["width"]:g}" height="0.5" '
+                        f'fill="{hair}"/>'
+                    )
+                    # the field, one line above the keyboard: `Title?` over an orange rule — the same
+                    # shape as 5A's prompt, in the plan's own colour
+                    margin = token(tokens, "chrome.field.margin", 32)
+                    rail = canvas["width"] - 2 * margin
+                    rule_y = kb_top - 26
+                    texts.append(
+                        f'<div class="copy" style="top:{rule_y - 14 - body_size * 0.945:g}px; '
+                        f'left:{margin:g}px; width:{rail:g}px; font-size:{body_size:g}px; '
+                        f'line-height:{line_h:g}px; font-weight:400; color="{ink}"; '
+                        f'text-align:left">{html.escape(words.get("C-021", "Title?"))}</div>'
+                    )
+                    body.append(
+                        f'<defs><linearGradient id="typingrule-{uid}" x1="0" y1="0" x2="1" y2="0">'
+                        f'<stop offset="0" stop-color="{tone}" stop-opacity="0"/>'
+                        f'<stop offset="0.3" stop-color="{tone}" stop-opacity="0.55"/>'
+                        f'<stop offset="0.7" stop-color="{tone}" stop-opacity="0.55"/>'
+                        f'<stop offset="1" stop-color="{tone}" stop-opacity="0"/>'
+                        f'</linearGradient></defs>'
+                        f'<rect x="{margin:g}" y="{rule_y:g}" width="{rail:g}" height="1.5" rx="0.75" '
+                        f'fill="url(#typingrule-{uid})"/>'
+                    )
+                    notes.append("`Title?` over the plan's own rule, the keyboard's 336 pt blocked below")
+
             elif kind == "panel":
                 # The sub-panels the form opens, drawn from the founder's description (BRIEFS.md B1
                 # §3–§6) and four rulings of 8 Dec:
