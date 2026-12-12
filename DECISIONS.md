@@ -8258,3 +8258,15 @@ it, which is what the light at her foot needs in order to read as light at all.
 The light itself, the mark, her three sentences and the prompt are untouched.
 
 **Status:** decided by founder; `scripts/paper.py` — one number in the derivation.
+
+---
+
+## 2026-12-10 — Almost the black: `#050308`
+
+**Decision, founder.** *"way darker."*
+
+Gen's ground goes **`#0D0813` → `#050308`** — the same derivation at **0.92** of the way from the light to `color.base`.
+Three points of red, three of green, eight of blue: not a colour so much as the memory of one. Lighter than this read
+as a surface; this reads as the room the light is in.
+
+**Status:** decided by founder; `scripts/paper.py` — one number in the derivation.

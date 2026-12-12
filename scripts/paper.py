@@ -567,10 +567,10 @@ def main(argv):
     # still — so the screen she stands on is the colour her neighbour's light fades *out of*.
     blob_purple = token(tokens, "color.blob.purple", "#A96BFF")
     glow_purple = _mix(blob_purple, base, 0.62)
-    # **very dark purple, a step off black** (founder, 10 Dec): 0.80 of the way to the page's black, so
-    # her ground is a purple you can only see next to something that is black — which is exactly what the
-    # light at her foot needs in order to read as light.
-    gen_ground = _mix(glow_purple, base, 0.80)
+    # **a purple that is almost the black** (founder, 10 Dec): 0.92 of the way from the light to the page's
+    # black — three points of red, three of green and eight of blue, which is not a colour so much as the
+    # memory of one. Anything lighter read as a surface; this reads as the room the light is in.
+    gen_ground = _mix(glow_purple, base, 0.92)
     stroke = token(tokens, "chrome.button.stroke", 1)
     planet = token(tokens, "color.planet.1", "#5B8DEF")
     dub_w = token(tokens, "dub.width", 200)
