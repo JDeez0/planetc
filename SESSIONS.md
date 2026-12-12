@@ -243,3 +243,4 @@ outcome is a pointer to it, not a second copy of it (D-238).
 | 2026-12-10 | `yourself` out of C-105 | D-308 | The sentence reads `Swipe down again to make it or tell me wtm and I can.` |
 | 2026-12-10 | The screens sit on pure black | D-309 | `color.base` `#0B0B10` → `#000000`: all 32 grounds change from one token, no element, position, ink or string touched. Recorded consequences: the canvas page stays `#08080C` and is now lighter than its screens, and 4A's light follows the background to `#402961` |
 | 2026-12-10 | A third more light on 4A | D-310 | Glow stops 0.30 · 0.12 · 0.03 · 0 → 0.40 · 0.165 · 0.04 · 0; colour, ellipse and fall-off unchanged |
+| 2026-12-10 | `again` out of C-105 | D-311 | The sentence reads `Swipe down to make it or tell me wtm and I can.` |

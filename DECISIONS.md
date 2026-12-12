@@ -8208,3 +8208,13 @@ third more light at every point, which is the difference between a wash you noti
 blurred: the gradient is the whole of the effect.
 
 **Status:** decided by founder; `scripts/paper.py` only.
+
+---
+
+## 2026-12-10 — `Swipe down to make it or tell me wtm and I can.`
+
+**Decision, founder.** *"remove the word again"*
+
+**C-105** loses `again` and nothing else: **`Swipe down to make it or tell me wtm and I can.`**
+
+**Status:** decided by founder; `COPY.md` and the generated Swift.
