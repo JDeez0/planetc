@@ -880,6 +880,8 @@ def main(argv):
                 tone = token(tokens, "color.sheetPlan", "#E3AC83") if filled else sheet
                 th = _theme(tone, base, "B")
                 near, far = th["surface_near"], th["surface_far"]
+                curve = (f'M 0 {base_y:g} Q {canvas["width"] / 2:g} {base_y + rise * 0.15:g} '
+                         f'{canvas["width"]:g} {base_y - rise:g}')
                 body.append(
                     f'<defs><filter id="sheetglow-{uid}" x="-10%" y="-10%" width="120%" height="120%">'
                     f'<feGaussianBlur stdDeviation="{glow / 3:g}"/></filter>'
@@ -899,7 +901,11 @@ def main(argv):
                     f'</linearGradient></defs>'
                     + (f'<path d="{path}" fill="{th["glow"]}" opacity="{th["glow_opacity"]:g}" '
                        f'filter="url(#sheetglow-{uid})"/>' if th["glow_opacity"] else '')
-                    + f'<path d="{path}" fill="url(#sheetfill-{uid})" stroke="{tone}" stroke-width="1"/>'
+                    + f'<path d="{path}" fill="url(#sheetfill-{uid})"/>'
+                    # **only the bottom edge is outlined** (founder, 10 Dec), in a hairline: the same curve
+                    # as `fill:none`. Outlining the whole path drew a frame down both sides and across the
+                    # top, and 1 pt read as a border rather than as an edge.
+                    + f'<path d="{curve}" fill="none" stroke="{tone}" stroke-width="{token(tokens, "chrome.separator.width", 0.5):g}"/>'
                 )
                 # the block: five sections of two cells each, dividers on the boundaries, every run
                 # centred between its lines, all in the sheet's one ink (D-168)
@@ -1140,6 +1146,8 @@ def main(argv):
                 # the two steps of the colour the swatch set — the demonstration's, which is the red
                 # S5b chooses and the planet is then born in (D-203). Changing the swatch changes both.
                 surf_near, surf_far = sheetth["surface_near"], sheetth["surface_far"]
+                curve = (f'M 0 {base_y:g} Q {canvas["width"] / 2:g} {base_y + rise * 0.15:g} '
+                         f'{canvas["width"]:g} {base_y - rise:g}')
                 box_near, box_far = th["box_near"], th["box_far"]
 
                 W = words
@@ -1274,7 +1282,8 @@ def main(argv):
                     f'</linearGradient></defs>'
                     + (f'<path d="{path}" fill="{th["glow"]}" opacity="{th["glow_opacity"]:g}" '
                        f'filter="url(#sheetglow-{uid})"/>' if th["glow_opacity"] else '')
-                    + f'<path d="{path}" fill="url(#panelsurf-{uid})" stroke="{tone}" stroke-width="1"/>'
+                    + f'<path d="{path}" fill="url(#panelsurf-{uid})"/>'
+                    + f'<path d="{curve}" fill="none" stroke="{tone}" stroke-width="{token(tokens, "chrome.separator.width", 0.5):g}"/>'
                     # the box: **one colour only** — the lighter step, nothing darker inside it. Its
                     # margins are the same on all four sides, and its rows are the same height as the
                     # title's section, so the spacing is the grid's and not a set of exceptions.
@@ -1907,8 +1916,11 @@ def main(argv):
                     f'</linearGradient></defs>'
                     f'<path d="{path}" fill="{th_sheet["glow"]}" '
                     f'opacity="{th_sheet["glow_opacity"]:g}" filter="url(#{uid}-glow)"/>'
-                    f'<path d="{path}" fill="url(#{uid}-fill)" '
-                    f'stroke="{token(tokens, "color.sheet", "#B6C8D8")}" stroke-width="1"/>'
+                    f'<path d="{path}" fill="url(#{uid}-fill)"/>'
+                    f'<path d="M 0 {depth:g} Q {canvas["width"] / 2:g} {depth + rise * 0.15:g} '
+                    f'{canvas["width"]:g} {depth - rise:g}" fill="none" '
+                    f'stroke="{token(tokens, "color.sheet", "#B6C8D8")}" '
+                    f'stroke-width="{token(tokens, "chrome.separator.width", 0.5):g}"/>'
                 )
                 notes.append("the sheet's own bottom edge, filled and lit as 6A's is, its foot on y = 20.5")
 
@@ -2074,6 +2086,8 @@ def main(argv):
                 line_h = body_size * 1.41
                 box_r = token(tokens, "chrome.field.boxRadius", 20)
                 surf_near, surf_far = sheetth["surface_near"], sheetth["surface_far"]
+                curve = (f'M 0 {base_y:g} Q {canvas["width"] / 2:g} {base_y + rise * 0.15:g} '
+                         f'{canvas["width"]:g} {base_y - rise:g}')
                 box_near, box_far = th["box_near"], th["box_far"]
 
                 pw = token(tokens, "chrome.field.panelWidth", 304)

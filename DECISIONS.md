@@ -8524,3 +8524,21 @@ The dividers (`hair`) are untouched: they stay the quieter of the two, which is 
 turning the form into a grid of rules.
 
 **Status:** decided by founder; `scripts/paper.py` — three paths gain a stroke, four presets lose 0.08.
+
+---
+
+## 2026-12-10 — Only the bottom edge is outlined, and in a hairline
+
+**Decision, founder.** *"bottom outlines are too thick and shouldnt be outlinging the sides just the bottom edge of the
+sheet"*
+
+D-325 stroked **the whole surface path**, which is a shape that fills the screen — so the outline ran down both sides and
+across the top, reading as a frame rather than as the sheet's edge, and at 1 pt it was heavier than everything else in
+the form.
+
+Both faults fixed in one move: the edge is now **a path of its own — the curve alone, `fill: none`** — stroked at
+`chrome.separator.width`, **0.5 pt**. The sheet and the panels take it from the same curve their fill closes on, and
+`5A`'s ledge from its own, so all three still wear the colour they are selected as (`#B6C8D8` blue, `#DBAD8B` plan) on
+exactly one edge.
+
+**Status:** decided by founder; `scripts/paper.py` — three strokes become three curves.
