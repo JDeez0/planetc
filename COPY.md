@@ -22,7 +22,7 @@ Verbatim. Flags are the founder's own text, not errors to fix.
 | C-008 | `What's your color?` | S2 star | American spelling. Baseline 520 pt down, swatches below it at 560 pt down (S1 and S2 dropped a unit on 6 Dec, D-130) |
 | C-009 | `Take a dub. Swipe up twice.` | S3 taking a dub | Founder, 6 Dec, fourth wording: two sentences, no `To`, capital `T`, and a full stop at the end |
 | C-010 | `You deserve it. j using this app counts` | — | **Stray `j`** — verbatim, uncorrected. **No longer placed:** the founder removed it from S3b on 6 Dec (D-138), so no screen shows it. Kept in the register rather than deleted, because the wording is theirs |
-| C-011 | `To *plan* Ws and earn way more\npoints, swipe _down_ twice.` | S4 plans | **Centred**, baseline at 7 cells. Founder, 6 Dec: `plan` italic and `down` underlined, the break held before `points`. The parentheses went, `any` came and went, and `W` became `Ws` — the sentence now stands on its own |
+| C-011 | `To *plan* dubs and earn more points, swipe _down_.` | Screen 4A | **Centred**, baseline at 7 cells. Founder, 10 Dec, replacing the 6 Dec `To *plan* Ws and earn way more points, swipe _down_ twice.` — the same two effects (`plan` italic, `down` underlined) on the new sentence, which says `dubs` where it said `Ws` and no longer counts the swipes |
 | C-012 | `new plan` | — | Button label, lowercase. **No longer placed:** the founder removed the pill from S4 on 6 Dec (D-139). Kept in the register because the wording is theirs |
 | C-013 | `want deadlines, consistency, or improvement? Plans have *fields*.` | S5 plan sheet | Asterisks are emphasis, not literal. Text sits on black above the blue sheet |
 | C-014 | `skip em for now. swipe up to confirm` | S5 plan sheet | Lowercase, informal. Replaces C-013 after a beat |
@@ -70,7 +70,7 @@ From the S5 demonstration table. These are the only field labels that exist.
 | C-102 | `gen` | The main screen, above the System | Founder, 8 Dec — lowercase, beside an upward chevron, the pair centred on the screen's axis |
 | C-103 | `We make plans. You take Ws` | Screen 5A (Gen's introduction), beneath the mark | Founder, 10 Dec, superseding the 8 Dec `I make plans` — **`we`**: Gen and the user. The onboarding's own register, in the onboarding's own face |
 | C-107 | `type something...` | Screen 5A, centred on the y = 6.5 line under Gen's two sentences | Founder, 10 Dec — the invitation to answer her, with a blue-to-purple rule beneath it. Written with three full stops, lowercase, as given |
-| C-106 | `I'm Gen.` | Screen 5A, on line 18 at x = 4, above the mark | Founder, 10 Dec — her name, and the only place she introduces herself |
+| C-106 | `It's me, Gen.` | Screen 5A, on line 18 at x = 4, above the mark | Founder, 10 Dec, superseding `I'm Gen.` — she says who she is as if she has just arrived, which is what the screen shows |
 | C-104 | `S M T W T F S` | The calendar's weekday initials | Founder, 8 Dec — the first half of C-048, written so the grid can carry a header; one slot, split on its spaces |
 | C-105 | `Swipe down again to make your own or tell me what you want to do.` | Screen 5A, under C-103 | Founder, 8 Dec — Gen's own voice, `me` against C-103's `we` (D-288): the plans are joint, the offer to stop making them by hand is hers |
 | C-021 | `Title?` | S5 plan sheet | The Title input's placeholder, in the wordmark size (founder, 6 Dec); a question since the same day |

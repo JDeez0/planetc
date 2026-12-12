@@ -36,8 +36,8 @@ enum Copy {
     /// C-010 · —
     static let c010 = "You deserve it. j using this app counts"
 
-    /// C-011 · S4 plans
-    static let c011 = "To *plan* Ws and earn way more\npoints, swipe _down_ twice."
+    /// C-011 · Screen 4A
+    static let c011 = "To *plan* dubs and earn more points, swipe _down_."
 
     /// C-012 · —
     static let c012 = "new plan"
@@ -160,7 +160,7 @@ enum Copy {
     static let c107 = "type something..."
 
     /// C-106 · Screen 5A, on line 18 at x = 4, above the mark
-    static let c106 = "I'm Gen."
+    static let c106 = "It's me, Gen."
 
     /// C-104 · The calendar's weekday initials
     static let c104 = "S M T W T F S"

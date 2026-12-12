@@ -8105,3 +8105,21 @@ The mix goes **0.5 → 0.62** toward `color.base`, so the glow is **`#472F6B`** 
 further from the mark and nearer the black. Stops, shape and placement are untouched.
 
 **Status:** decided by founder; `scripts/paper.py` only — the mix amount is the one number.
+
+---
+
+## 2026-12-10 — `It's me, Gen.`, and 4A asks for a swipe down in its own sentence
+
+**Decision, founder.** *"replace \"I'm Gen\" with \"It's me, Gen.\" and then replace the text on 4a with \"To plan dubs and
+earn more points, swipe down.\" keep the text effects"*
+
+Two strings, in the founder's own words:
+
+- **C-106** becomes **`It's me, Gen.`** — she arrives rather than introduces herself, which is what the screen shows. The
+  slot is unchanged in place (x = 4, line 18) and in type.
+- **C-011** becomes **`To *plan* dubs and earn more points, swipe _down_.`** — the same two effects the sentence has
+  carried since 6 Dec (`plan` italic, `down` underlined), kept deliberately, on wording that now says **`dubs`** where
+  it said `Ws` and no longer counts the swipes. The held break before `points` goes with the words that needed it; the
+  line wraps on its own measure the way every other placed sentence does, still centred, still on the 7-cell baseline.
+
+**Status:** decided by founder; `COPY.md` and the generated Swift. No layout, drawing or token changed.

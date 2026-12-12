@@ -236,3 +236,4 @@ outcome is a pointer to it, not a second copy of it (D-238).
 | 2026-12-10 | Shorter, and still edge to edge | D-301 | rx 320 · ry 220 with the centre 70 above the edge: 150 pt down the axis, 101 at the sides, 49 of curve, −119…521 across |
 | 2026-12-10 | The light sits half way to the page | D-302 | `color.blob.purple` mixed 50 % toward `color.base` → `#5A3B88`: the same hue, half the distance from black, so the glow reads as light rather than as an object. Derived, not a third hex |
 | 2026-12-10 | A bit nearer the page | D-303 | Mix 0.5 → 0.62 toward `color.base`: `#472F6B` where it was `#5A3B88` |
+| 2026-12-10 | `It's me, Gen.` and a new sentence on 4A | D-304 | C-106 replaced; C-011 becomes `To *plan* dubs and earn more points, swipe _down_.` with both effects kept — `plan` italic, `down` underlined — and the held break dropped with the old wording |
