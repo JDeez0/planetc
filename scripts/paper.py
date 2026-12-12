@@ -56,16 +56,16 @@ def _mix(hex_a, hex_b, amount):
 # is one line. `amount` is how far a role is mixed toward `color.base`; `flat` drops the gradient.
 PRESETS = {
     # A · flat and barely there: no gradient anywhere, the box a shade above the sheet
-    "A": dict(surface=(0.985, 0.985), box=(0.955, 0.955), edge=0.70, hair=0.88, glow=0.10,
+    "A": dict(surface=(0.985, 0.985), box=(0.955, 0.955), edge=0.62, hair=0.88, glow=0.10,
               flat=True, hold=0.0, label="flat, barely there"),
     # B · a deep gradient: the sheet darkens toward its foot, the box a shade above it
-    "B": dict(surface=(0.99, 0.95), box=(0.965, 0.925), edge=0.62, hair=0.82, glow=0.16,
+    "B": dict(surface=(0.99, 0.95), box=(0.965, 0.925), edge=0.54, hair=0.82, glow=0.16,
               flat=False, hold=0.55, label="deep gradient"),
     # C · the box the darker of the two: the surface lifts, the box sinks into it, the outline stronger
-    "C": dict(surface=(0.96, 0.91), box=(0.99, 0.975), edge=0.54, hair=0.78, glow=0.14,
+    "C": dict(surface=(0.96, 0.91), box=(0.99, 0.975), edge=0.46, hair=0.78, glow=0.14,
               flat=False, hold=0.55, label="box darker than sheet"),
     # D · the line only: nothing is filled at all, so the black ground *is* the sheet
-    "D": dict(surface=(1.0, 1.0), box=(1.0, 1.0), edge=0.56, hair=0.74, glow=0.0,
+    "D": dict(surface=(1.0, 1.0), box=(1.0, 1.0), edge=0.48, hair=0.74, glow=0.0,
               flat=True, hold=0.0, label="outline only, no fill"),
 }
 
@@ -899,7 +899,7 @@ def main(argv):
                     f'</linearGradient></defs>'
                     + (f'<path d="{path}" fill="{th["glow"]}" opacity="{th["glow_opacity"]:g}" '
                        f'filter="url(#sheetglow-{uid})"/>' if th["glow_opacity"] else '')
-                    + f'<path d="{path}" fill="url(#sheetfill-{uid})"/>'
+                    + f'<path d="{path}" fill="url(#sheetfill-{uid})" stroke="{tone}" stroke-width="1"/>'
                 )
                 # the block: five sections of two cells each, dividers on the boundaries, every run
                 # centred between its lines, all in the sheet's one ink (D-168)
@@ -1274,7 +1274,7 @@ def main(argv):
                     f'</linearGradient></defs>'
                     + (f'<path d="{path}" fill="{th["glow"]}" opacity="{th["glow_opacity"]:g}" '
                        f'filter="url(#sheetglow-{uid})"/>' if th["glow_opacity"] else '')
-                    + f'<path d="{path}" fill="url(#panelsurf-{uid})"/>'
+                    + f'<path d="{path}" fill="url(#panelsurf-{uid})" stroke="{tone}" stroke-width="1"/>'
                     # the box: **one colour only** — the lighter step, nothing darker inside it. Its
                     # margins are the same on all four sides, and its rows are the same height as the
                     # title's section, so the spacing is the grid's and not a set of exceptions.
@@ -1907,7 +1907,8 @@ def main(argv):
                     f'</linearGradient></defs>'
                     f'<path d="{path}" fill="{th_sheet["glow"]}" '
                     f'opacity="{th_sheet["glow_opacity"]:g}" filter="url(#{uid}-glow)"/>'
-                    f'<path d="{path}" fill="url(#{uid}-fill)"/>'
+                    f'<path d="{path}" fill="url(#{uid}-fill)" '
+                    f'stroke="{token(tokens, "color.sheet", "#B6C8D8")}" stroke-width="1"/>'
                 )
                 notes.append("the sheet's own bottom edge, filled and lit as 6A's is, its foot on y = 20.5")
 

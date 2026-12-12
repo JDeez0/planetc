@@ -8503,3 +8503,24 @@ Its foot still sits on the **y = 20.5 line** — 54 pt down — so what Gen's sc
 bottom you have already seen on `6A`: same surface, same light, same curve, opposite end.
 
 **Status:** decided by founder; `scripts/paper.py` — the `ledge` branch rebuilt on `_theme(…, "B")`.
+
+---
+
+## 2026-12-10 — Every sheet wears a 1 pt edge in the colour it is selected as
+
+**Decision, founder.** *"add a 1k outline to the edge of all the sheets incl on screen 5a in the color the sheet is
+selected as and then also make the outlines of the sections within a tiny bit brighter (to match the color that the
+sheet is selected on the swatch)"*
+
+- **The sheet's own edge** is now drawn: a **1 pt stroke in the tone itself, unmixed** — `#B6C8D8` on `6A` and on Gen's
+  ledge (`5A`), `#DBAD8B` on `6B` and on all fourteen panels. It is the one place in the form where the swatch's colour
+  appears at full strength, and it separates a sheet from the black behind it without brightening the surface. Because a
+  sheet fills the screen, that outline also runs along the top and both sides — a frame, by the same rule.
+- **The sections' outlines come up a step** — the `edge` role brightened by 0.08 on every preset: **A** 0.70 → **0.62**
+  (`#534235`), **B** 0.62 → **0.54** (`#655040`), **C** 0.54 → **0.46**, **D** 0.56 → **0.48** (`#725A48`). So a box's
+  outline now reads as a dim version of the same colour the sheet is edge-lit with, rather than a separate grey.
+
+The dividers (`hair`) are untouched: they stay the quieter of the two, which is what keeps six sections readable without
+turning the form into a grid of rules.
+
+**Status:** decided by founder; `scripts/paper.py` — three paths gain a stroke, four presets lose 0.08.
