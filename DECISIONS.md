@@ -8153,3 +8153,14 @@ register takes the real wording; nothing else changes but the one string.
 sentence is bound by its own punctuation rather than by a finished thought.
 
 **Status:** decided by founder; `COPY.md` and the generated Swift.
+
+---
+
+## 2026-12-10 — `tell me wtm and I can.`
+
+**Decision, founder.** *"remove the \"is\" from that sentence"*
+
+**C-105** reads **`Swipe down again to make it yourself or tell me wtm and I can.`** — `is` out, the full stop and
+everything else as it was.
+
+**Status:** decided by founder; `COPY.md` and the generated Swift.
