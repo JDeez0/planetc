@@ -1729,11 +1729,11 @@ def main(argv):
                 # gradient in the mark's own light purple, stopped at 0.30 · 0.12 · 0.03 · 0 so the fade
                 # is smooth by construction and nothing has to be blurred to hide an edge.
                 cx = canvas["width"] / 2
-                # **a good distance down the screen** (founder, 10 Dec): the ellipse reaches **240 pt**
-                # into the middle and **197 pt** at each side, so the light covers the whole top of the
-                # screen rather than sitting in a strip along its edge, and still curves — 43 pt of
-                # difference between the axis and the edges, where a band would be none.
-                rx, ry, rise = 400.0, 320.0, 80.0
+                # **shorter than D-300, and still across the whole top** (founder, 10 Dec): the ellipse
+                # reaches **150 pt** down the axis and **101 pt** at each side — 49 pt of curve between
+                # them, where a band would be none — and it still spans **−119 … 521** horizontally, well
+                # past both edges. Covering the width is the point; covering the screen was too much.
+                rx, ry, rise = 320.0, 220.0, 70.0
                 cy = -rise
                 deep = token(tokens, "color.blob.purple", "#A96BFF")
                 uid = f"topglow-{beat_id}"

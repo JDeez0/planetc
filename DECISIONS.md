@@ -8067,3 +8067,15 @@ The ellipse grows and its centre lifts: **rx 400 · ry 320**, centred **80 pt ab
 horizontally, well past both sides. The fall-off stops **0.30 · 0.12 · 0.03 · 0** and the purple are unchanged.
 
 **Status:** decided by founder; `scripts/paper.py` only.
+
+---
+
+## 2026-12-10 — Shorter: 150 pt down the axis, still across the whole width
+
+**Decision, founder.** *"less big/long"*
+
+D-300 pulled in: **rx 320 · ry 220**, centred **70 pt above** the edge. The light now reaches **150 pt down the axis
+and 101 pt at each side** — **49 pt of curve** between them — and still runs **−119 … 521** horizontally, past both
+edges. Covering the width is what the glow is for; covering that much of the screen was not. Stops and purple unchanged.
+
+**Status:** decided by founder; `scripts/paper.py` only.
