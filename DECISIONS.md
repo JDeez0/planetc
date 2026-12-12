@@ -8319,3 +8319,16 @@ room. Her two sentences and the prompt stay wholly in the dark. If either should
 or the element itself.
 
 **Status:** decided by founder; `scripts/paper.py` — one new branch, using the sheet's own numbers and colours.
+
+---
+
+## 2026-12-10 — The sheet's edge is a band at the top: its foot on y = 19.5
+
+**Decision, founder.** *"now move it way up tho so the bottom of it is only at y=19.5"*
+
+The ledge's depth goes **244 → 94 pt**, which puts its **deepest point — the left corner — on the y = 19.5 line**:
+19.5 × 40 = **780 pt up from the page's foot**, 94 from the top edge. The curve runs from there through ~**88 pt** at
+the axis to **58 pt** at the right corner, keeping the sheet's own `rise` and sweep. Below the line, everything is the
+dark room again: the mark, `It's me, Gen.`, her two sentences and the prompt are all in it, and nothing straddles.
+
+**Status:** decided by founder; `scripts/paper.py` — one number.

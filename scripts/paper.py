@@ -1793,10 +1793,11 @@ def main(argv):
                 # **the sheet's bottom edge, hung from the top of Gen's screen** (founder, 10 Dec). It is
                 # the same construction 6A uses — the same curve, the same two stops of pale blue, the
                 # same 0.30 glow behind it — shortened to a band: the surface runs from the top edge down
-                # to **244 pt**, so the curve bulges down in the middle and Gen, her words and the prompt
-                # sit in the dark room below it. The geometry is the sheet's own, not a lookalike: `rise`
-                # is `width × 0.09` and the drawing is the identical path, moved up.
-                depth = 244.0
+                # to **94 pt**, so its deepest point — the left corner — lands on the **y = 19.5 line**
+                # (780 pt up from the page's foot), and everything below that line is the dark room. The
+                # geometry is the sheet's own, not a lookalike: `rise` is `width × 0.09` and the drawing is
+                # the identical path, moved up (founder, 10 Dec).
+                depth = 94.0
                 rise = canvas["width"] * 0.09
                 uid = f"ledge-{beat_id}"
                 path = (
@@ -1812,7 +1813,7 @@ def main(argv):
                     f'<path d="{path}" fill="{sheet}" opacity="0.30" filter="url(#{uid})"/>'
                     f'<path d="{path}" fill="url(#{uid}-fill)"/>'
                 )
-                notes.append("the sheet's own edge, 244 pt down: the surface, the curve and the glow of 6A")
+                notes.append("the sheet's own edge, its foot on the y = 19.5 line: the surface, the curve and the glow of 6A")
 
             elif kind == "ground":
                 # **Gen's screen stands on a purple of its own** (founder, 10 Dec): the colour 4A's light
