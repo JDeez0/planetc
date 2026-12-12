@@ -1118,7 +1118,14 @@ def main(argv):
                 sep_w = token(tokens, "chrome.separator.width", 0.5)
                 # **the panel is dark too, and the same system as the sheet** (founder, 10 Dec)
                 preset = PANEL_PALETTE.get(which, "B")
-                th = _theme(token(tokens, "color.sheetPlan", "#E3AC83"), base, preset)
+                tone = token(tokens, "color.sheetPlan", "#E3AC83")
+                th = _theme(tone, base, preset)
+                # **the sheet is behind every panel, and it is the same sheet every time** (founder,
+                # 10 Dec): the surface comes from preset B — the treatment `6A` and `6B` wear — so what a
+                # panel varies is *the section*, never the ground it sits on. Without this, `6F`, `6J`
+                # and `6N` had no sheet at all (D was unfilled) and `6G`, `6K` had one too dark to see,
+                # which made the four experiments incomparable.
+                sheetth = _theme(tone, base, "B")
                 # the caption says which experiment this panel is wearing, so the board can be argued
                 # with by letter rather than by description (founder, 10 Dec)
                 notes.append(f"palette {preset} · {th['label']}")
@@ -1132,7 +1139,7 @@ def main(argv):
 
                 # the two steps of the colour the swatch set — the demonstration's, which is the red
                 # S5b chooses and the planet is then born in (D-203). Changing the swatch changes both.
-                surf_near, surf_far = th["surface_near"], th["surface_far"]
+                surf_near, surf_far = sheetth["surface_near"], sheetth["surface_far"]
                 box_near, box_far = th["box_near"], th["box_far"]
 
                 W = words
@@ -2052,7 +2059,7 @@ def main(argv):
                 body_size = token(tokens, "type.size.statement.size", 22)
                 line_h = body_size * 1.41
                 box_r = token(tokens, "chrome.field.boxRadius", 20)
-                surf_near, surf_far = th["surface_near"], th["surface_far"]
+                surf_near, surf_far = sheetth["surface_near"], sheetth["surface_far"]
                 box_near, box_far = th["box_near"], th["box_far"]
 
                 pw = token(tokens, "chrome.field.panelWidth", 304)

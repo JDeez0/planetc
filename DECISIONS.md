@@ -8463,3 +8463,23 @@ The lettering of the board is unchanged, so the answer is still a letter: **A** 
 `6E 6I 6M`, **D** `6F 6J 6N`, with the sheets on **B**.
 
 **Status:** decided by founder; `scripts/paper.py` — four number sets and one shared stop offset.
+
+---
+
+## 2026-12-10 — The sheet is behind every panel, and it is the same sheet every time
+
+**Decision, founder.** *"add the sheet behind all of these variants so that now includes 6f, 6g, 6k, 6n, 6j, etc"*
+
+Every panel now stands on **the sheet**, and the sheet is **constant** — preset **B**, the treatment `6A` and `6B` wear:
+
+- the surface path is drawn on all fourteen, `#020201` held for the first 55 % of its height and turning to `#0B0907`
+  at the foot, with B's glow behind it;
+- what a letter varies is now **the section only** — its fill, its outline, its dividers — never the ground.
+
+Two consequences, both the point of the change: `6F`, `6J` and `6N` had **no sheet at all** (preset D fills nothing), and
+`6G`, `6K` had one too dark to see. Either way the four experiments were being judged against four different grounds,
+which is not an experiment. Under a common sheet, `D`'s "outline only" now means what it says — **the box is absent and
+the sheet is not** — and A, B, C differ purely in how the section sits on identical ground.
+
+**Status:** decided by founder; `scripts/paper.py` — the panel branch takes its surface from a fixed preset and its
+section from `PANEL_PALETTE`. The lettering is unchanged.
