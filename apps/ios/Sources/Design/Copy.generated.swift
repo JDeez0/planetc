@@ -154,7 +154,7 @@ enum Copy {
     static let c102 = "gen"
 
     /// C-103 · Screen 5A (Gen's introduction), beneath the mark
-    static let c103 = "We make plans. You take Ws"
+    static let c103 = "We make plans, you take Ws"
 
     /// C-107 · Screen 5A, centred on the y = 6.5 line under Gen's two sentences
     static let c107 = "type something..."
@@ -166,7 +166,7 @@ enum Copy {
     static let c104 = "S M T W T F S"
 
     /// C-105 · Screen 5A, under C-103
-    static let c105 = "Swipe down again to make your own or tell me what you want to do."
+    static let c105 = "Swipe down again to make it yourself or tell me wtm is and I can"
 
     /// C-021 · S5 plan sheet
     static let c021 = "Title?"

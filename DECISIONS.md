@@ -8123,3 +8123,22 @@ Two strings, in the founder's own words:
   line wraps on its own measure the way every other placed sentence does, still centred, still on the 7-cell baseline.
 
 **Status:** decided by founder; `COPY.md` and the generated Swift. No layout, drawing or token changed.
+
+---
+
+## 2026-12-10 — `We make plans, you take Ws` and Gen's second sentence, verbatim
+
+**Decision, founder.** *"\"We make plans, you take Ws\" \"Swipe down again to make it yourself or tell me wtm is and I
+can\""*
+
+- **C-103** becomes **`We make plans, you take Ws`** — one sentence now, comma-joined, `you` lowercase. The joint voice
+  of D-288 stands; the second half is the consequence rather than a new sentence.
+- **C-105** becomes **`Swipe down again to make it yourself or tell me wtm is and I can`**, taken **exactly as written,
+  `wtm` included**. `wtm` is not a word and the sentence stops after `I can`, so this is recorded as the founder's text
+  rather than tidied into a guess: D-107 says the founder writes every string, and a transcription that silently
+  completed the sentence would be the assistant writing it.
+
+**Open, and mine to flag:** if `wtm` is shorthand — for `what it is`, or for something longer — say the word and the
+register takes the real wording; nothing else changes but the one string.
+
+**Status:** decided by founder; `COPY.md` and the generated Swift. `5A` and `13A` both follow.
