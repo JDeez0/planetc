@@ -77,6 +77,7 @@ BEATS = [
         ("counter", None),
     ]),
     ("4A", "plans", [
+        ("glow", None, None),
         ("copy", "plans.line1", "C-011"),
         ("sun", "sun"),
         ("counter", None),
@@ -91,8 +92,7 @@ BEATS = [
     ("5A", "meetGen", [("marker", None,
                           "Gen, the app's personified host: her face is the mark, her voice the first "
                           "person. Nothing yet leaves this screen"),
-                         ("glow", None, None),
-                          ("blob", None, ""),
+                         ("blob", None, ""),
                           ("prompt", None, None)]),
     ("6A", "sheet", [("sheet", "plan.sheet", "C-013", "6A"), ("marker", None, "the seven fields are a stack")]),
     ("6B", "sheetSkipped", [("sheet", "plan.sheet", "C-014", "6B"), ("marker", None, "blurred — Tier B, the render's")]),
@@ -179,7 +179,6 @@ BEATS = [
     ("13A", "genDraft", [("marker", None,
                           "a copy of Screen 5A, placed at the foot of the canvas as somewhere to build "
                           "the next beat; the bar came off 5A and stayed here"),
-                         ("glow", None, None),
                          ("blob", None, ""),
                          ("prompt", None, None),
                          ("tabbar", None)]),
@@ -1723,30 +1722,33 @@ def main(argv):
                 notes.append("the mark: purple over deep blue, blended and displaced — Gen's face; the line is C-103 in the onboarding's face")
 
             elif kind == "glow":
-                # **A light from above, in the sheet's own blue** (founder, 10 Dec). 6A's surface carries a
-                # glow of `color.sheet` at 0.30 behind its blurred rim; this is the same light, brought to
-                # the top of Gen's screen and spread out as a single smooth fall-off, so the screen has a
-                # source without having an object. A radial gradient rather than a blurred shape, because
-                # the fade is the point and a blur would only approximate it: four stops at 0.20 · 0.085 ·
-                # 0.025 · 0 over a **140 pt radius**, which puts the light out **before `I'm Gen.` begins**
-                # at 133 — by 0.95 of the radius it is 0.001, so the words sit in the dark above the pool
-                # rather than in the fall-off (founder, 10 Dec).
+                # **A wide purple light lying across the top edge of `4A`** (founder, 10 Dec). It is an
+                # **ellipse, not a circle**, and its centre sits above the screen: the light therefore
+                # reaches 80 pt down in the middle and only 34 pt at the two edges, which is the curve it
+                # is for — a sky with a horizon, rather than a band ruled across the screen. One radial
+                # gradient in the mark's own light purple, stopped at 0.30 · 0.12 · 0.03 · 0 so the fade
+                # is smooth by construction and nothing has to be blurred to hide an edge.
                 cx = canvas["width"] / 2
-                radius = 140.0
-                glow_ink = token(tokens, "color.sheet", "#B6C8D8")
+                rx, ry, rise = 280.0, 150.0, 70.0
+                cy = -rise
+                deep = token(tokens, "color.blob.purple", "#A96BFF")
                 uid = f"topglow-{beat_id}"
+                # the gradient is circular and the light is not, so **the scale goes on the gradient**:
+                # one ellipse of radius `ry` in both axes, stretched `rx / ry` along x. The shape and the
+                # fall-off are then the same object, and the ellipse's own edge is where opacity is zero.
                 body.append(
                     f'<defs><radialGradient id="{uid}" gradientUnits="userSpaceOnUse" '
-                    f'cx="{cx:g}" cy="0" r="{radius:g}">'
-                    f'<stop offset="0" stop-color="{glow_ink}" stop-opacity="0.20"/>'
-                    f'<stop offset="0.4" stop-color="{glow_ink}" stop-opacity="0.085"/>'
-                    f'<stop offset="0.75" stop-color="{glow_ink}" stop-opacity="0.025"/>'
-                    f'<stop offset="1" stop-color="{glow_ink}" stop-opacity="0"/>'
+                    f'cx="{cx:g}" cy="{cy:g}" r="{ry:g}" '
+                    f'gradientTransform="translate({cx:g} {cy:g}) scale({rx / ry:g} 1) '
+                    f'translate({-cx:g} {-cy:g})">'
+                    f'<stop offset="0" stop-color="{deep}" stop-opacity="0.30"/>'
+                    f'<stop offset="0.5" stop-color="{deep}" stop-opacity="0.12"/>'
+                    f'<stop offset="0.8" stop-color="{deep}" stop-opacity="0.03"/>'
+                    f'<stop offset="1" stop-color="{deep}" stop-opacity="0"/>'
                     f'</radialGradient></defs>'
-                    f'<rect x="0" y="0" width="{canvas["width"]:g}" height="{radius:g}" '
-                    f'fill="url(#{uid})"/>'
+                    f'<ellipse cx="{cx:g}" cy="{cy:g}" rx="{ry:g}" ry="{ry:g}" fill="url(#{uid})"/>'
                 )
-                notes.append("the light from above · color.sheet at 0.20 falling to nothing by 560 pt")
+                notes.append(f"the light across the top · color.blob.purple at 0.30, an ellipse rx {rx:g} ry {ry:g}")
 
             elif kind == "prompt":
                 # **`type something...`, and a blue-to-purple rule beneath it** (founder, 10 Dec): the

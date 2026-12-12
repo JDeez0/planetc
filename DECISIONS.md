@@ -8033,3 +8033,24 @@ radius, 0.025 at 0.75**, nothing at 1 — so at y = 133, where `I'm Gen.` begins
 a source at the screen's edge instead of a wash over the whole surface.
 
 **Status:** decided by founder; `scripts/paper.py` only.
+
+---
+
+## 2026-12-10 — The light is purple, lies across the whole top edge, and belongs to 4A
+
+**Decision, founder.** *"make it wiiide radius so it covers the whole top side of the screen but has a bit of a curve
+to it yaknow? also remove it from screen 5 and put it on screen 4a. and make it purple"*
+
+Three changes to D-297's glow:
+
+- **It moves to `4A`** and comes off `5A` and `13A`. On `4A` it is the first thing drawn, so the copy, the count and
+  the star stand in front of it.
+- **It is purple** — `color.blob.purple` `#A96BFF`, the mark's own light purple, rather than the sheet's blue.
+- **It is wide and curved.** The gradient is stretched `rx / ry = 1.867` along x and its centre sits **70 pt above the
+  top edge**, so the light reaches **80 pt down in the middle and 34 pt at each side** — a sky with a horizon rather
+  than a band ruled across the screen. It covers the full width: the fall-off reaches ±280 from the axis, i.e. from
+  −79 to 481, past both edges. Stops **0.30 · 0.12 · 0.03 · 0** keep the fade smooth with nothing blurred to hide an
+  edge, and the scale lives on the gradient, so the shape and the fall-off are one object.
+
+**Status:** decided by founder; `scripts/paper.py` only. Supersedes D-297 and D-298's placement and colour; their
+radii are moot.
