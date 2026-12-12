@@ -8270,3 +8270,31 @@ Three points of red, three of green, eight of blue: not a colour so much as the 
 as a surface; this reads as the room the light is in.
 
 **Status:** decided by founder; `scripts/paper.py` — one number in the derivation.
+
+---
+
+## 2026-12-10 — The light is the shape the numbers describe: the paint surface is the screen
+
+**Decision, founder.** *"and now make the purple gradient on the bottom actually mirrored to the way the one on s4
+looks"* — a fault, once measured.
+
+**Both lights were being clipped by their own element.** The gradient was elliptical — `r` 220 stretched 1.455 along x
+— but it was painted into a **circle of radius 220**, so the light could only exist inside that disc: the 320 pt
+horizontal extent never appeared, and near the screen's edge the light narrowed to a lens instead of lying across the
+full width. The two ends of the app were therefore not mirror images of one another; they were two different crops of
+the same cut-off shape.
+
+**The fix is the paint surface.** The gradient is now applied to **a 402 × 874 rect** — the screen itself — so the only
+edge the light has is its own fall-off. Measured after the change, and now exactly mirrored:
+
+| | on the axis | at the sides |
+|---|---|---|
+| `4A`, from the top edge | **150 pt** down | **101 pt** down |
+| `5A`, from the foot | **150 pt** up | **101 pt** up |
+
+Same ellipse, same stops, same colour; each is the other turned over. The boundary dips down the axis on `4A` and rises
+up the axis on `5A`, which is what a mirror does — a curve that *sags* at the foot would not be a mirror but a different
+construction, and is not drawn.
+
+**Status:** decided by founder, in answer to a question about which way the curve should run; `scripts/paper.py` — one
+element, no numbers changed.

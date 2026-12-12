@@ -1778,7 +1778,12 @@ def main(argv):
                     f'<stop offset="0.8" stop-color="{deep}" stop-opacity="0.04"/>'
                     f'<stop offset="1" stop-color="{deep}" stop-opacity="0"/>'
                     f'</radialGradient></defs>'
-                    f'<ellipse cx="{cx:g}" cy="{cy:g}" rx="{ry:g}" ry="{ry:g}" fill="url(#{uid})"/>'
+                    # **the paint surface is the screen, not an ellipse.** The gradient is already
+                    # elliptical; giving it a circular element to fill clipped the light to a 220 pt
+                    # disc, so it never reached the shape the numbers promised — the same ellipse on a
+                    # 402 × 874 rect lets the fall-off be the only edge (founder, 10 Dec).
+                    f'<rect x="0" y="0" width="{canvas["width"]:g}" height="{canvas["height"]:g}" '
+                    f'fill="url(#{uid})"/>'
                 )
                 notes.append(f"the light across the top · color.blob.purple at 0.30, an ellipse rx {rx:g} ry {ry:g}")
 
