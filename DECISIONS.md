@@ -8483,3 +8483,23 @@ the sheet is not** — and A, B, C differ purely in how the section sits on iden
 
 **Status:** decided by founder; `scripts/paper.py` — the panel branch takes its surface from a fixed preset and its
 section from `PANEL_PALETTE`. The lettering is unchanged.
+
+---
+
+## 2026-12-10 — The top of Gen's screen is the bottom of the plan sheet, in the sheet's own style
+
+**Decision, founder.** *"now on screen 5a make the top curve not look like that but instead match the exact style of the
+way the bottom of the sheet on 6a looks"*
+
+D-318's bare 2 pt outline is replaced by **the sheet's own construction**: the surface 6A draws, hung upside down from the
+top edge and cut short —
+
+- the **same path**, straight from the top corners with `rise = width × 0.09` and the same quadratic;
+- the **same fill**, preset B's gradient with the dark end held for the first 55 % — `#020202` → `#090A0B`;
+- the **same 0.30 glow** behind it, in the sheet's blue blurred `glow / 3`;
+- no outline at all, because the sheet's surface has none either.
+
+Its foot still sits on the **y = 20.5 line** — 54 pt down — so what Gen's screen wears is the *top* of a sheet whose
+bottom you have already seen on `6A`: same surface, same light, same curve, opposite end.
+
+**Status:** decided by founder; `scripts/paper.py` — the `ledge` branch rebuilt on `_theme(…, "B")`.

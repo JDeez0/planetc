@@ -1883,20 +1883,33 @@ def main(argv):
                 notes.append(f"the light across the top · color.blob.purple at 0.30, an ellipse rx {rx:g} ry {ry:g}")
 
             elif kind == "ledge":
-                # **the sheet's edge at the top, one unit higher than it was** (founder, 10 Dec): the curve
-                # still hangs from the top edge, its foot on the **y = 20.5 line** where D-317 had it on
-                # 19.5 — 820 pt up from the page's foot, 54 from the top — and drawn **only as a 2 pt
-                # outline, unfilled**: what was a surface is now a line, and the room is open above and
-                # below it. Same curve 6A cuts, same rise of `width × 0.09`.
-                depth = canvas["height"] - (20.5 * 40.0)   # y = 20.5 lines: 820 pt up from the page's foot
+                # **the sheet's edge, in the sheet's own style** (founder, 10 Dec): what crosses the top of
+                # Gen's screen is not a drawn line but the *bottom of the plan sheet* — the same filled
+                # surface as 6A, the same dark gradient with preset B's hold, the same 0.30 glow behind it,
+                # and the same curve, `width × 0.09` of rise. It is cut short: its foot sits on the
+                # **y = 20.5 line** (820 pt up from the page's foot, 54 from the top), so Gen's screen wears
+                # the top of a sheet whose bottom you have already seen.
+                th_sheet = _theme(token(tokens, "color.sheet", "#B6C8D8"), base, "B")
+                depth = canvas["height"] - (20.5 * 40.0)
                 rise = canvas["width"] * 0.09
-                curve = (f'M 0 {depth:g} Q {canvas["width"] / 2:g} {depth + rise * 0.15:g} '
-                         f'{canvas["width"]:g} {depth - rise:g}')
-                body.append(
-                    f'<path d="{curve}" fill="none" stroke="{sheet}" stroke-width="2" '
-                    f'stroke-linecap="butt"/>'
+                uid = f"ledge-{beat_id}"
+                path = (
+                    f'M 0 0 L {canvas["width"]:g} 0 L {canvas["width"]:g} {depth - rise:g} '
+                    f'Q {canvas["width"] / 2:g} {depth + rise * 0.15:g} 0 {depth:g} Z'
                 )
-                notes.append("the sheet's edge on the y = 20.5 line · a 2 pt outline, unfilled")
+                body.append(
+                    f'<defs><filter id="{uid}-glow" x="-10%" y="-10%" width="120%" height="120%">'
+                    f'<feGaussianBlur stdDeviation="{glow / 3:g}"/></filter>'
+                    f'<linearGradient id="{uid}-fill" x1="0" y1="0" x2="0" y2="1">'
+                    f'<stop offset="0" stop-color="{th_sheet["surface_far"]}"/>'
+                    f'<stop offset="{th_sheet["hold"]:g}" stop-color="{th_sheet["surface_far"]}"/>'
+                    f'<stop offset="1" stop-color="{th_sheet["surface_near"]}"/>'
+                    f'</linearGradient></defs>'
+                    f'<path d="{path}" fill="{th_sheet["glow"]}" '
+                    f'opacity="{th_sheet["glow_opacity"]:g}" filter="url(#{uid}-glow)"/>'
+                    f'<path d="{path}" fill="url(#{uid}-fill)"/>'
+                )
+                notes.append("the sheet's own bottom edge, filled and lit as 6A's is, its foot on y = 20.5")
 
             elif kind == "ground":
                 # **Gen's screen stands on a purple of its own** (founder, 10 Dec): the colour 4A's light
