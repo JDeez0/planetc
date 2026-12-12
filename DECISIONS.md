@@ -8054,3 +8054,16 @@ Three changes to D-297's glow:
 
 **Status:** decided by founder; `scripts/paper.py` only. Supersedes D-297 and D-298's placement and colour; their
 radii are moot.
+
+---
+
+## 2026-12-10 — The light goes a good distance down the screen, and keeps its curve
+
+**Decision, founder.** *"just make it covering the whole top screen but thats a good distance from the top etc"*
+
+The ellipse grows and its centre lifts: **rx 400 · ry 320**, centred **80 pt above** the top edge. So the light reaches
+**240 pt down the axis and 197 pt at each side** — the whole top of the screen rather than a strip along its edge, with
+**43 pt of curve** between the middle and the edges where a band would have none — and it spans **−199 … 601**
+horizontally, well past both sides. The fall-off stops **0.30 · 0.12 · 0.03 · 0** and the purple are unchanged.
+
+**Status:** decided by founder; `scripts/paper.py` only.
