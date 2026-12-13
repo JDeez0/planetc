@@ -55,7 +55,7 @@ def _side_light(uid, index):
 
 
 def _orb(uid, colour, cx, cy, r, key, core_a, mid_a, rim_a, shade_a, lights, ring_w=1.5,
-         fast=False):
+         fast=False, ring_a=0.0):
     """**A body in three gradients** (founder, 10 Dec). One function, so the sun and the planets are made
     the same way and differ only in their numbers and in one flag:
 
@@ -127,7 +127,7 @@ def _orb(uid, colour, cx, cy, r, key, core_a, mid_a, rim_a, shade_a, lights, rin
         f'<rect x="{cx - r:g}" y="{cy - r:g}" width="{2 * r:g}" height="{2 * r:g}" '
         f'fill="url(#{key}shade-{uid})" clip-path="url(#{key}clip-{uid})"/>'
         f'{light_shapes}'
-        f'<circle cx="{cx:g}" cy="{cy:g}" r="{r:g}" fill="none" stroke="{colour}" '
+        f'<circle cx="{cx:g}" cy="{cy:g}" r="{r:g}" fill="none" stroke="{_mix(colour, '#000000', ring_a)}" '
         f'stroke-width="{ring_w:g}" opacity="0.9"/>'
     )
 
@@ -2762,7 +2762,7 @@ def main(argv):
                                      0.45, 0.78, 0.96, (0.1, 0.55, 0.9),
                                      [(_side_light(pkey, 0), 0.62),
                                       (_side_light(pkey, 1), 0.34),
-                                      (_side_light(pkey, 2), 0.18)], fast=True))
+                                      (_side_light(pkey, 2), 0.18)], fast=True, ring_a=0.45))
                 # the note belongs to its own item. Appending a sentence here put "styled as the
                 # System's planets are" on the one screen whose planet is not (11A).
                 notes.append(item[2] or "")

@@ -9043,3 +9043,19 @@ planet is the fast one (`fast=True` at its one call site).
 
 D-345's table describes the **planet's** timings; the sun keeps the numbers it had. Both bodies still share one
 function, which is why one flag was enough to separate them.
+
+---
+
+## 2026-12-10 — The planet's ring keeps its colour dark
+
+**Decision, founder.** *"lets have the outside outline of the planet be darkened (kept its color), just darkened a good
+bit"*
+
+`_orb` gains a **`ring_a`**: the ring is the body's own colour mixed that far toward black, so the outline still says
+which plan this is without drawing a bright edge around a body that is dark nearly everywhere.
+
+- **the planet: `ring_a = 0.45`** — `#DBAD8B` becomes **`#785F4C`** at the rim.
+- **the sun: `ring_a = 0`**, i.e. unchanged at `#5B8DEF`, because the ring at full strength was the decision that made
+  the star read as a star (D-341) and nothing here touches it.
+
+**Status:** decided by founder; `scripts/paper.py` — one parameter, one call site.
