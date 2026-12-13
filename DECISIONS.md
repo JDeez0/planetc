@@ -8745,3 +8745,37 @@ C `6I 6K`, D `6G 6J`).
 
 **Status:** decided by founder; `scripts/paper.py`, `design/graph.json`, and `PROGRESS.md`'s counts — 36 screens, 18 with
 no line to them.
+
+---
+
+## 2026-12-10 — Three greys for every word, and the due line is the brightest thing in its row
+
+**Decision, founder.** *"on 6i the time screen with due date switched on the due date time should be very visible its
+invisible right now. should be more visible than it is on 6h where it is greyed out. make sure the text colors across all
+of this are consistent. i actually dont want the colors of any text in here matching the backgrounds; i want it all
+consistent and appropriate dark greys and light greys etc."*
+
+**The due line was black.** `example_when` drew `Dec 8 · 11:59 pm` in **`#000000`** — the ink it needed on the old *pale*
+sheet, and invisible on the dark one. So the only state that matters, the values in force, read as an empty row. It now
+takes the value ink at weight 500, and the switched-off twin takes the muted ink, so the pair differs by **rank** rather
+than by presence:
+
+| | `6H`, due date off | `6I`, due date on |
+|---|---|---|
+| `Dec 8 · 11:59 pm` | **`#70707A`** — the darkest text on the screen | **`#ECECF0`** — the brightest thing in its row |
+
+**And text stops taking its colour from the sheet.** D-332 mixed 28 % of the planet's colour into the labels, which on a
+dark tinted ground is how a word disappears; the tone now lives in the surface, the outline, the dividers and the glow,
+and **never in a glyph**:
+
+| rank | value | used for |
+|---|---|---|
+| label | **`#A0A0A8`** | `Gate?`, `Time?`, `Color:`, `charge`, `Description?`, `Title?`, every panel title and row label |
+| value | **`#ECECF0`** | a chosen gate, a due date in force, `study`, `math` |
+| muted | **`#70707A`** | the same line out of force, and anything the form is only offering |
+
+Three greys, one rank each, the same on every screen and every palette — so legibility is a property of the form rather
+than a judgement made per panel. Anything that must be *dimmer still* is dimmed by opacity (`.muted` .78, `.off` .5),
+never by a fourth grey.
+
+**Status:** decided by founder; `scripts/paper.py` — the theme's three text roles, the due line, and the swatch label.

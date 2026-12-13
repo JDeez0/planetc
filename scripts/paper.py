@@ -109,12 +109,13 @@ def _theme(tone, base, preset="B"):
         "hair": _mix(tone, base, p["hair"]),
         "glow": _mix(tone, base, 0.70),
         "glow_opacity": p["glow"],
-        # **the section labels** (founder, 10 Dec): mostly a grey, carrying a little of the colour the
-        # planet was chosen in — so `Gate?` and `Time?` sit at one value on every sheet and shift with
-        # the theme rather than being a fixed ink.
-        "label_ink": _mix(tone, "#8E8E96", 0.72),
-        "ink": _mix("#F2F2F5", base, 0.14),
-        "ink_muted": _mix("#F2F2F5", base, 0.52),
+        # **the three ranks of word, in neutral greys** (founder, 10 Dec): no text takes its colour from
+        # the sheet it sits on, because a tinted word on a tinted ground is how text disappears. Labels
+        # are a mid grey, values a light one, and anything not in force a dark one — the same three
+        # values on every screen, on every palette, so legibility is not a per-panel judgement.
+        "label_ink": "#A0A0A8",
+        "ink": "#ECECF0",
+        "ink_muted": "#70707A",
     }
 
 
@@ -1057,8 +1058,9 @@ def main(argv):
                         block_h = sw * 2 + row_gap
                         btop = y + (sec_here - block_h) / 2
                         cy1, cy2 = btop + sw / 2, btop + sw + row_gap + sw / 2
-                        text_at(cy1 - line_h / 2, words.get("C-069", "Color:"), body_size, ink,
-                                rail_l, label_w, "left")
+                        # the swatch section's word is a **label** like every other section's
+                        text_at(cy1 - line_h / 2, words.get("C-069", "Color:"), body_size,
+                                th["label_ink"], rail_l, label_w, "left")
                         grid_top = btop
                         # **Ten discs, five to a row, as far apart as the stagger allows.** With the
                         # half-pitch step (D-181) a five-disc row needs 4½ pitches plus one disc, so the
@@ -1718,12 +1720,16 @@ def main(argv):
                         # name changed with the locale, while three other places hard-coded `Dec` and
                         # `8`. One constant now feeds every demonstrated date (D-271).
                         when = f"{DEMO_DATE['month']} {DEMO_DATE['day']}"
+                        # **in force, the line is the brightest thing in its row; out of force, it is the
+                        # dimmest** (founder, 10 Dec). It used to be `#000000` — black on a dark panel,
+                        # i.e. invisible — so the only state that mattered read as an empty row.
                         if control == "example_when_off":
-                            inner = (f'<span class="off">{esc(when)}</span>'
-                                     f'<span class="off">11:59 pm</span>')
+                            inner = (f'<span style="color:{th["ink_muted"]}">{esc(when)}</span>'
+                                     f'<span style="color:{th["ink_muted"]}">11:59 pm</span>')
                         else:
-                            inner = (f'<span style="color:#000000">{esc(when)}</span>'
-                                     f'<span style="color:#000000">11:59 pm</span>')
+                            inner = (f'<span style="color:{th["ink"]}; font-weight:500">'
+                                     f'{esc(when)}</span>'
+                                     f'<span style="color:{th["ink"]}; font-weight:500">11:59 pm</span>')
                         texts.append(row_div(y, f'<span class="pills">{inner}</span>'))
                     elif control == "empty_field":
                         # the field that appears when one gate is set (B1 §3). It is never blank: it
