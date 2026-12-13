@@ -9209,3 +9209,21 @@ lower, because the sun, the orbit, the planet and everything hanging off them ar
 So the whole group moves as one — the centre of the sun, the oval and the planet's position on it — and only `7B` moves.
 
 **Status:** decided by founder; `scripts/paper.py` — the lift parses a signed tail, and one `BEATS` item uses it.
+
+---
+
+## 2026-12-10 — `You`, and a sentence that offers to do it
+
+**Decision, founder.** *"\"Swipe down again or tell me wtm is and I'll make it. and capitalize the You on that screen too,
+screen 5a"*
+
+Both are `5A`'s copy, and both are the founder's own words:
+
+- **C-103** becomes **`We make plans, You take Ws`** — `You` capitalised, the one word changed.
+- **C-105** becomes **`Swipe down again or tell me wtm is and I'll make it.`** — as written: `again` returns, `wtm is`
+  returns (D-307 had taken the `is` out), and the offer is now Gen's to carry out rather than a capability she stops
+  short of. This supersedes the sentence that D-306…D-311 trimmed word by word; the register keeps one line for it.
+
+`13A` follows, being the same drawing.
+
+**Status:** decided by founder; `COPY.md` and the generated Swift.

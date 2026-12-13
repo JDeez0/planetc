@@ -287,3 +287,4 @@ outcome is a pointer to it, not a second copy of it (D-238).
 | 2026-12-10 | The star is blue again, and more so | D-352 | Sun body stops 0.22 · 0.58 · 0.90 → 0.05 · 0.35 · 0.72 (#5686E3 · #3B5C9B · #192743) and its light 0.5 → 0.7; the chartreuse shade and the ring unchanged |
 | 2026-12-10 | `7B` is the arc screen without the arc | D-353 | A copy of 8A beside 7A with the arc item removed: born-on-lift, dub, counter. Verified by path count — 8A renders three, 7B one, 7A none. 37 screens, 19 unreachable |
 | 2026-12-10 | 7B's System sits 40 pt lower | D-354 | `lift` takes a signed offset — `lift-40` — so 7B's sun centre is 274 where 8A's is 234 and 7A's unlifted is 354. The sun, oval and planet move together |
+| 2026-12-10 | `You`, and a sentence that offers to do it | D-355 | C-103 → `We make plans, You take Ws`; C-105 → `Swipe down again or tell me wtm is and I'll make it.`, superseding the word-by-word trims of D-306…D-311 |
