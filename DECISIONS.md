@@ -8856,3 +8856,31 @@ nearily at all if any"*
   sheet behind it.
 
 **Status:** decided by founder; `scripts/paper.py` — one weight and one CSS property.
+
+---
+
+## 2026-12-10 — The star is three blues now, and it is the same star everywhere
+
+**Decision, founder.** *"make the star/sun throughout the app (the blue 80pt circle) and moodier and darker blue with
+dradients"*
+
+The sun was **one flat `#5B8DEF` disc** — the same on every screen, and the brightest thing on any of them. It is now
+**one gradient, drawn in one place** (`_sun_orb`), so the app has a single star rather than one per screen:
+
+| stop | value | reads as |
+|---|---|---|
+| 0 — the core, up and to the left (cx .38, cy .32) | **`#6B98F1`** | light landing on the body |
+| 0.55 — the middle | **`#3B5C9B`** | the colour itself, taken down |
+| 1 — the rim | **`#192743`** | a deep navy edge |
+
+Plus a **1 pt edge in `#192743`**, because a sphere that fades to black without an outline dissolves into the page rather
+than sitting on it.
+
+**Where it lands, with no second implementation:** the three onboarding beats that show the sun alone (`3A` `3B` `4A`),
+and the System itself — the planet's birth (`7A`), every arc screen that lifts the same body (`8A…8C`), and the main
+screen (`12A`) — all take the same function, keyed per figure so the ids stay unique (D-271).
+
+The **planet** keeps its own flat colour; only the star is graded, which is what makes the sun read as the light source
+rather than as the largest planet.
+
+**Status:** decided by founder; `scripts/paper.py` — one helper and the two places that drew `{planet}` flat.

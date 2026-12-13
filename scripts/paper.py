@@ -42,6 +42,25 @@ OUT = ROOT / "samples/ghost/index.html"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import graphview                                                    # noqa: E402
 
+def _sun_orb(uid, planet):
+    """**The star, in three blues** (founder, 10 Dec). It was one flat `#5B8DEF` disc; it is now a
+    gradient that reads as a body with light on one side — a slightly lifted core up and to the left,
+    the colour in the middle, and a deep navy at the rim — with a 1 pt edge so the sphere has an
+    outline against the black rather than dissolving into it. Everywhere the sun is drawn takes this,
+    so the app has one sun rather than one per screen."""
+    core = _mix(planet, "#FFFFFF", 0.10)
+    mid = _mix(planet, "#000000", 0.35)
+    rim = _mix(planet, "#000000", 0.72)
+    return (
+        f'<defs><radialGradient id="sun-{uid}" cx="0.38" cy="0.32" r="0.92">'
+        f'<stop offset="0" stop-color="{core}"/>'
+        f'<stop offset="0.55" stop-color="{mid}"/>'
+        f'<stop offset="1" stop-color="{rim}"/>'
+        f'</radialGradient></defs>',
+        rim,
+    )
+
+
 def _mix(hex_a, hex_b, amount):
     """`amount` of the way from `hex_a` to `hex_b`. Colours are mixed where they are *derived* from
     other colours, so a hue that belongs to the product has one home rather than two hexes that can
@@ -797,7 +816,10 @@ def main(argv):
                 row = layout["elements"][element]
                 cx, cy = row["x"].get("centre", 201), down(row["y"].get("centre", 0))
                 r = avatar * 1.35 / 2
-                body.append(f'<circle cx="{cx:g}" cy="{cy:g}" r="{r:g}" fill="{planet}"/>')
+                defs, rim = _sun_orb(beat_id, planet)
+                body.append(defs)
+                body.append(f'<circle cx="{cx:g}" cy="{cy:g}" r="{r:g}" fill="url(#sun-{beat_id})" '
+                            f'stroke="{rim}" stroke-width="1"/>')
                 notes.append(f"the sun · {element}")
             elif kind == "dub":
                 x = canvas["width"] / 2 - dub_w / 2
@@ -2622,7 +2644,10 @@ def main(argv):
                     f'<stop offset="1" stop-color="{born_colour}" stop-opacity="0.55"/>'
                     f'</radialGradient></defs>'
                 )
-                body.append(f'<circle cx="{cx}" cy="{cy:g}" r="{avatar * 1.35 / 2:g}" fill="{planet}"/>')
+                sdefs, srim = _sun_orb(uid, planet)
+                body.append(sdefs)
+                body.append(f'<circle cx="{cx}" cy="{cy:g}" r="{avatar * 1.35 / 2:g}" '
+                            f'fill="url(#sun-{uid})" stroke="{srim}" stroke-width="1"/>')
                 body.append(
                     f'<ellipse cx="{cx}" cy="{cy:g}" rx="{orbit:g}" ry="{orbit * aspect:g}" fill="none" '
                     f'stroke="{faint}" stroke-opacity="0.16" stroke-width="1" '
