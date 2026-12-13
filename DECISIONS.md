@@ -8996,3 +8996,23 @@ differently, irregularly, and **identically every build**.
 
 **Status:** decided by founder; `scripts/paper.py` — `_orb` takes a light list, `_side_light` derives the angles, the
 planet passes three.
+
+---
+
+## 2026-12-10 — Every gradient reaches its dark end early
+
+**Decision, founder.** *"each gradient fade to dark much more quickly"*
+
+All three of `_orb`'s gradients are re-timed, so the light is a crown and the dark is the body:
+
+| gradient | was | now |
+|---|---|---|
+| the body | core → mid at **0.42** → rim at 1 | core → mid at **0.18** → rim at **0.5**, held flat to 1 |
+| the diagonal shade | 0 at 0.1 → deep at 1 | **0** at 0.02 → deep at **0.3**, held flat to 1 |
+| each light | strength at 0 → gone at 1 | strength at 0 → **gone by 0.5** |
+
+So the body is at its middle value by a fifth of its radius and at its rim colour by half of it — a small bright
+crown over a surface that is dark almost everywhere, rather than a disc with a gradient across it. The sun and the
+planet both take it, being the same function.
+
+**Status:** decided by founder; `scripts/paper.py` — the stop offsets in `_orb`.

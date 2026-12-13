@@ -82,8 +82,8 @@ def _orb(uid, colour, cx, cy, r, key, core_a, mid_a, rim_a, shade_a, lights, rin
             f'<linearGradient id="{key}lit{n}-{uid}" x1="{x1:g}" y1="{y1:g}" '
             f'x2="{x2:g}" y2="{y2:g}">'
             f'<stop offset="0" stop-color="{colour}" stop-opacity="{strength:g}"/>'
-            f'<stop offset="0.5" stop-color="{colour}" stop-opacity="{strength * 0.3:g}"/>'
-            f'<stop offset="1" stop-color="{colour}" stop-opacity="0"/>'
+            f'<stop offset="0.18" stop-color="{colour}" stop-opacity="{strength * 0.35:g}"/>'
+            f'<stop offset="0.5" stop-color="{colour}" stop-opacity="0"/>'
             f'</linearGradient>'
         )
         light_shapes += (
@@ -92,15 +92,20 @@ def _orb(uid, colour, cx, cy, r, key, core_a, mid_a, rim_a, shade_a, lights, rin
         )
     return (
         f'<defs>'
+        # **the light does not travel far** (founder, 10 Dec): the body is at its middle value by 18 % of
+        # the radius and at its rim colour by half of it — a small bright crown over a body that is dark
+        # almost everywhere, rather than a disc with a gradient across it
         f'<radialGradient id="{key}-{uid}" cx="0.34" cy="0.26" fx="0.28" fy="0.18" r="0.92">'
         f'<stop offset="0" stop-color="{core}"/>'
-        f'<stop offset="0.42" stop-color="{mid}"/>'
+        f'<stop offset="0.18" stop-color="{mid}"/>'
+        f'<stop offset="0.5" stop-color="{rim}"/>'
         f'<stop offset="1" stop-color="{rim}"/>'
         f'</radialGradient>'
         f'<clipPath id="{key}clip-{uid}"><circle cx="{cx:g}" cy="{cy:g}" r="{r:g}"/></clipPath>'
         f'<linearGradient id="{key}shade-{uid}" x1="0" y1="0" x2="1" y2="1">'
-        f'<stop offset="0.1" stop-color="#000000" stop-opacity="0"/>'
-        f'<stop offset="0.55" stop-color="#000000" stop-opacity="{s1:g}"/>'
+        f'<stop offset="0.02" stop-color="#000000" stop-opacity="0"/>'
+        f'<stop offset="0.3" stop-color="#000000" stop-opacity="{s1:g}"/>'
+        f'<stop offset="0.7" stop-color="#000000" stop-opacity="{s2:g}"/>'
         f'<stop offset="1" stop-color="#000000" stop-opacity="{s2:g}"/>'
         f'</linearGradient>'
         f'{light_defs}'
