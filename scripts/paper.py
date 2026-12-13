@@ -409,10 +409,12 @@ PAGE = """<!doctype html>
   .pill {{ display:inline-flex; align-items:center; justify-content:center;
            height:{pillh}px; padding:0 {pillpad}px; border-radius:{pillh}px;
            border:{sep}px solid {ctrl}; box-sizing:border-box; white-space:nowrap }}
-  /* a **filled** pill is a value that is set: it takes the ground a control sits on, so the shape
-     reads as a control rather than as an outline waiting to be filled */
+  /* **a filled pill is not filled** (founder, 10 Dec): the outline alone says this value is set. A
+     ground behind it crowded the gate panel's two capsules — `camera` and `select` — which read as
+     blocks rather than as words in a shape. The class keeps its name and its layout; only the fill
+     goes. */
   .pill.fill {{ flex:1 1 auto; justify-content:flex-start; padding-left:{pillpad}px;
-                background:{ctrlfill} }}
+                background:none }}
   /* **A segmented control is one pill with a second pill inside it** (founder, 8 Dec): the outer
      holds both words in two equal halves, the inner is exactly half the outer's width and exactly its
      height, and it sits on whichever half is chosen. Each word is centred in its own half, so the
@@ -1154,7 +1156,10 @@ def main(argv):
                             # **the big word is light** (founder, 10 Dec): `study` is set at the
                             # wordmark size, where a 400 weight reads as a heading shouting — at the same
                             # value a 300 holds the section without competing with the form's labels
-                            weight_here = 300 if s_here > body_size + 0.5 else 400
+                            # **350, not 300** (founder, 10 Dec): the wordmark size needed less than a
+                            # heading and more than a whisper, and the system face is variable, so the
+                            # value between the two steps is available
+                            weight_here = 350 if s_here > body_size + 0.5 else 400
                             texts.append(
                                 f'<div class="copy" style="top:{y + (sec_here - s_here * 1.41) / 2:g}px; '
                                 f'left:{rail_l_sheet:g}px; width:{rail_r_sheet - rail_l_sheet:g}px; '

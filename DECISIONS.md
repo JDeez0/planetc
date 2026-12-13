@@ -8840,3 +8840,19 @@ Nothing else on either screen changed — the segment, the toggle, the title, th
   value keep their 400.
 
 **Status:** decided by founder; `scripts/paper.py` — one hex and one weight.
+
+---
+
+## 2026-12-10 — `study` at 350, and the gate capsules lose their ground
+
+**Decision, founder.** *"set study at weight 350. on the gate? screen the camera, select capsules shouldnt be so filled in
+nearily at all if any"*
+
+- **`study` is weight 350.** The system face is variable, so the value between D-337's 300 and the body's 400 is
+  available and it is the one the wordmark size wants: less than a heading, more than a whisper.
+- **A filled pill carries no ground.** D-335 gave `.pill.fill` the `ctrl_fill` `#2A2A31`; on `6Q` that made `camera` and
+  `select` read as blocks rather than as words in a shape. The class keeps its name and its layout and loses the fill:
+  **the outline alone says this value is set**, which is what it said before, and the pill no longer competes with the
+  sheet behind it.
+
+**Status:** decided by founder; `scripts/paper.py` — one weight and one CSS property.
