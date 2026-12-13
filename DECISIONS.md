@@ -9097,3 +9097,26 @@ So the light is brighter where it lands and dies just as fast: a small bright sp
 its radius outward. Raising it further is `0.05`; the fall-off would not move.
 
 **Status:** decided by founder; `scripts/paper.py` — one argument.
+
+---
+
+## 2026-12-10 — The planet fades into a very dark red, and takes longer to get there
+
+**Decision, founder.** *"lets not have it fade into black, have it fade into a veryyy dark shade of dred, near black.
+and the orange can fade slower"*
+
+`_orb` gains **`rim_target`** — the colour a body darkens *toward* — and **`body_at`**, which overrides where the body
+turns over. The planet passes both; the sun passes neither and is untouched.
+
+| | the planet now |
+|---|---|
+| darken toward | **`#2A0A0D`**, a very dark red, instead of black |
+| 0 — the crown | `#C09578` |
+| **0.34** — where the orange finally turns | `#5C3830` |
+| **0.86** — where it bottoms out | **`#351415`** |
+
+So the body holds its orange for the first third of its radius (it was a fifth), then falls into a red that is nearly
+black rather than into the page's own black — which keeps the planet in its own colour family all the way out. Its ring
+follows the same target, so the edge is `#A17761` rather than the grey-brown it became when mixed toward black.
+
+**Status:** decided by founder; `scripts/paper.py` — two parameters on `_orb`, two arguments at the planet's call.

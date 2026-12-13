@@ -55,28 +55,30 @@ def _side_light(uid, index):
 
 
 def _orb(uid, colour, cx, cy, r, key, core_a, mid_a, rim_a, shade_a, lights, ring_w=1.5,
-         fast=False, ring_a=0.0, ring_colour=None, ring_opacity=0.9):
+         fast=False, ring_a=0.0, ring_colour=None, ring_opacity=0.9,
+         rim_target="#000000", body_at=None):
     """**A body in three gradients** (founder, 10 Dec). One function, so the sun and the planets are made
-    the same way and differ only in their numbers and in one flag:
+    the same way and differ only in their numbers and in their flags:
 
     1. **the body** — a radial with an off-centre hotspot, `colour` taken `core_a`, `mid_a` and `rim_a` of
-       the way toward black, so the disc is dark and the light sits in a corner rather than the middle;
+       the way toward `rim_target`, so the light sits in a corner and the far side of the disc falls away;
     2. **a diagonal shade** — nothing at the top left to `shade_a`'s deepest value at the bottom right;
     3. **one directional gradient per light**, each entering from its own side.
 
-    **`fast` is the planet's timing and not the sun's** (founder, 10 Dec): the star keeps the spreads it
-    was judged with — mid at 42 %, rim at the edge, the shade running the whole diagonal — while the
-    planet pulls every one of them to its dark end early, which is what makes it read as a body rather
-    than as a disc with a gradient across it.
+    Three flags, each earned by an instruction rather than by taste: **`fast`** is the planet's timing,
+    kept off the star (D-346); **`rim_target`** lets a body darken toward a colour that is not black; and
+    **`body_at`** overrides where the body turns over, so one body can be given a slower fade than the
+    other without either of them moving (D-350).
     """
-    core = _mix(colour, "#000000", core_a)
-    mid = _mix(colour, "#000000", mid_a)
-    rim = _mix(colour, "#000000", rim_a)
+    core = _mix(colour, rim_target, core_a)
+    mid = _mix(colour, rim_target, mid_a)
+    rim = _mix(colour, rim_target, rim_a)
     s1, s2 = shade_a[1], shade_a[2]
 
-    # where each gradient turns over: (mid, rim) for the body, (start, mid, deep) for the shade,
-    # (dim, gone) for the lights
-    body_mid, body_rim = (0.18, 0.5) if fast else (0.42, 1.0)
+    if body_at:
+        body_mid, body_rim = body_at
+    else:
+        body_mid, body_rim = (0.18, 0.5) if fast else (0.42, 1.0)
     shade_from, shade_mid, shade_deep = (0.02, 0.3, 0.7) if fast else (0.1, 0.55, 1.0)
     light_dim, light_gone = (0.18, 0.5) if fast else (0.5, 1.0)
     light_dim_ratio = 0.35 if fast else 0.3
@@ -103,16 +105,14 @@ def _orb(uid, colour, cx, cy, r, key, core_a, mid_a, rim_a, shade_a, lights, rin
         f'<stop offset="0" stop-color="{core}"/>'
         f'<stop offset="{body_mid:g}" stop-color="{mid}"/>'
         f'<stop offset="{body_rim:g}" stop-color="{rim}"/>'
+        + (f'<stop offset="1" stop-color="{rim}"/>' if body_rim < 1.0 else '')
     )
-    if fast:
-        body += f'<stop offset="1" stop-color="{rim}"/>'
     shade = (
         f'<stop offset="{shade_from:g}" stop-color="#000000" stop-opacity="0"/>'
         f'<stop offset="{shade_mid:g}" stop-color="#000000" stop-opacity="{s1:g}"/>'
         f'<stop offset="{shade_deep:g}" stop-color="#000000" stop-opacity="{s2:g}"/>'
+        + (f'<stop offset="1" stop-color="#000000" stop-opacity="{s2:g}"/>' if fast else '')
     )
-    if fast:
-        shade += f'<stop offset="1" stop-color="#000000" stop-opacity="{s2:g}"/>'
 
     return (
         f'<defs>'
@@ -128,7 +128,7 @@ def _orb(uid, colour, cx, cy, r, key, core_a, mid_a, rim_a, shade_a, lights, rin
         f'fill="url(#{key}shade-{uid})" clip-path="url(#{key}clip-{uid})"/>'
         f'{light_shapes}'
         f'<circle cx="{cx:g}" cy="{cy:g}" r="{r:g}" fill="none" '
-        f'stroke="{ring_colour or _mix(colour, "#000000", ring_a)}" '
+        f'stroke="{ring_colour or _mix(colour, rim_target, ring_a)}" '
         f'stroke-width="{ring_w:g}" opacity="{ring_opacity:g}"/>'
     )
 
@@ -2763,10 +2763,14 @@ def main(argv):
                     # of them changes when the page is rebuilt
                     pkey = f"{uid}-planet"
                     body.append(_orb(pkey, born_colour, px, py, born / 2, "planet",
-                                     0.15, 0.78, 0.96, (0.1, 0.55, 0.9),
+                                     0.15, 0.72, 0.94, (0.1, 0.55, 0.9),
                                      [(_side_light(pkey, 0), 0.62),
                                       (_side_light(pkey, 1), 0.34),
-                                      (_side_light(pkey, 2), 0.18)], fast=True, ring_a=0.33))
+                                      (_side_light(pkey, 2), 0.18)], fast=True, ring_a=0.33,
+                                     # **it fades to a very dark red, not to black** (founder, 10 Dec), and
+                                     # the orange lasts longer on the way: the body holds its colour to 34 %
+                                     # of the radius, then turns, reaching the dark end at 86 %
+                                     rim_target="#2A0A0D", body_at=(0.34, 0.86)))
                 # the note belongs to its own item. Appending a sentence here put "styled as the
                 # System's planets are" on the one screen whose planet is not (11A).
                 notes.append(item[2] or "")
