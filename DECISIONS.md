@@ -8779,3 +8779,29 @@ than a judgement made per panel. Anything that must be *dimmer still* is dimmed 
 never by a fourth grey.
 
 **Status:** decided by founder; `scripts/paper.py` — the theme's three text roles, the due line, and the swatch label.
+
+---
+
+## 2026-12-10 — Controls speak in three greys, and none of them is the planet's colour
+
+**Decision, founder.** *"same goes with all the buttoms, capsules, etc etc in here"* — the same rule D-334 gave the words,
+now for everything a person can touch.
+
+Every control in frame 6 — a pill, a filled pill, a segmented control's selected half, a toggle, an option row, a wheel's
+knob — is drawn from **three neutral values**, and no control takes the sheet's tint:
+
+| role | value | where |
+|---|---|---|
+| `ctrl` | **`#5A5A66`** | every control's hairline: pill borders, segment outline, the toggle's outline and its knob |
+| `ctrl_on` | **`#C7C7D0`** | the state a control takes when it is chosen: the segmented control's inner pill, a switch that is on |
+| `ctrl_fill` | **`#2A2A31`** | the ground under a **filled** pill — a value that is set, in place of a bare outline |
+
+Two consequences worth naming. **A filled pill now has a ground**, so "this is set" reads as a control rather than as a
+box waiting to be filled. And **the switch that is on fills with `ctrl_on` and puts a dark knob on it**, which is the
+opposite of the off state in value rather than merely in position — off is a grey outline with a grey knob.
+
+The planet's colour therefore lives in exactly four places in this form, all of them surfaces: **the sheet's ground, its
+1 pt bottom edge, the dividers between sections, and the light behind it.** Everything drawn *on* the form — every word,
+every control — is one of six greys, so the two systems never compete.
+
+**Status:** decided by founder; `scripts/paper.py` — three values, the CSS controls that take them, and the two SVG pills.

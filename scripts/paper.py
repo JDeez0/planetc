@@ -408,21 +408,24 @@ PAGE = """<!doctype html>
   .pills {{ display:flex; align-items:center; gap:{pillgap}px; margin-left:auto }}
   .pill {{ display:inline-flex; align-items:center; justify-content:center;
            height:{pillh}px; padding:0 {pillpad}px; border-radius:{pillh}px;
-           border:{sep}px solid {tint}; box-sizing:border-box; white-space:nowrap }}
-  .pill.fill {{ flex:1 1 auto; justify-content:flex-start; padding-left:{pillpad}px }}
+           border:{sep}px solid {ctrl}; box-sizing:border-box; white-space:nowrap }}
+  /* a **filled** pill is a value that is set: it takes the ground a control sits on, so the shape
+     reads as a control rather than as an outline waiting to be filled */
+  .pill.fill {{ flex:1 1 auto; justify-content:flex-start; padding-left:{pillpad}px;
+                background:{ctrlfill} }}
   /* **A segmented control is one pill with a second pill inside it** (founder, 8 Dec): the outer
      holds both words in two equal halves, the inner is exactly half the outer's width and exactly its
      height, and it sits on whichever half is chosen. Each word is centred in its own half, so the
      inner pill centres a word perfectly without knowing which word it is. The whole control is
      centred in its row — not pushed to either side. */
   .seg {{ position:relative; display:flex; height:{pillh}px; width:{segw}px; box-sizing:border-box;
-          border:{sep}px solid {tint}; border-radius:{pillr}px; margin:0 auto }}
+          border:{sep}px solid {ctrl}; border-radius:{pillr}px; margin:0 auto }}
   .seghalf {{ flex:1 1 50%; display:flex; align-items:center; justify-content:center;
               padding:0 {pillpad}px; white-space:nowrap; box-sizing:border-box }}
   /* the inner pill is the outer's exact height: it is inset by half the stroke on each side, so its
      own edge lands on the outer's edge and the selected half reads as *outlined*, not *filled* */
   .segsel {{ position:absolute; top:-{halfsep}px; bottom:-{halfsep}px; left:0; width:50%;
-             box-sizing:border-box; border:{sep}px solid {tint}; border-radius:{pillr}px }}
+             box-sizing:border-box; border:{sep}px solid {ctrl_on}; border-radius:{pillr}px }}
   .segsel.right {{ left:50% }}
   .pill.muted {{ opacity:.55; font-weight:300 }}
   .pill.dashed {{ border-style:dashed }}
@@ -434,11 +437,13 @@ PAGE = """<!doctype html>
   .off {{ opacity:.5 }}
   .prow .tick {{ margin-left:auto }}
   /* the switch: a shape, not a field, so it keeps its pill */
-  .sw {{ width:52px; height:30px; border-radius:30px; border:{sep}px solid {tint};
+  .sw {{ width:52px; height:30px; border-radius:30px; border:{sep}px solid {ctrl};
          box-sizing:border-box; position:relative; display:inline-block }}
   .sw::after {{ content:""; position:absolute; top:3px; left:3px; width:22px; height:22px;
-                border-radius:50%; background:{tint} }}
-  .sw.on {{ background:{tint} }}
+                border-radius:50%; background:{ctrl} }}
+  /* **on, the switch fills with the chosen control grey and its knob goes dark** — one state, one
+     value, the same on every panel (founder, 10 Dec) */
+  .sw.on {{ background:{ctrl_on}; border-color:{ctrl_on} }}
   .sw.on::after {{ left:auto; right:3px; background:{base} }}
 
   figcaption {{ color:#9C9CA8; font-size:12px; margin-top:8px; max-width:402px; line-height:1.55 }}
@@ -657,7 +662,14 @@ def main(argv):
     muted = token(tokens, "color.text.muted", "#9C9CA8")
     faint = token(tokens, "color.text.faint", "#5F5F6C")
     accent = token(tokens, "color.accent", "#BFD9FF")
-    tint = token(tokens, "color.accentMuted", "#92A6C2")      # the continue capsule (D-136)
+    tint = token(tokens, "color.accentMuted", "#92A6C2")      # the onboarding's continue capsule
+    # **controls speak in greys, not in the planet's colour** (founder, 10 Dec): a pill, a segmented
+    # control, a toggle and a tick are the interface, and the interface is the same interface on every
+    # screen. Three values and no tinting: the line a control is drawn with, the state it takes when it
+    # is chosen, and the ground under a filled control.
+    ctrl = "#5A5A66"                                          # every control's hairline
+    ctrl_on = "#C7C7D0"                                       # its chosen state
+    ctrl_fill = "#2A2A31"                                     # the ground of a filled control
     sheet = token(tokens, "color.sheet", "#B6C8D8")           # the plan sheet, near end (D-154/155)
     sheet_deep = token(tokens, "color.sheetDeep", "#8FA5BA")  # …and its far end
     glow = token(tokens, "chrome.sheet.glow", 18)             # the rim's blur radius
@@ -1513,7 +1525,7 @@ def main(argv):
                     x = right_x - w
                     body.append(
                         f'<rect x="{x:g}" y="{cy - pill_h / 2:g}" width="{w:g}" height="{pill_h:g}" '
-                        f'rx="{pill_r:g}" fill="none" stroke="{ink}" stroke-width="{sep_w:g}"'
+                        f'rx="{pill_r:g}" fill="none" stroke="{ctrl}" stroke-width="{sep_w:g}"'
                         + (' opacity="0.55"' if muted else '')
                         + (' stroke-dasharray="4 4"' if dashed else '') + '/>'
                     )
@@ -1528,7 +1540,7 @@ def main(argv):
                     x0, x1 = rail_l, rail_r
                     body.append(
                         f'<rect x="{x0:g}" y="{cy - pill_h / 2:g}" width="{x1 - x0:g}" '
-                        f'height="{pill_h:g}" rx="{pill_r:g}" fill="none" stroke="{ink}" '
+                        f'height="{pill_h:g}" rx="{pill_r:g}" fill="none" stroke="{ctrl}" '
                         f'stroke-width="{sep_w:g}"/>'
                     )
                     if text:
@@ -2725,6 +2737,9 @@ def main(argv):
     OUT.parent.mkdir(parents=True, exist_ok=True)
     page = PAGE.format(
             tint=tint,
+            ctrl=ctrl,
+            ctrl_on=ctrl_on,
+            ctrlfill=ctrl_fill,
             stroke=stroke,
             base=base,
             panels="\n".join(_row_html(row) for row in panels),
