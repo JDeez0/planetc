@@ -334,7 +334,7 @@ BEATS = [
     # and shows what the System looks like once a planet is up — sun, planet, orbit, the counter and the
     # dub at rest — with the arc removed, because the arc is what *8A* is about.
     ("7B", "arcWithoutArc", [
-        ("born", "lift", "the same sun, planet and oval as `7A`, lifted exactly as `8A` lifts them"),
+        ("born", "lift-40", "the same sun, planet and oval as `7A`, lifted — and set 40 pt lower than `8A`"),
         ("dub", None),
         ("counter", None),
         ("marker", None, "`8A` with the arc taken away: the planet, the dub and nothing to aim along"),
@@ -2724,7 +2724,17 @@ def main(argv):
                 # the System has, light from the upper left, falling to 55 % at the limb (D-200), and the
                 # orbit it rides is drawn as the System draws its rings — a hairline in textFaint at 0.16.
                 cx = layout["elements"]["sun"]["x"]["centre"]
-                lift = token(tokens, "chrome.systemLift", 120) if item[1] == "lift" else 0
+                # **`lift` may carry an offset** (founder, 10 Dec): `lift` is the standard raise, and
+                # `lift-40` puts the same System 40 pt lower — the whole group moves together, since the
+                # sun, the orbit, the planet and everything hanging off them are placed from this one
+                # number.
+                raise_by = 0.0
+                if item[1] and str(item[1]).startswith("lift"):
+                    raise_by = token(tokens, "chrome.systemLift", 120)
+                    tail = str(item[1])[4:]
+                    if tail:
+                        raise_by += float(tail)
+                lift = raise_by
                 cy = down(layout["elements"]["sun"]["y"]["centre"]) - lift
                 born = token(tokens, "planet.born", 50)
                 orbit = token(tokens, "planet.orbit.radius", 80)

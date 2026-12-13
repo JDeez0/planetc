@@ -9190,3 +9190,22 @@ Verified by counting paths in the drawing: `8A` renders **three** (the dub and t
 line to them.
 
 **Status:** decided by founder; `scripts/paper.py` and `design/graph.json`.
+
+---
+
+## 2026-12-10 — `7B`'s System sits 40 pt lower than `8A`'s
+
+**Decision, founder.** *"on 7b move the system (planet sun etc) down 40pt"*
+
+The `born` item's lift now **carries an offset**: `lift` is the standard raise and **`lift-40`** puts the same System 40 pt
+lower, because the sun, the orbit, the planet and everything hanging off them are all placed from that one number.
+
+| | the sun's centre |
+|---|---|
+| `7A`, unlifted | 354 |
+| **`7B`, `lift-40`** | **274** |
+| `8A`, `lift` | 234 |
+
+So the whole group moves as one — the centre of the sun, the oval and the planet's position on it — and only `7B` moves.
+
+**Status:** decided by founder; `scripts/paper.py` — the lift parses a signed tail, and one `BEATS` item uses it.
