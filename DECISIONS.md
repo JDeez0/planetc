@@ -8947,3 +8947,30 @@ They cross. The blue arrives where the shade is only a third as deep, so it is n
 from two places rather than as carrying one soft spot. Still clipped to the disc, still under the 1.5 pt `#5B8DEF` ring.
 
 **Status:** decided by founder; `scripts/paper.py` — one gradient and one rect in `_sun_orb`.
+
+---
+
+## 2026-12-10 — The planet is made the way the star is, harder
+
+**Decision, founder.** *"now do a similar thing to the planet on 7a that we did to the sun, except more extremeish
+gradients and darker"*
+
+`_sun_orb` became **`_orb`** — one function that draws any body from the same three gradients — and the planet is now
+that function at harder numbers. The sun and the planet differ only in their arguments, so they cannot drift apart:
+
+| | the star | **the planet** |
+|---|---|---|
+| body: core · mid · rim toward black | 0.22 · 0.58 · 0.90 | **0.35 · 0.68 · 0.94** — `#8E705A` → `#46372C` → `#0D0A08` |
+| diagonal shade, top left → bottom right | 0 · 0.28 · 0.66 | **0 · 0.45 · 0.85** |
+| second light, entering bottom left | 0.5 · 0.14 | **0.62 · 0.20** |
+| ring, in the body's own colour | 1.5 pt | 1.5 pt, `#DBAD8B` |
+
+The planet was a **flat two-stop radial** in `#DBAD8B` — a bright dot. At 50 pt across on a black field it now reads as a
+body: dark enough that its own colour survives only as the ring and as the light arriving from the lower left, which is
+the same grammar the star speaks, one step further.
+
+**And it reaches every screen that shows a planet**, because they all run through `born`: the birth itself (`7A`), the
+three arc screens (`8A…8C`) and the main screen (`12A`).
+
+**Status:** decided by founder; `scripts/paper.py` — `_orb` generalised, `_sun_orb` a thin wrapper, the planet's two
+gradients replaced by one call.

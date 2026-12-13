@@ -42,54 +42,56 @@ OUT = ROOT / "samples/ghost/index.html"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import graphview                                                    # noqa: E402
 
-def _sun_orb(uid, planet, cx, cy, r):
-    """**The star: dark, uneven, and graded in one direction plus a shade in the other** (founder, 10 Dec).
+def _orb(uid, colour, cx, cy, r, key, core_a, mid_a, rim_a, shade_a, inner_a, ring_w=1.5):
+    """**A body in three gradients** (founder, 10 Dec). One function, so the sun and the planets are made
+    the same way and differ only in their numbers:
 
-    Two passes rather than one. A **radial gradient with an off-centre hotspot** — its focus at .28/.18,
-    up and to the left — so the light sits in a corner instead of in the middle; and then a **diagonal
-    shade** clipped to the disc, running from nothing at the top-left to half-black at the bottom-right.
-    Together the body reads as a sphere with weight on one side, which a single symmetric gradient
-    cannot do, and every value is far darker than the `#5B8DEF` it replaces: the core is that colour
-    taken 22 % toward black, the middle 58 %, and the rim 90 % — a disc you only see because the page
-    behind it is blacker still.
+    1. **the body** — a radial with an off-centre hotspot, `colour` taken `core_a`, `mid_a` and `rim_a` of
+       the way toward black, so the disc is dark and the light sits in a corner rather than the middle;
+    2. **a diagonal shade** — nothing at the top left to `shade_a`'s deepest value at the bottom right;
+    3. **a second, directional gradient in the colour itself** — entering from the bottom left, where the
+       shade is shallowest, so the two lights arrive from different corners and cross.
+
+    All of it clipped to the disc, and closed with a ring in `colour` at full strength — the one place
+    the body's own colour is not darkened.
     """
-    core = _mix(planet, "#000000", 0.22)
-    mid = _mix(planet, "#000000", 0.58)
-    rim = _mix(planet, "#000000", 0.90)
+    core = _mix(colour, "#000000", core_a)
+    mid = _mix(colour, "#000000", mid_a)
+    rim = _mix(colour, "#000000", rim_a)
+    s0, s1, s2 = shade_a
+    i0, i1 = inner_a
     return (
         f'<defs>'
-        f'<radialGradient id="sun-{uid}" cx="0.34" cy="0.26" fx="0.28" fy="0.18" r="0.92">'
+        f'<radialGradient id="{key}-{uid}" cx="0.34" cy="0.26" fx="0.28" fy="0.18" r="0.92">'
         f'<stop offset="0" stop-color="{core}"/>'
         f'<stop offset="0.42" stop-color="{mid}"/>'
         f'<stop offset="1" stop-color="{rim}"/>'
         f'</radialGradient>'
-        f'<clipPath id="sunclip-{uid}"><circle cx="{cx:g}" cy="{cy:g}" r="{r:g}"/></clipPath>'
-        f'<linearGradient id="sunshade-{uid}" x1="0" y1="0" x2="1" y2="1">'
+        f'<clipPath id="{key}clip-{uid}"><circle cx="{cx:g}" cy="{cy:g}" r="{r:g}"/></clipPath>'
+        f'<linearGradient id="{key}shade-{uid}" x1="0" y1="0" x2="1" y2="1">'
         f'<stop offset="0.1" stop-color="#000000" stop-opacity="0"/>'
-        f'<stop offset="0.55" stop-color="#000000" stop-opacity="0.28"/>'
-        f'<stop offset="1" stop-color="#000000" stop-opacity="0.66"/>'
+        f'<stop offset="0.55" stop-color="#000000" stop-opacity="{s1:g}"/>'
+        f'<stop offset="1" stop-color="#000000" stop-opacity="{s2:g}"/>'
         f'</linearGradient>'
-        # **a second gradient, entering from the *other* side** (founder, 10 Dec): the shade runs from the
-        # top left to the bottom right, so the blue arrives from the **bottom left** — where the shade is
-        # only a third as deep, so the light cannot be swallowed. A directional gradient rather than a
-        # bloom, so the disc reads as lit from two places rather than as carrying one soft spot; clipped
-        # to the disc, so it cannot spill past the rim.
-        f'<linearGradient id="suninner-{uid}" x1="0" y1="1" x2="0.85" y2="0.1">'
-        f'<stop offset="0" stop-color="{planet}" stop-opacity="0.5"/>'
-        f'<stop offset="0.5" stop-color="{planet}" stop-opacity="0.14"/>'
-        f'<stop offset="1" stop-color="{planet}" stop-opacity="0"/>'
+        f'<linearGradient id="{key}inner-{uid}" x1="0" y1="1" x2="0.85" y2="0.1">'
+        f'<stop offset="0" stop-color="{colour}" stop-opacity="{i0:g}"/>'
+        f'<stop offset="0.5" stop-color="{colour}" stop-opacity="{i1:g}"/>'
+        f'<stop offset="1" stop-color="{colour}" stop-opacity="0"/>'
         f'</linearGradient>'
         f'</defs>'
-        f'<circle cx="{cx:g}" cy="{cy:g}" r="{r:g}" fill="url(#sun-{uid})"/>'
+        f'<circle cx="{cx:g}" cy="{cy:g}" r="{r:g}" fill="url(#{key}-{uid})"/>'
         f'<rect x="{cx - r:g}" y="{cy - r:g}" width="{2 * r:g}" height="{2 * r:g}" '
-        f'fill="url(#sunshade-{uid})" clip-path="url(#sunclip-{uid})"/>'
+        f'fill="url(#{key}shade-{uid})" clip-path="url(#{key}clip-{uid})"/>'
         f'<rect x="{cx - r:g}" y="{cy - r:g}" width="{2 * r:g}" height="{2 * r:g}" '
-        f'fill="url(#suninner-{uid})" clip-path="url(#sunclip-{uid})"/>'
-        # **and an outline in that same blue**, unmixed — the one place the star's own colour appears at
-        # full strength, which is what makes it a star rather than a dark hole
-        f'<circle cx="{cx:g}" cy="{cy:g}" r="{r:g}" fill="none" stroke="{planet}" '
-        f'stroke-width="1.5" opacity="0.9"/>'
+        f'fill="url(#{key}inner-{uid})" clip-path="url(#{key}clip-{uid})"/>'
+        f'<circle cx="{cx:g}" cy="{cy:g}" r="{r:g}" fill="none" stroke="{colour}" '
+        f'stroke-width="{ring_w:g}" opacity="0.9"/>'
     )
+
+
+def _sun_orb(uid, planet, cx, cy, r):
+    """The star: the form above at its gentler numbers (D-340…D-342)."""
+    return _orb(uid, planet, cx, cy, r, "sun", 0.22, 0.58, 0.90, (0.1, 0.28, 0.66), (0.5, 0.14))
 
 
 def _mix(hex_a, hex_b, amount):
@@ -2666,12 +2668,12 @@ def main(argv):
                 # just made and the body that appears from it are visibly the same thing (D-203)
                 born_colour = token(tokens, "color.sheetPlan", "#DBAD8B")   # the same orange as its sheet (D-213)
                 uid = f"{beat_id}-born"             # unique per screen, as above (D-271)
-                body.append(
-                    f'<defs><radialGradient id="bornplanet-{uid}" cx="0.34" cy="0.30" r="0.9">'
-                    f'<stop offset="0" stop-color="{born_colour}"/>'
-                    f'<stop offset="1" stop-color="{born_colour}" stop-opacity="0.55"/>'
-                    f'</radialGradient></defs>'
-                )
+                # **the planet is made the way the star is, harder** (founder, 10 Dec): the same three
+                # gradients — a body with its light in a corner, a diagonal shade, and a second light in
+                # the colour arriving from the opposite one — but taken much further toward black
+                # (0.35 · 0.68 · 0.94 against the sun's 0.22 · 0.58 · 0.90) with a deeper shade (0.45 and
+                # 0.85 against 0.28 and 0.66) and a brighter second light. The planet is the object you
+                # throw at, so it must read as a body at 50 pt across, not as a dot.
                 body.append(_sun_orb(uid, planet, cx, cy, avatar * 1.35 / 2))
                 body.append(
                     f'<ellipse cx="{cx}" cy="{cy:g}" rx="{orbit:g}" ry="{orbit * aspect:g}" fill="none" '
@@ -2708,9 +2710,8 @@ def main(argv):
                             f'transform="rotate({turn + 360 / rays * i:g} {px:g} {py:g})"/>'
                         )
                 else:
-                    body.append(
-                        f'<circle cx="{px:g}" cy="{py:g}" r="{born / 2:g}" fill="url(#bornplanet-{uid})"/>'
-                    )
+                    body.append(_orb(f"{uid}-planet", born_colour, px, py, born / 2, "planet",
+                                     0.35, 0.68, 0.94, (0.1, 0.45, 0.85), (0.62, 0.20)))
                 # the note belongs to its own item. Appending a sentence here put "styled as the
                 # System's planets are" on the one screen whose planet is not (11A).
                 notes.append(item[2] or "")
