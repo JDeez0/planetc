@@ -9263,3 +9263,24 @@ rows would have re-anchored to the top-left corner.
 floating in the chin's upper edge. The keyboard, the `Title?` line and its rule are untouched.
 
 **Status:** decided by founder; `scripts/paper.py` — the typing block's three effects and one y.
+
+---
+
+## 2026-12-10 — The background zooms sideways, not proportionally
+
+**Decision, founder.** *"okay not as much desaturation. also the zoom shouldnt be proportional, we should actually only
+zoom in a TINY bit in the upwards direction and zoom in a lot more in horizontally so it appears a little bit
+stretched"*
+
+Two corrections to D-357:
+
+- **Saturation comes back up**: `saturate 0.5` → **0.8**. The blur already does most of the quietening; taking half the
+  colour out as well made the sheet behind the field look grey rather than dark.
+- **The zoom is no longer uniform**: `scale(1.12)` becomes **`scale(1.2, 1.03)`** — a lot horizontally, a tiny amount
+  vertically — so the background is **stretched wide** rather than simply brought nearer. That is a different optical
+  effect: a proportional zoom reads as distance, a wide one reads as something out of focus and too close to the glass.
+
+Applied to both halves of the background — the SVG group and the HTML wrapper — since they must stay registered with one
+another.
+
+**Status:** decided by founder; `scripts/paper.py` — two numbers in the typing block.

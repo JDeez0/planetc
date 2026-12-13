@@ -290,3 +290,4 @@ outcome is a pointer to it, not a second copy of it (D-238).
 | 2026-12-10 | `You`, and a sentence that offers to do it | D-355 | C-103 → `We make plans, You take Ws`; C-105 → `Swipe down again or tell me wtm is and I'll make it.`, superseding the word-by-word trims of D-306…D-311 |
 | 2026-12-10 | A comma after `again`, and she makes the plans | D-356 | C-105 → `Swipe down again, or tell me wtm is and I'll make the plans.` |
 | 2026-12-10 | 6C's background goes further out of focus, quieter, nearer | D-357 | Blur 7 → 12 with saturate 0.5, the group scaled 1.12 about centre, and a 0.18 scrim; the HTML rows take the same three effects inside a full-size wrapper. Globe and mic drop 20 pt to 838 |
+| 2026-12-10 | The background zooms sideways, not proportionally | D-358 | Saturate 0.5 → 0.8 and `scale(1.12)` → `scale(1.2, 1.03)`: a lot horizontally, a tiny bit vertically, so the sheet reads stretched rather than merely nearer. Both the SVG group and the HTML wrapper |
