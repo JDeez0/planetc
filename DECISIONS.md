@@ -8907,3 +8907,24 @@ Still **one function, one star**: `_sun_orb(uid, planet, cx, cy, r)` now emits t
 rim — and the two call sites pass it a position. `3A` `3B` `4A`, `7A`, `8A…8C` and `12A` all take it.
 
 **Status:** decided by founder; `scripts/paper.py` — the helper rebuilt, the call sites simplified.
+
+---
+
+## 2026-12-10 — The star gets its blue back twice: as a ring and as a bloom inside it
+
+**Decision, founder.** *"add an outline around the sun with the original blue color it was and then add a second small
+gradient within it of the same blue color"*
+
+D-340 made the sun a dark, weighted body. Two additions bring its own colour back without brightening the body:
+
+- **An outline in `#5B8DEF`, unmixed, 1.5 pt at 0.9.** The one place the star's original blue appears at full strength —
+  which is what makes it a star rather than a dark hole in the page, and what ties it to the colourway chosen on `2A`.
+- **A second, smaller gradient inside it, in the same blue**: a soft radial bloom offset up and to the left (centre
+  −16 % / −20 % of the radius, `r` at 58 %), running 0.55 → 0.18 → 0 through the disc, **clipped to the rim** so it
+  cannot spill. So the body now has a light *within* it, not only a lit side.
+
+The order matters and is: dark gradient → diagonal shade → **bloom** → **ring**. The bloom sits under the ring so the
+edge stays a clean line, and the ring is the brightest thing on the disc.
+
+**Status:** decided by founder; `scripts/paper.py` — two gradients and one circle in `_sun_orb`, so every screen that
+shows the star takes it.

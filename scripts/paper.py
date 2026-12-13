@@ -69,12 +69,24 @@ def _sun_orb(uid, planet, cx, cy, r):
         f'<stop offset="0.55" stop-color="#000000" stop-opacity="0.28"/>'
         f'<stop offset="1" stop-color="#000000" stop-opacity="0.66"/>'
         f'</linearGradient>'
+        # **a second, smaller gradient inside the body, in the blue the star used to be** (founder,
+        # 10 Dec): a soft bloom in the upper left, so the disc has a light *within* it rather than only
+        # a lit side. It is clipped to the disc, so it cannot spill past the rim.
+        f'<radialGradient id="suninner-{uid}" cx="0.5" cy="0.5" r="0.5">'
+        f'<stop offset="0" stop-color="{planet}" stop-opacity="0.55"/>'
+        f'<stop offset="0.55" stop-color="{planet}" stop-opacity="0.18"/>'
+        f'<stop offset="1" stop-color="{planet}" stop-opacity="0"/>'
+        f'</radialGradient>'
         f'</defs>'
         f'<circle cx="{cx:g}" cy="{cy:g}" r="{r:g}" fill="url(#sun-{uid})"/>'
         f'<rect x="{cx - r:g}" y="{cy - r:g}" width="{2 * r:g}" height="{2 * r:g}" '
         f'fill="url(#sunshade-{uid})" clip-path="url(#sunclip-{uid})"/>'
-        f'<circle cx="{cx:g}" cy="{cy:g}" r="{r:g}" fill="none" stroke="{rim}" '
-        f'stroke-width="1" opacity="0.7"/>'
+        f'<circle cx="{cx - r * 0.16:g}" cy="{cy - r * 0.20:g}" r="{r * 0.58:g}" '
+        f'fill="url(#suninner-{uid})" clip-path="url(#sunclip-{uid})"/>'
+        # **and an outline in that same blue**, unmixed — the one place the star's own colour appears at
+        # full strength, which is what makes it a star rather than a dark hole
+        f'<circle cx="{cx:g}" cy="{cy:g}" r="{r:g}" fill="none" stroke="{planet}" '
+        f'stroke-width="1.5" opacity="0.9"/>'
     )
 
 
