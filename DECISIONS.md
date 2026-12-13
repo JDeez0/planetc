@@ -9284,3 +9284,20 @@ Applied to both halves of the background — the SVG group and the HTML wrapper 
 another.
 
 **Status:** decided by founder; `scripts/paper.py` — two numbers in the typing block.
+
+---
+
+## 2026-12-10 — More blur across, more stretch
+
+**Decision, founder.** *"more extreme horizontal blur, more stretched"*
+
+- **The background's blur becomes anisotropic**: `stdDeviation="12"` → **`"26 12"`** — twice as far across as down. An
+  SVG filter can blur on the two axes separately; CSS cannot, so the **HTML rows** take `blur(18px)` and lean on the
+  stretch to read the same way as the drawing beneath them.
+- **The stretch goes further**: `scale(1.2, 1.03)` → **`scale(1.35, 1.02)`**. Nearly all of the zoom is horizontal, and
+  the vertical is now a fingerprint rather than a zoom.
+
+Together the two say *out of focus and too near* rather than *further away* — which is the difference D-358 was reaching
+for and this one lands.
+
+**Status:** decided by founder; `scripts/paper.py` — two numbers in the typing block.

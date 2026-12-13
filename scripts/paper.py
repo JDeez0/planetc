@@ -1324,11 +1324,11 @@ def main(argv):
                     # keyboard are drawn after this and are untouched by all three.
                     body[body_mark:] = [
                         f'<defs><filter id="soften-{uid}" x="-10%" y="-10%" width="120%" height="120%">'
-                        f'<feGaussianBlur stdDeviation="12"/>'
+                        f'<feGaussianBlur stdDeviation="26 12"/>'
                         f'<feColorMatrix type="saturate" values="0.8"/></filter></defs>'
                         f'<g filter="url(#soften-{uid})" '
                         f'transform="translate({canvas["width"] / 2:g} {canvas["height"] / 2:g}) '
-                        f'scale(1.2 1.03) '
+                        f'scale(1.35 1.02) '
                         f'translate({-canvas["width"] / 2:g} {-canvas["height"] / 2:g})">'
                         + "".join(body[body_mark:]) + '</g>'
                         f'<rect x="0" y="0" width="{canvas["width"]:g}" height="{canvas["height"]:g}" '
@@ -1338,8 +1338,8 @@ def main(argv):
                     # CSS — and a full-size wrapper, because a transformed element becomes the containing
                     # block for its absolutely positioned children
                     texts[text_mark:] = [
-                        f'<div style="position:absolute; inset:0; filter:blur(12px) saturate(0.8); '
-                        f'transform:scale(1.2, 1.03); transform-origin:50% 50%">'
+                        f'<div style="position:absolute; inset:0; filter:blur(18px) saturate(0.8); '
+                        f'transform:scale(1.35, 1.02); transform-origin:50% 50%">'
                         + "".join(texts[text_mark:]) + '</div>'
                     ]
                     # **the keyboard's own height, measured** (founder, 10 Dec): its platter top sits at
