@@ -8884,3 +8884,26 @@ The **planet** keeps its own flat colour; only the star is graded, which is what
 rather than as the largest planet.
 
 **Status:** decided by founder; `scripts/paper.py` — one helper and the two places that drew `{planet}` flat.
+
+---
+
+## 2026-12-10 — The star is dark, off-centre, and shaded on one side
+
+**Decision, founder.** *"i want it like much darker in color and more prononced gradient and unevenly"*
+
+D-339's sun was a symmetric radial in three blues. It is now **two passes, and much darker**:
+
+1. **A radial with an off-centre hotspot** — centre .34/.26 but **focus .28/.18**, so the light sits in the upper left
+   rather than in the middle, and the three stops spread wider: **`#476EBA`** at the core (the old `#5B8DEF` taken 22 %
+   toward black), **`#263B64`** at 42 %, **`#090E18`** at the rim (90 %). A body you only see because the page behind it
+   is blacker still.
+2. **A diagonal shade clipped to the disc** — nothing at the top left, **0.28** at the half, **0.66** at the bottom
+   right. One gradient cannot make a sphere look weighted; two can, and the second is what makes the light uneven
+   instead of merely directional.
+
+The 1 pt rim goes back to `#090E18` at 0.7, so the edge is a suggestion rather than an outline.
+
+Still **one function, one star**: `_sun_orb(uid, planet, cx, cy, r)` now emits the whole disc — defs, fill, shade and
+rim — and the two call sites pass it a position. `3A` `3B` `4A`, `7A`, `8A…8C` and `12A` all take it.
+
+**Status:** decided by founder; `scripts/paper.py` — the helper rebuilt, the call sites simplified.
