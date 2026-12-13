@@ -9313,3 +9313,14 @@ D-359 pulled back a step rather than reversed: blur **`26 12` → `20 10`** (CSS
 strength.
 
 **Status:** decided by founder; `scripts/paper.py` — three numbers.
+
+---
+
+## 2026-12-10 — And a little less again: `16 9`, `1.18`
+
+**Decision, founder.** *"sitll a bit less"*
+
+Blur **`20 10` → `16 9`** (CSS `14px` → `12px`) and stretch **`1.26, 1.02` → `1.18, 1.02`**. The direction is unchanged;
+the amount is now closer to D-357's starting point than to D-359's extreme.
+
+**Status:** decided by founder; `scripts/paper.py` — three numbers.
