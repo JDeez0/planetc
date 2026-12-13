@@ -42,7 +42,19 @@ OUT = ROOT / "samples/ghost/index.html"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import graphview                                                    # noqa: E402
 
-def _orb(uid, colour, cx, cy, r, key, core_a, mid_a, rim_a, shade_a, inner_a, ring_w=1.5):
+def _side_light(uid, index):
+    """An angle for one light, from the figure's own id — **irregular, and the same every time**.
+
+    The founder asked for light arriving from "different random sides", and a true random would be
+    wrong here: the page is regenerated on every change, so a random angle would move the planet's
+    lighting every time the file was built (D-271 records what a date-dependent drawing cost). Deriving
+    the angle from the id gives the look of chance with none of the drift — `7A`, `8A`, `8B` and `12A`
+    each get their own lighting and each keeps it."""
+    base = sum(ord(c) for c in uid) * 37
+    return (base + index * 131) % 360
+
+
+def _orb(uid, colour, cx, cy, r, key, core_a, mid_a, rim_a, shade_a, lights, ring_w=1.5):
     """**A body in three gradients** (founder, 10 Dec). One function, so the sun and the planets are made
     the same way and differ only in their numbers:
 
@@ -58,8 +70,26 @@ def _orb(uid, colour, cx, cy, r, key, core_a, mid_a, rim_a, shade_a, inner_a, ri
     core = _mix(colour, "#000000", core_a)
     mid = _mix(colour, "#000000", mid_a)
     rim = _mix(colour, "#000000", rim_a)
-    s0, s1, s2 = shade_a
-    i0, i1 = inner_a
+    s1, s2 = shade_a[1], shade_a[2]
+    # one gradient per light, each travelling in from its own side
+    light_defs, light_shapes = "", ""
+    for n, (angle, strength) in enumerate(lights):
+        rad = math.radians(angle)
+        dx, dy = math.cos(rad), math.sin(rad)
+        x1, y1 = 0.5 - 0.5 * dx, 0.5 - 0.5 * dy
+        x2, y2 = 0.5 + 0.5 * dx, 0.5 + 0.5 * dy
+        light_defs += (
+            f'<linearGradient id="{key}lit{n}-{uid}" x1="{x1:g}" y1="{y1:g}" '
+            f'x2="{x2:g}" y2="{y2:g}">'
+            f'<stop offset="0" stop-color="{colour}" stop-opacity="{strength:g}"/>'
+            f'<stop offset="0.5" stop-color="{colour}" stop-opacity="{strength * 0.3:g}"/>'
+            f'<stop offset="1" stop-color="{colour}" stop-opacity="0"/>'
+            f'</linearGradient>'
+        )
+        light_shapes += (
+            f'<rect x="{cx - r:g}" y="{cy - r:g}" width="{2 * r:g}" height="{2 * r:g}" '
+            f'fill="url(#{key}lit{n}-{uid})" clip-path="url(#{key}clip-{uid})"/>'
+        )
     return (
         f'<defs>'
         f'<radialGradient id="{key}-{uid}" cx="0.34" cy="0.26" fx="0.28" fy="0.18" r="0.92">'
@@ -73,17 +103,12 @@ def _orb(uid, colour, cx, cy, r, key, core_a, mid_a, rim_a, shade_a, inner_a, ri
         f'<stop offset="0.55" stop-color="#000000" stop-opacity="{s1:g}"/>'
         f'<stop offset="1" stop-color="#000000" stop-opacity="{s2:g}"/>'
         f'</linearGradient>'
-        f'<linearGradient id="{key}inner-{uid}" x1="0" y1="1" x2="0.85" y2="0.1">'
-        f'<stop offset="0" stop-color="{colour}" stop-opacity="{i0:g}"/>'
-        f'<stop offset="0.5" stop-color="{colour}" stop-opacity="{i1:g}"/>'
-        f'<stop offset="1" stop-color="{colour}" stop-opacity="0"/>'
-        f'</linearGradient>'
+        f'{light_defs}'
         f'</defs>'
         f'<circle cx="{cx:g}" cy="{cy:g}" r="{r:g}" fill="url(#{key}-{uid})"/>'
         f'<rect x="{cx - r:g}" y="{cy - r:g}" width="{2 * r:g}" height="{2 * r:g}" '
         f'fill="url(#{key}shade-{uid})" clip-path="url(#{key}clip-{uid})"/>'
-        f'<rect x="{cx - r:g}" y="{cy - r:g}" width="{2 * r:g}" height="{2 * r:g}" '
-        f'fill="url(#{key}inner-{uid})" clip-path="url(#{key}clip-{uid})"/>'
+        f'{light_shapes}'
         f'<circle cx="{cx:g}" cy="{cy:g}" r="{r:g}" fill="none" stroke="{colour}" '
         f'stroke-width="{ring_w:g}" opacity="0.9"/>'
     )
@@ -91,7 +116,8 @@ def _orb(uid, colour, cx, cy, r, key, core_a, mid_a, rim_a, shade_a, inner_a, ri
 
 def _sun_orb(uid, planet, cx, cy, r):
     """The star: the form above at its gentler numbers (D-340…D-342)."""
-    return _orb(uid, planet, cx, cy, r, "sun", 0.22, 0.58, 0.90, (0.1, 0.28, 0.66), (0.5, 0.14))
+    return _orb(uid, planet, cx, cy, r, "sun", 0.22, 0.58, 0.90, (0.1, 0.28, 0.66),
+                [(-47, 0.5)])
 
 
 def _mix(hex_a, hex_b, amount):
@@ -2710,8 +2736,15 @@ def main(argv):
                             f'transform="rotate({turn + 360 / rays * i:g} {px:g} {py:g})"/>'
                         )
                 else:
-                    body.append(_orb(f"{uid}-planet", born_colour, px, py, born / 2, "planet",
-                                     0.35, 0.68, 0.94, (0.1, 0.45, 0.85), (0.62, 0.20)))
+                    # **darker again, and lit from three sides of its own** (founder, 10 Dec): each
+                    # planet draws its angles from its own figure id, so no two are lit alike and none
+                    # of them changes when the page is rebuilt
+                    pkey = f"{uid}-planet"
+                    body.append(_orb(pkey, born_colour, px, py, born / 2, "planet",
+                                     0.45, 0.78, 0.96, (0.1, 0.55, 0.9),
+                                     [(_side_light(pkey, 0), 0.62),
+                                      (_side_light(pkey, 1), 0.34),
+                                      (_side_light(pkey, 2), 0.18)]))
                 # the note belongs to its own item. Appending a sentence here put "styled as the
                 # System's planets are" on the one screen whose planet is not (11A).
                 notes.append(item[2] or "")

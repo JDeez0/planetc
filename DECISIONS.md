@@ -8974,3 +8974,25 @@ three arc screens (`8A…8C`) and the main screen (`12A`).
 
 **Status:** decided by founder; `scripts/paper.py` — `_orb` generalised, `_sun_orb` a thin wrapper, the planet's two
 gradients replaced by one call.
+
+---
+
+## 2026-12-10 — The planet is darker again and lit from three sides of its own
+
+**Decision, founder.** *"gradient on the planet still more dark and coming from different random sides"*
+
+Two changes to the planet only:
+
+- **Darker again**: the body's three stops go `0.35 · 0.68 · 0.94` → **`0.45 · 0.78 · 0.96`**, i.e. `#DBAD8B` taken so far
+  toward black that the disc runs **`#785F4C` → `#30261F` → `#090706`**, and the shade deepens to **0.55 · 0.90**.
+- **Lit from different sides, one per light.** `_orb` now takes a *list of lights*, each a direction and a strength, and
+  draws one gradient per light inside the clip. The sun keeps the single light D-342 gave it (−47°, 0.5); **the planet
+  gets three**, at 0.62 · 0.34 · 0.18.
+
+**"Random" is derived, not random.** A genuinely random angle would move every planet's lighting each time the page is
+rebuilt — the same class of fault as the date-dependent drawing D-271 records. `_side_light` takes the angle from
+**the figure's own id** (`sum(ord) * 37`, stepped by 131 per light), so `7A`, `8A`, `8B` and `12A` are each lit
+differently, irregularly, and **identically every build**.
+
+**Status:** decided by founder; `scripts/paper.py` — `_orb` takes a light list, `_side_light` derives the angles, the
+planet passes three.
