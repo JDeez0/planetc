@@ -9238,3 +9238,28 @@ Both are `5A`'s copy, and both are the founder's own words:
 starting, and the offer names its object instead of pointing at one.
 
 **Status:** decided by founder; `COPY.md` and the generated Swift.
+
+---
+
+## 2026-12-10 — `6C`'s background goes further out of focus, quieter, and nearer the camera
+
+**Decision, founder.** *"on 6c make the background blurr morebut also more subtly and less saturated and then make the
+background more zoomed in compared to the foreground (title, line under it, and keyboard obviously). als make the globe
+and microphone signs on the bottom left and right of the keyboard lower because theyre too high right now"*
+
+The sheet behind `6C`'s field takes three effects at once, and the foreground takes none of them:
+
+| | before | now |
+|---|---|---|
+| blur | 7 pt | **12 pt**, and with a `saturate 0.5` pass after it, because blur alone leaves the colours shouting through the softness |
+| scale | 1.0 | **1.12 about the screen's centre**, so the background reads as further away than the field that sits on it |
+| scrim | none | **`color.base` at 0.18** over the blurred group, so the background recedes rather than competes |
+
+The placed words are HTML above the drawing, so they take the same three effects in CSS — inside **a full-size wrapper**,
+because a transformed element becomes the containing block for its absolutely positioned children and without that the
+rows would have re-anchored to the top-left corner.
+
+**The globe and the mic drop 20 pt** (818 → 838), which is where they sit on screen relative to the keys rather than
+floating in the chin's upper edge. The keyboard, the `Title?` line and its rule are untouched.
+
+**Status:** decided by founder; `scripts/paper.py` — the typing block's three effects and one y.

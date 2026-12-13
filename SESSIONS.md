@@ -289,3 +289,4 @@ outcome is a pointer to it, not a second copy of it (D-238).
 | 2026-12-10 | 7B's System sits 40 pt lower | D-354 | `lift` takes a signed offset — `lift-40` — so 7B's sun centre is 274 where 8A's is 234 and 7A's unlifted is 354. The sun, oval and planet move together |
 | 2026-12-10 | `You`, and a sentence that offers to do it | D-355 | C-103 → `We make plans, You take Ws`; C-105 → `Swipe down again or tell me wtm is and I'll make it.`, superseding the word-by-word trims of D-306…D-311 |
 | 2026-12-10 | A comma after `again`, and she makes the plans | D-356 | C-105 → `Swipe down again, or tell me wtm is and I'll make the plans.` |
+| 2026-12-10 | 6C's background goes further out of focus, quieter, nearer | D-357 | Blur 7 → 12 with saturate 0.5, the group scaled 1.12 about centre, and a 0.18 scrim; the HTML rows take the same three effects inside a full-size wrapper. Globe and mic drop 20 pt to 838 |

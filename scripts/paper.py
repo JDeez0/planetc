@@ -1317,14 +1317,30 @@ def main(argv):
                     # above is blurred where it stands — the SVG in a group, the placed words one by one,
                     # because they are HTML in a layer above the drawing — and then two things are drawn on
                     # top of it, in focus: the **keyboard's space, blocked out**, and the **field**.
+                    # **further out of focus, softer, and nearer the camera than the field** (founder,
+                    # 10 Dec): a 12 pt blur with the colour taken out (a `saturate` pass at 0.5), the
+                    # whole group **scaled 1.12 about the screen's centre**, and a thin scrim of the page
+                    # over it so the background recedes instead of competing. The field, the rule and the
+                    # keyboard are drawn after this and are untouched by all three.
                     body[body_mark:] = [
-                        f'<defs><filter id="soften-{uid}" x="-5%" y="-5%" width="110%" height="110%">'
-                        f'<feGaussianBlur stdDeviation="7"/></filter></defs>'
-                        f'<g filter="url(#soften-{uid})">' + "".join(body[body_mark:]) + '</g>'
+                        f'<defs><filter id="soften-{uid}" x="-10%" y="-10%" width="120%" height="120%">'
+                        f'<feGaussianBlur stdDeviation="12"/>'
+                        f'<feColorMatrix type="saturate" values="0.5"/></filter></defs>'
+                        f'<g filter="url(#soften-{uid})" '
+                        f'transform="translate({canvas["width"] / 2:g} {canvas["height"] / 2:g}) '
+                        f'scale(1.12) '
+                        f'translate({-canvas["width"] / 2:g} {-canvas["height"] / 2:g})">'
+                        + "".join(body[body_mark:]) + '</g>'
+                        f'<rect x="0" y="0" width="{canvas["width"]:g}" height="{canvas["height"]:g}" '
+                        f'fill="{base}" opacity="0.18"/>'
                     ]
+                    # the placed words are HTML above the drawing, so they take the same three effects in
+                    # CSS — and a full-size wrapper, because a transformed element becomes the containing
+                    # block for its absolutely positioned children
                     texts[text_mark:] = [
-                        t.replace('style="top:', 'style="filter:blur(7px); top:', 1)
-                        for t in texts[text_mark:]
+                        f'<div style="position:absolute; inset:0; filter:blur(12px) saturate(0.5); '
+                        f'transform:scale(1.12); transform-origin:50% 50%">'
+                        + "".join(texts[text_mark:]) + '</div>'
                     ]
                     # **the keyboard's own height, measured** (founder, 10 Dec): its platter top sits at
                     # 546 on this screen, so it takes 328 pt — not the 336 that was standing in for a
@@ -1383,7 +1399,7 @@ def main(argv):
                     key(margin + 92.7 + 6, rows_top + 162, 191.3, "space", "letter", 16.0)
                     key(margin + 92.7 + 6 + 191.3 + 6, rows_top + 162, 93.0, "return", "special", 15.0)
                     # the chin: the system's globe and mic, then the home indicator
-                    chin_y = rows_top + 162 + key_h + 15
+                    chin_y = rows_top + 162 + key_h + 35   # **lower than iOS draws them** (founder, 10 Dec)
                     body.append(f'<text x="30" y="{chin_y:g}" text-anchor="middle" fill="{glyph}" '
                                 f'font-family="-apple-system, system-ui, sans-serif" font-size="20" '
                                 f'opacity="0.8">🌐</text>')
