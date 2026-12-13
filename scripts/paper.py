@@ -56,7 +56,7 @@ def _side_light(uid, index):
 
 def _orb(uid, colour, cx, cy, r, key, core_a, mid_a, rim_a, shade_a, lights, ring_w=1.5,
          fast=False, ring_a=0.0, ring_colour=None, ring_opacity=0.9,
-         rim_target="#000000", body_at=None):
+         rim_target="#000000", body_at=None, shade_colour="#000000", shade_angle=None):
     """**A body in three gradients** (founder, 10 Dec). One function, so the sun and the planets are made
     the same way and differ only in their numbers and in their flags:
 
@@ -80,6 +80,8 @@ def _orb(uid, colour, cx, cy, r, key, core_a, mid_a, rim_a, shade_a, lights, rin
     else:
         body_mid, body_rim = (0.18, 0.5) if fast else (0.42, 1.0)
     shade_from, shade_mid, shade_deep = (0.02, 0.3, 0.7) if fast else (0.1, 0.55, 1.0)
+    if shade_angle is None:
+        shade_angle = 45.0
     light_dim, light_gone = (0.18, 0.5) if fast else (0.5, 1.0)
     light_dim_ratio = 0.35 if fast else 0.3
 
@@ -108,10 +110,10 @@ def _orb(uid, colour, cx, cy, r, key, core_a, mid_a, rim_a, shade_a, lights, rin
         + (f'<stop offset="1" stop-color="{rim}"/>' if body_rim < 1.0 else '')
     )
     shade = (
-        f'<stop offset="{shade_from:g}" stop-color="#000000" stop-opacity="0"/>'
-        f'<stop offset="{shade_mid:g}" stop-color="#000000" stop-opacity="{s1:g}"/>'
-        f'<stop offset="{shade_deep:g}" stop-color="#000000" stop-opacity="{s2:g}"/>'
-        + (f'<stop offset="1" stop-color="#000000" stop-opacity="{s2:g}"/>' if fast else '')
+        f'<stop offset="{shade_from:g}" stop-color="{shade_colour}" stop-opacity="0"/>'
+        f'<stop offset="{shade_mid:g}" stop-color="{shade_colour}" stop-opacity="{s1:g}"/>'
+        f'<stop offset="{shade_deep:g}" stop-color="{shade_colour}" stop-opacity="{s2:g}"/>'
+        + (f'<stop offset="1" stop-color="{shade_colour}" stop-opacity="{s2:g}"/>' if fast else '')
     )
 
     return (
@@ -119,7 +121,10 @@ def _orb(uid, colour, cx, cy, r, key, core_a, mid_a, rim_a, shade_a, lights, rin
         f'<radialGradient id="{key}-{uid}" cx="0.34" cy="0.26" fx="0.28" fy="0.18" r="0.92">{body}'
         f'</radialGradient>'
         f'<clipPath id="{key}clip-{uid}"><circle cx="{cx:g}" cy="{cy:g}" r="{r:g}"/></clipPath>'
-        f'<linearGradient id="{key}shade-{uid}" x1="0" y1="0" x2="1" y2="1">{shade}'
+        f'<linearGradient id="{key}shade-{uid}" x1="{0.5 - 0.5 * math.cos(math.radians(shade_angle)):g}" '
+        f'y1="{0.5 - 0.5 * math.sin(math.radians(shade_angle)):g}" '
+        f'x2="{0.5 + 0.5 * math.cos(math.radians(shade_angle)):g}" '
+        f'y2="{0.5 + 0.5 * math.sin(math.radians(shade_angle)):g}">{shade}'
         f'</linearGradient>'
         f'{light_defs}'
         f'</defs>'
@@ -138,8 +143,14 @@ def _sun_orb(uid, planet, cx, cy, r):
     # **its ring is a touch brighter and more saturated than the colourway itself** (founder,
     # 10 Dec): the pure hue pushed toward a cleaner blue and drawn at full opacity, so the star's edge
     # stays the one fully-lit line on the screen
+    # **the star's two directions are its own, and its dark side is not dark** (founder, 10 Dec): the
+    # light arrives from an angle derived from the figure's id and the shade falls from a second one, so
+    # no two screens are lit alike and none of them changes when the page is rebuilt (D-344's rule). The
+    # shade itself is **an ultralight chartreuse, almost white** rather than black — the far side of the
+    # star is lit, not shadowed, which is what makes it read as a star rather than as a sphere.
     return _orb(uid, planet, cx, cy, r, "sun", 0.22, 0.58, 0.90, (0.1, 0.28, 0.66),
-                [(-47, 0.5)], ring_colour=_mix(planet, "#3F7FFF", 0.4), ring_opacity=1.0)
+                [(_side_light(uid, 0), 0.5)], ring_colour=_mix(planet, "#3F7FFF", 0.4),
+                ring_opacity=1.0, shade_colour="#F0FFD6", shade_angle=_side_light(uid, 3))
 
 
 def _mix(hex_a, hex_b, amount):
@@ -2715,6 +2726,10 @@ def main(argv):
                 # the planet is born in the colour S5b chose — the picker's red — so the plan that was
                 # just made and the body that appears from it are visibly the same thing (D-203)
                 born_colour = token(tokens, "color.sheetPlan", "#DBAD8B")   # the same orange as its sheet (D-213)
+                # **the burst speaks in the planet's outline colour, not its body colour** (founder,
+                # 10 Dec): the ring the body wears and the rays it throws are one colour, so a planet
+                # coming apart reads as the same object in two states
+                burst_colour = _mix(born_colour, "#2A0A0D", 0.33)
                 uid = f"{beat_id}-born"             # unique per screen, as above (D-271)
                 # **the planet is made the way the star is, harder** (founder, 10 Dec): the same three
                 # gradients — a body with its light in a corner, a diagonal shade, and a second light in
@@ -2747,14 +2762,14 @@ def main(argv):
                         dash = 2 * math.pi * rr * ring_arc
                         body.append(
                             f'<circle cx="{px:g}" cy="{py:g}" r="{rr:g}" fill="none" '
-                            f'stroke="{born_colour}" stroke-width="{weight:g}" stroke-linecap="round" '
+                            f'stroke="{burst_colour}" stroke-width="{weight:g}" stroke-linecap="round" '
                             f'stroke-dasharray="{dash:g} {2 * math.pi * rr * 2:g}" '
                             f'transform="rotate({ring_turn * i:g} {px:g} {py:g})"/>'
                         )
                     for i in range(rays):
                         body.append(
                             f'<line x1="{px:g}" y1="{py - inner:g}" x2="{px:g}" y2="{py - inner - length:g}" '
-                            f'stroke="{born_colour}" stroke-width="{weight:g}" stroke-linecap="round" '
+                            f'stroke="{burst_colour}" stroke-width="{weight:g}" stroke-linecap="round" '
                             f'transform="rotate({turn + 360 / rays * i:g} {px:g} {py:g})"/>'
                         )
                 else:

@@ -9120,3 +9120,28 @@ black rather than into the page's own black — which keeps the planet in its ow
 follows the same target, so the edge is `#A17761` rather than the grey-brown it became when mixed toward black.
 
 **Status:** decided by founder; `scripts/paper.py` — two parameters on `_orb`, two arguments at the planet's call.
+
+---
+
+## 2026-12-10 — The burst wears the planet's edge, the star's shadow goes pale, and both directions come from the id
+
+**Decision, founder.** *"adjust the burst on 8c color to match the outline of the planet. also also make the blackpart of
+the sun not black but instead ultralight-almost white chartreuse. and randomized direction of the two gradients"*
+
+Three changes, one of them a reversal of what the star was:
+
+1. **`8C`'s burst is the planet's outline colour.** The rays and rings of the vanish were `born_colour` `#DBAD8B`; they
+   now take the same `_mix(born_colour, #2A0A0D, 0.33)` the body's ring wears — **`#A17761`** — so the planet and the
+   pieces it comes apart into are visibly one object.
+2. **The star's shade is no longer black.** It is **`#F0FFD6`**, an ultralight chartreuse almost white, at the same
+   stops (0 · 0.28 · 0.66). The far side of the star is therefore **lit rather than shadowed** — the disc reads as a
+   light source with a bright counter-side instead of a sphere with a dark half. The planet keeps its black shade
+   (`shade_colour` defaults to black and only the sun passes the chartreuse).
+3. **Both gradients get their direction from the figure's id.** The shade was a fixed 45°; it and the light are now
+   `_side_light(uid, n)` angles, so `3A`, `4A`, `8A` and `8C` each light and shade their sun differently — irregular, and
+   identical on every build, which is the rule D-344 set for the planet's lights.
+
+`_orb` carries both as parameters: **`shade_colour`** and **`shade_angle`**. The planet passes neither.
+
+**Status:** decided by founder; `scripts/paper.py` — one derived colour for the burst, two parameters on `_orb`, the sun's
+call.
