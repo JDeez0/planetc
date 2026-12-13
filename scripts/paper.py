@@ -148,8 +148,12 @@ def _sun_orb(uid, planet, cx, cy, r):
     # no two screens are lit alike and none of them changes when the page is rebuilt (D-344's rule). The
     # shade itself is **an ultralight chartreuse, almost white** rather than black — the far side of the
     # star is lit, not shadowed, which is what makes it read as a star rather than as a sphere.
-    return _orb(uid, planet, cx, cy, r, "sun", 0.22, 0.58, 0.90, (0.1, 0.28, 0.66),
-                [(_side_light(uid, 0), 0.5)], ring_colour=_mix(planet, "#3F7FFF", 0.4),
+    # **the star is blue again, and more so** (founder, 10 Dec): the three body stops come back toward
+    # the colourway — 0.22 · 0.58 · 0.90 became **0.05 · 0.35 · 0.72** — and the light it carries is
+    # stronger (0.5 → 0.7). The chartreuse shade stays, so the far side is still lit rather than dark;
+    # what changes is how much blue there is to be lit.
+    return _orb(uid, planet, cx, cy, r, "sun", 0.05, 0.35, 0.72, (0.1, 0.28, 0.66),
+                [(_side_light(uid, 0), 0.7)], ring_colour=_mix(planet, "#3F7FFF", 0.4),
                 ring_opacity=1.0, shade_colour="#F0FFD6", shade_angle=_side_light(uid, 3))
 
 

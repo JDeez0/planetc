@@ -9145,3 +9145,24 @@ Three changes, one of them a reversal of what the star was:
 
 **Status:** decided by founder; `scripts/paper.py` — one derived colour for the burst, two parameters on `_orb`, the sun's
 call.
+
+---
+
+## 2026-12-10 — The star is blue again, and more so
+
+**Decision, founder.** *"on the sub make the blue way moreso"*
+
+The sun's three body stops come back toward its own colourway, and the light it carries gets stronger:
+
+| | was | now |
+|---|---|---|
+| core | `#476EBA` (0.22) | **`#5686E3`** (0.05) |
+| mid at 0.42 | `#263B64` (0.58) | **`#3B5C9B`** (0.35) |
+| rim | `#090E18` (0.90) | **`#192743`** (0.72) |
+| the light it carries | 0.5 | **0.7** |
+
+The pale chartreuse shade and the ring stay exactly as D-351 left them: the far side is still lit rather than dark, and
+what has changed is **how much blue there is to be lit**. The fall-off keeps the sun's timing (D-346) — mid at 0.42, rim
+at the edge — so the planet's fast curve is untouched.
+
+**Status:** decided by founder; `scripts/paper.py` — four numbers in `_sun_orb`.
