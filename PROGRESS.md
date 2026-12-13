@@ -155,15 +155,15 @@ as the create form (`BRIEFS.md` B1, `D-249`). What replaced them, in this order:
 1. **The way out of Gen's screen, and then the plan sheet's own fourteen edges.** `5A` is Gen's
    introduction and **leads nowhere** (`D-285`): it has no edge out, and the sheet it precedes —
    `6A…6N` since the renumber — has no edge in. Those two hand-offs are the founder's next narration,
-   and the thirteen panels behind them (`6F…6Q`) are the block after it: each opens **over** the
+   and the twelve panels behind them (`6G…6R`) are the block after it: each opens **over** the
    sheet, which stays whole and dimmed behind it (`D-282`), so every one of them is `6A → panel` and
-   `panel → 6A`, never a chain leading away. **17 of 35 screens have no line to them** today (the thirteen sheet panels, `6C`, `6D`, `6E` and the copy at
+   `panel → 6A`, never a chain leading away. **18 of 36 screens have no line to them** today (the twelve sheet panels, `6C`…`6F` and the copy at
    the foot), and the canvas's legend prints them from the edges rather than from a list.
 2. **The registers, which read 0% while the work does not.** `USER-FACING.md` 0/172 locked,
    `INVENTORY.md` 0/83 wireframes done, `COPY.md` 0 `chosen`, and the current-truth table in
    `DECISIONS.md` still stops at **D-120** — 167 entries have no truth row, including `INV-016`'s
    waiver of `INV-001` and the whole `D-249` economy change. Nothing from 8–10 Dec was written back.
-3. **One Codemagic run**, to bring `6B…6Q`, `11A`, `11B` and `12A` into Swift for the first time.
+3. **One Codemagic run**, to bring `6B…6R`, `11A`, `11B` and `12A` into Swift for the first time.
    None of them has ever been rendered, and every precision claim on them was measured against the
    sheet's browser font, which `DESIGN.md` §5 says lies about metrics, colour and glow.
 

@@ -8716,3 +8716,32 @@ Frame 6 is seventeen screens in four lines.
 **Status:** decided by founder; `scripts/paper.py` and `design/graph.json`. One fault found on the way: `_theme`'s new
 `label` role collided with the *preset's* name for itself, so every panel's caption had been printing a hex where its
 palette letter should be — the colour is now `label_ink` and the captions read `palette D · outline only, no fill` again.
+
+---
+
+## 2026-12-10 — A second return: the sheet with both text fields in it
+
+**Decision, founder.** *"after description the next screen screen f should be going back to the main planet creation
+screen witht he description filled in and then the next going to charge, then time menus, then gate"*
+
+The series gains its second return and the panels move one letter:
+
+| | |
+|---|---|
+| `6C` | the title being typed — form blurred, keyboard up |
+| `6D` | the sheet back, `study` alone in the Title band |
+| `6E` | the description being typed — the same moment, one section up |
+| **`6F`** | **the sheet back again, `study` and `math`, each alone in its own band** |
+| `6G` | charge |
+| `6H…6P` | the time card and its menus |
+| `6Q 6R` | the gate and its menu |
+
+So **each text field's typing screen is followed by the sheet returning with that field filled**, and the form climbs from
+there: charge, then time, then gate. `math` is the demonstrated description (C-072), `study` the demonstrated title
+(C-071) — the two words the sheet has carried since 8 Dec, now arriving in the order the narration reaches them.
+
+Frame 6 is **eighteen screens in four lines**; the presets followed their panels once more (A `6M 6O 6Q`, B `6N 6R`,
+C `6I 6K`, D `6G 6J`).
+
+**Status:** decided by founder; `scripts/paper.py`, `design/graph.json`, and `PROGRESS.md`'s counts — 36 screens, 18 with
+no line to them.

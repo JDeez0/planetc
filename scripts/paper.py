@@ -204,7 +204,11 @@ BEATS = [
     # **the title being typed** (founder, 10 Dec): the sheet stays exactly where it is and the form behind
     # the field is **blurred**, the iOS keyboard's space is **blocked out** at the foot, and the field is
     # one line above it — `Title?` and an orange rule, the same shape as 5A's prompt.
-    ("6F", "charge", [("panel", "plan.sheet", None, "charge"),
+    # **the sheet again, with the description in it** (founder, 10 Dec): the second return — the person
+    # has typed both text fields, and both now sit alone in their bands: `study` and `math`.
+    ("6F", "sheetDescriptionTyped", [("sheet", "plan.sheet", "C-013", "6F"),
+                                      ("marker", None, "`study` and `math`, each alone in its own section")]),
+    ("6G", "charge", [("panel", "plan.sheet", None, "charge"),
                        ("marker", None, "the charge: a wheel of three, the value in force centred")]),
     ("7A", "planetBorn", [
         ("born", None, "the planet arriving around the sun"),
@@ -267,27 +271,27 @@ BEATS = [
                          ("blob", None, ""),
                          ("prompt", None, None),
                          ("tabbar", None)]),
-    ("6G", "timeOneOff", [("panel", "plan.sheet", None, "timeOneOff"),
+    ("6H", "timeOneOff", [("panel", "plan.sheet", None, "timeOneOff"),
                            ("marker", None, "one time, due date off — the due line greyed, not gone")]),
-    ("6H", "timeOneOn", [("panel", "plan.sheet", None, "timeOneOn"),
+    ("6I", "timeOneOn", [("panel", "plan.sheet", None, "timeOneOn"),
                           ("marker", None, "one time, due date on — the date and time in force")]),
-    ("6I", "datePicker", [("panel", "plan.sheet", None, "datePicker"),
+    ("6J", "datePicker", [("panel", "plan.sheet", None, "datePicker"),
                            ("marker", None, "the month view: today, and the future. Weekday initials are C-048, unwritten")]),
-    ("6J", "timePicker", [("panel", "plan.sheet", None, "timePicker"),
+    ("6K", "timePicker", [("panel", "plan.sheet", None, "timePicker"),
                            ("marker", None, "the time wheel, 11:59 pm by default")]),
-    ("6K", "repeatLocked", [("panel", "plan.sheet", None, "repeatLocked"),
+    ("6L", "repeatLocked", [("panel", "plan.sheet", None, "repeatLocked"),
                              ("marker", None, "repeat with Streak on — locked at 7 days + all lost")]),
-    ("6L", "repeatUnlocked", [("panel", "plan.sheet", None, "repeatUnlocked"),
+    ("6M", "repeatUnlocked", [("panel", "plan.sheet", None, "repeatUnlocked"),
                                ("marker", None, "repeat with Streak off — goal and punishment become the person's")]),
-    ("6M", "punishmentOptions", [("panel", "plan.sheet", None, "punishmentOptions"),
+    ("6N", "punishmentOptions", [("panel", "plan.sheet", None, "punishmentOptions"),
                                   ("marker", None, "what a missed turn can cost: three options")]),
-    ("6N", "goalOptions", [("panel", "plan.sheet", None, "goalOptions"),
+    ("6O", "goalOptions", [("panel", "plan.sheet", None, "goalOptions"),
                             ("marker", None, "the goal as a value wheel, its period button beside it")]),
-    ("6O", "unitsMenu", [("panel", "plan.sheet", None, "unitsMenu"),
+    ("6P", "unitsMenu", [("panel", "plan.sheet", None, "unitsMenu"),
                           ("marker", None, "the goal's unit menu: four periods to commit over")]),
-    ("6P", "gateSet", [("panel", "plan.sheet", None, "gateSecond"),
+    ("6Q", "gateSet", [("panel", "plan.sheet", None, "gateSecond"),
                         ("marker", None, "one gate set, and the field below it that opens the next one")]),
-    ("6Q", "gateOptions", [("panel", "plan.sheet", None, "gateOptions"),
+    ("6R", "gateOptions", [("panel", "plan.sheet", None, "gateOptions"),
                             ("marker", None, "the gate menu: the three things a dub can be made to answer")]),
 ]
 
@@ -891,6 +895,8 @@ def main(argv):
                     "6C": dict(colour=True, typing="title", title=None, description=None),
                     "6D": dict(colour=True, typing=None, title="study", description=None),
                     "6E": dict(colour=True, typing="description", title="study", description=None),
+                    "6F": dict(colour=True, typing=None, title="study",
+                               description=words.get("C-072", "math")),
                 }
                 stage = STAGE.get(which, dict(colour=True, typing=None, title=None, description=None))
                 filled = stage["colour"]              # the plan whose colour was chosen
