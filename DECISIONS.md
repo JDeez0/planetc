@@ -8685,3 +8685,34 @@ D `6I 6N`.
 
 **Status:** decided by founder; `scripts/paper.py` and `design/graph.json`. `PROGRESS.md`'s counts follow: 35 screens,
 17 with no line to them.
+
+---
+
+## 2026-12-10 — The labels are one grey that carries the planet's colour, and the order runs up the form
+
+**Decision, founder.** *"make the description and title labels the same darker color that the \"gate?\" and time\" etc
+labels are. and all those labels should change color based on the planet theme color selected. but should be mostly just
+a grey tone. continue withe everything, including all of the ordering of the slides correctly like i asked"*
+
+**One label role, derived from the tone.** Every section label — `Gate?`, `Time?`, `charge`, `Description?`, `Title?`,
+and every panel's title and row label — is `_mix(tone, #8E8E96, 0.72)`: **72 % of a neutral grey, 28 % of the colour the
+planet was chosen in**. So the labels agree with each other, sit darker than any value, and move with the theme:
+
+| sheet | label ink |
+|---|---|
+| `6A`, the app's blue `#B6C8D8` | **`#999EA8`** — a cool grey |
+| `6B` and every orange sheet | **`#A49793`** — a warm grey |
+
+Values and controls keep `ink` (`#D0D0D3`), so the two ranks of word on a panel cannot swap places.
+
+**And the order now runs up the form**, which is the order the narration fills it in: after the title and the description
+(the two text fields, bottom of the sheet) the series climbs — **charge · time · gate** — each field followed by the
+screens it opens. `6A → 6B → 6C` (title typed) `→ 6D` (the sheet, `study` in place) `→ 6E` (description typed) `→ 6F`
+charge `→ 6G…6O` the time card and its menus `→ 6P 6Q` the gate and its menu.
+
+The presets followed their panels, not their numbers: **A** `6P 6M 6O`, **B** `6Q 6N`, **C** `6H 6L`, **D** `6F 6I`.
+Frame 6 is seventeen screens in four lines.
+
+**Status:** decided by founder; `scripts/paper.py` and `design/graph.json`. One fault found on the way: `_theme`'s new
+`label` role collided with the *preset's* name for itself, so every panel's caption had been printing a hex where its
+palette letter should be — the colour is now `label_ink` and the captions read `palette D · outline only, no fill` again.

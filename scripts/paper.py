@@ -109,6 +109,10 @@ def _theme(tone, base, preset="B"):
         "hair": _mix(tone, base, p["hair"]),
         "glow": _mix(tone, base, 0.70),
         "glow_opacity": p["glow"],
+        # **the section labels** (founder, 10 Dec): mostly a grey, carrying a little of the colour the
+        # planet was chosen in — so `Gate?` and `Time?` sit at one value on every sheet and shift with
+        # the theme rather than being a fixed ink.
+        "label_ink": _mix(tone, "#8E8E96", 0.72),
         "ink": _mix("#F2F2F5", base, 0.14),
         "ink_muted": _mix("#F2F2F5", base, 0.52),
     }
@@ -178,8 +182,21 @@ BEATS = [
     # **the sheet comes back with the title in it** (founder, 10 Dec): the person has typed, the keyboard
     # is gone, and the Title section holds what they wrote — `study`, our example planet — centred in
     # its band with no label and no box. Nothing else on the form has been filled yet.
+    # **the title being typed** (founder, 10 Dec): the sheet stays exactly where it is and the form behind
+    # the field is **blurred**, the iOS keyboard's space is **blocked out** at the foot, and the field is
+    # one line above it — `Title?` and an orange rule, the same shape as 5A's prompt.
+    ("6C", "titleTyping", [("sheet", "plan.sheet", "C-013", "6C"),
+                            ("marker", None, "the form out of focus behind the field; the keyboard is 336 pt of blocked space")]),
+    # Ordered by the box's own sections — colour, gate, time, charge — and every select shows both its
+    # state and the options it opens (founder, 8 Dec). State and options are separate variants because
+    # they answer different questions: what it looks like when set, and what can be chosen.
+    # **the sheet comes back with the title in it** (founder, 10 Dec): the person has typed, the keyboard
+    # is gone, and the Title section holds what they wrote — `study`, our example planet — centred in
+    # its band with no label and no box. Nothing else on the form has been filled yet.
     ("6D", "sheetTitleTyped", [("sheet", "plan.sheet", "C-013", "6D"),
                                 ("marker", None, "`study` sits alone in the middle of the Title section")]),
+    # **and then the next field up the list** (founder, 10 Dec): the same moment as 6C, for the
+    # Description — the form blurred, the keyboard up, `Description` over its rule.
     # **and then the next field up the list** (founder, 10 Dec): the same moment as 6C, for the
     # Description — the form blurred, the keyboard up, `Description` over its rule.
     ("6E", "descriptionTyping", [("sheet", "plan.sheet", "C-013", "6E"),
@@ -187,31 +204,7 @@ BEATS = [
     # **the title being typed** (founder, 10 Dec): the sheet stays exactly where it is and the form behind
     # the field is **blurred**, the iOS keyboard's space is **blocked out** at the foot, and the field is
     # one line above it — `Title?` and an orange rule, the same shape as 5A's prompt.
-    ("6C", "titleTyping", [("sheet", "plan.sheet", "C-013", "6C"),
-                            ("marker", None, "the form out of focus behind the field; the keyboard is 336 pt of blocked space")]),
-    ("6F", "gateSet", [("panel", "plan.sheet", None, "gateSecond"),
-                        ("marker", None, "one gate set, and the field below it that opens the next one")]),
-    ("6G", "gateOptions", [("panel", "plan.sheet", None, "gateOptions"),
-                            ("marker", None, "the gate menu: the three things a dub can be made to answer")]),
-    ("6H", "timeOneOff", [("panel", "plan.sheet", None, "timeOneOff"),
-                           ("marker", None, "one time, due date off — the due line greyed, not gone")]),
-    ("6I", "timeOneOn", [("panel", "plan.sheet", None, "timeOneOn"),
-                          ("marker", None, "one time, due date on — the date and time in force")]),
-    ("6J", "datePicker", [("panel", "plan.sheet", None, "datePicker"),
-                           ("marker", None, "the month view: today, and the future. Weekday initials are C-048, unwritten")]),
-    ("6K", "timePicker", [("panel", "plan.sheet", None, "timePicker"),
-                           ("marker", None, "the time wheel, 11:59 pm by default")]),
-    ("6L", "repeatLocked", [("panel", "plan.sheet", None, "repeatLocked"),
-                             ("marker", None, "repeat with Streak on — locked at 7 days + all lost")]),
-    ("6M", "repeatUnlocked", [("panel", "plan.sheet", None, "repeatUnlocked"),
-                               ("marker", None, "repeat with Streak off — goal and punishment become the person's")]),
-    ("6N", "punishmentOptions", [("panel", "plan.sheet", None, "punishmentOptions"),
-                                  ("marker", None, "what a missed turn can cost: three options")]),
-    ("6O", "goalOptions", [("panel", "plan.sheet", None, "goalOptions"),
-                            ("marker", None, "the goal as a value wheel, its period button beside it")]),
-    ("6P", "unitsMenu", [("panel", "plan.sheet", None, "unitsMenu"),
-                          ("marker", None, "the goal's unit menu: four periods to commit over")]),
-    ("6Q", "charge", [("panel", "plan.sheet", None, "charge"),
+    ("6F", "charge", [("panel", "plan.sheet", None, "charge"),
                        ("marker", None, "the charge: a wheel of three, the value in force centred")]),
     ("7A", "planetBorn", [
         ("born", None, "the planet arriving around the sun"),
@@ -274,6 +267,28 @@ BEATS = [
                          ("blob", None, ""),
                          ("prompt", None, None),
                          ("tabbar", None)]),
+    ("6G", "timeOneOff", [("panel", "plan.sheet", None, "timeOneOff"),
+                           ("marker", None, "one time, due date off — the due line greyed, not gone")]),
+    ("6H", "timeOneOn", [("panel", "plan.sheet", None, "timeOneOn"),
+                          ("marker", None, "one time, due date on — the date and time in force")]),
+    ("6I", "datePicker", [("panel", "plan.sheet", None, "datePicker"),
+                           ("marker", None, "the month view: today, and the future. Weekday initials are C-048, unwritten")]),
+    ("6J", "timePicker", [("panel", "plan.sheet", None, "timePicker"),
+                           ("marker", None, "the time wheel, 11:59 pm by default")]),
+    ("6K", "repeatLocked", [("panel", "plan.sheet", None, "repeatLocked"),
+                             ("marker", None, "repeat with Streak on — locked at 7 days + all lost")]),
+    ("6L", "repeatUnlocked", [("panel", "plan.sheet", None, "repeatUnlocked"),
+                               ("marker", None, "repeat with Streak off — goal and punishment become the person's")]),
+    ("6M", "punishmentOptions", [("panel", "plan.sheet", None, "punishmentOptions"),
+                                  ("marker", None, "what a missed turn can cost: three options")]),
+    ("6N", "goalOptions", [("panel", "plan.sheet", None, "goalOptions"),
+                            ("marker", None, "the goal as a value wheel, its period button beside it")]),
+    ("6O", "unitsMenu", [("panel", "plan.sheet", None, "unitsMenu"),
+                          ("marker", None, "the goal's unit menu: four periods to commit over")]),
+    ("6P", "gateSet", [("panel", "plan.sheet", None, "gateSecond"),
+                        ("marker", None, "one gate set, and the field below it that opens the next one")]),
+    ("6Q", "gateOptions", [("panel", "plan.sheet", None, "gateOptions"),
+                            ("marker", None, "the gate menu: the three things a dub can be made to answer")]),
 ]
 
 # What each primary screen is for, in one line — the row header's third line (D-234). The variants
@@ -1115,7 +1130,7 @@ def main(argv):
                             # with nothing typed, the label sits in the middle of its band; with words
                             # typed, the words sit there alone — no label, no box, nothing to the left.
                             word = value if value else label
-                            colour_here = typed if value else ink
+                            colour_here = typed if value else th["label_ink"]
                             texts.append(
                                 f'<div class="copy" style="top:{y + (sec_here - s_here * 1.41) / 2:g}px; '
                                 f'left:{rail_l_sheet:g}px; width:{rail_r_sheet - rail_l_sheet:g}px; '
@@ -1139,7 +1154,8 @@ def main(argv):
                             f'<div class="prow" style="top:{y:g}px; left:{rail_l_sheet:g}px;'
                             f' width:{rail_r_sheet - rail_l_sheet:g}px; height:{sec_here:g}px;'
                             f' padding-right:0px">'
-                            f'<span class="lab" style="flex:0 0 {lab_r - rail_l_sheet:g}px">'
+                            f'<span class="lab" style="flex:0 0 {lab_r - rail_l_sheet:g}px; '
+                            f'color:{th["label_ink"]}">'
                             f'{html.escape(label)}</span>{value_html}</div>'
                         )
                 notes.append(f"{element} — the surface, its rim, and the form")
@@ -1456,7 +1472,10 @@ def main(argv):
                     # and a third of the ink gone, never a different colour (founder, 8 Dec)
                     x = rail_l if x is None else x
                     width = (rail_r - rail_l) if width is None else width
-                    col = ink if colour is None else colour
+                    # **a label defaults to the label ink** — mostly grey, tinted by the chosen colour —
+                    # while anything that is a value or a control is passed `ink` explicitly (founder,
+                    # 10 Dec), so the two ranks of word on a panel cannot swap places by accident
+                    col = th["label_ink"] if colour is None else colour
                     weight = 300 if muted else 400
                     opacity = ' opacity="0.55"' if muted else ''
                     texts.append(
@@ -1513,7 +1532,7 @@ def main(argv):
                     texts.append(
                         f'<div class="prow" style="top:{top:g}px; left:{px:g}px; width:{pw:g}px;'
                         f' height:{sec:g}px; justify-content:center">'
-                        f'<span class="lab">{html.escape(title)}</span></div>'
+                        f'<span class="lab" style="color:{th["label_ink"]}">{html.escape(title)}</span></div>'
                     )
 
                 # **Rows are laid out by the browser.** A pill's width used to be estimated from
