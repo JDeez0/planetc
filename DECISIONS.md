@@ -9016,3 +9016,30 @@ crown over a surface that is dark almost everywhere, rather than a disc with a g
 planet both take it, being the same function.
 
 **Status:** decided by founder; `scripts/paper.py` — the stop offsets in `_orb`.
+
+---
+
+## 2026-12-10 — The sun was never meant to be re-timed
+
+**Decision, founder.** *"correct for the planet, but the sun was to remain unchanged!"*
+
+D-345 retimed **all** of `_orb`'s gradients, and `_orb` serves both bodies — so the star lost the spreads it had been
+judged with. The timing is now a **flag on the function, not a property of it**:
+
+| | the star (unchanged) | the planet |
+|---|---|---|
+| body | mid **0.42** → rim at the edge | mid **0.18** → rim at **0.5**, held |
+| shade | 0 at 0.1 → deep at 1 | 0 at 0.02 → deep at **0.3**, held |
+| each light | strength at 0 → gone at 1 | gone by **0.5** |
+
+So `5A`'s neighbours — `3A`, `3B`, `4A` — and the System's own sun are exactly as they were at D-342, and only the
+planet is the fast one (`fast=True` at its one call site).
+
+**Status:** decided by founder; `scripts/paper.py` — `_orb` rebuilt with the flag, the sun's call unchanged.
+
+---
+
+## Correction to D-345
+
+D-345's table describes the **planet's** timings; the sun keeps the numbers it had. Both bodies still share one
+function, which is why one flag was enough to separate them.

@@ -54,59 +54,72 @@ def _side_light(uid, index):
     return (base + index * 131) % 360
 
 
-def _orb(uid, colour, cx, cy, r, key, core_a, mid_a, rim_a, shade_a, lights, ring_w=1.5):
+def _orb(uid, colour, cx, cy, r, key, core_a, mid_a, rim_a, shade_a, lights, ring_w=1.5,
+         fast=False):
     """**A body in three gradients** (founder, 10 Dec). One function, so the sun and the planets are made
-    the same way and differ only in their numbers:
+    the same way and differ only in their numbers and in one flag:
 
     1. **the body** — a radial with an off-centre hotspot, `colour` taken `core_a`, `mid_a` and `rim_a` of
        the way toward black, so the disc is dark and the light sits in a corner rather than the middle;
     2. **a diagonal shade** — nothing at the top left to `shade_a`'s deepest value at the bottom right;
-    3. **a second, directional gradient in the colour itself** — entering from the bottom left, where the
-       shade is shallowest, so the two lights arrive from different corners and cross.
+    3. **one directional gradient per light**, each entering from its own side.
 
-    All of it clipped to the disc, and closed with a ring in `colour` at full strength — the one place
-    the body's own colour is not darkened.
+    **`fast` is the planet's timing and not the sun's** (founder, 10 Dec): the star keeps the spreads it
+    was judged with — mid at 42 %, rim at the edge, the shade running the whole diagonal — while the
+    planet pulls every one of them to its dark end early, which is what makes it read as a body rather
+    than as a disc with a gradient across it.
     """
     core = _mix(colour, "#000000", core_a)
     mid = _mix(colour, "#000000", mid_a)
     rim = _mix(colour, "#000000", rim_a)
     s1, s2 = shade_a[1], shade_a[2]
-    # one gradient per light, each travelling in from its own side
+
+    # where each gradient turns over: (mid, rim) for the body, (start, mid, deep) for the shade,
+    # (dim, gone) for the lights
+    body_mid, body_rim = (0.18, 0.5) if fast else (0.42, 1.0)
+    shade_from, shade_mid, shade_deep = (0.02, 0.3, 0.7) if fast else (0.1, 0.55, 1.0)
+    light_dim, light_gone = (0.18, 0.5) if fast else (0.5, 1.0)
+    light_dim_ratio = 0.35 if fast else 0.3
+
     light_defs, light_shapes = "", ""
     for n, (angle, strength) in enumerate(lights):
         rad = math.radians(angle)
         dx, dy = math.cos(rad), math.sin(rad)
-        x1, y1 = 0.5 - 0.5 * dx, 0.5 - 0.5 * dy
-        x2, y2 = 0.5 + 0.5 * dx, 0.5 + 0.5 * dy
         light_defs += (
-            f'<linearGradient id="{key}lit{n}-{uid}" x1="{x1:g}" y1="{y1:g}" '
-            f'x2="{x2:g}" y2="{y2:g}">'
+            f'<linearGradient id="{key}lit{n}-{uid}" x1="{0.5 - 0.5 * dx:g}" y1="{0.5 - 0.5 * dy:g}" '
+            f'x2="{0.5 + 0.5 * dx:g}" y2="{0.5 + 0.5 * dy:g}">'
             f'<stop offset="0" stop-color="{colour}" stop-opacity="{strength:g}"/>'
-            f'<stop offset="0.18" stop-color="{colour}" stop-opacity="{strength * 0.35:g}"/>'
-            f'<stop offset="0.5" stop-color="{colour}" stop-opacity="0"/>'
+            f'<stop offset="{light_dim:g}" stop-color="{colour}" '
+            f'stop-opacity="{strength * light_dim_ratio:g}"/>'
+            f'<stop offset="{light_gone:g}" stop-color="{colour}" stop-opacity="0"/>'
             f'</linearGradient>'
         )
         light_shapes += (
             f'<rect x="{cx - r:g}" y="{cy - r:g}" width="{2 * r:g}" height="{2 * r:g}" '
             f'fill="url(#{key}lit{n}-{uid})" clip-path="url(#{key}clip-{uid})"/>'
         )
+
+    body = (
+        f'<stop offset="0" stop-color="{core}"/>'
+        f'<stop offset="{body_mid:g}" stop-color="{mid}"/>'
+        f'<stop offset="{body_rim:g}" stop-color="{rim}"/>'
+    )
+    if fast:
+        body += f'<stop offset="1" stop-color="{rim}"/>'
+    shade = (
+        f'<stop offset="{shade_from:g}" stop-color="#000000" stop-opacity="0"/>'
+        f'<stop offset="{shade_mid:g}" stop-color="#000000" stop-opacity="{s1:g}"/>'
+        f'<stop offset="{shade_deep:g}" stop-color="#000000" stop-opacity="{s2:g}"/>'
+    )
+    if fast:
+        shade += f'<stop offset="1" stop-color="#000000" stop-opacity="{s2:g}"/>'
+
     return (
         f'<defs>'
-        # **the light does not travel far** (founder, 10 Dec): the body is at its middle value by 18 % of
-        # the radius and at its rim colour by half of it — a small bright crown over a body that is dark
-        # almost everywhere, rather than a disc with a gradient across it
-        f'<radialGradient id="{key}-{uid}" cx="0.34" cy="0.26" fx="0.28" fy="0.18" r="0.92">'
-        f'<stop offset="0" stop-color="{core}"/>'
-        f'<stop offset="0.18" stop-color="{mid}"/>'
-        f'<stop offset="0.5" stop-color="{rim}"/>'
-        f'<stop offset="1" stop-color="{rim}"/>'
+        f'<radialGradient id="{key}-{uid}" cx="0.34" cy="0.26" fx="0.28" fy="0.18" r="0.92">{body}'
         f'</radialGradient>'
         f'<clipPath id="{key}clip-{uid}"><circle cx="{cx:g}" cy="{cy:g}" r="{r:g}"/></clipPath>'
-        f'<linearGradient id="{key}shade-{uid}" x1="0" y1="0" x2="1" y2="1">'
-        f'<stop offset="0.02" stop-color="#000000" stop-opacity="0"/>'
-        f'<stop offset="0.3" stop-color="#000000" stop-opacity="{s1:g}"/>'
-        f'<stop offset="0.7" stop-color="#000000" stop-opacity="{s2:g}"/>'
-        f'<stop offset="1" stop-color="#000000" stop-opacity="{s2:g}"/>'
+        f'<linearGradient id="{key}shade-{uid}" x1="0" y1="0" x2="1" y2="1">{shade}'
         f'</linearGradient>'
         f'{light_defs}'
         f'</defs>'
@@ -2749,7 +2762,7 @@ def main(argv):
                                      0.45, 0.78, 0.96, (0.1, 0.55, 0.9),
                                      [(_side_light(pkey, 0), 0.62),
                                       (_side_light(pkey, 1), 0.34),
-                                      (_side_light(pkey, 2), 0.18)]))
+                                      (_side_light(pkey, 2), 0.18)], fast=True))
                 # the note belongs to its own item. Appending a sentence here put "styled as the
                 # System's planets are" on the one screen whose planet is not (11A).
                 notes.append(item[2] or "")
