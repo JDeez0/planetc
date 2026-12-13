@@ -9301,3 +9301,15 @@ Together the two say *out of focus and too near* rather than *further away* — 
 for and this one lands.
 
 **Status:** decided by founder; `scripts/paper.py` — two numbers in the typing block.
+
+---
+
+## 2026-12-10 — Less of it: `20 10` and `1.26`
+
+**Decision, founder.** *"less so"*
+
+D-359 pulled back a step rather than reversed: blur **`26 12` → `20 10`** (CSS `18px` → `14px`) and stretch
+**`1.35, 1.02` → `1.26, 1.02`**. Same character — out of focus, too near, wide rather than deep — at two thirds of the
+strength.
+
+**Status:** decided by founder; `scripts/paper.py` — three numbers.

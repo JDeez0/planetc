@@ -292,3 +292,4 @@ outcome is a pointer to it, not a second copy of it (D-238).
 | 2026-12-10 | 6C's background goes further out of focus, quieter, nearer | D-357 | Blur 7 → 12 with saturate 0.5, the group scaled 1.12 about centre, and a 0.18 scrim; the HTML rows take the same three effects inside a full-size wrapper. Globe and mic drop 20 pt to 838 |
 | 2026-12-10 | The background zooms sideways, not proportionally | D-358 | Saturate 0.5 → 0.8 and `scale(1.12)` → `scale(1.2, 1.03)`: a lot horizontally, a tiny bit vertically, so the sheet reads stretched rather than merely nearer. Both the SVG group and the HTML wrapper |
 | 2026-12-10 | More blur across, more stretch | D-359 | SVG blur `26 12` (twice as far across), CSS `blur(18px)`, and `scale(1.35, 1.02)` on both halves |
+| 2026-12-10 | Less of it | D-360 | Background blur `26 12` → `20 10`, CSS 18 → 14 px, stretch `1.35, 1.02` → `1.26, 1.02` |
