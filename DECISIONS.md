@@ -8630,3 +8630,24 @@ begins, and the space from the keys to the screen's foot is the chin iOS draws, 
 and the system's own glass keyboard takes the space (`BUILD.md` §10, `DESIGN.md` §7).
 
 **Status:** decided by founder; `scripts/paper.py`. The 328 replaces the 336 wherever the band is described.
+
+---
+
+## 2026-12-10 — The title field is grey, centred, and 60 pt clear of the keyboard
+
+**Decision, founder.** *"make that title/ word on 6c a bit grey and centered. and raise the text and the line element up
+60pt"*
+
+Three changes to `6C`'s field, and one fault found on the way:
+
+- **`Title?` is grey** — the form's second ink, `ink_muted` **`#747476`** — so it reads as a prompt rather than as words
+  somebody has typed.
+- **It is centred** on the rail rather than hung on the left margin, over its own rule.
+- **The rule and the word rise 60 pt**: the rule from 86 to **26 pt** above the platter's top… i.e. it now sits at
+  **y = 460** where it sat at 520, and the word's baseline with it, so the field is clear of the keyboard instead of
+  tucked against it.
+- **A fault fixed rather than copied**: the word carried `color="#D0D0D3"` — a hex **in quotes**, which CSS ignores, so
+  the paragraph had been inheriting its colour instead of using the form's. It now emits `color:#747476` like every other
+  placed word.
+
+**Status:** decided by founder; `scripts/paper.py` — the typing block's three lines.

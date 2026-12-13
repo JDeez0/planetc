@@ -1195,12 +1195,15 @@ def main(argv):
                     # shape as 5A's prompt, in the plan's own colour
                     margin = token(tokens, "chrome.field.margin", 32)
                     rail = canvas["width"] - 2 * margin
-                    rule_y = kb_top - 26
+                    # **raised 60 pt, and centred** (founder, 10 Dec): the field sits clear of the keyboard
+                    # rather than tucked against it, and the word over it is grey — the form's second ink —
+                    # so it reads as a prompt rather than as a value someone has typed
+                    rule_y = kb_top - 86
                     texts.append(
                         f'<div class="copy" style="top:{rule_y - 14 - body_size * 0.945:g}px; '
                         f'left:{margin:g}px; width:{rail:g}px; font-size:{body_size:g}px; '
-                        f'line-height:{line_h:g}px; font-weight:400; color="{ink}"; '
-                        f'text-align:left">{html.escape(words.get("C-021", "Title?"))}</div>'
+                        f'line-height:{line_h:g}px; font-weight:400; color:{th["ink_muted"]}; '
+                        f'text-align:center">{html.escape(words.get("C-021", "Title?"))}</div>'
                     )
                     body.append(
                         f'<defs><linearGradient id="typingrule-{uid}" x1="0" y1="0" x2="1" y2="0">'
