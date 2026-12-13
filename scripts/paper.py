@@ -2763,7 +2763,7 @@ def main(argv):
                     # of them changes when the page is rebuilt
                     pkey = f"{uid}-planet"
                     body.append(_orb(pkey, born_colour, px, py, born / 2, "planet",
-                                     0.45, 0.78, 0.96, (0.1, 0.55, 0.9),
+                                     0.15, 0.78, 0.96, (0.1, 0.55, 0.9),
                                      [(_side_light(pkey, 0), 0.62),
                                       (_side_light(pkey, 1), 0.34),
                                       (_side_light(pkey, 2), 0.18)], fast=True, ring_a=0.33))

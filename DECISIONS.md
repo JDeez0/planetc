@@ -9076,3 +9076,24 @@ The planet keeps `ring_a` (its own colour darkened) rather than a second hand-pi
 they are derived*, not in which of two unrelated colours each one happens to be.
 
 **Status:** decided by founder; `scripts/paper.py` — one default lowered, two parameters added.
+
+---
+
+## 2026-12-10 — The planet's crown is brighter, its fall-off unchanged
+
+**Decision, founder.** *"lets make the brights of the bright sections of the planet be brighter but still fade into dark
+so quickly"*
+
+Only the **first** stop moves: the planet's core comes from **0.45 → 0.15** toward black, so the body's brightest point is
+`#BA9376` — nearly the colourway itself — while everything after it is untouched:
+
+| stop | value |
+|---|---|
+| 0 — the crown | **`#BA9376`** (was `#785F4C`) |
+| 0.18 | `#30261F` |
+| 0.5 → 1 | `#090706` |
+
+So the light is brighter where it lands and dies just as fast: a small bright spot on a body that is dark from a fifth of
+its radius outward. Raising it further is `0.05`; the fall-off would not move.
+
+**Status:** decided by founder; `scripts/paper.py` — one argument.
