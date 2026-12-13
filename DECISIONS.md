@@ -9324,3 +9324,19 @@ Blur **`20 10` → `16 9`** (CSS `14px` → `12px`) and stretch **`1.26, 1.02` �
 the amount is now closer to D-357's starting point than to D-359's extreme.
 
 **Status:** decided by founder; `scripts/paper.py` — three numbers.
+
+---
+
+## 2026-12-10 — More blur both ways, less stretch: wonky rather than stretched
+
+**Decision, founder.** *"in needs more horizontal blur but still a bit more vertical blur to match it proportionally so it
+doesnt look to stretched, just zoomed in on wonky"*
+
+The **blur** goes up on both axes — **`16 9` → `26 16`** (CSS `12px` → `16px`) — so the background is further out of focus
+in every direction. The **stretch** comes down — **`1.18, 1.02` → `1.12, 1.05`** — so the two axes are now within 7 % of
+each other instead of 16 %.
+
+The read changes with them: less *stretched*, more *too close and slightly wrong* — which is what "wonky" asks for, and
+what a heavier blur on a nearly-proportional zoom gives without any distortion to explain it.
+
+**Status:** decided by founder; `scripts/paper.py` — three numbers.

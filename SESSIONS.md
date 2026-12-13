@@ -294,3 +294,4 @@ outcome is a pointer to it, not a second copy of it (D-238).
 | 2026-12-10 | More blur across, more stretch | D-359 | SVG blur `26 12` (twice as far across), CSS `blur(18px)`, and `scale(1.35, 1.02)` on both halves |
 | 2026-12-10 | Less of it | D-360 | Background blur `26 12` → `20 10`, CSS 18 → 14 px, stretch `1.35, 1.02` → `1.26, 1.02` |
 | 2026-12-10 | And a little less again | D-361 | Background blur `20 10` → `16 9`, CSS 14 → 12 px, stretch `1.26, 1.02` → `1.18, 1.02` |
+| 2026-12-10 | More blur both ways, less stretch | D-362 | Background blur `16 9` → `26 16` (CSS 12 → 16 px), stretch `1.18, 1.02` → `1.12, 1.05` — the axes within 7 % |
