@@ -55,7 +55,7 @@ def _side_light(uid, index):
 
 
 def _orb(uid, colour, cx, cy, r, key, core_a, mid_a, rim_a, shade_a, lights, ring_w=1.5,
-         fast=False, ring_a=0.0):
+         fast=False, ring_a=0.0, ring_colour=None, ring_opacity=0.9):
     """**A body in three gradients** (founder, 10 Dec). One function, so the sun and the planets are made
     the same way and differ only in their numbers and in one flag:
 
@@ -127,15 +127,19 @@ def _orb(uid, colour, cx, cy, r, key, core_a, mid_a, rim_a, shade_a, lights, rin
         f'<rect x="{cx - r:g}" y="{cy - r:g}" width="{2 * r:g}" height="{2 * r:g}" '
         f'fill="url(#{key}shade-{uid})" clip-path="url(#{key}clip-{uid})"/>'
         f'{light_shapes}'
-        f'<circle cx="{cx:g}" cy="{cy:g}" r="{r:g}" fill="none" stroke="{_mix(colour, '#000000', ring_a)}" '
-        f'stroke-width="{ring_w:g}" opacity="0.9"/>'
+        f'<circle cx="{cx:g}" cy="{cy:g}" r="{r:g}" fill="none" '
+        f'stroke="{ring_colour or _mix(colour, "#000000", ring_a)}" '
+        f'stroke-width="{ring_w:g}" opacity="{ring_opacity:g}"/>'
     )
 
 
 def _sun_orb(uid, planet, cx, cy, r):
     """The star: the form above at its gentler numbers (D-340…D-342)."""
+    # **its ring is a touch brighter and more saturated than the colourway itself** (founder,
+    # 10 Dec): the pure hue pushed toward a cleaner blue and drawn at full opacity, so the star's edge
+    # stays the one fully-lit line on the screen
     return _orb(uid, planet, cx, cy, r, "sun", 0.22, 0.58, 0.90, (0.1, 0.28, 0.66),
-                [(-47, 0.5)])
+                [(-47, 0.5)], ring_colour=_mix(planet, "#3F7FFF", 0.4), ring_opacity=1.0)
 
 
 def _mix(hex_a, hex_b, amount):
@@ -2762,7 +2766,7 @@ def main(argv):
                                      0.45, 0.78, 0.96, (0.1, 0.55, 0.9),
                                      [(_side_light(pkey, 0), 0.62),
                                       (_side_light(pkey, 1), 0.34),
-                                      (_side_light(pkey, 2), 0.18)], fast=True, ring_a=0.45))
+                                      (_side_light(pkey, 2), 0.18)], fast=True, ring_a=0.33))
                 # the note belongs to its own item. Appending a sentence here put "styled as the
                 # System's planets are" on the one screen whose planet is not (11A).
                 notes.append(item[2] or "")

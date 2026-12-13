@@ -9059,3 +9059,20 @@ which plan this is without drawing a bright edge around a body that is dark near
   the star read as a star (D-341) and nothing here touches it.
 
 **Status:** decided by founder; `scripts/paper.py` — one parameter, one call site.
+
+---
+
+## 2026-12-10 — The planet's ring steps back, the star's steps forward
+
+**Decision, founder.** *"a little bit lighter. and make the outline of the star slightly brighter/more saturated too"*
+
+- **The planet's ring: 0.45 → 0.33 toward black**, `#785F4C` → **`#93745D`**. Still clearly darker than the colourway,
+  no longer so dark that the edge disappears into the body it draws.
+- **The star's ring gets its own colour and full opacity**: `_orb` now takes `ring_colour` and `ring_opacity`, and the sun
+  passes **`_mix(#5B8DEF, #3F7FFF, 0.4)` = `#5087F5` at 1.0** — the same hue pushed toward a cleaner blue, undimmed. It
+  is the one fully-lit line on any screen, which is the job the ring has had since D-341.
+
+The planet keeps `ring_a` (its own colour darkened) rather than a second hand-picked hex: the two rings differ in *how
+they are derived*, not in which of two unrelated colours each one happens to be.
+
+**Status:** decided by founder; `scripts/paper.py` — one default lowered, two parameters added.

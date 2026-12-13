@@ -280,3 +280,4 @@ outcome is a pointer to it, not a second copy of it (D-238).
 | 2026-12-10 | Every gradient reaches its dark end early | D-345 | Body: mid at 0.18, rim at 0.5 (held); shade: 0 at 0.02, deep at 0.3 (held); each light: gone by 0.5. The light is a crown, the body is dark |
 | 2026-12-10 | The sun was never meant to be re-timed | D-346, D-347 | D-345 applied the fast timings to both bodies; the timing is now a `fast` flag — the star keeps mid 0.42 and rim at the edge, only the planet pulls in at 0.18/0.5, 0.02/0.3 and gone by 0.5 |
 | 2026-12-10 | The planet's ring goes dark, the star's stays | D-347 | `_orb` takes `ring_a`: the planet's outline is #DBAD8B taken 45 % toward black (#785F4C), the sun's ring unchanged at #5B8DEF |
+| 2026-12-10 | The planet's ring steps back, the star's steps forward | D-348 | Planet ring 0.45 → 0.33 (#93745D); the sun's ring gets its own colour and full opacity — #5087F5 at 1.0, the same hue pushed toward a cleaner blue |
