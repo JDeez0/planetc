@@ -114,7 +114,7 @@ def _theme(tone, base, preset="B"):
         # are a mid grey, values a light one, and anything not in force a dark one — the same three
         # values on every screen, on every palette, so legibility is not a per-panel judgement.
         "label_ink": "#A0A0A8",
-        "ink": "#ECECF0",
+        "ink": "#C9C9D2",
         "ink_muted": "#70707A",
     }
 
@@ -1151,11 +1151,15 @@ def main(argv):
                             # typed, the words sit there alone — no label, no box, nothing to the left.
                             word = value if value else label
                             colour_here = typed if value else th["label_ink"]
+                            # **the big word is light** (founder, 10 Dec): `study` is set at the
+                            # wordmark size, where a 400 weight reads as a heading shouting — at the same
+                            # value a 300 holds the section without competing with the form's labels
+                            weight_here = 300 if s_here > body_size + 0.5 else 400
                             texts.append(
                                 f'<div class="copy" style="top:{y + (sec_here - s_here * 1.41) / 2:g}px; '
                                 f'left:{rail_l_sheet:g}px; width:{rail_r_sheet - rail_l_sheet:g}px; '
                                 f'font-size:{s_here:g}px; line-height:{s_here * 1.41:g}px; '
-                                f'font-weight:400; color:{colour_here}; '
+                                f'font-weight:{weight_here}; color:{colour_here}; '
                                 f'text-align:center">{html.escape(word)}</div>'
                             )
                             continue

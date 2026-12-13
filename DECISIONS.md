@@ -8824,3 +8824,19 @@ On `6H` and `6I` only:
 Nothing else on either screen changed — the segment, the toggle, the title, the colours and the type are as they were.
 
 **Status:** decided by founder; `scripts/paper.py` — one `lift_last` and one condition on the dividers.
+
+---
+
+## 2026-12-10 — The values come down off white, and `study` loses weight
+
+**Decision, founder.** *"make all the white text not so bright white, and make the \"study\" big text thinner"*
+
+- **The value ink drops from `#ECECF0` to `#C9C9D2`** — still the brightest text in the form, no longer white. The other
+  two ranks are untouched (`#A0A0A8` labels, `#70707A` not in force), so the three-step order holds with every step
+  moved away from the page's own glare rather than away from each other.
+- **`study` is set at weight 300**, where it was 400. It is the only word on the sheet drawn at the wordmark size (28 pt),
+  and at that size a 400 reads as a heading competing with the form; at 300 it holds its section without raising its
+  voice. The rule is size-driven, not word-driven: anything above the body size is set light, so `math` and every other
+  value keep their 400.
+
+**Status:** decided by founder; `scripts/paper.py` — one hex and one weight.
