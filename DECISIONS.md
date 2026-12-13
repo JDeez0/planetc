@@ -9227,3 +9227,14 @@ Both are `5A`'s copy, and both are the founder's own words:
 `13A` follows, being the same drawing.
 
 **Status:** decided by founder; `COPY.md` and the generated Swift.
+
+---
+
+## 2026-12-10 — A comma after `again`, and she makes *the plans*
+
+**Decision, founder.** *"comma after again and then I'll make \"the plans.\" not \"it\""*
+
+**C-105** reads **`Swipe down again, or tell me wtm is and I'll make the plans.`** — the comma splits the two ways of
+starting, and the offer names its object instead of pointing at one.
+
+**Status:** decided by founder; `COPY.md` and the generated Swift.
