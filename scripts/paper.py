@@ -330,6 +330,15 @@ BEATS = [
         ("born", None, "the planet arriving around the sun"),
         ("counter", None),
     ]),
+    # **the same screen as `8A` with nothing to throw at** (founder, 10 Dec): `7B` sits beside the birth
+    # and shows what the System looks like once a planet is up — sun, planet, orbit, the counter and the
+    # dub at rest — with the arc removed, because the arc is what *8A* is about.
+    ("7B", "arcWithoutArc", [
+        ("born", "lift", "the same sun, planet and oval as `7A`, lifted exactly as `8A` lifts them"),
+        ("dub", None),
+        ("counter", None),
+        ("marker", None, "`8A` with the arc taken away: the planet, the dub and nothing to aim along"),
+    ]),
     ("8A", "arc", [
         ("born", "lift", "the same sun, planet and oval as S6, lifted — S7 is S6 with the arc and the dub added"),
         ("arc", None, None),

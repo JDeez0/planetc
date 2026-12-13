@@ -9166,3 +9166,27 @@ what has changed is **how much blue there is to be lit**. The fall-off keeps the
 at the edge — so the planet's fast curve is untouched.
 
 **Status:** decided by founder; `scripts/paper.py` — four numbers in `_sun_orb`.
+
+---
+
+## 2026-12-10 — `7B`: the arc screen with the arc taken away
+
+**Decision, founder.** *"copy 8a and put it next to 7a for a 7b screen but remove the blue/orange arc from the screen"*
+
+A second screen in frame 7, **`7B`**, is `8A` with **one item removed**:
+
+| | `8A` | **`7B`** |
+|---|---|---|
+| the System, lifted (`born … lift`) | ✓ | ✓ |
+| the dub | ✓ | ✓ |
+| the counter | ✓ | ✓ |
+| **the arc** | ✓ | **— taken away** |
+
+So `7B` is what the System looks like once a planet is up and a dub is in hand, with nothing to aim along: sun, planet,
+orbit, count and dub at rest. It sits beside `7A`, in the same row and on the same lift.
+
+Verified by counting paths in the drawing: `8A` renders **three** (the dub and the arc's two pieces), `7B` renders **one**
+(the dub), `7A` renders none (no dub yet). Frame 6's counts are untouched; `PROGRESS.md` now reads 37 screens, 19 with no
+line to them.
+
+**Status:** decided by founder; `scripts/paper.py` and `design/graph.json`.
