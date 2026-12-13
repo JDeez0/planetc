@@ -175,34 +175,43 @@ BEATS = [
     # Ordered by the box's own sections — colour, gate, time, charge — and every select shows both its
     # state and the options it opens (founder, 8 Dec). State and options are separate variants because
     # they answer different questions: what it looks like when set, and what can be chosen.
+    # **the sheet comes back with the title in it** (founder, 10 Dec): the person has typed, the keyboard
+    # is gone, and the Title section holds what they wrote — `study`, our example planet — centred in
+    # its band with no label and no box. Nothing else on the form has been filled yet.
+    ("6D", "sheetTitleTyped", [("sheet", "plan.sheet", "C-013", "6D"),
+                                ("marker", None, "`study` sits alone in the middle of the Title section")]),
+    # **and then the next field up the list** (founder, 10 Dec): the same moment as 6C, for the
+    # Description — the form blurred, the keyboard up, `Description` over its rule.
+    ("6E", "descriptionTyping", [("sheet", "plan.sheet", "C-013", "6E"),
+                                  ("marker", None, "the second field, the same moment as 6C one section up")]),
     # **the title being typed** (founder, 10 Dec): the sheet stays exactly where it is and the form behind
     # the field is **blurred**, the iOS keyboard's space is **blocked out** at the foot, and the field is
     # one line above it — `Title?` and an orange rule, the same shape as 5A's prompt.
     ("6C", "titleTyping", [("sheet", "plan.sheet", "C-013", "6C"),
                             ("marker", None, "the form out of focus behind the field; the keyboard is 336 pt of blocked space")]),
-    ("6D", "gateSet", [("panel", "plan.sheet", None, "gateSecond"),
+    ("6F", "gateSet", [("panel", "plan.sheet", None, "gateSecond"),
                         ("marker", None, "one gate set, and the field below it that opens the next one")]),
-    ("6E", "gateOptions", [("panel", "plan.sheet", None, "gateOptions"),
+    ("6G", "gateOptions", [("panel", "plan.sheet", None, "gateOptions"),
                             ("marker", None, "the gate menu: the three things a dub can be made to answer")]),
-    ("6F", "timeOneOff", [("panel", "plan.sheet", None, "timeOneOff"),
+    ("6H", "timeOneOff", [("panel", "plan.sheet", None, "timeOneOff"),
                            ("marker", None, "one time, due date off — the due line greyed, not gone")]),
-    ("6G", "timeOneOn", [("panel", "plan.sheet", None, "timeOneOn"),
+    ("6I", "timeOneOn", [("panel", "plan.sheet", None, "timeOneOn"),
                           ("marker", None, "one time, due date on — the date and time in force")]),
-    ("6H", "datePicker", [("panel", "plan.sheet", None, "datePicker"),
+    ("6J", "datePicker", [("panel", "plan.sheet", None, "datePicker"),
                            ("marker", None, "the month view: today, and the future. Weekday initials are C-048, unwritten")]),
-    ("6I", "timePicker", [("panel", "plan.sheet", None, "timePicker"),
+    ("6K", "timePicker", [("panel", "plan.sheet", None, "timePicker"),
                            ("marker", None, "the time wheel, 11:59 pm by default")]),
-    ("6J", "repeatLocked", [("panel", "plan.sheet", None, "repeatLocked"),
+    ("6L", "repeatLocked", [("panel", "plan.sheet", None, "repeatLocked"),
                              ("marker", None, "repeat with Streak on — locked at 7 days + all lost")]),
-    ("6K", "repeatUnlocked", [("panel", "plan.sheet", None, "repeatUnlocked"),
+    ("6M", "repeatUnlocked", [("panel", "plan.sheet", None, "repeatUnlocked"),
                                ("marker", None, "repeat with Streak off — goal and punishment become the person's")]),
-    ("6L", "punishmentOptions", [("panel", "plan.sheet", None, "punishmentOptions"),
+    ("6N", "punishmentOptions", [("panel", "plan.sheet", None, "punishmentOptions"),
                                   ("marker", None, "what a missed turn can cost: three options")]),
-    ("6M", "goalOptions", [("panel", "plan.sheet", None, "goalOptions"),
+    ("6O", "goalOptions", [("panel", "plan.sheet", None, "goalOptions"),
                             ("marker", None, "the goal as a value wheel, its period button beside it")]),
-    ("6N", "unitsMenu", [("panel", "plan.sheet", None, "unitsMenu"),
+    ("6P", "unitsMenu", [("panel", "plan.sheet", None, "unitsMenu"),
                           ("marker", None, "the goal's unit menu: four periods to commit over")]),
-    ("6O", "charge", [("panel", "plan.sheet", None, "charge"),
+    ("6Q", "charge", [("panel", "plan.sheet", None, "charge"),
                        ("marker", None, "the charge: a wheel of three, the value in force centred")]),
     ("7A", "planetBorn", [
         ("born", None, "the planet arriving around the sun"),
@@ -858,8 +867,19 @@ def main(argv):
                 # true: the filled sheet has been drawing empty, with no red swatch, no `math` and
                 # no `study` (C-071, C-072), and 6A's note describing the colour it chose was about a
                 # choice that screen never made.
-                filled = which.endswith("B") or which.endswith("C")   # the plan whose colour was chosen
-                typing = which.endswith("C")    # **6C: the title being typed** (founder, 10 Dec)
+                # **frame 6 is a narrated order** (founder, 10 Dec): each screen is one moment in a
+                # person filling the form — a colour chosen, a field typed, the sheet coming back. The
+                # stage is data, so adding a moment is one row here and one `BEATS` entry.
+                STAGE = {
+                    "6A": dict(colour=False, typing=None, title=None, description=None),
+                    "6B": dict(colour=True, typing=None, title=None, description=None),
+                    "6C": dict(colour=True, typing="title", title=None, description=None),
+                    "6D": dict(colour=True, typing=None, title="study", description=None),
+                    "6E": dict(colour=True, typing="description", title="study", description=None),
+                }
+                stage = STAGE.get(which, dict(colour=True, typing=None, title=None, description=None))
+                filled = stage["colour"]              # the plan whose colour was chosen
+                typing = stage["typing"]              # which field is being typed, if any
                 # everything this figure draws is gathered so that, on 6C, it can be blurred as one
                 # object — the sheet does not move and nothing is lifted; only the focus changes
                 body_mark, text_mark = len(body), len(texts)
@@ -974,10 +994,8 @@ def main(argv):
                     (words.get("C-066", "Gate?"), words.get("C-091", "select"), "default", None),
                     (words.get("C-068", "Time?"), words.get("C-074", "one time"), "default", None),
                     (words.get("C-089", "charge"), "1", "default", None),
-                    (words.get("C-022", "Description"),
-                     words.get("C-072") if filled else None, "field", None),
-                    (words.get("C-021", "Title"),
-                     words.get("C-071") if filled else None, "field", title_size),
+                    (words.get("C-022", "Description"), stage["description"], "field", None),
+                    (words.get("C-021", "Title"), stage["title"], "field", title_size),
                 ]
                 typed = th["ink"]                     # a value, not a prompt (D-203)
                 heights = [picker_h] + [sec] * 5
@@ -1092,6 +1110,20 @@ def main(argv):
                         s_here = size or body_size
                         # a typed value is the person's ink; a default is the muted ink; an empty
                         # text field has nothing to show and no default to invent
+                        if kind == "field":
+                            # **the two text fields are centred in their sections** (founder, 10 Dec):
+                            # with nothing typed, the label sits in the middle of its band; with words
+                            # typed, the words sit there alone — no label, no box, nothing to the left.
+                            word = value if value else label
+                            colour_here = typed if value else ink
+                            texts.append(
+                                f'<div class="copy" style="top:{y + (sec_here - s_here * 1.41) / 2:g}px; '
+                                f'left:{rail_l_sheet:g}px; width:{rail_r_sheet - rail_l_sheet:g}px; '
+                                f'font-size:{s_here:g}px; line-height:{s_here * 1.41:g}px; '
+                                f'font-weight:400; color:{colour_here}; '
+                                f'text-align:center">{html.escape(word)}</div>'
+                            )
+                            continue
                         muted = kind == "default"
                         ink_here = typed if (kind == "field" and filled and value) else ink
                         value_html = ""
@@ -1199,11 +1231,13 @@ def main(argv):
                     # rather than tucked against it, and the word over it is grey — the form's second ink —
                     # so it reads as a prompt rather than as a value someone has typed
                     rule_y = kb_top - 86
+                    field_word = (words.get("C-022", "Description") if typing == "description"
+                                  else words.get("C-021", "Title?"))
                     texts.append(
                         f'<div class="copy" style="top:{rule_y - 14 - body_size * 0.945:g}px; '
                         f'left:{margin:g}px; width:{rail:g}px; font-size:{body_size:g}px; '
                         f'line-height:{line_h:g}px; font-weight:400; color:{th["ink_muted"]}; '
-                        f'text-align:center">{html.escape(words.get("C-021", "Title?"))}</div>'
+                        f'text-align:center">{html.escape(field_word)}</div>'
                     )
                     body.append(
                         f'<defs><linearGradient id="typingrule-{uid}" x1="0" y1="0" x2="1" y2="0">'

@@ -8651,3 +8651,37 @@ Three changes to `6C`'s field, and one fault found on the way:
   placed word.
 
 **Status:** decided by founder; `scripts/paper.py` — the typing block's three lines.
+
+---
+
+## 2026-12-10 — Frame 6 is a narrated order, and the two text fields are centred
+
+**Decision, founder.** *"now will be doing these in a order in which they'll appear hypothetically … after 6c next
+screen in the series should be a copy of 6b, because our hypothetical user … has typed in their title, now returned to
+planet create screen. next screen after that is siimlar to 6c but has 'description?' because its the description field.
+then going up the list to each field and goign through each possible screen"* — and, asked what the returned sheet shows,
+**"it shows `study`, the demonstrated title"**, with three further instructions carried in the same answer: the Description
+and Title **labels are centred in their sections** on `6A`; **`6B` has nothing typed in them** either, differing from `6A`
+only in the colour; and the returned sheet shows **`study` in the middle of the Title section with the original title box
+removed**.
+
+Four things, one idea — **the frame is one person filling a form, screen by screen**:
+
+- **The two text fields are centred.** `Description?` and `Title?` sit in the middle of their bands, not left of a value
+  column, because they are fields with nothing in them yet rather than rows of label-and-value. When words arrive they
+  take the label's place: `study`, centred, **no label and no box**.
+- **Nothing is typed on `6A` or `6B`.** The old demonstration — `study` in the Title, `math` in the Description — was
+  the second drawing of the sheet, and it goes: `6B` differs from `6A` in **the colour alone**, as the narration says.
+- **`6D` is the sheet coming back** after `6C`, keyboard gone, `study` alone in the Title band.
+- **`6E` is the second field**: the same moment as `6C` one section up — form blurred, keyboard up, `Description` over
+  its rule.
+
+The stage is now **data**: a `STAGE` table keyed by the screen's id says whether the colour is chosen, which field is
+being typed, and what has been typed. Adding the next moment in the series is one row there and one `BEATS` entry.
+
+**And everything from old `6D` down moved two letters**: the panels are now **`6F…6Q`**, so frame 6 is seventeen screens,
+drawn as three lines of five and a line of two. The presets follow their panels: A `6F 6K 6O`, B `6G 6L 6P`, C `6H 6M 6Q`,
+D `6I 6N`.
+
+**Status:** decided by founder; `scripts/paper.py` and `design/graph.json`. `PROGRESS.md`'s counts follow: 35 screens,
+17 with no line to them.
