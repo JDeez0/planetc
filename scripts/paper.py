@@ -1417,6 +1417,13 @@ def main(argv):
                 # thing that opened it already said what it is. Its box is then just its rows.
                 head = sec if title else 0
                 ph = head + sum(heights)
+                # **the two due-date states close up at the foot** (founder, 10 Dec): on `6H` and `6I`
+                # the box's bottom rises 20 pt, the due line rises 20 with it, and the divider between
+                # the toggle and the line is removed — the line belongs to the toggle rather than being
+                # a section of its own, so nothing separates them.
+                lift_last = 20.0 if which in ("timeOneOff", "timeOneOn") else 0.0
+                if lift_last:
+                    ph -= lift_last
 
                 # **A box's top sits on the 40 pt grid** (founder, 8 Dec), on the line its own size asks
                 # for — and a section is counted **including the title**, which is a section like any
@@ -1598,9 +1605,12 @@ def main(argv):
                     y = acc
                     h_here = heights[i]
                     acc += h_here
-                    if i:
+                    last_lifted = bool(lift_last) and i == len(rows) - 1
+                    if last_lifted:
+                        y -= lift_last                    # the line rises with the box's foot
+                    if i and not last_lifted:
                         body.append(
-                            f'<rect x="{px:g}" y="{y:g}" width="{pw:g}" height="{sep_w:g}" fill="{ink}"/>'
+                            f'<rect x="{px:g}" y="{y:g}" width="{pw:g}" height="{sep_w:g}" fill="{hair}"/>'
                         )
                     if control == "caption":
                         # a word that heads the rows beneath it, hung on the left margin like the list

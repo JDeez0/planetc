@@ -8805,3 +8805,22 @@ The planet's colour therefore lives in exactly four places in this form, all of 
 every control — is one of six greys, so the two systems never compete.
 
 **Status:** decided by founder; `scripts/paper.py` — three values, the CSS controls that take them, and the two SVG pills.
+
+---
+
+## 2026-12-10 — The two due-date screens close up at the foot
+
+**Decision, founder.** *"on 6h 6i time screens, lift the bottom of the boxcontainer up 20px as well as the month date
+time element 20px. delete the divider line above it. keep everything else same"*
+
+On `6H` and `6I` only:
+
+- **The box's foot rises 20 pt** — 320 → **300** tall, its top unchanged at 194, so the box now ends at 494.
+- **The due line rises 20 pt with it** — `Dec 8 · 11:59 pm` moves from 434 to **414**, and since content is centred in
+  its band, the words are 20 pt higher rather than 10.
+- **The divider above it is deleted.** The line is no longer a section of its own: it belongs to the toggle above it, and
+  a rule between a control and the thing it controls was the one thing in the panel that said otherwise.
+
+Nothing else on either screen changed — the segment, the toggle, the title, the colours and the type are as they were.
+
+**Status:** decided by founder; `scripts/paper.py` — one `lift_last` and one condition on the dividers.
