@@ -69,19 +69,21 @@ def _sun_orb(uid, planet, cx, cy, r):
         f'<stop offset="0.55" stop-color="#000000" stop-opacity="0.28"/>'
         f'<stop offset="1" stop-color="#000000" stop-opacity="0.66"/>'
         f'</linearGradient>'
-        # **a second, smaller gradient inside the body, in the blue the star used to be** (founder,
-        # 10 Dec): a soft bloom in the upper left, so the disc has a light *within* it rather than only
-        # a lit side. It is clipped to the disc, so it cannot spill past the rim.
-        f'<radialGradient id="suninner-{uid}" cx="0.5" cy="0.5" r="0.5">'
-        f'<stop offset="0" stop-color="{planet}" stop-opacity="0.55"/>'
-        f'<stop offset="0.55" stop-color="{planet}" stop-opacity="0.18"/>'
+        # **a second gradient, entering from the *other* side** (founder, 10 Dec): the shade runs from the
+        # top left to the bottom right, so the blue arrives from the **bottom left** — where the shade is
+        # only a third as deep, so the light cannot be swallowed. A directional gradient rather than a
+        # bloom, so the disc reads as lit from two places rather than as carrying one soft spot; clipped
+        # to the disc, so it cannot spill past the rim.
+        f'<linearGradient id="suninner-{uid}" x1="0" y1="1" x2="0.85" y2="0.1">'
+        f'<stop offset="0" stop-color="{planet}" stop-opacity="0.5"/>'
+        f'<stop offset="0.5" stop-color="{planet}" stop-opacity="0.14"/>'
         f'<stop offset="1" stop-color="{planet}" stop-opacity="0"/>'
-        f'</radialGradient>'
+        f'</linearGradient>'
         f'</defs>'
         f'<circle cx="{cx:g}" cy="{cy:g}" r="{r:g}" fill="url(#sun-{uid})"/>'
         f'<rect x="{cx - r:g}" y="{cy - r:g}" width="{2 * r:g}" height="{2 * r:g}" '
         f'fill="url(#sunshade-{uid})" clip-path="url(#sunclip-{uid})"/>'
-        f'<circle cx="{cx - r * 0.16:g}" cy="{cy - r * 0.20:g}" r="{r * 0.58:g}" '
+        f'<rect x="{cx - r:g}" y="{cy - r:g}" width="{2 * r:g}" height="{2 * r:g}" '
         f'fill="url(#suninner-{uid})" clip-path="url(#sunclip-{uid})"/>'
         # **and an outline in that same blue**, unmixed — the one place the star's own colour appears at
         # full strength, which is what makes it a star rather than a dark hole

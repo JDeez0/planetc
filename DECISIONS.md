@@ -8928,3 +8928,22 @@ edge stays a clean line, and the ring is the brightest thing on the disc.
 
 **Status:** decided by founder; `scripts/paper.py` — two gradients and one circle in `_sun_orb`, so every screen that
 shows the star takes it.
+
+---
+
+## 2026-12-10 — The second gradient arrives from the other corner
+
+**Decision, founder.** *"second gradient should be coming in from the different/another directions"*
+
+D-341's bloom was a radial spot in the upper left — the same corner the shade starts from, so two lights were arriving
+from one place. The second gradient is now **directional and from the opposite corner**:
+
+| | travel | where it lands |
+|---|---|---|
+| the **shade** | `(0,0) → (1,1)` | deepest at the **bottom right**, 0.66 |
+| the **blue** | `(0,1) → (0.85,0.1)` | enters at the **bottom left**, 0.5 → 0.14 → 0 |
+
+They cross. The blue arrives where the shade is only a third as deep, so it is not swallowed, and the disc reads as lit
+from two places rather than as carrying one soft spot. Still clipped to the disc, still under the 1.5 pt `#5B8DEF` ring.
+
+**Status:** decided by founder; `scripts/paper.py` — one gradient and one rect in `_sun_orb`.
