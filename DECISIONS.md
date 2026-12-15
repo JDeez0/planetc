@@ -9728,3 +9728,11 @@ All twelve panels (and `punishmentCustom`, which had no palette row) now wear **
 Preset `A` (all frame-6 panels): **edge `0.62 → 0.54`** (box outlines, pills, toggle rings) and **hair `0.88 → 0.70`** (the section dividers) — the dividers take the larger step so they read over the blurred sheet.
 
 **Status:** decided by founder; `scripts/paper.py` (`PRESETS["A"]`), sheet regenerated.
+
+---
+
+## 2026-12-15 — Outlines and dividers brighter still
+
+**Decision, founder.** *"both brighter still"* — preset `A`: **edge `0.54 → 0.44`**, **hair `0.70 → 0.48`**; everything else unchanged.
+
+**Status:** decided by founder; `scripts/paper.py` (`PRESETS["A"]`), sheet regenerated.

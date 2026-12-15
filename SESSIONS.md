@@ -322,3 +322,4 @@ outcome is a pointer to it, not a second copy of it (D-238).
 | 2026-12-15 | Every frame-6 panel wears the transparent outline-only palette | D-390 | `PANEL_PALETTE` all `D` (plus `punishmentCustom`), default `D`; blurred sheet shows through every box |
 | 2026-12-15 | Frame-6 panels all wear preset A (flat, barely there), superseding D | D-391 | Corrected D-390's choice: the faint translucent fill of `A` (what 6N wore), not outline-only `D` |
 | 2026-12-15 | Panel outlines and dividers brighten | D-392 | Preset A: edge 0.62→0.54, hair 0.88→0.70 (dividers the larger step) |
+| 2026-12-15 | Outlines and dividers brighter still | D-393 | Preset A: edge 0.54→0.44, hair 0.70→0.48 |
