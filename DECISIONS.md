@@ -9360,3 +9360,64 @@ what a heavier blur on a nearly-proportional zoom gives without any distortion t
 - `6A` now has both an edge in (from `5A`) and its existing edge out (`save` → `7A`). The sheet's twelve panels (`6G…6R`) still have no edges.
 
 **Status:** decided by founder; `design/graph.json` (two edges), the sheet's `5A` marker note and the canvas legend follow. `12A` read as "the System screen" — the only screen on the canvas captioned as the whole System with its bar; a correction names the other id.
+
+---
+
+## 2026-12-14 — The way into Gen, the way out of the form, and the panels that open over the sheet
+
+**Decision, founder.** *"swipe down on 4a goes to 5a, yes."* · *"save ... is swiping down (likely for the second or third time) again on the planet create screen, which will then return the user to the home screen along with the recently created planet."* · *"gate opens fate, time time, charge charge, and then their respective values (whether thats an integer or option)."*
+
+- **`4A → 5A` is `swipe down`** — the gesture 4A's own copy (`C-011`) promises. The edge is no longer dashed.
+- **`6A → 7A` is `swipe down`**, not a `save` button — there is no button. Swiping down on the planet create screen (the second or third time, after the colour and the fields) saves the planet and returns to the home screen with the new planet on it (`7A`).
+- **Panels open from their own section**: the **gate** control opens the gate panel, **time** opens the time panel, **charge** opens the charge panel; and a value inside (an integer or an option) opens its own panel. The panel is drawn **over** the sheet, which stays whole and dimmed behind it (D-282), and it returns to the sheet.
+- **Still open, and asked**: the founder's later sentence — *"the way that the plan sheet is accessed is always by swiping up on the gen screen"* — contradicts `5A → 6A` being `swipe down` (D-363, and `C-105`'s *Swipe down again*). The panel-to-screen mapping for the twelve panels (`6G…6R`) is named by section and not yet screen by screen.
+
+**Status:** decided by founder; `design/graph.json` edges `4A → 5A` and `6A → 7A` updated. The panel edges wait on the contradiction above.
+
+---
+
+## 2026-12-14 — The create form: nothing required, a percentage penalty, and the controls the founder chose
+
+**Decision, founder.** Answers in one batch to the create form's open rules.
+
+- **Title is not required** — a planet saves with nothing typed into it at all. The old `Q-17` answer (required, save disabled) is **superseded**.
+- **A time set with the date cleared clears the time with it** (`Q-18`).
+- **Goal count is 1–7 for every unit** — the unit carries day/week/month/year (`Q-47`).
+- **`custom` penalty is a percentage** — a slider of the proportion of the points earned on that planet, **minimum 10 %, maximum 90 %** (`Q-48`). **`6N` carries only `all lost` and `custom`**; `day(s) missed lost` (C-080) moves under the `custom` submenu, beside the slider. The submenu is a new screen and is not drawn yet.
+- **Sheet takes any chosen swatch's colour**, derived — mixed toward white as the red is (`Q-31`).
+- **Title field**: autocorrect off, `.words` capitalisation (`Q-38`).
+- **Time minute interval**: quarter-hours, now; built the way the iOS element suggests (`Q-36`).
+- **Time picker is our own wheel now**; **everything becomes native iOS elements at build** — the sheet draws our representation for design, and the build uses the platform elements (`Q-37`).
+- **`Title?` and `Description?` keep their question marks** (`Q-55`). **`due date`** is the toggle's label (`Q-46`).
+
+**Status:** decided by founder; `6N`'s third option removed in `scripts/paper.py`; the `custom` submenu screen is owed and not drawn. `design/tokens.md` and tokens unchanged apart from the panel width entry in D-366.
+
+---
+
+## 2026-12-14 — The sun's one place is the System's, and a panel is 306 wide
+
+**Decision, founder.** *"lets do the system's position, wherever we hae the sun's position and wherever it changes position on samples/ghost right now is correct."* · *"306"* · colour row *"stays exception for now"*.
+
+- **The manifest's `sun` element moves to the System's position** — from 520 up to **576** pt up from the page's foot, the System's `sun.y` (0.34 of 874 = 576.84) snapped to the 4 pt rhythm (577 is off it, 576 is the nearest legal value). `sun.y` in the token set is now the retired source and the manifest holds the one position. Everywhere the sun already shifts on the sheet (the `lift` offsets) stays as drawn.
+- **`chrome.field.panelWidth` 304 → 306**, giving **48 pt** margins either side of 402, on the rhythm.
+- **The colour row stays the exception** to the two-column rule (`Q-54`).
+
+**Status:** decided by founder; `design/layout.json`, `design/tokens.json`, `design/tokens.md` and the generated Swift updated, sheet regenerated.
+
+---
+
+## 2026-12-14 — Behaviour answers, and Gen's typed path is planned and parked
+
+**Decision, founder.** The remaining batching answers.
+
+- **The sky does not move** beyond one slow drift (`Q-10`).
+- **A sun tap wobbles** — `burst` is superseded; animation waits, design only (`Q-09`).
+- **A broken streak is the label dropping to `1×`**, and it may read `multiplier lost` where it fits (`Q-04`).
+- **The onboarding demonstration planet carries no gates** (`Q-03`).
+- **The `type something...` path exists in the plan**: Gen will process natural language (via the tool the founder names, *cactus needle 3*) and fill the create screen `6A` for the user. **Planned, not built, nothing now** — the screens are the work.
+- **Dynamic Type is pinned, not capped at a scale** — D-48 as written (`Q-26`, `Q-33`).
+- **Sync waits up to 3 s behind the fade, then local data silently**; with no iCloud account the app works and the log's empty state says the data is on this phone only (`Q-21`, `Q-22`).
+- **A spent planet says nothing on a whole spent day** — `Q-05` is D-91 restated; nothing new.
+- **Bundle id, container and team can wait** for signing (`Q-28`).
+
+**Status:** decided by founder; `QUESTIONS.md` updated. The `6A` fill-by-Gen path is `Q-57`, deferred but now planned.

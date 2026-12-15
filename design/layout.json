@@ -102,10 +102,10 @@
         "centre": 201
       },
       "y": {
-        "centre": 520
+        "centre": 576
       },
       "screen": "S3, S3b, S3c, S4",
-      "note": "the user's icon — one place on every screen that shows it (D-139); 13 cells above the page's edge"
+      "note": "the user's icon — one place on every screen that shows it (D-139); 576 pt up from the page's foot, the System's sun.y (0.34 of the height, 576.84) on the 4 pt rhythm (D-366)"
     },
     "count": {
       "x": {

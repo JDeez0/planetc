@@ -190,8 +190,8 @@
     {
       "from": "4A",
       "to": "5A",
-      "trigger": null,
-      "source": "the sequence continues into Gen's introduction; nothing yet names what opens the plan sheet at 6A"
+      "trigger": "swipe down",
+      "source": "founder, 14 Dec — swipe down on 4A goes to 5A"
     },
     {
       "from": "5A",
@@ -208,8 +208,8 @@
     {
       "from": "6A",
       "to": "7A",
-      "trigger": "save",
-      "source": "Q-17 — a save exists and is disabled until a title does"
+      "trigger": "swipe down",
+      "source": "founder, 14 Dec — save is swiping down again on the planet create screen (6A), returning to the home screen with the newly created planet (7A)"
     },
     {
       "from": "7A",

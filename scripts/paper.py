@@ -1521,8 +1521,10 @@ def main(argv):
                         (W.get("C-088", "score"), "option"),
                     ]),
                     "punishmentOptions": (None, [
+                        # **two options only** (founder, 14 Dec; D-365): `day(s) missed lost` moves under
+                        # `custom`, beside the percentage slider — the custom submenu is a new screen,
+                        # still to be drawn
                         (W.get("C-079", "all lost"), "option_c"),
-                        (W.get("C-080", "day(s) missed lost"), "option_c"),
                         (W.get("C-081", "custom"), "option_c"),
                     ]),
                     "unitsMenu": (None, [

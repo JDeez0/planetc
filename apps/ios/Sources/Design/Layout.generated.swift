@@ -45,8 +45,8 @@ enum Layout {
     static let s2_line3 = Element(x: .left(24), y: .baseline(400), note: "`What's your color?` — S2 only, 20 pt above S1's third line")
     /// S3, S3b — the phrase above the sun, centred on the screen's middle
     static let s3_line1 = Element(x: .centre(201), y: .baseline(680), note: "the phrase above the sun, centred on the screen's middle")
-    /// S3, S3b, S3c, S4 — the user's icon — one place on every screen that shows it (D-139); 13 cells above the page's edge
-    static let sun = Element(x: .centre(201), y: .centre(520), note: "the user's icon — one place on every screen that shows it (D-139); 13 cells above the page's edge")
+    /// S3, S3b, S3c, S4 — the user's icon — one place on every screen that shows it (D-139); 576 pt up from the page's foot, the System's sun.y (0.34 of the height, 576.84) on the 4 pt rhythm (D-366)
+    static let sun = Element(x: .centre(201), y: .centre(576), note: "the user's icon — one place on every screen that shows it (D-139); 576 pt up from the page's foot, the System's sun.y (0.34 of the height, 576.84) on the 4 pt rhythm (D-366)")
     /// S3c, S4 — the point count — badge and number — right edge on the x = 9 line
     static let count = Element(x: .right(360), y: .baseline(792), note: "the point count — badge and number — right edge on the x = 9 line")
     /// S4 — the plan sentence — centred on the screen's middle, seven cells up from the page's edge
