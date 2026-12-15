@@ -9494,3 +9494,14 @@ what a heavier blur on a nearly-proportional zoom gives without any distortion t
 - **The slider's value is `50`, no `%`**, set **above the knob** (centred on it) rather than in the right column, and the track is lifted so its bottom margin inside the section matches the row's side margins.
 
 **Status:** decided by founder; `scripts/paper.py`, `COPY.md` C-080, `Copy.generated.swift` regenerated.
+
+---
+
+## 2026-12-15 — `6S` flips back: `day(s) missed` on top, and the track lifted to its label
+
+**Decision, founder.** *"actually switch the order agian, percent lost on the bottom. you still did not correct the disance the slider should be from the botrom of it's section. raise it up coxmpared to the line below it, closer to its 'percent lost' label"*
+
+- **`day(s) missed` with its toggle is the top section**; `percent lost` and the slider are the **bottom** section.
+- **The track is raised** — from 24 pt above the box's foot to **34 pt**, closing the gap to the value (`50`) and the `percent lost` caption and opening the margin against the bottom line.
+
+**Status:** decided by founder; `scripts/paper.py` (`punishmentCustom` order, `percent_slider` track_y), sheet regenerated.

@@ -1531,11 +1531,11 @@ def main(argv):
                         (W.get("C-081", "custom"), "option_c"),
                     ]),
                     "punishmentCustom": (None, [
-                        # the custom submenu (founder, 14 Dec; 15 Dec): the slider is the top section, the
-                        # day(s) missed toggle the bottom one; the toggle's label shares its line
+                        # the custom submenu (founder, 15 Dec): the day(s) missed toggle is the top
+                        # section, the slider the bottom one; the toggle's label shares its line
+                        (W.get("C-080", "day(s) missed"), "toggle_off_long"),
                         (W.get("C-108", "percent lost"), "caption"),
                         ("", "percent_slider"),
-                        (W.get("C-080", "day(s) missed"), "toggle_off_long"),
                     ]),
                     "unitsMenu": (None, [
                         (W.get("C-094", "day"), "option_c"),
@@ -1975,9 +1975,9 @@ def main(argv):
                         # so its margin to the section's bottom hairline matches the row's sides
                         track_l, track_r = rail_l, rail_r
                         knob_x = (track_l + track_r) / 2
-                        track_y = y + h_here - 24
+                        track_y = y + 46
                         texts.append(
-                            f'<div class="copy" style="top:{y + 10:g}px; left:{knob_x - 40:g}px;'
+                            f'<div class="copy" style="top:{y + 8:g}px; left:{knob_x - 40:g}px;'
                             f' width:80px; font-size:{body_size:g}px;'
                             f' line-height:{body_size * 1.41:g}px; font-weight:400; '
                             f'color:{ink}; text-align:center">50</div>')
