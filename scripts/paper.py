@@ -1584,7 +1584,7 @@ def main(argv):
                 # the box's bottom rises 20 pt, the due line rises 20 with it, and the divider between
                 # the toggle and the line is removed — the line belongs to the toggle rather than being
                 # a section of its own, so nothing separates them.
-                lift_last = 20.0 if which in ("timeOneOff", "timeOneOn") else 0.0
+                lift_last = 20.0 if which in ("timeOneOff", "timeOneOn", "punishmentCustom") else 0.0
                 if lift_last:
                     ph -= lift_last
 
@@ -1771,7 +1771,10 @@ def main(argv):
                     last_lifted = bool(lift_last) and i == len(rows) - 1
                     if last_lifted:
                         y -= lift_last                    # the line rises with the box's foot
-                    if i and not last_lifted:
+                    # **a caption keeps its control in its own section** (founder, 15 Dec): no hairline
+                    # between a caption row and the row it names — the divider falls only between
+                    # sections, so the caption and its control read as one block
+                    if i and not last_lifted and rows[i - 1][1] != "caption":
                         body.append(
                             f'<rect x="{px:g}" y="{y:g}" width="{pw:g}" height="{sep_w:g}" fill="{hair}"/>'
                         )

@@ -301,3 +301,4 @@ outcome is a pointer to it, not a second copy of it (D-238).
 | 2026-12-14 | The custom penalty submenu drawn; the panel map closed | D-369 | New screen `6S`: `day(s) missed lost` + a percentage slider with `50%` above the track. Panel edges added: time → 6I, then 6J/6K/6M/6O/6P/6N; custom → 6S; every panel → 6A on tap outside. 40 edges total |
 | 2026-12-14 | `6S` gains the toggle row and the slider label | D-370 | `day(s) missed lost` left-justified with a toggle; slider labelled `percent lost` (C-108, assistant draft), `50%` above the track, knob at mid-point |
 | 2026-12-15 | `6S`'s labels stand on their own lines | D-371 | Four 80 pt sections — caption, toggle; caption, slider — the caption pattern of the goal menu; the long label no longer overflows |
+| 2026-12-15 | `6S` becomes two sections, closed up like `6I`'s foot | D-372 | No hairline between a caption and its control; the two captions each head a block; the box lifts 20 pt at the foot |

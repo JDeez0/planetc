@@ -9472,3 +9472,13 @@ what a heavier blur on a nearly-proportional zoom gives without any distortion t
 `6S` becomes **four standard 80 pt sections**, matching the goal menu's caption pattern: the caption row `day(s) missed lost`, then its toggle row; the caption row `percent lost`, then the slider row — value `50%` right-aligned above a track across the rail with its knob at the mid-point. No label shares a line with its control, and the long phrase no longer overflows its row.
 
 **Status:** decided by founder; `scripts/paper.py` (`punishmentCustom`), sheet regenerated.
+
+---
+
+## 2026-12-15 — `6S` is two sections, closed up like `6I`'s foot
+
+**Decision, founder.** *"there should only be two sections though it should be spaced/designed somewhat similarly to the bottom section of 6i."*
+
+`6S` has **two** sections: the `day(s) missed lost` caption with its toggle beneath it, then a hairline, then the `percent lost` caption with `50%` and the track beneath it. **No hairline between a caption and the row it names** — the rule now holds for the goal menu too — and the box closes up **20 pt at the foot**, as `6I`'s bottom section does.
+
+**Status:** decided by founder; `scripts/paper.py` (divider rule, `punishmentCustom` lift), sheet regenerated.
