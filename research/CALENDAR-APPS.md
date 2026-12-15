@@ -179,6 +179,42 @@ colours; the hour gutter takes tabular numerals.
 
 ## 3. The plan for planetc's Calendar
 
+### 3.0 The one design this is based on: **Apple Calendar**, with two borrowings
+
+- **Primary — Apple Calendar (iOS 18–27).** Same platform (iOS-only SwiftUI app), same
+  user expectations (month grid → tap a day → a day view; a Today control that always
+  shows the real date; chevrons either side of the month; a bottom-placed add button);
+  the least chrome of the big calendars, which matches the app's black, type-led
+  language. Its Month view's compact bar/dot vocabulary is already close to what a plan
+  mark needs.
+- **Borrowed from Notion Calendar** — the *surface* discipline only: 1 px structural
+  borders at low opacity, tabular numerals in the time gutter, one family, small radii,
+  no shadows or gradients for hierarchy. Not its keyboard-first interaction model (this
+  is a thumb-first iPhone app).
+- **Borrowed from streak grids (Trophy / BusyCal status marks)** — the *evidence* grammar:
+  a completion mark that can say hit / missed / pending without colour alone.
+
+Google Calendar's Material containers are heavier than this app's tone; Timepage's
+heatmap encodes an abstract busyness this app does not have (a crowded day is named,
+coloured plans); Fantastical is an event-manager's surface. None of them is the parent.
+
+### 3.0b Drag to create and drag to move (founder, 15 Dec)
+
+- **Drag inside the day timeline to create.** Press in empty timeline space, drag
+  vertically: a ghost time indicator follows the thumb (snapped, 15 min) with its time
+  read out; releasing opens **the planet create screen (`6A`) with that date and time
+  already filled in** (`Time?` set, due date set). Cancelling returns to the day unchanged.
+- **A plan has a time, not a duration** — the model holds one scheduled time per
+  occurrence (`one time`, default `11:59 pm`). So a create-drag picks a **point**, not a
+  range: the ghost is a line with a time label, never a resizable block. Do not import
+  the event-block model.
+- **Drag an occurrence to move it.** A scheduled occurrence is dragged vertically in the
+  same day (snapping 15 min, live time label); on release its scheduled time changes. In
+  month view a plan's mark can be dragged to another day cell to change its date.
+  **Only future scheduled occurrences move** — a hit occurrence is logged evidence and
+  stays; moving edits the plan's schedule, never the log. What dragging does to a
+  repeating planet (one plan time, so all its occurrences move) is a rule to state.
+
 Three surfaces, all in the existing language: **`15A` month view**, **`15B` day view**,
 and the two or three states each needs as variants. The plan is deliberately small — the
 calendar is a *record of scheduled intentions with evidence*, not an event manager.
@@ -249,8 +285,8 @@ header, above the tab bar:
 
 - No multiple calendars, invitations, attendees, time zones, week numbers, or external
   sync — out of scope (D-11–D-17, own-calendar rule).
-- No multi-day banners; no drag-to-create or drag-to-move (plans are made only through the
-  sheet, D-205).
+- No multi-day banners, no event durations or resizable blocks; drag creates/moves only
+  through the sheet's own model (founder, 15 Dec — §3.0b).
 - No heatmap of "busyness" — in this app a crowded day is scheduled *plans*, which are
   named and coloured individually, not an abstract load (Timepage's heatmap is for events
   the user did not make here).

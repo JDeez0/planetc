@@ -9811,3 +9811,15 @@ The sheet screens `6A…6F` (and the keyboard states `6C`/`6E`) now use the same
 - **On `14B` the swatch (left), the name (middle) and the `details` capsule (right) sit on the wordmark's own centre line** — `54 + 28 × 1.41 / 2 ≈ 73.7` down — so all three agree in height; the `14A` header's capsule takes the same line.
 
 **Status:** decided by founder; `scripts/paper.py` (plans branch), sheet regenerated.
+
+---
+
+## 2026-12-15 — The Calendar is based on Apple Calendar; drag creates and moves
+
+**Decision, founder.** *"what major design are you going to most closely base our app around and why? also, drag to create/move should be a thing; when the user drags to create it should bring up the planet create screen with the time they selectred/dragged to already filled in."*
+
+- **Primary reference: Apple Calendar** — same platform, the month → tap-day → day-view model, a Today control showing the real date, chevrons, a bottom add button, and the least chrome of the big calendars, which suits the app's black, type-led language. Notion Calendar is borrowed for surface discipline only (1 px low-opacity rules, tabular time numerals, one family); streak grids for evidence marks (hit / missed / pending without relying on colour alone).
+- **Drag to create is in**: dragging in the day timeline picks a **time point** (a plan has a time, not a duration; default 15 min snap) and releasing opens **`6A` with that date and time already filled in**.
+- **Drag to move is in**: a scheduled occurrence drags vertically to a new time (month: its mark to another day). Only future scheduled occurrences move; a hit occurrence is log evidence and does not move — dragging changes the plan's schedule.
+
+**Status:** decided by founder; `research/CALENDAR-APPS.md` §3.0/§3.0b updated.
