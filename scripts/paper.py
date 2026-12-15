@@ -409,7 +409,7 @@ BEATS = [
     ("6M", "repeatUnlocked", [("panel", "plan.sheet", None, "repeatUnlocked"),
                                ("marker", None, "repeat with Streak off — goal and punishment become the person's")]),
     ("6N", "punishmentOptions", [("panel", "plan.sheet", None, "punishmentOptions"),
-                                  ("marker", None, "what a missed turn can cost: three options")]),
+                                  ("marker", None, "what a missed turn can cost: two options")]),
     ("6O", "goalOptions", [("panel", "plan.sheet", None, "goalOptions"),
                             ("marker", None, "the goal as a value wheel, its period button beside it")]),
     ("6P", "unitsMenu", [("panel", "plan.sheet", None, "unitsMenu"),
@@ -418,6 +418,10 @@ BEATS = [
                         ("marker", None, "one gate set, and the field below it that opens the next one")]),
     ("6R", "gateOptions", [("panel", "plan.sheet", None, "gateOptions"),
                             ("marker", None, "the gate menu: the three things a dub can be made to answer")]),
+    # **the `custom` submenu** (founder, 14 Dec): opened from `custom` on `6N`, a track with its value
+    # above it and `day(s) missed lost` alongside — proportion of the planet's earned points, 10–90 %.
+    ("6S", "punishmentCustom", [("panel", "plan.sheet", None, "punishmentCustom"),
+                                 ("marker", None, "the custom penalty: day(s) missed lost and a percentage slider, 10 to 90")]),
 ]
 
 # What each primary screen is for, in one line — the row header's third line (D-234). The variants
@@ -1522,10 +1526,15 @@ def main(argv):
                     ]),
                     "punishmentOptions": (None, [
                         # **two options only** (founder, 14 Dec; D-365): `day(s) missed lost` moves under
-                        # `custom`, beside the percentage slider — the custom submenu is a new screen,
-                        # still to be drawn
+                        # `custom`, beside the percentage slider (6S)
                         (W.get("C-079", "all lost"), "option_c"),
                         (W.get("C-081", "custom"), "option_c"),
+                    ]),
+                    "punishmentCustom": (None, [
+                        # the custom submenu: the day(s)-missed option beside a percentage slider, its
+                        # value above the track (founder, 14 Dec)
+                        (W.get("C-080", "day(s) missed lost"), "option_c"),
+                        ("", "percent_slider"),
                     ]),
                     "unitsMenu": (None, [
                         (W.get("C-094", "day"), "option_c"),
@@ -1952,6 +1961,25 @@ def main(argv):
                             f'<circle cx="{(track_l + track_r) / 2:g}" cy="{cy:g}" r="9" fill="{knob}"/>'
                         )
                         texts.append(row_div(y, '<span class="pills"><span class="muted">1</span></span>'))
+                    elif control == "percent_slider":
+                        # **the percentage penalty** (founder, 14 Dec): a horizontal track across the
+                        # rail with the knob at its mid-point, and the value above it, centred — the
+                        # same shape and inks as the other slider, on the one axis the panel uses
+                        track_l, track_r = rail_l, rail_r
+                        knob_x = (track_l + track_r) / 2
+                        track_y = y + h_here * 0.68
+                        body.append(
+                            f'<rect x="{track_l:g}" y="{track_y - sep_w / 2:g}" '
+                            f'width="{track_r - track_l:g}" height="{sep_w:g}" fill="{ink}" '
+                            f'opacity="0.55"/>'
+                            f'<circle cx="{knob_x:g}" cy="{track_y:g}" r="9" fill="{knob}"/>'
+                        )
+                        texts.append(
+                            f'<div class="copy" style="top:{track_y - body_size * 2.4:g}px;'
+                            f' left:{track_l:g}px; width:{track_r - track_l:g}px;'
+                            f' font-size:{body_size:g}px; line-height:{body_size * 1.41:g}px;'
+                            f' font-weight:400; color:{ink}; text-align:center">50%</div>'
+                        )
                     elif control == "monthnav":
                         # **Switching months** (founder, 8 Dec): a chevron on each content edge and the
                         # month centred on the box's axis. The chevrons are the same two-stroke mark

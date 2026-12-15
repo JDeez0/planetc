@@ -160,6 +160,10 @@
     {
       "id": "13A",
       "step": 13
+    },
+    {
+      "id": "6S",
+      "step": 6
     }
   ],
   "edges": [
@@ -293,6 +297,126 @@
       "trigger": null,
       "kind": "variant",
       "source": "the same card for a planet committed to a goal — a variation, not a transition"
+    },
+    {
+      "from": "6A",
+      "to": "6I",
+      "trigger": "tap time",
+      "source": "founder, 14 Dec — the time control opens the time panel (6I)"
+    },
+    {
+      "from": "6I",
+      "to": "6J",
+      "trigger": "tap date",
+      "source": "founder, 14 Dec — the date row opens the date picker (6J)"
+    },
+    {
+      "from": "6I",
+      "to": "6K",
+      "trigger": "tap time",
+      "source": "founder, 14 Dec — the time row opens the time picker (6K)"
+    },
+    {
+      "from": "6I",
+      "to": "6M",
+      "trigger": "tap Streak",
+      "source": "founder, 14 Dec — the Streak toggle opens 6M"
+    },
+    {
+      "from": "6I",
+      "to": "6O",
+      "trigger": "tap Goal",
+      "source": "founder, 14 Dec — the Goal row opens the goal options (6O)"
+    },
+    {
+      "from": "6I",
+      "to": "6P",
+      "trigger": "tap unit",
+      "source": "founder, 14 Dec — the unit opens the units menu (6P)"
+    },
+    {
+      "from": "6I",
+      "to": "6N",
+      "trigger": "tap Punishment",
+      "source": "founder, 14 Dec — the Punishment row opens the punishment menu (6N)"
+    },
+    {
+      "from": "6N",
+      "to": "6S",
+      "trigger": "tap custom",
+      "source": "founder, 14 Dec — custom opens the custom submenu (6S)"
+    },
+    {
+      "from": "6G",
+      "to": "6A",
+      "trigger": "tap outside",
+      "source": "founder, 14 Dec — tapping outside a panel closes it back to the sheet (6A)"
+    },
+    {
+      "from": "6I",
+      "to": "6A",
+      "trigger": "tap outside",
+      "source": "founder, 14 Dec — tapping outside a panel closes it back to the sheet (6A)"
+    },
+    {
+      "from": "6J",
+      "to": "6A",
+      "trigger": "tap outside",
+      "source": "founder, 14 Dec — tapping outside a panel closes it back to the sheet (6A)"
+    },
+    {
+      "from": "6K",
+      "to": "6A",
+      "trigger": "tap outside",
+      "source": "founder, 14 Dec — tapping outside a panel closes it back to the sheet (6A)"
+    },
+    {
+      "from": "6L",
+      "to": "6A",
+      "trigger": "tap outside",
+      "source": "founder, 14 Dec — tapping outside a panel closes it back to the sheet (6A)"
+    },
+    {
+      "from": "6M",
+      "to": "6A",
+      "trigger": "tap outside",
+      "source": "founder, 14 Dec — tapping outside a panel closes it back to the sheet (6A)"
+    },
+    {
+      "from": "6N",
+      "to": "6A",
+      "trigger": "tap outside",
+      "source": "founder, 14 Dec — tapping outside a panel closes it back to the sheet (6A)"
+    },
+    {
+      "from": "6O",
+      "to": "6A",
+      "trigger": "tap outside",
+      "source": "founder, 14 Dec — tapping outside a panel closes it back to the sheet (6A)"
+    },
+    {
+      "from": "6P",
+      "to": "6A",
+      "trigger": "tap outside",
+      "source": "founder, 14 Dec — tapping outside a panel closes it back to the sheet (6A)"
+    },
+    {
+      "from": "6Q",
+      "to": "6A",
+      "trigger": "tap outside",
+      "source": "founder, 14 Dec — tapping outside a panel closes it back to the sheet (6A)"
+    },
+    {
+      "from": "6R",
+      "to": "6A",
+      "trigger": "tap outside",
+      "source": "founder, 14 Dec — tapping outside a panel closes it back to the sheet (6A)"
+    },
+    {
+      "from": "6S",
+      "to": "6A",
+      "trigger": "tap outside",
+      "source": "founder, 14 Dec — tapping outside a panel closes it back to the sheet (6A)"
     }
   ],
   "notes": {

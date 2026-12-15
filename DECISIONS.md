@@ -9434,3 +9434,19 @@ what a heavier blur on a nearly-proportional zoom gives without any distortion t
 - Still unnamed: which time screen the time control opens (`6H`/`6I`), and which panel each value inside a panel opens (`6J`, `6K`, `6L`, `6M`, `6N`, `6O`, `6P`), and the return gesture from every panel.
 
 **Status:** decided by founder; `design/graph.json` gains `6A → 6G`, `6A → 6Q` and `6Q → 6R`.
+
+---
+
+## 2026-12-14 — The custom penalty screen is drawn, and the panel map is closed
+
+**Decision, founder.** *"yes to your other questions, build it with as much consistency towards the other pages as possible."* — with the slider *"a track with a value above it"*.
+
+- **New screen `6S`, the `custom` submenu** (frame 6): `day(s) missed lost` as a centred option, and a percentage slider — a horizontal track across the rail with its knob at the mid-point and **`50%` above it**, centred. No title, like every submenu of a submenu (8 Dec); it is the same dark panel, same box, same inks as the others.
+- **`6N → 6S`** on tapping `custom`. `6S → 6A` on tapping outside.
+- **The panel map, as confirmed**:
+  - `6A → 6I` tap time · `6I → 6J` tap date · `6I → 6K` tap time row · `6I → 6M` tap Streak · `6I → 6O` tap Goal · `6I → 6P` tap unit · `6I → 6N` tap Punishment
+  - `6A → 6G` tap charge · `6A → 6Q` tap gate · `6Q → 6R` tap select
+  - **every panel returns to the sheet (`6A`) on tapping outside**
+- `6H` (due date off) remains unreachable — it is a state of the time panel, not a destination named yet.
+
+**Status:** decided by founder; `6S` drawn in `scripts/paper.py` (new `percent_slider` row) and `design/graph.json` gains the node and 19 edges.
