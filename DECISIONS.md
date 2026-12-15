@@ -9634,3 +9634,26 @@ The box is now set to the **unscaled** `W × H` and the transform alone does the
 - **The camera screen is not being designed right now** either. The gate screens are out of scope for the moment.
 
 **Status:** decided by founder; `PLAN.md` and `QUESTIONS.md` updated.
+
+---
+
+## 2026-12-15 — Audit of frame 6 and earlier: two `continue` edges corrected, the rest named
+
+**Question, founder.** *"are you sure that theres nothing left to connect or question about s6 and earlier?"*
+
+Two edges were attached to the wrong screen — the `continue` button is drawn on `3C` and `8C`, not on `3A`/`8A` (`C-005`). `3A → 4A` is corrected to **`3C → 4A`** and `8A → 9A` to **`8C → 9A`**; the sources already said "Screen 3C/7C draws C-005".
+
+What is genuinely still open or unconnected, frame by frame:
+
+| Where | What is missing |
+|---|---|
+| `0A → 1A` | the hand-off out of the wordmark has no trigger — dashed |
+| `6A → 6B` | how a colour is chosen (tap a disc?) and whether it is a state or an edge |
+| `6A/6C/6D/6E/6F` | how typing Title/Description moves between the sheet and the keyboard states (`6C`, `6E`) and back (`6D`, `6F`), and whether the keyboard-return key is named |
+| `6H` | due date **off** is unlinked: `6I → 6H` by the toggle, `6H → 6I` back |
+| `6L` | Streak **on** (locked) is unlinked: `6M → 6L` by the Streak toggle, `6L → 6M` back |
+| `6S` | what the two toggles do when flipped (default `day(s) missed` off, `% points lost` on is drawn); whether both can be on; the slider's default `50` is the assistant's |
+| `5A` | the `type something...` path: planned as Gen filling `6A` (`Q-57`), not built — does sending lead to `6A` today? |
+| `7B` | a variant with no line to it; `9A → 10A` and `10A → 12A` are dashed |
+
+**Status:** the two edge origins corrected in `design/graph.json`; the rest are questions for the founder.
