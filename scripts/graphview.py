@@ -410,19 +410,14 @@ def layer(figures, canvas, graph):
                                   position:relative }
   /* **the rulers stay on the canvas too** (founder, 15 Dec): they sit outside the screen in the
      gutters a node's 130 px gap leaves, absolutely positioned so the screen's corner is still the
-     node's corner and every link endpoint keeps meaning the same point. They are counter-scaled by
-     the canvas zoom (--z, set in scale()) so a ruler number reads at its true 9.5 px at any zoom
-     instead of shrinking with the drawing. */
+     node's corner and every link endpoint keeps meaning the same point. They scale with the drawing
+     like every other part of it — fixing their size against the zoom made them enormous in world
+     coordinates when zoomed out and spilled the canvas's scroll box, so they keep the sheet's own
+     9.5 px in world units and the world transform does the rest (founder, 15 Dec). */
   body[data-view="graph"] .rt { display:block; position:absolute; left:0; top:-16px;
                                 width:402px; height:16px }
   body[data-view="graph"] .rl { display:block; position:absolute; left:-22px; top:0;
                                 width:22px; height:874px }
-  body[data-view="graph"] .rt i { font-size:calc(9.5px / var(--z, 1));
-                                  transform:translateX(-50%) scale(calc(1 / var(--z, 1)));
-                                  transform-origin:center bottom }
-  body[data-view="graph"] .rl i { font-size:calc(9.5px / var(--z, 1));
-                                  transform:translateY(-50%) scale(calc(1 / var(--z, 1)));
-                                  transform-origin:right center }
   .node { position:absolute; width:402px }
   /* a <figure> carries the browser's own margin (`1em 40px`), which is enough to put the socket
      off the screen's corner — so the canvas zeroes it and the corner is the corner */
@@ -544,8 +539,6 @@ def layer(figures, canvas, graph):
     world.style.width = W * z + 'px';
     world.style.height = H * z + 'px';
     world.style.transform = `scale(${z})`;
-    // the rulers' text is counter-scaled by this (graphview CSS), so it stays 9.5 px on screen
-    g.style.setProperty('--z', z);
     void world.offsetHeight;          // commit the new scroll range before anything reads it
     if (zoomVal) zoomVal.textContent = Math.round(z * 100) + '%';
   }

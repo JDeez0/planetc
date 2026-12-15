@@ -9566,3 +9566,14 @@ what a heavier blur on a nearly-proportional zoom gives without any distortion t
 - **`6J` (the month view) keeps its own wider 352 pt box**, centred — seven day columns need the room; flagged as the remaining exception.
 
 **Status:** decided by founder; `design/tokens.json`, `design/tokens.md`, `scripts/paper.py`, generated tokens and sheet regenerated.
+
+---
+
+## 2026-12-15 — The rulers scale with the grid again; the zoom is left as it was
+
+**Decision, founder.** *"it feels like the zoom in/out feature changed when you trued to fix the grid labels. it shouldnt have. and the labels should stay the exact same size propotionally to the grid no matter the zoom i saw weird stuff/artifacts when zoomed out. investigate"*
+
+- **The counter-scaling is reverted.** D-378 made the ruler numbers `9.5px / z` with a `scale(1/z)` transform, which kept them 9.5 px on screen — but in world units that font grows as `1/z` (237 px at 4 % zoom), so at low zoom the label boxes exploded across the canvas and stretched the scroll area: the "weird stuff/artifacts when zoomed out". The rulers now keep the sheet's own 9.5 px **in world units** and scale with the world transform, exactly proportional to the gridlines at every zoom.
+- **`scale()` is back to what it was before D-378** — the `--z` custom property it set is gone; nothing about zoom, fit, reset, the buttons or the wheel changed.
+
+**Status:** decided by founder; `scripts/graphview.py`, sheet regenerated. Measured: 72 % start, 5 % after twelve zoom-outs, 100 % on reset, no page errors, rulers scale with the grid.
