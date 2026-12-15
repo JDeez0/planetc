@@ -438,6 +438,8 @@ BEATS = [
                           ("marker", None, "the Plans tab: two planets as preview bars; tap one to expand")]),
     ("14B", "planScreen", [("plans", None, "detail"), ("tabbar", "plans", None),
                           ("marker", None, "tapping a plan opens its own screen — swatch, name, `details`")]),
+    ("14C", "planDetails", [("plans", None, "details"), ("tabbar", "plans", None),
+                           ("marker", None, "the details screen — gate, time, duration, charge, score history")]),
     # **the Calendar tab** (founder, 15 Dec; D-401): month, day, and the drag-create ghost.
     ("15A", "calendarMonth", [("calendar", None, "month"), ("tabbar", "calendar", None),
                               ("marker", None, "the Calendar tab: December 2026, Monday first, marks under the dates")]),
@@ -453,6 +455,20 @@ BEATS = [
                                ("marker", None, "`Change duration for all events?` — yes / no, over the day view")]),
     ("15F", "promptDate", [("calendar", None, "promptDate"), ("tabbar", "calendar", None),
                            ("marker", None, "`Change date for all events?` — yes / no, over the month view")]),
+    # **the states the canon already names** (frame 16): the empty System, a spent planet, an empty
+    # month and an empty day; frame 17 is the Shop and its empty log.
+    ("16A", "systemEmpty", [("sun", "sun"), ("counter", "2"), ("tabbar", None),
+                            ("marker", None, "the System at N = 0 on first launch: the sun, the counter at 2, no planets")]),
+    ("16B", "systemSpent", [("spent", None, None), ("counter", "2"), ("tabbar", None),
+                            ("marker", None, "the System with one spent planet: orbit and planet dimmed to 35 %")]),
+    ("16C", "calendarMonthEmpty", [("calendar", None, "monthEmpty"), ("tabbar", "calendar", None),
+                                   ("marker", None, "the month view with no planets scheduled — the grid and the today ring only")]),
+    ("16D", "calendarDayEmpty", [("calendar", None, "dayEmpty"), ("tabbar", "calendar", None),
+                                 ("marker", None, "the day view with nothing scheduled — the plain timeline")]),
+    ("17A", "shop", [("shop", None, "shop"), ("tabbar", "shop", None),
+                     ("marker", None, "the Shop: total points at the top, the log at the bottom, nothing between (D-68)")]),
+    ("17B", "shopEmpty", [("shop", None, "empty"), ("tabbar", "shop", None),
+                          ("marker", None, "the Shop with no log yet — total 0")]),
 ]
 
 # What each primary screen is for, in one line — the row header's third line (D-234). The variants
@@ -2668,7 +2684,28 @@ def main(argv):
                 # **the left and right elements sit on the name's own centre line** (founder, 15 Dec):
                 # the middle of the wordmark's line box, so swatch, name and capsule agree
                 head_cy = 54 + wmsize * 1.41 / 2
-                if which == "list":
+                if which == "details":
+                    # **14C — the details screen behind `details`** (founder, 15 Dec): the same header
+                    # (swatch left, name centred), and the planet's fields as full-width rows
+                    plan = plans[0]
+                    body.append(f'<circle cx="54" cy="{head_cy:g}" r="14" fill="{plan["colour"]}"/>')
+                    ptext(54, 0, canvas["width"], plan["title"], fs=wmsize, align="center")
+                    rows = [(W_.get("C-066", "Gate?"), "camera"),
+                            (W_.get("C-068", "Time?"), "Dec 8 · 11:59 pm"),
+                            ("Duration", "30 min"),
+                            (W_.get("C-089", "charge"), plan["charge"]),
+                            ("score history", "›")]
+                    top = 152.0
+                    rowh = 80.0
+                    for i, (label, value) in enumerate(rows):
+                        ptext(top + 24, 40, 130, label, fs=size, colour=muted)
+                        ptext(top + 24, 168, 192, value, fs=size, colour=ink, align="right")
+                        if i < len(rows) - 1:
+                            body.append(f'<rect x="0" y="{top + rowh:g}" width="{canvas["width"]:g}" '
+                                        f'height="{sep_w:g}" fill="{line_ink}"/>')
+                        top += rowh
+                    notes.append("the details screen — every field of the planet as a full-width row; `score history` opens the history sheet")
+                elif which == "list":
                     # header: title left, `new plan` capsule right
                     ptext(54, 40, 220, "Plans", fs=wmsize)
                     capsule(360, head_cy, W_.get("C-012", "new plan"))
@@ -2691,7 +2728,7 @@ def main(argv):
                                         f'height="{sep_w:g}" fill="{line_ink}"/>')
                         top += rowh
                     notes.append("the Plans tab — full-width rows separated by hairlines; `new plan` top right")
-                else:
+                elif which == "detail":
                     # **14B — the planet's own screen** (founder, 15 Dec): the swatch top left, its name
                     # top middle, a `details` capsule top right; the rest of the ground is empty until
                     # the details screen is described
@@ -2744,7 +2781,7 @@ def main(argv):
 
                 head_cy = 54 + wmsize * 1.41 / 2
                 is_prompt = which in ("promptTime", "promptDuration", "promptDate")
-                base_view = ("month" if which in ("month", "promptDate")
+                base_view = ("month" if which in ("month", "monthEmpty", "promptDate")
                              else "day")
                 base_text_mark = len(texts)
 
@@ -2774,6 +2811,8 @@ def main(argv):
                         20: [(rose, "pending")],
                     }
                     overflow = {15: 3}
+                    if which == "monthEmpty":
+                        marks, overflow = {}, {}
                     # December 2026 starts on a Tuesday (Monday-first column 1)
                     first_col, days = 1, 31
                     for d in range(1, days + 1):
@@ -2825,8 +2864,9 @@ def main(argv):
                         ctext(yy - bsize * 0.7, 0, 56, label, fs=bsize, colour=muted, align="right")
                         body.append(f'<rect x="{line_x0:g}" y="{yy:g}" width="{line_x1 - line_x0:g}" '
                                     f'height="{sep_w:g}" fill="{line_ink}"/>')
-                    if which in ("day", "drag", "promptTime", "promptDuration"):
-                        blocks = [("math", blue, 19.5, 60, "pending"),
+                    if which in ("day", "drag", "promptTime", "promptDuration", "dayEmpty"):
+                        blocks = [] if which == "dayEmpty" else [
+                                  ("math", blue, 19.5, 60, "pending"),
                                   ("study", warm, 21.25, 45, "hit")]
                         bx, bw = 70.0, 286.0
                         for label, colour, start, dur, st in blocks:
@@ -2902,6 +2942,87 @@ def main(argv):
                         ctext(cy0 + caph / 2 - size * 0.7, cx0, capw, word, fs=size,
                               colour=ink_theme, align="center")
                     notes.append(f"the prompt — `{q}` with yes / no capsules over the dimmed {base_view}")
+            elif kind == "spent":
+                # **16B — a spent planet on the System** (D-49, D-86): the sun as always, the orbit
+                # and the planet dimmed to 35 % because it has already paid today; the counter above
+                # and the tab bar below.
+                planet = token(tokens, "color.planet.1", "#5B8DEF")
+                cx = layout["elements"]["sun"]["x"]["centre"]
+                cy = down(layout["elements"]["sun"]["y"]["centre"])
+                r_sun = token(tokens, "sun.diameter", 132) / 2
+                r_pl = token(tokens, "planet.born", 50) / 2
+                orbit = token(tokens, "planet.orbit.radius", 80)
+                angle = float(token(tokens, "planet.orbit.angle", 35)) * math.pi / 180
+                aspect = float(token(tokens, "orbit.aspect", 0.42))
+                tilt = float(token(tokens, "orbit.tilt", 18)) * math.pi / 180
+                ox = orbit * math.cos(angle)
+                oy = -orbit * aspect * math.sin(angle)
+                px = cx + ox * math.cos(tilt) - oy * math.sin(tilt)
+                py = cy + ox * math.sin(tilt) + oy * math.cos(tilt)
+                uid = f"{beat_id}-spent"
+                body.append(_sun_orb(uid, planet, cx, cy, r_sun))
+                body.append(
+                    f'<g opacity="0.35">'
+                    f'<ellipse cx="{cx}" cy="{cy:g}" rx="{orbit:g}" ry="{orbit * aspect:g}" fill="none" '
+                    f'stroke="{token(tokens, "color.text.faint", "#5F5F6C")}" stroke-opacity="0.16" '
+                    f'stroke-width="1" transform="rotate({math.degrees(tilt):g} {cx} {cy:g})"/>'
+                    + _orb(f"{uid}-planet", token(tokens, "color.sheetPlan", "#DBAD8B"), px, py, r_pl,
+                           "planet", 0.15, 0.72, 0.94, (0.1, 0.55, 0.9),
+                           [(_side_light(f"{uid}-planet", 0), 0.62),
+                            (_side_light(f"{uid}-planet", 1), 0.34),
+                            (_side_light(f"{uid}-planet", 2), 0.18)], fast=True, ring_a=0.33,
+                           rim_target="#2A0A0D", body_at=(0.34, 0.86)) +
+                    '</g>')
+                notes.append("a spent planet — the orbit and the planet dimmed to 35 %, the sun and counter untouched")
+            elif kind == "shop":
+                # **The Shop tab** (D-68, D-24): the total points at the top, the log at the bottom,
+                # nothing in between. `17A` is populated; `17B` is the empty log.
+                _, _, which = item[:3]
+                ink = token(tokens, "color.text", "#C9C9D2")
+                muted = token(tokens, "color.text.muted", "#9C9CA8")
+                gold = token(tokens, "color.point", "#E9CD8F")
+                faint = token(tokens, "color.text.faint", "#5F5F6C")
+                sep_w = token(tokens, "chrome.separator.width", 0.5)
+                size = token(tokens, "type.size.statement.size", 22)
+                bsize = token(tokens, "type.size.body.size", 17)
+                wmsize = token(tokens, "type.size.wordmark.size", 28)
+                line_ink = "#2A2A33"
+                W_ = words
+
+                def stext(top, left, width, text, fs=size, colour=None, weight=400, align="left"):
+                    texts.append(
+                        f'<div class="copy" style="top:{top:g}px; left:{left:g}px; width:{width:g}px;'
+                        f' font-size:{fs:g}px; line-height:{fs * 1.41:g}px; font-weight:{weight};'
+                        f' color:{ink if colour is None else colour}; text-align:{align}">'
+                        f'{html.escape(text)}</div>')
+
+                stext(54, 40, 220, "Shop", fs=wmsize)
+                # the total, centred: a W tile and the 64 pt gold numeral (type.size.counter)
+                csize = token(tokens, "type.size.counter.size", 64)
+                total = "0" if which == "empty" else "128"
+                digit = csize * 0.6
+                side = token(tokens, "chrome.badge.size", 20) * 1.6
+                num_w = len(total) * digit
+                block_w = side + 12 + num_w
+                sx = (canvas["width"] - block_w) / 2
+                sy = 198.0
+                body.append(f'<rect x="{sx:g}" y="{sy - side / 2:g}" width="{side:g}" height="{side:g}" '
+                            f'rx="{token(tokens, "chrome.badge.radius", 4) * 1.4:g}" fill="{faint}"/>')
+                body.append(svg_text("W", sx + side / 2, sy + side * 0.58 * 0.36,
+                                     side * 0.58, 700, token(tokens, "color.base", "#000000"), "middle"))
+                body.append(svg_text(total, sx + side + 12, sy + csize * 0.35, csize, 400, gold, "start"))
+                body.append(f'<rect x="40" y="268" width="320" height="{sep_w:g}" fill="{line_ink}"/>')
+                rows = [] if which == "empty" else [("study", "2"), ("math", "1"), ("sun", "4")]
+                top = 288.0
+                for i, (title, pts) in enumerate(rows):
+                    stext(top + 12, 40, 220, title, fs=size)
+                    stext(top + 12, 260, 100, pts, fs=size, colour=gold, align="right")
+                    if i < len(rows) - 1:
+                        body.append(f'<rect x="0" y="{top + 64:g}" width="{canvas["width"]:g}" '
+                                    f'height="{sep_w:g}" fill="{line_ink}"/>')
+                    top += 64
+                notes.append("the total at the top — a W tile and the 64 pt gold numeral; the log rows below, title left and points right")
+                notes.append("the Shop sells nothing (D-68, D-90); the empty log is the first-launch state")
             elif kind == "card":
                 # **The planet card** (founder, 8 Dec): four left-justified lines — title, description,
                 # the due date *or* the repeat goal, and the gates it demands — with the charge in the

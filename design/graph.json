@@ -200,6 +200,34 @@
     {
       "id": "15F",
       "step": 15
+    },
+    {
+      "id": "14C",
+      "step": 14
+    },
+    {
+      "id": "16A",
+      "step": 16
+    },
+    {
+      "id": "16B",
+      "step": 16
+    },
+    {
+      "id": "16C",
+      "step": 16
+    },
+    {
+      "id": "16D",
+      "step": 16
+    },
+    {
+      "id": "17A",
+      "step": 17
+    },
+    {
+      "id": "17B",
+      "step": 17
     }
   ],
   "edges": [
@@ -614,6 +642,59 @@
       "trigger": null,
       "kind": "variant",
       "source": "founder, 15 Dec — after dragging a mark to another day, the prompt asks `Change date for all events?`"
+    },
+    {
+      "from": "14B",
+      "to": "14C",
+      "trigger": "tap details",
+      "source": "founder, 15 Dec — the `details` capsule opens the planet's details screen"
+    },
+    {
+      "from": "14C",
+      "to": "14B",
+      "trigger": "swipe back",
+      "source": "assistant, 15 Dec (best logic) — swipe back returns to the planet's screen"
+    },
+    {
+      "from": "12A",
+      "to": "16A",
+      "trigger": null,
+      "kind": "variant",
+      "source": "assistant, 15 Dec — the System at N = 0 is a state of the System (first launch)"
+    },
+    {
+      "from": "12A",
+      "to": "16B",
+      "trigger": null,
+      "kind": "variant",
+      "source": "assistant, 15 Dec — a spent planet is a state of the System"
+    },
+    {
+      "from": "15A",
+      "to": "16C",
+      "trigger": null,
+      "kind": "variant",
+      "source": "assistant, 15 Dec — the month with no planets is a state of the month view"
+    },
+    {
+      "from": "15B",
+      "to": "16D",
+      "trigger": null,
+      "kind": "variant",
+      "source": "assistant, 15 Dec — the empty day is a state of the day view"
+    },
+    {
+      "from": "12A",
+      "to": "17A",
+      "trigger": "tap Shop",
+      "source": "founder, 15 Dec — the Shop tab is one of the five tabs"
+    },
+    {
+      "from": "17A",
+      "to": "17B",
+      "trigger": null,
+      "kind": "variant",
+      "source": "assistant, 15 Dec — the empty log is a state of the Shop tab"
     }
   ],
   "notes": {

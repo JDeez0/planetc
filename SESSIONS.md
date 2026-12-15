@@ -336,3 +336,4 @@ outcome is a pointer to it, not a second copy of it (D-238).
 | 2026-12-15 | The three move/resize prompts drawn as 15D–15F | D-404 | `Change time/duration/date for all events?` with yes/no capsules over the dimmed day or month view |
 | 2026-12-15 | Prompts: `in the series?`, two lines, theme ink, frame-6 box look | D-405 | Wording adds "in the series?"; two-line question; box fill/outline match frame-6 boxes; text #C9C9D2 |
 | 2026-12-15 | Prompt outlines become 0.5 pt SVG hairline; color.text → #C9C9D2 everywhere | D-406 | Prompt box/capsules in inline SVG at sep stroke; token color.text #F2F2F5→#C9C9D2 and inline ink fallbacks updated |
+| 2026-12-15 | Critical inventory drawn: 14C details, frame 16 states (N=0, spent planet, empty month/day), frame 17 Shop + empty log | D-407 | Every canon-named state now has a screen with a plain explanation under it; gates/Profile/cap refusal/score history/launch states named as deferred or blocked |

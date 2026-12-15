@@ -9894,3 +9894,27 @@ The sheet screens `6A…6F` (and the keyboard states `6C`/`6E`) now use the same
 - **`color.text` becomes `#C9C9D2`** (was `#F2F2F5`): the app's bright white ink is now the same light grey the prompts use, wherever `color.text` is read — wordmark, sheets, calendar, Plans. The inline `#F2F2F5` ink fallbacks and the sheet glyph are updated to match. Page chrome (the workbench around the screens) is untouched.
 
 **Status:** decided by founder; `design/tokens.json`, `design/tokens.md`, `Tokens.generated.swift`, `scripts/paper.py`, sheet regenerated.
+
+---
+
+## 2026-12-15 — The missing screens named and drawn: details, the states, the Shop
+
+**Decision, founder.** *"now think critically about every screen that needs/could need to be made regarding the information we need to hink about in the calendar and system and the whole app. draw all, label, order correctly, explain why /what they are (in clear language) under them."*
+
+**What was missing, critically, and now drawn:**
+
+| Screen | What it is and why it is needed |
+|---|---|
+| **`14C` details** | `14B`'s `details` capsule had nowhere to go. This is the planet's full information as full-width rows — `Gate?`, `Time?`, `Duration`, `charge`, `score history ›` — one place for everything that does not fit on the calendar or the card, and the only route into the score history |
+| **`16A` System, N = 0** | the first-launch state the canon names (PLAN undesigned #10): the sun, the counter at 2, no planets — what the app is the moment onboarding ends |
+| **`16B` System, one spent planet** | a spent planet is a state every user hits daily (D-49, D-86): orbit and planet dimmed to 35 % while the sun and counter stay live |
+| **`16C` month, empty** | December with no planets: the grid and the today ring only — the calendar before any plan exists |
+| **`16D` day, empty** | the day timeline with nothing scheduled: the plain 15:00–midnight grid |
+| **`17A` Shop** | the whole Shop tab (D-68): total points at the top — a `W` tile and the 64 pt gold numeral — and the log rows below, title left and points right, nothing between |
+| **`17B` Shop, empty log** | the Shop with no log yet: total 0, the rule and no rows |
+
+Order on the canvas follows the app: frame 14 (the planet's screens), frame 16 (the states the canon names — System, calendar), frame 17 (the Shop). Every new screen carries a plain-language note under it saying what it is and why.
+
+**Named but deliberately not drawn** (and why): the camera and score gates — camera deferred by the founder (D-385), score is a typed field with no screen of its own; **Profile** — deferred by D-89; the **25-plan cap refusal** — waiting on the founder's words (Q-01); the **score-history sheet** — opens from `14C`'s last row, its content is the next thing to specify; the **launch fade / sync waiting / no-iCloud** states — waiting on `Q-21`/`Q-22` wording and the launch fade's timing; **Shop log-row variants** (photo / score / both / neither) and **photo deletion** — the next Shop detail.
+
+**Status:** drawn as the assistant's critical inventory (D-250), notes in `scripts/paper.py`, nodes/edges in `design/graph.json`, sheet regenerated.
