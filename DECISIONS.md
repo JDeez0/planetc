@@ -9845,3 +9845,16 @@ The sheet screens `6A…6F` (and the keyboard states `6C`/`6E`) now use the same
 **Questions put back to the founder** (in the reply): whether drag sets the duration too or only the start; whether dragging an occurrence's edge resizes its duration; that options are 15/30/45 min/1 hr/2 hr; whether a repeating planet's duration applies to all its occurrences (assumed yes); and whether the Plans preview should ever show the time.
 
 **Status:** built as the assistant's proposal (D-250); sheet regenerated.
+
+---
+
+## 2026-12-15 — Calendar drag rules: drag sets duration, edges resize, and a move-one-or-all prompt
+
+**Decision, founder.** *"drag should set duration too. dragging a planet's edge will increase its duration. those are good options. when dragging any event on the calendar, after dragging it the user should be prompted whether or not they want to move just that event or all events in the planet. duration should work the same way. no time/duration on the plans page"*
+
+- **Drag-create sets start and duration**: dragging down in empty time defines a range (start → release = duration, snapped), and release opens `6A` with date, time and duration prefilled. The five options (`15 min · 30 min · 45 min · 1 hr · 2 hr`) stand.
+- **Dragging an occurrence's edge resizes it** — the duration grows or shrinks from that edge.
+- **After any drag — move or resize — a prompt asks whether to apply it to just that event or to all events in that planet.** A one-shot planet has one event (nothing to ask, or a single choice); a repeating planet with multiple occurrences gets the choice: move/resize **just this occurrence** or **all occurrences**.
+- **`15A`/`14A` Plans page**: no time or duration shown there — Plans stays title, description, charge and gate marks.
+
+**Status:** decided by founder. The prompt's two option labels are the founder's copy (`D-107`); the prompt surface itself is to be drawn once worded. `research/CALENDAR-APPS.md` §3.0b updated to match.

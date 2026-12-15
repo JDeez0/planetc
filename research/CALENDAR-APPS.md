@@ -208,12 +208,17 @@ coloured plans); Fantastical is an event-manager's surface. None of them is the 
   occurrence (`one time`, default `11:59 pm`). So a create-drag picks a **point**, not a
   range: the ghost is a line with a time label, never a resizable block. Do not import
   the event-block model.
-- **Drag an occurrence to move it.** A scheduled occurrence is dragged vertically in the
-  same day (snapping 15 min, live time label); on release its scheduled time changes. In
-  month view a plan's mark can be dragged to another day cell to change its date.
-  **Only future scheduled occurrences move** — a hit occurrence is logged evidence and
-  stays; moving edits the plan's schedule, never the log. What dragging does to a
-  repeating planet (one plan time, so all its occurrences move) is a rule to state.
+- **Drag-create sets start and duration** (founder, 15 Dec): dragging defines a range,
+  release = start + duration, snapped; release opens `6A` with the date, time and
+  duration already filled in.
+- **Drag an occurrence to move it; drag its edge to resize its duration.** After any
+  drag — move or resize — **a prompt asks whether to apply it to just that event or to
+  all events in that planet**; a one-shot has one event, a repeating planet's occurrences
+  can move/resize individually or together. **Only future scheduled occurrences move** —
+  a hit occurrence is logged evidence and stays; moving edits the plan's schedule, never
+  the log.
+- **No time or duration on the Plans page** (`14A`/`14B`) — that stays title, description,
+  charge and gate marks.
 
 Three surfaces, all in the existing language: **`15A` month view**, **`15B` day view**,
 and the two or three states each needs as variants. The plan is deliberately small — the
