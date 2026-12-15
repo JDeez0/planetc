@@ -9772,3 +9772,20 @@ Preset `A`: **edge `0.30 → 0.0`** — the panel box's outline (and the pill/to
 The sheet screens `6A…6F` (and the keyboard states `6C`/`6E`) now use the same line treatment as the panels: box outline at the **unmixed tone** (`0.0`) and section dividers at **`0.58` toward black**. `6A`, with no colour chosen, draws its outline in the sheet's own blue (`color.sheet`); `6B` and the later states draw it in the chosen swatch's colour (`color.sheetPlan`, `#DBAD8B`). Surface, box fill, glow and words unchanged.
 
 **Status:** decided by founder; `scripts/paper.py` (sheet branch theme override), sheet regenerated.
+
+---
+
+## 2026-12-15 — The Plans tab enters the canvas: a messaging-shaped list of preview bars
+
+**Decision, founder.** *"plans tab is a great thing to work on next. although we are calling it the plans tab right now, it will serve/look more like a standard messaging screen with horizontal bars of minimal/preview content that can be clicked on to fully expand. do your best to design this in the design language we have already been using. use our currently created objects within the app for your example plan. then add another example plan as well."*
+
+**Frame 14, two screens** — the assistant's first design of it, in the existing language (black ground, 320 pt rail at 40…360, 22 pt statement, wordmark header, capsule, the `W` badge, the swatch's own colour as outline, dividers at 0.58 toward black):
+
+- **`14A` the list** — header `Plans` (28 pt) left on the rail, `new plan` as an outline capsule top right (`C-012`). Two preview bars, full rail width, 80 pt tall, 16 pt apart, radius 20, faint filled surface in the planet's colour with its full-strength outline. Each bar: the planet's disc (14 pt) at the left, the **title** (22 pt) with the **description** beneath it (17 pt, muted), the **gate mark** (camera / score) and the **`W` charge badge + digit** at the right.
+  - **Plan 1** — `study`, description `math`, colour `color.sheetPlan` `#DBAD8B`, charge 1, camera gate, `Dec 8 · 11:59 pm`.
+  - **Plan 2** — `math`, description `study`, colour `swatch.2` `#6196BD`, charge 7, score gate, `1 time per day`.
+- **`14B` one bar expanded in place** — the first bar grows to 176 pt: title + charge on line 1, description, a divider, `Due:` left / value right, a divider, `Gate:` with its mark. The second bar stays collapsed beneath.
+- **Tab bar** now takes the live tab as an argument: `14A`/`14B` light **Plans**, `12A`/`13A` keep System live.
+- **Edges**: `12A → 14A` tap Plans · `14A → 14B` tap a bar · `14B → 14A` tap the bar again.
+
+**Status:** decided by founder as the next surface; the screen itself is the assistant's design to be reacted to (values provisional, D-250), drawn in `scripts/paper.py`, nodes/edges in `design/graph.json`.

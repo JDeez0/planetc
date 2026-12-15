@@ -164,6 +164,14 @@
     {
       "id": "6S",
       "step": 6
+    },
+    {
+      "id": "14A",
+      "step": 14
+    },
+    {
+      "id": "14B",
+      "step": 14
     }
   ],
   "edges": [
@@ -496,6 +504,24 @@
       "to": "7A",
       "trigger": "swipe down",
       "source": "assistant, 15 Dec (best logic) — save is swiping down on the sheet in any state; no field is required"
+    },
+    {
+      "from": "12A",
+      "to": "14A",
+      "trigger": "tap Plans",
+      "source": "founder, 15 Dec — the Plans tab is one of the five tabs in the bar"
+    },
+    {
+      "from": "14A",
+      "to": "14B",
+      "trigger": "tap a bar",
+      "source": "founder, 15 Dec — a preview bar is tapped to expand in place"
+    },
+    {
+      "from": "14B",
+      "to": "14A",
+      "trigger": "tap the bar again",
+      "source": "assistant, 15 Dec (best logic) — tapping the expanded bar collapses it"
     }
   ],
   "notes": {

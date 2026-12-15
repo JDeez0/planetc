@@ -327,3 +327,4 @@ outcome is a pointer to it, not a second copy of it (D-238).
 | 2026-12-15 | Outside outline is the swatch colour itself | D-395 | Preset A edge 0.30→0.0: outlines at the full #DBAD8B tone; hair stays 0.48 |
 | 2026-12-15 | Section dividers a little darker | D-396 | Preset A hair 0.48→0.58; edge stays 0.0 |
 | 2026-12-15 | Sheets 6A–6F take the panels' line colours | D-397 | Box outline = tone itself (blue on 6A, swatch colour on 6B+), dividers 0.58 toward black |
+| 2026-12-15 | Plans tab designed into the canvas (frame 14) | D-398 | `14A` messaging-style preview bars (`study`/`math` in #DBAD8B, `math`/`study` in #6196BD), `14B` first bar expanded in place; tab bar takes the live tab; edges 12A→14A→14B |

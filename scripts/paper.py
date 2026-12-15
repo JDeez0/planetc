@@ -427,6 +427,13 @@ BEATS = [
                          ("blob", None, ""),
                          ("prompt", None, None),
                          ("tabbar", None)]),
+    # **the Plans tab** (founder, 15 Dec): the messaging-shaped list — preview bars that expand in
+    # place. Two example planets from the frame-6 objects: `study`/`math` in the plan's own warm
+    # swatch, and `math`/`study` in the second swatch blue with a score gate and a streak goal.
+    ("14A", "plansList", [("plans", None, "list"), ("tabbar", "plans", None),
+                          ("marker", None, "the Plans tab: two planets as preview bars; tap one to expand")]),
+    ("14B", "plansExpanded", [("plans", None, "expanded"), ("tabbar", "plans", None),
+                              ("marker", None, "the first bar expanded in place — title, description, due, gate")]),
 ]
 
 # What each primary screen is for, in one line — the row header's third line (D-234). The variants
@@ -2547,11 +2554,136 @@ def main(argv):
                                     f'Q {cx:g} {cy + 1:g} {cx + g / 2 - 2:g} {cy + g / 2:g}" {stroke}/>')
 
                 # left to right: Calendar, Plans, **System**, Shop, Profile (D-24, D-89)
+                live = (item[1] if len(item) > 1 and item[1] else "system")
                 for i, kind in enumerate(("calendar", "plans", "system", "shop", "profile")):
-                    glyph_at(col_w * (i + 0.5), kind, active=(i == 2))
-                notes.append("the bar: five columns dividing 402 exactly, glyphs on their centres, "
-                             "System live — the marks are S14's to design")
+                    glyph_at(col_w * (i + 0.5), kind, active=(kind == live))
+                notes.append(f"the bar: five columns dividing 402 exactly, glyphs on their centres, "
+                             f"{live.capitalize()} live — the marks are S14's to design")
 
+            elif kind == "plans":
+                # **The Plans tab** (founder, 15 Dec): a messaging-shaped screen — horizontal preview
+                # bars down the page, each a planet, a whole bar tappable to expand in place. Same
+                # language as the rest: black ground, 320 pt rail, 22 pt statement, the swatch's own
+                # colour as outline, dividers at 0.58 toward black, the `W` charge badge.
+                _, _, which = item[:3]
+                ink = token(tokens, "color.text", "#F2F2F5")
+                muted = token(tokens, "color.text.muted", "#9C9CA8")
+                faint = token(tokens, "color.text.faint", "#5F5F6C")
+                sep_w = token(tokens, "chrome.separator.width", 0.5)
+                box_r = token(tokens, "chrome.field.boxRadius", 20)
+                size = token(tokens, "type.size.statement.size", 22)
+                bsize = token(tokens, "type.size.body.size", 17)
+                wmsize = token(tokens, "type.size.wordmark.size", 28)
+                pill_h = token(tokens, "chrome.button.height", 44)
+                pad_x = 18
+                W_ = words
+                base_col = token(tokens, "color.base", "#000000")
+
+                def ptext(top, left, width, text, fs=size, colour=None, weight=400, align="left"):
+                    texts.append(
+                        f'<div class="copy" style="top:{top:g}px; left:{left:g}px; width:{width:g}px;'
+                        f' font-size:{fs:g}px; line-height:{fs * 1.41:g}px; font-weight:{weight};'
+                        f' color:{ink if colour is None else colour}; text-align:{align}">'
+                        f'{html.escape(text)}</div>')
+
+                # header: the frame's title left on the rail, `new plan` as the capsule top right
+                ptext(54, 40, 220, "Plans", fs=wmsize)
+                npw = len(W_.get("C-012", "new plan")) * size * 0.42 + 2 * pad_x
+                np_x = 360 - npw
+                body.append(
+                    f'<rect x="{np_x:g}" y="{54 + wmsize * 0.35 - pill_h / 2:g}" width="{npw:g}" '
+                    f'height="{pill_h:g}" rx="{pill_h / 2:g}" fill="none" stroke="{faint}" '
+                    f'stroke-width="{sep_w:g}"/>')
+                ptext(54 + wmsize * 0.35 - size * 0.7, np_x, npw, W_.get("C-012", "new plan"),
+                      colour=ink, align="center")
+
+                plans = [
+                    dict(title=W_.get("C-071", "study"), desc=W_.get("C-072", "math"),
+                         colour=token(tokens, "color.sheetPlan", "#DBAD8B"), charge="1",
+                         line=(W_.get("C-099", "Due:"), "Dec 8 · 11:59 pm"), gates=("camera",)),
+                    dict(title=W_.get("C-072", "math"), desc=W_.get("C-071", "study"),
+                         colour=token(tokens, "color.swatch.2", "#6196BD"), charge="7",
+                         line=(W_.get("C-100", "Goal:"), "1 time per day"), gates=("score",)),
+                ]
+
+                def gate_mark(kind, mx, cy, stroke):
+                    if kind == "camera":
+                        body.append(
+                            f'<rect x="{mx:g}" y="{cy - 7:g}" width="20" height="14" rx="3" '
+                            f'fill="none" stroke="{stroke}" stroke-width="{sep_w:g}"/>'
+                            f'<circle cx="{mx + 10:g}" cy="{cy:g}" r="3.5" fill="none" '
+                            f'stroke="{stroke}" stroke-width="{sep_w:g}"/>')
+                    elif kind == "score":
+                        for k in range(3):
+                            body.append(
+                                f'<rect x="{mx + k * 6:g}" y="{cy - 7:g}" width="{sep_w * 3:g}" '
+                                f'height="14" fill="{stroke}"/>')
+                    return 32
+
+                def charge_badge(right_x, base_y, plan):
+                    side = token(tokens, "chrome.badge.size", 20)
+                    radius = token(tokens, "chrome.badge.radius", 4)
+                    tile = token(tokens, "color.text.faint", "#5F5F6C")
+                    digit = size * 0.6
+                    num_x = right_x
+                    bx = num_x - digit - 6 - side
+                    by = base_y - size * 0.714 / 2 - side / 2
+                    body.append(f'<rect x="{bx:g}" y="{by:g}" width="{side:g}" height="{side:g}" '
+                                f'rx="{radius:g}" fill="{tile}"/>')
+                    body.append(svg_text("W", bx + side / 2, by + side / 2 + side * 0.58 * 0.36,
+                                         side * 0.58, 700, base_col, "middle"))
+                    body.append(svg_text(plan["charge"], num_x, base_y, size, 400, ink, "end"))
+
+                BAR_X, BAR_W = 40.0, 320.0
+                top = 152.0
+                for idx, plan in enumerate(plans):
+                    expanded = (which == "expanded" and idx == 0)
+                    colour = plan["colour"]
+                    fill = _mix(colour, base_col, 0.955)
+                    hair = _mix(colour, base_col, 0.58)
+                    if not expanded:
+                        h = 80.0
+                        body.append(
+                            f'<rect x="{BAR_X:g}" y="{top:g}" width="{BAR_W:g}" height="{h:g}" '
+                            f'rx="{box_r:g}" fill="{fill}" stroke="{colour}" stroke-width="{sep_w:g}"/>')
+                        # the planet's own disc at the left
+                        body.append(f'<circle cx="80" cy="{top + h / 2:g}" r="14" fill="{colour}"/>')
+                        ptext(top + 13, 112, 180, plan["title"], fs=size)
+                        ptext(top + 45, 112, 180, plan["desc"], fs=bsize, colour=muted)
+                        charge_badge(336, top + h / 2 + size * 0.35, plan)
+                        # the gate marks sit left of the charge, not over the words
+                        mx = 336 - 64 - 32 * len(plan["gates"])
+                        for gk in plan["gates"]:
+                            mx += gate_mark(gk, mx, top + h / 2, muted)
+                    else:
+                        # expanded in place: four lines inside one taller bar — title + charge,
+                        # description, the due or goal line, and the gates
+                        h = 176.0
+                        body.append(
+                            f'<rect x="{BAR_X:g}" y="{top:g}" width="{BAR_W:g}" height="{h:g}" '
+                            f'rx="{box_r:g}" fill="{fill}" stroke="{colour}" stroke-width="{sep_w:g}"/>')
+                        body.append(f'<circle cx="80" cy="{top + 40:g}" r="14" fill="{colour}"/>')
+                        line_offs = (16, 50, 84, 118)
+                        ptext(top + line_offs[0], 112, 180, plan["title"], fs=size)
+                        charge_badge(336, top + line_offs[0] + size * 0.72, plan)
+                        ptext(top + line_offs[1], 112, 220, plan["desc"], fs=size, colour=muted)
+                        for ly in (top + 80, top + 114):
+                            body.append(f'<rect x="64" y="{ly:g}" width="272" height="{sep_w:g}" '
+                                        f'fill="{hair}"/>')
+                        # the due / goal line: label left, value right
+                        ptext(top + line_offs[2], 64, 140, plan["line"][0], fs=size, colour=muted)
+                        ptext(top + line_offs[2], 64, 272, plan["line"][1], fs=size, colour=ink,
+                              align="right")
+                        ptext(top + line_offs[3], 64, 120, W_.get("C-101", "Gate:"), fs=size,
+                              colour=muted)
+                        mx = 64 + 66 + 8
+                        for gk in plan["gates"]:
+                            mx += gate_mark(gk, mx, top + line_offs[3] + size * 0.35, ink)
+                    notes.append(
+                        f"`{plan['title']}` — {'expanded in place' if expanded else 'a preview bar'},"
+                        f" disc in its swatch colour, charge and gate marks")
+                    top += h + 16
+                notes.append(f"the Plans tab — a messaging-shaped screen of preview bars, `new plan` top right")
             elif kind == "card":
                 # **The planet card** (founder, 8 Dec): four left-justified lines — title, description,
                 # the due date *or* the repeat goal, and the gates it demands — with the charge in the
