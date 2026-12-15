@@ -286,7 +286,7 @@ BEATS = [
                         ("glow", "bottom", None),
                         ("marker", None,
                           "Gen, the app's personified host: her face is the mark, her voice the first "
-                          "person. Nothing yet leaves this screen"),
+                          "person. Swipe up returns to the System (12A); swipe down opens the plan sheet (6A)"),
                          ("blob", None, ""),
                           ("prompt", None, None)]),
     ("6A", "sheet", [("sheet", "plan.sheet", "C-013", "6A"), ("marker", None, "the seven fields are a stack")]),

@@ -295,3 +295,4 @@ outcome is a pointer to it, not a second copy of it (D-238).
 | 2026-12-10 | Less of it | D-360 | Background blur `26 12` → `20 10`, CSS 18 → 14 px, stretch `1.35, 1.02` → `1.26, 1.02` |
 | 2026-12-10 | And a little less again | D-361 | Background blur `20 10` → `16 9`, CSS 14 → 12 px, stretch `1.26, 1.02` → `1.18, 1.02` |
 | 2026-12-10 | More blur both ways, less stretch | D-362 | Background blur `16 9` → `26 16` (CSS 12 → 16 px), stretch `1.18, 1.02` → `1.12, 1.05` — the axes within 7 % |
+| 2026-12-14 | Gen's screen gains its two ways out | D-363 | Swipe up → `12A` (the System), swipe down → `6A` (the plan sheet): two edges in `graph.json`, `5A`'s marker note updated. `6A` is no longer unreachable; what opens `5A` from `4A` and what typing does stay open |

@@ -9340,3 +9340,23 @@ The read changes with them: less *stretched*, more *too close and slightly wrong
 what a heavier blur on a nearly-proportional zoom gives without any distortion to explain it.
 
 **Status:** decided by founder; `scripts/paper.py` — three numbers.
+
+---
+
+## 2026-12-14 — Gen's screen has its two ways out: swipe up to the System, swipe down to the plan sheet
+
+**Decision, founder.** *"on the gen screen (5a) the user can either swipe up to return to the System screen or swipe down to access the planet-creation screen on 6"*
+
+`5A` is no longer a dead end, and `6A` is no longer unreachable. Two edges join `design/graph.json`:
+
+| From | To | Trigger | Where it goes |
+|---|---|---|---|
+| `5A` | `12A` | **swipe up** | back to **the System** — the main screen, complete, with the tab bar (`12A`) |
+| `5A` | `6A` | **swipe down** | **the planet-creation screen**, the plan sheet at frame 6 (`6A`) |
+
+- **Neither is a button**, so neither carries a `color.route` letter (D-264 rule 4): a swipe is a gesture, and the link's own label is the gesture. The route letter stays for a control that quotes the screen it opens.
+- **"Return" is the founder's word** — `5A` is entered from the onboarding sequence, and swiping up comes back to the app's home instead of continuing into the form.
+- **What opens `5A` from `4A` is still unnamed** (`4A → 5A`, dashed), and what the `type something...` prompt does is still open (Q-57). Neither is answered here, and neither is invented.
+- `6A` now has both an edge in (from `5A`) and its existing edge out (`save` → `7A`). The sheet's twelve panels (`6G…6R`) still have no edges.
+
+**Status:** decided by founder; `design/graph.json` (two edges), the sheet's `5A` marker note and the canvas legend follow. `12A` read as "the System screen" — the only screen on the canvas captioned as the whole System with its bar; a correction names the other id.

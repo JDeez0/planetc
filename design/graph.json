@@ -194,6 +194,18 @@
       "source": "the sequence continues into Gen's introduction; nothing yet names what opens the plan sheet at 6A"
     },
     {
+      "from": "5A",
+      "to": "12A",
+      "trigger": "swipe up",
+      "source": "founder, 14 Dec — on Gen's screen the user can swipe up to return to the System screen"
+    },
+    {
+      "from": "5A",
+      "to": "6A",
+      "trigger": "swipe down",
+      "source": "founder, 14 Dec — swipe down accesses the planet-creation screen on 6"
+    },
+    {
       "from": "6A",
       "to": "7A",
       "trigger": "save",

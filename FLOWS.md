@@ -126,7 +126,11 @@ of the app's personified host, Gen.*
 (Taken as: Gen's introduction takes the fifth beat, and every frame from the plan sheet onward moves
 down one — D-285.)
 
-### N-00 · (none yet)
+### Frame 5 — the way out of Gen's screen — 2026-12-14
+
+**5A** — *on the gen screen (5a) the user can either swipe up to return to the System screen or swipe
+down to access the planet-creation screen on 6*
+
 
 ---
 
@@ -147,7 +151,8 @@ back as more narration and the compile is re-run rather than patched.
 
 | # | From → To | Trigger | Carries | Persists | Receives | From | Status |
 |---|---|---|---|---|---|---|---|
-| — | | | | | | | |
+| 1 | `5A` → `12A` | swipe up | nothing named | nothing named | nothing named | founder, 14 Dec | confirmed |
+| 2 | `5A` → `6A` | swipe down | nothing named | nothing named | nothing named | founder, 14 Dec | confirmed |
 
 ### Content per surface — what your narration put there
 
