@@ -1107,6 +1107,11 @@ def main(argv):
                 # panels it opens are recognisably one form (founder, 10 Dec)
                 tone = token(tokens, "color.sheetPlan", "#E3AC83") if filled else sheet
                 th = _theme(tone, base, "B")
+                # **the sheet takes the panels' line colours** (founder, 15 Dec): its box outline is
+                # the tone itself (`color.sheetPlan` once a colour is chosen; the sheet's own blue on
+                # `6A`) and its section dividers the same 0.58 toward black the panels use
+                th["edge"] = _mix(tone, base, 0.0)
+                th["hair"] = _mix(tone, base, 0.58)
                 near, far = th["surface_near"], th["surface_far"]
                 curve = (f'M 0 {base_y:g} Q {canvas["width"] / 2:g} {base_y + rise * 0.15:g} '
                          f'{canvas["width"]:g} {base_y - rise:g}')

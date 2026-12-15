@@ -9762,3 +9762,13 @@ Preset `A`: **edge `0.30 → 0.0`** — the panel box's outline (and the pill/to
 **Decision, founder.** *"and now the dividing lines a little darker"* — preset `A`: **hair `0.48 → 0.58`**. Outlines stay at the full swatch colour.
 
 **Status:** decided by founder; `scripts/paper.py`, sheet regenerated.
+
+---
+
+## 2026-12-15 — The sheets take the panels' line colours
+
+**Decision, founder.** *"apply these line colors to the 6b, 6d, screens etc. and apply to 6a too just in the swatdhe's color"*
+
+The sheet screens `6A…6F` (and the keyboard states `6C`/`6E`) now use the same line treatment as the panels: box outline at the **unmixed tone** (`0.0`) and section dividers at **`0.58` toward black**. `6A`, with no colour chosen, draws its outline in the sheet's own blue (`color.sheet`); `6B` and the later states draw it in the chosen swatch's colour (`color.sheetPlan`, `#DBAD8B`). Surface, box fill, glow and words unchanged.
+
+**Status:** decided by founder; `scripts/paper.py` (sheet branch theme override), sheet regenerated.
