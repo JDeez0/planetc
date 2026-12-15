@@ -9554,3 +9554,15 @@ what a heavier blur on a nearly-proportional zoom gives without any distortion t
 - Verified at 72 %: ruler `i` computes `13.19px` in world space, renders at 9.5 px; `--z: 0.72`; no page errors.
 
 **Status:** decided by founder; `scripts/graphview.py` (CSS + `--z`), sheet regenerated.
+
+---
+
+## 2026-12-15 — Every panel box spans the sheet's own grid lines: x = 1 to x = 9
+
+**Decision, founder.** *"screens after 6f, the boxcontainers often aren't horizontally wide/correctly spaced to the gridline"*
+
+- **`chrome.field.panelWidth` 306 → 320**, the eight cells the sheet's own box on `6A` already spans: edges on **x = 40 and x = 360** (grid lines 1 and 9). Every panel from `6G` to `6S` now has the same left and right edge as `6A`'s form box; `px` is anchored at 40 instead of centred at 48.
+- The inner rails follow the box: `40 + 32 = 72` on the left and `360 − 40 = 320` on the right, the same rails `6A` uses.
+- **`6J` (the month view) keeps its own wider 352 pt box**, centred — seven day columns need the room; flagged as the remaining exception.
+
+**Status:** decided by founder; `design/tokens.json`, `design/tokens.md`, `scripts/paper.py`, generated tokens and sheet regenerated.

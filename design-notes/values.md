@@ -115,7 +115,7 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | `chrome.swatch.ring` | `8 pt` | P | S1 |
 | `chrome.swatch.rowGap` | `6 pt` | P | S1 |
 | `chrome.arcApex` | `480 pt` | P | S5 |
-| `chrome.field.panelWidth` | `306 pt` | P | S8 |
+| `chrome.field.panelWidth` | `320 pt` | P | S8 |
 | `chrome.field.dashWidth` | `28 pt` | P | S8 |
 | `chrome.pill.padX` | `18 pt` | P | S8 |
 | `chrome.field.labelRight` | `160 pt` | P | S8 |

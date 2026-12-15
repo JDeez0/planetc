@@ -1595,8 +1595,11 @@ def main(argv):
                 # founder asked for it explicitly (8 Dec). Everything else is 304.
                 is_calendar = any(c == "monthgrid" for (_, c) in rows)
                 pw = (token(tokens, "chrome.calendar.width", 336) if is_calendar
-                      else token(tokens, "chrome.field.panelWidth", 304))
-                px = (canvas["width"] - pw) / 2
+                      else token(tokens, "chrome.field.panelWidth", 320))
+                # **every panel's box spans the sheet's own grid lines** (founder, 15 Dec): x = 1 to
+                # x = 9 (40…360), 8 cells wide, exactly as the box on 6A does. The calendar keeps its
+                # own wider box, centred, because seven day columns need the room.
+                px = ((canvas["width"] - pw) / 2 if is_calendar else 40.0)
                 # a row is one section tall, except the month view, which needs a block with
                 # proportions rather than a strip (founder, 8 Dec: "more of a proper square")
                 # the token is the block's whole height, so the row is the block less its title section
@@ -2508,7 +2511,7 @@ def main(argv):
                          f'{canvas["width"]:g} {base_y - rise:g}')
                 box_near, box_far = th["box_near"], th["box_far"]
 
-                pw = token(tokens, "chrome.field.panelWidth", 304)
+                pw = token(tokens, "chrome.field.panelWidth", 320)
                 px = (canvas["width"] - pw) / 2
                 # **The four baselines sit on the 40 pt grid** (founder, 8 Dec), one per cell, and the
                 # box is derived from them: the padding above the first ascender and below the last
@@ -3012,7 +3015,7 @@ def main(argv):
             # derived, not a token: the control is the box's content width, so it cannot drift from
             # the margin it is meant to match
             # the rail's width: the box less both margins, which are no longer equal
-            segw=token(tokens, "chrome.field.panelWidth", 304)
+            segw=token(tokens, "chrome.field.panelWidth", 320)
                  - token(tokens, "chrome.field.margin", 32)
                  - token(tokens, "chrome.field.marginRight", 40),
             pillr=token(tokens, "chrome.button.height", 44) / 2,

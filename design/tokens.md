@@ -101,14 +101,14 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | `chrome.swatch.gap` | dimension | `16pt` | P | S1 | the one gap: between swatches, between rows, and above and below the block — so the spacing is even on every side (D-180) |
 | `chrome.swatch.labelWidth` | dimension | `60pt` | P | S8 | the `Color:` column's width — narrowed from 70 so the disc group could shift left without touching the word (founder, 8 Dec) |
 | `chrome.field.inset` | dimension | `16pt` | P | S1 | the form's inner rail, inside the box's edge — the dividers run the full box, the content stops here (D-178) |
-| `chrome.field.panelWidth` | dimension | `306pt` | P | S8 | the width of every sub-panel the form opens — 306 pt, giving 48 pt margins either side of the 402 pt screen, on the 4 pt rhythm (founder, 8 Dec; D-249; D-366) |
+| `chrome.field.panelWidth` | dimension | `320pt` | P | S8 | the width of every sub-panel the form opens — 320 pt, spanning the same two grid lines as the sheet's own box: x = 1 to x = 9 (40…360), 8 cells wide (founder, 8 Dec; D-249; D-366; D-379) |
 | `chrome.field.dashWidth` | dimension | `28pt` | P | S8 | the mark that stands in an unset section — the label and this, and nothing else (founder, 8 Dec: "label + faint dash") |
 | `chrome.pill.padX` | dimension | `18pt` | P | S8 | a pill's side padding — wider than the button's 14 so a word is never tight to its own edge (founder, 8 Dec: "a littleeee bit wider") |
 | `chrome.field.labelRight` | dimension | `160pt` | P | S8 | the right edge of every section's **label** — labels are right-justified against it, so all of them end on one line (founder, 8 Dec) |
 | `chrome.field.valueRight` | dimension | `310pt` | P | S8 | the right edge of every section's **value** — a field, a default, a pill — so every input ends on one line too (founder, 8 Dec) |
 | `chrome.calendar.height` | dimension | `348pt` | P | S8 | the month view's block height — the month row, the weekday row and six rows of 44.7, so the rule under the initials lands on 14 and the grid still divides evenly |
 | `chrome.calendar.weekdayRow` | dimension | `40pt` | P | S8 | the calendar's weekday row — one cell, so the initials sit close to the days they head |
-| `chrome.calendar.width` | dimension | `352pt` | P | S8 | the month view's own width — wider than the 306 pt panel, because seven columns of days need the room; 7 × 41 + 2 × 32 keeps its day cells square on the same margin |
+| `chrome.calendar.width` | dimension | `352pt` | P | S8 | the month view's own width — wider than the 320 pt panel, because seven columns of days need the room; 7 × 41 + 2 × 32 keeps its day cells square on the same margin |
 | `chrome.calendar.today` | number | `9` | P | S8 | which day number the ring sits on in the sheet's example month |
 | `chrome.field.margin` | dimension | `32pt` | P | S8 | **the one inner margin of every box**, left and right: a label's column starts here and a value ends here, so both sides measure the same (founder, 8 Dec — twice raised: "semi wide but not overkill", then "bigger everywhere") |
 | `chrome.field.marginRight` | dimension | `40pt` | P | S8 | the right margin of every box except the month view — 8 pt wider than the left, so a row's values stop a little short of the edge (founder, 8 Dec) |
