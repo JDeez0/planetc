@@ -39,7 +39,7 @@ enum Tokens {
         static let swatch7 = SwiftUI.Color(hex: 0xB0739E)
         static let swatch8 = SwiftUI.Color(hex: 0xB9687B)
         static let swatch9 = SwiftUI.Color(hex: 0xCE956C)
-        static let text = SwiftUI.Color(hex: 0xF2F2F5)
+        static let text = SwiftUI.Color(hex: 0xC9C9D2)
         static let textFaint = SwiftUI.Color(hex: 0x5F5F6C)
         static let textFaintLight = SwiftUI.Color(hex: 0x9A9AA4)
         static let textMuted = SwiftUI.Color(hex: 0x9C9CA8)

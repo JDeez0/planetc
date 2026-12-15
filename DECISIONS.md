@@ -9883,3 +9883,14 @@ The sheet screens `6A…6F` (and the keyboard states `6C`/`6E`) now use the same
 - Text is the **app's own ink** `#C9C9D2` (not the near-white page default) for the question and `yes` / `no`.
 
 **Status:** decided by founder; `scripts/paper.py` (prompt overlay), sheet regenerated.
+
+---
+
+## 2026-12-15 — Prompt outlines at true hairline; `color.text` becomes the light grey everywhere
+
+**Decision, founder.** *"the ouitlines also need to be the same thickness as the aforementioned boxcontainer lines, the boxcontainers i was mentioning have thinern lines. and lets change any/all bright white text, all around the app, to the light grey color you just changed that \"change time for all events\" text to"*
+
+- **The prompt box and its capsules are drawn in an inline SVG overlay** at the separator's `0.5 pt` stroke — the same hairline as the frame-6 box containers. A CSS `border: 0.5px` snapped to a whole pixel in the browser, which is why it read heavier.
+- **`color.text` becomes `#C9C9D2`** (was `#F2F2F5`): the app's bright white ink is now the same light grey the prompts use, wherever `color.text` is read — wordmark, sheets, calendar, Plans. The inline `#F2F2F5` ink fallbacks and the sheet glyph are updated to match. Page chrome (the workbench around the screens) is untouched.
+
+**Status:** decided by founder; `design/tokens.json`, `design/tokens.md`, `Tokens.generated.swift`, `scripts/paper.py`, sheet regenerated.

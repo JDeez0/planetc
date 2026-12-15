@@ -7,7 +7,7 @@ a numbered values sheet sits beside the render so feedback can be *located*).
 | Token | Value | Status | Session |
 |---|---|---|---|
 | `color.base` | `#000000` | P | S1 |
-| `color.text` | `#F2F2F5` | P | S1 |
+| `color.text` | `#C9C9D2` | P | S1 |
 | `color.text.muted` | `#9C9CA8` | P | S1 |
 | `color.text.faint` | `#5F5F6C` | P | S1 |
 | `color.planet.1` | `#5B8DEF` | P | S1 |

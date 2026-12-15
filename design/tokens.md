@@ -24,7 +24,7 @@ JSON, or if the generated Swift is stale. Neither file is edited to match the ot
 | Token | Type | Value | Status | Session | Note |
 |---|---|---|---|---|---|
 | `color.base` | color | `#0B0B10` | P | S1 | near-black with a faint blue-violet cast, not `#000` (D-38); dark enough for stars, lifted enough for a 1 pt hairline to read |
-| `color.text` | color | `#F2F2F5` | P | S1 | primary text on base |
+| `color.text` | color | `#C9C9D2` | P | S1 | primary text on base — the light grey (founder, 15 Dec; D-406) |
 | `color.text.muted` | color | `#9C9CA8` | P | S1 | secondary |
 | `color.text.faint` | color | `#5F5F6C` | P | S1 | the spent state's word, if it exists (Q-02) |
 | `color.text.faintLight` | color | `#9A9AA4` | P | S6 | the counter's tile grey **lightened 35 % toward white, as a colour** — a solid fill for a light surface, where an opacity would borrow the thing behind it |

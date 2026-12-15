@@ -848,7 +848,7 @@ def main(argv):
     down = lambda value: canvas["height"] - value    # y counts up from the page bottom (D-132)
 
     base = token(tokens, "color.base", "#0B0B10")
-    ink = token(tokens, "color.text", "#F2F2F5")
+    ink = token(tokens, "color.text", "#C9C9D2")
     muted = token(tokens, "color.text.muted", "#9C9CA8")
     faint = token(tokens, "color.text.faint", "#5F5F6C")
     accent = token(tokens, "color.accent", "#BFD9FF")
@@ -1434,7 +1434,7 @@ def main(argv):
                     platter = "#222223"                      # the system's dark platter, measured
                     key_fill = "#6B6B6B"                     # letter keys, dark
                     special_fill = "#474747"                 # shift, delete, 123, return
-                    glyph = "#F2F2F5"
+                    glyph = "#C9C9D2"
                     bar_top, rows_top = kb_top, kb_top + 52.0
                     key_w, key_h, pitch = 33.5, 43.0, 39.5
                     margin = 6.7
@@ -2599,7 +2599,7 @@ def main(argv):
                 # right. Same language as the rest: black ground, 22 pt statement, the swatch's own
                 # colour, the `W` badge, the gate marks.
                 _, _, which = item[:3]
-                ink = token(tokens, "color.text", "#F2F2F5")
+                ink = token(tokens, "color.text", "#C9C9D2")
                 muted = token(tokens, "color.text.muted", "#9C9CA8")
                 faint = token(tokens, "color.text.faint", "#5F5F6C")
                 sep_w = token(tokens, "chrome.separator.width", 0.5)
@@ -2709,7 +2709,7 @@ def main(argv):
                 # timeline, occurrences drawn as blocks by their duration, the now line.
                 # `15C` drag-create — the ghost of a 17:00 · 30 min drag before release.
                 _, _, which = item[:3]
-                ink = token(tokens, "color.text", "#F2F2F5")
+                ink = token(tokens, "color.text", "#C9C9D2")
                 muted = token(tokens, "color.text.muted", "#9C9CA8")
                 faint = token(tokens, "color.text.faint", "#5F5F6C")
                 sep_w = token(tokens, "chrome.separator.width", 0.5)
@@ -2877,20 +2877,28 @@ def main(argv):
                         '<div style="position:absolute; inset:0; opacity:0.28">'
                         + "".join(texts[base_text_mark:]) + '</div>']
                     # the prompt box and its capsules are HTML on top, so no base word can bleed over
-                    texts.append(
-                        f'<div style="position:absolute; left:{bx:g}px; top:{btop:g}px; '
-                        f'width:{bw:g}px; height:{bh:g}px; border-radius:20px; '
-                        f'background:{box_fill}; border:0.5px solid {warm}; '
-                        f'box-sizing:border-box"></div>')
-                    ctext(btop + 30, bx, bw, q, fs=size, colour=ink_theme, align="center")
                     capw, caph, gap = 128.0, pill_h, 16.0
+                    # an inline SVG overlay so the box and capsule outlines are the same 0.5 pt
+                    # strokes as the frame-6 box containers (a CSS border snapped to 1 px)
+                    svg_bits = (
+                        f'<svg style="position:absolute; left:0; top:0" width="{canvas["width"]:g}" '
+                        f'height="{canvas["height"]:g}" viewBox="0 0 {canvas["width"]:g} '
+                        f'{canvas["height"]:g}">'
+                        f'<rect x="{bx:g}" y="{btop:g}" width="{bw:g}" height="{bh:g}" rx="20" '
+                        f'fill="{box_fill}" stroke="{warm}" stroke-width="{sep_w:g}"/>')
                     for i, word in enumerate(("yes", "no")):
                         cx0 = bx + 24 + i * (capw + gap)
                         cy0 = btop + bh - 24 - caph
-                        texts.append(
-                            f'<div style="position:absolute; left:{cx0:g}px; top:{cy0:g}px; '
-                            f'width:{capw:g}px; height:{caph:g}px; border-radius:{caph / 2:g}px; '
-                            f'border:0.5px solid {warm}; box-sizing:border-box"></div>')
+                        svg_bits += (
+                            f'<rect x="{cx0:g}" y="{cy0:g}" width="{capw:g}" height="{caph:g}" '
+                            f'rx="{caph / 2:g}" fill="none" stroke="{warm}" '
+                            f'stroke-width="{sep_w:g}"/>')
+                    svg_bits += '</svg>'
+                    texts.append(svg_bits)
+                    ctext(btop + 30, bx, bw, q, fs=size, colour=ink_theme, align="center")
+                    for i, word in enumerate(("yes", "no")):
+                        cx0 = bx + 24 + i * (capw + gap)
+                        cy0 = btop + bh - 24 - caph
                         ctext(cy0 + caph / 2 - size * 0.7, cx0, capw, word, fs=size,
                               colour=ink_theme, align="center")
                     notes.append(f"the prompt — `{q}` with yes / no capsules over the dimmed {base_view}")
