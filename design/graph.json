@@ -228,6 +228,18 @@
     {
       "id": "17B",
       "step": 17
+    },
+    {
+      "id": "17C",
+      "step": 17
+    },
+    {
+      "id": "18A",
+      "step": 18
+    },
+    {
+      "id": "18B",
+      "step": 18
     }
   ],
   "edges": [
@@ -695,6 +707,32 @@
       "trigger": null,
       "kind": "variant",
       "source": "assistant, 15 Dec — the empty log is a state of the Shop tab"
+    },
+    {
+      "from": "17A",
+      "to": "17C",
+      "trigger": null,
+      "kind": "variant",
+      "source": "assistant, 15 Dec — the row content cases are a state of the Shop"
+    },
+    {
+      "from": "14C",
+      "to": "18A",
+      "trigger": "tap score history",
+      "source": "assistant, 15 Dec — the `score history` row opens the sheet"
+    },
+    {
+      "from": "18A",
+      "to": "14C",
+      "trigger": "swipe back",
+      "source": "assistant, 15 Dec (best logic) — closing the sheet returns to the details"
+    },
+    {
+      "from": "18A",
+      "to": "18B",
+      "trigger": null,
+      "kind": "variant",
+      "source": "assistant, 15 Dec — a planet with no throws is the empty history state"
     }
   ],
   "notes": {

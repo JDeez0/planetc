@@ -9918,3 +9918,26 @@ Order on the canvas follows the app: frame 14 (the planet's screens), frame 16 (
 **Named but deliberately not drawn** (and why): the camera and score gates — camera deferred by the founder (D-385), score is a typed field with no screen of its own; **Profile** — deferred by D-89; the **25-plan cap refusal** — waiting on the founder's words (Q-01); the **score-history sheet** — opens from `14C`'s last row, its content is the next thing to specify; the **launch fade / sync waiting / no-iCloud** states — waiting on `Q-21`/`Q-22` wording and the launch fade's timing; **Shop log-row variants** (photo / score / both / neither) and **photo deletion** — the next Shop detail.
 
 **Status:** drawn as the assistant's critical inventory (D-250), notes in `scripts/paper.py`, nodes/edges in `design/graph.json`, sheet regenerated.
+
+---
+
+## 2026-12-15 — `16B`'s sun is the System's size, and a spent planet loses its colour as well as its light
+
+**Decision, founder.** *"is there a reason why the sun is bigger on 16b than before? also lets not just make the planet darker when completed but also lose its saturation"*
+
+- **The sun on `16B` was 66 pt radius** (the `sun.diameter` token, 132) where the born/System screens draw `avatar.diameter 56 × 1.35 / 2 = 37.8`. Fixed to the same `avatar × 1.35 / 2` — the System's own sun, as on `7A`/`12A`.
+- **A spent planet is dimmed and desaturated**: the orbit + planet group is at 35 % opacity **and** passes through `feColorMatrix saturate 0.22`, so it loses its colour as well as its light when it has paid for the day (D-49, D-86).
+
+**Status:** decided by founder; `scripts/paper.py` (spent branch), sheet regenerated.
+
+---
+
+## 2026-12-15 — The log row cases and the score-history sheet
+
+**Continuation** of the critical inventory (D-407) — the two next surfaces it named.
+
+- **`17C` Shop log rows** — the four content cases side by side: **photo + score**, **score only**, **photo only**, **neither** — full-width rows with a 44 pt photo thumbnail placeholder (44 × 44, radius 8, outlined in the faint), the title left and the points right in gold; `17A → 17C` variant.
+- **`18A` score history** — opened from `14C`'s `score history ›` row: the planet's disc and the word `score history` as a sheet title, then one full-width row per throw — date left (`Dec 8`), points right in gold (`2`). `14C → 18A` tap score history, `18A → 14C` swipe back.
+- **`18B` empty score history** — a planet with no throws yet: the header and nothing beneath it; a variant of `18A`.
+
+**Status:** built as the assistant's continuation (D-250); `scripts/paper.py` (shop rows branch, history branch), `design/graph.json`, sheet regenerated.

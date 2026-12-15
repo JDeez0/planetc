@@ -469,6 +469,13 @@ BEATS = [
                      ("marker", None, "the Shop: total points at the top, the log at the bottom, nothing between (D-68)")]),
     ("17B", "shopEmpty", [("shop", None, "empty"), ("tabbar", "shop", None),
                           ("marker", None, "the Shop with no log yet — total 0")]),
+    ("17C", "shopRows", [("shop", None, "rows"), ("tabbar", "shop", None),
+                         ("marker", None, "the log row content cases — photo + score, score only, photo only, neither")]),
+    # **the score history sheet** (frame 18), opened from `14C`'s `score history` row.
+    ("18A", "scoreHistory", [("history", None, "history"),
+                             ("marker", None, "the score history for a planet — the throws, date left, points right")]),
+    ("18B", "scoreHistoryEmpty", [("history", None, "empty"),
+                                  ("marker", None, "the score history with no throws yet")]),
 ]
 
 # What each primary screen is for, in one line — the row header's third line (D-234). The variants
@@ -2949,7 +2956,8 @@ def main(argv):
                 planet = token(tokens, "color.planet.1", "#5B8DEF")
                 cx = layout["elements"]["sun"]["x"]["centre"]
                 cy = down(layout["elements"]["sun"]["y"]["centre"])
-                r_sun = token(tokens, "sun.diameter", 132) / 2
+                # the System's sun is the avatar's 1.35 × diameter, not the token's 132 (D-200)
+                r_sun = token(tokens, "avatar.diameter", 56) * 1.35 / 2
                 r_pl = token(tokens, "planet.born", 50) / 2
                 orbit = token(tokens, "planet.orbit.radius", 80)
                 angle = float(token(tokens, "planet.orbit.angle", 35)) * math.pi / 180
@@ -2962,7 +2970,9 @@ def main(argv):
                 uid = f"{beat_id}-spent"
                 body.append(_sun_orb(uid, planet, cx, cy, r_sun))
                 body.append(
-                    f'<g opacity="0.35">'
+                    f'<defs><filter id="spentdesat-{uid}" x="-20%" y="-20%" width="140%" height="140%">'
+                    f'<feColorMatrix type="saturate" values="0.22"/></filter></defs>'
+                    f'<g opacity="0.35" filter="url(#spentdesat-{uid})">'
                     f'<ellipse cx="{cx}" cy="{cy:g}" rx="{orbit:g}" ry="{orbit * aspect:g}" fill="none" '
                     f'stroke="{token(tokens, "color.text.faint", "#5F5F6C")}" stroke-opacity="0.16" '
                     f'stroke-width="1" transform="rotate({math.degrees(tilt):g} {cx} {cy:g})"/>'
@@ -2973,7 +2983,7 @@ def main(argv):
                             (_side_light(f"{uid}-planet", 2), 0.18)], fast=True, ring_a=0.33,
                            rim_target="#2A0A0D", body_at=(0.34, 0.86)) +
                     '</g>')
-                notes.append("a spent planet — the orbit and the planet dimmed to 35 %, the sun and counter untouched")
+                notes.append("a spent planet — the orbit and the planet dimmed to 35 % and desaturated to 22 %, the sun and counter untouched")
             elif kind == "shop":
                 # **The Shop tab** (D-68, D-24): the total points at the top, the log at the bottom,
                 # nothing in between. `17A` is populated; `17B` is the empty log.
@@ -3012,17 +3022,82 @@ def main(argv):
                                      side * 0.58, 700, token(tokens, "color.base", "#000000"), "middle"))
                 body.append(svg_text(total, sx + side + 12, sy + csize * 0.35, csize, 400, gold, "start"))
                 body.append(f'<rect x="40" y="268" width="320" height="{sep_w:g}" fill="{line_ink}"/>')
-                rows = [] if which == "empty" else [("study", "2"), ("math", "1"), ("sun", "4")]
+                if which == "rows":
+                    # **the four log-row content cases** (PLAN §5, undesigned #7): photo + score,
+                    # score only, photo only, and neither — plus the planet/sun title.
+                    rows = [("study", "2", True), ("math", "1", False),
+                            ("photo", "", True), ("sun", "", False)]
+                    rowh = 72.0
+                else:
+                    rows = [] if which == "empty" else [("study", "2", False), ("math", "1", False),
+                                                        ("sun", "4", False)]
+                    rowh = 64.0
                 top = 288.0
-                for i, (title, pts) in enumerate(rows):
-                    stext(top + 12, 40, 220, title, fs=size)
-                    stext(top + 12, 260, 100, pts, fs=size, colour=gold, align="right")
+                for i, (title, pts, photo) in enumerate(rows):
+                    tx = 40.0
+                    if photo:
+                        # a photo thumbnail placeholder — the real photo is the render's
+                        body.append(f'<rect x="40" y="{top + 12:g}" width="44" height="44" rx="8" '
+                                    f'fill="none" stroke="{faint}" stroke-width="{sep_w:g}"/>'
+                                    f'<circle cx="56" cy="{top + 28:g}" r="4" fill="none" stroke="{faint}" '
+                                    f'stroke-width="{sep_w:g}"/>'
+                                    f'<path d="M 44 {top + 52:g} L 58 {top + 38:g} L 68 {top + 46:g} '
+                                    f'L 76 {top + 40:g} L 82 {top + 46:g}" fill="none" stroke="{faint}" '
+                                    f'stroke-width="{sep_w:g}" stroke-linejoin="round"/>')
+                        tx = 96.0
+                    if title:
+                        stext(top + (18 if photo else 12), tx, 200, title, fs=size)
+                    if pts:
+                        stext(top + (18 if photo else 12), 260, 100, pts, fs=size,
+                              colour=gold, align="right")
                     if i < len(rows) - 1:
-                        body.append(f'<rect x="0" y="{top + 64:g}" width="{canvas["width"]:g}" '
+                        body.append(f'<rect x="0" y="{top + rowh:g}" width="{canvas["width"]:g}" '
                                     f'height="{sep_w:g}" fill="{line_ink}"/>')
-                    top += 64
+                    top += rowh
+                if which == "rows":
+                    notes.append("log row content cases — photo + score, score only, photo only, neither; the thumbnail is a placeholder for the render")
                 notes.append("the total at the top — a W tile and the 64 pt gold numeral; the log rows below, title left and points right")
                 notes.append("the Shop sells nothing (D-68, D-90); the empty log is the first-launch state")
+            elif kind == "history":
+                # **the score history sheet** (PLAN §5 undesigned #8; opened from `14C`'s last row):
+                # a planet's throws down the page, the date on the left and the points on the right.
+                # The empty state is a planet with no throws yet.
+                _, _, which = item[:3]
+                ink = token(tokens, "color.text", "#C9C9D2")
+                muted = token(tokens, "color.text.muted", "#9C9CA8")
+                gold = token(tokens, "color.point", "#E9CD8F")
+                faint = token(tokens, "color.text.faint", "#5F5F6C")
+                sep_w = token(tokens, "chrome.separator.width", 0.5)
+                size = token(tokens, "type.size.statement.size", 22)
+                wmsize = token(tokens, "type.size.wordmark.size", 28)
+                line_ink = "#2A2A33"
+                warm = token(tokens, "color.sheetPlan", "#DBAD8B")
+                W_ = words
+
+                def htext(top, left, width, text, fs=size, colour=None, align="left"):
+                    texts.append(
+                        f'<div class="copy" style="top:{top:g}px; left:{left:g}px; width:{width:g}px;'
+                        f' font-size:{fs:g}px; line-height:{fs * 1.41:g}px; font-weight:400;'
+                        f' color:{ink if colour is None else colour}; text-align:{align}">'
+                        f'{html.escape(text)}</div>')
+
+                # header: the planet's disc left, the word "score history" centred (a sheet title)
+                head_cy = 54 + wmsize * 1.41 / 2
+                body.append(f'<circle cx="54" cy="{head_cy:g}" r="14" fill="{warm}"/>')
+                htext(54, 0, canvas["width"], "score history", fs=wmsize, align="center")
+                rows = [] if which == "empty" else [("Dec 8", "2"), ("Dec 7", "2"), ("Dec 6", "1")]
+                top = 152.0
+                rowh = 72.0
+                for i, (day, pts) in enumerate(rows):
+                    htext(top + 14, 40, 180, day, fs=size)
+                    htext(top + 14, 240, 120, pts, fs=size, colour=gold, align="right")
+                    if i < len(rows) - 1:
+                        body.append(f'<rect x="0" y="{top + rowh:g}" width="{canvas["width"]:g}" '
+                                    f'height="{sep_w:g}" fill="{line_ink}"/>')
+                    top += rowh
+                notes.append("the score history — one row per throw of this planet, date left, points right in the gold")
+                if which == "empty":
+                    notes.append("the empty history — a planet with no throws yet: the header and nothing below it")
             elif kind == "card":
                 # **The planet card** (founder, 8 Dec): four left-justified lines — title, description,
                 # the due date *or* the repeat goal, and the gates it demands — with the charge in the
