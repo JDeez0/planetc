@@ -9676,3 +9676,15 @@ What is genuinely still open or unconnected, frame by frame:
 - **Only `13A` remains unlinked** — it is the placeholder copy of Gen's screen at the foot of the canvas.
 
 **Status:** decided by founder; assistant's logic on the rest; `design/graph.json` (57 edges), sheet regenerated.
+
+---
+
+## 2026-12-15 — Every frame-6 panel carries the `6C` blurred sheet behind it
+
+**Decision, founder.** *"see how on 6c the background is blurred? add that blurred background effect to all s6 submenu variants"*
+
+All frame-6 panels (`6G…6S`) now draw the **filled sheet (`6F`) out of focus** behind the panel box, using `6C`'s exact treatment: SVG `feGaussianBlur 26 16` + `saturate 0.8`, the HTML words through `blur(16px) saturate(0.8)`, both scaled `1.12 × 1.05` about the screen's centre, with the 0.18 page scrim over it. The blurred copy is lifted from the finished `6F` figure with every id suffixed per panel (`-bg6S`, …), so the copies cannot answer each other's gradients.
+
+The old flat `panelsurf` path stays as the fallback when `6F` is absent; the panel box and its rows sit unchanged in focus above the blur.
+
+**Status:** decided by founder; `scripts/paper.py` (panel branch), sheet regenerated.

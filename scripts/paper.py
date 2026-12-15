@@ -1654,6 +1654,57 @@ def main(argv):
                     f'M 0 0 L {canvas["width"]} 0 L {canvas["width"]} {base_y - rise:g} '
                     f'Q {canvas["width"] / 2:g} {base_y + rise * 0.15:g} 0 {base_y:g} Z'
                 )
+                # **the sheet behind the panel is the filled sheet, out of focus** (founder, 15 Dec):
+                # the same treatment `6C` already gives its background — blurred in both the SVG
+                # (26 16 + saturate 0.8) and the HTML words (blur 16px), scaled 1.12 × 1.05 about the
+                # centre, with the 0.18 scrim over it. It is lifted from the finished `6F` figure, with
+                # every id suffixed per panel so the copies cannot answer each other's gradients.
+                bg_svg, bg_texts = "", ""
+                _src6 = figures.get("6F", "")
+                if _src6:
+                    _p0 = _src6.find('<div class="panel">')
+                    _s0 = _src6.find('<svg', _p0)
+                    _s0 = _src6.find('>', _s0) + 1
+                    _s1 = _src6.find('</svg>', _s0)
+                    _bg = _src6[_s0:_s1] if _p0 >= 0 and _s1 > _s0 else ""
+                    _tail = _src6[_s1 + len('</svg>'):]
+                    _tail = re.sub(r'<div class="grid"></div>', '', _tail, count=1)
+                    _tail = re.sub(r'<div class="origin"[^>]*></div>', '', _tail, count=1)
+                    _end = _tail.find('</div></div><figcaption>')
+                    if _end >= 0:
+                        _tail = _tail[:_end]
+                    _suf = f"-bg{beat_id}"
+                    _bg = re.sub(r'id="([^"]+)"', lambda m: f'id="{m.group(1)}{_suf}"', _bg)
+                    _bg = re.sub(r'url\(#([^)]+)\)', lambda m: f'url(#{m.group(1)}{_suf})', _bg)
+                    _tail = re.sub(r'id="([^"]+)"', lambda m: f'id="{m.group(1)}{_suf}"', _tail)
+                    _tail = re.sub(r'url\(#([^)]+)\)', lambda m: f'url(#{m.group(1)}{_suf})', _tail)
+                    bg_svg, bg_texts = _bg, _tail
+                if bg_svg:
+                    _cx, _cy = canvas["width"] / 2, canvas["height"] / 2
+                    bg_layer = (
+                        f'<defs><filter id="softenbg-{uid}" x="-10%" y="-10%" width="120%" height="120%">'
+                        f'<feGaussianBlur stdDeviation="26 16"/>'
+                        f'<feColorMatrix type="saturate" values="0.8"/></filter></defs>'
+                        f'<g filter="url(#softenbg-{uid})" '
+                        f'transform="translate({_cx:g} {_cy:g}) scale(1.12 1.05) translate({-_cx:g} {-_cy:g})">'
+                        + bg_svg + '</g>'
+                        f'<rect x="0" y="0" width="{canvas["width"]:g}" height="{canvas["height"]:g}" '
+                        f'fill="{base}" opacity="0.18"/>'
+                    )
+                    if bg_texts:
+                        texts.append(
+                            f'<div style="position:absolute; inset:0; filter:blur(16px) saturate(0.8); '
+                            f'transform:scale(1.12, 1.05); transform-origin:50% 50%">' + bg_texts + '</div>'
+                        )
+                    notes.append("the sheet blurred behind, as 6C's")
+                else:
+                    bg_layer = (
+                        (f'<path d="{path}" fill="{th["glow"]}" opacity="{th["glow_opacity"]:g}" '
+                         f'filter="url(#sheetglow-{uid})"/>' if th["glow_opacity"] else '')
+                        + f'<path d="{path}" fill="url(#panelsurf-{uid})"/>'
+                        + f'<path d="{curve}" fill="none" stroke="{tone}" '
+                          f'stroke-width="{token(tokens, "chrome.separator.width", 0.5):g}"/>'
+                    )
                 body.append(
                     f'<defs><filter id="sheetglow-{uid}" x="-10%" y="-10%" width="120%" height="120%">'
                     f'<feGaussianBlur stdDeviation="{token(tokens, "chrome.sheet.glow", 24) / 3:g}"/></filter>'
@@ -1667,14 +1718,11 @@ def main(argv):
                     f'<stop offset="{th["hold"]:g}" stop-color="{box_far}"/>'
                     f'<stop offset="1" stop-color="{box_near}"/>'
                     f'</linearGradient></defs>'
-                    + (f'<path d="{path}" fill="{th["glow"]}" opacity="{th["glow_opacity"]:g}" '
-                       f'filter="url(#sheetglow-{uid})"/>' if th["glow_opacity"] else '')
-                    + f'<path d="{path}" fill="url(#panelsurf-{uid})"/>'
-                    + f'<path d="{curve}" fill="none" stroke="{tone}" stroke-width="{token(tokens, "chrome.separator.width", 0.5):g}"/>'
+                    + bg_layer
                     # the box: **one colour only** — the lighter step, nothing darker inside it. Its
                     # margins are the same on all four sides, and its rows are the same height as the
                     # title's section, so the spacing is the grid's and not a set of exceptions.
-                    f'<rect x="{px:g}" y="{top:g}" width="{pw:g}" height="{ph:g}" rx="{box_r:g}" '
+                    + f'<rect x="{px:g}" y="{top:g}" width="{pw:g}" height="{ph:g}" rx="{box_r:g}" '
                     f'fill="url(#panelbox-{uid})" stroke="{th["edge"]}" stroke-width="{sep_w:g}"/>'
                 )
                 if title:
