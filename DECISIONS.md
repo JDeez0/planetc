@@ -9736,3 +9736,11 @@ Preset `A` (all frame-6 panels): **edge `0.62 → 0.54`** (box outlines, pills, 
 **Decision, founder.** *"both brighter still"* — preset `A`: **edge `0.54 → 0.44`**, **hair `0.70 → 0.48`**; everything else unchanged.
 
 **Status:** decided by founder; `scripts/paper.py` (`PRESETS["A"]`), sheet regenerated.
+
+---
+
+## 2026-12-15 — The outside outline brighter again
+
+**Decision, founder.** *"outside brighter again"* — preset `A`: **edge `0.44 → 0.30`** (the panel box's own outline); dividers stay at `0.48`.
+
+**Status:** decided by founder; `scripts/paper.py` (`PRESETS["A"]`), sheet regenerated.
