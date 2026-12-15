@@ -9823,3 +9823,25 @@ The sheet screens `6A…6F` (and the keyboard states `6C`/`6E`) now use the same
 - **Drag to move is in**: a scheduled occurrence drags vertically to a new time (month: its mark to another day). Only future scheduled occurrences move; a hit occurrence is log evidence and does not move — dragging changes the plan's schedule.
 
 **Status:** decided by founder; `research/CALENDAR-APPS.md` §3.0/§3.0b updated.
+
+---
+
+## 2026-12-15 — Duration enters the model and the screens; the Calendar is built
+
+**Decision, founder.** *"figure out the cleanest way to implement duration into the screens we already have, ask me if you have any questions or want feedback on your ideas/rthought process. and continue with the calendar screen; build out the systrem as you have planned it"*
+
+**Duration, cleanest implementation** — a scheduled occurrence is a **time and a duration**, one field on the sheet's Time section, default **30 min**:
+- `6I` / `6H` (the time panel) gain a **`Duration` row** showing `30 min`; tapping it opens **`6T`**, a new five-option menu: `15 min · 30 min · 45 min · 1 hr · 2 hr` (same centred-option style as `6N`/`6P`, palette A). `6I → 6T` tap Duration; `6T → 6A` tap outside.
+- `11A`'s due line now reads `Dec 8 · 11:59 pm · 30 min`.
+- **The day view draws duration as block height**; the month cell does not show it.
+- Drag-create becomes a **range**: press in empty time and drag, the ghost shows start · duration (drawn `17:00 · 30 min`, 30 min tall); release opens `6A` with the date, time and duration filled. Drag-move moves the start and keeps the duration.
+
+**The Calendar frame 15, built as planned:**
+- **`15A` month** — `December` header + `Today` capsule; `M T W T F S S` (C-104 rotated to Monday); the 7 × 6 square-cell grid across the whole screen; day numerals; today ringed on the 8th; marks under each date — filled dot (pending), dot with a tick (hit), hollow ring (missed), and `+N` overflow beside the dots; sample data from the frame-6 objects (`study` warm on the 8th hit; `math` blue each day from the 7th, hit/missed/pending; an overflow day on the 15th).
+- **`15B` day** — `Dec 8` header + `Today`; hour gutter `15:00`…`00:00` in tabular-ish numerals, hour hairlines; `math` 19:30–20:30 (60 min, pending) and `study` 21:15–22:00 (45 min, hit, tick); the now line at 20:00.
+- **`15C` drag-create** — the same day with a dashed `17:00 · 30 min` ghost and its label; a variant of `15B`; `15C → 6A` on release.
+- **Edges**: `12A → 15A` tap Calendar · `15A → 15B` tap a day · `15B → 15A` swipe back · `15B → 15C` variant · `15C → 6A` release.
+
+**Questions put back to the founder** (in the reply): whether drag sets the duration too or only the start; whether dragging an occurrence's edge resizes its duration; that options are 15/30/45 min/1 hr/2 hr; whether a repeating planet's duration applies to all its occurrences (assumed yes); and whether the Plans preview should ever show the time.
+
+**Status:** built as the assistant's proposal (D-250); sheet regenerated.

@@ -193,7 +193,7 @@ PANEL_PALETTE = {
     "gateSecond": "A", "gateOptions": "A", "timeOneOff": "A", "timeOneOn": "A",
     "datePicker": "A", "timePicker": "A", "repeatLocked": "A", "repeatUnlocked": "A",
     "punishmentOptions": "A", "punishmentCustom": "A", "goalOptions": "A", "unitsMenu": "A",
-    "charge": "A",
+    "charge": "A", "durationOptions": "A",
 }
 
 
@@ -357,6 +357,10 @@ BEATS = [
     # above it and `day(s) missed lost` alongside — proportion of the planet's earned points, 10–90 %.
     ("6S", "punishmentCustom", [("panel", "plan.sheet", None, "punishmentCustom"),
                                  ("marker", None, "the custom penalty: day(s) missed with its toggle, and a percentage slider, 10 to 90")]),
+    # **the duration options** (founder, 15 Dec): how long the scheduled occurrence lasts; opened
+    # from the Duration row in the time panel, default `30 min`
+    ("6T", "durationOptions", [("panel", "plan.sheet", None, "durationOptions"),
+                               ("marker", None, "the duration menu: 15 min, 30 min, 45 min, 1 hr, 2 hr")]),
     ("7A", "planetBorn", [
         ("born", None, "the planet arriving around the sun"),
         ("counter", None),
@@ -434,6 +438,13 @@ BEATS = [
                           ("marker", None, "the Plans tab: two planets as preview bars; tap one to expand")]),
     ("14B", "planScreen", [("plans", None, "detail"), ("tabbar", "plans", None),
                           ("marker", None, "tapping a plan opens its own screen — swatch, name, `details`")]),
+    # **the Calendar tab** (founder, 15 Dec; D-401): month, day, and the drag-create ghost.
+    ("15A", "calendarMonth", [("calendar", None, "month"), ("tabbar", "calendar", None),
+                              ("marker", None, "the Calendar tab: December 2026, Monday first, marks under the dates")]),
+    ("15B", "calendarDay", [("calendar", None, "day"), ("tabbar", "calendar", None),
+                            ("marker", None, "the day view: the 15:00–midnight timeline, blocks by duration, the now line")]),
+    ("15C", "calendarDrag", [("calendar", None, "drag"), ("tabbar", "calendar", None),
+                             ("marker", None, "drag-create in empty time: a dashed 17:00 · 30 min ghost")]),
 ]
 
 # What each primary screen is for, in one line — the row header's third line (D-234). The variants
@@ -1544,13 +1555,22 @@ def main(argv):
                     ]),
                     "timeOneOff": (W.get("C-068", "Time?"), [
                         (W.get("C-074", "one time"), "segment_first"),
+                        ("Duration", "duration_value"),
                         ("due date", "toggle_off"),
                         ("", "example_when_off"),
                     ]),
                     "timeOneOn": (W.get("C-068", "Time?"), [
                         (W.get("C-074", "one time"), "segment_first"),
+                        ("Duration", "duration_value"),
                         ("due date", "toggle_on"),
                         ("", "example_when"),
+                    ]),
+                    "durationOptions": (None, [
+                        ("15 min", "option_c"),
+                        ("30 min", "option_c"),
+                        ("45 min", "option_c"),
+                        ("1 hr", "option_c"),
+                        ("2 hr", "option_c"),
                     ]),
                     "repeatLocked": (W.get("C-068", "Time?"), [
                         (W.get("C-074", "one time"), "segment_second"),
@@ -2001,6 +2021,10 @@ def main(argv):
                             f'<span class="pills"><span class="muted">1x</span>'
                             f'<span class="slash">/</span>'
                             f'<span class="muted">{esc(W.get("C-095", "week"))}</span></span>')))
+                    elif control == "duration_value":
+                        texts.append(row_div(y, (
+                            lab(label) +
+                            f'<span class="pills"><span class="pill">30 min</span></span>')))
                     elif control == "punishment_menu":
                         texts.append(row_div(y, (
                             lab(label) +
@@ -2669,6 +2693,162 @@ def main(argv):
                     ptext(54, 0, canvas["width"], plan["title"], fs=wmsize, align="center")
                     capsule(360, head_cy, "details")
                     notes.append("the planet's own screen — swatch top left, title top middle, `details` top right")
+            elif kind == "calendar":
+                # **The Calendar tab** (founder, 15 Dec; D-401): Apple Calendar as the structural
+                # parent, surface discipline from Notion Calendar, evidence marks from streak grids.
+                # `15A` month — full-width 7 × 6 grid, Monday first, marks under each date (pending
+                # dot, hit dot + tick, missed ring, overflow `+N`). `15B` day — a 15:00–midnight
+                # timeline, occurrences drawn as blocks by their duration, the now line.
+                # `15C` drag-create — the ghost of a 17:00 · 30 min drag before release.
+                _, _, which = item[:3]
+                ink = token(tokens, "color.text", "#F2F2F5")
+                muted = token(tokens, "color.text.muted", "#9C9CA8")
+                faint = token(tokens, "color.text.faint", "#5F5F6C")
+                sep_w = token(tokens, "chrome.separator.width", 0.5)
+                size = token(tokens, "type.size.statement.size", 22)
+                bsize = token(tokens, "type.size.body.size", 17)
+                wmsize = token(tokens, "type.size.wordmark.size", 28)
+                pill_h = token(tokens, "chrome.button.height", 44)
+                base_col = token(tokens, "color.base", "#000000")
+                line_ink = "#2A2A33"
+                W_ = words
+                warm = token(tokens, "color.sheetPlan", "#DBAD8B")
+                blue = token(tokens, "color.swatch.2", "#6196BD")
+                teal = token(tokens, "color.swatch.3", "#4C9690")
+                green = token(tokens, "color.swatch.4", "#50976F")
+                violet = token(tokens, "color.swatch.6", "#8F75B6")
+                rose = token(tokens, "color.swatch.8", "#B9687B")
+
+                def ctext(top, left, width, text, fs=size, colour=None, weight=400, align="left"):
+                    texts.append(
+                        f'<div class="copy" style="top:{top:g}px; left:{left:g}px; width:{width:g}px;'
+                        f' font-size:{fs:g}px; line-height:{fs * 1.41:g}px; font-weight:{weight};'
+                        f' color:{ink if colour is None else colour}; text-align:{align}">'
+                        f'{html.escape(text)}</div>')
+
+                def ctoday(right_x, cy):
+                    w = len("Today") * size * 0.42 + 2 * 18
+                    x = right_x - w
+                    body.append(
+                        f'<rect x="{x:g}" y="{cy - pill_h / 2:g}" width="{w:g}" height="{pill_h:g}" '
+                        f'rx="{pill_h / 2:g}" fill="none" stroke="{faint}" stroke-width="{sep_w:g}"/>')
+                    ctext(cy - size * 0.7, x, w, "Today", colour=ink, align="center")
+
+                head_cy = 54 + wmsize * 1.41 / 2
+
+                if which == "month":
+                    ctext(54, 40, 220, "December", fs=wmsize)
+                    ctoday(360, head_cy)
+                    # weekday initials, Monday first (Q-19): the register's C-104 rotated
+                    initials = W_.get("C-104", "S M T W T F S").split()
+                    initials = initials[1:] + initials[:1]
+                    left, right = 12.0, canvas["width"] - 12.0
+                    cw = (right - left) / 7
+                    top = 116.0
+                    for i, ch in enumerate(initials):
+                        ctext(top, left + cw * i, cw, ch, fs=bsize, colour=muted, align="center")
+                    gtop, gcell = 160.0, cw
+                    # marks: (day → list of (colour, state)); state pending / hit / missed; day 15
+                    # carries an overflow count
+                    marks = {
+                        7: [(blue, "hit")],
+                        8: [(warm, "hit"), (blue, "hit")],
+                        9: [(blue, "pending")],
+                        10: [(blue, "missed")],
+                        11: [(blue, "pending")],
+                        12: [(blue, "pending")],
+                        13: [(blue, "pending")],
+                        15: [(green, "pending"), (violet, "pending")],
+                        20: [(rose, "pending")],
+                    }
+                    overflow = {15: 3}
+                    # December 2026 starts on a Tuesday (Monday-first column 1)
+                    first_col, days = 1, 31
+                    for d in range(1, days + 1):
+                        idx = first_col + d - 1
+                        r, c = divmod(idx, 7)
+                        cx = left + cw * (c + 0.5)
+                        ctop = gtop + gcell * r
+                        num_cy = ctop + 23
+                        if d == 8:   # today
+                            body.append(f'<circle cx="{cx:g}" cy="{num_cy:g}" r="15.5" fill="none" '
+                                        f'stroke="{ink}" stroke-width="{sep_w:g}"/>')
+                        ctext(ctop + 8, left + cw * c, cw, str(d), fs=size,
+                              colour=muted if c >= 5 else ink, align="center")
+                        ms = marks.get(d, [])
+                        over = overflow.get(d)
+                        dots = ms[:2] if over else ms
+                        my = ctop + 47
+                        slots = len(dots) + (1 if over else 0)
+                        mx = cx - (slots - 1) * 5.0
+                        for colour, st in dots:
+                            if st == "missed":
+                                body.append(f'<circle cx="{mx:g}" cy="{my:g}" r="3.5" '
+                                            f'fill="none" stroke="{colour}" stroke-width="1.2"/>')
+                            else:
+                                body.append(f'<circle cx="{mx:g}" cy="{my:g}" r="3.5" '
+                                            f'fill="{colour}"/>')
+                                if st == "hit":
+                                    body.append(
+                                        f'<path d="M {mx - 2:g} {my:g} L {mx - 0.5:g} '
+                                        f'{my + 1.5:g} L {mx + 2.2:g} {my - 2:g}" fill="none" '
+                                        f'stroke="{base_col}" stroke-width="1.1" stroke-linecap="round" '
+                                        f'stroke-linejoin="round"/>')
+                            mx += 10
+                        if over:
+                            ctext(my - bsize * 0.7, mx - 7, 26, f"+{over}", fs=bsize,
+                                  colour=muted, align="left")
+                    notes.append("the month grid — Monday first, today ringed, per-day marks: pending dot, hit dot with a tick, missed ring, `+N` overflow")
+                    notes.append("the Calendar tab: December 2026 · sample: study and math as in frame 6")
+
+                else:
+                    # ---- day timeline ----
+                    ctext(54, 40, 220, W_.get("C-053", "Dec 8"), fs=wmsize)
+                    ctoday(360, head_cy)
+                    top, hour_h = 140.0, 56.0
+                    gutter_r, line_x0, line_x1 = 56.0, 64.0, 360.0
+                    for h in range(15, 25):
+                        yy = top + (h - 15) * hour_h
+                        label = f"{h % 24:02d}:00"
+                        ctext(yy - bsize * 0.7, 0, 56, label, fs=bsize, colour=muted, align="right")
+                        body.append(f'<rect x="{line_x0:g}" y="{yy:g}" width="{line_x1 - line_x0:g}" '
+                                    f'height="{sep_w:g}" fill="{line_ink}"/>')
+                    if which in ("day", "drag"):
+                        blocks = [("math", blue, 19.5, 60, "pending"),
+                                  ("study", warm, 21.25, 45, "hit")]
+                        bx, bw = 70.0, 286.0
+                        for label, colour, start, dur, st in blocks:
+                            by = top + (start - 15) * hour_h
+                            bh = dur / 60 * hour_h
+                            fill = _mix(colour, base_col, 0.78)
+                            body.append(
+                                f'<rect x="{bx:g}" y="{by:g}" width="{bw:g}" height="{bh:g}" rx="8" '
+                                f'fill="{fill}" stroke="{colour}" stroke-width="{sep_w:g}"/>'
+                                f'<rect x="{bx:g}" y="{by:g}" width="3" height="{bh:g}" '
+                                f'fill="{colour}"/>')
+                            ctext(by + 2, bx + 14, bw - 50, label, fs=bsize)
+                            if st == "hit":
+                                tx, ty = bx + bw - 20, by + bh / 2
+                                body.append(
+                                    f'<path d="M {tx - 5:g} {ty:g} L {tx - 1.5:g} {ty + 3.5:g} '
+                                    f'L {tx + 5:g} {ty - 4:g}" fill="none" stroke="{ink}" '
+                                    f'stroke-width="1.4" stroke-linecap="round" '
+                                    f'stroke-linejoin="round"/>')
+                        # the now line — 20:00 on 8 Dec
+                        ny = top + (20 - 15) * hour_h
+                        body.append(f'<rect x="{line_x0:g}" y="{ny:g}" width="{line_x1 - line_x0:g}" '
+                                    f'height="1.2" fill="{ink}" opacity="0.85"/>'
+                                    f'<circle cx="{line_x0:g}" cy="{ny + 0.6:g}" r="3" fill="{ink}"/>')
+                    if which == "drag":
+                        # the ghost of a create-drag: 17:00 · 30 min, dashed, with its time above it
+                        gy = top + (17 - 15) * hour_h
+                        gh = 30 / 60 * hour_h
+                        body.append(
+                            f'<rect x="70" y="{gy:g}" width="286" height="{gh:g}" rx="8" fill="none" '
+                            f'stroke="{warm}" stroke-width="{sep_w * 2:g}" stroke-dasharray="4 4"/>')
+                        ctext(gy - 26, 70, 200, "17:00 · 30 min", fs=bsize, colour=warm)
+                        notes.append("drag-create ghost — 17:00 · 30 min, release opens the create screen (6A) with the date and time filled")
+                    notes.append("the day view — 15:00 to midnight, blocks by duration (`math` 60 min pending, `study` 45 min hit), the now line at 20:00")
             elif kind == "card":
                 # **The planet card** (founder, 8 Dec): four left-justified lines — title, description,
                 # the due date *or* the repeat goal, and the gates it demands — with the charge in the
@@ -2785,7 +2965,7 @@ def main(argv):
                 # the two columns line up with every other right-aligned thing on the card.
                 if which == "due":
                     card_line(2, W.get("C-099", "Due:").rstrip(), ink)
-                    card_line(2, "Dec 8 · 11:59 pm", ink, x=rail_l,
+                    card_line(2, "Dec 8 · 11:59 pm · 30 min", ink, x=rail_l,
                               width=rail_r - rail_l, align="right")
                 else:
                     card_line(2, W.get("C-100", "Goal:").rstrip(), ink)

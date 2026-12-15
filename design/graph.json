@@ -172,6 +172,22 @@
     {
       "id": "14B",
       "step": 14
+    },
+    {
+      "id": "6T",
+      "step": 6
+    },
+    {
+      "id": "15A",
+      "step": 15
+    },
+    {
+      "id": "15B",
+      "step": 15
+    },
+    {
+      "id": "15C",
+      "step": 15
     }
   ],
   "edges": [
@@ -522,6 +538,49 @@
       "to": "14A",
       "trigger": "swipe back",
       "source": "assistant, 15 Dec (best logic) — a swipe back returns to the Plans list"
+    },
+    {
+      "from": "6I",
+      "to": "6T",
+      "trigger": "tap Duration",
+      "source": "assistant, 15 Dec — the Duration row in the time panel opens the duration options (6T)"
+    },
+    {
+      "from": "6T",
+      "to": "6A",
+      "trigger": "tap outside",
+      "source": "founder, 14 Dec — tapping outside a panel closes it back to the sheet (6A)"
+    },
+    {
+      "from": "12A",
+      "to": "15A",
+      "trigger": "tap Calendar",
+      "source": "founder, 15 Dec — the Calendar tab is the first of the five tabs"
+    },
+    {
+      "from": "15A",
+      "to": "15B",
+      "trigger": "tap a day",
+      "source": "founder, 15 Dec — tapping a day opens its day view"
+    },
+    {
+      "from": "15B",
+      "to": "15A",
+      "trigger": "swipe back",
+      "source": "assistant, 15 Dec (best logic) — swipe back returns to the month"
+    },
+    {
+      "from": "15B",
+      "to": "15C",
+      "trigger": null,
+      "kind": "variant",
+      "source": "assistant, 15 Dec — the drag-create state is a variant of the day view"
+    },
+    {
+      "from": "15C",
+      "to": "6A",
+      "trigger": "release",
+      "source": "founder, 15 Dec — dragging to create opens the planet create screen with the dragged date and time already filled in"
     }
   ],
   "notes": {
