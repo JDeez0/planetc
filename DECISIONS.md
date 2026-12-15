@@ -9577,3 +9577,15 @@ what a heavier blur on a nearly-proportional zoom gives without any distortion t
 - **`scale()` is back to what it was before D-378** — the `--z` custom property it set is gone; nothing about zoom, fit, reset, the buttons or the wheel changed.
 
 **Status:** decided by founder; `scripts/graphview.py`, sheet regenerated. Measured: 72 % start, 5 % after twelve zoom-outs, 100 % on reset, no page errors, rulers scale with the grid.
+
+---
+
+## 2026-12-15 — The canvas's world box is its content's box, so panning left works
+
+**Decision, founder.** *"now the screen is impossible to scroll/view the left side of it properly, even on refresh i cant scroll left past b variant screens. investifgate why"*
+
+- **Root cause found in `graphview.py`: `rightmost` was never updated.** `world_w = rightmost + margin` therefore stayed at its initial `0 + 170`, so `#world` was set to **170 × z px wide** — 122 px at 72 % — while every node, note and link actually sits out to x ≈ 3232. The canvas's horizontal scroll range came entirely from children *overflowing* a 122 px box, which browsers compute differently (and with transforms unreliably); the world box itself claimed there was nothing to scroll. `rightmost = max(rightmost, right)` now gives the world its real width (3402 px), so the scroll/pan range is the content's own box: left to 0 shows `6A`, right to the end shows the last row, and zoom scales that box properly.
+- **The opening zoom is unchanged** — the default stays `0.72`; only `F` uses the real width to fit the whole canvas, which it can now do.
+- Verified in a 1280 × 800 window: world 2449 × 16200 at 72 %, scrollLeft reaches 0 by dragging from the far right, `6A` at x = 122 fully visible; 19 % zoom collapses to viewport, 176 % gives 10512 px of scroll range; no page errors.
+
+**Status:** decided by founder; `scripts/graphview.py` (`rightmost`, `reset`), sheet regenerated.

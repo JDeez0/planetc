@@ -186,6 +186,11 @@ def layer(figures, canvas, graph):
             nx = margin + count * (screen_w + gap_x)
             width = _note_w(margin, count, screen_w, gap_x, note_w)
             right = nx + width
+            # **the world box is the content's box** (founder, 15 Dec): `rightmost` was never updated,
+            # so `world_w` stayed at the margin (170) and the canvas's scroll range came only from
+            # children overflowing a 170 px box — which broke panning/zooming in browsers that compute
+            # scrollable overflow from the box. The widest row's right edge ends the world.
+            rightmost = max(rightmost, right)
             # **a box that needed filling is a third of a screen tall; a box that is already a
             # screen wide gets half.** The narrow ones therefore have room for real prose without the
             # wide ones (which swallowed two slots) growing into their row (founder, 10 Dec).
@@ -574,7 +579,8 @@ def layer(figures, canvas, graph):
     // the page. `?z=` and `?x=`/`?y=` still pin a view so a place can be linked to instead of
     // described — there, x and y are world coordinates and that point is centred.
     const q = new URLSearchParams(location.search);
-    z = clamp(+(q.get('z') || Math.min(0.72, (g.clientWidth - 60) / W)), MIN, MAX);
+    // the opening zoom is the same 72 % it has always been; `F` fits the whole world
+    z = clamp(+(q.get('z') || 0.72), MIN, MAX);
     scale();
     if (q.has('x') || q.has('y')) centreOn(+(q.get('x') || 0), +(q.get('y') || 0));
     else { g.scrollLeft = 0; g.scrollTop = 0; }
