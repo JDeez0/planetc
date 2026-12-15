@@ -324,3 +324,4 @@ outcome is a pointer to it, not a second copy of it (D-238).
 | 2026-12-15 | Panel outlines and dividers brighten | D-392 | Preset A: edge 0.62→0.54, hair 0.88→0.70 (dividers the larger step) |
 | 2026-12-15 | Outlines and dividers brighter still | D-393 | Preset A: edge 0.54→0.44, hair 0.70→0.48 |
 | 2026-12-15 | Outside outline brighter again | D-394 | Preset A edge 0.44→0.30; hair stays 0.48 |
+| 2026-12-15 | Outside outline is the swatch colour itself | D-395 | Preset A edge 0.30→0.0: outlines at the full #DBAD8B tone; hair stays 0.48 |
