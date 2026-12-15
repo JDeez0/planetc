@@ -9601,3 +9601,15 @@ Second fault in the same function, found once the first box fix made it visible:
 The box is now set to the **unscaled** `W × H` and the transform alone does the scaling, so the scroll range is exactly the drawing's own extent at every zoom: 2449 × 16201 at 72 %, 3402 × 22501 at 100 %, 10206 × 67503 at 300 %. Verified: 300 % pinch, horizontal wheel and drag all return to scrollLeft 0 with `6A` at x = 122; `F`, `1`, `0` and the zoom buttons behave as before.
 
 **Status:** decided by founder; `scripts/graphview.py` (`scale`), sheet regenerated.
+
+---
+
+## 2026-12-15 — `6S`: the track on y = 11.5, and `percent lost` gets its own toggle
+
+**Decision, founder.** *"move the line of the slider on 6s to y=11.5. also put a toggle next to percent lost in the same way it is on da(s) missed, but toggle it on"*
+
+- **The slider track sits on the y = 11.5 grid line** (460 pt up from the page's foot; 414 px down from the top), with `50` below it.
+- **`percent lost` carries a toggle on its own line**, left-justified like `day(s) missed`, drawn **on**; its section keeps the slider beneath it with no hairline between them.
+- Fixed in the same pass: the toggle's on/off was read from `control.endswith("on")`, which is false for `toggle_on_long`; it now tests `startswith("toggle_on")`.
+
+**Status:** decided by founder; `scripts/paper.py`, sheet regenerated.

@@ -1561,10 +1561,11 @@ def main(argv):
                         (W.get("C-081", "custom"), "option_c"),
                     ]),
                     "punishmentCustom": (None, [
-                        # the custom submenu (founder, 15 Dec): the day(s) missed toggle is the top
-                        # section, the slider the bottom one; the toggle's label shares its line
+                        # the custom submenu (founder, 15 Dec): two sections, each a toggle row with its
+                        # label on the same line — day(s) missed off, percent lost on — and the slider
+                        # under the second
                         (W.get("C-080", "day(s) missed"), "toggle_off_long"),
-                        (W.get("C-108", "percent lost"), "caption"),
+                        (W.get("C-108", "percent lost"), "toggle_on_long"),
                         ("", "percent_slider"),
                     ]),
                     "unitsMenu": (None, [
@@ -1805,7 +1806,7 @@ def main(argv):
                     # **a caption keeps its control in its own section** (founder, 15 Dec): no hairline
                     # between a caption row and the row it names — the divider falls only between
                     # sections, so the caption and its control read as one block
-                    if i and not last_lifted and rows[i - 1][1] != "caption":
+                    if i and not last_lifted and rows[i - 1][1] not in ("caption", "toggle_on_long"):
                         body.append(
                             f'<rect x="{px:g}" y="{y:g}" width="{pw:g}" height="{sep_w:g}" fill="{hair}"/>'
                         )
@@ -1889,7 +1890,7 @@ def main(argv):
                             f'stroke-width="{sep_w * 3:g}" stroke-linecap="round"/>'
                             f'</svg></span>')))
                     elif control.startswith("toggle_"):
-                        on = control.endswith("on")
+                        on = control.startswith("toggle_on")
                         # a long label left-justified rather than in the label column, with the switch
                         # on the right edge (founder, 14 Dec, `6S`)
                         lbl = (f'<span class="lab-left">{esc(label)}</span>'
@@ -2008,9 +2009,11 @@ def main(argv):
                         # so its margin to the section's bottom hairline matches the row's sides
                         track_l, track_r = rail_l, rail_r
                         knob_x = (track_l + track_r) / 2
-                        track_y = y + 6
+                        # **the track sits on the y = 11.5 grid line** (founder, 15 Dec): 460 pt up
+                        # from the page's foot
+                        track_y = down(11.5 * 40)
                         texts.append(
-                            f'<div class="copy" style="top:{y + 20:g}px; left:{knob_x - 40:g}px;'
+                            f'<div class="copy" style="top:{track_y + 16:g}px; left:{knob_x - 40:g}px;'
                             f' width:80px; font-size:{body_size:g}px;'
                             f' line-height:{body_size * 1.41:g}px; font-weight:400; '
                             f'color:{ink}; text-align:center">50</div>')
