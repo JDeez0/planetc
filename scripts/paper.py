@@ -2633,12 +2633,15 @@ def main(argv):
                          line=(W_.get("C-100", "Goal:"), "1 time per day"), gates=("score",)),
                 ]
 
-                head_cy = 54 + wmsize * 0.35
+                # **the left and right elements sit on the name's own centre line** (founder, 15 Dec):
+                # the middle of the wordmark's line box, so swatch, name and capsule agree
+                head_cy = 54 + wmsize * 1.41 / 2
                 if which == "list":
                     # header: title left, `new plan` capsule right
                     ptext(54, 40, 220, "Plans", fs=wmsize)
                     capsule(360, head_cy, W_.get("C-012", "new plan"))
-                    top = 152.0
+                    # **the list starts on y = 740** (founder, 15 Dec): 134 px down from the top edge
+                    top = down(740.0)
                     rowh = 80.0
                     for idx, plan in enumerate(plans):
                         colour = plan["colour"]

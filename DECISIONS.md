@@ -9800,3 +9800,14 @@ The sheet screens `6A…6F` (and the keyboard states `6C`/`6E`) now use the same
 - **`14B` is a new screen** instead of an expansion in place: **swatch disc top left**, the planet's name (`study`) **top-middle**, a **`details` capsule top right** — the rest of the ground empty, awaiting the details screen. Tab bar stays with Plans live. `14A → 14B` is `tap a plan`; `14B → 14A` is `swipe back` (best logic).
 
 **Status:** decided by founder; `scripts/paper.py` (plans branch), `design/graph.json` edges, sheet regenerated.
+
+---
+
+## 2026-12-15 — Plans list starts at y = 740; `14B`'s three header elements share one centre line
+
+**Decision, founder.** *"list should start closer to the top. y=740 is a good height. put the left and right elements on 14b the same height."*
+
+- **`14A`'s list starts on the y = 740 line** — 134 px down from the top edge (was 152): the first row sits there, 80 tall, the hairline at 214, the second row at 214–294.
+- **On `14B` the swatch (left), the name (middle) and the `details` capsule (right) sit on the wordmark's own centre line** — `54 + 28 × 1.41 / 2 ≈ 73.7` down — so all three agree in height; the `14A` header's capsule takes the same line.
+
+**Status:** decided by founder; `scripts/paper.py` (plans branch), sheet regenerated.

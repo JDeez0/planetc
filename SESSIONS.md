@@ -329,3 +329,4 @@ outcome is a pointer to it, not a second copy of it (D-238).
 | 2026-12-15 | Sheets 6A–6F take the panels' line colours | D-397 | Box outline = tone itself (blue on 6A, swatch colour on 6B+), dividers 0.58 toward black |
 | 2026-12-15 | Plans tab designed into the canvas (frame 14) | D-398 | `14A` messaging-style preview bars (`study`/`math` in #DBAD8B, `math`/`study` in #6196BD), `14B` first bar expanded in place; tab bar takes the live tab; edges 12A→14A→14B |
 | 2026-12-15 | Plans rows full width with hairlines; tapping a plan opens its own screen | D-399 | `14A` entries edge-to-edge, no bubbles; `14B` = swatch top left, `study` top middle, `details` capsule top right |
+| 2026-12-15 | Plans list starts at y=740; `14B` header elements share one centre line | D-400 | `14A` rows from down(740); disc, name and `details` aligned on 73.7 |
