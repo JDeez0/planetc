@@ -539,10 +539,14 @@ def layer(figures, canvas, graph):
   const MIN = 0.04, MAX = 3;
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
-  // the box is the world at this zoom, so `scrollLeft`/`scrollTop` can reach all of it
+  // **the world box is the world at 1:1; the transform is the zoom.** It used to set the box to
+  // `W * z` and *then* scale it, so the box rendered at `W * z²` — bigger than the drawing when
+  // zoomed in (thousands of px of empty scroll to the right and below) and smaller when zoomed out,
+  // where the scroll range fell back to overflowing children. The unscaled box plus the transform
+  // makes the scroll range exactly the drawing's own extent at every zoom.
   function scale() {
-    world.style.width = W * z + 'px';
-    world.style.height = H * z + 'px';
+    world.style.width = W + 'px';
+    world.style.height = H + 'px';
     world.style.transform = `scale(${z})`;
     void world.offsetHeight;          // commit the new scroll range before anything reads it
     if (zoomVal) zoomVal.textContent = Math.round(z * 100) + '%';

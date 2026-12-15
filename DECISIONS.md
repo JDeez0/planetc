@@ -9589,3 +9589,15 @@ what a heavier blur on a nearly-proportional zoom gives without any distortion t
 - Verified in a 1280 × 800 window: world 2449 × 16200 at 72 %, scrollLeft reaches 0 by dragging from the far right, `6A` at x = 122 fully visible; 19 % zoom collapses to viewport, 176 % gives 10512 px of scroll range; no page errors.
 
 **Status:** decided by founder; `scripts/graphview.py` (`rightmost`, `reset`), sheet regenerated.
+
+---
+
+## 2026-12-15 — The world box keeps its unscaled size; the transform is the only zoom
+
+**Decision, founder.** *"it seems like maybe its something to do with the zoom. and its still happening, this time worse"*
+
+Second fault in the same function, found once the first box fix made it visible: `scale()` set the world box to **`W * z`** and *then* applied `transform: scale(z)` — the box rendered at **`W * z²`**. Zoomed in (300 %) that is 30618 px wide instead of the drawing's 10206, i.e. 20 000 px of empty scroll to the right and below, and the scroll position the zoom held was computed against a range three times larger than the content; zoomed out (72 %) the box rendered at 1764 against a 2449 drawing, so the range fell back to overflowing children. That is why the failure moved with the zoom and got worse.
+
+The box is now set to the **unscaled** `W × H` and the transform alone does the scaling, so the scroll range is exactly the drawing's own extent at every zoom: 2449 × 16201 at 72 %, 3402 × 22501 at 100 %, 10206 × 67503 at 300 %. Verified: 300 % pinch, horizontal wheel and drag all return to scrollLeft 0 with `6A` at x = 122; `F`, `1`, `0` and the zoom buttons behave as before.
+
+**Status:** decided by founder; `scripts/graphview.py` (`scale`), sheet regenerated.
