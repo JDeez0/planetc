@@ -1676,6 +1676,12 @@ def main(argv):
                     _suf = f"-bg{beat_id}"
                     _bg = re.sub(r'id="([^"]+)"', lambda m: f'id="{m.group(1)}{_suf}"', _bg)
                     _bg = re.sub(r'url\(#([^)]+)\)', lambda m: f'url(#{m.group(1)}{_suf})', _bg)
+                    # **the swatches go darker on the blurred backgrounds only** (founder, 15 Dec):
+                    # the ten colour discs (r="14") mixed 30 % toward black, so they recede under the
+                    # blur instead of glowing through it; everything else on the sheet is untouched
+                    _bg = re.sub(
+                        r'(<circle cx="[^"]+" cy="[^"]+" r="14" fill=")(#[0-9A-Fa-f]{6})(")',
+                        lambda m: m.group(1) + _mix(m.group(2), "#000000", 0.30) + m.group(3), _bg)
                     _tail = re.sub(r'id="([^"]+)"', lambda m: f'id="{m.group(1)}{_suf}"', _tail)
                     _tail = re.sub(r'url\(#([^)]+)\)', lambda m: f'url(#{m.group(1)}{_suf})', _tail)
                     bg_svg, bg_texts = _bg, _tail

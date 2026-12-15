@@ -9688,3 +9688,13 @@ All frame-6 panels (`6G…6S`) now draw the **filled sheet (`6F`) out of focus**
 The old flat `panelsurf` path stays as the fallback when `6F` is absent; the panel box and its rows sit unchanged in focus above the blur.
 
 **Status:** decided by founder; `scripts/paper.py` (panel branch), sheet regenerated.
+
+---
+
+## 2026-12-15 — The swatches on the blurred backgrounds go 30 % darker
+
+**Decision, founder.** *"make the blurred color swatches on these backgrounds all darker in color(s). leave rest the same"*
+
+On the blurred sheet behind the frame-6 panels only, the ten colour discs (`r="14"`) are mixed **30 % toward black** (`#DBAD8B → #9A7961` etc.), so they recede under the blur instead of glowing through it. The rings, the rest of the sheet and the `6A…6F` sheets themselves are untouched.
+
+**Status:** decided by founder; `scripts/paper.py` (background extraction), sheet regenerated.
