@@ -9754,3 +9754,11 @@ Preset `A` (all frame-6 panels): **edge `0.62 → 0.54`** (box outlines, pills, 
 Preset `A`: **edge `0.30 → 0.0`** — the panel box's outline (and the pill/toggle outlines that share the role) is now the unmixed `color.sheetPlan` tone, `#DBAD8B`. Dividers and everything else unchanged.
 
 **Status:** decided by founder; `scripts/paper.py` (`PRESETS["A"]`), sheet regenerated.
+
+---
+
+## 2026-12-15 — The dividers come back down a little
+
+**Decision, founder.** *"and now the dividing lines a little darker"* — preset `A`: **hair `0.48 → 0.58`**. Outlines stay at the full swatch colour.
+
+**Status:** decided by founder; `scripts/paper.py`, sheet regenerated.

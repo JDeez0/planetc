@@ -173,7 +173,7 @@ PRESETS = {
     # A · flat and barely there: no gradient anywhere, the box a shade above the sheet
     # **the outlines and dividers sit brighter on the panels** (founder, 15 Dec, twice): edge 0.62 →
     # 0.44, hair 0.88 → 0.48 — both up, the section breaks especially, so they read over the blur
-    "A": dict(surface=(0.985, 0.985), box=(0.955, 0.955), edge=0.0, hair=0.48, glow=0.10,
+    "A": dict(surface=(0.985, 0.985), box=(0.955, 0.955), edge=0.0, hair=0.58, glow=0.10,
               flat=True, hold=0.0, label="flat, barely there"),
     # B · a deep gradient: the sheet darkens toward its foot, the box a shade above it
     "B": dict(surface=(0.99, 0.95), box=(0.965, 0.925), edge=0.54, hair=0.82, glow=0.16,
