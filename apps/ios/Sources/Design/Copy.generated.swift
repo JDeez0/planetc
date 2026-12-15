@@ -90,8 +90,8 @@ enum Copy {
     /// C-079 · The punishment menu, first option
     static let c079 = "all lost"
 
-    /// C-080 · The punishment menu, second option
-    static let c080 = "day(s) missed lost"
+    /// C-080 · Screen 6S, the toggle row of the custom penalty panel
+    static let c080 = "day(s) missed"
 
     /// C-081 · The punishment menu, third option
     static let c081 = "custom"

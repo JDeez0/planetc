@@ -302,3 +302,4 @@ outcome is a pointer to it, not a second copy of it (D-238).
 | 2026-12-14 | `6S` gains the toggle row and the slider label | D-370 | `day(s) missed lost` left-justified with a toggle; slider labelled `percent lost` (C-108, assistant draft), `50%` above the track, knob at mid-point |
 | 2026-12-15 | `6S`'s labels stand on their own lines | D-371 | Four 80 pt sections — caption, toggle; caption, slider — the caption pattern of the goal menu; the long label no longer overflows |
 | 2026-12-15 | `6S` becomes two sections, closed up like `6I`'s foot | D-372 | No hairline between a caption and its control; the two captions each head a block; the box lifts 20 pt at the foot |
+| 2026-12-15 | `6S` reorders: slider first, `day(s) missed` label with the toggle on its line | D-373 | Slider section on top with `50` (no %) above the knob; toggle row second, `lost` off the label |

@@ -1531,13 +1531,11 @@ def main(argv):
                         (W.get("C-081", "custom"), "option_c"),
                     ]),
                     "punishmentCustom": (None, [
-                        # the custom submenu (founder, 14 Dec; 15 Dec): every label on its own line, like
-                        # the goal menu's caption — the phrase, then the control it names, one standard
-                        # 80 pt section apart
-                        (W.get("C-080", "day(s) missed lost"), "caption"),
-                        ("", "toggle_off"),
+                        # the custom submenu (founder, 14 Dec; 15 Dec): the slider is the top section, the
+                        # day(s) missed toggle the bottom one; the toggle's label shares its line
                         (W.get("C-108", "percent lost"), "caption"),
                         ("", "percent_slider"),
+                        (W.get("C-080", "day(s) missed"), "toggle_off_long"),
                     ]),
                     "unitsMenu": (None, [
                         (W.get("C-094", "day"), "option_c"),
@@ -1584,7 +1582,7 @@ def main(argv):
                 # the box's bottom rises 20 pt, the due line rises 20 with it, and the divider between
                 # the toggle and the line is removed — the line belongs to the toggle rather than being
                 # a section of its own, so nothing separates them.
-                lift_last = 20.0 if which in ("timeOneOff", "timeOneOn", "punishmentCustom") else 0.0
+                lift_last = 20.0 if which in ("timeOneOff", "timeOneOn") else 0.0
                 if lift_last:
                     ph -= lift_last
 
@@ -1972,15 +1970,17 @@ def main(argv):
                         )
                         texts.append(row_div(y, '<span class="pills"><span class="muted">1</span></span>'))
                     elif control == "percent_slider":
-                        # **the percentage penalty** (founder, 14 Dec; 15 Dec): its label is the caption
-                        # row above, so this row is only the value and the track — value right-aligned
-                        # above the track, track across the rail, knob at the mid-point
+                        # **the percentage penalty** (founder, 15 Dec): the value sits **above the knob**
+                        # with no `%`, the track across the rail with its knob at the mid-point, lifted
+                        # so its margin to the section's bottom hairline matches the row's sides
                         track_l, track_r = rail_l, rail_r
                         knob_x = (track_l + track_r) / 2
-                        track_y = y + h_here * 0.74
-                        texts.append(row_div(y, (
-                            f'<span class="lab-left">{esc(label)}</span>'
-                            f'<span class="pills"><span style="color:{ink}">50%</span></span>')))
+                        track_y = y + h_here - 24
+                        texts.append(
+                            f'<div class="copy" style="top:{y + 10:g}px; left:{knob_x - 40:g}px;'
+                            f' width:80px; font-size:{body_size:g}px;'
+                            f' line-height:{body_size * 1.41:g}px; font-weight:400; '
+                            f'color:{ink}; text-align:center">50</div>')
                         body.append(
                             f'<rect x="{track_l:g}" y="{track_y - sep_w / 2:g}" '
                             f'width="{track_r - track_l:g}" height="{sep_w:g}" fill="{ink}" '

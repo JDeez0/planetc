@@ -9482,3 +9482,15 @@ what a heavier blur on a nearly-proportional zoom gives without any distortion t
 `6S` has **two** sections: the `day(s) missed lost` caption with its toggle beneath it, then a hairline, then the `percent lost` caption with `50%` and the track beneath it. **No hairline between a caption and the row it names** — the rule now holds for the goal menu too — and the box closes up **20 pt at the foot**, as `6I`'s bottom section does.
 
 **Status:** decided by founder; `scripts/paper.py` (divider rule, `punishmentCustom` lift), sheet regenerated.
+
+---
+
+## 2026-12-15 — `6S` reorders: slider on top, `day(s) missed` with its toggle
+
+**Decision, founder.** *"make the slider the top section and days missed section. remove the word lost and put the toggle back on the same line as the label. and on the section with the slider, move the slider up to have the correct margin against the bottom of the section. and put the label above the dot and remove the % sign"*
+
+- **Slider section first**, `day(s) missed` second.
+- **`day(s) missed lost` → `day(s) missed`** (`C-080` updated); the toggle is back on the **same line** as the label, left-justified.
+- **The slider's value is `50`, no `%`**, set **above the knob** (centred on it) rather than in the right column, and the track is lifted so its bottom margin inside the section matches the row's side margins.
+
+**Status:** decided by founder; `scripts/paper.py`, `COPY.md` C-080, `Copy.generated.swift` regenerated.
