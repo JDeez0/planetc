@@ -9505,3 +9505,14 @@ what a heavier blur on a nearly-proportional zoom gives without any distortion t
 - **The track is raised** — from 24 pt above the box's foot to **34 pt**, closing the gap to the value (`50`) and the `percent lost` caption and opening the margin against the bottom line.
 
 **Status:** decided by founder; `scripts/paper.py` (`punishmentCustom` order, `percent_slider` track_y), sheet regenerated.
+
+---
+
+## 2026-12-15 — `6S`'s slider rises 40 pt and its number sits below the track
+
+**Decision, founder.** *"days missed section should be the correct/standard height. move the slider up 40 pts and hae the number sit below not above it"*
+
+- The slider track goes up **40 pt** — from 46 to **6 pt** below the top of its row — and the value `50` sits **below** the track instead of above it.
+- The `day(s) missed` section is one standard 80 pt section tall; the panel stays 240 pt on the 3-section line (top 234). The founder's line about its height is taken up in the reply — if the section is meant to read taller, the number is the one thing to change.
+
+**Status:** decided by founder; `scripts/paper.py` (`percent_slider`), sheet regenerated.

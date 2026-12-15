@@ -1975,9 +1975,9 @@ def main(argv):
                         # so its margin to the section's bottom hairline matches the row's sides
                         track_l, track_r = rail_l, rail_r
                         knob_x = (track_l + track_r) / 2
-                        track_y = y + 46
+                        track_y = y + 6
                         texts.append(
-                            f'<div class="copy" style="top:{y + 8:g}px; left:{knob_x - 40:g}px;'
+                            f'<div class="copy" style="top:{y + 20:g}px; left:{knob_x - 40:g}px;'
                             f' width:80px; font-size:{body_size:g}px;'
                             f' line-height:{body_size * 1.41:g}px; font-weight:400; '
                             f'color:{ink}; text-align:center">50</div>')

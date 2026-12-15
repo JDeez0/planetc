@@ -304,3 +304,4 @@ outcome is a pointer to it, not a second copy of it (D-238).
 | 2026-12-15 | `6S` becomes two sections, closed up like `6I`'s foot | D-372 | No hairline between a caption and its control; the two captions each head a block; the box lifts 20 pt at the foot |
 | 2026-12-15 | `6S` reorders: slider first, `day(s) missed` label with the toggle on its line | D-373 | Slider section on top with `50` (no %) above the knob; toggle row second, `lost` off the label |
 | 2026-12-15 | `6S` flips: `day(s) missed` on top, track raised to its label | D-374 | Slider section back at the bottom; track moved from 24 to 34 pt above the foot, closer to `50` and `percent lost` |
+| 2026-12-15 | `6S` slider rises 40 pt; the number sits under the track | D-375 | Track from y+46 to y+6, `50` below it; days missed section stays one 80 pt section |
