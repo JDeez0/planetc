@@ -71,6 +71,12 @@ From the S5 demonstration table. These are the only field labels that exist.
 | C-103 | `We make plans, You take Ws` | Screen 5A (Gen's introduction), beneath the mark | Founder, 10 Dec, superseding `I make plans...` and then `We make plans. You take Ws` — **one sentence, comma-joined**, `You` capitalised (founder, 10 Dec): the plans are joint (D-288) and the second half is the consequence, not a new sentence |
 | C-107 | `type something...` | Screen 5A, centred on the y = 6.5 line under Gen's two sentences | Founder, 10 Dec — the invitation to answer her, with a blue-to-purple rule beneath it. Written with three full stops, lowercase, as given |
 | C-108 | `% points lost` | Screen 6S, the custom penalty panel — the toggle row above the slider | Founder, 15 Dec, superseding the assistant's draft `percent lost`; the value `50` sits below the track, the knob at its mid-point |
+| C-109 | `no throws yet.` | The Shop's empty log (17B) | Short empty state for a log with nothing in it. Assistant draft, 15 Dec, on the founder's instruction to write wordings as short and clear as possible |
+| C-110 | `no scores yet.` | The score history sheet, empty state (18B) | Short empty state for a planet with no throws yet |
+| C-111 | `saved on this phone only.` | The log's empty state when there is no iCloud account (Q-22) | One short line, lowercase — answers what the app is without iCloud |
+| C-112 | `25 planets is the limit.` | The cap refusal on `new plan` at 25 planets (Q-01) | One sentence; two buttons beneath it: `complete` and `delete` |
+| C-113 | `complete` | The cap refusal's first button | — |
+| C-114 | `delete` | The cap refusal's second button | — |
 | C-106 | `It's me, Gen.` | Screen 5A, on line 18 at x = 4, above the mark | Founder, 10 Dec, superseding `I'm Gen.` — she says who she is as if she has just arrived, which is what the screen shows |
 | C-104 | `S M T W T F S` | The calendar's weekday initials | Founder, 8 Dec — the first half of C-048, written so the grid can carry a header; one slot, split on its spaces |
 | C-105 | `Swipe down again, or tell me wtm is and I'll make the plans.` | Screen 5A, under C-103 | Founder, 10 Dec, superseding the 8 Dec `...make your own or tell me what you want to do.` — Gen's own voice, `me` against C-103's `we`. **Taken verbatim, `wtm` included**; Founder, 10 Dec, superseding the 8 Dec sentence and its cuts (D-306…D-311): **`Swipe down again, or tell me wtm is and I'll make the plans.`** — `again` is back, `wtm is` is back, and the offer is hers to carry out |

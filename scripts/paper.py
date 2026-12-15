@@ -3022,6 +3022,10 @@ def main(argv):
                                      side * 0.58, 700, token(tokens, "color.base", "#000000"), "middle"))
                 body.append(svg_text(total, sx + side + 12, sy + csize * 0.35, csize, 400, gold, "start"))
                 body.append(f'<rect x="40" y="268" width="320" height="{sep_w:g}" fill="{line_ink}"/>')
+                top = 288.0
+                if which == "empty":
+                    stext(top + 12, 40, 320, W_.get("C-109", "no throws yet."), fs=bsize,
+                          colour=muted, align="center")
                 if which == "rows":
                     # **the four log-row content cases** (PLAN §5, undesigned #7): photo + score,
                     # score only, photo only, and neither — plus the planet/sun title.
@@ -3032,7 +3036,6 @@ def main(argv):
                     rows = [] if which == "empty" else [("study", "2", False), ("math", "1", False),
                                                         ("sun", "4", False)]
                     rowh = 64.0
-                top = 288.0
                 for i, (title, pts, photo) in enumerate(rows):
                     tx = 40.0
                     if photo:
@@ -3085,8 +3088,11 @@ def main(argv):
                 head_cy = 54 + wmsize * 1.41 / 2
                 body.append(f'<circle cx="54" cy="{head_cy:g}" r="14" fill="{warm}"/>')
                 htext(54, 0, canvas["width"], "score history", fs=wmsize, align="center")
-                rows = [] if which == "empty" else [("Dec 8", "2"), ("Dec 7", "2"), ("Dec 6", "1")]
                 top = 152.0
+                if which == "empty":
+                    htext(top + 12, 40, 320, W_.get("C-110", "no scores yet."), fs=22,
+                          colour=muted, align="center")
+                rows = [] if which == "empty" else [("Dec 8", "2"), ("Dec 7", "2"), ("Dec 6", "1")]
                 rowh = 72.0
                 for i, (day, pts) in enumerate(rows):
                     htext(top + 14, 40, 180, day, fs=size)

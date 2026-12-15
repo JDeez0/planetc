@@ -9941,3 +9941,23 @@ Order on the canvas follows the app: frame 14 (the planet's screens), frame 16 (
 - **`18B` empty score history** — a planet with no throws yet: the header and nothing beneath it; a variant of `18A`.
 
 **Status:** built as the assistant's continuation (D-250); `scripts/paper.py` (shop rows branch, history branch), `design/graph.json`, sheet regenerated.
+
+---
+
+## 2026-12-15 — The short wordings for the empty states and the cap refusal
+
+**Decision, founder.** *"writr the wordings to be as short and clear as possible"*
+
+Short and plain, lowercase, with full stops like the rest of the app's copy:
+
+| Slot | Words | Where |
+|---|---|---|
+| `C-109` | `no throws yet.` | the Shop's empty log (`17B`) |
+| `C-110` | `no scores yet.` | the score history's empty state (`18B`) |
+| `C-111` | `saved on this phone only.` | the log's empty state when there is no iCloud account (`Q-22`) |
+| `C-112` | `25 planets is the limit.` | the cap refusal at 25 planets (`Q-01`) |
+| `C-113` / `C-114` | `complete` / `delete` | the cap refusal's two buttons |
+
+`C-109` and `C-110` are drawn on `17B` and `18B`; the rest are in the register ready for their screens.
+
+**Status:** decided by founder (assistant's drafts, per the delegation); `COPY.md`, `Copy.generated.swift`, `scripts/paper.py`, sheet regenerated.

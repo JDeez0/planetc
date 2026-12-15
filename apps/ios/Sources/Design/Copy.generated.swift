@@ -162,6 +162,24 @@ enum Copy {
     /// C-108 · Screen 6S, the custom penalty panel — the toggle row above the slider
     static let c108 = "% points lost"
 
+    /// C-109 · The Shop's empty log (17B)
+    static let c109 = "no throws yet."
+
+    /// C-110 · The score history sheet, empty state (18B)
+    static let c110 = "no scores yet."
+
+    /// C-111 · The log's empty state when there is no iCloud account (Q-22)
+    static let c111 = "saved on this phone only."
+
+    /// C-112 · The cap refusal on `new plan` at 25 planets (Q-01)
+    static let c112 = "25 planets is the limit."
+
+    /// C-113 · The cap refusal's first button
+    static let c113 = "complete"
+
+    /// C-114 · The cap refusal's second button
+    static let c114 = "delete"
+
     /// C-106 · Screen 5A, on line 18 at x = 4, above the mark
     static let c106 = "It's me, Gen."
 
