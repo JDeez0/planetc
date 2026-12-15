@@ -331,7 +331,7 @@ def layer(figures, canvas, graph):
       <span><em>scroll</em> pans, both ways · <em>drag</em> pans · <em>pinch</em> or <em>ctrl</em>+wheel
         zooms · <em>⌘/ctrl</em> <em>+</em> <em>−</em> jump a step · <em>F</em> fit · <em>1</em> one to one ·
         <em>0</em> reset · <em>V</em> rows · <em>I</em> this box · <em>G</em> grid · <em>U</em> units ·
-        <em>L</em> labels · <em>B</em> baselines</span>
+        <em>B</em> baselines</span>
       <span>A line is a transition; the label is the gesture that makes it. A <b>dashed</b> line has
         an action no document names — the dash is the label.</span>
       <div class="gctl" id="gcontrols" aria-label="view controls">
@@ -339,9 +339,8 @@ def layer(figures, canvas, graph):
         <button type="button" data-cell-control="off" class="on">off</button>
         <button type="button" data-cell-control="40">40 pt</button>
         <button type="button" data-cell-control="20">20 pt</button>
-        <span class="gl">labels</span>
+        <span class="gl">ruler</span>
         <button type="button" data-unit-control class="on">units</button>
-        <button type="button" data-label-control class="on">on</button>
         <span class="gl">baselines</span>
         <button type="button" data-base-control title="a hairline at every text baseline — off by default">B</button>
       </div>

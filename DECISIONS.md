@@ -9529,3 +9529,15 @@ what a heavier blur on a nearly-proportional zoom gives without any distortion t
 - **Investigation:** the headless reproduction (clicking the card's controls, the top bar, keys, `V` between views, reload) kept all 19 frame-6 screens and every ruler at every step, with no page errors — the old code's clear-and-refill of every `.shot` on every keypress and its unguarded `querySelector` were the only paths by which a partial repaint could strand a screen; both are gone.
 
 **Status:** decided by founder; `scripts/paper.py` (unified controller, bar markup), `scripts/graphview.py` (`#gcontrols` in the card, CSS), sheet regenerated.
+
+---
+
+## 2026-12-15 — The vanished variants were a row-grouping fault; labels are simply on with the grid
+
+**Decision, founder.** *"when i turned the labels on the many variants of 6 dissapeared. when i press v the labels and top menu that we used to be using for this purpose still appear, but when i pres the button for this on the expandable card nothing seems to happen. labels should always exist when the gridlines are showing. make everything as simple and robust as possible"*
+
+- **Root cause of the disappearing variants, found:** the row drawing attached each variant to *whatever row came last in `BEATS`*, not to its own frame. When `6H…6S` were appended after `13A` in the list, the row drawing gave all twelve to `13A`'s row — they were never beside `6A` at all; the toggle only made it visible. **Rows now group by frame number** (`6H` always joins `6A`'s row), and the `6H…6S` entries are moved next to `6G` in `BEATS`. The row header now reads `6A · 19 variants`.
+- **The labels on/off control is gone.** Labels are part of the grid: whenever the gridlines are showing the rulers are drawn, and nothing can hide them. The `L` key and the labels button are removed; `G` (cell) and `U` (units/points) remain, with `B` baselines.
+- **The card's controls are grid off / 40 pt / 20 pt, ruler units/points, baselines `B`** — the same state as the rows bar, one delegated handler, persisted. Pressing 40 pt now shows grid and labels together in the canvas card.
+
+**Status:** decided by founder; `scripts/paper.py` (frame grouping, controls simplified, BEATS order), `scripts/graphview.py` (card controls), sheet regenerated.

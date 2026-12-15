@@ -326,6 +326,32 @@ BEATS = [
                                       ("marker", None, "`study` and `math`, each alone in its own section")]),
     ("6G", "charge", [("panel", "plan.sheet", None, "charge"),
                        ("marker", None, "the charge: a wheel of three, the value in force centred")]),
+    ("6H", "timeOneOff", [("panel", "plan.sheet", None, "timeOneOff"),
+                           ("marker", None, "one time, due date off — the due line greyed, not gone")]),
+    ("6I", "timeOneOn", [("panel", "plan.sheet", None, "timeOneOn"),
+                          ("marker", None, "one time, due date on — the date and time in force")]),
+    ("6J", "datePicker", [("panel", "plan.sheet", None, "datePicker"),
+                           ("marker", None, "the month view: today, and the future. Weekday initials are C-048, unwritten")]),
+    ("6K", "timePicker", [("panel", "plan.sheet", None, "timePicker"),
+                           ("marker", None, "the time wheel, 11:59 pm by default")]),
+    ("6L", "repeatLocked", [("panel", "plan.sheet", None, "repeatLocked"),
+                             ("marker", None, "repeat with Streak on — locked at 7 days + all lost")]),
+    ("6M", "repeatUnlocked", [("panel", "plan.sheet", None, "repeatUnlocked"),
+                               ("marker", None, "repeat with Streak off — goal and punishment become the person's")]),
+    ("6N", "punishmentOptions", [("panel", "plan.sheet", None, "punishmentOptions"),
+                                  ("marker", None, "what a missed turn can cost: two options")]),
+    ("6O", "goalOptions", [("panel", "plan.sheet", None, "goalOptions"),
+                            ("marker", None, "the goal as a value wheel, its period button beside it")]),
+    ("6P", "unitsMenu", [("panel", "plan.sheet", None, "unitsMenu"),
+                          ("marker", None, "the goal's unit menu: four periods to commit over")]),
+    ("6Q", "gateSet", [("panel", "plan.sheet", None, "gateSecond"),
+                        ("marker", None, "one gate set, and the field below it that opens the next one")]),
+    ("6R", "gateOptions", [("panel", "plan.sheet", None, "gateOptions"),
+                            ("marker", None, "the gate menu: the three things a dub can be made to answer")]),
+    # **the `custom` submenu** (founder, 14 Dec): opened from `custom` on `6N`, a track with its value
+    # above it and `day(s) missed lost` alongside — proportion of the planet's earned points, 10–90 %.
+    ("6S", "punishmentCustom", [("panel", "plan.sheet", None, "punishmentCustom"),
+                                 ("marker", None, "the custom penalty: day(s) missed with its toggle, and a percentage slider, 10 to 90")]),
     ("7A", "planetBorn", [
         ("born", None, "the planet arriving around the sun"),
         ("counter", None),
@@ -396,32 +422,6 @@ BEATS = [
                          ("blob", None, ""),
                          ("prompt", None, None),
                          ("tabbar", None)]),
-    ("6H", "timeOneOff", [("panel", "plan.sheet", None, "timeOneOff"),
-                           ("marker", None, "one time, due date off — the due line greyed, not gone")]),
-    ("6I", "timeOneOn", [("panel", "plan.sheet", None, "timeOneOn"),
-                          ("marker", None, "one time, due date on — the date and time in force")]),
-    ("6J", "datePicker", [("panel", "plan.sheet", None, "datePicker"),
-                           ("marker", None, "the month view: today, and the future. Weekday initials are C-048, unwritten")]),
-    ("6K", "timePicker", [("panel", "plan.sheet", None, "timePicker"),
-                           ("marker", None, "the time wheel, 11:59 pm by default")]),
-    ("6L", "repeatLocked", [("panel", "plan.sheet", None, "repeatLocked"),
-                             ("marker", None, "repeat with Streak on — locked at 7 days + all lost")]),
-    ("6M", "repeatUnlocked", [("panel", "plan.sheet", None, "repeatUnlocked"),
-                               ("marker", None, "repeat with Streak off — goal and punishment become the person's")]),
-    ("6N", "punishmentOptions", [("panel", "plan.sheet", None, "punishmentOptions"),
-                                  ("marker", None, "what a missed turn can cost: two options")]),
-    ("6O", "goalOptions", [("panel", "plan.sheet", None, "goalOptions"),
-                            ("marker", None, "the goal as a value wheel, its period button beside it")]),
-    ("6P", "unitsMenu", [("panel", "plan.sheet", None, "unitsMenu"),
-                          ("marker", None, "the goal's unit menu: four periods to commit over")]),
-    ("6Q", "gateSet", [("panel", "plan.sheet", None, "gateSecond"),
-                        ("marker", None, "one gate set, and the field below it that opens the next one")]),
-    ("6R", "gateOptions", [("panel", "plan.sheet", None, "gateOptions"),
-                            ("marker", None, "the gate menu: the three things a dub can be made to answer")]),
-    # **the `custom` submenu** (founder, 14 Dec): opened from `custom` on `6N`, a track with its value
-    # above it and `day(s) missed lost` alongside — proportion of the planet's earned points, 10–90 %.
-    ("6S", "punishmentCustom", [("panel", "plan.sheet", None, "punishmentCustom"),
-                                 ("marker", None, "the custom penalty: day(s) missed lost and a percentage slider, 10 to 90")]),
 ]
 
 # What each primary screen is for, in one line — the row header's third line (D-234). The variants
@@ -479,7 +479,6 @@ PAGE = """<!doctype html>
                  color:#7C8AA0; font-style:normal; white-space:nowrap }}
   .rt i {{ top:2px; transform:translateX(-50%) }}
   .rl i {{ right:4px; transform:translateY(-50%) }}
-  body[data-labels="off"] .rt i, body[data-labels="off"] .rl i {{ visibility:hidden }}
 
   .grid {{ position:absolute; inset:0; pointer-events:none; opacity:0;
           background-image:linear-gradient(to right,#6FB6FF2E 1px,transparent 1px),
@@ -581,7 +580,7 @@ PAGE = """<!doctype html>
   .small {{ color:#6E6E7A; font-size:12px; margin-top:16px; max-width:680px }}
 <!--GRAPHSTYLE-->
 </style>
-<body data-grid="off" data-labels="on">
+<body data-grid="off">
 <h1>paper · every beat, from the data</h1>
 <p class="sub">Words from <code>COPY.md</code>, anchors from <code>design/layout.json</code>, sizes from
 <code>design/tokens.json</code> — 1:1, SVG baselines, no render. Numbers run <b>across from the left</b>
@@ -594,9 +593,8 @@ S5b beside S5, S7b and S7c beside S7. A variant is detail on its parent, not a n
   <button type="button" data-cell-control="off" class="on">off</button>
   <button type="button" data-cell-control="40">40 pt</button>
   <button type="button" data-cell-control="20">20 pt</button>
-  <span class="lbl">labels</span>
+  <span class="lbl">ruler</span>
   <button type="button" data-unit-control class="on">units</button>
-  <button type="button" data-label-control class="on">on</button>
   <span class="lbl">baselines</span>
   <button type="button" data-base-control title="a hairline at every text baseline — off by default">B</button>
 </div>
@@ -615,13 +613,12 @@ S5b beside S5, S7b and S7c beside S7. A variant is detail on its parent, not a n
   /* **one state, every control** — the rows view's top bar and the canvas's expandable card carry the
      same buttons, drawn from this object, so they cannot disagree and neither is the "real" one.
      The state survives a reload, since a session sets the overview once and expects it to stay. */
-  const state = {{ cell: 0, units: true, labelsOn: true, baselines: false }};
+  const state = {{ cell: 0, units: true, baselines: false }};
   try {{
     const saved = JSON.parse(localStorage.getItem('planetc.view') || 'null');
     if (saved) {{
       if ([0, 40, 20].includes(saved.cell)) state.cell = saved.cell;
       state.units = saved.units !== false;
-      state.labelsOn = saved.labelsOn !== false;
       state.baselines = !!saved.baselines;
     }}
   }} catch (_) {{}}
@@ -673,17 +670,12 @@ S5b beside S5, S7b and S7c beside S7. A variant is detail on its parent, not a n
       b.textContent = state.units ? 'units' : 'points';
       b.classList.toggle('on', state.units);
     }});
-    document.querySelectorAll('[data-label-control]').forEach(b => {{
-      b.textContent = state.labelsOn ? 'on' : 'off';
-      b.classList.toggle('on', state.labelsOn);
-    }});
     document.querySelectorAll('[data-base-control]').forEach(b =>
       b.classList.toggle('on', state.baselines));
   }}
 
   function paint() {{
     body.dataset.grid = state.cell ? 'on' : 'off';
-    body.dataset.labels = state.labelsOn ? 'on' : 'off';
     body.dataset.base = state.baselines ? 'on' : 'off';
     syncControls();
     const key = state.cell + ':' + state.units;
@@ -695,11 +687,10 @@ S5b beside S5, S7b and S7c beside S7. A variant is detail on its parent, not a n
   /* one delegated handler serves both control sets, including the canvas card built after this
      script's markup — no listener can go stale when a control is added */
   document.addEventListener('click', e => {{
-    const t = e.target.closest('[data-cell-control],[data-unit-control],[data-label-control],[data-base-control]');
+    const t = e.target.closest('[data-cell-control],[data-unit-control],[data-base-control]');
     if (!t) return;
     if (t.hasAttribute('data-cell-control')) set('cell', CELLS[t.dataset.cellControl] || 0);
     else if (t.hasAttribute('data-unit-control')) set('units', !state.units);
-    else if (t.hasAttribute('data-label-control')) set('labelsOn', !state.labelsOn);
     else set('baselines', !state.baselines);
   }});
   addEventListener('keydown', e => {{
@@ -709,7 +700,6 @@ S5b beside S5, S7b and S7c beside S7. A variant is detail on its parent, not a n
     const k = e.key.toLowerCase();
     if (k === 'g') set('cell', state.cell === 0 ? 40 : (state.cell === 40 ? 20 : 0));
     else if (k === 'u') set('units', !state.units);
-    else if (k === 'l') set('labelsOn', !state.labelsOn);
     else if (k === 'b') set('baselines', !state.baselines);
   }});
   window.planetcPaint = paint;
@@ -891,6 +881,7 @@ def main(argv):
         )
 
     panels = []        # one entry per row: a primary screen followed by its variants
+    rows_by_frame = {} # frame number → the row it belongs to (variants attach by number)
     figures = {}       # the same figure html, keyed by beat, for the node canvas (D-251)
     for beat_id, beat, items in BEATS:
         body, notes, buttons, texts = [], [], [], []
@@ -2979,12 +2970,17 @@ def main(argv):
             f'</figure>'
         )
         figures[beat_id] = panel
-        # A primary beat (S0, S1, …) opens a row; a variant (S3b, S5b, S7c) joins the row it belongs to
-        # a frame is a number with no letter; `3A` opens one and `3B` joins it
-        primary = re.fullmatch(r"\d+A", beat_id) is not None
-        if primary or not panels:
-            panels.append({"id": beat_id if primary else None, "panels": []})
-        panels[-1]["panels"].append(panel)
+        # **a row is a frame, not list order** (founder, 15 Dec): a variant joins the row of its own
+        # number wherever it sits in `BEATS`. It used to join whatever sat last, so the frame-6 panels
+        # appended after `13A` were swallowed by `13A`'s row and vanished from beside `6A` — the
+        # "variants on s6 disappear" fault.
+        m = re.match(r"(\d+)([A-Z])", beat_id)
+        frame, letter = m.group(1), m.group(2)
+        if letter == "A" or frame not in rows_by_frame:
+            row = {"id": beat_id if letter == "A" else None, "panels": []}
+            rows_by_frame[frame] = row
+            panels.append(row)
+        rows_by_frame[frame]["panels"].append(panel)
 
     unstaged = (
         "Not drawn, by design: the star field, the sheet's stack, and every blur. "
@@ -3034,8 +3030,8 @@ def main(argv):
                 .replace("<!--GRAPHSTYLE-->", gcss)
                 .replace("<!--GRAPHBODY-->", gbody)
                 .replace("<!--GRAPHJS-->", gjs)
-                .replace('<body data-grid="off" data-labels="on">',
-                         '<body data-grid="off" data-labels="on" data-view="graph">'))
+                .replace('<body data-grid="off">',
+                         '<body data-grid="off" data-view="graph">'))
     OUT.write_text(page)
 
     if TOKEN_FALLBACKS:
