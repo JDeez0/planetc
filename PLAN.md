@@ -133,10 +133,9 @@ the only moment a dub exists without having landed, and it lives in memory only
      user's colourway, +1 at impact, and go to *On landing*.
 5. **The gate** — it appears where the dub stopped.
    The **camera is full-screen** (D-98); it cannot fail (D-52, D-56). Cancelling, or
-   leaving the app, cancels the whole throw (D-66, D-97). **What happens after the
-   shutter is open**: the score is not typed into a keypad — the model says it is
-   determined when the dub is made — so the keypad this plan described is parked, and
-   the score's origin is the largest open rule (D-198, D-238).
+   leaving the app, cancels the whole throw (D-66, D-97). **The score gate is a
+   text/number field the user types into with their keyboard** — there is no separate
+   keypad screen and none is designed (D-385).
 6. **Swipe a third time** — the dub flies **from where it stopped**, the remaining
    distance only (D-99), and lands: burst, **1 point at impact** (D-35).
 
@@ -238,8 +237,9 @@ Ordered by how much the rest depends on them. Semantics for the gates are now
 settled (D-52, D-55–D-57, D-62, D-66); what is missing is layout.
 
 1. **The camera gate** — full-screen, cannot fail, no layout yet; abandoning it
-   cancels the throw (D-198). **The keypad is parked**, not designed: the score's
-   origin is open, so there is no keypad to lay out (D-238).
+   cancels the throw (D-198). **The score gate is a text/number field** typed on the
+   keyboard — there is no keypad screen to design (D-385). Neither gate is being
+   designed right now.
 2. **The planet card** — shape, size, dismissal. It now carries title, description,
    attribute symbols, a score-history button, day state and the streak count, which
    is a lot for a "small minimal card".
@@ -308,7 +308,7 @@ icons as drawn objects, the colour values, the typeface, and every word on scree
 **The assistant owns:** the DST skipped-hour policy, the clock-tamper position,
 the state of a plan whose time is set but whose date is cleared (D-69), what
 happens behind the launch fade when sync resolution is slow or fails (D-94), the
-keypad's `0` rule (D-62), the sun's reaction — burst or wobble (D-88), which
+the sun's reaction — burst or wobble (D-88), which
 typeface candidates meet "one family with hierarchy", the spacing and radius scales, the symbol
 lexicon, the arc's geometry, the orbit maths with many planets, and every motion
 value except the 2-second death.

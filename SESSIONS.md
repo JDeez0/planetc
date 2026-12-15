@@ -314,3 +314,4 @@ outcome is a pointer to it, not a second copy of it (D-238).
 | 2026-12-15 | World box unscaled; transform is the only zoom | D-382 | `scale()` set the box to W·z and then scaled by z → rendered W·z²: 20 000 px of empty scroll at 300 %; now the box is W × H with the transform, so the scroll range is the drawing's extent at every zoom |
 | 2026-12-15 | `6S`: track on y = 11.5; `percent lost` gets a toggle drawn on | D-383 | Slider track at `down(11.5*40)` with `50` beneath; `toggle_on_long` on the percent lost row, no hairline before its slider |
 | 2026-12-15 | `C-108` becomes `% points lost` | D-384 | Caption on `6S`'s toggle row updated from `percent lost`; copy regenerated |
+| 2026-12-15 | The score gate is a typed field; no keypad screen; camera screen deferred | D-385 | `keypad` retires as a screen (score = text/number field + keyboard); Q-08/Q-16 waived; camera gate not designed now |

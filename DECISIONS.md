@@ -9623,3 +9623,14 @@ The box is now set to the **unscaled** `W × H` and the transform alone does the
 `C-108` becomes **`% points lost`**, on the toggle row above the slider on `6S`, superseding the assistant's `percent lost`.
 
 **Status:** decided by founder; `COPY.md`, `Copy.generated.swift`, `scripts/paper.py` regenerated.
+
+---
+
+## 2026-12-15 — The score gate is a typed field, not a keypad screen; no gate screens now
+
+**Decision, founder.** *"we can just think of the score as a text/numvber field where the user types it in with their keyboard, we dont need to design a 'keypad' screen. and we arent going to design camera screen right now either"*
+
+- **The word `keypad` retires as a screen.** The score gate is a **text/number field** the user types into with the system keyboard — at build the platform's native element does it (D-365). No custom keypad screen exists to design; D-62/D-63/D-198's keypad rules (the `0` key, backspace at one digit, straight-to-keypad) described a screen that is not being built. `Q-08` and `Q-16` are waived; `Q-14` keeps only the open part — whether the field is focused straight after the shutter.
+- **The camera screen is not being designed right now** either. The gate screens are out of scope for the moment.
+
+**Status:** decided by founder; `PLAN.md` and `QUESTIONS.md` updated.
