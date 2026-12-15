@@ -3656,6 +3656,160 @@ def main(argv):
                          '<body data-grid="off" data-view="graph">'))
     OUT.write_text(page)
 
+    # ---- the interactive prototype: samples/ghost/move.html -------------------------------------
+    # **the sheet as the app would move** (founder, 15 Dec): one 402 × 874 screen at a time, and the
+    # controls that change screen carry you to the right one, following `design/graph.json`'s edges.
+    # Scrollers, sliders and toggles stay static — this is a skeleton of the way the app moves, not
+    # a working app. Hotspots are transparent; hover shows a faint outline so a route can be found.
+    move_css = re.search(r"<style>(.*?)</style>", page, re.S).group(1)
+    tabbar = [("calendar", 15.0), ("plans", 14.0), ("system", 12.0), ("shop", 17.0)]
+    def tabs():
+        out = []
+        for name, step in tabbar:
+            i = {"calendar": 0, "plans": 1, "system": 2, "shop": 3}[name]
+            out.append((int(i * 80.4), 756, 81, 118, f"{int(step)}A"))
+        return out
+    def pan(pairs):
+        return [(40, y, 322, h, to) for (y, h, to) in pairs]
+    unk = "0A"
+    hot = {
+        "0A": [(0, 0, 402, 874, "1A")],
+        "1A": [(230, 628, 132, 64, "2A")],
+        "2A": [(230, 628, 132, 64, "3A")],
+        "3A": [(0, 0, 402, 874, "3B")],
+        "3B": [(0, 0, 402, 874, "3C")],
+        "3C": [(230, 628, 132, 64, "4A")],
+        "4A": [(0, 0, 402, 874, "5A")],
+        "5A": [(0, 520, 402, 354, "6A"), (0, 0, 402, 260, "12A")],
+        "6A": [(0, 600, 402, 150, "7A"), (40, 160, 322, 85, "6B"), (40, 245, 322, 50, "6Q"),
+               (40, 295, 322, 50, "6I"), (40, 345, 322, 50, "6G"), (40, 395, 322, 50, "6E"),
+               (40, 445, 322, 55, "6C")],
+        "6B": [(0, 600, 402, 150, "7A"), (40, 160, 322, 85, "6B"), (40, 245, 322, 50, "6Q"),
+               (40, 295, 322, 50, "6I"), (40, 345, 322, 50, "6G"), (40, 395, 322, 50, "6E"),
+               (40, 445, 322, 55, "6C")],
+        "6C": [(0, 0, 402, 874, "6D")],
+        "6D": [(0, 600, 402, 150, "7A"), (40, 395, 322, 55, "6E")],
+        "6E": [(0, 0, 402, 874, "6F")],
+        "6F": [(0, 600, 402, 150, "7A")],
+        "6G": [(0, 0, 402, 874, "6A")],
+        "6H": [(0, 0, 402, 120, "6A"), (0, 560, 402, 314, "6A"), (220, 214, 90, 80, "6M"),
+               (60, 294, 280, 80, "6T"), (60, 374, 280, 60, "6I"), (100, 434, 240, 55, "6J")],
+        "6I": [(0, 0, 402, 120, "6A"), (0, 560, 402, 314, "6A"), (220, 214, 90, 80, "6M"),
+               (60, 294, 280, 80, "6T"), (60, 374, 280, 60, "6H"), (100, 434, 160, 55, "6J"),
+               (250, 434, 110, 55, "6K")],
+        "6J": [(0, 520, 402, 354, "6A")],
+        "6K": [(0, 560, 402, 314, "6A"), (0, 0, 402, 250, "6A")],
+        "6L": [(0, 0, 402, 120, "6A"), (0, 560, 402, 314, "6A"), (220, 294, 90, 80, "6M")],
+        "6M": [(0, 0, 402, 120, "6A"), (0, 560, 402, 314, "6A"), (220, 294, 90, 80, "6L"),
+               (60, 374, 280, 80, "6O"), (60, 454, 280, 80, "6N")],
+        "6N": [(0, 0, 402, 250, "6A"), (0, 420, 402, 454, "6A"), (60, 334, 280, 80, "6S")],
+        "6O": [(0, 0, 402, 330, "6A"), (0, 420, 402, 454, "6A"), (140, 360, 150, 45, "6P")],
+        "6P": [(0, 0, 402, 180, "6A"), (0, 520, 402, 354, "6A"),
+               (40, 194, 322, 80, "6M"), (40, 274, 322, 80, "6M"), (40, 354, 322, 80, "6M"),
+               (40, 434, 322, 80, "6M")],
+        "6Q": [(0, 0, 402, 300, "6A"), (0, 480, 402, 394, "6A"), (60, 394, 220, 70, "6R")],
+        "6R": [(0, 0, 402, 230, "6A"), (0, 480, 402, 394, "6A"),
+               (40, 234, 322, 80, "6Q"), (40, 314, 322, 80, "6Q"), (40, 394, 322, 80, "6Q")],
+        "6S": [(0, 0, 402, 874, "6A")],
+        "6T": [(0, 0, 402, 130, "6A"), (0, 540, 402, 334, "6A"),
+               (40, 134, 322, 80, "6I"), (40, 214, 322, 80, "6I"), (40, 294, 322, 80, "6I"),
+               (40, 374, 322, 80, "6I"), (40, 454, 322, 80, "6I")],
+        "7A": [(0, 0, 402, 874, "8A")],
+        "7B": [(0, 0, 402, 874, "8A")],
+        "8A": [(0, 0, 402, 874, "8B")],
+        "8B": [(0, 0, 402, 874, "8C")],
+        "8C": [(230, 628, 132, 64, "9A")],
+        "9A": [(0, 0, 402, 874, "10A")],
+        "10A": [(0, 0, 402, 874, "12A")],
+        "11A": [(0, 0, 402, 874, "12A")],
+        "11B": [(0, 0, 402, 874, "12A")],
+        "12A": tabs() + [(140, 200, 160, 160, "11A")],
+        "13A": tabs() + [(0, 520, 402, 354, "6A"), (0, 0, 402, 260, "12A")],
+        "14A": tabs() + [(250, 46, 114, 50, "6A"), (0, 134, 402, 80, "14B"), (0, 214, 402, 80, "14B")],
+        "14B": tabs() + [(279, 50, 83, 48, "14C"), (30, 48, 60, 60, "14A")],
+        "14C": tabs() + [(30, 48, 60, 60, "14B"), (0, 472, 402, 80, "18A")],
+        "15A": tabs() + [(0, 150, 402, 340, "15B"), (280, 46, 84, 50, "15A")],
+        "15B": tabs() + [(40, 46, 180, 50, "15A"), (0, 600, 402, 150, "15C")],
+        "15C": tabs() + [(0, 0, 402, 700, "6A"), (40, 46, 180, 50, "15A")],
+        "15D": tabs() + [(64, 480, 128, 44, "15B"), (208, 480, 128, 44, "15B")],
+        "15E": tabs() + [(64, 480, 128, 44, "15B"), (208, 480, 128, 44, "15B")],
+        "15F": tabs() + [(64, 480, 128, 44, "15A"), (208, 480, 128, 44, "15A")],
+        "16A": tabs(),
+        "16B": tabs() + [(280, 255, 75, 75, "11A")],
+        "16C": tabs() + [(0, 150, 402, 340, "15B")],
+        "16D": tabs() + [(40, 46, 180, 50, "15A")],
+        "17A": tabs(),
+        "17B": tabs(),
+        "17C": tabs(),
+        "18A": [(30, 48, 60, 60, "14C")],
+        "18B": [(30, 48, 60, 60, "14C")],
+    }
+    import json as _json
+    move_sections, move_names = [], []
+    for beat_id, fig in figures.items():
+        move_sections.append(f'<section class="screen" data-id="{beat_id}">{fig}</section>')
+        move_names.append(beat_id)
+    move_html = (
+        '<!doctype html><meta charset="utf-8"><title>planetc — moving view</title>'
+        '<meta http-equiv="cache-control" content="no-store, no-cache, must-revalidate">'
+        '<style>' + move_css +
+        '\n body{margin:0;background:#08080C;color:#9C9CA8;'
+        'font:13px/1.5 -apple-system,system-ui,"Segoe UI",sans-serif;'
+        'display:flex;flex-direction:column;align-items:center;padding:16px 0 40px}'
+        ' #hud{width:402px;display:flex;align-items:baseline;gap:12px;margin:0 0 12px;'
+        'color:#6E6E7A} #hud b{color:#C9C9D2;font-weight:600}'
+        ' #hud button{font:inherit;color:#9C9CA8;background:#17171F;border:1px solid #26262F;'
+        'border-radius:6px;padding:2px 10px;cursor:pointer;margin-left:auto}'
+        ' #stage{position:relative;width:402px;height:874px;border-radius:11px;overflow:hidden;'
+        'background:#000;box-shadow:0 0 0 1px #FFFFFF30,0 24px 80px #000}'
+        ' .screen{display:none;position:absolute;inset:0;width:402px;height:874px}'
+        ' .screen.on{display:block}'
+        ' .screen figure{margin:0}'
+        ' .screen .shot{display:block;position:relative;width:402px;height:874px}'
+        ' .screen .rt,.screen .rl,.screen .grid,.screen .origin,.screen figcaption{display:none!important}'
+        ' .screen .panel{position:relative;width:402px;height:874px;border-radius:0;overflow:hidden;'
+        'background:#000;box-shadow:none}'
+        ' .hot{position:absolute;z-index:5;cursor:pointer;border-radius:8px}'
+        ' .hot:hover{background:#FFFFFF0D;outline:1px solid #FFFFFF22}'
+        ' </style>'
+        '<div id="hud"><b id="hname">0A</b><span id="hint">click through the app · hover shows the live areas</span>'
+        '<button id="back">back</button></div>'
+        '<div id="stage">' + "".join(move_sections) + '</div>'
+        '<script>'
+        'const HOT = ' + _json.dumps(hot) + ';'
+        'const stage = document.getElementById("stage");'
+        'const nameEl = document.getElementById("hname");'
+        'let stack = [];'
+        'function show(id, push){'
+        '  if (!document.querySelector(`.screen[data-id="${id}"]`)) return;'
+        '  const cur = document.querySelector(".screen.on");'
+        '  if (push && cur) stack.push(cur.dataset.id);'
+        '  document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.dataset.id === id));'
+        '  nameEl.textContent = id;'
+        '  paintHot(id);'
+        '}'
+        'function paintHot(id){'
+        '  stage.querySelectorAll(".hot").forEach(h => h.remove());'
+        '  const sc = document.querySelector(`.screen[data-id="${id}"]`);'
+        '  if (!sc) return;'
+        '  (HOT[id] || []).forEach(([x,y,w,h,to]) => {'
+        '    const d = document.createElement("div");'
+        '    d.className = "hot";'
+        '    d.style.left = x + "px"; d.style.top = y + "px";'
+        '    d.style.width = w + "px"; d.style.height = h + "px";'
+        '    d.title = "→ " + to;'
+        '    d.addEventListener("click", ev => { ev.stopPropagation(); show(to, true); });'
+        '    sc.appendChild(d);'
+        '  });'
+        '}'
+        'document.getElementById("back").addEventListener("click", () => {'
+        '  const prev = stack.pop(); if (prev) show(prev, false);'
+        '});'
+        'show(new URLSearchParams(location.search).get("s") || "0A", false);'
+        '</script>'
+    )
+    (OUT.parent / "move.html").write_text(move_html)
+
     if TOKEN_FALLBACKS:
         for path in dict.fromkeys(TOKEN_FALLBACKS):
             print(f"  TOKEN MISSING: {path} — fell back to a hard-coded value")

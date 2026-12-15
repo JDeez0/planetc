@@ -340,3 +340,4 @@ outcome is a pointer to it, not a second copy of it (D-238).
 | 2026-12-15 | 16B sun fixed to the System size; spent planet desaturated | D-408 | Sun radius 66→37.8 (`avatar × 1.35 / 2`); spent orbit+planet opacity .35 plus `saturate 0.22` |
 | 2026-12-15 | Shop log row cases (17C) and score history sheet (18A/18B) | D-409 | Four content cases with a thumbnail placeholder; history sheet opened from 14C's `score history` row; empty variant |
 | 2026-12-15 | Short wordings for empty states and the cap refusal | D-410 | C-109 `no throws yet.` · C-110 `no scores yet.` · C-111 `saved on this phone only.` · C-112 `25 planets is the limit.` · C-113/4 `complete`/`delete` |
+| 2026-12-15 | The one-move view becomes a clickable skeleton (`samples/ghost/move.html`) | D-411 | One screen at a time, invisible hover hotspots following the graph edges, back stack, `?s=` deep link; scrollers/sliders/toggles static |
