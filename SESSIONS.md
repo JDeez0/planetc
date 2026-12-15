@@ -316,3 +316,4 @@ outcome is a pointer to it, not a second copy of it (D-238).
 | 2026-12-15 | `C-108` becomes `% points lost` | D-384 | Caption on `6S`'s toggle row updated from `percent lost`; copy regenerated |
 | 2026-12-15 | The score gate is a typed field; no keypad screen; camera screen deferred | D-385 | `keypad` retires as a screen (score = text/number field + keyboard); Q-08/Q-16 waived; camera gate not designed now |
 | 2026-12-15 | Frame 6 and earlier audited: two `continue` origins corrected, gaps listed | D-386 | `3C → 4A` and `8C → 9A` (the button is on 3C/8C, not 3A/8A); open: 0A→1A trigger, 6B–6F typing/colour states, 6H, 6L, 6S toggle behaviour, 5A prompt path |
+| 2026-12-15 | `0A → 1A` automatic; the rest of the flow settled by best logic | D-387 | Sheet states 6B–6F chained and saving to 7A; 6I↔6H due date; 6M↔6L Streak; Goal/unit/Punishment hang off 6M; 7A→7B variant; 9A→10A→12A automatic; 6S toggles independent |

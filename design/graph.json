@@ -170,8 +170,8 @@
     {
       "from": "0A",
       "to": "1A",
-      "trigger": null,
-      "source": "nothing names the hand-off out of the wordmark"
+      "trigger": "automatic",
+      "source": "founder, 15 Dec — 0A is the loading screen and goes into 1A on its own once loading finishes, no click"
     },
     {
       "from": "1A",
@@ -248,14 +248,14 @@
     {
       "from": "9A",
       "to": "10A",
-      "trigger": null,
-      "source": "Screen 8A is `good luck.` and nothing names what follows it"
+      "trigger": "automatic",
+      "source": "assistant, 15 Dec (best logic) — the `good luck.` beat closes on its own into the System moment (10A)"
     },
     {
       "from": "10A",
       "to": "12A",
-      "trigger": null,
-      "source": "Screen 9A and Screen 11A are the same moment on two drawings; nothing names the hand-off"
+      "trigger": "automatic",
+      "source": "assistant, 15 Dec (best logic) — the System moment settles into the main screen with its bar (12A)"
     },
     {
       "from": "12A",
@@ -319,26 +319,8 @@
     {
       "from": "6I",
       "to": "6M",
-      "trigger": "tap Streak",
-      "source": "founder, 14 Dec — the Streak toggle opens 6M"
-    },
-    {
-      "from": "6I",
-      "to": "6O",
-      "trigger": "tap Goal",
-      "source": "founder, 14 Dec — the Goal row opens the goal options (6O)"
-    },
-    {
-      "from": "6I",
-      "to": "6P",
-      "trigger": "tap unit",
-      "source": "founder, 14 Dec — the unit opens the units menu (6P)"
-    },
-    {
-      "from": "6I",
-      "to": "6N",
-      "trigger": "tap Punishment",
-      "source": "founder, 14 Dec — the Punishment row opens the punishment menu (6N)"
+      "trigger": "tap repeat",
+      "source": "assistant, 15 Dec (best logic) — the segment's `repeat` opens the repeat panel 6M (Streak off)"
     },
     {
       "from": "6N",
@@ -417,6 +399,103 @@
       "to": "6A",
       "trigger": "tap outside",
       "source": "founder, 14 Dec — tapping outside a panel closes it back to the sheet (6A)"
+    },
+    {
+      "from": "6A",
+      "to": "6B",
+      "trigger": "tap a colour",
+      "source": "assistant, 15 Dec (best logic) — choosing a disc on the sheet gives 6B, the sheet in that colour"
+    },
+    {
+      "from": "6B",
+      "to": "6C",
+      "trigger": "tap Title?",
+      "source": "assistant, 15 Dec (best logic) — tapping the Title field opens the keyboard (6C)"
+    },
+    {
+      "from": "6C",
+      "to": "6D",
+      "trigger": "return",
+      "source": "assistant, 15 Dec (best logic) — the keyboard's return brings back the sheet with `study` (6D)"
+    },
+    {
+      "from": "6D",
+      "to": "6E",
+      "trigger": "tap Description?",
+      "source": "assistant, 15 Dec (best logic) — tapping Description opens the keyboard on 6E"
+    },
+    {
+      "from": "6E",
+      "to": "6F",
+      "trigger": "return",
+      "source": "assistant, 15 Dec (best logic) — the return brings back the sheet with `study` and `math` (6F)"
+    },
+    {
+      "from": "6I",
+      "to": "6H",
+      "trigger": "tap due date",
+      "source": "assistant, 15 Dec (best logic) — the due date toggle off gives 6H"
+    },
+    {
+      "from": "6H",
+      "to": "6I",
+      "trigger": "tap due date",
+      "source": "assistant, 15 Dec (best logic) — the due date toggle on gives 6I"
+    },
+    {
+      "from": "6M",
+      "to": "6L",
+      "trigger": "tap Streak",
+      "source": "assistant, 15 Dec (best logic) — Streak on locks the repeat panel (6L)"
+    },
+    {
+      "from": "6L",
+      "to": "6M",
+      "trigger": "tap Streak",
+      "source": "assistant, 15 Dec (best logic) — Streak off unlocks it (6M)"
+    },
+    {
+      "from": "6M",
+      "to": "6N",
+      "trigger": "tap Punishment",
+      "source": "assistant, 15 Dec (best logic) — the Punishment row opens 6N — the row lives on 6M's repeat panel, not 6I"
+    },
+    {
+      "from": "6M",
+      "to": "6O",
+      "trigger": "tap Goal",
+      "source": "assistant, 15 Dec (best logic) — the Goal row opens 6O — on 6M's repeat panel"
+    },
+    {
+      "from": "6M",
+      "to": "6P",
+      "trigger": "tap unit",
+      "source": "assistant, 15 Dec (best logic) — the unit opens 6P — on 6M's repeat panel"
+    },
+    {
+      "from": "7A",
+      "to": "7B",
+      "trigger": null,
+      "kind": "variant",
+      "source": "assistant, 15 Dec (best logic) — 7B is a variant of 7A, the same System with the arc absent"
+    },
+    {
+      "from": "6B",
+      "to": "7A",
+      "trigger": "swipe down",
+      "source": "assistant, 15 Dec (best logic) — save is swiping down on the sheet in any state; no field is required"
+    },
+    {
+      "from": "6D",
+      "to": "7A",
+      "trigger": "swipe down",
+      "source": "assistant, 15 Dec (best logic) — save is swiping down on the sheet in any state; no field is required"
+    },
+    {
+      "from": "6F",
+      "to": "7A",
+      "trigger": "swipe down",
+      "source": "assistant, 15 Dec (best logic) — save is swiping down on the sheet in any state; no field is required"
     }
   ],
   "notes": {

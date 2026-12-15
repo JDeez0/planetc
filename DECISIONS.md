@@ -9657,3 +9657,22 @@ What is genuinely still open or unconnected, frame by frame:
 | `7B` | a variant with no line to it; `9A → 10A` and `10A → 12A` are dashed |
 
 **Status:** the two edge origins corrected in `design/graph.json`; the rest are questions for the founder.
+
+---
+
+## 2026-12-15 — `0A` loads into `1A` by itself; the rest of the flow settled by the assistant's best logic
+
+**Decision, founder.** *"0-1a will happen after the 0a (loading screen) finishes loading and then will go right into the user onboarding without a click (1a). settle everything else with best logic"*
+
+- **`0A → 1A` is `automatic`** — the loading screen hands over to the onboarding on its own, no tap.
+- **Everything the audit listed is now connected**, on the assistant's best logic (each edge's `source` says so, and all are the founder's to overrule):
+  - **Sheet states**: `6A → 6B` tap a colour · `6B → 6C` tap Title? · `6C → 6D` return · `6D → 6E` tap Description? · `6E → 6F` return · and a sheet state saves with **`6B/6D/6F → 7A` swipe down**, since no field is required.
+  - **Due date**: `6I → 6H` tap the due-date toggle off · `6H → 6I` tap it on.
+  - **Repeat / Streak**: `6I → 6M` is the segment's **repeat** (not the Streak toggle, which is not on 6I); `6M → 6L` tap Streak on · `6L → 6M` tap Streak off; the Goal / unit / Punishment rows live on **6M**, so `6M → 6O`, `6M → 6P`, `6M → 6N` replace the three edges that wrongly started at 6I.
+  - **`7A → 7B`** as a variant (the same System with the arc removed).
+  - **`9A → 10A` and `10A → 12A` are `automatic`** — the `good luck.` beat closes into the System moment, which settles into the main screen.
+- **`5A`'s typed path**: the single `5A → 6A` edge is kept with the gesture label; `type something...` and send goes to the same sheet with Gen filling it (`D-367`), planned and not built (`Q-57`).
+- **`6S`'s two toggles are independent switches**: `day(s) missed` off and `% points lost` on is the drawn state; either can be on or off, both off is no penalty, and the slider applies while `% points lost` is on. `50` stays the provisional value the sheet shows.
+- **Only `13A` remains unlinked** — it is the placeholder copy of Gen's screen at the foot of the canvas.
+
+**Status:** decided by founder; assistant's logic on the rest; `design/graph.json` (57 edges), sheet regenerated.
