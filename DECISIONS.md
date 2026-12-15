@@ -9541,3 +9541,16 @@ what a heavier blur on a nearly-proportional zoom gives without any distortion t
 - **The card's controls are grid off / 40 pt / 20 pt, ruler units/points, baselines `B`** — the same state as the rows bar, one delegated handler, persisted. Pressing 40 pt now shows grid and labels together in the canvas card.
 
 **Status:** decided by founder; `scripts/paper.py` (frame grouping, controls simplified, BEATS order), `scripts/graphview.py` (card controls), sheet regenerated.
+
+---
+
+## 2026-12-15 — The rulers show on the canvas too, at their true size
+
+**Decision, founder.** *"it seems to me like the ruler doesnt show up even if i click it on the option menu etc. doesnt show up on start if i turn gfridlines on. it turned on at some point as i was messing with it, but the number sizes were smaller than they had been before"*
+
+- **The ruler existed but was `display:none` on the canvas** — `graphview.py` hid `.rt`/`.rl` in graph view. The page opens on the canvas, so pressing 40 pt there drew the gridlines with no numbers; the numbers only appeared after `V` switched to the rows, which is the "turned on at some point".
+- **Both ruler tracks now show on the canvas**, absolutely positioned in the gutters outside each screen (`top:-16px` / `left:-22px`), so the screen's corner is still the node's corner and every link endpoint is unchanged.
+- **The ruler numbers are counter-scaled by the canvas zoom** (`--z`, set in `scale()`): `9.5px / z` and `scale(1/z)` — the same **9.5 px on screen at any zoom** instead of shrinking with the drawing (at 72 % they were 6.8 px).
+- Verified at 72 %: ruler `i` computes `13.19px` in world space, renders at 9.5 px; `--z: 0.72`; no page errors.
+
+**Status:** decided by founder; `scripts/graphview.py` (CSS + `--z`), sheet regenerated.
