@@ -313,3 +313,4 @@ outcome is a pointer to it, not a second copy of it (D-238).
 | 2026-12-15 | World box matched to content; panning to the left restored | D-381 | `rightmost` was never updated → `#world` was 170·z px wide and the scroll range came only from overflowing children; now 3402 px at 1×, panning reaches 0, opening zoom stays 72 % |
 | 2026-12-15 | World box unscaled; transform is the only zoom | D-382 | `scale()` set the box to W·z and then scaled by z → rendered W·z²: 20 000 px of empty scroll at 300 %; now the box is W × H with the transform, so the scroll range is the drawing's extent at every zoom |
 | 2026-12-15 | `6S`: track on y = 11.5; `percent lost` gets a toggle drawn on | D-383 | Slider track at `down(11.5*40)` with `50` beneath; `toggle_on_long` on the percent lost row, no hairline before its slider |
+| 2026-12-15 | `C-108` becomes `% points lost` | D-384 | Caption on `6S`'s toggle row updated from `percent lost`; copy regenerated |

@@ -1565,7 +1565,7 @@ def main(argv):
                         # label on the same line — day(s) missed off, percent lost on — and the slider
                         # under the second
                         (W.get("C-080", "day(s) missed"), "toggle_off_long"),
-                        (W.get("C-108", "percent lost"), "toggle_on_long"),
+                        (W.get("C-108", "% points lost"), "toggle_on_long"),
                         ("", "percent_slider"),
                     ]),
                     "unitsMenu": (None, [

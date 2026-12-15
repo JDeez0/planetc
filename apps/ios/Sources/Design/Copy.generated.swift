@@ -159,8 +159,8 @@ enum Copy {
     /// C-107 · Screen 5A, centred on the y = 6.5 line under Gen's two sentences
     static let c107 = "type something..."
 
-    /// C-108 · Screen 6S, the custom penalty panel — the label above the slider track
-    static let c108 = "percent lost"
+    /// C-108 · Screen 6S, the custom penalty panel — the toggle row above the slider
+    static let c108 = "% points lost"
 
     /// C-106 · Screen 5A, on line 18 at x = 4, above the mark
     static let c106 = "It's me, Gen."

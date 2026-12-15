@@ -9613,3 +9613,13 @@ The box is now set to the **unscaled** `W × H` and the transform alone does the
 - Fixed in the same pass: the toggle's on/off was read from `control.endswith("on")`, which is false for `toggle_on_long`; it now tests `startswith("toggle_on")`.
 
 **Status:** decided by founder; `scripts/paper.py`, sheet regenerated.
+
+---
+
+## 2026-12-15 — `C-108` reads `% points lost`
+
+**Decision, founder.** *"make the caption \"% points lost\""*
+
+`C-108` becomes **`% points lost`**, on the toggle row above the slider on `6S`, superseding the assistant's `percent lost`.
+
+**Status:** decided by founder; `COPY.md`, `Copy.generated.swift`, `scripts/paper.py` regenerated.
