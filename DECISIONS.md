@@ -9698,3 +9698,13 @@ The old flat `panelsurf` path stays as the fallback when `6F` is absent; the pan
 On the blurred sheet behind the frame-6 panels only, the ten colour discs (`r="14"`) are mixed **30 % toward black** (`#DBAD8B → #9A7961` etc.), so they recede under the blur instead of glowing through it. The rings, the rest of the sheet and the `6A…6F` sheets themselves are untouched.
 
 **Status:** decided by founder; `scripts/paper.py` (background extraction), sheet regenerated.
+
+---
+
+## 2026-12-15 — Every frame-6 panel is the transparent, outline-only panel
+
+**Decision, founder.** *"it appears to me as if the subfields are darker and rthe sub-subfieds (like 6n) are more transparent. make all of them the transparent version."*
+
+All twelve panels (and `punishmentCustom`, which had no palette row) now wear **preset D, outline only** — nothing is filled, so the blurred sheet behind shows through the panel box on every one of them. The four-palette experiment (A/B/C/D) is retired in favour of the transparent version.
+
+**Status:** decided by founder; `scripts/paper.py` (`PANEL_PALETTE`), sheet regenerated.

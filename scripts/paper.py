@@ -186,9 +186,12 @@ PRESETS = {
 
 # which panel wears which experiment, so the whole board can be re-lettered by editing this table
 PANEL_PALETTE = {
-    "gateSecond": "A", "gateOptions": "B", "timeOneOff": "C", "timeOneOn": "D",
-    "datePicker": "A", "timePicker": "B", "repeatLocked": "C", "repeatUnlocked": "D",
-    "punishmentOptions": "A", "goalOptions": "B", "unitsMenu": "C", "charge": "D",
+    # **every panel wears the outline-only palette** (founder, 15 Dec): nothing is filled, so the
+    # blurred sheet behind is what the panel sits on — the transparent version on all of them
+    "gateSecond": "D", "gateOptions": "D", "timeOneOff": "D", "timeOneOn": "D",
+    "datePicker": "D", "timePicker": "D", "repeatLocked": "D", "repeatUnlocked": "D",
+    "punishmentOptions": "D", "punishmentCustom": "D", "goalOptions": "D", "unitsMenu": "D",
+    "charge": "D",
 }
 
 
@@ -1491,7 +1494,7 @@ def main(argv):
                 sec = token(tokens, "chrome.field.height", 80)
                 sep_w = token(tokens, "chrome.separator.width", 0.5)
                 # **the panel is dark too, and the same system as the sheet** (founder, 10 Dec)
-                preset = PANEL_PALETTE.get(which, "B")
+                preset = PANEL_PALETTE.get(which, "D")
                 tone = token(tokens, "color.sheetPlan", "#E3AC83")
                 th = _theme(tone, base, preset)
                 # **the sheet is behind every panel, and it is the same sheet every time** (founder,

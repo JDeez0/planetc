@@ -319,3 +319,4 @@ outcome is a pointer to it, not a second copy of it (D-238).
 | 2026-12-15 | `0A → 1A` automatic; the rest of the flow settled by best logic | D-387 | Sheet states 6B–6F chained and saving to 7A; 6I↔6H due date; 6M↔6L Streak; Goal/unit/Punishment hang off 6M; 7A→7B variant; 9A→10A→12A automatic; 6S toggles independent |
 | 2026-12-15 | Frame-6 panels get 6C's blurred sheet behind them | D-388 | `6G…6S` draw the filled `6F` sheet blurred (26 16 + saturate .8; HTML blur 16px; scale 1.12×1.05; 0.18 scrim), ids suffixed per panel; flat surface kept as fallback |
 | 2026-12-15 | Blurred-background swatches darkened 30 % | D-389 | The ten colour discs in the blurred `6F` copy are mixed 30 % toward black; everything else unchanged |
+| 2026-12-15 | Every frame-6 panel wears the transparent outline-only palette | D-390 | `PANEL_PALETTE` all `D` (plus `punishmentCustom`), default `D`; blurred sheet shows through every box |
