@@ -9871,3 +9871,15 @@ The sheet screens `6A…6F` (and the keyboard states `6C`/`6E`) now use the same
 - The prompt is a black 320 × 200 box on the rail (x = 40…360), radius 20, outlined in the swatch tone; the question centred at 22 pt; two 128 × 44 outline capsules below — `yes` left, `no` right. The view underneath is dimmed (0.55 scrim on the SVG, 0.28 opacity on its words). All three are variants of their views: `15B → 15D`, `15B → 15E`, `15A → 15F`.
 
 **Status:** decided by founder; `scripts/paper.py` (calendar branch prompt overlay), `design/graph.json` nodes/edges, sheet regenerated.
+
+---
+
+## 2026-12-15 — The prompts say "in the series?", take two lines, and wear the theme's ink and box
+
+**Decision, founder.** *"Say .. in the series? in the question box, make the text colors more cxonsistent color to our theme, and make the outline the same look as the boxcontainers on screen 6. also the text should take up two lines"*
+
+- Wording becomes **`Change time for all events in the series?`**, **`Change duration for all events in the series?`**, **`Change date for all events in the series?`** — set on **two lines**, the break before `in the series?`.
+- The prompt box takes the **frame-6 box container look**: the flat panel box fill (`_mix(sheetPlan, base, 0.955)`, `#0A0806`-like), a **0.5 pt outline in the unmixed swatch colour** `#DBAD8B`, radius 20, at 320 × 220 (x = 40…360, y = 328…548). The capsules share the swatch outline.
+- Text is the **app's own ink** `#C9C9D2` (not the near-white page default) for the question and `yes` / `no`.
+
+**Status:** decided by founder; `scripts/paper.py` (prompt overlay), sheet regenerated.

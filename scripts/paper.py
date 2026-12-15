@@ -2862,10 +2862,14 @@ def main(argv):
                         notes.append("drag-create ghost — 17:00 · 30 min, release opens the create screen (6A) with the date and time filled")
                     notes.append("the day view — 15:00 to midnight, blocks by duration (`math` 60 min pending, `study` 45 min hit), the now line at 20:00")
                 if is_prompt:
-                    q = {"promptTime": "Change time for all events?",
-                         "promptDuration": "Change duration for all events?",
-                         "promptDate": "Change date for all events?"}[which]
-                    bx, btop, bw, bh = 40.0, 338.0, 320.0, 200.0
+                    q = {"promptTime": "Change time for all events\nin the series?",
+                         "promptDuration": "Change duration for all events\nin the series?",
+                         "promptDate": "Change date for all events\nin the series?"}[which]
+                    bx, btop, bw, bh = 40.0, 328.0, 320.0, 220.0
+                    # the same look as the frame-6 box containers: the flat panel box fill, a 0.5 pt
+                    # outline in the unmixed swatch colour, radius 20; words in the app's own ink
+                    box_fill = _mix(warm, base_col, 0.955)
+                    ink_theme = "#C9C9D2"
                     # dim the underlying SVG with a scrim and the HTML words with one wrapper
                     body.append(f'<rect x="0" y="0" width="{canvas["width"]:g}" '
                                 f'height="{canvas["height"]:g}" fill="{base_col}" opacity="0.55"/>')
@@ -2875,9 +2879,10 @@ def main(argv):
                     # the prompt box and its capsules are HTML on top, so no base word can bleed over
                     texts.append(
                         f'<div style="position:absolute; left:{bx:g}px; top:{btop:g}px; '
-                        f'width:{bw:g}px; height:{bh:g}px; border-radius:20px; background:#000; '
-                        f'border:0.5px solid {warm}; box-sizing:border-box"></div>')
-                    ctext(btop + 30, bx, bw, q, fs=size, colour=ink, align="center")
+                        f'width:{bw:g}px; height:{bh:g}px; border-radius:20px; '
+                        f'background:{box_fill}; border:0.5px solid {warm}; '
+                        f'box-sizing:border-box"></div>')
+                    ctext(btop + 30, bx, bw, q, fs=size, colour=ink_theme, align="center")
                     capw, caph, gap = 128.0, pill_h, 16.0
                     for i, word in enumerate(("yes", "no")):
                         cx0 = bx + 24 + i * (capw + gap)
@@ -2885,9 +2890,9 @@ def main(argv):
                         texts.append(
                             f'<div style="position:absolute; left:{cx0:g}px; top:{cy0:g}px; '
                             f'width:{capw:g}px; height:{caph:g}px; border-radius:{caph / 2:g}px; '
-                            f'border:0.5px solid {faint}; box-sizing:border-box"></div>')
+                            f'border:0.5px solid {warm}; box-sizing:border-box"></div>')
                         ctext(cy0 + caph / 2 - size * 0.7, cx0, capw, word, fs=size,
-                              colour=ink, align="center")
+                              colour=ink_theme, align="center")
                     notes.append(f"the prompt — `{q}` with yes / no capsules over the dimmed {base_view}")
             elif kind == "card":
                 # **The planet card** (founder, 8 Dec): four left-justified lines — title, description,
