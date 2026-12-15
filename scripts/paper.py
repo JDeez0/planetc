@@ -445,6 +445,14 @@ BEATS = [
                             ("marker", None, "the day view: the 15:00–midnight timeline, blocks by duration, the now line")]),
     ("15C", "calendarDrag", [("calendar", None, "drag"), ("tabbar", "calendar", None),
                              ("marker", None, "drag-create in empty time: a dashed 17:00 · 30 min ghost")]),
+    # **the move/resize prompts** (founder, 15 Dec; D-403): after any drag on an existing
+    # occurrence, ask whether it applies to just this event or all events in the planet.
+    ("15D", "promptTime", [("calendar", None, "promptTime"), ("tabbar", "calendar", None),
+                           ("marker", None, "`Change time for all events?` — yes / no, over the day view")]),
+    ("15E", "promptDuration", [("calendar", None, "promptDuration"), ("tabbar", "calendar", None),
+                               ("marker", None, "`Change duration for all events?` — yes / no, over the day view")]),
+    ("15F", "promptDate", [("calendar", None, "promptDate"), ("tabbar", "calendar", None),
+                           ("marker", None, "`Change date for all events?` — yes / no, over the month view")]),
 ]
 
 # What each primary screen is for, in one line — the row header's third line (D-234). The variants
@@ -2735,8 +2743,12 @@ def main(argv):
                     ctext(cy - size * 0.7, x, w, "Today", colour=ink, align="center")
 
                 head_cy = 54 + wmsize * 1.41 / 2
+                is_prompt = which in ("promptTime", "promptDuration", "promptDate")
+                base_view = ("month" if which in ("month", "promptDate")
+                             else "day")
+                base_text_mark = len(texts)
 
-                if which == "month":
+                if base_view == "month":
                     ctext(54, 40, 220, "December", fs=wmsize)
                     ctoday(360, head_cy)
                     # weekday initials, Monday first (Q-19): the register's C-104 rotated
@@ -2813,7 +2825,7 @@ def main(argv):
                         ctext(yy - bsize * 0.7, 0, 56, label, fs=bsize, colour=muted, align="right")
                         body.append(f'<rect x="{line_x0:g}" y="{yy:g}" width="{line_x1 - line_x0:g}" '
                                     f'height="{sep_w:g}" fill="{line_ink}"/>')
-                    if which in ("day", "drag"):
+                    if which in ("day", "drag", "promptTime", "promptDuration"):
                         blocks = [("math", blue, 19.5, 60, "pending"),
                                   ("study", warm, 21.25, 45, "hit")]
                         bx, bw = 70.0, 286.0
@@ -2849,6 +2861,34 @@ def main(argv):
                         ctext(gy - 26, 70, 200, "17:00 · 30 min", fs=bsize, colour=warm)
                         notes.append("drag-create ghost — 17:00 · 30 min, release opens the create screen (6A) with the date and time filled")
                     notes.append("the day view — 15:00 to midnight, blocks by duration (`math` 60 min pending, `study` 45 min hit), the now line at 20:00")
+                if is_prompt:
+                    q = {"promptTime": "Change time for all events?",
+                         "promptDuration": "Change duration for all events?",
+                         "promptDate": "Change date for all events?"}[which]
+                    bx, btop, bw, bh = 40.0, 338.0, 320.0, 200.0
+                    # dim the underlying SVG with a scrim and the HTML words with one wrapper
+                    body.append(f'<rect x="0" y="0" width="{canvas["width"]:g}" '
+                                f'height="{canvas["height"]:g}" fill="{base_col}" opacity="0.55"/>')
+                    texts[base_text_mark:] = [
+                        '<div style="position:absolute; inset:0; opacity:0.28">'
+                        + "".join(texts[base_text_mark:]) + '</div>']
+                    # the prompt box and its capsules are HTML on top, so no base word can bleed over
+                    texts.append(
+                        f'<div style="position:absolute; left:{bx:g}px; top:{btop:g}px; '
+                        f'width:{bw:g}px; height:{bh:g}px; border-radius:20px; background:#000; '
+                        f'border:0.5px solid {warm}; box-sizing:border-box"></div>')
+                    ctext(btop + 30, bx, bw, q, fs=size, colour=ink, align="center")
+                    capw, caph, gap = 128.0, pill_h, 16.0
+                    for i, word in enumerate(("yes", "no")):
+                        cx0 = bx + 24 + i * (capw + gap)
+                        cy0 = btop + bh - 24 - caph
+                        texts.append(
+                            f'<div style="position:absolute; left:{cx0:g}px; top:{cy0:g}px; '
+                            f'width:{capw:g}px; height:{caph:g}px; border-radius:{caph / 2:g}px; '
+                            f'border:0.5px solid {faint}; box-sizing:border-box"></div>')
+                        ctext(cy0 + caph / 2 - size * 0.7, cx0, capw, word, fs=size,
+                              colour=ink, align="center")
+                    notes.append(f"the prompt — `{q}` with yes / no capsules over the dimmed {base_view}")
             elif kind == "card":
                 # **The planet card** (founder, 8 Dec): four left-justified lines — title, description,
                 # the due date *or* the repeat goal, and the gates it demands — with the charge in the

@@ -9858,3 +9858,16 @@ The sheet screens `6A…6F` (and the keyboard states `6C`/`6E`) now use the same
 - **`15A`/`14A` Plans page**: no time or duration shown there — Plans stays title, description, charge and gate marks.
 
 **Status:** decided by founder. The prompt's two option labels are the founder's copy (`D-107`); the prompt surface itself is to be drawn once worded. `research/CALENDAR-APPS.md` §3.0b updated to match.
+
+---
+
+## 2026-12-15 — The three move/resize prompts, drawn as `15D`–`15F`
+
+**Decision, founder.** *"the prompts should be "Change time for all events?" and then yes no options and "Change duration for all events?" with yes/no. also "Change date for all events?" if the date is being changed continue with everythng"*
+
+- **`15D`** — `Change time for all events?` over the dimmed day view (`15B`), `yes` / `no` capsules.
+- **`15E`** — `Change duration for all events?` over the dimmed day view.
+- **`15F`** — `Change date for all events?` over the dimmed month view (`15A`).
+- The prompt is a black 320 × 200 box on the rail (x = 40…360), radius 20, outlined in the swatch tone; the question centred at 22 pt; two 128 × 44 outline capsules below — `yes` left, `no` right. The view underneath is dimmed (0.55 scrim on the SVG, 0.28 opacity on its words). All three are variants of their views: `15B → 15D`, `15B → 15E`, `15A → 15F`.
+
+**Status:** decided by founder; `scripts/paper.py` (calendar branch prompt overlay), `design/graph.json` nodes/edges, sheet regenerated.

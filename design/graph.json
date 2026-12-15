@@ -188,6 +188,18 @@
     {
       "id": "15C",
       "step": 15
+    },
+    {
+      "id": "15D",
+      "step": 15
+    },
+    {
+      "id": "15E",
+      "step": 15
+    },
+    {
+      "id": "15F",
+      "step": 15
     }
   ],
   "edges": [
@@ -581,6 +593,27 @@
       "to": "6A",
       "trigger": "release",
       "source": "founder, 15 Dec — dragging to create opens the planet create screen with the dragged date and time already filled in"
+    },
+    {
+      "from": "15B",
+      "to": "15D",
+      "trigger": null,
+      "kind": "variant",
+      "source": "founder, 15 Dec — after dragging an occurrence to a new time, the prompt asks `Change time for all events?`"
+    },
+    {
+      "from": "15B",
+      "to": "15E",
+      "trigger": null,
+      "kind": "variant",
+      "source": "founder, 15 Dec — after dragging an occurrence's edge, the prompt asks `Change duration for all events?`"
+    },
+    {
+      "from": "15A",
+      "to": "15F",
+      "trigger": null,
+      "kind": "variant",
+      "source": "founder, 15 Dec — after dragging a mark to another day, the prompt asks `Change date for all events?`"
     }
   ],
   "notes": {
