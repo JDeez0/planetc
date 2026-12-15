@@ -330,9 +330,21 @@ def layer(figures, canvas, graph):
     <div class="gbody">
       <span><em>scroll</em> pans, both ways · <em>drag</em> pans · <em>pinch</em> or <em>ctrl</em>+wheel
         zooms · <em>⌘/ctrl</em> <em>+</em> <em>−</em> jump a step · <em>F</em> fit · <em>1</em> one to one ·
-        <em>0</em> reset · <em>V</em> rows · <em>I</em> this box</span>
+        <em>0</em> reset · <em>V</em> rows · <em>I</em> this box · <em>G</em> grid · <em>U</em> units ·
+        <em>L</em> labels · <em>B</em> baselines</span>
       <span>A line is a transition; the label is the gesture that makes it. A <b>dashed</b> line has
         an action no document names — the dash is the label.</span>
+      <div class="gctl" id="gcontrols" aria-label="view controls">
+        <span class="gl">grid</span>
+        <button type="button" data-cell-control="off" class="on">off</button>
+        <button type="button" data-cell-control="40">40 pt</button>
+        <button type="button" data-cell-control="20">20 pt</button>
+        <span class="gl">labels</span>
+        <button type="button" data-unit-control class="on">units</button>
+        <button type="button" data-label-control class="on">on</button>
+        <span class="gl">baselines</span>
+        <button type="button" data-base-control title="a hairline at every text baseline — off by default">B</button>
+      </div>
       <details class="unreach"><summary>unreachable screens ({len(unlinked)}) — nothing points at them
         </summary><table>{legend_rows}</table></details>
     </div>
@@ -473,6 +485,19 @@ def layer(figures, canvas, graph):
   #glegend em { color:#A9A9B6; font-style:normal; font-weight:500 }
   #glegend span { display:block }
   #glegend .unreach { margin-top:8px }
+  /* **the view controls live in the card too** (founder, 15 Dec): the grid, the labels and the
+     baseline guides used to be reachable only by leaving the canvas for the row drawing, which is
+     where the half-applied state bit. One control set, the same state, both views. */
+  #glegend .gctl { display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px;
+                   margin-top:12px; padding-top:10px; border-top:1px solid #1A1A22 }
+  #glegend .gctl .gl { display:inline; color:#6E6E7C; font-size:14px; letter-spacing:.07em;
+                       text-transform:uppercase; margin-left:8px }
+  #glegend .gctl .gl:first-child { margin-left:0 }
+  #glegend .gctl button { font:inherit; font-size:15px; line-height:1.2; color:#9C9CA8;
+                          background:#17171F; border:1px solid #26262F; border-radius:6px;
+                          padding:2px 10px; cursor:pointer }
+  #glegend .gctl button:hover { border-color:#3A3A48; color:#C9C9D4 }
+  #glegend .gctl button.on { color:#0B0B10; background:#DCEBFF; border-color:#DCEBFF }
   #glegend .unreach > summary { cursor:pointer; color:#A9A9B6 }
   #glegend table { border-collapse:collapse; margin-top:8px; max-width:620px }
   #glegend td { padding:3px 12px 3px 0; vertical-align:top }

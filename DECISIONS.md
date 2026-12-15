@@ -9516,3 +9516,16 @@ what a heavier blur on a nearly-proportional zoom gives without any distortion t
 - The `day(s) missed` section is one standard 80 pt section tall; the panel stays 240 pt on the 3-section line (top 234). The founder's line about its height is taken up in the reply — if the section is meant to read taller, the number is the one thing to change.
 
 **Status:** decided by founder; `scripts/paper.py` (`percent_slider`), sheet regenerated.
+
+---
+
+## 2026-12-15 — The view controls move into the canvas card, on one shared state
+
+**Decision, founder.** *"whenever i press v to access the top menu to try to turn the frid labels, most of the variants on s6 dissapear. please make a better implementation of the on/off for gfrid, labels, and other stuff by adding the conrrols to the expandable card, and making them work without bugs like this one. invesigate thoroughly"*
+
+- **The view controls now live in the expandable canvas card (`#glegend`)** as a `.gctl` row — grid off / 40 pt / 20 pt, labels units/points and on/off, baselines `B` — while the rows view's top bar keeps the same buttons. Both sets are drawn from **one state object** and a single delegated click handler, so they cannot disagree and no control goes stale.
+- **The state is shared and persisted** (`localStorage` `planetc.view`): cell, units, labels, baselines survive a reload.
+- **`paint()` no longer rebuilds the rulers for a labels or baselines toggle.** Rulers are rebuilt only when the cell or the unit changes, into a fragment, and every shot is guarded (`panel`/`rt`/`rl` may be absent in the duplicated copies). Labels and baselines are CSS-only switches. An exception in one copy can no longer abort the loop halfway and leave the later screens' state half-applied.
+- **Investigation:** the headless reproduction (clicking the card's controls, the top bar, keys, `V` between views, reload) kept all 19 frame-6 screens and every ruler at every step, with no page errors — the old code's clear-and-refill of every `.shot` on every keypress and its unguarded `querySelector` were the only paths by which a partial repaint could strand a screen; both are gone.
+
+**Status:** decided by founder; `scripts/paper.py` (unified controller, bar markup), `scripts/graphview.py` (`#gcontrols` in the card, CSS), sheet regenerated.

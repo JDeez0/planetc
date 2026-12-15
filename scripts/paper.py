@@ -589,16 +589,16 @@ and <b>up from the bottom left</b>: 0 is the top of the foot band, so a number g
 The browser's font is not SF Pro: positions are exact, glyph widths are not.<br>
 <b>The screens run down the page in order</b>; a screen's variants sit to its right — S3b and S3c beside S3,
 S5b beside S5, S7b and S7c beside S7. A variant is detail on its parent, not a new screen in the sequence.</p>
-<div class="bar">
+<div class="bar" id="viewbar">
   <span class="lbl">grid</span>
-  <button data-cell="off" class="on">off</button>
-  <button data-cell="40">40 pt</button>
-  <button data-cell="20">20 pt</button>
+  <button type="button" data-cell-control="off" class="on">off</button>
+  <button type="button" data-cell-control="40">40 pt</button>
+  <button type="button" data-cell-control="20">20 pt</button>
   <span class="lbl">labels</span>
-  <button id="unitBtn" class="on">units</button>
-  <button id="labelBtn" class="on">on</button>
+  <button type="button" data-unit-control class="on">units</button>
+  <button type="button" data-label-control class="on">on</button>
   <span class="lbl">baselines</span>
-  <button id="baseBtn" title="a hairline at every text baseline — off by default">B</button>
+  <button type="button" data-base-control title="a hairline at every text baseline — off by default">B</button>
 </div>
 <!--GRAPHBODY-->
 <div class="wrap">
@@ -606,78 +606,117 @@ S5b beside S5, S7b and S7c beside S7. A variant is detail on its parent, not a n
 </div>
 <p class="small">{unstaged}</p>
 <script>
+(function () {{
   const CANVAS = {{ w: {w}, h: {h}, foot: {foot} }};
   const TOP = CANVAS.h;                      // y = 0 is the page's own bottom edge (D-132)
-  const START = 0;                           // the cells are counted from that edge (D-134)
   const CELLS = {{ off: 0, '40': 40, '20': 20 }};
   const body = document.body;
-  let cell = 0, units = true;
 
-  const fmt = n => String(Math.round(n * 100) / 100).replace(/\\.0$/, '');
+  /* **one state, every control** — the rows view's top bar and the canvas's expandable card carry the
+     same buttons, drawn from this object, so they cannot disagree and neither is the "real" one.
+     The state survives a reload, since a session sets the overview once and expects it to stay. */
+  const state = {{ cell: 0, units: true, labelsOn: true, baselines: false }};
+  try {{
+    const saved = JSON.parse(localStorage.getItem('planetc.view') || 'null');
+    if (saved) {{
+      if ([0, 40, 20].includes(saved.cell)) state.cell = saved.cell;
+      state.units = saved.units !== false;
+      state.labelsOn = saved.labelsOn !== false;
+      state.baselines = !!saved.baselines;
+    }}
+  }} catch (_) {{}}
+  const save = () => {{ try {{ localStorage.setItem('planetc.view', JSON.stringify(state)); }} catch (_) {{}} }};
 
-  function paint() {{
-    body.dataset.grid = cell ? 'on' : 'off';
-    body.dataset.labels = labelsOn ? 'on' : 'off';
-    document.querySelectorAll('.bar button[data-cell]').forEach(b =>
-      b.classList.toggle('on', CELLS[b.dataset.cell] === cell));
-    document.getElementById('unitBtn').classList.toggle('on', units);
-    document.getElementById('unitBtn').textContent = units ? 'units' : 'points';
+  const fmt = n => String(Math.round(n * 100) / 100).replace(/\.0$/, '');
 
+  /* **the ruler is rebuilt only when its content changes.** A toggle of labels or baselines must not
+     touch the ruler elements at all: the earlier version cleared and refilled every shot on every
+     press, and an exception in one of the duplicated graph copies aborted the loop halfway through,
+     leaving the later screens' rulers empty and the page reporting a half-applied state. Now each
+     shot is guarded, labels/baselines are CSS-only, and the geometry is drawn only on a cell or
+     unit change. */
+  let rulersFor = '';
+  function drawRulers() {{
     document.querySelectorAll('.shot').forEach(shot => {{
       const panel = shot.querySelector('.panel');
       const head = shot.querySelector('.rt');
       const left = shot.querySelector('.rl');
-      panel.style.setProperty('--cell', (cell || 40) + 'px');
-      // the lines are anchored at the bottom, so the lattice is offset by the remainder
-      panel.style.setProperty('--off', ((CANVAS.h % (cell || 40)) - (cell || 40)) + 'px');
+      if (!panel || !head || !left) return;
+      const c = state.cell || 40;
+      panel.style.setProperty('--cell', c + 'px');
+      panel.style.setProperty('--off', ((CANVAS.h % c) - c) + 'px');
       head.replaceChildren();
       left.replaceChildren();
-      if (!cell) return;
-      // down the lead: every cell line, counted from the page's own bottom edge — so 0 is the very
-      // bottom of the screen, a number grows as the eye climbs, and the top edge lands wherever the
-      // cells happen to finish (874 is not a multiple of 40, and that is fine: D-134).
-      for (let y = 0; y < TOP; y += cell) {{
+      if (!state.cell) return;
+      const fragL = document.createDocumentFragment(), fragT = document.createDocumentFragment();
+      for (let y = 0; y < TOP; y += state.cell) {{
         const el = document.createElement('i');
         el.style.top = (TOP - y) + 'px';
-        el.textContent = units ? fmt(y / 40) : y;
-        left.append(el);
+        el.textContent = state.units ? fmt(y / 40) : y;
+        fragL.append(el);
       }}
-      // across the head: every cell line from the left edge
-      for (let x = cell; x < CANVAS.w; x += cell) {{
+      for (let x = state.cell; x < CANVAS.w; x += state.cell) {{
         const el = document.createElement('i');
         el.style.left = x + 'px';
-        el.textContent = units ? fmt(x / 40) : x;
-        head.append(el);
+        el.textContent = state.units ? fmt(x / 40) : x;
+        fragT.append(el);
       }}
+      left.append(fragL);
+      head.append(fragT);
     }});
   }}
 
-  let labelsOn = true;
-  document.querySelectorAll('.bar button[data-cell]').forEach(b =>
-    b.addEventListener('click', () => {{ cell = CELLS[b.dataset.cell]; paint(); }}));
-  document.getElementById('unitBtn').addEventListener('click', () => {{ units = !units; paint(); }});
-  document.getElementById('baseBtn').addEventListener('click', function () {{
-    body.dataset.base = body.dataset.base === 'on' ? 'off' : 'on';
-    this.classList.toggle('on', body.dataset.base === 'on');
-  }});
-  document.getElementById('labelBtn').addEventListener('click', function () {{
-    labelsOn = !labelsOn;
-    this.classList.toggle('on', labelsOn);
-    paint();
+  function syncControls() {{
+    document.querySelectorAll('[data-cell-control]').forEach(b =>
+      b.classList.toggle('on', CELLS[b.dataset.cellControl] === state.cell));
+    document.querySelectorAll('[data-unit-control]').forEach(b => {{
+      b.textContent = state.units ? 'units' : 'points';
+      b.classList.toggle('on', state.units);
+    }});
+    document.querySelectorAll('[data-label-control]').forEach(b => {{
+      b.textContent = state.labelsOn ? 'on' : 'off';
+      b.classList.toggle('on', state.labelsOn);
+    }});
+    document.querySelectorAll('[data-base-control]').forEach(b =>
+      b.classList.toggle('on', state.baselines));
+  }}
+
+  function paint() {{
+    body.dataset.grid = state.cell ? 'on' : 'off';
+    body.dataset.labels = state.labelsOn ? 'on' : 'off';
+    body.dataset.base = state.baselines ? 'on' : 'off';
+    syncControls();
+    const key = state.cell + ':' + state.units;
+    if (key !== rulersFor) {{ rulersFor = key; drawRulers(); }}
+  }}
+
+  function set(k, v) {{ state[k] = v; save(); paint(); }}
+
+  /* one delegated handler serves both control sets, including the canvas card built after this
+     script's markup — no listener can go stale when a control is added */
+  document.addEventListener('click', e => {{
+    const t = e.target.closest('[data-cell-control],[data-unit-control],[data-label-control],[data-base-control]');
+    if (!t) return;
+    if (t.hasAttribute('data-cell-control')) set('cell', CELLS[t.dataset.cellControl] || 0);
+    else if (t.hasAttribute('data-unit-control')) set('units', !state.units);
+    else if (t.hasAttribute('data-label-control')) set('labelsOn', !state.labelsOn);
+    else set('baselines', !state.baselines);
   }});
   addEventListener('keydown', e => {{
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
     const k = e.key.toLowerCase();
-    if (k === 'g') {{ cell = cell === 0 ? 40 : (cell === 40 ? 20 : 0); paint(); }}
-    if (k === 'u') {{ units = !units; paint(); }}
-    if (k === 'l') {{ labelsOn = !labelsOn; paint(); }}
-    if (k === 'b') {{
-      body.dataset.base = body.dataset.base === 'on' ? 'off' : 'on';
-      document.getElementById('baseBtn').classList.toggle('on', body.dataset.base === 'on');
-    }}
+    if (k === 'g') set('cell', state.cell === 0 ? 40 : (state.cell === 40 ? 20 : 0));
+    else if (k === 'u') set('units', !state.units);
+    else if (k === 'l') set('labelsOn', !state.labelsOn);
+    else if (k === 'b') set('baselines', !state.baselines);
   }});
+  window.planetcPaint = paint;
   const want = new URLSearchParams(location.search).get('beat');
   if (want) document.querySelector(`[data-beat="${{want}}"]`)?.scrollIntoView({{ block: 'start' }});
   paint();
+}})();
 </script>
 <!--GRAPHJS-->
 """
