@@ -9708,3 +9708,13 @@ On the blurred sheet behind the frame-6 panels only, the ten colour discs (`r="1
 All twelve panels (and `punishmentCustom`, which had no palette row) now wear **preset D, outline only** — nothing is filled, so the blurred sheet behind shows through the panel box on every one of them. The four-palette experiment (A/B/C/D) is retired in favour of the transparent version.
 
 **Status:** decided by founder; `scripts/paper.py` (`PANEL_PALETTE`), sheet regenerated.
+
+---
+
+## 2026-12-15 — The transparent panel is the flat, barely-there one (`A`), not the unfilled outline (`D`)
+
+**Correction, founder.** *"there were two versions of the transparency you had, i asked you to only use one of them across the board, but you chose the wrong one"*
+
+`D-390` put all frame-6 panels on preset **D** (outline only, no fill). The transparent version meant was preset **A** — the flat, barely-there panel that `6N` wore: a faint translucent fill on the box with the subtle edge and glow. `PANEL_PALETTE` and the default are now all **`A`**; `D` is not used.
+
+**Status:** decided by founder, superseding D-390's choice; `scripts/paper.py`, sheet regenerated.
