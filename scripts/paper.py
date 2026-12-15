@@ -432,8 +432,8 @@ BEATS = [
     # swatch, and `math`/`study` in the second swatch blue with a score gate and a streak goal.
     ("14A", "plansList", [("plans", None, "list"), ("tabbar", "plans", None),
                           ("marker", None, "the Plans tab: two planets as preview bars; tap one to expand")]),
-    ("14B", "plansExpanded", [("plans", None, "expanded"), ("tabbar", "plans", None),
-                              ("marker", None, "the first bar expanded in place — title, description, due, gate")]),
+    ("14B", "planScreen", [("plans", None, "detail"), ("tabbar", "plans", None),
+                          ("marker", None, "tapping a plan opens its own screen — swatch, name, `details`")]),
 ]
 
 # What each primary screen is for, in one line — the row header's third line (D-234). The variants
@@ -2561,16 +2561,16 @@ def main(argv):
                              f"{live.capitalize()} live — the marks are S14's to design")
 
             elif kind == "plans":
-                # **The Plans tab** (founder, 15 Dec): a messaging-shaped screen — horizontal preview
-                # bars down the page, each a planet, a whole bar tappable to expand in place. Same
-                # language as the rest: black ground, 320 pt rail, 22 pt statement, the swatch's own
-                # colour as outline, dividers at 0.58 toward black, the `W` charge badge.
+                # **The Plans tab** (founder, 15 Dec): a messaging-shaped screen. `14A` is the list —
+                # full-width rows separated by hairlines, no bubbles; `14B` is the screen a tap leads
+                # to: the swatch top left, the planet's name top middle, and a `details` capsule top
+                # right. Same language as the rest: black ground, 22 pt statement, the swatch's own
+                # colour, the `W` badge, the gate marks.
                 _, _, which = item[:3]
                 ink = token(tokens, "color.text", "#F2F2F5")
                 muted = token(tokens, "color.text.muted", "#9C9CA8")
                 faint = token(tokens, "color.text.faint", "#5F5F6C")
                 sep_w = token(tokens, "chrome.separator.width", 0.5)
-                box_r = token(tokens, "chrome.field.boxRadius", 20)
                 size = token(tokens, "type.size.statement.size", 22)
                 bsize = token(tokens, "type.size.body.size", 17)
                 wmsize = token(tokens, "type.size.wordmark.size", 28)
@@ -2578,6 +2578,7 @@ def main(argv):
                 pad_x = 18
                 W_ = words
                 base_col = token(tokens, "color.base", "#000000")
+                line_ink = "#2A2A33"          # the list's own hairline, neutral on black
 
                 def ptext(top, left, width, text, fs=size, colour=None, weight=400, align="left"):
                     texts.append(
@@ -2586,25 +2587,14 @@ def main(argv):
                         f' color:{ink if colour is None else colour}; text-align:{align}">'
                         f'{html.escape(text)}</div>')
 
-                # header: the frame's title left on the rail, `new plan` as the capsule top right
-                ptext(54, 40, 220, "Plans", fs=wmsize)
-                npw = len(W_.get("C-012", "new plan")) * size * 0.42 + 2 * pad_x
-                np_x = 360 - npw
-                body.append(
-                    f'<rect x="{np_x:g}" y="{54 + wmsize * 0.35 - pill_h / 2:g}" width="{npw:g}" '
-                    f'height="{pill_h:g}" rx="{pill_h / 2:g}" fill="none" stroke="{faint}" '
-                    f'stroke-width="{sep_w:g}"/>')
-                ptext(54 + wmsize * 0.35 - size * 0.7, np_x, npw, W_.get("C-012", "new plan"),
-                      colour=ink, align="center")
-
-                plans = [
-                    dict(title=W_.get("C-071", "study"), desc=W_.get("C-072", "math"),
-                         colour=token(tokens, "color.sheetPlan", "#DBAD8B"), charge="1",
-                         line=(W_.get("C-099", "Due:"), "Dec 8 · 11:59 pm"), gates=("camera",)),
-                    dict(title=W_.get("C-072", "math"), desc=W_.get("C-071", "study"),
-                         colour=token(tokens, "color.swatch.2", "#6196BD"), charge="7",
-                         line=(W_.get("C-100", "Goal:"), "1 time per day"), gates=("score",)),
-                ]
+                def capsule(right_x, cy, label, fs=size, colour=None):
+                    w = len(label) * fs * 0.42 + 2 * pad_x
+                    x = right_x - w
+                    body.append(
+                        f'<rect x="{x:g}" y="{cy - pill_h / 2:g}" width="{w:g}" height="{pill_h:g}" '
+                        f'rx="{pill_h / 2:g}" fill="none" stroke="{faint}" stroke-width="{sep_w:g}"/>')
+                    ptext(cy - fs * 0.7, x, w, label, fs=fs, colour=ink, align="center")
+                    return x
 
                 def gate_mark(kind, mx, cy, stroke):
                     if kind == "camera":
@@ -2634,56 +2624,48 @@ def main(argv):
                                          side * 0.58, 700, base_col, "middle"))
                     body.append(svg_text(plan["charge"], num_x, base_y, size, 400, ink, "end"))
 
-                BAR_X, BAR_W = 40.0, 320.0
-                top = 152.0
-                for idx, plan in enumerate(plans):
-                    expanded = (which == "expanded" and idx == 0)
+                plans = [
+                    dict(title=W_.get("C-071", "study"), desc=W_.get("C-072", "math"),
+                         colour=token(tokens, "color.sheetPlan", "#DBAD8B"), charge="1",
+                         line=(W_.get("C-099", "Due:"), "Dec 8 · 11:59 pm"), gates=("camera",)),
+                    dict(title=W_.get("C-072", "math"), desc=W_.get("C-071", "study"),
+                         colour=token(tokens, "color.swatch.2", "#6196BD"), charge="7",
+                         line=(W_.get("C-100", "Goal:"), "1 time per day"), gates=("score",)),
+                ]
+
+                head_cy = 54 + wmsize * 0.35
+                if which == "list":
+                    # header: title left, `new plan` capsule right
+                    ptext(54, 40, 220, "Plans", fs=wmsize)
+                    capsule(360, head_cy, W_.get("C-012", "new plan"))
+                    top = 152.0
+                    rowh = 80.0
+                    for idx, plan in enumerate(plans):
+                        colour = plan["colour"]
+                        cy = top + rowh / 2
+                        body.append(f'<circle cx="54" cy="{cy:g}" r="14" fill="{colour}"/>')
+                        ptext(top + 13, 88, 190, plan["title"], fs=size)
+                        ptext(top + 45, 88, 190, plan["desc"], fs=bsize, colour=muted)
+                        charge_badge(360, cy + size * 0.35, plan)
+                        mx = 360 - 64 - 32 * len(plan["gates"])
+                        for gk in plan["gates"]:
+                            mx += gate_mark(gk, mx, cy, muted)
+                        notes.append(f"`{plan['title']}` — a full-width row, disc, preview, gate, charge")
+                        if idx < len(plans) - 1:
+                            body.append(f'<rect x="0" y="{top + rowh:g}" width="{canvas["width"]:g}" '
+                                        f'height="{sep_w:g}" fill="{line_ink}"/>')
+                        top += rowh
+                    notes.append("the Plans tab — full-width rows separated by hairlines; `new plan` top right")
+                else:
+                    # **14B — the planet's own screen** (founder, 15 Dec): the swatch top left, its name
+                    # top middle, a `details` capsule top right; the rest of the ground is empty until
+                    # the details screen is described
+                    plan = plans[0]
                     colour = plan["colour"]
-                    fill = _mix(colour, base_col, 0.955)
-                    hair = _mix(colour, base_col, 0.58)
-                    if not expanded:
-                        h = 80.0
-                        body.append(
-                            f'<rect x="{BAR_X:g}" y="{top:g}" width="{BAR_W:g}" height="{h:g}" '
-                            f'rx="{box_r:g}" fill="{fill}" stroke="{colour}" stroke-width="{sep_w:g}"/>')
-                        # the planet's own disc at the left
-                        body.append(f'<circle cx="80" cy="{top + h / 2:g}" r="14" fill="{colour}"/>')
-                        ptext(top + 13, 112, 180, plan["title"], fs=size)
-                        ptext(top + 45, 112, 180, plan["desc"], fs=bsize, colour=muted)
-                        charge_badge(336, top + h / 2 + size * 0.35, plan)
-                        # the gate marks sit left of the charge, not over the words
-                        mx = 336 - 64 - 32 * len(plan["gates"])
-                        for gk in plan["gates"]:
-                            mx += gate_mark(gk, mx, top + h / 2, muted)
-                    else:
-                        # expanded in place: four lines inside one taller bar — title + charge,
-                        # description, the due or goal line, and the gates
-                        h = 176.0
-                        body.append(
-                            f'<rect x="{BAR_X:g}" y="{top:g}" width="{BAR_W:g}" height="{h:g}" '
-                            f'rx="{box_r:g}" fill="{fill}" stroke="{colour}" stroke-width="{sep_w:g}"/>')
-                        body.append(f'<circle cx="80" cy="{top + 40:g}" r="14" fill="{colour}"/>')
-                        line_offs = (16, 50, 84, 118)
-                        ptext(top + line_offs[0], 112, 180, plan["title"], fs=size)
-                        charge_badge(336, top + line_offs[0] + size * 0.72, plan)
-                        ptext(top + line_offs[1], 112, 220, plan["desc"], fs=size, colour=muted)
-                        for ly in (top + 80, top + 114):
-                            body.append(f'<rect x="64" y="{ly:g}" width="272" height="{sep_w:g}" '
-                                        f'fill="{hair}"/>')
-                        # the due / goal line: label left, value right
-                        ptext(top + line_offs[2], 64, 140, plan["line"][0], fs=size, colour=muted)
-                        ptext(top + line_offs[2], 64, 272, plan["line"][1], fs=size, colour=ink,
-                              align="right")
-                        ptext(top + line_offs[3], 64, 120, W_.get("C-101", "Gate:"), fs=size,
-                              colour=muted)
-                        mx = 64 + 66 + 8
-                        for gk in plan["gates"]:
-                            mx += gate_mark(gk, mx, top + line_offs[3] + size * 0.35, ink)
-                    notes.append(
-                        f"`{plan['title']}` — {'expanded in place' if expanded else 'a preview bar'},"
-                        f" disc in its swatch colour, charge and gate marks")
-                    top += h + 16
-                notes.append(f"the Plans tab — a messaging-shaped screen of preview bars, `new plan` top right")
+                    body.append(f'<circle cx="54" cy="{head_cy:g}" r="14" fill="{colour}"/>')
+                    ptext(54, 0, canvas["width"], plan["title"], fs=wmsize, align="center")
+                    capsule(360, head_cy, "details")
+                    notes.append("the planet's own screen — swatch top left, title top middle, `details` top right")
             elif kind == "card":
                 # **The planet card** (founder, 8 Dec): four left-justified lines — title, description,
                 # the due date *or* the repeat goal, and the gates it demands — with the charge in the

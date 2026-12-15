@@ -9789,3 +9789,14 @@ The sheet screens `6A…6F` (and the keyboard states `6C`/`6E`) now use the same
 - **Edges**: `12A → 14A` tap Plans · `14A → 14B` tap a bar · `14B → 14A` tap the bar again.
 
 **Status:** decided by founder as the next surface; the screen itself is the assistant's design to be reacted to (values provisional, D-250), drawn in `scripts/paper.py`, nodes/edges in `design/graph.json`.
+
+---
+
+## 2026-12-15 — Plans rows go full width, and a plan opens its own screen
+
+**Decision, founder.** *"the entries on the plans screen shouldnt be bubbles but should go across the whole screen and only be separated from each other by a line. and then tapping on a plan should enter the user into an entirely new screen with the swatch on top left, study top middle, and a details button to hypothetially contain the other information"*
+
+- **`14A` loses the bars** — the two entries are **full-width rows** (x = 0…402), no outline or fill, separated by a single neutral hairline (`#2A2A33`). Content stays: disc at the left, title with the description beneath, gate mark and `W` charge at the right. `new plan` capsule and the header unchanged.
+- **`14B` is a new screen** instead of an expansion in place: **swatch disc top left**, the planet's name (`study`) **top-middle**, a **`details` capsule top right** — the rest of the ground empty, awaiting the details screen. Tab bar stays with Plans live. `14A → 14B` is `tap a plan`; `14B → 14A` is `swipe back` (best logic).
+
+**Status:** decided by founder; `scripts/paper.py` (plans branch), `design/graph.json` edges, sheet regenerated.

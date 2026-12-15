@@ -514,14 +514,14 @@
     {
       "from": "14A",
       "to": "14B",
-      "trigger": "tap a bar",
-      "source": "founder, 15 Dec — a preview bar is tapped to expand in place"
+      "trigger": "tap a plan",
+      "source": "founder, 15 Dec — tapping a plan enters its own screen (14B)"
     },
     {
       "from": "14B",
       "to": "14A",
-      "trigger": "tap the bar again",
-      "source": "assistant, 15 Dec (best logic) — tapping the expanded bar collapses it"
+      "trigger": "swipe back",
+      "source": "assistant, 15 Dec (best logic) — a swipe back returns to the Plans list"
     }
   ],
   "notes": {
