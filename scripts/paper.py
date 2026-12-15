@@ -171,7 +171,9 @@ def _mix(hex_a, hex_b, amount):
 # is one line. `amount` is how far a role is mixed toward `color.base`; `flat` drops the gradient.
 PRESETS = {
     # A · flat and barely there: no gradient anywhere, the box a shade above the sheet
-    "A": dict(surface=(0.985, 0.985), box=(0.955, 0.955), edge=0.62, hair=0.88, glow=0.10,
+    # **the outlines and dividers sit brighter on the panels** (founder, 15 Dec): edge 0.62 → 0.54,
+    # hair 0.88 → 0.70 — the section breaks especially, so they read over the blurred sheet
+    "A": dict(surface=(0.985, 0.985), box=(0.955, 0.955), edge=0.54, hair=0.70, glow=0.10,
               flat=True, hold=0.0, label="flat, barely there"),
     # B · a deep gradient: the sheet darkens toward its foot, the box a shade above it
     "B": dict(surface=(0.99, 0.95), box=(0.965, 0.925), edge=0.54, hair=0.82, glow=0.16,

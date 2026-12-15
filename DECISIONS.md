@@ -9718,3 +9718,13 @@ All twelve panels (and `punishmentCustom`, which had no palette row) now wear **
 `D-390` put all frame-6 panels on preset **D** (outline only, no fill). The transparent version meant was preset **A** — the flat, barely-there panel that `6N` wore: a faint translucent fill on the box with the subtle edge and glow. `PANEL_PALETTE` and the default are now all **`A`**; `D` is not used.
 
 **Status:** decided by founder, superseding D-390's choice; `scripts/paper.py`, sheet regenerated.
+
+---
+
+## 2026-12-15 — Panel outlines and section breaks brighten
+
+**Decision, founder.** *"make the outlines and section breaks (dividing lines) slightly brighter, especially the section dividing lines"*
+
+Preset `A` (all frame-6 panels): **edge `0.62 → 0.54`** (box outlines, pills, toggle rings) and **hair `0.88 → 0.70`** (the section dividers) — the dividers take the larger step so they read over the blurred sheet.
+
+**Status:** decided by founder; `scripts/paper.py` (`PRESETS["A"]`), sheet regenerated.
