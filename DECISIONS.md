@@ -9450,3 +9450,15 @@ what a heavier blur on a nearly-proportional zoom gives without any distortion t
 - `6H` (due date off) remains unreachable — it is a state of the time panel, not a destination named yet.
 
 **Status:** decided by founder; `6S` drawn in `scripts/paper.py` (new `percent_slider` row) and `design/graph.json` gains the node and 19 edges.
+
+---
+
+## 2026-12-14 — `6S` gets its layout: the toggle row and the slider's own label
+
+**Decision, founder.** *"the days missed lost should be left justified and have a toggle next to it. and then the slider should have a label properly describing."*
+
+- **`6S` row 1**: `day(s) missed lost` **left-justified** (not in the label column — the phrase is too long for it), with a **toggle** on the right, drawn off.
+- **`6S` row 2**: the slider gets its **own label**, left-justified, the value **`50%`** right-aligned above the track, and the track across the rail with its knob at the mid-point.
+- The label's words are a new copy slot, **`C-108` `percent lost`** — the assistant's draft, since the founder asked for a descriptive label and has not worded one; open to his own words.
+
+**Status:** decided by founder; `scripts/paper.py` (`toggle_off_long`, `percent_slider`), `COPY.md` C-108, `Copy.generated.swift` regenerated.

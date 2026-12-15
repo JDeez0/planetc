@@ -1531,10 +1531,11 @@ def main(argv):
                         (W.get("C-081", "custom"), "option_c"),
                     ]),
                     "punishmentCustom": (None, [
-                        # the custom submenu: the day(s)-missed option beside a percentage slider, its
-                        # value above the track (founder, 14 Dec)
-                        (W.get("C-080", "day(s) missed lost"), "option_c"),
-                        ("", "percent_slider"),
+                        # the custom submenu (founder, 14 Dec): `day(s) missed lost` left-justified with
+                        # a toggle beside it, then the percentage slider with its own label, a track,
+                        # and the value above the track
+                        (W.get("C-080", "day(s) missed lost"), "toggle_off_long"),
+                        (W.get("C-108", "percent lost"), "percent_slider"),
                     ]),
                     "unitsMenu": (None, [
                         (W.get("C-094", "day"), "option_c"),
@@ -1853,8 +1854,12 @@ def main(argv):
                             f'</svg></span>')))
                     elif control.startswith("toggle_"):
                         on = control.endswith("on")
+                        # a long label left-justified rather than in the label column, with the switch
+                        # on the right edge (founder, 14 Dec, `6S`)
+                        lbl = (f'<span class="lab-left">{esc(label)}</span>'
+                               if control.endswith("_long") else lab(label))
                         texts.append(row_div(y, (
-                            lab(label) +
+                            lbl +
                             f'<span class="pills"><span class="sw{" on" if on else ""}"></span></span>')))
                     elif control in ("segment_first", "segment_second"):
                         # one pill holding both words, a half-width pill inside it on the chosen side,
@@ -1962,23 +1967,20 @@ def main(argv):
                         )
                         texts.append(row_div(y, '<span class="pills"><span class="muted">1</span></span>'))
                     elif control == "percent_slider":
-                        # **the percentage penalty** (founder, 14 Dec): a horizontal track across the
-                        # rail with the knob at its mid-point, and the value above it, centred — the
-                        # same shape and inks as the other slider, on the one axis the panel uses
+                        # **the percentage penalty** (founder, 14 Dec): its label left-justified, the
+                        # value right-aligned above the track, then the track across the rail with the
+                        # knob at the mid-point — the same track, knob and inks as the other slider
                         track_l, track_r = rail_l, rail_r
                         knob_x = (track_l + track_r) / 2
-                        track_y = y + h_here * 0.68
+                        track_y = y + h_here * 0.70
+                        texts.append(row_div(y, (
+                            f'<span class="lab-left">{esc(label)}</span>'
+                            f'<span class="pills"><span style="color:{ink}">50%</span></span>')))
                         body.append(
                             f'<rect x="{track_l:g}" y="{track_y - sep_w / 2:g}" '
                             f'width="{track_r - track_l:g}" height="{sep_w:g}" fill="{ink}" '
                             f'opacity="0.55"/>'
                             f'<circle cx="{knob_x:g}" cy="{track_y:g}" r="9" fill="{knob}"/>'
-                        )
-                        texts.append(
-                            f'<div class="copy" style="top:{track_y - body_size * 2.4:g}px;'
-                            f' left:{track_l:g}px; width:{track_r - track_l:g}px;'
-                            f' font-size:{body_size:g}px; line-height:{body_size * 1.41:g}px;'
-                            f' font-weight:400; color:{ink}; text-align:center">50%</div>'
                         )
                     elif control == "monthnav":
                         # **Switching months** (founder, 8 Dec): a chevron on each content edge and the
