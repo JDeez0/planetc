@@ -9462,3 +9462,13 @@ what a heavier blur on a nearly-proportional zoom gives without any distortion t
 - The label's words are a new copy slot, **`C-108` `percent lost`** — the assistant's draft, since the founder asked for a descriptive label and has not worded one; open to his own words.
 
 **Status:** decided by founder; `scripts/paper.py` (`toggle_off_long`, `percent_slider`), `COPY.md` C-108, `Copy.generated.swift` regenerated.
+
+---
+
+## 2026-12-15 — `6S` gets its labels on their own lines
+
+**Decision, founder.** *"the labels need to have their own line and have proper spacing, as compared to all the other consistent screens."*
+
+`6S` becomes **four standard 80 pt sections**, matching the goal menu's caption pattern: the caption row `day(s) missed lost`, then its toggle row; the caption row `percent lost`, then the slider row — value `50%` right-aligned above a track across the rail with its knob at the mid-point. No label shares a line with its control, and the long phrase no longer overflows its row.
+
+**Status:** decided by founder; `scripts/paper.py` (`punishmentCustom`), sheet regenerated.

@@ -1531,11 +1531,13 @@ def main(argv):
                         (W.get("C-081", "custom"), "option_c"),
                     ]),
                     "punishmentCustom": (None, [
-                        # the custom submenu (founder, 14 Dec): `day(s) missed lost` left-justified with
-                        # a toggle beside it, then the percentage slider with its own label, a track,
-                        # and the value above the track
-                        (W.get("C-080", "day(s) missed lost"), "toggle_off_long"),
-                        (W.get("C-108", "percent lost"), "percent_slider"),
+                        # the custom submenu (founder, 14 Dec; 15 Dec): every label on its own line, like
+                        # the goal menu's caption — the phrase, then the control it names, one standard
+                        # 80 pt section apart
+                        (W.get("C-080", "day(s) missed lost"), "caption"),
+                        ("", "toggle_off"),
+                        (W.get("C-108", "percent lost"), "caption"),
+                        ("", "percent_slider"),
                     ]),
                     "unitsMenu": (None, [
                         (W.get("C-094", "day"), "option_c"),
@@ -1967,12 +1969,12 @@ def main(argv):
                         )
                         texts.append(row_div(y, '<span class="pills"><span class="muted">1</span></span>'))
                     elif control == "percent_slider":
-                        # **the percentage penalty** (founder, 14 Dec): its label left-justified, the
-                        # value right-aligned above the track, then the track across the rail with the
-                        # knob at the mid-point — the same track, knob and inks as the other slider
+                        # **the percentage penalty** (founder, 14 Dec; 15 Dec): its label is the caption
+                        # row above, so this row is only the value and the track — value right-aligned
+                        # above the track, track across the rail, knob at the mid-point
                         track_l, track_r = rail_l, rail_r
                         knob_x = (track_l + track_r) / 2
-                        track_y = y + h_here * 0.70
+                        track_y = y + h_here * 0.74
                         texts.append(row_div(y, (
                             f'<span class="lab-left">{esc(label)}</span>'
                             f'<span class="pills"><span style="color:{ink}">50%</span></span>')))
