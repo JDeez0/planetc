@@ -207,6 +207,24 @@
     },
     {
       "from": "6A",
+      "to": "6G",
+      "trigger": "tap charge",
+      "source": "founder, 14 Dec — the charge control opens the charge panel (6G)"
+    },
+    {
+      "from": "6A",
+      "to": "6Q",
+      "trigger": "tap gate",
+      "source": "founder, 14 Dec — 6Q is the screen opened after tapping the gate control on 6A"
+    },
+    {
+      "from": "6Q",
+      "to": "6R",
+      "trigger": "tap select",
+      "source": "founder, 14 Dec — 6R is the options that open when hitting the select button on 6Q"
+    },
+    {
+      "from": "6A",
       "to": "7A",
       "trigger": "swipe down",
       "source": "founder, 14 Dec — save is swiping down again on the planet create screen (6A), returning to the home screen with the newly created planet (7A)"

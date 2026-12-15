@@ -9421,3 +9421,16 @@ what a heavier blur on a nearly-proportional zoom gives without any distortion t
 - **Bundle id, container and team can wait** for signing (`Q-28`).
 
 **Status:** decided by founder; `QUESTIONS.md` updated. The `6A` fill-by-Gen path is `Q-57`, deferred but now planned.
+
+---
+
+## 2026-12-14 — Confirmed: swipe down opens the sheet, and the gate's two screens chain
+
+**Decision, founder.** *"i meant swipe down from the gen screen to access the plan sheet, not swipe up, sorry."* · *"6q is the screen that should be opened aftrer tapping on the gate control, 6r is the options that open up when histting the select button on 6q."*
+
+- **`5A → 6A` is `swipe down`**, as D-363 had it — the D-364 question is closed, `swipe up` is not a route to the sheet. The contradiction is resolved in favour of the earlier answer and C-105's *Swipe down again*.
+- **The gate chain is `6A → 6Q → 6R`**: tapping the gate control on the sheet opens **`6Q`** (the gate set screen), and tapping `select` on `6Q` opens **`6R`** (the gate options). Unlike the other panels this is a chain, because the options are opened from `6Q` itself.
+- **The charge control opens `6G`** (the charge wheel), per D-364's "charge opens charge".
+- Still unnamed: which time screen the time control opens (`6H`/`6I`), and which panel each value inside a panel opens (`6J`, `6K`, `6L`, `6M`, `6N`, `6O`, `6P`), and the return gesture from every panel.
+
+**Status:** decided by founder; `design/graph.json` gains `6A → 6G`, `6A → 6Q` and `6Q → 6R`.
