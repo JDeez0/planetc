@@ -9974,3 +9974,14 @@ Short and plain, lowercase, with full stops like the rest of the app's copy:
 - Verified headlessly: the full onboarding chain `0A → 1A → 2A → 3A → 3B → 3C → 4A → 5A → 6A → 6B → 6C → 6D → 6E → 6F → 7A → 8A → 8B → 8C → 9A → 10A → 12A → 11A → 12A → 15A → 15B → 15C` lands on every named screen, no page errors.
 
 **Status:** decided by founder; `scripts/paper.py` (prototype output), `samples/ghost/move.html`.
+
+---
+
+## 2026-12-15 — The moving view gets a back button outside the screen
+
+**Decision, founder.** *"add a button beside the top right (outside) of the screen that lets the user go back. in the normal uxui (post onboarding) this will ofc exist on-screen but right now it also needs a button outside od the screen to navigate"*
+
+- **`samples/ghost/move.html`** now carries a `‹ back` button **outside the phone frame, beside its top-right corner**, fixed at `left: calc(50% + 214px); top: 68px`. It pops the click-history stack, is disabled when there is nothing to go back to, and `Esc` / `Backspace` also go back.
+- The in-app back control for post-onboarding screens stays a design item for the screens themselves; the outside button is the prototype's own navigation.
+
+**Status:** decided by founder; `scripts/paper.py` (prototype template), `move.html` regenerated.
