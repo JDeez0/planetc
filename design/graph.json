@@ -541,12 +541,6 @@
       "source": "assistant, 15 Dec (best logic) — the Goal row opens 6O — on 6M's repeat panel"
     },
     {
-      "from": "6M",
-      "to": "6P",
-      "trigger": "tap unit",
-      "source": "assistant, 15 Dec (best logic) — the unit opens 6P — on 6M's repeat panel"
-    },
-    {
       "from": "7A",
       "to": "7B",
       "trigger": null,
@@ -749,6 +743,222 @@
       "to": "5A",
       "trigger": "tap above",
       "source": "assistant, 15 Dec (best logic) — tapping the upper part returns to Gen's screen"
+    },
+    {
+      "from": "6O",
+      "to": "6P",
+      "trigger": "tap unit",
+      "source": "assistant, 15 Dec (best logic) — the unit opens the units menu (6P) from the goal row on 6O"
+    },
+    {
+      "from": "6A",
+      "to": "6C",
+      "trigger": "tap Title?",
+      "source": "assistant, 15 Dec — tapping the Title field opens the keyboard (6C)"
+    },
+    {
+      "from": "6A",
+      "to": "6E",
+      "trigger": "tap Description?",
+      "source": "assistant, 15 Dec — tapping Description opens the keyboard (6E)"
+    },
+    {
+      "from": "6B",
+      "to": "6E",
+      "trigger": "tap Description?",
+      "source": "assistant, 15 Dec — from the coloured sheet, tapping Description opens 6E"
+    },
+    {
+      "from": "6B",
+      "to": "6Q",
+      "trigger": "tap gate",
+      "source": "assistant, 15 Dec — the gate row opens 6Q from any sheet state"
+    },
+    {
+      "from": "6B",
+      "to": "6I",
+      "trigger": "tap time",
+      "source": "assistant, 15 Dec — the time row opens 6I from any sheet state"
+    },
+    {
+      "from": "6B",
+      "to": "6G",
+      "trigger": "tap charge",
+      "source": "assistant, 15 Dec — the charge row opens 6G from any sheet state"
+    },
+    {
+      "from": "6H",
+      "to": "6M",
+      "trigger": "tap repeat",
+      "source": "assistant, 15 Dec — the segment repeat opens 6M"
+    },
+    {
+      "from": "6H",
+      "to": "6T",
+      "trigger": "tap Duration",
+      "source": "assistant, 15 Dec — the Duration row opens 6T"
+    },
+    {
+      "from": "6H",
+      "to": "6J",
+      "trigger": "tap date",
+      "source": "assistant, 15 Dec — the greyed due line opens the date picker"
+    },
+    {
+      "from": "6L",
+      "to": "6I",
+      "trigger": "tap one time",
+      "source": "assistant, 15 Dec — the segment one time returns to the plain time panel 6I"
+    },
+    {
+      "from": "6M",
+      "to": "6I",
+      "trigger": "tap one time",
+      "source": "assistant, 15 Dec — the segment one time returns to 6I"
+    },
+    {
+      "from": "6P",
+      "to": "6M",
+      "trigger": "tap an option",
+      "source": "assistant, 15 Dec — choosing a unit returns to the repeat panel 6M"
+    },
+    {
+      "from": "6R",
+      "to": "6Q",
+      "trigger": "tap an option",
+      "source": "assistant, 15 Dec — choosing a gate returns to 6Q"
+    },
+    {
+      "from": "6T",
+      "to": "6I",
+      "trigger": "tap an option",
+      "source": "assistant, 15 Dec — choosing a duration returns to the time panel 6I"
+    },
+    {
+      "from": "7A",
+      "to": "11A",
+      "trigger": "tap planet",
+      "source": "founder, 15 Dec — the card opens by tapping the planet, never the sun"
+    },
+    {
+      "from": "7B",
+      "to": "11A",
+      "trigger": "tap planet",
+      "source": "founder, 15 Dec — the card opens by tapping the planet, never the sun"
+    },
+    {
+      "from": "8A",
+      "to": "11A",
+      "trigger": "tap planet",
+      "source": "founder, 15 Dec — the card opens by tapping the planet, never the sun"
+    },
+    {
+      "from": "8B",
+      "to": "11A",
+      "trigger": "tap planet",
+      "source": "founder, 15 Dec — the card opens by tapping the planet, never the sun"
+    },
+    {
+      "from": "8C",
+      "to": "11A",
+      "trigger": "tap planet",
+      "source": "founder, 15 Dec — the card opens by tapping the planet, never the sun"
+    },
+    {
+      "from": "16B",
+      "to": "11A",
+      "trigger": "tap planet",
+      "source": "founder, 15 Dec — the card opens by tapping the planet, never the sun"
+    },
+    {
+      "from": "7B",
+      "to": "8A",
+      "trigger": "swipe up",
+      "source": "assistant, 15 Dec — the bottom half (swipe up) advances from 7B to 8A"
+    },
+    {
+      "from": "11A",
+      "to": "12A",
+      "trigger": "tap outside",
+      "source": "assistant, 15 Dec — tapping outside the card returns to the System"
+    },
+    {
+      "from": "11B",
+      "to": "12A",
+      "trigger": "tap outside",
+      "source": "assistant, 15 Dec — tapping outside the card returns to the System"
+    },
+    {
+      "from": "12A",
+      "to": "5A",
+      "trigger": "tap gen",
+      "source": "founder, 15 Dec — the `^ gen` mark at the top opens 5A"
+    },
+    {
+      "from": "13A",
+      "to": "6A",
+      "trigger": "swipe down",
+      "source": "assistant, 15 Dec — 13A is a copy of Gen's screen, its bottom opens 6A"
+    },
+    {
+      "from": "13A",
+      "to": "12A",
+      "trigger": "swipe up",
+      "source": "assistant, 15 Dec — 13A is a copy of Gen's screen, its top returns to the System"
+    },
+    {
+      "from": "15C",
+      "to": "15A",
+      "trigger": "tap the title",
+      "source": "assistant, 15 Dec — the date title returns to the month"
+    },
+    {
+      "from": "15D",
+      "to": "15B",
+      "trigger": "tap yes or no",
+      "source": "assistant, 15 Dec — either answer returns to the day view"
+    },
+    {
+      "from": "15E",
+      "to": "15B",
+      "trigger": "tap yes or no",
+      "source": "assistant, 15 Dec — either answer returns to the day view"
+    },
+    {
+      "from": "15F",
+      "to": "15A",
+      "trigger": "tap yes or no",
+      "source": "assistant, 15 Dec — either answer returns to the month view"
+    },
+    {
+      "from": "16C",
+      "to": "15B",
+      "trigger": "tap a day",
+      "source": "assistant, 15 Dec — tapping a day in an empty month opens its day"
+    },
+    {
+      "from": "16D",
+      "to": "15A",
+      "trigger": "tap the title",
+      "source": "assistant, 15 Dec — the date title returns to the month"
+    },
+    {
+      "from": "18B",
+      "to": "14C",
+      "trigger": "tap the swatch",
+      "source": "assistant, 15 Dec — the swatch returns to the details screen"
+    },
+    {
+      "from": "6H",
+      "to": "6A",
+      "trigger": "tap outside",
+      "source": "founder, 14 Dec — tapping outside a panel closes it back to the sheet (6A)"
+    },
+    {
+      "from": "14A",
+      "to": "6A",
+      "trigger": "tap new plan",
+      "source": "assistant, 15 Dec — the `new plan` capsule opens the create sheet"
     }
   ],
   "notes": {
@@ -757,5 +967,11 @@
     "2A": "Personalisation is deliberately limited: the work is to find the most effective game-like collectible experience for setting and tracking goals, so colours carry what customisation otherwise would. `System` holds both meanings at once — the app's set way of helping you take dubs, and a model solar system with you at its centre. Your colour is the app's only real profile customisation.",
     "3A": "The loop is a series of swipe-ups that always end in a satisfying animation. A dub is the object you wield: sleek, designed, never debris. Swipe up and a dub levitates in the lower third; swipe up again and you throw it at yourself, the sun. Once you have planets they take dubs too, and their fields add consistency goals, verification and gamification to the same loop. Cookie Clicker meets Strava — simple, intuitive, always rewarding, built to hold meaning. Screen 3 is tutorial only.",
     "4A": "The next screen introduces the user to Gen, the app's personified host."
+  },
+  "tabbar": {
+    "calendar": "15A",
+    "plans": "14A",
+    "system": "12A",
+    "shop": "17A"
   }
 }

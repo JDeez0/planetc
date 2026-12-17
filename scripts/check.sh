@@ -262,6 +262,42 @@ if [ -z "$screens" ]; then pass "canvas: the page and the canvas list the same s
   bad "canvas: the two screen inventories disagree"
   printf '%s\n' "$screens" | sed 's/^/       /'; fi
 
+# --- 20. the moving view and the canvas agree (D-416) -----------------------------
+# The prototype's hotspots are generated from the same graph; this check keeps the two from
+# drifting: every hotspot target must exist, every hotspot must be a graph edge (or one of the
+# tab bar's map entries), and every named (non-variant) edge must have a hotspot.
+mv=$(python3 - <<'PY4'
+import json, pathlib, re
+try:
+    graph = json.loads(pathlib.Path("design/graph.json").read_text())
+    html = pathlib.Path("samples/ghost/move.html").read_text()
+    hot = json.loads(re.search(r"const HOT = (\{.*?\});", html, re.S).group(1))
+except Exception as e:
+    print("cannot read the moving view: %s" % e); raise SystemExit
+ids = {n["id"] for n in graph.get("nodes", [])}
+edges = {(e["from"], e["to"]) for e in graph.get("edges", [])}
+tabmap = graph.get("tabbar", {}) or {}
+tabtargets = set(tabmap.values())
+problems = []
+for f, hs in hot.items():
+    for (x, y, w, h, t) in hs:
+        if t not in ids: problems.append(f"{f} -> {t}: no such screen")
+        elif (f, t) not in edges and t not in tabtargets:
+            problems.append(f"{f} -> {t}: hotspot with no edge in graph.json")
+for e in graph.get("edges", []):
+    if e.get("kind") == "variant" or not e.get("trigger"):
+        continue
+    if (e["from"], e["to"]) not in {(f, t) for f, hs in hot.items() for (_, _, _, _, t) in hs}:
+        problems.append(f"{e['from']} -> {e['to']} ({e['trigger']}): edge with no hotspot in the moving view")
+for name, target in tabmap.items():
+    if target not in ids: problems.append(f"tabbar {name} -> {target}: no such screen")
+print("; ".join(problems))
+PY4
+)
+if [ -z "$mv" ]; then pass "moving view: hotspots and the canvas agree"; else
+  bad "moving view disagrees with the canvas"
+  printf '%s\n' "$mv" | tr ';' '\n' | sed 's/^ *//;/^$/d;s/^/       /'; fi
+
 echo
 if [ "$fail" -eq 0 ]; then echo "check: clean"; else echo "check: FAILURES above"; fi
 exit "$fail"

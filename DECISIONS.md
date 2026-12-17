@@ -10017,3 +10017,15 @@ The prototype's `.hot:hover` keeps the **faint outline only**; its `#FFFFFF0D` b
 - Validated: every hotspot target exists; `6A→6C`, `6A→6E`, `5A→6A`, `5A→5B`, `7A→11A`, `12A→5A`, `16B→11A` all resolve; no page errors.
 
 **Status:** decided by founder; `scripts/paper.py` (`kb` branch, `BEATS` 5B, prototype), `design/graph.json`, sheet and `move.html` regenerated.
+
+---
+
+## 2026-12-15 — The moving view, the canvas and the sheet are kept in agreement by a check
+
+**Decision, founder.** *"ensure that what we build in the move canvas is logically and correctly reflected in our other workspaces like samples/ghost"*
+
+- **`design/graph.json` gained a `tabbar` map** (`calendar → 15A`, `plans → 14A`, `system → 12A`, `shop → 17A`) — one home for the tab bar's destinations; the prototype's `tabs()` reads it from there.
+- **Every hotspot the prototype offers is now a recorded edge**, and every named edge is offered: the sheet's Title/Description rows (`6A/6B → 6C/6E`, `6D → 6E`), the coloured sheet's gate/time/charge rows, the panel picks and returns (`6H→6M/6T/6J`, `6L/6M→6I`, `6O→6P` fixing the wrong `6M→6P`, `6P→6M`, `6R→6Q`, `6T→6I`), the planet-opens-card edges on every System screen (`7A, 7B, 8A, 8B, 8C, 12A, 16B → 11A`), `11A/11B → 12A`, `12A → 5A` gen, `13A`'s two ways, the prompt answers (`15D/15E → 15B`, `15F → 15A`), `15C → 15A`, `16C → 15B`, `16D → 15A`, `18B → 14C`, `6H → 6A`, `14A → 6A` new plan. Self-target hotspots were removed.
+- **`scripts/check.sh` section 20** now fails if any hotspot target does not exist, any hotspot has no edge in `graph.json` (other than the tab bar map), any named non-variant edge has no hotspot in the moving view, or a tab target is missing. `check.sh` is clean.
+
+**Status:** decided by founder; `design/graph.json`, `scripts/paper.py`, `scripts/check.sh`, `samples/ghost/index.html` and `move.html` regenerated.

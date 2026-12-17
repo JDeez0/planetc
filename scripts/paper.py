@@ -3748,12 +3748,15 @@ def main(argv):
     # Scrollers, sliders and toggles stay static — this is a skeleton of the way the app moves, not
     # a working app. Hotspots are transparent; hover shows a faint outline so a route can be found.
     move_css = re.search(r"<style>(.*?)</style>", page, re.S).group(1)
-    tabbar = [("calendar", 15.0), ("plans", 14.0), ("system", 12.0), ("shop", 17.0)]
+    # **the tab bar's targets come from the graph's own `tabbar` map** — one home for them, so the
+    # canvas and the moving view cannot disagree about where a tab leads
+    tabmap = (graph.get("tabbar") if GRAPH.exists() else None) or {
+        "calendar": "15A", "plans": "14A", "system": "12A", "shop": "17A"}
     def tabs():
         out = []
-        for name, step in tabbar:
-            i = {"calendar": 0, "plans": 1, "system": 2, "shop": 3}[name]
-            out.append((int(i * 80.4), 756, 81, 118, f"{int(step)}A"))
+        for name, i in (("calendar", 0), ("plans", 1), ("system", 2), ("shop", 3)):
+            if tabmap.get(name):
+                out.append((int(i * 80.4), 756, 81, 118, tabmap[name]))
         return out
     def pan(pairs):
         return [(40, y, 322, h, to) for (y, h, to) in pairs]
@@ -3772,7 +3775,7 @@ def main(argv):
         "6A": [(0, 650, 402, 150, "7A"), (40, 96, 322, 98, "6B"), (40, 194, 322, 80, "6Q"),
                (40, 274, 322, 80, "6I"), (40, 354, 322, 80, "6G"), (40, 450, 322, 60, "6E"),
                (40, 515, 322, 70, "6C")],
-        "6B": [(0, 650, 402, 150, "7A"), (40, 96, 322, 98, "6B"), (40, 194, 322, 80, "6Q"),
+        "6B": [(0, 650, 402, 150, "7A"), (40, 194, 322, 80, "6Q"),
                (40, 274, 322, 80, "6I"), (40, 354, 322, 80, "6G"), (40, 450, 322, 60, "6E"),
                (40, 515, 322, 70, "6C")],
         "6C": [(0, 0, 402, 874, "6D")],
@@ -3819,7 +3822,7 @@ def main(argv):
         "14A": tabs() + [(246, 46, 118, 50, "6A"), (0, 134, 402, 80, "14B"), (0, 214, 402, 80, "14B")],
         "14B": tabs() + [(255, 48, 106, 48, "14C"), (30, 48, 60, 60, "14A")],
         "14C": tabs() + [(30, 48, 60, 60, "14B"), (0, 472, 402, 80, "18A")],
-        "15A": tabs() + [(0, 150, 402, 340, "15B"), (275, 46, 88, 50, "15A")],
+        "15A": tabs() + [(0, 150, 402, 340, "15B")],
         "15B": tabs() + [(40, 46, 180, 50, "15A"), (0, 600, 402, 150, "15C")],
         "15C": tabs() + [(0, 0, 402, 700, "6A"), (40, 46, 180, 50, "15A")],
         "15D": tabs() + [(64, 480, 128, 44, "15B"), (208, 480, 128, 44, "15B")],

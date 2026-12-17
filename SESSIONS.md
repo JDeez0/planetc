@@ -345,3 +345,4 @@ outcome is a pointer to it, not a second copy of it (D-238).
 | 2026-12-15 | Outside back button moved to the top left | D-413 | `‹ back` fixed beside the frame top-left corner |
 | 2026-12-15 | Hotspot hover: outline only, no background tint | D-414 | `.hot:hover` background removed; buttons and full-screen hotspots never change colour behind them |
 | 2026-12-15 | `5B` Gen text entry added; prototype routes tightened; system card on planet; home link outside | D-415 | Sheet row hotspots measured (Title→6C, Description→6E); planet opens card, gen mark→5A; 5A top→6A, bottom→5B; only bottom half advances 7A; `⌂ base` link outside frame |
+| 2026-12-15 | Moving view, canvas and sheet kept in agreement | D-416 | `tabbar` map in graph.json, every hotspot paired with an edge, check.sh section 20 fails on any drift |
