@@ -294,6 +294,10 @@ BEATS = [
                           "person. Swipe up returns to the System (12A); swipe down opens the plan sheet (6A)"),
                          ("blob", None, ""),
                           ("prompt", None, None)]),
+    # **Gen's text entry** (founder, 15 Dec): the bottom of 5A opens a prompt field with the keyboard.
+    ("5B", "genTyping", [("ground", None, None), ("ledge", None, None), ("glow", "bottom", None),
+                          ("marker", None, "Gen's text entry — the prompt in focus, the keyboard up"),
+                          ("blob", None, ""), ("kb", None, None)]),
     ("6A", "sheet", [("sheet", "plan.sheet", "C-013", "6A"), ("marker", None, "the seven fields are a stack")]),
     ("6B", "sheetSkipped", [("sheet", "plan.sheet", "C-014", "6B"), ("marker", None, "blurred — Tier B, the render's")]),
 
@@ -3104,6 +3108,88 @@ def main(argv):
                 notes.append("the score history — one row per throw of this planet, date left, points right in the gold")
                 if which == "empty":
                     notes.append("the empty history — a planet with no throws yet: the header and nothing below it")
+            elif kind == "kb":
+                # **5B — Gen's text entry** (founder, 15 Dec): the bottom of Gen's screen opens a
+                # text field with the keyboard up, the same measured keyboard 6C uses but in 5A's
+                # language — its blue-to-purple rule and the muted prompt word. Everything drawn
+                # before this (the whole Gen screen) goes out of focus as 6C's sheet does.
+                body[:] = [
+                    '<defs><filter id="softengen-' + beat_id + '" x="-10%" y="-10%" width="120%" '
+                    'height="120%"><feGaussianBlur stdDeviation="26 16"/>'
+                    '<feColorMatrix type="saturate" values="0.8"/></filter></defs>'
+                    f'<g filter="url(#softengen-{beat_id})" '
+                    f'transform="translate({canvas["width"] / 2:g} {canvas["height"] / 2:g}) '
+                    f'scale(1.12 1.05) '
+                    f'translate({-canvas["width"] / 2:g} {-canvas["height"] / 2:g})">'
+                    + "".join(body) + '</g>'
+                    f'<rect x="0" y="0" width="{canvas["width"]:g}" height="{canvas["height"]:g}" '
+                    f'fill="{base}" opacity="0.18"/>'
+                ]
+                texts[:] = [
+                    '<div style="position:absolute; inset:0; filter:blur(16px) saturate(0.8); '
+                    'transform:scale(1.12, 1.05); transform-origin:50% 50%">'
+                    + "".join(texts) + '</div>'
+                ]
+                kb_top = canvas["height"] - 328.0
+                glyph = "#C9C9D2"
+                body.append(f'<rect x="0" y="{kb_top:g}" width="{canvas["width"]:g}" height="328" '
+                            f'fill="#222223"/>')
+                body.append(f'<rect x="0" y="{kb_top:g}" width="{canvas["width"]:g}" height="0.5" '
+                            f'fill="{token(tokens, "color.sheetInk", "#5E6B77")}" opacity="0.55"/>')
+                key_fill, special_fill = "#6B6B6B", "#474747"
+                rows_top = kb_top + 52.0
+                key_w, key_h, pitch, margin = 33.5, 43.0, 39.5, 6.7
+                for sx in (133.0, 268.0):
+                    body.append(f'<rect x="{sx:g}" y="{kb_top + 13:g}" width="1" height="24" '
+                                f'fill="{glyph}" opacity="0.25"/>')
+
+                def kbkey(x, y, w, label, kind="letter", size=22.0):
+                    body.append(f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{key_h:g}" '
+                                f'rx="9.5" fill="{special_fill if kind == "special" else key_fill}"/>')
+                    if label:
+                        body.append(
+                            f'<text x="{x + w / 2:g}" y="{y + key_h / 2 + size * 0.36:g}" '
+                            f'text-anchor="middle" fill="{glyph}" font-family="-apple-system, '
+                            f'system-ui, sans-serif" font-size="{size:g}" font-weight="300">'
+                            f'{label}</text>')
+
+                for j, letter in enumerate("qwertyuiop"):
+                    kbkey(margin + j * pitch, rows_top, key_w, letter)
+                r2 = (canvas["width"] - (8 * pitch + key_w)) / 2
+                for j, letter in enumerate("asdfghjkl"):
+                    kbkey(r2 + j * pitch, rows_top + 54, key_w, letter)
+                kbkey(margin, rows_top + 108, 45.3, "⇧", "special", 16.0)
+                for j, letter in enumerate("zxcvbnm"):
+                    kbkey(margin + 45.3 + 6 + j * pitch, rows_top + 108, key_w, letter)
+                kbkey(canvas["width"] - margin - 45.7, rows_top + 108, 45.7, "⌫", "special", 16.0)
+                kbkey(margin, rows_top + 162, 92.7, "123", "special", 16.0)
+                kbkey(margin + 92.7 + 6, rows_top + 162, 191.3, "space", "letter", 16.0)
+                kbkey(margin + 92.7 + 6 + 191.3 + 6, rows_top + 162, 93.0, "return", "special", 15.0)
+                chin_y = rows_top + 162 + key_h + 35
+                body.append(f'<text x="30" y="{chin_y:g}" text-anchor="middle" fill="{glyph}" '
+                            f'font-family="-apple-system, system-ui, sans-serif" font-size="20" '
+                            f'opacity="0.8">🌐</text>')
+                body.append(f'<text x="{canvas["width"] - 30:g}" y="{chin_y:g}" text-anchor="middle" '
+                            f'fill="{glyph}" font-family="-apple-system, system-ui, sans-serif" '
+                            f'font-size="20" opacity="0.8">🎙</text>')
+                body.append(f'<rect x="{(canvas["width"] - 140) / 2:g}" y="{canvas["height"] - 22:g}" '
+                            f'width="140" height="5" rx="2.5" fill="{glyph}" opacity="0.55"/>')
+                # the prompt word and its rule, 80 pt above the keyboard
+                rule_y = kb_top - 86
+                word = words.get("C-107", "type something...")
+                body.append(
+                    f'<defs><linearGradient id="genrule-{beat_id}" x1="0" y1="0" x2="1" y2="0">'
+                    f'<stop offset="0" stop-color="#5B8DEF" stop-opacity="0"/>'
+                    f'<stop offset="0.3" stop-color="#5B8DEF" stop-opacity="0.5"/>'
+                    f'<stop offset="0.7" stop-color="#A96BFF" stop-opacity="0.5"/>'
+                    f'<stop offset="1" stop-color="#A96BFF" stop-opacity="0"/></linearGradient>'
+                    f'<rect x="81" y="{rule_y:g}" width="240" height="1.5" rx="0.75" '
+                    f'fill="url(#genrule-{beat_id})"/>')
+                texts.append(
+                    f'<div class="copy" style="top:{rule_y - 14 - 22 * 0.945:g}px; left:0; width:402px; '
+                    f'font-size:22px; line-height:31.02px; font-weight:400; color:#9C9CA8; '
+                    f'text-align:center">{html.escape(word)}</div>')
+                notes.append("Gen's text entry — the prompt in focus over the measured keyboard, 5A's blue-to-purple rule")
             elif kind == "card":
                 # **The planet card** (founder, 8 Dec): four left-justified lines — title, description,
                 # the due date *or* the repeat goal, and the gates it demands — with the charge in the
@@ -3680,62 +3766,67 @@ def main(argv):
         "3B": [(0, 0, 402, 874, "3C")],
         "3C": [(230, 628, 132, 64, "4A")],
         "4A": [(0, 0, 402, 874, "5A")],
-        "5A": [(0, 520, 402, 354, "6A"), (0, 0, 402, 260, "12A")],
-        "6A": [(0, 600, 402, 150, "7A"), (40, 160, 322, 85, "6B"), (40, 245, 322, 50, "6Q"),
-               (40, 295, 322, 50, "6I"), (40, 345, 322, 50, "6G"), (40, 395, 322, 50, "6E"),
-               (40, 445, 322, 55, "6C")],
-        "6B": [(0, 600, 402, 150, "7A"), (40, 160, 322, 85, "6B"), (40, 245, 322, 50, "6Q"),
-               (40, 295, 322, 50, "6I"), (40, 345, 322, 50, "6G"), (40, 395, 322, 50, "6E"),
-               (40, 445, 322, 55, "6C")],
+        # 5A: the top of Gen's screen -> the plan sheet; the bottom (the prompt) -> text entry 5B
+        "5A": [(0, 0, 402, 520, "6A"), (0, 520, 402, 354, "5B")],
+        "5B": [(0, 0, 402, 470, "5A"), (0, 470, 402, 404, "6A")],
+        "6A": [(0, 650, 402, 150, "7A"), (40, 96, 322, 98, "6B"), (40, 194, 322, 80, "6Q"),
+               (40, 274, 322, 80, "6I"), (40, 354, 322, 80, "6G"), (40, 450, 322, 60, "6E"),
+               (40, 515, 322, 70, "6C")],
+        "6B": [(0, 650, 402, 150, "7A"), (40, 96, 322, 98, "6B"), (40, 194, 322, 80, "6Q"),
+               (40, 274, 322, 80, "6I"), (40, 354, 322, 80, "6G"), (40, 450, 322, 60, "6E"),
+               (40, 515, 322, 70, "6C")],
         "6C": [(0, 0, 402, 874, "6D")],
-        "6D": [(0, 600, 402, 150, "7A"), (40, 395, 322, 55, "6E")],
+        "6D": [(0, 650, 402, 150, "7A"), (40, 450, 322, 60, "6E")],
         "6E": [(0, 0, 402, 874, "6F")],
-        "6F": [(0, 600, 402, 150, "7A")],
+        "6F": [(0, 650, 402, 150, "7A")],
         "6G": [(0, 0, 402, 874, "6A")],
-        "6H": [(0, 0, 402, 120, "6A"), (0, 560, 402, 314, "6A"), (220, 214, 90, 80, "6M"),
-               (60, 294, 280, 80, "6T"), (60, 374, 280, 60, "6I"), (100, 434, 240, 55, "6J")],
-        "6I": [(0, 0, 402, 120, "6A"), (0, 560, 402, 314, "6A"), (220, 214, 90, 80, "6M"),
-               (60, 294, 280, 80, "6T"), (60, 374, 280, 60, "6H"), (100, 434, 160, 55, "6J"),
-               (250, 434, 110, 55, "6K")],
+        "6H": [(0, 0, 402, 130, "6A"), (0, 540, 402, 334, "6A"), (195, 214, 110, 80, "6M"),
+               (40, 294, 322, 80, "6T"), (60, 374, 280, 60, "6I"), (72, 434, 150, 60, "6J")],
+        "6I": [(0, 0, 402, 130, "6A"), (0, 540, 402, 334, "6A"), (195, 214, 110, 80, "6M"),
+               (40, 294, 322, 80, "6T"), (60, 374, 280, 60, "6H"), (72, 434, 130, 60, "6J"),
+               (205, 434, 120, 60, "6K")],
         "6J": [(0, 520, 402, 354, "6A")],
         "6K": [(0, 560, 402, 314, "6A"), (0, 0, 402, 250, "6A")],
-        "6L": [(0, 0, 402, 120, "6A"), (0, 560, 402, 314, "6A"), (220, 294, 90, 80, "6M")],
-        "6M": [(0, 0, 402, 120, "6A"), (0, 560, 402, 314, "6A"), (220, 294, 90, 80, "6L"),
-               (60, 374, 280, 80, "6O"), (60, 454, 280, 80, "6N")],
-        "6N": [(0, 0, 402, 250, "6A"), (0, 420, 402, 454, "6A"), (60, 334, 280, 80, "6S")],
-        "6O": [(0, 0, 402, 330, "6A"), (0, 420, 402, 454, "6A"), (140, 360, 150, 45, "6P")],
+        "6L": [(0, 0, 402, 130, "6A"), (0, 540, 402, 334, "6A"), (195, 214, 110, 80, "6I"),
+               (60, 294, 280, 80, "6M")],
+        "6M": [(0, 0, 402, 130, "6A"), (0, 540, 402, 334, "6A"), (195, 214, 110, 80, "6I"),
+               (200, 294, 120, 80, "6L"), (60, 374, 280, 80, "6O"), (60, 454, 280, 80, "6N")],
+        "6N": [(0, 0, 402, 250, "6A"), (0, 420, 402, 454, "6A"), (40, 334, 322, 80, "6S")],
+        "6O": [(0, 0, 402, 330, "6A"), (0, 420, 402, 454, "6A"), (140, 350, 160, 55, "6P")],
         "6P": [(0, 0, 402, 180, "6A"), (0, 520, 402, 354, "6A"),
                (40, 194, 322, 80, "6M"), (40, 274, 322, 80, "6M"), (40, 354, 322, 80, "6M"),
                (40, 434, 322, 80, "6M")],
-        "6Q": [(0, 0, 402, 300, "6A"), (0, 480, 402, 394, "6A"), (60, 394, 220, 70, "6R")],
+        "6Q": [(0, 0, 402, 300, "6A"), (0, 480, 402, 394, "6A"), (40, 394, 322, 80, "6R")],
         "6R": [(0, 0, 402, 230, "6A"), (0, 480, 402, 394, "6A"),
                (40, 234, 322, 80, "6Q"), (40, 314, 322, 80, "6Q"), (40, 394, 322, 80, "6Q")],
         "6S": [(0, 0, 402, 874, "6A")],
         "6T": [(0, 0, 402, 130, "6A"), (0, 540, 402, 334, "6A"),
                (40, 134, 322, 80, "6I"), (40, 214, 322, 80, "6I"), (40, 294, 322, 80, "6I"),
                (40, 374, 322, 80, "6I"), (40, 454, 322, 80, "6I")],
-        "7A": [(0, 0, 402, 874, "8A")],
-        "7B": [(0, 0, 402, 874, "8A")],
-        "8A": [(0, 0, 402, 874, "8B")],
-        "8B": [(0, 0, 402, 874, "8C")],
-        "8C": [(230, 628, 132, 64, "9A")],
+        # the System screens: only a swipe up from the bottom advances; the planet opens the card;
+        # the sun does nothing (D-88); the gen mark at the top opens 5A
+        "7A": [(0, 520, 402, 354, "8A"), (278, 266, 68, 68, "11A")],
+        "7B": [(0, 520, 402, 354, "8A"), (278, 226, 68, 68, "11A")],
+        "8A": [(0, 520, 402, 354, "8B"), (278, 146, 68, 68, "11A")],
+        "8B": [(0, 520, 402, 354, "8C"), (278, 146, 68, 68, "11A")],
+        "8C": [(230, 628, 132, 64, "9A"), (278, 146, 68, 68, "11A")],
         "9A": [(0, 0, 402, 874, "10A")],
         "10A": [(0, 0, 402, 874, "12A")],
         "11A": [(0, 0, 402, 874, "12A")],
         "11B": [(0, 0, 402, 874, "12A")],
-        "12A": tabs() + [(140, 200, 160, 160, "11A")],
+        "12A": tabs() + [(150, 16, 112, 48, "5A"), (278, 266, 68, 68, "11A")],
         "13A": tabs() + [(0, 520, 402, 354, "6A"), (0, 0, 402, 260, "12A")],
-        "14A": tabs() + [(250, 46, 114, 50, "6A"), (0, 134, 402, 80, "14B"), (0, 214, 402, 80, "14B")],
-        "14B": tabs() + [(279, 50, 83, 48, "14C"), (30, 48, 60, 60, "14A")],
+        "14A": tabs() + [(246, 46, 118, 50, "6A"), (0, 134, 402, 80, "14B"), (0, 214, 402, 80, "14B")],
+        "14B": tabs() + [(255, 48, 106, 48, "14C"), (30, 48, 60, 60, "14A")],
         "14C": tabs() + [(30, 48, 60, 60, "14B"), (0, 472, 402, 80, "18A")],
-        "15A": tabs() + [(0, 150, 402, 340, "15B"), (280, 46, 84, 50, "15A")],
+        "15A": tabs() + [(0, 150, 402, 340, "15B"), (275, 46, 88, 50, "15A")],
         "15B": tabs() + [(40, 46, 180, 50, "15A"), (0, 600, 402, 150, "15C")],
         "15C": tabs() + [(0, 0, 402, 700, "6A"), (40, 46, 180, 50, "15A")],
         "15D": tabs() + [(64, 480, 128, 44, "15B"), (208, 480, 128, 44, "15B")],
         "15E": tabs() + [(64, 480, 128, 44, "15B"), (208, 480, 128, 44, "15B")],
         "15F": tabs() + [(64, 480, 128, 44, "15A"), (208, 480, 128, 44, "15A")],
         "16A": tabs(),
-        "16B": tabs() + [(280, 255, 75, 75, "11A")],
+        "16B": tabs() + [(278, 266, 68, 68, "11A")],
         "16C": tabs() + [(0, 150, 402, 340, "15B")],
         "16D": tabs() + [(40, 46, 180, 50, "15A")],
         "17A": tabs(),
@@ -3758,10 +3849,11 @@ def main(argv):
         'display:flex;flex-direction:column;align-items:center;padding:16px 0 40px}'
         ' #hud{width:402px;display:flex;align-items:baseline;gap:12px;margin:0 0 12px;'
         'color:#6E6E7A} #hud b{color:#C9C9D2;font-weight:600}'
-        ' #back{position:fixed;right:calc(50% + 214px);top:68px;z-index:20;'
-        'font:inherit;font-size:13px;color:#C9C9D2;background:#17171F;border:1px solid #2E2E3A;'
-        'border-radius:16px;padding:8px 14px;cursor:pointer}'
-        ' #back:hover{background:#1F1F2A;border-color:#45455A}'
+        ' #back,#home{position:fixed;top:68px;z-index:20;font:inherit;font-size:13px;'
+        'color:#C9C9D2;background:#17171F;border:1px solid #2E2E3A;border-radius:16px;'
+        'padding:8px 14px;cursor:pointer;text-decoration:none}'
+        ' #back{right:calc(50% + 214px)} #home{right:calc(50% + 300px)}'
+        ' #back:hover,#home:hover{background:#1F1F2A;border-color:#45455A}'
         ' #back:disabled{opacity:0.35;cursor:default}'
         ' #stage{position:relative;width:402px;height:874px;border-radius:11px;overflow:hidden;'
         'background:#000;box-shadow:0 0 0 1px #FFFFFF30,0 24px 80px #000}'
@@ -3777,7 +3869,8 @@ def main(argv):
         ' </style>'
         '<div id="hud"><b id="hname">0A</b><span id="hint">click through the app · hover shows the live areas</span></div>'
         '<div id="stage">' + "".join(move_sections) + '</div>'
-        '<button id="back" title="back (Esc)">‹ back</button>'
+        '<button id="back" title="back (Esc)">‹ back</button>' + \
+        '<a id="home" href="/" title="the master sheet (localhost:8766)">⌂ base</a>'
         '<script>'
         'const HOT = ' + _json.dumps(hot) + ';'
         'const stage = document.getElementById("stage");'

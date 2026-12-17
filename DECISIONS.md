@@ -10003,3 +10003,17 @@ Short and plain, lowercase, with full stops like the rest of the app's copy:
 The prototype's `.hot:hover` keeps the **faint outline only**; its `#FFFFFF0D` background wash is removed, so a button — or a whole-screen hotspot — shows its edge and never changes the colour behind the text or drawing.
 
 **Status:** decided by founder; `scripts/paper.py` (prototype CSS), `move.html` regenerated.
+
+---
+
+## 2026-12-15 — Prototype routes tightened; `5B` Gen text entry added; home button outside
+
+**Decision, founder.** *"add a durable button on the outside to take the user back to the base localhost:8766. align the functional buttons more closely to their respective visual elements. also the button for description doesnt lead to the description entry screen but the Title entry and when I click the title section to try to add the title it does do anything/goes nowhere. also on the system screen(s) the card should not be attached to the sun but attached/accessed by clicking on the planet. on the system screen the ^gen button on the top should lead to 5a. also on 5a, the top portion of the screen should lead to 6a when clicked on. and the bottom 5a should lead to a text entry screen similar to 6c but in the correct visual language for screen 6. clicking on the upper half of the screen or either the sun or the planet on 7a should NOT move the user to 8a; only swiping up (right now we can represent that by a clikc on the bottom half of the screen)."*
+
+- **New screen `5B`** (frame 5): Gen's text entry — the bottom of `5A` opens the measured iOS keyboard with `type something...` in focus above a blue-to-purple rule; the whole Gen screen behind goes out of focus exactly as `6C` blurs its sheet. `5A → 5B` tap the prompt; `5B → 6A` send; `5B → 5A` tap above. `5A → 12A` is removed (the top of 5A now leads to `6A`, the bottom to `5B`).
+- **Prototype hotspot coordinates are measured, not guessed**: the sheet rows on `6A`/`6B`/`6D` now sit exactly on `Color`, `Gate?`, `Time?`, `charge`, `Description?`, `Title?` — Description → `6E`, Title → `6C`. Panel rows on `6H`/`6I`/`6L`/`6M`/`6N`/`6O`/`6Q`/`6R`/`6T` aligned to the drawn rows; `14B`'s details capsule, `14C`'s rows, `15A`'s grid, `15B`'s header and the tab bar follow the same rule.
+- **System screens**: the card opens from **the planet** (centred (312, 301), lifted to (312, 181) on the arc screens) on `7A`, `7B`, `8A`, `8B`, `8C`, `12A`, `16B` — never the sun. The **`^ gen` mark** at the top of `12A` opens `5A`. On `7A`/`8A`/etc. only the **bottom half** advances (swipe up); the upper half, sun and planet do nothing else.
+- **Outside the frame**: a durable **`⌂ base`** link beside `‹ back`, at the frame's top-left, going to `/` (`localhost:8766`), plus the earlier back button.
+- Validated: every hotspot target exists; `6A→6C`, `6A→6E`, `5A→6A`, `5A→5B`, `7A→11A`, `12A→5A`, `16B→11A` all resolve; no page errors.
+
+**Status:** decided by founder; `scripts/paper.py` (`kb` branch, `BEATS` 5B, prototype), `design/graph.json`, sheet and `move.html` regenerated.

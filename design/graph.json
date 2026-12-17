@@ -46,6 +46,10 @@
       "step": 5
     },
     {
+      "id": "5B",
+      "step": 5
+    },
+    {
       "id": "6A",
       "step": 6
     },
@@ -272,12 +276,6 @@
       "to": "5A",
       "trigger": "swipe down",
       "source": "founder, 14 Dec — swipe down on 4A goes to 5A"
-    },
-    {
-      "from": "5A",
-      "to": "12A",
-      "trigger": "swipe up",
-      "source": "founder, 14 Dec — on Gen's screen the user can swipe up to return to the System screen"
     },
     {
       "from": "5A",
@@ -733,6 +731,24 @@
       "trigger": null,
       "kind": "variant",
       "source": "assistant, 15 Dec — a planet with no throws is the empty history state"
+    },
+    {
+      "from": "5A",
+      "to": "5B",
+      "trigger": "tap the prompt",
+      "source": "founder, 15 Dec — the bottom of 5A (the `type something...` prompt) opens a text entry screen"
+    },
+    {
+      "from": "5B",
+      "to": "6A",
+      "trigger": "send",
+      "source": "founder, 15 Dec — sending the text through Gen fills 6A (planned, D-367)"
+    },
+    {
+      "from": "5B",
+      "to": "5A",
+      "trigger": "tap above",
+      "source": "assistant, 15 Dec (best logic) — tapping the upper part returns to Gen's screen"
     }
   ],
   "notes": {
