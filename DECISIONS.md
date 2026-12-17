@@ -9985,3 +9985,11 @@ Short and plain, lowercase, with full stops like the rest of the app's copy:
 - The in-app back control for post-onboarding screens stays a design item for the screens themselves; the outside button is the prototype's own navigation.
 
 **Status:** decided by founder; `scripts/paper.py` (prototype template), `move.html` regenerated.
+
+---
+
+## 2026-12-15 — The outside back button sits top-left, not top-right
+
+**Correction, founder.** *"top left not top right"* — `‹ back` is fixed beside the frame's **top-left** corner (`right: calc(50% + 214px); top: 68px`).
+
+**Status:** decided by founder; `scripts/paper.py`, `move.html` regenerated.

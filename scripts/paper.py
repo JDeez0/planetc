@@ -3758,7 +3758,7 @@ def main(argv):
         'display:flex;flex-direction:column;align-items:center;padding:16px 0 40px}'
         ' #hud{width:402px;display:flex;align-items:baseline;gap:12px;margin:0 0 12px;'
         'color:#6E6E7A} #hud b{color:#C9C9D2;font-weight:600}'
-        ' #back{position:fixed;left:calc(50% + 214px);top:68px;z-index:20;'
+        ' #back{position:fixed;right:calc(50% + 214px);top:68px;z-index:20;'
         'font:inherit;font-size:13px;color:#C9C9D2;background:#17171F;border:1px solid #2E2E3A;'
         'border-radius:16px;padding:8px 14px;cursor:pointer}'
         ' #back:hover{background:#1F1F2A;border-color:#45455A}'

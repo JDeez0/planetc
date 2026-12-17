@@ -342,3 +342,4 @@ outcome is a pointer to it, not a second copy of it (D-238).
 | 2026-12-15 | Short wordings for empty states and the cap refusal | D-410 | C-109 `no throws yet.` · C-110 `no scores yet.` · C-111 `saved on this phone only.` · C-112 `25 planets is the limit.` · C-113/4 `complete`/`delete` |
 | 2026-12-15 | The one-move view becomes a clickable skeleton (`samples/ghost/move.html`) | D-411 | One screen at a time, invisible hover hotspots following the graph edges, back stack, `?s=` deep link; scrollers/sliders/toggles static |
 | 2026-12-15 | Moving view: back button outside the screen at top right | D-412 | `‹ back` fixed beside the frame, pops history, disabled when empty, Esc/Backspace too |
+| 2026-12-15 | Outside back button moved to the top left | D-413 | `‹ back` fixed beside the frame top-left corner |
