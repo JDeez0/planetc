@@ -120,8 +120,8 @@ const shot = document.querySelector('.shot');
 const canvas = document.getElementById('canvas');
 const grid = canvas.querySelector('.grid');
 const base = canvas.querySelector('.base');
-const top = shot.querySelector('.rt');
-const left = shot.querySelector('.rl');
+const topEl = shot.querySelector('.rt');
+const leftEl = shot.querySelector('.rl');
 const readout = canvas.querySelector('.readout');
 const detail = document.getElementById('detail');
 
@@ -160,15 +160,15 @@ canvas.addEventListener('click', () => {
 function draw() {
   const cell = MODES[mode] || 0;
   shot.style.setProperty('--cell', cell || 40);
-  top.replaceChildren();
-  left.replaceChildren();
+  topEl.replaceChildren();
+  leftEl.replaceChildren();
   if (cell) {
     const { cols, rows } = metrics(cell);
     for (let i = 1; i <= cols; i++) {
       const el = document.createElement('i');
       el.style.left = `${i * cell}px`;
       el.textContent = unit(i * cell);
-      top.append(el);
+      topEl.append(el);
     }
     for (let i = 0; i <= rows; i++) {
       const y = i * cell;
@@ -176,7 +176,7 @@ function draw() {
       const el = document.createElement('i');
       el.style.top = `${ORIGIN - y}px`;
       el.textContent = unit(y);
-      left.append(el);
+      leftEl.append(el);
     }
   }
   const body = document.body.classList;
