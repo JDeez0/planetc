@@ -179,8 +179,13 @@
     }
     for (const sid of ["6L", "6M"]) {
       const sc = screenEl(sid); if (!sc) continue;
-      const sw = sc.querySelector(".sw");
-      if (sw) sw.className = "sw" + (S.streak ? " on" : "");
+      // two switches on these screens: the Specific day(s)? row and the Streak box — each drives its own
+      const specRow = rowByLabel(sc, "Specific");
+      const specSw = specRow && specRow.querySelector(".sw");
+      if (specSw) specSw.className = "sw" + (S.specificDays ? " on" : "");
+      const streakRow = rowByLabel(sc, "Streak");
+      const streakSw = streakRow && streakRow.querySelector(".sw");
+      if (streakSw) streakSw.className = "sw" + (S.streak ? " on" : "");
     }
     // the days menu: selected circles and letters
     const z6 = screenEl("6Z");
