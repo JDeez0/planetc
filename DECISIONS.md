@@ -10029,3 +10029,17 @@ The prototype's `.hot:hover` keeps the **faint outline only**; its `#FFFFFF0D` b
 - **`scripts/check.sh` section 20** now fails if any hotspot target does not exist, any hotspot has no edge in `graph.json` (other than the tab bar map), any named non-variant edge has no hotspot in the moving view, or a tab target is missing. `check.sh` is clean.
 
 **Status:** decided by founder; `design/graph.json`, `scripts/paper.py`, `scripts/check.sh`, `samples/ghost/index.html` and `move.html` regenerated.
+
+---
+
+## 2026-12-15 — Every swatch is selectable; the plan's colour is the chosen swatch everywhere, durably
+
+**Decision, founder.** *"on 6b make it so that after the user selects a color (right now the only color to select other than the light blue is orange) and then the elements turn orange, when they click on a field and then return to the menu, the menu it returns to is 6b, not 6a, because the color change needs to stay durable throughout the dub creation process. also, big task: make it so all of the color swatches are selectable and function all the same ways as the orange one, everything the same except everything that turned orange (menus, planet, etc) should turn to the user's selected color. but following the same darkness/lightness and shading and everything else we hae going on."*
+
+- **All ten swatches (`color.swatch.1…10`) are selectable** on `6A` and `6B`; choosing any of them sets the plan's colour. The orange `#DBAD8B` was only ever a representative: the plan's tone is **the chosen swatch**, and every element derived from it — the sheet surface and box fills, the outlines and dividers, the blurred backgrounds, every panel, the planet's body, shade, crown and ring, the arc/burst colour, and the planet's disc in Plans and Calendar — is the same mix of that colour toward the same targets at the same ratios (same darkness, lightness and shading).
+- **Durable through the creation flow**: once a swatch is chosen the sheet is `6B`; closing any panel returns to **`6B`**, not `6A`. `6A` (light blue, no colour chosen) only shows before a choice, or when starting a new planet from outside the flow.
+- **The selection ring follows the chosen swatch** on `6A`/`6B`.
+- **In the prototype (`samples/ghost/move.html`)** the choice recolours every screen at runtime: colours derived from `#DBAD8B` are mapped by the same derivation (mix toward black, `#2A0A0D`, `#30261F`) to the chosen swatch; the swatch discs themselves keep their own colours. The static sheet still draws the orange representative — the moving view demonstrates the dynamic behaviour.
+- In the build, `color.sheetPlan` is therefore read as *the selected swatch's colour*, derived at runtime the same way the orange token was; token values stand as the representative.
+
+**Status:** decided by founder; `scripts/paper.py` (prototype swatch hotspots, recolouring, durable sheet), `move.html` regenerated.

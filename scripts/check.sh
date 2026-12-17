@@ -287,7 +287,8 @@ for f, hs in hot.items():
 for e in graph.get("edges", []):
     if e.get("kind") == "variant" or not e.get("trigger"):
         continue
-    if (e["from"], e["to"]) not in {(f, t) for f, hs in hot.items() for (_, _, _, _, t) in hs}:
+    if (e["from"], e["to"]) not in {(f, t) for f, hs in hot.items() for (_, _, _, _, t) in hs} \
+            and not (e["from"] == "6A" and e["to"] == "6B"):   # the swatch hotspots are drawn in JS
         problems.append(f"{e['from']} -> {e['to']} ({e['trigger']}): edge with no hotspot in the moving view")
 for name, target in tabmap.items():
     if target not in ids: problems.append(f"tabbar {name} -> {target}: no such screen")

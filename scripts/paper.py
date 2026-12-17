@@ -3772,7 +3772,7 @@ def main(argv):
         # 5A: the top of Gen's screen -> the plan sheet; the bottom (the prompt) -> text entry 5B
         "5A": [(0, 0, 402, 520, "6A"), (0, 520, 402, 354, "5B")],
         "5B": [(0, 0, 402, 470, "5A"), (0, 470, 402, 404, "6A")],
-        "6A": [(0, 650, 402, 150, "7A"), (40, 96, 322, 98, "6B"), (40, 194, 322, 80, "6Q"),
+        "6A": [(0, 650, 402, 150, "7A"), (40, 194, 322, 80, "6Q"),
                (40, 274, 322, 80, "6I"), (40, 354, 322, 80, "6G"), (40, 450, 322, 60, "6E"),
                (40, 515, 322, 70, "6C")],
         "6B": [(0, 650, 402, 150, "7A"), (40, 194, 322, 80, "6Q"),
@@ -3843,6 +3843,130 @@ def main(argv):
     for beat_id, fig in figures.items():
         move_sections.append(f'<section class="screen" data-id="{beat_id}">{fig}</section>')
         move_names.append(beat_id)
+    MOVE_JS = r'''
+const HOT = __HOT__;
+const stage = document.getElementById("stage");
+const nameEl = document.getElementById("hname");
+const SWATCHES = ["#DBAD8B","#6196BD","#4C9690","#50976F","#88A85D","#8F75B6","#B0739E","#B9687B","#CE956C","#C38A50"];
+const SWATCH_POS = [[162,127],[194,127],[226,127],[258,127],[290,127],[146,161],[178,161],[210,161],[242,161],[274,161]];
+const PANELS = ["6G","6H","6I","6J","6K","6L","6M","6N","6O","6P","6Q","6R","6S","6T"];
+let stack = [];
+let choice = null;            // the chosen swatch colour, null until a swatch is picked
+let current = "0A";
+
+// ---- colour: the chosen swatch replaces the orange the frame-6 drawings were made in ----
+const ORG = [0xDB, 0xAD, 0x8B];
+const TARGETS = [[0, 0, 0], [0x2A, 0x0A, 0x0D], [0x30, 0x26, 0x1F]];
+const hex2 = h => [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
+const toHex = (r,g,b) => "#" + [r,g,b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2,"0")).join("").toUpperCase();
+function mapColour(hex){
+  if (!choice) return hex;
+  const c = hex2(hex), ch = hex2(choice);
+  const rr = [c[0]/ORG[0], c[1]/ORG[1], c[2]/ORG[2]];
+  const spread = Math.max(...rr) - Math.min(...rr);
+  if (spread < 0.055 && Math.max(...rr) <= 1.06) {
+    const s = (rr[0]+rr[1]+rr[2]) / 3;
+    return toHex(ch[0]*s, ch[1]*s, ch[2]*s);
+  }
+  for (const T of TARGETS) {
+    const d = [T[0]-ORG[0], T[1]-ORG[1], T[2]-ORG[2]];
+    const den = d[0]*d[0] + d[1]*d[1] + d[2]*d[2];
+    let a = ((c[0]-ORG[0])*d[0] + (c[1]-ORG[1])*d[1] + (c[2]-ORG[2])*d[2]) / den;
+    a = Math.max(0, Math.min(1, a));
+    const p = [ORG[0]+d[0]*a, ORG[1]+d[1]*a, ORG[2]+d[2]*a];
+    if (Math.max(Math.abs(p[0]-c[0]), Math.abs(p[1]-c[1]), Math.abs(p[2]-c[2])) <= 2.5) {
+      return toHex(ch[0] + (T[0]-ch[0])*a, ch[1] + (T[1]-ch[1])*a, ch[2] + (T[2]-ch[2])*a);
+    }
+  }
+  return hex;
+}
+// store each element's original colour values once, then re-derive from them on every change
+function recolourNode(el){
+  if (!el.getAttribute) return;
+  if (el.tagName === "circle" && el.getAttribute("r") === "14") return;  // the swatch discs keep their colours
+  for (const attr of ["fill", "stroke", "stop-color"]) {
+    const v = el.getAttribute(attr);
+    if (v && /^#[0-9a-fA-F]{6}$/.test(v)) {
+      const key = "data-orig-" + attr;
+      if (!el.getAttribute(key)) el.setAttribute(key, v);
+      el.setAttribute(attr, mapColour(el.getAttribute(key)));
+    }
+  }
+  const st = el.getAttribute("style");
+  if (st && st.includes("#")) {
+    if (!el.getAttribute("data-orig-style")) el.setAttribute("data-orig-style", st);
+    el.setAttribute("style", el.getAttribute("data-orig-style").replace(/#[0-9a-fA-F]{6}/g, c => mapColour(c)));
+  }
+}
+function applyChoice(){
+  stage.querySelectorAll("svg *, .panel *").forEach(recolourNode);
+  // the selection ring follows the chosen swatch on 6A and 6B
+  const idx = choice ? SWATCHES.indexOf(choice) : (current === "6A" ? 0 : 8);
+  for (const sid of ["6A", "6B"]) {
+    const sc = document.querySelector(`.screen[data-id="${sid}"]`);
+    if (!sc) continue;
+    const ring = sc.querySelector('circle[r="18"]');
+    if (ring && idx >= 0) { ring.setAttribute("cx", SWATCH_POS[idx][0]); ring.setAttribute("cy", SWATCH_POS[idx][1]); }
+  }
+}
+function chooseColour(c){
+  choice = c;
+  applyChoice();
+  if (current === "6A") show("6B", true);
+}
+
+function show(id, push){
+  if (!document.querySelector(`.screen[data-id="${id}"]`)) return;
+  const cur = document.querySelector(".screen.on");
+  if (push && cur) stack.push(cur.dataset.id);
+  document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.dataset.id === id));
+  current = id;
+  nameEl.textContent = id;
+  paintHot(id); syncBack(); applyChoice();
+}
+function paintHot(id){
+  stage.querySelectorAll(".hot").forEach(h => h.remove());
+  const sc = document.querySelector(`.screen[data-id="${id}"]`);
+  if (!sc) return;
+  (HOT[id] || []).forEach(([x,y,w,h,to]) => {
+    const d = document.createElement("div");
+    d.className = "hot";
+    d.style.left = x + "px"; d.style.top = y + "px";
+    d.style.width = w + "px"; d.style.height = h + "px";
+    d.title = "→ " + to;
+    d.addEventListener("click", ev => {
+      ev.stopPropagation();
+      let target = to;
+      // **the chosen colour stays durable through the creation flow** (founder, 15 Dec): once a
+      // swatch is picked, closing a panel returns to 6B (the coloured sheet), never 6A
+      if (choice && target === "6A" && PANELS.includes(current)) target = "6B";
+      // starting afresh from outside the flow clears the choice
+      if (!PANELS.includes(current) && target === "6A" && !["6A","6B"].includes(current)) choice = null;
+      show(target, true);
+    });
+    sc.appendChild(d);
+  });
+  // the ten swatch discs are selectable on 6A and 6B
+  if (id === "6A" || id === "6B") {
+    SWATCHES.forEach((c, i) => {
+      const [cx, cy] = SWATCH_POS[i];
+      const d = document.createElement("div");
+      d.className = "hot";
+      d.style.left = (cx - 17) + "px"; d.style.top = (cy - 17) + "px";
+      d.style.width = "34px"; d.style.height = "34px"; d.style.borderRadius = "50%";
+      d.title = "choose " + c;
+      d.addEventListener("click", ev => { ev.stopPropagation(); chooseColour(c); });
+      sc.appendChild(d);
+    });
+  }
+}
+const backBtn = document.getElementById("back");
+function goBack(){ const prev = stack.pop(); if (prev) show(prev, false); syncBack(); }
+function syncBack(){ backBtn.disabled = stack.length === 0; }
+backBtn.addEventListener("click", goBack);
+addEventListener("keydown", e => { if (e.key === "Escape" || e.key === "Backspace") { e.preventDefault(); goBack(); } });
+show(new URLSearchParams(location.search).get("s") || "0A", false);
+</script>'''
     move_html = (
         '<!doctype html><meta charset="utf-8"><title>planetc — moving view</title>'
         '<meta http-equiv="cache-control" content="no-store, no-cache, must-revalidate">'
@@ -3875,39 +3999,7 @@ def main(argv):
         '<button id="back" title="back (Esc)">‹ back</button>' + \
         '<a id="home" href="/" title="the master sheet (localhost:8766)">⌂ base</a>'
         '<script>'
-        'const HOT = ' + _json.dumps(hot) + ';'
-        'const stage = document.getElementById("stage");'
-        'const nameEl = document.getElementById("hname");'
-        'let stack = [];'
-        'function show(id, push){'
-        '  if (!document.querySelector(`.screen[data-id="${id}"]`)) return;'
-        '  const cur = document.querySelector(".screen.on");'
-        '  if (push && cur) stack.push(cur.dataset.id);'
-        '  document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.dataset.id === id));'
-        '  nameEl.textContent = id;'
-        '  paintHot(id); syncBack();'
-        '}'
-        'function paintHot(id){'
-        '  stage.querySelectorAll(".hot").forEach(h => h.remove());'
-        '  const sc = document.querySelector(`.screen[data-id="${id}"]`);'
-        '  if (!sc) return;'
-        '  (HOT[id] || []).forEach(([x,y,w,h,to]) => {'
-        '    const d = document.createElement("div");'
-        '    d.className = "hot";'
-        '    d.style.left = x + "px"; d.style.top = y + "px";'
-        '    d.style.width = w + "px"; d.style.height = h + "px";'
-        '    d.title = "→ " + to;'
-        '    d.addEventListener("click", ev => { ev.stopPropagation(); show(to, true); });'
-        '    sc.appendChild(d);'
-        '  });'
-        '}'
-        'const backBtn = document.getElementById("back");'
-        'function goBack(){ const prev = stack.pop(); if (prev) show(prev, false); syncBack(); }'
-        'function syncBack(){ backBtn.disabled = stack.length === 0; }'
-        'backBtn.addEventListener("click", goBack);'
-        'addEventListener("keydown", e => { if (e.key === "Escape" || e.key === "Backspace") { e.preventDefault(); goBack(); } });'
-        'show(new URLSearchParams(location.search).get("s") || "0A", false);'
-        '</script>'
+        + MOVE_JS.replace("__HOT__", _json.dumps(hot))
     )
     (OUT.parent / "move.html").write_text(move_html)
 
