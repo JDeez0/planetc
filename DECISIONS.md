@@ -10180,3 +10180,25 @@ It is an interactive single-file iOS-styled build using native form controls and
 - **Persistence** — state survives reload under `planetc.ios.v1`.
 
 Verified with headless Chromium: create with repeat/specific days/streak/custom penalty, empty-days toggle-off, goal stepper, duration and percentage sliders, save/detail/edit/delete, calendar marks/day events/drag-create/edit, shop purchase, reload persistence; no console errors. Decision count 426; check clean.
+
+---
+
+## 2026-12-16 — D-426 rejected; iOS app rebuilt faithful to the canonical screens (D-427)
+
+**Founder.** The first iOS-app attempt changed what was built ("System tab needs to be in the middle... contents of this tab are not even close... same goes for most of the 'ios app' attempt").
+
+**D-426 is superseded.** `ios-app/` has been rewritten from the canonical truth (`scripts/paper.py`, `samples/ghost/figures.json`, `scripts/mockup.js`, `design/graph.json`, DECISIONS through D-425), not from a generic iOS template. The old sheet, mockup, render pass and calendar lab remain untouched.
+
+**Now matching the canonical design:**
+- **Tab bar:** five columns in canonical order — Calendar, Plans, **System (centre)**, Shop, Profile — with the canonical hairline bar and glyph-only marks. Profile remains deferred (D-89).
+- **System (12A/16A/7C):** no heading, no grouped list, no shop rows. Black ground, `gen` chevron mark top centre → 5A, `W` tile + gold counter top-right, sun at (201, 298) r=37.8 with the canonical radial lighting, tilted orbit ellipse (rx 130, ry 54.6, −18°), planets r=25 from plan state (first at the canonical 311.955, 301.123), planet tap → 11A/11B card (title, description, Due/Goal line, gate, charge `W`). 7C greyed planet (saturate 0, opacity .5).
+- **Onboarding:** 0A wordmark, 1A premise copy, 2A "You're the star" + five colour discs, 3A/3B/3C dub sequence (sun, W diamond, drop, counter), 4A swipe-down copy + purple glow, 5A Gen intro copy + prompt, 5B typing with keyboard platter → 6A.
+- **Plan sheet 6A–6F:** canonical 320 × 500 form box at x=40, y=94 with `Color:` (10 swatches in the two-row canonical positions), `Gate?`, `Time?`, `charge`, `Description?`, `Title?` rows; title/description are real editable native text fields; save → 7A (planet born) → arc sequence → 7C → 12A.
+- **Panels 6G–6Z:** canonical panel shapes/titles/row layout/positions over the blurred sheet: 6H/6I Time with iOS segmented one time/repeat, due-date switch, live date/time values, Duration → 6T; **6J interactive mini calendar**, **6K three-column time wheel** (hour/minute/ampm, tappable), 6M/6L repeat with Specific day(s)? switch, Goal/Days row, Penalty, separate Streak box at y=574; 6Z days M T W T F S S with the empty-selection rule (3+ days initials, 1–2 names); 6N/6S penalty with working native percentage slider (10–90, value above) and switches; 6O goal wheel 1–7 + 6P units; 6G charge wheel 1–10; 6Q/R/W/X/U/V/Y gate add/reopen/remove flow; 6T durations.
+- **Plans 14A/B/C:** `Plans` + `new plan` capsule; full-width 80 pt rows from y=134 with disc, title, description, gate marks, `W` badge + charge; 14B disc/title/`details`; 14C rows Gate?/Time?/Duration/charge/score history → 18A.
+- **Calendar 15A/15B/15C:** `December` / `Dec 8` headers, Today capsule, Monday-first 7-column grid with today ring and plan-derived marks (pending/hit/missed), day timeline 15:00–24:00 with hour rules, event blocks (colour fill/stroke/bar, tick on hit), 20:00 now line; drag empty timeline to create (opens sheet prefilled); drag an event for time or duration → exact `Change time/duration for all events in the series?` prompt with yes/no applying, prompt scrim blocks underlying controls.
+- **Shop 17A/B:** total block with `W` tile + gold numeral (points derived from history), divider, log rows; empty `no throws yet.` — no invented products/purchases.
+- **Score history 18A/B:** disc + `score history`, dated rows with gold points, empty `no scores yet.`
+- **Connected state:** plans drive System planets, Plans rows, cards, calendar events/marks and details; history drives points shown on System and Shop; create/edit persists in localStorage.
+
+Verified headless: onboarding, sheet/panels (gate add/reopen/remove, repeat/days/empty rule, goal/charge wheels, time wheel, date picker, duration, penalty slider 50→70), save → 7A → arcs → 7C → 12A, five tabs with System centre, Plans/14B/14C/18A, calendar day events + drag-create + event move prompt, Shop, card 11A; no console errors, check clean.

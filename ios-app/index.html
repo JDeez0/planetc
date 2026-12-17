@@ -3,680 +3,1104 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{
- --bg:#000;--group:#1C1C1E;--group2:#2C2C2E;--sep:rgba(84,84,88,.6);--label:#FFF;
- --secondary:rgba(235,235,245,.6);--tertiary:rgba(235,235,245,.3);
- --blue:#0A84FF;--green:#30D158;--red:#FF453A;--orange:#FF9F0A;--gold:#FFD60A;--ink:#C9C9D2;
+ --ink:#C9C9D2;--muted:#9C9CA8;--faint:#5F5F6C;--gold:#E9CD8F;--hair:#2A2A33;
+ --blue:#0A84FF;--green:#30D158;--red:#FF453A;--warm:#DBAD8B;--sheetInk:#5E6B77;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:#08080C;color:#C9C9D2;font:14px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,sans-serif}
+html,body{margin:0;background:#08080C;color:var(--ink);font:17px/1.41 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,sans-serif}
 body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:22px 16px 40px}
-.top{width:402px;display:flex;align-items:baseline;gap:10px;margin:0 0 12px;color:#6E6E7A;font-size:12px}
-.top b{color:#F2F2F5;font-size:14px;font-weight:600}
-.top a{color:#8FB4FF;text-decoration:none;margin-left:auto}
-#phone{position:relative;width:402px;height:874px;background:var(--bg);border-radius:47px;overflow:hidden;
- box-shadow:0 0 0 1px #FFFFFF26,0 0 0 10px #111114,0 0 0 11px #2A2A30,0 30px 90px #000;color:var(--label)}
-#app{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg)}
-/* status bar + nav */
-.status{height:54px;flex:0 0 54px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 26px 6px;font-size:15px;font-weight:600}
-.status .right{display:flex;gap:5px;align-items:center;font-size:12px}
-.status svg{display:block}
-.screen{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding-bottom:100px}
-.screen::-webkit-scrollbar{width:0}
-.large{font-size:34px;line-height:41px;font-weight:700;letter-spacing:.2px;padding:6px 20px 10px}
-.navbar{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 12px}
-.navbar .title{font-size:17px;font-weight:600}
-.nav-btn{background:none;border:0;color:var(--blue);font:400 17px/1.2 inherit;padding:8px 8px;cursor:pointer;display:flex;align-items:center;gap:2px}
-.nav-btn:disabled{opacity:.3}
-.nav-btn.plain{color:var(--blue)}
-.section-head{font-size:13px;color:var(--secondary);text-transform:uppercase;letter-spacing:.4px;padding:16px 20px 6px}
-.group{background:var(--group);border-radius:12px;margin:0 16px 14px;overflow:hidden}
-.row{display:flex;align-items:center;gap:10px;min-height:46px;padding:10px 16px;position:relative;cursor:pointer;background:none;border:0;width:100%;color:var(--label);font:400 17px/1.25 inherit;text-align:left}
-.row + .row::before{content:"";position:absolute;top:0;left:16px;right:0;height:.5px;background:var(--sep)}
-.row .val{margin-left:auto;color:var(--secondary);font-size:17px;text-align:right}
-.row .chev{color:var(--tertiary);font-size:17px;margin-left:2px}
-.row.static{cursor:default}
-.row:active:not(.static){background:rgba(255,255,255,.06)}
-.row.danger{color:var(--red);justify-content:center}
-.sub{font-size:13px;color:var(--secondary);line-height:1.35}
-.empty{padding:44px 28px;text-align:center;color:var(--secondary);font-size:15px}
-.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:3px 10px;font-size:13px;color:var(--label);background:rgba(255,255,255,.04)}
-/* buttons */
-.btn{appearance:none;border:0;border-radius:12px;padding:13px 18px;font:600 17px/1.2 inherit;cursor:pointer;background:var(--group2);color:var(--label)}
-.btn.primary{background:var(--blue);color:#fff}
-.btn.danger{background:rgba(255,69,58,.16);color:var(--red)}
-.btn.small{padding:8px 12px;font-size:14px;border-radius:9px}
-.btn:active{filter:brightness(1.15)}
-.btn-row{display:flex;gap:10px;padding:4px 16px 16px}
-.btn-row .btn{flex:1}
-/* iOS switch */
-.switch{appearance:none;-webkit-appearance:none;width:51px;height:31px;border-radius:16px;background:#39393D;position:relative;cursor:pointer;transition:background .18s;margin-left:auto;flex:0 0 51px;border:0}
-.switch::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.35);transition:transform .18s}
-.switch:checked{background:var(--green)}
-.switch:checked::after{transform:translateX(20px)}
-/* segmented */
-.seg{display:flex;background:rgba(118,118,128,.24);border-radius:9px;padding:2px;margin:0 16px 14px}
-.seg button{flex:1;border:0;background:none;color:var(--label);font:500 13px/1.2 inherit;padding:7px 8px;border-radius:7px;cursor:pointer}
-.seg button.on{background:#636366;box-shadow:0 1px 3px rgba(0,0,0,.25)}
-/* native inputs iOS styled */
-input[type=text],input[type=date],input[type=time],textarea,select{font:400 17px/1.3 inherit;color:var(--label);background:var(--group2);border:0;border-radius:9px;padding:9px 11px;outline:none;width:100%;-webkit-appearance:none;appearance:none}
-select{background-image:linear-gradient(45deg,transparent 50%,var(--secondary) 50%),linear-gradient(135deg,var(--secondary) 50%,transparent 50%);background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:30px}
-textarea{resize:none;min-height:64px}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;cursor:pointer}
-input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:rgba(235,235,245,.24)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;margin-top:-12px;box-shadow:0 2px 6px rgba(0,0,0,.45)}
-input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:rgba(235,235,245,.24)}
-input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:#fff}
-.field{padding:11px 16px}
-.field label{display:block;font-size:13px;color:var(--secondary);margin-bottom:6px}
-.field .line{display:flex;align-items:center;gap:10px}
-.field .line .num{margin-left:auto;color:var(--secondary);font-variant-numeric:tabular-nums;min-width:54px;text-align:right}
-.stepper{display:inline-flex;align-items:center;border-radius:8px;overflow:hidden;background:var(--group2);flex:0 0 auto}
-.stepper button{width:38px;height:34px;border:0;background:none;color:var(--label);font-size:20px;cursor:pointer}
-.stepper button:active{background:rgba(255,255,255,.12)}
-.stepper span{min-width:34px;text-align:center;font-variant-numeric:tabular-nums}
-/* swatches */
-.swatches{display:flex;flex-wrap:wrap;gap:12px;padding:14px 16px}
-.swatch{width:32px;height:32px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;position:relative}
-.swatch.on{box-shadow:0 0 0 2px #000,0 0 0 3.5px #fff}
-/* days chips */
-.days{display:flex;justify-content:space-between;gap:4px;padding:12px 12px 14px}
-.day{flex:1;height:38px;border-radius:50%;border:1.5px solid rgba(255,255,255,.28);background:none;color:var(--label);font:500 13px/1 inherit;cursor:pointer}
-.day.on{background:var(--blue);border-color:var(--blue);color:#fff}
-/* tab bar */
-.tabbar{position:absolute;left:0;right:0;bottom:0;height:84px;padding:6px 6px 24px;background:rgba(22,22,24,.94);backdrop-filter:blur(18px);display:flex;border-top:.5px solid var(--sep);z-index:5}
-.tab{flex:1;border:0;background:none;color:rgba(235,235,245,.45);font:500 10px/1.2 inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:4px 0}
-.tab.on{color:var(--blue)}
-.tab svg{width:25px;height:25px;display:block}
-.homebar{position:absolute;left:50%;bottom:8px;width:134px;height:5px;border-radius:3px;background:#fff;opacity:.85;transform:translateX(-50%);z-index:8;pointer-events:none}
-/* lots of specific app bits */
-.sun-wrap{padding:8px 0 4px}
-.counter{text-align:center;font-size:13px;color:var(--secondary);padding:4px 0 8px}
-.counter b{color:var(--gold);font-size:17px}
-.system-svg{display:block;margin:0 auto;cursor:pointer}
-.plan-row .dot{width:30px;height:30px;border-radius:50%;flex:0 0 30px}
-.plan-row .name{font-size:17px;font-weight:500}
-.plan-row .meta{margin-left:auto;display:flex;align-items:center;gap:6px;color:var(--secondary);font-size:13px}
-.badge{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:50%;background:rgba(255,255,255,.12);font-size:11px;font-weight:600;color:var(--label)}
-.hero{display:flex;align-items:center;gap:14px;padding:8px 20px 14px}
-.hero .orb{width:54px;height:54px;border-radius:50%;box-shadow:inset -8px -10px 16px rgba(0,0,0,.35)}
-.hero h2{margin:0;font-size:26px;font-weight:700}
-/* calendar */
-.cal-bar{display:flex;align-items:center;justify-content:space-between;padding:0 12px 6px}
-.cal-bar .m{font-size:20px;font-weight:600}
-.cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);padding:0 8px 4px;color:var(--secondary);font-size:12px;text-align:center}
-.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:0 8px}
-.cal-cell{min-height:58px;border:0;background:none;color:var(--label);border-radius:10px;cursor:pointer;padding:4px 2px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative;font:400 16px/1.2 inherit}
-.cal-cell.dim{color:var(--tertiary)}
-.cal-cell.today{background:rgba(255,255,255,.09)}
-.cal-cell.sel{background:var(--blue);color:#fff}
-.cal-cell .dnum{width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:50%}
-.cal-cell .marks{display:flex;gap:2px;flex-wrap:wrap;justify-content:center;max-width:40px}
-.cal-cell .mk{width:5px;height:5px;border-radius:50%}
-.cal-cell .more{font-size:9px;color:var(--secondary)}
-.day-nav{display:flex;align-items:center;justify-content:space-between;padding:0 16px 4px}
-.day-nav .d{font-size:17px;font-weight:600}
-.timeline{position:relative;margin:4px 16px 16px;height:576px;border-radius:12px;background:var(--group);overflow:hidden;touch-action:none;user-select:none}
-.hour{position:absolute;left:0;right:0;border-top:.5px solid var(--sep)}
-.hour span{position:absolute;left:8px;top:-8px;font-size:10px;color:var(--tertiary);background:var(--group);padding:0 2px}
-.ev{position:absolute;left:56px;right:8px;border-radius:8px;padding:5px 8px;font-size:12px;line-height:1.25;overflow:hidden;border-left:3px solid #fff;color:#fff;cursor:pointer}
-.ev.past{opacity:.45;filter:grayscale(.7)}
-.ev b{font-weight:600;display:block;font-size:12.5px}
-.nowline{position:absolute;left:0;right:0;height:1.5px;background:var(--red);z-index:3;pointer-events:none}
-.nowline::before{content:"";position:absolute;left:48px;top:-3.5px;width:8px;height:8px;border-radius:50%;background:var(--red)}
-.drag-ghost{position:absolute;left:56px;right:8px;border:1.5px dashed var(--blue);border-radius:8px;background:rgba(10,132,255,.12);pointer-events:none}
-/* shop */
-.shop-row{display:flex;align-items:center;gap:12px;padding:12px 16px}
-.shop-row + .shop-row::before{content:"";position:absolute;top:0;left:16px;right:0;height:.5px;background:var(--sep)}
-.shop-row{position:relative}
-.shop-row .icon{width:36px;height:36px;border-radius:9px;background:rgba(255,214,10,.16);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:18px}
-/* sheet */
-#sheetLayer{position:absolute;inset:0;z-index:20;background:rgba(0,0,0,.55);display:none}
-#sheetLayer.on{display:block}
-.sheet{position:absolute;left:0;right:0;bottom:0;max-height:92%;background:#1C1C1E;border-radius:14px 14px 0 0;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 -10px 40px rgba(0,0,0,.5)}
-.grabber{width:36px;height:5px;border-radius:3px;background:rgba(235,235,245,.35);margin:7px auto 2px;flex:0 0 auto}
-.sheet-nav{display:flex;align-items:center;justify-content:space-between;padding:4px 12px 8px;flex:0 0 auto}
-.sheet-nav .t{font-size:17px;font-weight:600}
-.sheet-body{overflow-y:auto;padding-bottom:26px;-webkit-overflow-scrolling:touch}
-.sheet-body::-webkit-scrollbar{width:0}
-.sheet .section-head{padding-top:12px}
-.sheet .group{margin:0 14px 12px}
-.writeup{width:402px;margin:14px 0 0;color:#6E6E7A;font-size:12px;line-height:1.55}
-@media (max-width:460px){body{padding:0}#phone{width:100vw;height:100vh;border-radius:0;box-shadow:none}.top{display:none}.writeup{display:none}}
+.topbar{width:402px;display:flex;align-items:baseline;gap:10px;margin:0 0 12px;color:#6E6E7A;font-size:12px}
+.topbar b{color:#F2F2F5;font-size:14px}
+.topbar a{color:#8FB4FF;text-decoration:none;margin-left:auto}
+#phone{position:relative;width:402px;height:874px;background:#000;border-radius:47px;overflow:hidden;
+ box-shadow:0 0 0 1px #FFFFFF26,0 0 0 10px #111114,0 0 0 11px #2A2A30,0 30px 90px #000}
+#canvas{position:absolute;inset:0;width:402px;height:874px;overflow:hidden;background:#000;user-select:none}
+.screen{position:absolute;inset:0;width:402px;height:874px;overflow:hidden}
+/* typography pieces */
+.wordmark{position:absolute;font-size:28px;font-weight:600;letter-spacing:.2px;color:var(--ink);text-align:center}
+.copy{position:absolute;font-size:22px;line-height:1.41;color:var(--ink)}
+.copy.small{font-size:17px}
+.copy.muted{color:var(--muted)}
+.copy.faint{color:var(--faint)}
+.copy.big{font-size:28px}
+.copy.centre{text-align:center}
+.capsule{position:absolute;height:44px;border:0.5px solid var(--ink);border-radius:22px;background:transparent;color:var(--ink);
+ font:400 17px/1 inherit;padding:0 18px;cursor:pointer;display:flex;align-items:center;justify-content:center;letter-spacing:.1px}
+.capsule:active{background:rgba(255,255,255,.1)}
+.capsule.fill{background:var(--ink);color:#000}
+.glow{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none}
+/* Onboarding art */
+.sun{position:absolute;width:75.6px;height:75.6px;border-radius:50%;left:163.2px;top:260.2px;
+ background:radial-gradient(circle at 38% 32%,#D9F29B 0%,#7CC8F8 32%,#3D8FF0 62%,#1B3A8F 100%);
+ box-shadow:0 0 26px rgba(91,141,239,.45),0 0 0 .5px rgba(91,141,239,.9);}
+.Wtile{display:inline-flex;align-items:center;justify-content:center;background:#83838C;color:#111;font-weight:700;border-radius:4px}
+.counter{position:absolute;top:74px;right:42px;display:flex;align-items:center;gap:8px;font-size:22px;color:var(--gold);font-weight:500}
+.counter .Wtile{width:20px;height:20px;font-size:12px;border-radius:4px}
+.genmark{position:absolute;left:150px;top:14px;width:112px;height:52px;background:none;border:0;color:var(--sheetInk);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:400 22px/1 inherit}
+.genmark svg{display:block}
+.genmark:active{opacity:.7}
+/* tab bar canonical: five columns, System centre */
+.tabbar{position:absolute;left:0;right:0;top:756px;height:84px;display:flex;z-index:5;background:#000;border-top:.5px solid var(--hair)}
+.tab{flex:1;border:0;background:none;color:var(--sheetInk);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font:400 11px/1.1 inherit;opacity:.45;cursor:pointer;padding:0}
+.tab.on{opacity:1}
+.tab svg{display:block}
+.tab:active{opacity:.8}
+/* swing gesture areas */
+.gesture-top{position:absolute;left:0;top:0;width:402px;height:520px;z-index:2;background:transparent;border:0;cursor:pointer}
+.gesture-bottom{position:absolute;left:0;top:520px;width:402px;height:354px;z-index:2;background:transparent;border:0;cursor:pointer}
+/* System */
+.sun-system{z-index:4;pointer-events:none;position:absolute;left:163.2px;top:260.2px;width:75.6px;height:75.6px;border-radius:50%;
+ background:radial-gradient(circle at 38% 32%,#D9F29B 0%,#7CC8F8 32%,#3D8FF0 62%,#1B3A8F 100%);
+ box-shadow:0 0 24px rgba(91,141,239,.45),0 0 0 .5px rgba(91,141,239,.9);}
+.orbit{position:absolute;left:0;top:0;pointer-events:none}
+.planet-btn{position:absolute;border:0;padding:0;background:none;cursor:pointer;border-radius:50%}
+.planet-orb{border-radius:50%;box-shadow:inset -7px -8px 12px rgba(0,0,0,.35),inset 4px 4px 8px rgba(255,255,255,.25),0 0 0 .5px rgba(60,20,15,.8)}
+.dubW{position:absolute;left:117px;top:714px;width:168px;height:120px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.dubW svg{display:block}
+/* planet card 11A/11B */
+.card-overlay{position:absolute;inset:0;z-index:30;background:rgba(0,0,0,.55);backdrop-filter:blur(10px)}
+.planet-card{position:absolute;left:40px;top:274px;width:320px;border-radius:20px;background:rgba(20,20,24,.96);border:.5px solid rgba(219,173,139,.55);padding:20px;font-size:20px;line-height:40px;color:var(--ink);cursor:pointer}
+.planet-card .ch{position:absolute;right:18px;top:18px;display:flex;align-items:center;gap:8px;font-size:22px}
+.planet-card .Wtile{width:20px;height:20px;font-size:12px}
+/* Plans 14A/B/C */
+.hdr-title{position:absolute;left:40px;top:46px;font-size:28px;line-height:36px;font-weight:500;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.plan-list{position:absolute;left:0;top:134px;width:402px}
+.plan-row{position:relative;display:block;width:402px;height:80px;background:none;border:0;padding:0;color:var(--ink);cursor:pointer;text-align:left}
+.plan-row:active{background:rgba(255,255,255,.04)}
+.plan-row .hair{position:absolute;left:0;right:0;top:0;height:.5px;background:var(--hair)}
+.plan-row .disc{position:absolute;left:40px;top:26px;width:28px;height:28px;border-radius:50%}
+.plan-row .pt{position:absolute;left:88px;top:13px;font-size:22px;line-height:28px}
+.plan-row .pd{position:absolute;left:88px;top:44px;font-size:17px;line-height:22px;color:var(--muted)}
+.plan-row .right{position:absolute;right:42px;top:26px;display:flex;align-items:center;gap:10px;font-size:22px;color:var(--gold)}
+.plan-row .Wtile{width:20px;height:20px;font-size:12px;background:#83838C;color:#111}
+.detail-rows{position:absolute;left:0;top:152px;width:402px}
+.detail-row{position:relative;display:flex;align-items:center;height:80px;width:402px;padding:0 42px 0 40px;font-size:22px;color:var(--ink);background:none;border:0;cursor:pointer;text-align:left}
+.detail-row .lab{width:130px;color:var(--muted)}
+.detail-row .val{margin-left:auto;text-align:right}
+.detail-row .hair{position:absolute;left:0;right:0;top:0;height:.5px;background:var(--hair)}
+/* Score history 18A/B */
+.hist-head{position:absolute;left:40px;top:60px;width:28px;height:28px;border-radius:50%;border:0;padding:0;cursor:pointer}
+.hist-title{position:absolute;left:0;top:54px;width:402px;text-align:center;font-size:28px;line-height:36px;color:var(--ink);pointer-events:none}
+.hist-row{position:relative;display:flex;align-items:center;height:72px;width:402px;padding:0 42px 0 40px;font-size:22px;color:var(--ink)}
+.hist-row .pts{margin-left:auto;width:120px;text-align:right;color:var(--gold)}
+.hist-row .hair{position:absolute;left:0;right:0;top:0;height:.5px;background:var(--hair)}
+/* Shop 17A/B */
+.shop-total{position:absolute;left:0;top:182px;width:402px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:64px;line-height:1;color:var(--gold);font-weight:300}
+.shop-total .Wtile{width:32px;height:32px;font-size:18px;border-radius:5.6px;background:#83838C;color:#111}
+.shop-div{position:absolute;left:40px;top:268px;width:320px;height:.5px;background:var(--hair)}
+.shop-row{position:relative;display:flex;align-items:center;height:64px;width:402px;padding:0 42px 0 40px;font-size:22px;color:var(--ink)}
+.shop-row .pts{margin-left:auto;width:100px;text-align:right;color:var(--gold)}
+.shop-row .hair{position:absolute;left:0;right:0;top:0;height:.5px;background:var(--hair)}
+/* Calendar 15A */
+.today-cap{position:absolute;right:42px;top:51.7px;height:44px}
+.month-title{position:absolute;left:40px;top:46px;font-size:28px;line-height:36px;color:var(--ink)}
+.month-arrows{position:absolute;right:150px;top:54px;display:flex;gap:10px}
+.month-arrows button{border:0;background:none;color:var(--muted);font-size:22px;cursor:pointer;padding:0 4px}
+.weekdays{position:absolute;left:12px;top:116px;width:378px;display:grid;grid-template-columns:repeat(7,54px);font-size:17px;color:var(--muted);text-align:center}
+.cal-month{position:absolute;left:12px;top:160px;width:378px;display:grid;grid-template-columns:repeat(7,54px);grid-auto-rows:54px}
+.cal-day{position:relative;border:0;background:none;color:var(--ink);font:400 22px/1 inherit;cursor:pointer;padding:0;text-align:center}
+.cal-day .num{position:absolute;left:0;right:0;top:8px;line-height:26px}
+.cal-day.weekend{color:var(--muted)}
+.cal-day.dim{color:var(--faint)}
+.cal-day.today .num{width:31px;height:31px;line-height:31px;left:11.5px;top:5.5px;border-radius:50%;border:.5px solid var(--ink)}
+.cal-day .marks{position:absolute;left:0;right:0;top:41px;display:flex;justify-content:center;align-items:center;gap:3.5px}
+.mk{width:4px;height:4px;border-radius:50%;display:inline-block;position:relative}
+.mk.hit::after{content:"";position:absolute;left:1px;top:-2px;width:4px;height:2px;border-left:1px solid #000;border-bottom:1px solid #000;transform:rotate(-45deg)}
+.mk.miss{background:transparent!important;box-shadow:inset 0 0 0 1px currentColor;width:5px;height:5px}
+.cal-more{font-size:14px;color:var(--muted)}
+/* Day view 15B/C */
+.day-timeline{position:absolute;left:0;top:140px;width:402px;height:560px;touch-action:none}
+.day-hour{position:absolute;left:64px;width:296px;height:.5px;background:var(--hair)}
+.day-hour span{position:absolute;left:-64px;width:56px;top:-9px;font-size:17px;color:var(--muted);text-align:right}
+.day-ev{position:absolute;left:70px;width:286px;border-radius:8px;border:.5px solid;padding:2px 12px 2px 12px;font-size:17px;line-height:22px;color:var(--ink);cursor:pointer;overflow:hidden}
+.day-ev .bar{position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:8px 0 0 8px}
+.day-ev .tick{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:17px}
+.nowline{position:absolute;left:64px;width:296px;height:1.2px;background:var(--ink);opacity:.85;pointer-events:none}
+.nowline::before{content:"";position:absolute;left:-3px;top:-2.4px;width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.drag-ghost{position:absolute;left:70px;width:286px;border:1px dashed var(--warm);border-radius:8px;background:rgba(219,173,139,.1);pointer-events:none}
+.drag-label{position:absolute;left:70px;font-size:17px;color:var(--warm);pointer-events:none}
+/* Prompts 15D/E/F */
+.prompt-layer{position:absolute;inset:0;z-index:40;display:flex;align-items:flex-start;justify-content:center}
+.prompt-scrim{position:absolute;inset:0;background:rgba(0,0,0,.55);border:0;padding:0}
+.prompt-box{position:absolute;left:40px;top:328px;width:320px;height:220px;border-radius:20px;background:rgba(35,27,22,.96);border:.5px solid var(--warm);z-index:2}
+.prompt-q{position:absolute;left:0;top:30px;width:320px;text-align:center;font-size:22px;line-height:1.3;white-space:pre-line;color:var(--ink)}
+.prompt-btn{position:absolute;top:152px;width:128px;height:44px}
+.prompt-btn.yes{left:24px}.prompt-btn.no{left:168px}
+/* Sheet 6A-6F */
+.sheet-bg{position:absolute;inset:0;z-index:10;background:linear-gradient(180deg,#08080b 0%,#000 100%)}
+.sheet-bg.blurred .formbox{filter:blur(9px) saturate(.7);opacity:.5;transform:scale(1.06)}
+.sheet-bg.blurred .save-cap{opacity:.25}
+.sheet-bg.blurred .panel-outside{pointer-events:none}
+.sheet-blur{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 20%,rgba(219,173,139,.09),transparent 60%);filter:blur(0)}
+.formbox{position:absolute;left:40px;top:94px;width:320px;height:500px;border-radius:20px;background:rgba(20,20,22,.9);border:.5px solid var(--swatch,#DBAD8B);overflow:hidden}
+.srow{position:absolute;left:0;width:320px;height:80px;display:flex;align-items:center;padding:0 20px;font-size:22px}
+.srow .slab{color:var(--muted);flex:0 0 auto}
+.srow .sval{margin-left:auto;text-align:right;color:var(--ink);white-space:nowrap}
+.srow .sval.muted{color:var(--muted)}
+.srow .hair{position:absolute;left:0;right:0;top:0;height:.5px;background:rgba(255,255,255,.09)}
+.srow input{background:none;border:0;outline:none;color:var(--ink);font:inherit;text-align:center;width:100%;height:100%;padding:0}
+.srow input::placeholder{color:var(--muted)}
+.srow.title-row input{font-size:28px}
+.srow.desc-row input{font-size:17px}
+.swatch-grid{position:absolute;left:0;top:0;width:320px;height:100px}
+.sw{position:absolute;width:28px;height:28px;border-radius:50%;border:0;padding:0;cursor:pointer}
+.sw.on{box-shadow:0 0 0 2px #141416,0 0 0 3.5px var(--ink)}
+.save-cap{position:absolute;right:42px;top:714px;height:44px}
+.hairline{position:absolute;height:.5px;background:var(--hair)}
+/* Panels 6G-6Z */
+.panel-layer{position:absolute;inset:0;z-index:20}
+.panel-outside{position:absolute;inset:0;background:rgba(0,0,0,.28);border:0;padding:0}
+.panel-bgblur{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,rgba(219,173,139,.12),transparent 70%)}
+.panel{position:absolute;left:40px;width:320px;border-radius:20px;background:rgba(15,14,14,.98);border:.5px solid var(--swatch,#DBAD8B);overflow:hidden;z-index:2}
+.panel .back,.datepanel .back{position:absolute;left:2px;top:8px;width:48px;height:52px;border:0;background:none;color:var(--ink);font-size:30px;font-weight:200;cursor:pointer;z-index:3}
+.prow{position:relative;display:flex;align-items:center;height:80px;padding:0 20px;font-size:22px;color:var(--ink)}
+.prow.padl{padding-left:54px}
+.prow .hair{position:absolute;left:0;right:0;top:0;height:.5px;background:rgba(255,255,255,.09)}
+.ptitle{position:relative;height:80px;display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--ink)}
+.ptitle .hair{position:absolute;left:0;right:0;bottom:0;height:.5px;background:rgba(255,255,255,.09)}
+.prow .val{margin-left:auto;color:var(--ink)}
+.prow .val.muted{color:var(--muted)}
+.prow .lab-m{color:var(--muted)}
+.opt{position:relative;height:80px;display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--ink);background:none;border:0;width:100%;cursor:pointer;text-align:center}
+.opt:active{background:rgba(255,255,255,.06)}
+.opt.off{opacity:.35;cursor:default}
+.opt .hair{position:absolute;left:0;right:0;top:0;height:.5px;background:rgba(255,255,255,.09)}
+.optsub{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--tertiary,#5F5F6C);font-size:22px}
+/* iOS switch inside panels/sheet */
+.ios-sw{appearance:none;-webkit-appearance:none;margin-left:auto;width:51px;height:31px;border-radius:16px;background:#39393D;position:relative;cursor:pointer;transition:background .15s;border:0;flex:0 0 51px}
+.ios-sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 2px 4px rgba(0,0,0,.35)}
+.ios-sw:checked{background:#30D158}
+.ios-sw:checked::after{transform:translateX(20px)}
+/* segmented control inside Time panel */
+.ios-seg{display:flex;background:rgba(118,118,128,.24);border-radius:9px;padding:2px;width:100%}
+.ios-seg button{flex:1;border:0;background:none;color:var(--ink);font:500 15px/1.2 inherit;padding:8px 0;border-radius:7px;cursor:pointer}
+.ios-seg button.on{background:#636366}
+/* panel pills */
+.ppill{display:inline-flex;align-items:center;gap:8px;border:.5px solid var(--ink);border-radius:999px;padding:5px 14px;font-size:20px;color:var(--ink)}
+.ppill .x{font-size:16px;cursor:pointer;opacity:.8}
+.ppill.empty{border-color:rgba(255,255,255,.18);color:var(--muted)}
+/* days row 6Z */
+.days-row{display:flex;align-items:center;justify-content:space-between;height:80px;padding:0 10px}
+.daydot{width:42px;height:48px;border:0;background:none;color:#70707A;font:400 22px/1 inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;position:relative}
+.daydot.on{color:var(--ink)}
+.daydot.on::before{content:"";position:absolute;left:6px;top:9px;width:30px;height:30px;border-radius:50%;border:1px solid var(--ink)}
+/* goal / charge wheel */
+.wheel-row{display:flex;align-items:center;height:80px;padding:0 20px;position:relative;font-size:22px}
+.wheel-col{display:flex;flex-direction:column;align-items:center;justify-content:center;width:50px;height:80px;position:relative;cursor:pointer}
+.wheel-col .above,.wheel-col .below{position:absolute;left:0;right:0;text-align:center;color:var(--ink);opacity:.78;font-size:22px;line-height:22px}
+.wheel-col .above{top:5px}.wheel-col .below{bottom:5px}
+.wheel-col .mid{position:absolute;left:0;right:0;top:29px;text-align:center;font-size:22px;line-height:22px;color:var(--ink)}
+.wheel-col .hit-top{position:absolute;left:0;right:0;top:0;height:40px;border:0;background:none;cursor:pointer}
+.wheel-col .hit-bot{position:absolute;left:0;right:0;bottom:0;height:40px;border:0;background:none;cursor:pointer}
+.time-per{margin-left:10px;color:var(--ink)}
+.unit-btn{margin-left:auto;background:none;border:0;color:var(--muted);font:400 22px/1 inherit;cursor:pointer}
+/* custom penalty 6S */
+.slider-row{position:relative;height:100px;padding:0 20px}
+.slider-row .sval2{position:absolute;left:0;right:0;top:6px;text-align:center;font-size:22px;color:var(--ink)}
+.slider-row input[type=range]{-webkit-appearance:none;appearance:none;position:absolute;left:20px;right:20px;top:36px;width:calc(100% - 40px);height:32px;background:transparent;cursor:pointer;margin:0}
+.slider-row input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(201,201,210,.45);border-radius:1px}
+.slider-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#E9E9EE;margin-top:-12px;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.slider-row input[type=range]::-moz-range-track{height:2px;background:rgba(201,201,210,.45)}
+.slider-row input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#E9E9EE}
+/* date picker 6J */
+.datepanel{position:absolute;left:33px;width:336px;border-radius:20px;background:rgba(16,15,16,.95);border:.5px solid var(--swatch,#DBAD8B);z-index:2;overflow:hidden}
+.monthnav{height:50px;display:flex;align-items:center;justify-content:center;gap:14px;font-size:22px}
+.monthnav button{border:0;background:none;color:var(--ink);font-size:24px;cursor:pointer;padding:0 10px}
+.weekrow{display:grid;grid-template-columns:repeat(7,1fr);height:36px;align-items:center;text-align:center;color:var(--ink);opacity:.78;font-size:20px}
+.mgrid{display:grid;grid-template-columns:repeat(7,1fr);padding:0 6px 12px}
+.mgrid button{height:38px;border:0;background:none;color:var(--ink);font:400 20px/1 inherit;cursor:pointer;position:relative}
+.mgrid button.dim{color:var(--faint)}
+.mgrid button.sel::after{content:"";position:absolute;left:50%;top:50%;width:32px;height:32px;border-radius:50%;border:1px solid var(--ink);transform:translate(-50%,-50%)}
+.mgrid button.today::before{content:"";position:absolute;left:50%;top:50%;width:32px;height:32px;border-radius:50%;border:1px solid var(--ink);opacity:.45;transform:translate(-50%,-50%)}
+/* time picker 6K */
+.timetime{font-size:22px;color:var(--ink);background:rgba(255,255,255,.06);border:0;border-radius:8px;padding:8px 12px;text-align:center;margin-left:auto;color-scheme:dark}
+/* 5B fake keyboard */
+.kb{position:absolute;left:0;top:546px;width:402px;height:328px;background:#222223;border-top:.5px solid #333}
+.kb .sugg{height:52px;display:flex;align-items:center;justify-content:center;gap:26px;color:#C9C9D2;font-size:15px;border-bottom:.5px solid #2c2c2c}
+.kb .krow{display:flex;justify-content:center;gap:6px;margin-top:11px}
+.kb .key{width:33.5px;height:43px;border-radius:5px;background:#6B6B6B;color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center}
+.kb .key.wide{width:92px;background:#474747}
+.kb .key.space{width:191px;background:#474747}
+.kb .key.ret{width:93px;background:#474747}
+.gen-input{position:absolute;left:81px;top:495px;width:240px;border:0;border-bottom:1.5px solid #7B7CFF;background:transparent;color:var(--ink);font:400 17px/1.4 inherit;text-align:center;outline:none;padding:4px 0}
+.gen-input::placeholder{color:var(--muted)}
+.gen-send{position:absolute;right:70px;top:483px;border:0;background:none;color:var(--blue);font:400 17px/1 inherit;cursor:pointer}
 </style>
 
-<div class="top"><b>iOS app</b><span>new build — native controls, connected</span><a href="../">← home</a></div>
-<div id="phone">
-  <div id="app">
-    <div class="status"><span>9:41</span><span class="right">
-      <svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx=".5" fill="#fff"/><rect x="4.5" y="5" width="3" height="6" rx=".5" fill="#fff"/><rect x="9" y="2.5" width="3" height="8.5" rx=".5" fill="#fff"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="#fff"/></svg>
-      <svg width="24" height="12" viewBox="0 0 24 12"><rect x=".5" y=".5" width="20" height="11" rx="3" fill="none" stroke="#fff" opacity=".5"/><rect x="2" y="2" width="15" height="8" rx="1.6" fill="#fff"/><rect x="21.5" y="4" width="2" height="4" rx="1" fill="#fff" opacity=".5"/></svg>
-    </span></div>
-    <div id="screen" class="screen"></div>
-  </div>
-  <button class="build-btn" id="newBtn" style="display:none"></button>
-  <div class="tabbar" id="tabbar"></div>
-  <div class="homebar"></div>
-  <div id="sheetLayer"><div class="sheet" id="sheet"></div></div>
-</div>
-<p class="writeup">Native-style build — real switches, sliders, date/time pickers, steppers, segmented controls and sheets. Every control is live; state persists on this device.</p>
+<div class="topbar"><b>iOS app</b><span>canonical screens · native controls</span><a href="../">← home</a></div>
+<div id="phone"><div id="canvas"></div></div>
 
 <script>
 (function(){
 "use strict";
 const $ = s => document.querySelector(s);
-const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KEY = "planetc.ios.v1";
-const TODAY = "2026-12-08";
-const SWATCHES = ["#DBAD8B","#6196BD","#4C9690","#50976F","#88A85D","#8F75B6","#B0739E","#B9687B","#CE956C","#C38A50"];
-const DAY_NAMES = ["mon","tues","wed","thurs","fri","sat","sun"];
-const DAY_INITIALS = ["M","T","W","T","F","S","S"];
-const DURATIONS = [15,30,45,60,90,120];
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY="planetc.ios.canon.v1";
+const TODAY="2026-12-08";
+const SWATCHES=["#DBAD8B","#6196BD","#4C9690","#50976F","#88A85D","#8F75B6","#B0739E","#B9687B","#CE956C","#C38A50"];
+const SW_POS=[[162,127],[194,127],[226,127],[258,127],[290,127],[146,161],[178,161],[210,161],[242,161],[274,161]];
+const PLANET_COLOURS=["#5B8DEF","#38BDB2","#A8CE5A","#F0B44C","#E5739B"];
+const DAY_NAMES=["mon","tues","wed","thurs","fri","sat","sun"];
+const DAY_INITIALS=["M","T","W","T","F","S","S"];
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseIso=s=>new Date(s+"T12:00:00");
+const dow=d=>(d.getDay()+6)%7;
 
 function seed(){
   return {
-    screen:"system", tab:"system", stack:[], selectedDate:TODAY, calMode:"month",
-    selectedPlan:null, editId:null, sheet:null, draft:null,
-    points:2, spent:[],
+    screen:"0A", prev:"0A", userColor:"#5B8DEF",
     plans:[
-      {id:1,title:"study",desc:"read one chapter",colour:"#6196BD",gates:["camera"],timeMode:"repeat",dueDate:"2026-12-08",dueTime:"23:59",duration:45,specificDays:false,days:[0,2],streak:true,goalCount:7,goalUnit:"week",penalty:"all lost",customDay:false,customPct:true,customPctValue:25,charge:1},
-      {id:2,title:"math",desc:"",colour:"#DBAD8B",gates:["comment","score"],timeMode:"one-time",dueDate:"2026-12-08",dueTime:"20:00",duration:60,specificDays:false,days:[0,2],streak:false,goalCount:1,goalUnit:"week",penalty:"custom",customDay:false,customPct:true,customPctValue:25,charge:2}
-    ]
+      {id:1,title:"study",desc:"math",colour:"#DBAD8B",gates:["camera"],timeMode:"one-time",due:true,dueDate:"2026-12-08",dueTime:"21:15",duration:45,charge:1,penalty:"all lost",goalCount:1,goalUnit:"week",specificDays:false,days:[0,2],streak:false,customDay:false,customPct:true,customPctValue:50},
+      {id:2,title:"math",desc:"study",colour:"#6196BD",gates:["score"],timeMode:"repeat",due:true,dueDate:"2026-12-08",dueTime:"19:30",duration:60,charge:7,penalty:"all lost",goalCount:1,goalUnit:"day",specificDays:false,days:[0,2],streak:false,customDay:false,customPct:true,customPctValue:50}
+    ],
+    history:[
+      {date:"Dec 8",label:"study",pts:2},
+      {date:"Dec 7",label:"math",pts:1},
+      {date:"Dec 6",label:"sun",pts:4}
+    ],
+    selectedPlan:1, sheet:null, panel:null, panelStack:[], prompt:null,
+    selectedDate:TODAY, calMonth:11, calYear:2026, calMode:"month", cardPlan:null,
+    genText:"", afterSaveId:null, newPlanJustBorn:false, dragGhost:null
   };
 }
 let S;
-try{ S = JSON.parse(localStorage.getItem(KEY)) || seed(); }catch(_){ S = seed(); }
-if(!S.plans || !Array.isArray(S.plans)) S = seed();
+try{ S=JSON.parse(localStorage.getItem(KEY))||seed(); }catch(_){ S=seed(); }
+if(!S.plans) S=seed();
+if(S.sheet || S.panel) { S.sheet=null; S.panel=null; }
+save();
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(_){} }
-
-// ---------- helpers ----------
-const pad = n => String(n).padStart(2,"0");
-const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
-const parseIso = s => new Date(s+"T12:00:00");
-const dayIdx = d => (d.getDay()+6)%7; // Monday=0
-const monthName = d => d.toLocaleDateString("en-US",{month:"long"});
-const dayNameShort = d => d.toLocaleDateString("en-US",{weekday:"short"});
-const hhmm = n => `${pad(Math.floor(n/60))}:${pad(n%60)}`;
-const suffix = h => h < 12 ? "am" : "pm";
-const fmtTime = t => { const [h,m]=t.split(":").map(Number); const h12 = h%12 === 0 ? 12 : h%12; return `${h12}:${pad(m)} ${suffix(h)}`; };
-const fmtDate = s => { const d=parseIso(s); return `${d.getMonth()+1}/${d.getDate()}/${d.getFullYear()}`; };
-const dayLabel = days => { const ds=[...days].sort((a,b)=>a-b); if(!ds.length) return "—"; if(ds.length<3) return ds.map(i=>DAY_NAMES[i]).join(", "); return ds.map(i=>DAY_INITIALS[i]).join(" "); };
-const scheduleText = p => {
-  if(p.timeMode === "one-time") return `${fmtDate(p.dueDate)} · ${fmtTime(p.dueTime)}`;
-  let txt = p.specificDays ? dayLabel(p.days) : `${p.goalCount||1}x per ${p.goalUnit}`;
-  if(p.streak) txt = "🔥 " + txt;
-  return txt;
-};
-const minutesOf = t => { const [h,m]=t.split(":").map(Number); return h*60+m; };
-
+function points(){ return S.history.reduce((a,h)=>a+h.pts,0); }
+function nextId(){ return Math.max(0,...S.plans.map(p=>p.id))+1; }
+function fmtTime(t){ const [h,m]=String(t).split(":").map(Number); const h12=h%12===0?12:h%12; return `${h12}:${pad(m)} ${h<12?"am":"pm"}`; }
+function fmtDateShort(s){ const d=parseIso(s); return d.toLocaleDateString("en-US",{month:"short",day:"numeric"}); }
+function dayLabel(days){ const ds=[...days].sort((a,b)=>a-b); if(!ds.length) return "—"; if(ds.length<3) return ds.map(i=>DAY_NAMES[i]).join(", "); return ds.map(i=>DAY_INITIALS[i]).join(" "); }
+function timeValue(d){
+  let v;
+  if(d.timeMode==="repeat"){
+    if(!d.specificDays) v=`${d.goalCount||1}x per ${d.goalUnit}`;
+    else v=dayLabel(d.days||[]);
+  } else {
+    v = (d.due===false) ? "anytime" : `${fmtDateShort(d.dueDate)} · ${fmtTime(d.dueTime)}`;
+  }
+  if(d.streak) v="🔥 "+v;
+  return v;
+}
+function newDraft(){
+  return {title:"",desc:"",colour:"#DBAD8B",gates:[],timeMode:"one-time",due:true,dueDate:"2026-12-08",dueTime:"23:59",duration:30,charge:1,penalty:"all lost",goalCount:1,goalUnit:"week",specificDays:false,days:[0,2],streak:false,customDay:false,customPct:true,customPctValue:50};
+}
+function scheduleText(p){
+  if(p.timeMode==="one-time") return `${fmtDateShort(p.dueDate)} · ${fmtTime(p.dueTime)}`;
+  let t=p.specificDays?dayLabel(p.days||[]):`${p.goalCount||1} time${(p.goalCount||1)>1?"s":""} per ${p.goalUnit}`;
+  if(p.streak) t="🔥 "+t;
+  return t;
+}
 function eventsForDate(dateIso){
-  const d = parseIso(dateIso), dow = dayIdx(d), out = [];
+  const d=parseIso(dateIso), w=dow(d), out=[];
   for(const p of S.plans){
-    let hit = false;
-    if(p.timeMode === "one-time") hit = p.dueDate === dateIso;
-    else {
-      if(p.specificDays) hit = p.days.includes(dow);
-      else if(p.goalUnit === "day") hit = true;
-      else if(p.goalUnit === "week") hit = dayIdx(parseIso(p.dueDate)) === dow;
-      else if(p.goalUnit === "month") hit = parseIso(p.dueDate).getDate() === d.getDate();
-      else if(p.goalUnit === "year") hit = p.dueDate.slice(5) === dateIso.slice(5);
-    }
-    if(hit) out.push({plan:p, time:p.dueTime, duration:p.duration});
+    let hit=false;
+    if(p.timeMode==="one-time") hit=p.dueDate===dateIso;
+    else if(p.specificDays) hit=(p.days||[]).includes(w);
+    else if(p.goalUnit==="day") hit=true;
+    else if(p.goalUnit==="week") hit=dow(parseIso(p.dueDate))===w;
+    else if(p.goalUnit==="month") hit=parseIso(p.dueDate).getDate()===d.getDate();
+    else if(p.goalUnit==="year") hit=p.dueDate.slice(5)===dateIso.slice(5);
+    if(hit) out.push(p);
   }
-  return out.sort((a,b)=>a.time.localeCompare(b.time));
-}
-function marksForDate(dateIso){
-  const evs = eventsForDate(dateIso);
-  return evs.slice(0,4).map(e=>e.plan.colour);
+  return out.sort((a,b)=>(a.dueTime||"").localeCompare(b.dueTime||""));
 }
 
-// ---------- tab bar ----------
-const TABS = [
-  ["system","System",'<circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="19.5" cy="6.5" r="2.2" fill="currentColor"/><ellipse cx="12" cy="12" rx="10" ry="4.6" fill="none" stroke="currentColor" stroke-width="1.3" transform="rotate(-25 12 12)"/>'],
-  ["plans","Plans",'<rect x="4" y="5" width="16" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="4" y="13" width="16" height="6" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/>'],
-  ["calendar","Calendar",'<rect x="3.5" y="4.5" width="17" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 9.5h17M8 3v3M16 3v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'],
-  ["shop","Shop",'<path d="M5 8h14l-1 12H6L5 8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 8a3 3 0 016 0" fill="none" stroke="currentColor" stroke-width="1.7"/>']
-];
-function renderTabs(){
-  $("#tabbar").innerHTML = TABS.map(([id,label,icon]) => `<button class="tab ${S.tab===id?'on':''}" data-act="tab:${id}">
-    <svg viewBox="0 0 24 24">${icon}</svg><span>${label}</span></button>`).join("");
+// ---------- icons ----------
+const GLYPH={
+  calendar:`<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="4.5" width="16" height="14" rx="2"/><path d="M3 8.5h16M7 3v3M15 3v3"/></svg>`,
+  plans:`<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="3" width="16" height="7" rx="2"/><rect x="3" y="12" width="16" height="7" rx="2"/></svg>`,
+  system:`<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1"><circle cx="11" cy="11" r="7.5"/><circle cx="11" cy="11" r="2.6"/></svg>`,
+  shop:`<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1"><rect x="4" y="6" width="14" height="12" rx="2"/><path d="M8 6a3 3 0 016 0"/></svg>`,
+  profile:`<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1"><circle cx="11" cy="8" r="3.2"/><path d="M4.5 18c1-3.4 3.5-5 6.5-5s5.5 1.6 6.5 5"/></svg>`
+};
+function tabbarHTML(active){
+  const order=[["calendar","Calendar"],["plans","Plans"],["system","System"],["shop","Shop"],["profile","Profile"]];
+  return `<div class="tabbar">${order.map(([id,label])=>`<button class="tab ${active===id?'on':''}" data-act="tab:${id}">${GLYPH[id]}<span>${label}</span></button>`).join("")}</div>`;
+}
+function counterHTML(){
+  return `<div class="counter"><span class="Wtile">W</span><span>${points()}</span></div>`;
+}
+function genMarkHTML(){
+  return `<button class="genmark" data-act="go:5A"><svg width="15" height="8" viewBox="0 0 15 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M1 7l6.5-6L14 7"/></svg><span>gen</span></button>`;
+}
+function planetPositions(n){
+  const list=[];
+  const rx=130, ry=54.6, rot=-18*Math.PI/180;
+  const a0=40.3*Math.PI/180;
+  for(let i=0;i<n;i++){
+    if(i===0){ list.push([311.955,301.123]); continue; }
+    const a=a0 + i*(2*Math.PI/n);
+    const x0=rx*Math.cos(a), y0=ry*Math.sin(a);
+    list.push([201 + x0*Math.cos(rot) - y0*Math.sin(rot), 298 + x0*Math.sin(rot) + y0*Math.cos(rot)]);
+  }
+  return list;
+}
+function sunSystemHTML(){
+  return `<div class="sun-system"></div>`;
+}
+function orbitPlanetsHTML(interactive){
+  const n=S.plans.length;
+  if(!n) return "";
+  const pos=planetPositions(n);
+  const orbit=`<svg class="orbit" width="402" height="874" viewBox="0 0 402 874"><ellipse cx="201" cy="298" rx="130" ry="54.6" transform="rotate(-18 201 298)" fill="none" stroke="#5F5F6C" stroke-opacity=".16" stroke-width=".5"/></svg>`;
+  const planets=pos.map(([x,y],i)=>{
+    const p=S.plans[i]; const r=25;
+    return `<button class="planet-btn" data-act="${interactive?`planet:${p.id}`:''}" style="left:${x-r}px;top:${y-r}px;width:${2*r}px;height:${2*r}px;z-index:3">
+      <span class="planet-orb" style="display:block;width:${2*r}px;height:${2*r}px;background:radial-gradient(circle at 38% 32%,${p.colour},${p.colour}cc 45%,${p.colour}88 100%)"></span></button>`;
+  }).join("");
+  return orbit+planets;
 }
 
-// ---------- screens ----------
-function renderSystem(){
-  const planets = S.plans.slice(0,25);
-  let svg;
-  if(!planets.length){
-    svg = `<div class="empty">no throws yet.<br><span class="sub">tap Plans to make one.</span></div>`;
-  } else {
-    const cx=201, cy=210;
-    const rings = planets.map((p,i)=>{
-      const ang = (-90 + i*(360/Math.max(planets.length,1))) * Math.PI/180;
-      const rad = planets.length === 1 ? 130 : (i%2 ? 112 : 140);
-      return `<g data-act="open-plan:${p.id}" style="cursor:pointer">
-        <circle cx="${(cx+Math.cos(ang)*rad).toFixed(1)}" cy="${(cy+Math.sin(ang)*rad).toFixed(1)}" r="${14 - Math.min(6,i*0.15)}" fill="${p.colour}" opacity=".95"/>
-        <circle cx="${(cx+Math.cos(ang)*rad).toFixed(1)}" cy="${(cy+Math.sin(ang)*rad).toFixed(1)}" r="${14 - Math.min(6,i*0.15)}" fill="none" stroke="rgba(0,0,0,.25)"/>
-      </g>`;
-    }).join("");
-    svg = `<svg class="system-svg" width="402" height="420" viewBox="0 0 402 420">
-      <defs><radialGradient id="sun" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#FFF6D8"/><stop offset=".55" stop-color="#FFD60A"/><stop offset="1" stop-color="#C78600"/></radialGradient></defs>
-      <circle cx="${cx}" cy="${cy}" r="190" fill="none" stroke="rgba(255,255,255,.06)"/>
-      <circle cx="${cx}" cy="${cy}" r="140" fill="none" stroke="rgba(255,255,255,.08)"/>
-      <circle cx="${cx}" cy="${cy}" r="96" fill="none" stroke="rgba(255,255,255,.08)"/>
-      ${rings}
-      <circle cx="${cx}" cy="${cy}" r="38" fill="url(#sun)"/>
-    </svg>`;
+// ---------- render root ----------
+function render(){
+  const c=$("#canvas");
+  const s=S.screen;
+  const isOnboard=["0A","1A","2A","3A","3B","3C","4A","5A","5B"].includes(s);
+  let html="";
+  if(isOnboard) html=renderOnboard(); else html=renderMain();
+  if(S.sheet) html+=renderSheet();
+  if(S.panel) html+=renderPanel();
+  if(S.prompt) html+=renderPrompt();
+  c.innerHTML=html;
+  save();
+  if(S.panel && (S.panel==="6S")) attachPanelControls();
+  if(S.screen==="15B"||S.screen==="15C") attachTimeline();
+}
+
+// ---------- onboard ----------
+function renderOnboard(){
+  const s=S.screen;
+  if(s==="0A"){
+    return `<div class="screen" data-act="go:1A"><div class="wordmark" style="left:0;top:394px;width:402px">planetc.</div></div>`;
   }
-  $("#screen").innerHTML = `
-    <div class="large">System</div>
-    <div class="counter"><b>${S.points}</b> points</div>
-    ${svg}
-    <div class="group" style="margin-top:4px">
-      <button class="row" data-act="history"><span>Score history</span><span class="val">${S.points} pts</span><span class="chev">›</span></button>
-      <button class="row" data-act="tab:plans"><span>Plans</span><span class="val">${S.plans.length} / 25</span><span class="chev">›</span></button>
+  if(s==="1A"){
+    return `<div class="screen">
+      <div class="copy" style="left:24px;top:222px;width:350px">Once upon a timeline...</div>
+      <div class="copy" style="left:24px;top:342px;width:350px">We all spent 30 years of our lives looking at our phones</div>
+      <div class="copy" style="left:24px;top:502px;width:350px">Let's use that time to take mf dubs</div>
+      <button class="capsule" style="right:42px;top:674px" data-act="go:2A">continue</button>
     </div>`;
+  }
+  if(s==="2A"){
+    const discs=PLANET_COLOURS.map((c,i)=>`<button data-act="usercolour:${c}" style="position:absolute;left:${32+i*64.4}px;top:540px;width:54.8px;height:54.8px;border-radius:50%;border:0;padding:0;background:${c};cursor:pointer;box-shadow:${S.userColor===c?'0 0 0 4px #000,0 0 0 5.5px #C9C9D2':'none'}"></button>`).join("");
+    return `<div class="screen">
+      <div class="copy" style="left:24px;top:222px;width:350px">Here at planetc, we have a system.</div>
+      <div class="copy" style="left:24px;top:342px;width:350px">You're the star.</div>
+      <div class="copy" style="left:24px;top:460px;width:350px">What's your color?</div>
+      ${discs}
+      <button class="capsule" style="right:42px;top:674px" data-act="go:3A">continue</button>
+    </div>`;
+  }
+  if(s==="3A"||s==="3B"||s==="3C"){
+    const drop = s==="3C" ? `<div style="position:absolute;left:223px;top:294px;width:22px;height:26px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#2F3A66;transform:rotate(20deg)"></div>` : "";
+    const w = s==="3B" ? `<div class="dubW"><svg width="168" height="120" viewBox="0 0 168 120"><path d="M84 2 L166 60 L84 118 L2 60 Z" fill="#DCDCE2"/><text x="84" y="80" text-anchor="middle" font-family="-apple-system,system-ui,sans-serif" font-weight="700" font-size="58" fill="#1A1A1E">W</text></svg></div>` : "";
+    const cont = s==="3C" ? `<button class="capsule" style="right:42px;top:674px" data-act="go:4A">continue</button>` : "";
+    return `<div class="screen" data-act="${s==='3A'?'go:3B':s==='3B'?'go:3C':''}">
+      <div class="copy muted centre" style="left:0;top:182px;width:402px">Take a dub. Swipe up twice.</div>
+      <div class="sun"></div>${drop}${w}${cont}
+      ${s==="3C"?counterHTML():""}
+    </div>`;
+  }
+  if(s==="4A"){
+    return `<div class="screen" data-act="go:5A">
+      <div class="glow" style="left:41px;top:-30px;width:320px;height:220px;background:rgba(169,107,255,.35)"></div>
+      <div class="copy centre" style="left:24px;top:584px;width:354px">To <i>plan</i> dubs and earn more points, swipe <u>down</u>.</div>
+      <div class="sun"></div>${counterHTML()}
+    </div>`;
+  }
+  if(s==="5A"||s==="5B"){
+    const typing = s==="5B";
+    const kb = typing ? `<div class="kb">
+      <div class="sugg"><span>I'll set it up</span><span>study</span><span>math</span></div>
+      <div class="krow">${"QWERTYUIOP".split("").map(k=>`<span class="key">${k}</span>`).join("")}</div>
+      <div class="krow">${"ASDFGHJKL".split("").map(k=>`<span class="key">${k}</span>`).join("")}</div>
+      <div class="krow"><span class="key wide">shift</span>${"ZXCVBNM".split("").map(k=>`<span class="key">${k}</span>`).join("")}<span class="key wide">⌫</span></div>
+      <div class="krow"><span class="key wide">123</span><span class="key space">space</span><span class="key ret" data-act="gen-send">return</span></div>
+    </div>` : "";
+    return `<div class="screen">
+      <div class="glow" style="left:41px;top:-30px;width:320px;height:240px;background:rgba(169,107,255,.35)"></div>
+      <button class="gesture-top" data-act="${typing?'go:5A':'go:6A'}" style="height:${typing?470:470}px"></button>
+      <div class="copy centre" style="left:24px;top:150px;width:354px;font-size:26px">We make plans,<br>You take Ws</div>
+      <div class="copy small muted centre" style="left:24px;top:270px;width:354px">Swipe down again, or tell me wtm is and I'll make the plans.</div>
+      <div class="copy small centre" style="left:0;top:345px;width:402px;color:${typing?'var(--muted)':'var(--ink)'}">It's me, Gen.</div>
+      ${typing ? `<input class="gen-input" id="genInput" value="${esc(S.genText)}" placeholder="type something..." autofocus><button class="gen-send" data-act="gen-send">send</button>`
+        : `<button class="gesture-bottom" data-act="go:5B" style="top:470px;height:404px;z-index:3"></button>
+           <div class="copy small muted centre" style="left:81px;top:570px;width:240px;pointer-events:none">type something...</div>
+           <div style="position:absolute;left:81px;top:600px;width:240px;height:1.5px;background:linear-gradient(90deg,#4D8DFF,#A96BFF)"></div>`}
+      ${kb}
+    </div>`;
+  }
+  return "";
 }
 
+// ---------- main ----------
+function renderMain(){
+  const s=S.screen;
+  if(s==="12A" || s==="16A" || s==="7A" || s==="7C") return renderSystem(s);
+  if(s==="8A" || s==="8B" || s==="8C") return renderArc(s);
+  if(s==="9A" || s==="10A") return renderOpen(s);
+  if(s==="14A") return renderPlans();
+  if(s==="14B" || s==="14C") return renderPlanScreen();
+  if(s==="18A" || s==="18B") return renderScoreHistory();
+  if(s==="15A" || s==="15B") return renderCalendar();
+  if(s==="17A" || s==="17B") return renderShop();
+  if(s==="13A") return renderGenDraft();
+  return renderSystem("12A");
+}
+
+function renderSystem(id){
+  const tab="system";
+  const showOrbit = S.plans.length>0;
+  const card = S.cardPlan ? renderPlanCard() : "";
+  const grey = id==="7C";
+  const gesture = id==="7A" ? `<button class="gesture-bottom" data-act="go:8A" style="z-index:2"></button>` : (id==="7C" ? `<button class="gesture-top" data-act="go:12A" style="height:874px;z-index:1"></button>` : "");
+  const planetsWrap = showOrbit ? `<div style="${grey?'filter:saturate(0);opacity:.5':''}">${orbitPlanetsHTML(true)}</div>` : "";
+  return `<div class="screen">
+    ${id==="7C"?'':genMarkHTML()}
+    ${sunSystemHTML()}
+    ${planetsWrap}
+    ${counterHTML()}
+    ${gesture}
+    ${tabbarHTML(tab)}
+    ${card}
+  </div>`;
+}
+function renderPlanCard(){
+  const p=S.plans.find(x=>x.id===S.cardPlan); if(!p) return "";
+  const line3 = p.timeMode==="one-time" ? `Due:   ${fmtDateShort(p.dueDate)} · ${fmtTime(p.dueTime)} · ${p.duration} min` : `Goal:   ${p.goalCount||1} time${(p.goalCount||1)>1?"s":""} per ${p.goalUnit}`;
+  return `<div class="card-overlay" data-act="close-card">
+    <div class="planet-card">
+      <div>${esc(p.title)}</div>
+      <div>${esc(p.desc||"")}</div>
+      <div style="white-space:nowrap">${line3}</div>
+      <div>Gate: ${(p.gates||[]).join(", ")}</div>
+      <div class="ch"><span class="Wtile">W</span><span>${p.charge||1}</span></div>
+    </div>
+  </div>`;
+}
+function renderArc(id){
+  const r = id==="8A"?450:(id==="8B"?900:450);
+  return `<div class="screen" data-act="${id==='8C'?'go:7C':id==='8A'?'go:8B':'go:8C'}">
+    <div class="sun-system" style="top:180px"></div>
+    <svg style="position:absolute;left:0;top:0" width="402" height="874" viewBox="0 0 402 874">
+      <path d="M 30 640 A ${r} ${r} 0 0 1 372 640" fill="none" stroke="${id==='8C'?'#5B8DEF':'#5B8DEF'}" stroke-width="${id==='8B'?14:10}" opacity=".8"/>
+      ${id==="8C" ? `<circle cx="201" cy="640" r="22" fill="none" stroke="#F0B44C" stroke-width="2"/><text x="201" y="250" text-anchor="middle" fill="#E9CD8F" font-size="64" font-family="-apple-system,system-ui,sans-serif">2</text>` : ""}
+    </svg>
+    <div class="copy centre muted" style="left:0;top:770px;width:402px;font-size:17px">${id==="8A"?"swipe up":id==="8B"?"again":""}</div>
+  </div>`;
+}
+function renderOpen(id){
+  const screenId = id==="9A" ? "9A" : "10A";
+  const bar = id==="10A" ? tabbarHTML("system") : "";
+  const fakePlan=counterHTML();
+  return `<div class="screen" data-act="${id==='9A'?'go:10A':'go:12A'}">
+    <div class="sun-system" style="top:220px"></div>
+    ${fakePlan}${bar}
+  </div>`;
+}
+function renderGenDraft(){
+  return `<div class="screen">
+    <div class="glow" style="left:41px;top:-30px;width:320px;height:240px;background:rgba(169,107,255,.35)"></div>
+    <button class="gesture-top" data-act="go:12A" style="height:260px"></button>
+    <button class="gesture-bottom" data-act="open-sheet" style="top:520px;height:236px"></button>
+    <div class="copy centre" style="left:24px;top:250px;width:354px">We make plans,<br>You take Ws</div>
+    <div class="copy small muted centre" style="left:24px;top:330px;width:354px">Swipe down again, or tell me wtm is and I'll make the plans.</div>
+    <div class="copy small centre" style="left:0;top:390px;width:402px">It's me, Gen.</div>
+    ${tabbarHTML("system")}
+  </div>`;
+}
+
+// ---------- plans ----------
 function renderPlans(){
-  let rows = "";
-  if(!S.plans.length){
-    rows = `<div class="empty">no planets yet.<br><span class="sub">tap + to make one.</span></div>`;
-  } else {
-    rows = `<div class="group">` + S.plans.map((p,i)=>`
-      <button class="row plan-row" data-act="open-plan:${p.id}">
-        <span class="dot" style="background:${p.colour}"></span>
-        <span><span class="name">${esc(p.title)}</span>${p.gates.length?`<div class="sub">${p.gates.join(" · ")}</div>`:""}</span>
-        <span class="meta">${p.charge?`<span class="badge">${p.charge}</span>`:""}<span class="chev">›</span></span>
-      </button>`).join("") + `</div>`;
+  const rows=S.plans.map((p,i)=>`
+    <button class="plan-row" data-act="open-plan:${p.id}">
+      ${i>0?'<span class="hair"></span>':''}
+      <span class="disc" style="background:${p.colour}"></span>
+      <span class="pt">${esc(p.title)}</span>
+      <span class="pd">${esc(p.desc||"")}</span>
+      <span class="right">${gateMarksHTML(p)}<span class="Wtile">W</span><span>${p.charge||1}</span></span>
+    </button>`).join("");
+  return `<div class="screen">
+    <div class="hdr-title">Plans</div>
+    <button class="capsule" style="right:42px;top:51.7px" data-act="open-sheet">new plan</button>
+    <div class="plan-list">${S.plans.length?rows:`<div class="copy muted centre" style="left:40px;top:170px;width:320px">no throws yet.</div>`}</div>
+    ${tabbarHTML("plans")}
+  </div>`;
+}
+function gateMarksHTML(p){
+  let out="";
+  for(const g of (p.gates||[])){
+    if(g==="camera") out+=`<svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="#C9C9D2" stroke-width="1"><rect x="1" y="2" width="18" height="11" rx="2"/><circle cx="10" cy="7.5" r="3"/></svg>`;
+    else if(g==="score") out+=`<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#C9C9D2" stroke-width="1.4"><path d="M2 11V7M7 11V3M12 11V5"/></svg>`;
   }
-  $("#screen").innerHTML = `
-    <div class="navbar"><span></span><button class="nav-btn" data-act="new-plan">+ New</button></div>
-    <div class="large" style="padding-top:0">Plans</div>
-    ${rows}`;
+  return out;
 }
-
-function renderPlanDetail(){
-  const p = S.plans.find(x=>x.id===S.selectedPlan);
-  if(!p){ S.selectedPlan=null; S.screen="plans"; return render(); }
-  $("#screen").innerHTML = `
-    <div class="navbar">
-      <button class="nav-btn" data-act="plans-back"><span style="font-size:22px;line-height:1">‹</span> Plans</button>
-      <button class="nav-btn" data-act="edit-plan:${p.id}">Edit</button>
-    </div>
-    <div class="hero">
-      <span class="orb" style="background:${p.colour}"></span>
-      <div><h2>${esc(p.title)}</h2><div class="sub">${p.gates.length?p.gates.join(" · "):"no gates"}</div></div>
-    </div>
-    <div class="group">
-      <div class="row static"><span>Schedule</span><span class="val">${scheduleText(p)}</span></div>
-      <div class="row static"><span>Duration</span><span class="val">${p.duration} min</span></div>
-      <div class="row static"><span>Penalty</span><span class="val">${p.penalty==="custom" ? (p.customPct ? `${p.customPctValue}% lost` : p.customDay ? "day(s) missed" : "custom") : "all lost"}</span></div>
-      <div class="row static"><span>Charge</span><span class="val">${p.charge} pt</span></div>
-      ${p.desc?`<div class="row static"><span>Description</span><span class="val">${esc(p.desc)}</span></div>`:""}
-    </div>
-    <div class="btn-row">
-      <button class="btn primary" data-act="edit-plan:${p.id}">Edit plan</button>
-      <button class="btn danger" data-act="ask-delete:${p.id}">Delete</button>
+function renderPlanScreen(){
+  const p=S.plans.find(x=>x.id===S.selectedPlan)||S.plans[0];
+  if(!p) return renderPlans();
+  const back = S.screen==="14C" ? "go:14B" : "go:14A";
+  const head = `<button class="hist-head" style="left:40px;top:60px;background:${p.colour}" data-act="${back}"></button>
+    <div class="hist-title">${esc(p.title)}</div>`;
+  if(S.screen==="14B"){
+    return `<div class="screen">
+      ${head}
+      <button class="capsule" style="right:42px;top:51.7px" data-act="go:14C">details</button>
+      ${tabbarHTML("plans")}
     </div>`;
+  }
+  return `<div class="screen">
+    ${head}
+    <div class="detail-rows">
+      <div class="detail-row"><span class="hair"></span><span class="lab">Gate?</span><span class="val">${(p.gates||[]).join(" ")||"—"}</span></div>
+      <div class="detail-row"><span class="hair"></span><span class="lab">Time?</span><span class="val">${p.timeMode==="one-time"?`${fmtDateShort(p.dueDate)} · ${fmtTime(p.dueTime)}`:esc(scheduleText(p))}</span></div>
+      <div class="detail-row"><span class="hair"></span><span class="lab">Duration</span><span class="val">${p.duration} min</span></div>
+      <div class="detail-row"><span class="hair"></span><span class="lab">charge</span><span class="val">${p.charge||1}</span></div>
+      <button class="detail-row" data-act="go:18A"><span class="hair"></span><span class="lab">score history</span><span class="val">›</span></button>
+    </div>
+    ${tabbarHTML("plans")}
+  </div>`;
+}
+function renderScoreHistory(){
+  const empty=!S.history.length;
+  const rows=S.history.map((h,i)=>`<div class="hist-row"><span class="hair"></span><span>${h.date}</span><span class="pts">${h.pts}</span></div>`).join("");
+  return `<div class="screen">
+    <button class="hist-head" style="background:#DBAD8B" data-act="go:14C"></button>
+    <div class="hist-title">score history</div>
+    ${empty?`<div class="copy muted" style="left:40px;top:164px;width:320px;text-align:center">no scores yet.</div>`:`<div class="detail-rows" style="top:152px">${rows}</div>`}
+    ${tabbarHTML("plans")}
+  </div>`;
 }
 
-let calMonth = 11, calYear = 2026; // December 2026
+// ---------- calendar ----------
 function renderCalendar(){
-  if(S.calMode === "month"){
-    const first = new Date(calYear, calMonth, 1);
-    const startShift = (first.getDay()+6)%7;
-    const daysInMonth = new Date(calYear, calMonth+1, 0).getDate();
-    const prevLast = new Date(calYear, calMonth, 0).getDate();
-    let cells = "";
-    for(let i=0;i<42;i++){
-      let dnum, date;
-      if(i < startShift){ dnum = prevLast - startShift + i + 1; date = new Date(calYear, calMonth-1, dnum); }
-      else if(i >= startShift + daysInMonth){ dnum = i - startShift - daysInMonth + 1; date = new Date(calYear, calMonth+1, dnum); }
-      else { dnum = i - startShift + 1; date = new Date(calYear, calMonth, dnum); }
-      const di = iso(date);
-      const dim = date.getMonth() !== calMonth;
-      const marks = marksForDate(di);
-      const more = marks.length >= 4;
-      cells += `<button class="cal-cell ${dim?'dim':''} ${di===TODAY?'today':''}" data-act="cal-day:${di}">
-        <span class="dnum">${dnum}</span>
-        <span class="marks">${marks.map(c=>`<span class="mk" style="background:${c}"></span>`).join("")}${more?`<span class="more">+${marks.length-3}</span>`:""}</span>
+  if(S.screen==="15A"){
+    const first=new Date(S.calYear,S.calMonth,1);
+    const startShift=dow(first);
+    const dim=new Date(S.calYear,S.calMonth+1,0).getDate();
+    const prevDim=new Date(S.calYear,S.calMonth,0).getDate();
+    let cells="";
+    const totalCells=Math.ceil((startShift+dim)/7)*7;
+    for(let i=0;i<totalCells;i++){
+      let dnum,date,current;
+      if(i<startShift){ dnum=prevDim-startShift+i+1; date=new Date(S.calYear,S.calMonth-1,dnum); current=false; }
+      else if(i>=startShift+dim){ dnum=i-startShift-dim+1; date=new Date(S.calYear,S.calMonth+1,dnum); current=false; }
+      else { dnum=i-startShift+1; date=new Date(S.calYear,S.calMonth,dnum); current=true; }
+      const di=iso(date);
+      const cidx=i%7;
+      const marks=marksForDate(di);
+      cells+=`<button class="cal-day ${cidx>=5?'weekend':''} ${!current?'dim':''} ${di===TODAY?'today':''}" data-act="cal-day:${di}">
+        <span class="num">${dnum}</span>
+        <span class="marks">${marks.map(m=>`<span class="mk ${m.status}" style="background:${m.status==='miss'?'transparent':m.colour};color:${m.colour};${m.status==='miss'?`box-shadow:inset 0 0 0 1.2px ${m.colour}`:''}"></span>`).join("")}</span>
       </button>`;
     }
-    $("#screen").innerHTML = `
-      <div class="large">Calendar</div>
-      <div class="seg"><button class="${S.calMode==='month'?'on':''}" data-act="cal-mode:month">Month</button><button class="${S.calMode==='day'?'on':''}" data-act="cal-mode:day">Day</button></div>
-      <div class="cal-bar">
-        <button class="nav-btn" data-act="cal-prev">‹</button>
-        <span class="m">${first.toLocaleDateString("en-US",{month:"long",year:"numeric"})}</span>
-        <button class="nav-btn" data-act="cal-next">›</button>
-      </div>
-      <div class="cal-weekdays"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
-      <div class="cal-grid">${cells}</div>
-      <div class="group" style="margin-top:14px">
-        <button class="row" data-act="cal-day:${TODAY}"><span>Today</span><span class="val">${fmtDate(TODAY)}</span><span class="chev">›</span></button>
-      </div>`;
-  } else {
-    renderDayView();
+    return `<div class="screen">
+      <div class="month-title">${first.toLocaleDateString("en-US",{month:"long"})}</div>
+      <div class="month-arrows"><button data-act="cal-prev">‹</button><button data-act="cal-next">›</button></div>
+      <button class="capsule today-cap" data-act="cal-today">Today</button>
+      <div class="weekdays"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+      <div class="cal-month">${cells}</div>
+      ${tabbarHTML("calendar")}
+    </div>`;
   }
+  // day view
+  const d=parseIso(S.selectedDate);
+  const title=d.toLocaleDateString("en-US",{month:"short",day:"numeric"});
+  const hourH=56, startH=15, endH=24;
+  let html=`<div class="screen" style="overflow:hidden">
+    <button class="hdr-title" data-act="cal-back-month" style="top:46px">${title}</button>
+    <button class="capsule today-cap" data-act="cal-today">Today</button>
+    <div class="day-timeline" id="dayTimeline">`;
+  for(let h=startH;h<=endH;h++){
+    html+=`<div class="day-hour" style="top:${(h-startH)*hourH}px"><span>${pad(h)}:00</span></div>`;
+  }
+  const evs=eventsForDate(S.selectedDate);
+  for(const p of evs){
+    const [hh,mm]=String(p.dueTime||"23:59").split(":").map(Number);
+    let mins=Math.max(startH*60, Math.min(endH*60-15, hh*60+mm));
+    const hgt=Math.max(22,(p.duration||30)/60*hourH);
+    const top=Math.min((endH-startH)*hourH-hgt, (mins-startH*60)/60*hourH);
+    const hit = S.selectedDate < TODAY;
+    html+=`<div class="day-ev" data-act="ev:${p.id}" data-plan="${p.id}" style="top:${top}px;height:${hgt}px;background:${p.colour}55;border-color:${p.colour}">
+      <span class="bar" style="background:${p.colour}"></span>${esc(p.title)}${hit?'<span class="tick">✓</span>':''}</div>`;
+  }
+  if(S.selectedDate===TODAY){
+    const nowMin=20*60;
+    html+=`<div class="nowline" style="top:${(nowMin-startH*60)/60*hourH}px"></div>`;
+  }
+  html+=`</div>${tabbarHTML("calendar")}</div>`;
+  return html;
 }
-
-function renderDayView(){
-  const date = S.selectedDate;
-  const d = parseIso(date);
-  const evs = eventsForDate(date);
-  const startH = 15, endH = 24, hourH = 64;
-  let hours = "";
-  for(let h=startH; h<endH; h++){
-    hours += `<div class="hour" style="top:${(h-startH)*hourH}px"><span>${pad(h)}:00</span></div>`;
-  }
-  let blocks = "";
-  for(const ev of evs){
-    const p = ev.plan;
-    const [hh,mm] = ev.time.split(":").map(Number);
-    let mins = hh*60+mm;
-    if(mins < startH*60) mins = startH*60;
-    if(mins > endH*60 - 15) mins = endH*60 - 15;
-    const hgt = Math.max(24, ev.duration/60*hourH);
-    const top = Math.min((endH - startH)*hourH - hgt, (mins - startH*60)/60*hourH);
-    blocks += `<div class="ev ${date<TODAY?'past':''}" style="top:${top.toFixed(1)}px;height:${hgt.toFixed(1)}px;background:${p.colour}55;border-left-color:${p.colour}" data-act="edit-plan:${p.id}">
-      <b>${esc(p.title)}</b>${fmtTime(ev.time)} · ${ev.duration} min</div>`;
-  }
-  const nowTop = date === TODAY ? (20-startH)*hourH : null;
-  $("#screen").innerHTML = `
-    <div class="large">Calendar</div>
-    <div class="seg"><button class="${S.calMode==='month'?'on':''}" data-act="cal-mode:month">Month</button><button class="${S.calMode==='day'?'on':''}" data-act="cal-mode:day">Day</button></div>
-    <div class="day-nav">
-      <button class="nav-btn" data-act="day-prev">‹</button>
-      <span class="d">${d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"})}</span>
-      <button class="nav-btn" data-act="day-next">›</button>
-    </div>
-    <div class="timeline" id="timeline">
-      ${hours}
-      ${blocks}
-      ${nowTop!==null?`<div class="nowline" style="top:${nowTop}px"></div>`:""}
-    </div>
-    <div class="btn-row"><button class="btn primary" data-act="day-new">+ Add event at 15:00</button></div>`;
-  attachTimelineDrag();
-}
-
-function attachTimelineDrag(){
-  const tl = $("#timeline"); if(!tl) return;
-  let start = null, ghost = null;
-  const minsAt = y => { const r=tl.getBoundingClientRect(); const f=Math.max(0,Math.min(1,(y-r.top)/r.height)); return Math.round((15*60 + f*9*60)/15)*15; };
-  tl.addEventListener("pointerdown", e => {
-    if(e.target.closest(".ev")) return;
-    const m = minsAt(e.clientY);
-    start = m;
-    ghost = document.createElement("div"); ghost.className = "drag-ghost"; ghost.style.top = `${(m-900)/540*tl.clientHeight}px`; ghost.style.height = "16px";
-    tl.appendChild(ghost); tl.setPointerCapture(e.pointerId);
-  });
-  tl.addEventListener("pointermove", e => {
-    if(start===null) return;
-    const m = minsAt(e.clientY); const a=Math.min(start,m), b=Math.max(start,m);
-    ghost.style.top = `${(a-900)/540*tl.clientHeight}px`;
-    ghost.style.height = `${Math.max(16,(b-a||15)/540*tl.clientHeight)}px`;
-  });
-  tl.addEventListener("pointerup", e => {
-    if(start===null) return;
-    const m = minsAt(e.clientY); const a=Math.min(start,m), dur=Math.max(15, Math.min(120, (Math.max(start,m)-a)||30));
-    ghost && ghost.remove(); ghost=null; const s=start; start=null;
-    openSheet({ dueTime: hhmm(a), duration: dur, dueDate: S.selectedDate, title:"", desc:"", colour: SWATCHES[1], gates:[], timeMode:"one-time", specificDays:false, days:[0,2], streak:false, goalCount:1, goalUnit:"week", penalty:"all lost", customDay:false, customPct:true, customPctValue:25, charge:1 });
+function marksForDate(dateIso){
+  const evs=eventsForDate(dateIso);
+  const uniq=[]; const seen=new Set();
+  for(const p of evs){ if(!seen.has(p.colour)){ seen.add(p.colour); uniq.push(p); } }
+  return uniq.slice(0,4).map(p=>{
+    let status="pending";
+    if(dateIso<TODAY) status="miss";
+    else if(S.history.some(h=>h.label===p.title && h.date===parseIso(dateIso).toLocaleDateString("en-US",{month:"short",day:"numeric"}))) status="hit";
+    return {colour:p.colour,status};
   });
 }
 
+// ---------- shop ----------
 function renderShop(){
-  const items = [
-    {id:"star", name:"gold star", desc:"a 5-point bonus", cost:5, icon:"★"},
-    {id:"spark", name:"spark", desc:"a little extra light", cost:2, icon:"✦"},
-    {id:"ring", name:"new orbit", desc:"one more planet slot", cost:8, icon:"◎"}
-  ];
-  $("#screen").innerHTML = `
-    <div class="large">Shop</div>
-    <div class="group">
-      <div class="row static"><span>Total points</span><span class="val" style="color:var(--gold)"><b>${S.points}</b></span></div>
-    </div>
-    <div class="section-head">Things</div>
-    <div class="group">
-      ${items.map(it=>`<div class="shop-row">
-        <span class="icon">${it.icon}</span>
-        <span><b>${it.name}</b><div class="sub">${it.desc}</div></span>
-        <button class="btn small ${S.points>=it.cost?'primary':''}" style="margin-left:auto" ${S.points<it.cost?'disabled':''} data-act="buy:${it.id}:${it.cost}">${it.cost} pts</button>
-      </div>`).join("")}
-    </div>
-    <div class="section-head">Log</div>
-    <div class="group">
-      ${S.spent.length ? S.spent.map(x=>`<div class="row static"><span>${esc(x.name)}</span><span class="val">−${x.cost} pts · ${x.date}</span></div>`).join("") : `<div class="row static"><span class="sub">nothing bought yet.</span></div>`}
-    </div>`;
+  const empty=!S.history.length;
+  const rows=S.history.map((h,i)=>`<div class="shop-row">${i>0?'<span class="hair"></span>':''}<span>${esc(h.label)}</span><span class="pts">${h.pts}</span></div>`).join("");
+  return `<div class="screen">
+    <div class="hdr-title">Shop</div>
+    <div class="shop-total"><span class="Wtile">W</span><span>${points()}</span></div>
+    <div class="shop-div"></div>
+    ${empty?`<div class="copy small muted centre" style="left:40px;top:300px;width:320px">no throws yet.</div>`:`<div style="position:absolute;left:0;top:288px;width:402px">${rows}</div>`}
+    ${tabbarHTML("shop")}
+  </div>`;
 }
 
-function renderHistory(){
-  const rows = [
-    {date:"2026-12-08", text:"math · on time", pts:2},
-    {date:"2026-12-07", text:"study · hit", pts:1},
-    {date:"2026-12-06", text:"dub", pts:1}
-  ];
-  $("#screen").innerHTML = `
-    <div class="navbar"><button class="nav-btn" data-act="back"><span style="font-size:22px;line-height:1">‹</span> System</button><span class="title">Score history</span><span style="width:56px"></span></div>
-    <div class="group" style="margin-top:8px">
-      ${rows.map(r=>`<div class="row static"><span>${r.date.slice(5)}<div class="sub">${r.text}</div></span><span class="val" style="color:var(--gold)">+${r.pts}</span></div>`).join("")}
-    </div>`;
+// ---------- sheet ----------
+function swatchHTML(d){
+  return `<div class="swatch-grid">${SWATCHES.map((c,i)=>{
+    const [x,y]=SW_POS[i];
+    return `<button class="sw ${d.colour===c?'on':''}" style="left:${x-40-14}px;top:${y-94-14}px;background:${c}" data-act="swatch:${c}" aria-label="color"></button>`;
+  }).join("")}</div>`;
 }
-
-function render(){
-  renderTabs();
-  if(S.screen === "system") renderSystem();
-  else if(S.screen === "plans") renderPlans();
-  else if(S.screen === "plan") renderPlanDetail();
-  else if(S.screen === "calendar") renderCalendar();
-  else if(S.screen === "shop") renderShop();
-  else if(S.screen === "history") renderHistory();
-  const map = {system:"system", plans:"plans", plan:"plans", calendar:"calendar", shop:"shop", history:"system"};
-  if(map[S.screen] && S.tab !== map[S.screen]) S.tab = map[S.screen];
-  renderTabs();
-  save();
-  renderSheet();
-}
-
-// ---------- sheet (create / edit) ----------
-function openSheet(initial){
-  const d = Object.assign({
-    title:"", desc:"", colour:SWATCHES[1], gates:[], timeMode:"one-time",
-    dueDate:TODAY, dueTime:"23:59", duration:30, specificDays:false, days:[0,2],
-    streak:false, goalCount:1, goalUnit:"week", penalty:"all lost",
-    customDay:false, customPct:true, customPctValue:25, charge:1
-  }, initial || {});
-  if(initial && initial.id){ d.id = initial.id; S.editId = initial.id; } else { S.editId = null; }
-  S.draft = d; S.sheet = "plan";
-  renderSheet();
-}
-function closeSheet(){ S.sheet = null; S.draft = null; S.editId = null; renderSheet(); }
-
 function renderSheet(){
-  const layer = $("#sheetLayer");
-  if(!S.sheet){ layer.classList.remove("on"); $("#sheet").innerHTML=""; return; }
-  layer.classList.add("on");
-  const d = S.draft;
-  const editing = !!d.id;
-  const ids = new Set((d.gates)||[]);
-  const gateRows = [["camera","Camera"],["comment","Comment"],["score","Score"]].map(([g,label])=>`
-    <label class="row"><span>${label}</span><input class="switch" type="checkbox" data-chk="gate:${g}" ${ids.has(g)?"checked":""}></label>`).join("");
-  const sw = SWATCHES.map(c=>`<button class="swatch ${d.colour===c?'on':''}" style="background:${c}" data-act="swatch:${c}" aria-label="colour"></button>`).join("");
-  const durationValue = d.duration;
-  const timeSection = d.timeMode === "one-time" ? `
-    <div class="group">
-      <div class="field"><label>Due date</label><input type="date" value="${d.dueDate}" data-inp="dueDate"></div>
-      <div class="field"><label>Due time</label><input type="time" value="${d.dueTime}" data-inp="dueTime"></div>
-      <div class="field"><label>Duration <span class="num" id="durLabel" style="float:right">${durationValue} min</span></label>
-        <input type="range" min="15" max="120" step="15" value="${durationValue}" data-rng="duration">
-        <div class="sub" style="display:flex;justify-content:space-between"><span>15 min</span><span>2 hr</span></div></div>
-    </div>` : `
-    <div class="group">
-      <label class="row"><span>Specific day(s)?</span>
-        <input class="switch" type="checkbox" data-chk="specificDays" ${d.specificDays?"checked":""}></label>
-      ${d.specificDays ? `
-      <div class="days" id="daysRow">
-        ${DAY_INITIALS.map((ch,i)=>`<button class="day ${d.days.includes(i)?'on':''}" data-act="day:${i}">${ch}</button>`).join("")}
-      </div>` : `
-      <div class="row static"><span>Goal</span>
-        <span class="stepper" style="margin-left:auto">
-          <button data-act="goal-minus">−</button><span id="goalCount">${d.goalCount||1}x</span><button data-act="goal-plus">+</button>
-        </span>
-        <select style="width:100px;margin-left:8px;padding:6px 26px 6px 8px;font-size:15px" data-inp="goalUnit">
-          ${[["day","day"],["week","week"],["month","month"],["year","year"]].map(([v,l])=>`<option value="${v}" ${d.goalUnit===v?"selected":""}>${l}</option>`).join("")}
-        </select>
-      </div>`}
-      <div class="field"><label>Duration <span class="num" id="durLabel" style="float:right">${durationValue} min</span></label>
-        <input type="range" min="15" max="120" step="15" value="${durationValue}" data-rng="duration">
-        <div class="sub" style="display:flex;justify-content:space-between"><span>15 min</span><span>2 hr</span></div></div>
-      <label class="row"><span>Streak</span>
-        <input class="switch" type="checkbox" data-chk="streak" ${d.streak?"checked":""}></label>
-    </div>`;
-  $("#sheet").innerHTML = `
-    <div class="grabber"></div>
-    <div class="sheet-nav">
-      <button class="nav-btn" data-act="sheet-cancel">Cancel</button>
-      <span class="t">${editing?"Edit plan":"New plan"}</span>
-      <button class="nav-btn" style="font-weight:600" data-act="sheet-save">${editing?"Save":"Add"}</button>
+  const d=S.sheet; // draft object
+  const sw=d.colour;
+  const gateVal=(d.gates&&d.gates.length)?d.gates.join(" "):"select";
+  const tval=timeValue(d);
+  const rows=[
+    {top:100,label:"Gate?",val:gateVal,act:"panel:gate"},
+    {top:180,label:"Time?",val:tval,act:"panel:time"},
+    {top:260,label:"charge",val:String(d.charge||1),act:"panel:charge"}
+  ];
+  let r=rows.map((x,i)=>`<button class="srow" style="top:${x.top}px;padding:0 20px;border:0;background:none;cursor:pointer;text-align:left;color:inherit" data-act="${x.act}">
+      <span class="hair"></span><span class="slab">${x.label}</span><span class="sval ${i===0&&gateVal==='select'?'muted':''}">${esc(x.val)}</span></button>`).join("");
+  return `<div class="sheet-bg ${S.panel?'blurred':''}" style="--swatch:${sw}">
+    <div class="sheet-blur"></div>
+    <button class="panel-outside" data-act="sheet-outside" style="background:transparent"></button>
+    <div class="formbox">
+      <div class="srow" style="top:0;height:100px;padding:0"><span class="slab" style="position:absolute;left:24px;top:14px;font-size:17px">Color:</span></div>
+      ${swatchHTML(d)}
+      ${r}
+      <div class="srow desc-row" style="top:340px;height:80px;padding:0 12px">
+        <span class="hair"></span>
+        <input type="text" data-field="desc" value="${esc(d.desc)}" placeholder="Description?">
+      </div>
+      <div class="srow title-row" style="top:420px;height:80px;padding:0 12px">
+        <span class="hair"></span>
+        <input type="text" data-field="title" value="${esc(d.title)}" placeholder="Title?">
+      </div>
     </div>
-    <div class="sheet-body">
-      <div class="section-head">Color</div>
-      <div class="group"><div class="swatches">${sw}</div></div>
+    <button class="capsule save-cap" data-act="save">save</button>
+    <button class="gesture-bottom" data-act="save" style="top:640px;height:234px;z-index:1"></button>
+  </div>`;
+}
+function openSheetFromPlan(p){
+  const d=newDraft();
+  if(p) Object.assign(d,p,{id:p.id});
+  S.sheet=d; S.prev= S.screen==="6A"||S.screen==="6B"||S.screen==="6C"||S.screen==="6D"||S.screen==="6E"||S.screen==="6F" ? "12A" : (S.screen||"12A");
+  S.screen="6A"; S.panel=null; S.panelStack=[];
+}
 
-      <div class="section-head">Gate</div>
-      <div class="group">${gateRows}</div>
-
-      <div class="section-head">Time</div>
-      <div class="seg" style="margin:0 14px 10px">
-        <button class="${d.timeMode==='one-time'?'on':''}" data-act="tmode:one-time">one time</button>
-        <button class="${d.timeMode==='repeat'?'on':''}" data-act="tmode:repeat">repeat</button>
-      </div>
-      ${timeSection}
-
-      <div class="section-head">Penalty</div>
-      <div class="group">
-        <div class="field"><label>If missed</label>
-          <select data-inp="penalty">
-            <option value="all lost" ${d.penalty==="all lost"?"selected":""}>all lost</option>
-            <option value="custom" ${d.penalty==="custom"?"selected":""}>custom</option>
-          </select>
-        </div>
-        ${d.penalty === "custom" ? `
-        <label class="row"><span>day(s) missed</span><input class="switch" type="checkbox" data-chk="customDay" ${d.customDay?"checked":""}></label>
-        <label class="row"><span>% points lost</span><input class="switch" type="checkbox" data-chk="customPct" ${d.customPct?"checked":""}></label>
-        ${d.customPct ? `<div class="field"><label>Points lost <span class="num" id="pctLabel" style="float:right">${d.customPctValue}%</span></label>
-          <input type="range" min="5" max="100" step="5" value="${d.customPctValue}" data-rng="customPctValue">
-          <div class="sub" style="display:flex;justify-content:space-between"><span>5%</span><span>100%</span></div></div>` : ""}
-        ` : ""}
-      </div>
-
-      <div class="section-head">Charge</div>
-      <div class="group">
-        <div class="row static"><span>Points</span>
-          <span class="stepper" style="margin-left:auto"><button data-act="charge-minus">−</button><span id="chargeVal">${d.charge||1}</span><button data-act="charge-plus">+</button></span>
+// ---------- panels ----------
+function panelTop(id){
+  const map={"6M":134,"6L":134,"6N":254,"6S":234,"6O":254,"6P":194,"6Q":254,"6R":234,"6W":234,"6X":234,"6U":234,"6V":194,"6Y":194,"6T":134,"6H":134,"6I":134,"6G":254,"6K":254,"6Z":254};
+  return map[id]??134;
+}
+function panelTitle(t){ return `<div class="ptitle">${esc(t)}<span class="hair"></span></div>`; }
+function pRow(inner,act,extra){ return `<${act?`button data-act="${act}"`:`div`} class="prow" ${act?'style="border:0;background:none;width:100%;text-align:left;cursor:pointer;font:400 22px/1.3 inherit;color:var(--ink)"':''}>${inner}</${act?'button':'div'}>`; }
+function divider(){ return `<span class="hair"></span>`; }
+function renderPanel(){
+  const id=S.panel;
+  const d=S.sheet;
+  let body="";
+  if(id==="6H"||id==="6I"){
+    const dueOn = !!(d.due);
+    body=`${panelTitle("Time?")}
+      <div class="prow"><span class="hair"></span>
+        <div class="ios-seg">
+          <button class="${d.timeMode==='one-time'?'on':''}" data-act="tmode:one-time">one time</button>
+          <button class="${d.timeMode==='repeat'?'on':''}" data-act="tmode:repeat">repeat</button>
         </div>
       </div>
-
-      <div class="section-head">Details</div>
-      <div class="group">
-        <div class="field"><label>Title</label><input type="text" value="${esc(d.title)}" placeholder="study" data-inp="title"></div>
-        <div class="field"><label>Description</label><textarea placeholder="optional" data-inp="desc">${esc(d.desc)}</textarea></div>
+      ${pRow(`<span class="hair"></span><span>Duration</span><span class="val muted">${d.duration} min</span>`,"panel:6T")}
+      <div class="prow"><span class="hair"></span><span class="lab-m">due date</span><input class="ios-sw" type="checkbox" data-chk="due" ${dueOn?"checked":""}></div>
+      <div class="prow" style="justify-content:center;gap:26px">
+        <span class="hair"></span>
+        <button style="all:unset;cursor:pointer;color:${dueOn?'var(--ink)':'var(--muted)'}" data-act="panel:6J">${fmtDateShort(d.dueDate)}</button>
+        <button style="all:unset;cursor:pointer;color:${dueOn?'var(--ink)':'var(--muted)'}" data-act="panel:6K">${fmtTime(d.dueTime)}</button>
+      </div>`;
+  }
+  else if(id==="6M"||id==="6L"){
+    const spec = id==="6L";
+    body=`${panelTitle("Time?")}
+      <div class="prow"><span class="hair"></span>
+        <div class="ios-seg">
+          <button class="${d.timeMode==='one-time'?'on':''}" data-act="tmode:one-time">one time</button>
+          <button class="${d.timeMode==='repeat'?'on':''}" data-act="tmode:repeat">repeat</button>
+        </div>
       </div>
-      <div class="btn-row">
-        <button class="btn primary" data-act="sheet-save">${editing?"Save plan":"Create plan"}</button>
+      ${pRow(`<span class="hair"></span><span class="lab-m">Specific day(s)?</span><input class="ios-sw" type="checkbox" data-chk="specific" ${spec?"checked":""}>`,"")}
+      ${spec
+        ? pRow(`<span class="hair"></span><span class="lab-m">Days</span><span class="val">${esc(dayLabel(d.days||[]))}</span>`,"panel:6Z")
+        : pRow(`<span class="hair"></span><span>Goal</span><span class="val muted">${d.goalCount||1}x</span><span style="color:var(--muted);margin:0 10px">/</span><span class="val" style="margin-left:0">${esc(d.goalUnit)}</span>`,"panel:6O")}
+      ${pRow(`<span class="hair"></span><span>Penalty:</span><span class="val">${esc(d.penalty)} ▾</span>`,"panel:6N")}`;
+  }
+  else if(id==="6Z"){
+    body=`${panelTitle("Specific day(s)?")}
+      <div class="days-row">${DAY_INITIALS.map((ch,i)=>`<button class="daydot ${(d.days||[]).includes(i)?'on':''}" data-act="day:${i}">${ch}</button>`).join("")}</div>`;
+  }
+  else if(id==="6N"){
+    body=`<div class="opt ${d.penalty==='all lost'?'off':''}" style="height:80px" data-act="penalty:all lost">all lost</div>
+      <div class="opt ${d.penalty==='custom'?'off':''}" style="height:80px" data-act="penalty:custom"><span class="hair"></span>custom</div>`;
+  }
+  else if(id==="6S"){
+    body=`<div class="prow padl"><span class="hair"></span><span class="lab-m">day(s) missed</span><input class="ios-sw" type="checkbox" data-chk="customDay" ${d.customDay?"checked":""}></div>
+      <div class="prow padl"><span class="hair"></span><span class="lab-m">% points lost</span><input class="ios-sw" type="checkbox" data-chk="customPct" ${d.customPct?"checked":""}></div>
+      <div class="slider-row">
+        <div class="sval2" id="pctVal">${d.customPctValue??50}</div>
+        <input type="range" min="10" max="90" step="5" value="${d.customPctValue??50}" data-rng="customPctValue" ${d.customPct?"":"disabled"}>
+      </div>`;
+  }
+  else if(id==="6O"){
+    const cur=d.goalCount||1;
+    body=`<div class="prow"><span style="color:var(--muted)">Goal</span></div>
+      <div class="wheel-row"><span class="hair"></span>
+        <div class="wheel-col">
+          <span class="above">${cur<7?cur+1:""}</span>
+          <span class="mid">${cur}</span>
+          <span class="below">${cur>1?cur-1:""}</span>
+          <button class="hit-top" data-act="goal-up" aria-label="higher"></button>
+          <button class="hit-bot" data-act="goal-down" aria-label="lower"></button>
+        </div>
+        <span class="time-per">time per</span>
+        <button class="unit-btn" data-act="panel:6P">${esc(d.goalUnit)} ▾</button>
+      </div>`;
+  }
+  else if(id==="6P"){
+    body=["day","week","month","year"].map(u=>`<div class="opt ${d.goalUnit===u?'off':''}" data-act="unit:${u}"><span class="hair"></span>${u}</div>`).join("");
+  }
+  else if(id==="6Q"){
+    body=`${panelTitle("Gate?")}
+      ${pRow(`<span class="hair"></span><span class="ppill empty">select</span>`,"panel:6R")}`;
+  }
+  else if(id==="6R"||id==="6W"||id==="6X"){
+    const gates=["camera","comment","score"];
+    body=gates.map(g=>`<div class="opt ${ (d.gates||[]).includes(g)?'off':''}" data-act="gate-pick:${g}"><span class="hair"></span>${g}</div>`).join("");
+  }
+  else if(id==="6U"||id==="6V"||id==="6Y"){
+    const gates=d.gates||[];
+    body=`${panelTitle("Gate?")}
+      ${gates.map((g,i)=>`<div class="prow"><span class="hair"></span><span class="ppill">${esc(g)}<button class="x" data-act="gate-remove:${i}" style="all:unset;cursor:pointer;font-size:16px">✕</button></span></div>`).join("")}
+      ${gates.length<3?pRow(`<span class="hair"></span><span class="ppill empty">select</span>`,"gate-select"):""}`;
+  }
+  else if(id==="6T"){
+    const opts=[["15 min",15],["30 min",30],["45 min",45],["1 hr",60],["2 hr",120]];
+    body=opts.map(([label,v])=>`<div class="opt ${d.duration===v?'off':''}" data-act="duration:${v}"><span class="hair"></span>${label}</div>`).join("");
+  }
+  else if(id==="6G"){
+    const cur=d.charge||1;
+    body=`${panelTitle("charge")}
+      <div class="prow"><span class="hair"></span><span class="lab-m" style="width:120px;text-align:right">points</span>
+        <div class="wheel-col" style="margin-left:20px">
+          <span class="above">${cur<10?cur+1:""}</span><span class="mid">${cur}</span><span class="below">${cur>1?cur-1:""}</span>
+          <button class="hit-top" data-act="charge-up"></button><button class="hit-bot" data-act="charge-down"></button>
+        </div>
+      </div>`;
+  }
+  else if(id==="6J"){
+    const first=new Date(S.calYear,S.calMonth,1);
+    const startShift=dow(first), dim=new Date(S.calYear,S.calMonth+1,0).getDate();
+    let cells="";
+    for(let i=0;i<startShift;i++) cells+=`<button disabled style="visibility:hidden"></button>`;
+    for(let dnum=1;dnum<=dim;dnum++){
+      const di=`${S.calYear}-${pad(S.calMonth+1)}-${pad(dnum)}`;
+      cells+=`<button class="${di===d.dueDate?'sel':''} ${di===TODAY?'today':''}" data-act="pick-date:${di}">${dnum}</button>`;
+    }
+    return `<div class="panel-layer" data-panel="6J">
+      <div class="panel-bgblur"></div>
+      <button class="panel-outside" data-act="panel-outside"></button>
+      <div class="datepanel" style="top:194px;--swatch:${d.colour}">
+        <button class="back" data-act="panel-back">‹</button>
+        <div class="monthnav"><button data-act="cal-prev">‹</button><span>${first.toLocaleDateString("en-US",{month:"short"})}</span><button data-act="cal-next">›</button></div>
+        <div class="weekrow"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+        <div class="mgrid">${cells}</div>
       </div>
     </div>`;
+  }
+  else if(id==="6K"){
+    const [hh0,mm0]=String(d.dueTime||"23:59").split(":").map(Number);
+    const h12=hh0%12===0?12:hh0%12;
+    const isPm=hh0>=12;
+    const hAbove=h12===12?1:h12+1, hBelow=h12===1?12:h12-1;
+    const mAbove=(mm0+1)%60, mBelow=(mm0+59)%60;
+    body=`${panelTitle("Time?")}
+      <div class="prow" style="justify-content:center;gap:12px">
+        <span class="hair"></span>
+        <div class="wheel-col" data-kcol="h">
+          <span class="above">${hAbove}</span><span class="mid">${h12}</span><span class="below">${hBelow}</span>
+          <button class="hit-top" data-act="ktime:h:up"></button><button class="hit-bot" data-act="ktime:h:down"></button>
+        </div>
+        <span style="font-size:22px">:</span>
+        <div class="wheel-col" data-kcol="m">
+          <span class="above">${String(mAbove).padStart(2,"0")}</span><span class="mid">${String(mm0).padStart(2,"0")}</span><span class="below">${String(mBelow).padStart(2,"0")}</span>
+          <button class="hit-top" data-act="ktime:m:up"></button><button class="hit-bot" data-act="ktime:m:down"></button>
+        </div>
+        <div class="wheel-col" data-kcol="p" style="margin-left:8px">
+          <span class="above">${isPm?"am":"pm"}</span><span class="mid">${isPm?"pm":"am"}</span><span class="below"></span>
+          <button class="hit-top" data-act="ktime:p:up" style="height:40px"></button>
+        </div>
+      </div>`;
+  }
+  const top=panelTop(id);
+  const h=panelHeight(id);
+  const streakBox = (id==="6M"||id==="6L") ? `<div style="position:absolute;left:40px;top:574px;width:320px;height:80px;border-radius:20px;background:rgba(15,14,14,.98);border:.5px solid ${d.colour};display:flex;align-items:center;padding:0 20px;font-size:22px;box-sizing:border-box;z-index:2">
+      <span>Streak</span><input class="ios-sw" type="checkbox" data-chk="streak" ${d.streak?"checked":""}>
+    </div>` : "";
+  return `<div class="panel-layer">
+    <div class="panel-bgblur"></div>
+    <button class="panel-outside" data-act="panel-outside"></button>
+    <div class="panel" style="top:${top}px;height:${h}px;--swatch:${d.colour}">
+      <button class="back" data-act="panel-back">‹</button>
+      ${body}
+    </div>
+    ${streakBox}
+  </div>`;
+}
+function panelHeight(id){
+  const map={"6M":400,"6L":400,"6N":160,"6S":330,"6O":160,"6P":320,"6Q":160,"6R":240,"6W":240,"6X":240,"6U":240,"6V":320,"6Y":320,"6T":400,"6H":400,"6I":400,"6G":160,"6K":160,"6Z":160};
+  return map[id]??160;
+}
+function renderPrompt(){
+  const q = S.prompt && S.prompt.text || "";
+  return `<div class="prompt-layer">
+    <button class="prompt-scrim" data-act="prompt-outside"></button>
+    <div class="prompt-box">
+      <div class="prompt-q">${esc(q)}</div>
+      <button class="capsule prompt-btn yes" data-act="prompt-yes">yes</button>
+      <button class="capsule prompt-btn no" data-act="prompt-no">no</button>
+    </div>
+  </div>`;
+}
+function attachPanelControls(){
+  const rng=$('[data-rng="customPctValue"]'); if(rng){
+    rng.addEventListener("input",()=>{ S.sheet.customPctValue=+rng.value; const v=$("#pctVal"); if(v) v.textContent=rng.value; });
+  }
+  const dateIn=$('[data-time="dueTime"]'); if(dateIn){
+    dateIn.addEventListener("input",()=>{ S.sheet.dueTime=dateIn.value; });
+  }
 }
 
-// ---------- events ----------
-document.addEventListener("click", e => {
-  const el = e.target.closest("[data-act]");
-  if(!el) {
-    if(e.target.id === "sheetLayer") closeSheet();
-    return;
-  }
-  const [verb, ...rest] = el.getAttribute("data-act").split(":");
-  const arg = rest.join(":");
-  const acts = {
-    tab: () => { S.screen = arg; S.tab = arg; },
-    "plans-back": () => { S.screen="plans"; S.selectedPlan=null; },
-    "open-plan": () => { S.selectedPlan = +arg; S.screen="plan"; },
-    "new-plan": () => { openSheet({dueDate:S.selectedDate}); return; },
-    "edit-plan": () => { const p=S.plans.find(x=>x.id===+arg); if(p) openSheet(Object.assign({}, p)); return; },
-    "ask-delete": () => { const p=S.plans.find(x=>x.id===+arg); if(p && confirm(`delete ${p.title}?`)){ S.plans=S.plans.filter(x=>x.id!==p.id); S.screen="plans"; S.selectedPlan=null; } },
-    history: () => { S.screen="history"; },
-    back: () => { S.screen="system"; },
-    "cal-mode": () => { S.calMode = arg; },
-    "cal-prev": () => { const d=new Date(calYear,calMonth-1,1); calYear=d.getFullYear(); calMonth=d.getMonth(); },
-    "cal-next": () => { const d=new Date(calYear,calMonth+1,1); calYear=d.getFullYear(); calMonth=d.getMonth(); },
-    "cal-day": () => { S.selectedDate = arg; S.calMode="day"; },
-    "day-prev": () => { const d=parseIso(S.selectedDate); d.setDate(d.getDate()-1); S.selectedDate=iso(d); },
-    "day-next": () => { const d=parseIso(S.selectedDate); d.setDate(d.getDate()+1); S.selectedDate=iso(d); },
-    "day-new": () => { openSheet({dueDate:S.selectedDate, dueTime:"15:00"}); return; },
-    buy: () => { const [id,cost]=arg.split(":"); if(S.points >= +cost){ S.points -= +cost; S.spent.unshift({name:id, cost:+cost, date:"12/8"}); } },
-    "sheet-cancel": () => { closeSheet(); return; },
-    "sheet-save": () => { saveDraft(); return; },
-    swatch: () => { S.draft.colour = arg; renderSheet(); return; },
-    tmode: () => { S.draft.timeMode = arg; renderSheet(); return; },
-    day: () => { const i=+arg; const d=S.draft; if(d.days.includes(i)) d.days=d.days.filter(x=>x!==i); else d.days.push(i); if(!d.days.length) d.specificDays=false; renderSheet(); return; },
-    "goal-minus": () => { S.draft.goalCount = Math.max(1,(S.draft.goalCount||1)-1); renderSheet(); return; },
-    "goal-plus": () => { S.draft.goalCount = Math.min(7,(S.draft.goalCount||1)+1); renderSheet(); return; },
-    "charge-minus": () => { S.draft.charge = Math.max(1,(S.draft.charge||1)-1); renderSheet(); return; },
-    "charge-plus": () => { S.draft.charge = Math.min(10,(S.draft.charge||1)+1); renderSheet(); return; }
-  };
-  if(acts[verb]){ acts[verb](); render(); }
-});
-
-document.addEventListener("input", e => {
-  const t = e.target;
-  if(t.dataset.rng){
-    const k = t.dataset.rng, v = +t.value;
-    if(S.draft){ S.draft[k] = v; }
-    if(k === "duration" && $("#durLabel")) $("#durLabel").textContent = `${v} min`;
-    if(k === "customPctValue" && $("#pctLabel")) $("#pctLabel").textContent = `${v}%`;
-    return;
-  }
-  if(t.dataset.inp && S.draft){
-    S.draft[t.dataset.inp] = t.value;
-  }
-});
-document.addEventListener("change", e => {
-  const t = e.target;
-  if(t.dataset.chk && S.draft){
-    const [k, v] = t.dataset.chk.split(":");
-    if(k === "gate"){ const g = (S.draft.gates||[]); if(t.checked){ if(!g.includes(v)) g.push(v); } else { S.draft.gates = g.filter(x=>x!==v); } }
-    else if(k === "specificDays"){
-      S.draft.specificDays = t.checked;
-      if(t.checked && !(S.draft.days && S.draft.days.length)) S.draft.days = [0,2];
+// ---------- timeline interactions ----------
+function attachTimeline(){
+  const tl=$("#dayTimeline"); if(!tl) return;
+  const startH=15,hourH=56,totalH=504;
+  const minsAt=(clientY)=>{ const r=tl.getBoundingClientRect(); const y=Math.max(0,Math.min(totalH,clientY-r.top)); return Math.round((startH*60 + y/hourH*60)/15)*15; };
+  let drag=null;
+  tl.addEventListener("pointerdown",e=>{
+    const ev=e.target.closest(".day-ev");
+    if(ev){
+      const p=S.plans.find(x=>x.id===+ev.dataset.plan); if(!p) return;
+      const r=ev.getBoundingClientRect();
+      const resize = (e.clientY - r.bottom) > -12 && (e.clientY-r.top) > r.height-14;
+      drag={type:resize?"duration":"time",plan:p,startY:e.clientY,startTime:p.dueTime,startDur:p.duration,ev,origTop:ev.style.top,origH:ev.style.height};
+    } else {
+      const m=minsAt(e.clientY);
+      drag={type:"create",start:m};
+      const ghost=document.createElement("div"); ghost.className="drag-ghost"; ghost.id="dragGhost";
+      ghost.style.top=`${(m-startH*60)/60*hourH}px`; ghost.style.height=`${Math.max(18,15/60*hourH)}px`;
+      tl.appendChild(ghost);
     }
-    else if(k === "streak") S.draft.streak = t.checked;
-    else if(k === "customDay") S.draft.customDay = t.checked;
-    else if(k === "customPct") S.draft.customPct = t.checked;
-    renderSheet();
+    tl.setPointerCapture(e.pointerId);
+  });
+  tl.addEventListener("pointermove",e=>{
+    if(!drag) return;
+    if(drag.type==="create"){
+      const m=minsAt(e.clientY), a=Math.min(drag.start,m), b=Math.max(drag.start,m);
+      const g=$("#dragGhost"); if(g){ g.style.top=`${(Math.max(startH*60,a)-startH*60)/60*hourH}px`; g.style.height=`${Math.max(18,(b-a||15)/60*hourH)}px`; }
+    } else if(drag.type==="time"){
+      const delta=e.clientY-drag.startY; drag.ev.style.top=`${parseFloat(drag.origTop)+delta}px`;
+    } else if(drag.type==="duration"){
+      const delta=e.clientY-drag.startY; drag.ev.style.height=`${Math.max(22,parseFloat(drag.origH)+delta)}px`;
+    }
+  });
+  tl.addEventListener("pointerup",e=>{
+    if(!drag) return;
+    const g=$("#dragGhost"); if(g) g.remove();
+    if(drag.type==="create"){
+      const m=minsAt(e.clientY), a=Math.min(drag.start,m), dur=Math.max(15,Math.min(120,(Math.max(drag.start,m)-a)||30));
+      const dd=newDraft(); dd.dueDate=S.selectedDate; dd.dueTime=`${pad(Math.floor(a/60))}:${pad(a%60)}`; dd.duration=dur;
+      S.sheet=dd; S.screen="6A"; S.prev="15B"; S.panel=null; S.panelStack=[]; drag=null; render(); return;
+    }
+    const p=drag.plan;
+    if(Math.abs(e.clientY-drag.startY)>4){ S.justDragged=true; setTimeout(()=>{S.justDragged=false;},80); }
+    if(drag.type==="time"){
+      const m=minsAt(e.clientY);
+      const newTime=`${pad(Math.floor(m/60))}:${pad(m%60)}`;
+      if(newTime!==drag.startTime) S.prompt={text:"Change time for all events\nin the series?",kind:"time",planId:p.id,value:newTime};
+    } else {
+      const deltaMin=Math.round((e.clientY-drag.startY)/hourH*60/15)*15;
+      const newDur=Math.max(15,Math.min(180,(drag.startDur||30)+deltaMin));
+      if(newDur!==drag.startDur) S.prompt={text:"Change duration for all events\nin the series?",kind:"duration",planId:p.id,value:newDur};
+    }
+    drag=null; render();
+  });
+}
+
+// ---------- delegated events ----------
+const CLICK={
+  "go":arg=>{
+    S.screen=arg; S.panel=null; S.panelStack=[]; S.prompt=null; S.cardPlan=null;
+    if(/^6[A-F]$/.test(arg) && !S.sheet){ openSheetFromPlan(null); S.screen=arg; }
+    else if(!/^6[A-F]$/.test(arg)){ S.sheet=null; }
+  },
+  "usercolour":arg=>{ S.userColor=arg; },
+  "tab":arg=>{ if(arg==="profile") return; S.screen=arg==="calendar"?"15A":arg==="plans"?"14A":arg==="system"?"12A":"17A"; S.cardPlan=null; S.prompt=null; },
+  "open-sheet":()=>{ openSheetFromPlan(null); },
+  "open-plan":arg=>{ S.selectedPlan=+arg; S.screen="14B"; },
+  "planet":arg=>{ S.cardPlan=+arg; },
+  "close-card":()=>{ S.cardPlan=null; },
+  "cal-day":arg=>{ S.selectedDate=arg; S.screen="15B"; },
+  "cal-today":()=>{ S.selectedDate=TODAY; S.calMonth=11; S.calYear=2026; },
+  "cal-prev":()=>{ const d=new Date(S.calYear,S.calMonth-1,1); S.calYear=d.getFullYear(); S.calMonth=d.getMonth(); },
+  "cal-next":()=>{ const d=new Date(S.calYear,S.calMonth+1,1); S.calYear=d.getFullYear(); S.calMonth=d.getMonth(); },
+  "cal-back-month":()=>{ S.screen="15A"; },
+  "swatch":arg=>{ S.sheet.colour=arg; },
+  "panel":arg=>{
+    const d=S.sheet;
+    if(arg==="gate"){
+      const n=(d.gates||[]).length;
+      arg = n===0?"6Q":n===1?"6U":n===2?"6V":"6Y";
+    } else if(arg==="time"){
+      arg = d.timeMode==="repeat" ? (d.specificDays?"6L":"6M") : ((d.due===false)?"6H":"6I");
+    } else if(arg==="charge"){ arg="6G"; }
+    if(arg==="6T" && S.panel) d.durationFrom=S.panel;
+    if(S.panel && S.panel!==arg) S.panelStack.push(S.panel); else if(!S.panel) S.panelStack=[];
+    S.panel=arg;
+    if(arg==="6M"||arg==="6L"){ d.timeMode="repeat"; }
+  },
+  "pick-date":arg=>{
+    S.sheet.dueDate=arg;
+    S.panel = S.panelStack.length ? S.panelStack.pop() : null;
+    if(S.panel && S.panel!== "6J") {}
+  },
+  "panel-back":()=>{ if(S.panelStack.length) S.panel=S.panelStack.pop(); else S.panel=null; },
+  "panel-outside":()=>{
+    if(S.panel==="6S"){ S.sheet.penalty="custom"; S.panel=repeatPanel(); S.panelStack=[]; return; }
+    if(S.panel==="6Z"){ S.panel=repeatPanel(); S.panelStack=[]; return; }
+    S.panel=null; S.panelStack=[];
+  },
+  "tmode":arg=>{
+    const d=S.sheet;
+    d.timeMode=arg;
+    if(arg==="repeat") S.panel=repeatPanel(); else S.panel=(d.due===false)?"6H":"6I";
+    S.panelStack=[];
+  },
+  "specific":()=>{},
+  "day":arg=>{
+    const i=+arg, d=S.sheet;
+    if((d.days||[]).includes(i)) d.days=d.days.filter(x=>x!==i); else d.days.push(i);
+    if(!d.days.length){ d.specificDays=false; S.panel="6M"; S.panelStack=[]; }
+    else if(S.panel==="6Z"){ d.specificDays=true; }
+  },
+  "goal-up":()=>{ S.sheet.goalCount=Math.min(7,(S.sheet.goalCount||1)+1); },
+  "goal-down":()=>{ S.sheet.goalCount=Math.max(1,(S.sheet.goalCount||1)-1); },
+  "ktime":arg=>{
+    const [col,dir]=arg.split(":");
+    let [hh,mm]=String(S.sheet.dueTime||"23:59").split(":").map(Number);
+    if(col==="h"){ hh=(hh + (dir==="up"?1:23))%24; }
+    else if(col==="m"){ mm=(mm + (dir==="up"?1:59))%60; }
+    else { hh=(hh+12)%24; }
+    S.sheet.dueTime=`${String(hh).padStart(2,"0")}:${String(mm).padStart(2,"0")}`;
+  },
+  "charge-up":()=>{ S.sheet.charge=Math.min(10,(S.sheet.charge||1)+1); },
+  "charge-down":()=>{ S.sheet.charge=Math.max(1,(S.sheet.charge||1)-1); },
+  "unit":arg=>{ S.sheet.goalUnit=arg; S.panel="6M"; S.panelStack=[]; },
+  "penalty":arg=>{ S.sheet.penalty=arg; if(arg==="custom"){ S.panelStack=["6N"]; S.panel="6S"; } else { S.panel=repeatPanel(); S.panelStack=[]; } },
+  "duration":arg=>{ S.sheet.duration=+arg; S.panel = S.sheet.timeMode==="repeat"?repeatPanel():(S.sheet.durationFrom||"6I"); S.panelStack=[]; },
+  "gate-select":()=>{ const n=(S.sheet.gates||[]).length; S.panel=n===0?"6R":n===1?"6W":"6X"; S.panelStack=[]; },
+  "gate-pick":arg=>{
+    const g=S.sheet.gates||(S.sheet.gates=[]);
+    if(g.includes(arg)) return;
+    g.push(arg);
+    S.panel=g.length===1?"6U":g.length===2?"6V":"6Y"; S.panelStack=[];
+  },
+  "gate-remove":arg=>{
+    const g=S.sheet.gates||[]; g.splice(+arg,1);
+    S.panel=g.length===0?"6Q":g.length===1?"6U":g.length===2?"6V":"6Y"; S.panelStack=[];
+  },
+  "save":()=>{
+    const d=S.sheet; if(!d) return;
+    const p=Object.assign({},d,{title:(d.title||"study").trim(),desc:(d.desc||"").trim(),id:d.id||nextId()});
+    if(p.timeMode==="repeat" && p.specificDays && !(p.days||[]).length) p.specificDays=false;
+    const i=S.plans.findIndex(x=>x.id===p.id);
+    if(i>=0) S.plans[i]=p; else S.plans.push(p);
+    S.afterSaveId=p.id; S.selectedPlan=p.id; S.sheet=null; S.panel=null; S.panelStack=[]; S.screen="7A";
+  },
+  "sheet-outside":()=>{
+    S.sheet=null; S.panel=null; S.panelStack=[];
+    if(S.prev && !/^6[A-F]$/.test(S.prev) && S.prev!=="0A") S.screen=S.prev;
+    else S.screen="12A";
+  },
+  "gen-send":()=>{ S.screen="6A"; S.sheet=newDraft(); S.panel=null; S.panelStack=[]; },
+  "prompt-outside":()=>{ S.prompt=null; },
+  "prompt-no":()=>{ S.prompt=null; },
+  "prompt-yes":()=>{
+    const pr=S.prompt; if(pr){ const p=S.plans.find(x=>x.id===pr.planId); if(p){ if(pr.kind==="time") p.dueTime=pr.value; else if(pr.kind==="duration") p.duration=pr.value; } }
+    S.prompt=null;
+  }
+};
+function repeatPanel(){ return S.sheet && S.sheet.specificDays ? "6L" : "6M"; }
+function handleAction(action){
+  if(!action) return;
+  const [verb,...rest]=action.split(":");
+  const arg=rest.join(":");
+  if(verb==="ev"){
+    if(S.justDragged) return;
+    const p=S.plans.find(x=>x.id===+arg);
+    if(p){ openSheetFromPlan(p); render(); }
     return;
   }
-  if(t.dataset.inp && S.draft){
-    S.draft[t.dataset.inp] = t.value;
-    if(t.dataset.inp === "penalty") renderSheet();
-  }
-});
-
-function saveDraft(){
-  const d = S.draft;
-  if(!d.title || !d.title.trim()){ alert("give this planet a title."); return; }
-  if(d.timeMode === "repeat" && d.specificDays && !d.days.length) d.specificDays = false;
-  const clean = Object.assign({}, d, { title: d.title.trim() });
-  if(d.id){
-    const i = S.plans.findIndex(x=>x.id===d.id);
-    if(i>=0) S.plans[i] = clean;
-  } else {
-    if(S.plans.length >= 25){ alert("25 planets is the limit."); return; }
-    clean.id = Date.now();
-    S.plans.push(clean);
-  }
-  S.sheet = null; S.draft = null; S.editId = null;
-  save(); render();
+  if(CLICK[verb]){ CLICK[verb](arg); render(); }
 }
-window.addEventListener("keydown", e => { if(e.key === "Escape" && S.sheet) closeSheet(); });
-
+document.addEventListener("click",e=>{
+  const el=e.target.closest("[data-act]");
+  if(!el){
+    if(e.target.classList && e.target.classList.contains("panel-outside")) { CLICK["panel-outside"](); render(); }
+    return;
+  }
+  const act=el.getAttribute("data-act");
+  if(!act) return;
+  e.stopPropagation();
+  handleAction(act);
+});
+document.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.dataset.field && S.sheet){ S.sheet[t.dataset.field]=t.value; }
+  if(t.id==="genInput"){ S.genText=t.value; }
+});
+document.addEventListener("change",e=>{
+  const t=e.target;
+  const chk=t.dataset.chk;
+  if(!chk || !S.sheet) return;
+  const d=S.sheet;
+  if(chk==="due"){ S.sheet.due=t.checked; S.panel = t.checked ? "6I" : "6H"; }
+  else if(chk==="specific"){
+    if(t.checked && !(d.days||[]).length){ d.specificDays=false; S.panel="6Z"; S.panelStack=[]; }
+    else { d.specificDays=t.checked; S.panel = d.specificDays ? "6L" : "6M"; }
+  }
+  else if(chk==="streak") d.streak=t.checked;
+  else if(chk==="customDay") d.customDay=t.checked;
+  else if(chk==="customPct") d.customPct=t.checked;
+  render();
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Enter" && S.screen==="5B"){ S.genText=($("#genInput")||{}).value||S.genText; CLICK["gen-send"](); render(); }
+});
 render();
 })();
 </script>
