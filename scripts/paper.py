@@ -194,7 +194,7 @@ PANEL_PALETTE = {
     "datePicker": "A", "timePicker": "A", "repeatLocked": "A", "repeatUnlocked": "A",
     "punishmentOptions": "A", "punishmentCustom": "A", "goalOptions": "A", "unitsMenu": "A",
     "charge": "A", "durationOptions": "A", "gateEmpty": "A", "gateOne": "A", "gateTwo": "A",
-    "gateThree": "A", "gateOptionsOne": "A", "gateOptionsTwo": "A",
+    "gateThree": "A", "gateOptionsOne": "A", "gateOptionsTwo": "A", "daysMenu": "A",
 }
 
 
@@ -345,9 +345,9 @@ BEATS = [
     ("6K", "timePicker", [("panel", "plan.sheet", None, "timePicker"),
                            ("marker", None, "the time wheel, 11:59 pm by default")]),
     ("6L", "repeatLocked", [("panel", "plan.sheet", None, "repeatLocked"),
-                             ("marker", None, "repeat with Streak on — locked at 7 days + all lost")]),
+                             ("marker", None, "repeat with Specific day(s)? on — the Days field replaces Goal; Penalty stays")]),
     ("6M", "repeatUnlocked", [("panel", "plan.sheet", None, "repeatUnlocked"),
-                               ("marker", None, "repeat with Streak off — goal and punishment become the person's")]),
+                               ("marker", None, "repeat with Specific day(s)? off — Goal and Penalty as before; Streak has its own box below")]),
     ("6N", "punishmentOptions", [("panel", "plan.sheet", None, "punishmentOptions"),
                                   ("marker", None, "what a missed turn can cost: two options")]),
     ("6O", "goalOptions", [("panel", "plan.sheet", None, "goalOptions"),
@@ -378,6 +378,9 @@ BEATS = [
                               ("marker", None, "the gate menu reopened: the chosen gate is darkened, the other two still open")]),
     ("6X", "gateOptionsTwo", [("panel", "plan.sheet", None, "gateOptionsTwo"),
                               ("marker", None, "the gate menu with two gates set: only the last is still open")]),
+    # **the days menu** (founder, 16 Dec): M T W T F S S, any combination selectable
+    ("6Z", "daysMenu", [("panel", "plan.sheet", None, "daysMenu"),
+                        ("marker", None, "the days menu — M T W T F S S horizontal, any combination")]),
     ("7A", "planetBorn", [
         ("born", None, "the planet arriving around the sun"),
         ("counter", None),
@@ -1277,7 +1280,7 @@ def main(argv):
                 rows = [
                     (words.get("C-069", "Color:"), None, "swatches", None),
                     (words.get("C-066", "Gate?"), words.get("C-091", "select"), "default", None),
-                    (words.get("C-068", "Time?"), words.get("C-074", "one time"), "default", None),
+                    (words.get("C-068", "Time?"), "Dec 8 · 11:59 pm", "default", None),
                     (words.get("C-089", "charge"), "1", "default", None),
                     (words.get("C-022", "Description"), stage["description"], "field", None),
                     (words.get("C-021", "Title"), stage["title"], "field", title_size),
@@ -1660,17 +1663,23 @@ def main(argv):
                         ("1 hr", "option_c"),
                         ("2 hr", "option_c"),
                     ]),
+                    # **the repeat panel, rebuilt** (founder, 16 Dec): Specific day(s)? sits below
+                    # the title; the Streak toggle lives in its own box below, and changes nothing
+                    # above it. `6M` is specific-days off (Goal + Penalty); `6L` is on (Days + Penalty).
                     "repeatLocked": (W.get("C-068", "Time?"), [
                         (W.get("C-074", "one time"), "segment_second"),
-                        (W.get("C-076", "Streak"), "toggle_on"),
-                        (W.get("C-077", "Goal"), "goal_locked"),
-                        (W.get("C-078", "Punishment:"), "locked_all_lost"),
+                        (W.get("C-116", "Specific day(s)?"), "toggle_on_long"),
+                        (W.get("C-117", "Days"), "days_value"),
+                        (W.get("C-078", "Penalty:"), "punishment_menu"),
                     ]),
                     "repeatUnlocked": (W.get("C-068", "Time?"), [
                         (W.get("C-074", "one time"), "segment_second"),
-                        (W.get("C-076", "Streak"), "toggle_off"),
+                        (W.get("C-116", "Specific day(s)?"), "toggle_off_long"),
                         (W.get("C-077", "Goal"), "goal_open"),
-                        (W.get("C-078", "Punishment:"), "punishment_menu"),
+                        (W.get("C-078", "Penalty:"), "punishment_menu"),
+                    ]),
+                    "daysMenu": (W.get("C-116", "Specific day(s)?"), [
+                        ("", "weekday_picker"),
                     ]),
                     "gateOptions": (None, [
                         # first opening: nothing chosen yet, all three available
@@ -2019,6 +2028,8 @@ def main(argv):
                         lbl_l = label.strip().lower()
                         if "due date" in lbl_l:
                             row_act = "toggle-due"
+                        elif "specific" in lbl_l:
+                            row_act = "toggle-specific"
                         elif "streak" in lbl_l:
                             row_act = "toggle-streak"
                         elif which == "punishmentCustom":
@@ -2038,6 +2049,8 @@ def main(argv):
                             row_act = f"unit:{label}"
                     elif control in ("duration_value",):
                         row_act = "open-duration"
+                    elif control in ("days_value",):
+                        row_act = "open-days"
                     elif control in ("punishment_menu",):
                         row_act = "open-penalty"
                     elif control in ("goal_open", "goal_locked"):
@@ -2166,6 +2179,26 @@ def main(argv):
                             f'<span class="pills"><span class="muted">1x</span>'
                             f'<span class="slash">/</span>'
                             f'<span class="muted" data-role="goal-unit">{esc(W.get("C-095", "week"))}</span></span>')))
+                    elif control == "days_value":
+                        texts.append(row_div(y, (
+                            lab(label) +
+                            f'<span class="pills"><span class="pill">mon, wed</span></span>')))
+                    elif control == "weekday_picker":
+                        letters = ["M", "T", "W", "T", "F", "S", "S"]
+                        cellw = (rail_r - rail_l) / 7.0
+                        ccy = y + h_here / 2
+                        for i, ch in enumerate(letters):
+                            ccx = rail_l + cellw * (i + 0.5)
+                            sel = i in (0, 2)
+                            body.append(
+                                f'<g data-day="{i}">'
+                                f'<circle cx="{ccx:g}" cy="{ccy:g}" r="15" fill="none" '
+                                f'stroke="{ink if sel else "none"}" stroke-width="{sep_w * 2:g}"/>'
+                                + svg_text(ch, ccx, ccy, body_size, 400,
+                                           ink if sel else "#70707A", anchor="middle",
+                                           baseline="central")
+                                + '</g>')
+                            act(rail_l + cellw * i, y, cellw, h_here, f"day-toggle:{i}")
                     elif control == "duration_value":
                         texts.append(row_div(y, (
                             lab(label) +
@@ -2411,6 +2444,20 @@ def main(argv):
                                 f' line-height:{body_size * 1.41:g}px; font-weight:400; color:{ink};'
                                 f' opacity:{1 if strong else 0.78}; text-align:right">{v}</div>'
                             )
+                # **the Streak toggle in its own box** (founder, 16 Dec): top on y = 7.5, same box
+                # style as the others, below the main box; it changes nothing above it
+                if which in ("repeatLocked", "repeatUnlocked"):
+                    sy, sh = float(down(7.5 * 40)), 80.0
+                    body.append(
+                        f'<rect x="{px:g}" y="{sy:g}" width="{pw:g}" height="{sh:g}" rx="{box_r:g}" '
+                        f'fill="url(#panelbox-{uid})" stroke="{th["edge"]}" stroke-width="{sep_w:g}"/>')
+                    texts.append(
+                        f'<div class="prow" style="top:{sy:g}px; left:{rail_l:g}px; '
+                        f'width:{rail_r - rail_l:g}px; height:{sh:g}px">'
+                        + lab(W.get("C-076", "Streak"))
+                        + f'<span class="pills"><span class="sw"></span></span></div>')
+                    act(px, sy, pw, sh, "toggle-streak")
+                    notes.append("the Streak toggle sits in its own box, top on y = 7.5")
                 notes.append(f"{which} — a panel the form opens: title section, both colour steps, centred")
 
             elif kind == "blob":

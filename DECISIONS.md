@@ -10121,3 +10121,26 @@ The prototype's `.hot:hover` keeps the **faint outline only**; its `#FFFFFF0D` b
 - Verified with real mouse clicks: swatch → `6B`, gate row → `6Q`, select → `6R`, option → `6U`; colour recolour, gates, duration, goal unit, penalty, custom toggles, tabs, Plans/calendar/history routes and `8C → 7C` all work; no page errors; check clean.
 
 **Status:** decided by founder; built and committed. `samples/ghost/move.html` left untouched for comparison.
+
+---
+
+## 2026-12-16 — The sheet's Time? value; the repeat panel rebuilt with Specific day(s)?, Days, and a separate Streak box
+
+**Decision, founder.** *"we need to adjust what should appear next to the Time? Field on the planet create screen... if 'one time' is selected without a due date, 'anytime' should appear... if 'due date' is turned on, then the date and time the planet is due should appear... for our edits on the repeat side... below the title section but above/on top of the other sections we need to add a section containing a 'Specifc day(s)?' toggle. when that toggle is turned off, the goal and penalty sections will still be there... if the toggle is turned on then the 'goal' field will be replaced by a 'Days' field section that when clicked on, will offer a menu (horiontally arranged MTWTFSS letters) with any number or combination of days able to be selected. penalty section will stay the same on either. ... the Streak toggle section should have its own boxcontainer with its top at y=7.5, same style as the others. the streak toggle wont actually change anything about the contents above it. if the specific days toggle is turned off, the user's 'goal' (1x per week etc)should be displayed next to the Time? field. if specific days is turned on, then the day(s) that it is set for should be displayed (the 3/4 letter format ie mon, tues if less than 3 days a week were chosen but if 4+ days a week were chosen just use the first letters). then if the streak toggle is turned on, a fire emoji should appear to the left of whatever appears on the right of the Time? field section."*
+
+**Time? row on the sheet (`6A…6F`)**, driven by state in the mockup:
+- `one time` + due date off → **`anytime`** (`C-115`);
+- `one time` + due date on → **`Dec 8 · 11:59 pm`** (the due date and time);
+- `repeat` + Specific day(s)? off → the goal, e.g. **`1x per week`**;
+- `repeat` + Specific day(s)? on → the chosen days: fewer than 3 days in 3/4-letter form (`mon, tues`), 4+ as first letters (`M T W T F S`);
+- **streak on → `🔥 ` prefixed** to whatever the value is; off → no fire.
+The static sheet default is `Dec 8 · 11:59 pm`.
+
+**The repeat panel rebuilt** (`6M` specific off, `6L` specific on):
+- New row below the title/segment: **`Specific day(s)?`** toggle (`C-116`). Off: Goal (`1x / week`) and Penalty as before. On: Goal is replaced by **`Days`** (`C-117`) showing the chosen days; Penalty stays.
+- New screen **`6Z`**, the days menu: title `Specific day(s)?`, horizontal **M T W T F S S**; any combination selectable (selected circled); `6L → 6Z` on the Days field, `6Z → 6L` on outside.
+- **The Streak toggle now sits in its own box container**, top at **y = 7.5**, same box style, below the main box — and it changes nothing above it (the old locked Goal/Penalty are gone; `6L` is no longer a locked variant but specific-days on). Streak on/off is reflected in the sheet's Time? value via the fire prefix.
+- Mockup state gains `specificDays`, `days`, `goalCount`, `streak`; actions `toggle-specific`, `open-days`, `day-toggle:<i>`; `toggle-streak` no longer changes screen. Graph edges: `6M ↔ 6L` (Specific day(s)?), `6L → 6Z`, `6Z → 6L`.
+- Copy added: `C-115 anytime`, `C-116 Specific day(s)?`, `C-117 Days`.
+
+**Status:** decided by founder; `scripts/paper.py`, `scripts/mockup.js`, `design/graph.json`, `COPY.md`, sheet and mockup regenerated; check clean.

@@ -314,10 +314,10 @@ html = pathlib.Path("samples/mockup/index.html").read_text()
 ids = {n["id"] for n in graph.get("nodes", [])}
 tabs = set((graph.get("tabbar") or {}).keys())
 allowed = ("goto:", "tab:", "colour:", "sheet:", "gate-pick:", "gate-remove:", "duration:", "penalty:",
-           "unit:", "time-mode:", "prompt:")
+           "unit:", "time-mode:", "prompt:", "day-toggle:")
 exact = {"continue", "back", "swipe-up", "save", "new-plan", "panel-outside", "gate-select",
          "open-duration", "open-penalty", "open-goal", "open-units", "toggle-due", "toggle-streak",
-         "toggle-custom-day", "toggle-custom-pct", "today", "plan-row", "details"}
+         "toggle-specific", "open-days", "toggle-custom-day", "toggle-custom-pct", "today", "plan-row", "details"}
 problems = []
 for bid, fig in figs.items():
     for act in re.findall(r'data-act="([^"]+)"', fig):

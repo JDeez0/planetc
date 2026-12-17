@@ -77,6 +77,9 @@ From the S5 demonstration table. These are the only field labels that exist.
 | C-112 | `25 planets is the limit.` | The cap refusal on `new plan` at 25 planets (Q-01) | One sentence; two buttons beneath it: `complete` and `delete` |
 | C-113 | `complete` | The cap refusal's first button | — |
 | C-114 | `delete` | The cap refusal's second button | — |
+| C-115 | `anytime` | The plan sheet's Time? value when `one time` is chosen with no due date | Founder, 16 Dec |
+| C-116 | `Specific day(s)?` | The repeat panel's new toggle row and the days menu title | Founder, 16 Dec |
+| C-117 | `Days` | The field that replaces Goal when Specific day(s)? is on | Founder, 16 Dec |
 | C-106 | `It's me, Gen.` | Screen 5A, on line 18 at x = 4, above the mark | Founder, 10 Dec, superseding `I'm Gen.` — she says who she is as if she has just arrived, which is what the screen shows |
 | C-104 | `S M T W T F S` | The calendar's weekday initials | Founder, 8 Dec — the first half of C-048, written so the grid can carry a header; one slot, split on its spaces |
 | C-105 | `Swipe down again, or tell me wtm is and I'll make the plans.` | Screen 5A, under C-103 | Founder, 10 Dec, superseding the 8 Dec `...make your own or tell me what you want to do.` — Gen's own voice, `me` against C-103's `we`. **Taken verbatim, `wtm` included**; Founder, 10 Dec, superseding the 8 Dec sentence and its cuts (D-306…D-311): **`Swipe down again, or tell me wtm is and I'll make the plans.`** — `again` is back, `wtm is` is back, and the offer is hers to carry out |

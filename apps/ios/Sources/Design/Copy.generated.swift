@@ -180,6 +180,15 @@ enum Copy {
     /// C-114 · The cap refusal's second button
     static let c114 = "delete"
 
+    /// C-115 · The plan sheet's Time? value when `one time` is chosen with no due date
+    static let c115 = "anytime"
+
+    /// C-116 · The repeat panel's new toggle row and the days menu title
+    static let c116 = "Specific day(s)?"
+
+    /// C-117 · The field that replaces Goal when Specific day(s)? is on
+    static let c117 = "Days"
+
     /// C-106 · Screen 5A, on line 18 at x = 4, above the mark
     static let c106 = "It's me, Gen."
 

@@ -8,6 +8,8 @@
   const GORDER = ["camera", "comment", "score"];
   const UNITS = ["day", "week", "month", "year"];
   const DURATIONS = ["15 min", "30 min", "45 min", "1 hr", "2 hr"];
+  const DAY_NAMES = ["mon", "tues", "wed", "thurs", "fri", "sat", "sun"];
+  const DAY_INITIALS = ["M", "T", "W", "T", "F", "S", "S"];
   const SWATCHES = ["#DBAD8B","#6196BD","#4C9690","#50976F","#88A85D","#8F75B6","#B0739E","#B9687B","#CE956C","#C38A50"];
   const SWATCH_POS = [[162,127],[194,127],[226,127],[258,127],[290,127],[146,161],[178,161],[210,161],[242,161],[274,161]];
   const stage = document.getElementById("stage");
@@ -16,7 +18,8 @@
   function fresh() {
     return { screen: null, choice: null, gates: [], penalty: "all lost", goalUnit: "week",
              duration: "30 min", durationFrom: "6I", timeMode: "one time", due: true,
-             streak: false, customDay: false, customPct: true };
+             streak: false, specificDays: false, days: [0, 2], goalCount: 1,
+             customDay: false, customPct: true };
   }
   function resetChoices() {
     const keep = S ? S.screen : null;
@@ -68,6 +71,25 @@
     }
   }
 
+  function dayLabel(days, detailed) {
+    const ds = [...days].sort((a, b) => a - b);
+    if (!ds.length) return "—";
+    if (detailed && ds.length < 3) return ds.map(i => DAY_NAMES[i]).join(", ");
+    if (!detailed && ds.length < 3) return ds.map(i => DAY_NAMES[i]).join(", ");
+    return ds.map(i => DAY_INITIALS[i]).join(" ");
+  }
+  function timeFieldValue() {
+    let v;
+    if (S.timeMode === "repeat") {
+      if (!S.specificDays) v = `${S.goalCount || 1}x per ${S.goalUnit}`;
+      else v = dayLabel(S.days, false);
+    } else {
+      v = S.due ? "Dec 8 · 11:59 pm" : "anytime";
+    }
+    if (S.streak) v = "\uD83D\uDD25 " + v;
+    return v;
+  }
+
   // ---- the one place every choice is reflected on the drawings ----
   function rowByLabel(sc, prefix) {
     if (!sc) return null;
@@ -93,7 +115,7 @@
       const gateRow = rowByLabel(sc, "Gate?");
       if (gateRow) { const v = gateRow.querySelector(".muted"); if (v) { v.textContent = S.gates.length ? S.gates.join(" ") : "select"; v.style.fontSize = S.gates.length >= 3 ? "17px" : ""; v.style.lineHeight = S.gates.length >= 3 ? "23px" : ""; } }
       const timeRow = rowByLabel(sc, "Time?");
-      if (timeRow) { const v = timeRow.querySelector(".muted"); if (v) v.textContent = S.timeMode; }
+      if (timeRow) { const v = timeRow.querySelector(".muted"); if (v) v.textContent = timeFieldValue(); }
     }
     // gates: chosen pills on 6U/6V/6Y and darkened options on 6W/6X/6R
     for (const [sid, n] of [["6U",1],["6V",2],["6Y",3]]) {
@@ -149,6 +171,28 @@
     // penalty options: chosen darkened on 6N
     const n6 = screenEl("6N");
     if (n6) { [...n6.querySelectorAll(".prow .opt-centre")].forEach(sp => { sp.style.opacity = sp.textContent.trim() === S.penalty ? "0.45" : ""; }); }
+    // repeat panels: the Days value and the Streak switch in its separate box
+    const l6 = screenEl("6L");
+    if (l6) {
+      const daysRow = rowByLabel(l6, "Days");
+      if (daysRow) { const v = daysRow.querySelector(".pill"); if (v) v.textContent = dayLabel(S.days, true); }
+    }
+    for (const sid of ["6L", "6M"]) {
+      const sc = screenEl(sid); if (!sc) continue;
+      const sw = sc.querySelector(".sw");
+      if (sw) sw.className = "sw" + (S.streak ? " on" : "");
+    }
+    // the days menu: selected circles and letters
+    const z6 = screenEl("6Z");
+    if (z6) {
+      z6.querySelectorAll("[data-day]").forEach(g => {
+        const i = +g.getAttribute("data-day");
+        const sel = S.days.includes(i);
+        const c = g.querySelector("circle"), t = g.querySelector("text");
+        if (c) c.setAttribute("stroke", sel ? "#C9C9D2" : "none");
+        if (t) t.setAttribute("fill", sel ? "#C9C9D2" : "#70707A");
+      });
+    }
   }
 
   // ---- reducer / navigation ----
@@ -176,7 +220,10 @@
       if (w === "gate") {
         const n = S.gates.length;
         go(n === 0 ? "6Q" : n === 1 ? "6U" : n === 2 ? "6V" : "6Y", true);
-      } else if (w === "time") go(S.timeMode === "repeat" ? "6M" : "6I", true);
+      } else if (w === "time") {
+        if (S.timeMode === "repeat") go(S.specificDays ? "6L" : "6M", true);
+        else go(S.due ? "6I" : "6H", true);
+      }
       else if (w === "charge") go("6G", true);
       else if (w === "description") go("6E", true);
       else if (w === "title") go("6C", true);
@@ -211,6 +258,7 @@
       case "sheet:title": go("6C", true); break;
       case "panel-outside":
         if (S.screen === "6S") { S.penalty = "custom"; go("6M", true); }
+        else if (S.screen === "6Z") go("6L", true);
         else go(S.choice ? "6B" : "6A", true);
         break;
       case "gate-select": go("6R", true); break;
@@ -233,9 +281,19 @@
       case "unit": S.goalUnit = arg; go("6M", true); break;
       case "time-mode":
         S.timeMode = arg === "repeat" ? "repeat" : "one time";
-        go(S.timeMode === "repeat" ? "6M" : "6I", true); break;
+        go(S.timeMode === "repeat" ? (S.specificDays ? "6L" : "6M") : (S.due ? "6I" : "6H"), true); break;
       case "toggle-due": S.due = !S.due; go(S.due ? "6I" : "6H", true); break;
-      case "toggle-streak": S.streak = !S.streak; go(S.streak ? "6L" : "6M", true); break;
+      case "toggle-specific":
+        S.specificDays = !S.specificDays;
+        go(S.specificDays ? "6L" : "6M", true); break;
+      case "open-days": go("6Z", true); break;
+      case "day-toggle": {
+        const i = +arg;
+        if (S.days.includes(i)) S.days = S.days.filter(x => x !== i);
+        else S.days.push(i);
+        reflect(); break;
+      }
+      case "toggle-streak": S.streak = !S.streak; reflect(); break;
       case "toggle-custom-day": S.customDay = !S.customDay; reflect(); break;
       case "toggle-custom-pct": S.customPct = !S.customPct; reflect(); break;
       case "prompt": go(S.screen === "15F" ? "15A" : "15B", true); break;

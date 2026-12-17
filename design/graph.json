@@ -190,6 +190,10 @@
       "step": 6
     },
     {
+      "id": "6Z",
+      "step": 6
+    },
+    {
       "id": "6W",
       "step": 6
     },
@@ -1109,6 +1113,18 @@
       "to": "6H",
       "trigger": "tap an option (from due-off)",
       "source": "assistant, 15 Dec — choosing a duration returns to the time panel it was opened from (due-off)"
+    },
+    {
+      "from": "6L",
+      "to": "6Z",
+      "trigger": "tap Days",
+      "source": "founder, 16 Dec — tapping the Days field opens the days menu (6Z)"
+    },
+    {
+      "from": "6Z",
+      "to": "6L",
+      "trigger": "tap outside",
+      "source": "assistant, 16 Dec — closing the days menu returns to the repeat panel"
     }
   ],
   "notes": {
