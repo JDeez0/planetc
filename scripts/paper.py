@@ -1846,6 +1846,11 @@ def main(argv):
                     + f'<rect x="{px:g}" y="{top:g}" width="{pw:g}" height="{ph:g}" rx="{box_r:g}" '
                     f'fill="url(#panelbox-{uid})" stroke="{th["edge"]}" stroke-width="{sep_w:g}"/>'
                 )
+                # **the on-screen back control for every sub-menu** (founder, 15 Dec): a chevron at
+                # the screen's top-left, outside the panel box, returning to the previous screen
+                body.append(
+                    f'<path d="M 38 34 L 27 46 L 38 58" fill="none" stroke="{ink}" '
+                    f'stroke-width="{sep_w * 2:g}" stroke-linecap="round" stroke-linejoin="round"/>')
                 if title:
                     body.append(
                         f'<rect x="{px:g}" y="{top + sec:g}" width="{pw:g}" height="{sep_w:g}" fill="{hair}"/>'
@@ -3840,7 +3845,8 @@ def main(argv):
                (60, 294, 280, 80, "6M")],
         "6M": [(0, 0, 402, 130, "6A"), (0, 540, 402, 334, "6A"), (195, 214, 110, 80, "6I"),
                (200, 294, 120, 80, "6L"), (60, 374, 280, 80, "6O"), (60, 454, 280, 80, "6N")],
-        "6N": [(0, 0, 402, 250, "6A"), (0, 420, 402, 454, "6A"), (40, 334, 322, 80, "6S")],
+        "6N": [(0, 0, 402, 250, "6A"), (0, 420, 402, 454, "6A"), (40, 254, 322, 80, "6M"),
+               (40, 334, 322, 80, "6S")],
         "6O": [(0, 0, 402, 330, "6A"), (0, 420, 402, 454, "6A"), (140, 350, 160, 55, "6P")],
         "6P": [(0, 0, 402, 180, "6A"), (0, 520, 402, 354, "6A"),
                (40, 194, 322, 80, "6M"), (40, 274, 322, 80, "6M"), (40, 354, 322, 80, "6M"),
@@ -3857,7 +3863,7 @@ def main(argv):
                (40, 234, 322, 80, "6V"), (40, 314, 322, 80, "6V"), (40, 394, 322, 80, "6V")],
         "6X": [(0, 0, 402, 230, "6A"), (0, 480, 402, 394, "6A"),
                (40, 234, 322, 80, "6Y"), (40, 314, 322, 80, "6Y"), (40, 394, 322, 80, "6Y")],
-        "6S": [(0, 0, 402, 874, "6A")],
+        "6S": [(0, 0, 402, 874, "6M")],
         "6T": [(0, 0, 402, 130, "6A"), (0, 540, 402, 334, "6A"),
                (40, 134, 322, 80, "6I"), (40, 214, 322, 80, "6I"), (40, 294, 322, 80, "6I"),
                (40, 374, 322, 80, "6I"), (40, 454, 322, 80, "6I")],
@@ -3911,6 +3917,8 @@ let choice = null;            // the chosen swatch colour, null until a swatch i
 let current = "0A";
 let gates = [];               // the gates chosen so far, in order
 const GORDER = ["camera", "comment", "score"];
+let penalty = "all lost";     // the penalty chosen on the repeat panel
+let goalUnit = "week";        // the goal's unit
 
 // ---- colour: the chosen swatch replaces the orange the frame-6 drawings were made in ----
 const ORG = [0xDB, 0xAD, 0x8B];
@@ -3972,6 +3980,38 @@ function chooseColour(c){
   applyChoice();
   if (current === "6A") show("6B", true);
 }
+// the repeat panel's Penalty and Goal rows carry the chosen values
+function applyChoices(){
+  const sc = document.querySelector('.screen[data-id="6M"]');
+  if (sc) {
+    sc.querySelectorAll(".prow").forEach(row => {
+      const lab = row.querySelector(".lab, .lab-left");
+      if (!lab) return;
+      const t = lab.textContent.trim();
+      if (t.startsWith("Penalty")) {
+        const v = row.querySelector(".pills .muted");
+        if (v) v.textContent = penalty + " ▾";
+      }
+      if (t.startsWith("Goal")) {
+        const ms = [...row.querySelectorAll(".pills .muted")];
+        if (ms.length >= 2) ms[ms.length - 1].textContent = goalUnit;
+      }
+    });
+  }
+  const o = document.querySelector('.screen[data-id="6O"]');
+  if (o) {
+    const m = o.querySelector(".prow .muted");
+    if (m) m.textContent = goalUnit + " ▾";
+  }
+  const p6 = document.querySelector('.screen[data-id="6P"]');
+  if (p6) {
+    const words = ["day", "week", "month", "year"];
+    [...p6.querySelectorAll(".prow .opt-centre")].forEach((sp, i) => {
+      sp.textContent = words[i];
+      sp.classList.toggle("off", words[i] === goalUnit);
+    });
+  }
+}
 // the gate panel's rows take whichever gate was chosen — the same three words in any order
 function applyGates(){
   for (const [sid, n] of [["6U", 1], ["6V", 2], ["6Y", 3]]) {
@@ -4015,7 +4055,7 @@ function show(id, push){
   document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.dataset.id === id));
   current = id;
   nameEl.textContent = id;
-  paintHot(id); syncBack(); applyChoice(); applyGates();
+  paintHot(id); syncBack(); applyChoice(); applyGates(); applyChoices();
 }
 function paintHot(id){
   stage.querySelectorAll(".hot").forEach(h => h.remove());
@@ -4035,12 +4075,36 @@ function paintHot(id){
       if (choice && target === "6A" && PANELS.includes(current)) target = "6B";
       // starting afresh from outside the flow clears the choice
       if (!PANELS.includes(current) && target === "6A" && !["6A","6B"].includes(current)) {
-        choice = null; gates = [];
+        choice = null; gates = []; penalty = "all lost"; goalUnit = "week";
       }
+      if (current === "6N" && target === "6M") penalty = "all lost";
+      if (current === "6S" && target === "6M") penalty = "custom";
       show(target, true);
     });
     sc.appendChild(d);
   });
+  // **the unit options on 6P** choose the goal's unit and return to 6M
+  if (id === "6P") {
+    ["day", "week", "month", "year"].forEach((word, i) => {
+      if (word === goalUnit) return;
+      const d = document.createElement("div");
+      d.className = "hot";
+      d.style.left = "40px"; d.style.top = (194 + i * 80) + "px";
+      d.style.width = "322px"; d.style.height = "80px";
+      d.title = "choose unit " + word;
+      d.addEventListener("click", ev => { ev.stopPropagation(); goalUnit = word; show("6M", true); });
+      sc.appendChild(d);
+    });
+  }
+  // **the on-screen back chevron** at the top-left of every sub-menu returns to the previous screen
+  if (PANELS.includes(id)) {
+    const d = document.createElement("div");
+    d.className = "hot";
+    d.style.left = "16px"; d.style.top = "22px"; d.style.width = "36px"; d.style.height = "48px";
+    d.title = "← back";
+    d.addEventListener("click", ev => { ev.stopPropagation(); goBack(); });
+    sc.appendChild(d);
+  }
   // the gate options: whichever is clicked goes into the panel and is marked dark on reopening
   const optTarget = { "6R": "6U", "6W": "6V", "6X": "6Y" }[id];
   if (optTarget) {

@@ -487,12 +487,6 @@
       "source": "founder, 14 Dec — tapping outside a panel closes it back to the sheet (6A)"
     },
     {
-      "from": "6S",
-      "to": "6A",
-      "trigger": "tap outside",
-      "source": "founder, 14 Dec — tapping outside a panel closes it back to the sheet (6A)"
-    },
-    {
       "from": "6A",
       "to": "6B",
       "trigger": "tap a colour",
@@ -1061,6 +1055,18 @@
       "to": "12A",
       "trigger": "tap",
       "source": "assistant, 15 Dec (best logic) — tapping returns to the main System"
+    },
+    {
+      "from": "6N",
+      "to": "6M",
+      "trigger": "tap all lost",
+      "source": "assistant, 15 Dec — choosing `all lost` sets the penalty and returns to the repeat panel"
+    },
+    {
+      "from": "6S",
+      "to": "6M",
+      "trigger": "tap outside",
+      "source": "assistant, 15 Dec — closing the custom submenu sets the penalty to custom and returns to the repeat panel"
     }
   ],
   "notes": {

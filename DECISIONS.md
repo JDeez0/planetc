@@ -10079,3 +10079,16 @@ The prototype's `.hot:hover` keeps the **faint outline only**; its `#FFFFFF0D` b
 - The gate screens (`6U`, `6V`, `6Y`, `6W`, `6X`) now count as part of the creation flow in the prototype, so the chosen colour and gates persist when the sheet is returned to.
 
 **Status:** decided by founder; `scripts/paper.py` (prototype), `move.html` regenerated.
+
+---
+
+## 2026-12-15 — Penalty and goal selections work; every sub-menu has an on-screen back chevron
+
+**Decision, founder.** *"make the "all lost" button to select the penalty options functional as we have planned it to be. same with the goal section buttons. and in all sub/sub-sub menus, add a button in the top left of the screen to go back to the previous screen the user was on"*
+
+- **Penalty**: `6N`'s `all lost` sets the penalty and returns to `6M`; `custom` opens `6S`, and closing `6S` sets the penalty to `custom` and returns to `6M`. The repeat panel's `Penalty:` row shows the chosen word. (`6N → 6M` and `6S → 6M` added; `6S → 6A` removed.)
+- **Goal**: `6O`'s unit opens `6P`; picking `day`/`week`/`month`/`year` sets the unit and returns to `6M`, updating the `Goal` row (`1x / month`), the `6O` value, and darkening the chosen unit in `6P`.
+- **Back chevron in every sub/sub-sub menu**: a 0.5 pt two-stroke chevron drawn at the screen's top-left outside the panel box (`M 38 34 L 27 46 L 38 58`) on every panel `6G`–`6X`; in the prototype its hotspot (`16,22,36,48`) calls the history back so it returns to whatever screen the user came from.
+- Choices reset when a new planet starts from outside the creation flow.
+
+**Status:** decided by founder; `scripts/paper.py` (panel branch chevron, prototype state/routes), `design/graph.json`, sheet and `move.html` regenerated, check clean.
