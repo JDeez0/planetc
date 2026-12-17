@@ -10108,3 +10108,16 @@ The prototype's `.hot:hover` keeps the **faint outline only**; its `#FFFFFF0D` b
 - **Left as design decisions** (not wired): `6J`/`6K` date/time pickers have no selectable day/wheel hotspots yet; `6G` charge wheel has no selectable charge options (drawn 1/2 only); `6S`'s percentage slider has no step/range interaction and its value is not surfaced on `6M`.
 
 **Status:** decided (assistant audit); `scripts/paper.py`, `design/graph.json`, `samples/ghost/index.html` and `move.html` regenerated; `scripts/check.sh` clean.
+
+---
+
+## 2026-12-15 — Option A built: the semantic mockup copy (`samples/mockup/`)
+
+**Decision, founder.** *"lets continue with your option a recommendation, do everything to build it in the most robust way"* — after research on prototype architectures, Option A: semantic action regions on the drawings + one reducer state + DOM hit-testing, in a separate copy leaving `samples/ghost/move.html` intact.
+
+- **`scripts/paper.py` now emits `data-act` action regions** (`<div class="act" data-act="…">`, hidden on the sheet) inside the drawing branches where the geometry is already known — no coordinate map exists: tab bar (`tab:<name>`), continue capsules (`continue`), sheet rows (`sheet:gate|time|charge|description|title`, `save`), each of the ten swatches (`colour:#hex`), every panel row (segments `time-mode:*`, toggles `toggle-due/streak/custom-day/custom-pct`, `gate-select/pick/remove`, `duration:*`, `penalty:*`, `unit:*`, `open-*`), the panel back chevron (`back`) and outside (`panel-outside`), Plans rows/capsules (`new-plan`, `plan-row`, `details`), Calendar cells/header/prompts/drag-create (`goto:*`, `prompt:*`, `today`), System planet (`goto:11A`), gen mark (`goto:5A`), swipe-up halves, etc. Copies of the blurred sheet behind panels have their `.act` elements stripped so decoration never answers a click.
+- **`scripts/mockup.py` + `scripts/mockup.js`** generate `samples/mockup/index.html`: the same figures and CSS, a ~250-line dependency-free runtime with one state object (`choice`, `gates`, `penalty`, `goalUnit`, `duration`, `timeMode`, `due`, `streak`, `customDay`, `customPct`), one delegated click listener on `[data-act]`, one `reflect()` that syncs every derived label/selector/colour/ring/option across all screens, graph tabbar map and continue-edge lookup, a history back stack (`‹ back` outside top-left, `Esc`) and `⌂ base` home link. `?s=<id>` deep links.
+- **`scripts/check.sh` section 21** verifies every `data-act` token is a known action, every `goto:`/`tab:` target exists, and no coordinate hotspot map exists (`const HOT`) in the generated mockup. `samples/index.html` links the new copy beside `move.html`.
+- Verified with real mouse clicks: swatch → `6B`, gate row → `6Q`, select → `6R`, option → `6U`; colour recolour, gates, duration, goal unit, penalty, custom toggles, tabs, Plans/calendar/history routes and `8C → 7C` all work; no page errors; check clean.
+
+**Status:** decided by founder; built and committed. `samples/ghost/move.html` left untouched for comparison.

@@ -299,6 +299,44 @@ if [ -z "$mv" ]; then pass "moving view: hotspots and the canvas agree"; else
   bad "moving view disagrees with the canvas"
   printf '%s\n' "$mv" | tr ';' '\n' | sed 's/^ *//;/^$/d;s/^/       /'; fi
 
+# --- 21. the semantic mockup: every action is known, every target exists, no coordinate map ----
+if [ -f samples/ghost/figures.json ] && [ -f samples/mockup/index.html ]; then
+  mv2=$(python3 - <<'PY5'
+import json, pathlib, re
+figs = json.loads(pathlib.Path("samples/ghost/figures.json").read_text())
+graph = json.loads(pathlib.Path("design/graph.json").read_text())
+html = pathlib.Path("samples/mockup/index.html").read_text()
+ids = {n["id"] for n in graph.get("nodes", [])}
+tabs = set((graph.get("tabbar") or {}).keys())
+allowed = ("goto:", "tab:", "colour:", "sheet:", "gate-pick:", "gate-remove:", "duration:", "penalty:",
+           "unit:", "time-mode:", "prompt:")
+exact = {"continue", "back", "swipe-up", "save", "new-plan", "panel-outside", "gate-select",
+         "open-duration", "open-penalty", "open-goal", "open-units", "toggle-due", "toggle-streak",
+         "toggle-custom-day", "toggle-custom-pct", "today", "plan-row", "details"}
+problems = []
+for bid, fig in figs.items():
+    for act in re.findall(r'data-act="([^"]+)"', fig):
+        if act.startswith("goto:"):
+            if act[5:] not in ids: problems.append(f"{bid}: {act} targets no screen")
+        elif act.startswith("tab:"):
+            if act[4:] not in tabs and act != "tab:profile":
+                problems.append(f"{bid}: {act} not in tabbar map")
+        elif not (act in exact or act.startswith(allowed)):
+            problems.append(f"{bid}: unknown action {act}")
+if "const HOT" in html or "data-actattr" in html:
+    problems.append("mockup still carries a coordinate hotspot map")
+if "data-act" not in html:
+    problems.append("mockup has no semantic actions")
+print("; ".join(problems))
+PY5
+  )
+  if [ -z "$mv2" ]; then pass "mockup: semantic actions are known and targeted; no coordinate map"; else
+    bad "mockup: semantic actions disagree with the graph"
+    printf '%s\n' "$mv2" | tr ';' '\n' | sed 's/^ *//;/^$/d;s/^/       /'; fi
+else
+  note "semantic mockup not generated yet — run scripts/paper.py and scripts/mockup.py"
+fi
+
 echo
 if [ "$fail" -eq 0 ]; then echo "check: clean"; else echo "check: FAILURES above"; fi
 exit "$fail"

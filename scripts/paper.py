@@ -653,6 +653,8 @@ PAGE = """<!doctype html>
   figcaption {{ color:#9C9CA8; font-size:12px; margin-top:8px; max-width:402px; line-height:1.55 }}
   figcaption b {{ color:#F2F2F5; font:600 12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace }}
   .small {{ color:#6E6E7A; font-size:12px; margin-top:16px; max-width:680px }}
+  /* **semantic action regions** (D-423): invisible on the sheet, used by the mockup's DOM hit-testing */
+  .act {{ display:none }}
 <!--GRAPHSTYLE-->
 </style>
 <body data-grid="off">
@@ -959,7 +961,14 @@ def main(argv):
     rows_by_frame = {} # frame number → the row it belongs to (variants attach by number)
     figures = {}       # the same figure html, keyed by beat, for the node canvas (D-251)
     for beat_id, beat, items in BEATS:
-        body, notes, buttons, texts = [], [], [], []
+        body, notes, buttons, texts, acts = [], [], [], [], []
+
+        def act(x, y, w, h, action):
+            # an action region in the screen's own coordinates: the mockup binds to it as a real DOM
+            # element, so the browser's hit-testing replaces any coordinate map (D-423)
+            acts.append(f'<div class="act" data-act="{action}" style="left:{x:g}px;top:{y:g}px;'
+                        f'width:{w:g}px;height:{h:g}px"></div>')
+
         for item in items:
             kind = item[0]
             if kind == "copy":
@@ -1024,6 +1033,8 @@ def main(argv):
                     f' padding:0 {pad:g}px; font-size:{size:g}px">'
                     f'<span>{html.escape(text)}</span></div>'
                 )
+                cap_w = len(text) * size * 0.62 + 2 * pad
+                act(xv - cap_w - 6, centre - pill_h / 2 - 8, cap_w + 12, pill_h + 16, "continue")
                 notes.append(f"{copy_id} · {element}")
             elif kind == "sun":
                 _, element = item
@@ -1277,6 +1288,11 @@ def main(argv):
                     y = top + sum(heights[:i])
                     sec_here = heights[i]
                     bottom = y + sec_here
+                    # the five sheet rows open their panels (the swatches carry their own acts)
+                    row_act = {1: "sheet:gate", 2: "sheet:time", 3: "sheet:charge",
+                               4: "sheet:description", 5: "sheet:title"}.get(i)
+                    if row_act:
+                        act(40, y, 322, sec_here, row_act)
                     if i < len(rows) - 1:        # every boundary carries a line
                         body.append(
                             f'<rect x="{Tokens_cell:g}" y="{bottom:g}" '
@@ -1356,6 +1372,9 @@ def main(argv):
                                 f'<circle cx="{cx:g}" cy="{cy:g}" r="{sw / 2 - sep_w:g}" '
                                 f'fill="none" stroke="{ink}" stroke-width="{sep_w:g}"/>'
                             )
+                            act_colour = (token(tokens, "color.sheetPlan", "#DBAD8B") if i == 0
+                                          else token(tokens, f"color.swatch.{i + 1}", "#5B8DEF"))
+                            act(cx - sw / 2, cy - sw / 2, sw, sw, f"colour:{act_colour}")
                             if i == chosen:  # the selection ring, in the dividers' style (D-188, D-203)
                                 body.append(
                                     f'<circle cx="{cx:g}" cy="{cy:g}" r="{(sw + ring) / 2:g}" '
@@ -1425,6 +1444,7 @@ def main(argv):
                             f'color:{th["label_ink"]}">'
                             f'{html.escape(label)}</span>{value_html}</div>'
                         )
+                act(0, 640, canvas["width"], canvas["height"] - 640, "save")
                 notes.append(f"{element} — the surface, its rim, and the form")
                 if typing:
                     # **the form goes out of focus, not up the screen** (founder, 10 Dec): everything drawn
@@ -1784,6 +1804,9 @@ def main(argv):
                     _bg = _src6[_s0:_s1] if _p0 >= 0 and _s1 > _s0 else ""
                     _tail = _src6[_s1 + len('</svg>'):]
                     _tail = re.sub(r'<div class="grid"></div>', '', _tail, count=1)
+                    # drop the copied semantic action regions too (D-423): the blurred sheet behind
+                    # a panel is decoration and must not answer clicks meant for the panel
+                    _tail = re.sub(r'<div class="act"[^>]*></div>', '', _tail)
                     _tail = re.sub(r'<div class="origin"[^>]*></div>', '', _tail, count=1)
                     _end = _tail.find('</div></div><figcaption>')
                     if _end >= 0:
@@ -1846,6 +1869,8 @@ def main(argv):
                     + f'<rect x="{px:g}" y="{top:g}" width="{pw:g}" height="{ph:g}" rx="{box_r:g}" '
                     f'fill="url(#panelbox-{uid})" stroke="{th["edge"]}" stroke-width="{sep_w:g}"/>'
                 )
+                act(0, 0, canvas["width"], canvas["height"], "panel-outside")
+                act(12, 18, 48, 52, "back")
                 # **the on-screen back control for every sub-menu** (founder, 15 Dec): a chevron at
                 # the screen's top-left, outside the panel box, returning to the previous screen
                 body.append(
@@ -1984,6 +2009,43 @@ def main(argv):
                         body.append(
                             f'<rect x="{px:g}" y="{y:g}" width="{pw:g}" height="{sep_w:g}" fill="{hair}"/>'
                         )
+                    # **semantic action for this row** (D-423): derived from the panel and the control,
+                    # never from a coordinate table
+                    row_act = None
+                    if control in ("segment_first", "segment_second"):
+                        act(px, y, pw / 2, h_here, "time-mode:one-time")
+                        act(px + pw / 2, y, pw / 2, h_here, "time-mode:repeat")
+                    elif control.startswith("toggle"):
+                        lbl_l = label.strip().lower()
+                        if "due date" in lbl_l:
+                            row_act = "toggle-due"
+                        elif "streak" in lbl_l:
+                            row_act = "toggle-streak"
+                        elif which == "punishmentCustom":
+                            row_act = "toggle-custom-day" if "day" in lbl_l else "toggle-custom-pct"
+                    elif control == "empty_field":
+                        row_act = "gate-select"
+                    elif control == "chosen":
+                        row_act = f"gate-remove:{label}"
+                    elif control in ("option", "option_used", "option_c"):
+                        if which.startswith("gateOptions"):
+                            row_act = f"gate-pick:{label}"
+                        elif which == "durationOptions":
+                            row_act = f"duration:{label}"
+                        elif which == "punishmentOptions":
+                            row_act = f"penalty:{label}"
+                        elif which == "unitsMenu":
+                            row_act = f"unit:{label}"
+                    elif control in ("duration_value",):
+                        row_act = "open-duration"
+                    elif control in ("punishment_menu",):
+                        row_act = "open-penalty"
+                    elif control in ("goal_open", "goal_locked"):
+                        row_act = "open-goal"
+                    elif control == "goal_row":
+                        act(px + 140, y, pw - 140, h_here, "open-units")
+                    if row_act:
+                        act(px, y, pw, h_here, row_act)
                     if control == "caption":
                         # a word that heads the rows beneath it, hung on the left margin like the list
                         # items it introduces (the shape `Color:` already uses over the discs)
@@ -2606,6 +2668,7 @@ def main(argv):
                     f' left:{left + cw + gap + space_w:g}px; width:{tw + 20:g}px; font-size:{size:g}px;'
                     f' line-height:{size * 1.41:g}px; color:{ink}; text-align:left">{html.escape(word)}</div>'
                 )
+                act(150, 14, 112, 52, "goto:5A")
                 notes.append("the upward mark and `gen` — centred on 201, feet on the 20.5 line")
 
             elif kind == "tabbar":
@@ -2664,6 +2727,7 @@ def main(argv):
                 live = (item[1] if len(item) > 1 and item[1] else "system")
                 for i, kind in enumerate(("calendar", "plans", "system", "shop", "profile")):
                     glyph_at(col_w * (i + 0.5), kind, active=(kind == live))
+                    act(col_w * i, bar_top, col_w, canvas["height"] - bar_top, f"tab:{kind}")
                 notes.append(f"the bar: five columns dividing 402 exactly, glyphs on their centres, "
                              f"{live.capitalize()} live — the marks are S14's to design")
 
@@ -2694,13 +2758,15 @@ def main(argv):
                         f' color:{ink if colour is None else colour}; text-align:{align}">'
                         f'{html.escape(text)}</div>')
 
-                def capsule(right_x, cy, label, fs=size, colour=None):
+                def capsule(right_x, cy, label, fs=size, colour=None, action=None):
                     w = len(label) * fs * 0.42 + 2 * pad_x
                     x = right_x - w
                     body.append(
                         f'<rect x="{x:g}" y="{cy - pill_h / 2:g}" width="{w:g}" height="{pill_h:g}" '
                         f'rx="{pill_h / 2:g}" fill="none" stroke="{faint}" stroke-width="{sep_w:g}"/>')
                     ptext(cy - fs * 0.7, x, w, label, fs=fs, colour=ink, align="center")
+                    if action:
+                        act(x, cy - pill_h / 2, w, pill_h, action)
                     return x
 
                 def gate_mark(kind, mx, cy, stroke):
@@ -2748,6 +2814,7 @@ def main(argv):
                     # (swatch left, name centred), and the planet's fields as full-width rows
                     plan = plans[0]
                     body.append(f'<circle cx="54" cy="{head_cy:g}" r="14" fill="{plan["colour"]}"/>')
+                    act(30, 48, 60, 60, "goto:14B")
                     ptext(54, 0, canvas["width"], plan["title"], fs=wmsize, align="center")
                     rows = [(W_.get("C-066", "Gate?"), "camera"),
                             (W_.get("C-068", "Time?"), "Dec 8 · 11:59 pm"),
@@ -2759,6 +2826,8 @@ def main(argv):
                     for i, (label, value) in enumerate(rows):
                         ptext(top + 24, 40, 130, label, fs=size, colour=muted)
                         ptext(top + 24, 168, 192, value, fs=size, colour=ink, align="right")
+                        if label == "score history":
+                            act(0, top, canvas["width"], rowh, "goto:18A")
                         if i < len(rows) - 1:
                             body.append(f'<rect x="0" y="{top + rowh:g}" width="{canvas["width"]:g}" '
                                         f'height="{sep_w:g}" fill="{line_ink}"/>')
@@ -2767,7 +2836,7 @@ def main(argv):
                 elif which == "list":
                     # header: title left, `new plan` capsule right
                     ptext(54, 40, 220, "Plans", fs=wmsize)
-                    capsule(360, head_cy, W_.get("C-012", "new plan"))
+                    capsule(360, head_cy, W_.get("C-012", "new plan"), action="new-plan")
                     # **the list starts on y = 740** (founder, 15 Dec): 134 px down from the top edge
                     top = down(740.0)
                     rowh = 80.0
@@ -2781,6 +2850,7 @@ def main(argv):
                         mx = 360 - 64 - 32 * len(plan["gates"])
                         for gk in plan["gates"]:
                             mx += gate_mark(gk, mx, cy, muted)
+                        act(0, top, canvas["width"], rowh, "plan-row")
                         notes.append(f"`{plan['title']}` — a full-width row, disc, preview, gate, charge")
                         if idx < len(plans) - 1:
                             body.append(f'<rect x="0" y="{top + rowh:g}" width="{canvas["width"]:g}" '
@@ -2795,7 +2865,8 @@ def main(argv):
                     colour = plan["colour"]
                     body.append(f'<circle cx="54" cy="{head_cy:g}" r="14" fill="{colour}"/>')
                     ptext(54, 0, canvas["width"], plan["title"], fs=wmsize, align="center")
-                    capsule(360, head_cy, "details")
+                    capsule(360, head_cy, "details", action="details")
+                    act(30, 48, 60, 60, "goto:14A")
                     notes.append("the planet's own screen — swatch top left, title top middle, `details` top right")
             elif kind == "calendar":
                 # **The Calendar tab** (founder, 15 Dec; D-401): Apple Calendar as the structural
@@ -2837,6 +2908,7 @@ def main(argv):
                         f'<rect x="{x:g}" y="{cy - pill_h / 2:g}" width="{w:g}" height="{pill_h:g}" '
                         f'rx="{pill_h / 2:g}" fill="none" stroke="{faint}" stroke-width="{sep_w:g}"/>')
                     ctext(cy - size * 0.7, x, w, "Today", colour=ink, align="center")
+                    act(x, cy - pill_h / 2, w, pill_h, "today")
 
                 head_cy = 54 + wmsize * 1.41 / 2
                 is_prompt = which in ("promptTime", "promptDuration", "promptDate")
@@ -2885,6 +2957,7 @@ def main(argv):
                                         f'stroke="{ink}" stroke-width="{sep_w:g}"/>')
                         ctext(ctop + 8, left + cw * c, cw, str(d), fs=size,
                               colour=muted if c >= 5 else ink, align="center")
+                        act(left + cw * c, ctop, cw, gcell, "goto:15B")
                         ms = marks.get(d, [])
                         over = overflow.get(d)
                         dots = ms[:2] if over else ms
@@ -2914,7 +2987,9 @@ def main(argv):
                 else:
                     # ---- day timeline ----
                     ctext(54, 40, 220, W_.get("C-053", "Dec 8"), fs=wmsize)
+                    act(40, 46, 180, 50, "goto:15A")
                     ctoday(360, head_cy)
+                    act(0, 600, canvas["width"], 150, "goto:15C")
                     top, hour_h = 140.0, 56.0
                     gutter_r, line_x0, line_x1 = 56.0, 64.0, 360.0
                     for h in range(15, 25):
@@ -2951,6 +3026,7 @@ def main(argv):
                                     f'height="1.2" fill="{ink}" opacity="0.85"/>'
                                     f'<circle cx="{line_x0:g}" cy="{ny + 0.6:g}" r="3" fill="{ink}"/>')
                     if which == "drag":
+                        act(0, 0, canvas["width"], canvas["height"], "goto:6A")
                         # the ghost of a create-drag: 17:00 · 30 min, dashed, with its time above it
                         gy = top + (17 - 15) * hour_h
                         gh = 30 / 60 * hour_h
@@ -3000,6 +3076,7 @@ def main(argv):
                         cy0 = btop + bh - 24 - caph
                         ctext(cy0 + caph / 2 - size * 0.7, cx0, capw, word, fs=size,
                               colour=ink_theme, align="center")
+                        act(cx0, cy0, capw, caph, "prompt:" + word)
                     notes.append(f"the prompt — `{q}` with yes / no capsules over the dimmed {base_view}")
             elif kind == "spent":
                 # **16B — a spent planet on the System** (D-49, D-86): the sun as always, the orbit
@@ -3020,6 +3097,7 @@ def main(argv):
                 px = cx + ox * math.cos(tilt) - oy * math.sin(tilt)
                 py = cy + ox * math.sin(tilt) + oy * math.cos(tilt)
                 uid = f"{beat_id}-spent"
+                act(px - 30, py - 30, 60, 60, "goto:11A")
                 body.append(_sun_orb(uid, planet, cx, cy, r_sun))
                 grey_only = len(item) > 1 and item[1] == "grey"
                 desat = "0" if grey_only else "0.22"
@@ -3142,6 +3220,7 @@ def main(argv):
                 # header: the planet's disc left, the word "score history" centred (a sheet title)
                 head_cy = 54 + wmsize * 1.41 / 2
                 body.append(f'<circle cx="54" cy="{head_cy:g}" r="14" fill="{warm}"/>')
+                act(30, 48, 60, 60, "goto:14C")
                 htext(54, 0, canvas["width"], "score history", fs=wmsize, align="center")
                 top = 152.0
                 if which == "empty":
@@ -3596,6 +3675,9 @@ def main(argv):
                 # coming apart reads as the same object in two states
                 burst_colour = _mix(born_colour, "#2A0A0D", 0.33)
                 uid = f"{beat_id}-born"             # unique per screen, as above (D-271)
+                if beat_id in ("7A", "7B", "8A", "8B"):
+                    act(0, 520, canvas["width"], 354, "swipe-up")
+                act(px - 30, py - 30, 60, 60, "goto:11A")
                 # **the planet is made the way the star is, harder** (founder, 10 Dec): the same three
                 # gradients — a body with its light in a corner, a diagonal shade, and a second light in
                 # the colour arriving from the opposite one — but taken much further toward black
@@ -3709,6 +3791,37 @@ def main(argv):
                 # nothing drawn: a beat that has no placed elements is simply the screen (D-160)
                 notes.append(item[2] or "")
 
+        # whole-screen gestures and simple hand-offs, attached by beat
+        if beat_id == "0A":
+            act(0, 0, 402, 874, "goto:1A")
+        elif beat_id == "3A":
+            act(0, 0, 402, 874, "goto:3B")
+        elif beat_id == "3B":
+            act(0, 0, 402, 874, "goto:3C")
+        elif beat_id == "4A":
+            act(0, 0, 402, 874, "goto:5A")
+        elif beat_id == "5A":
+            act(0, 0, 402, 520, "goto:6A")
+            act(0, 520, 402, 354, "goto:5B")
+        elif beat_id == "5B":
+            act(0, 0, 402, 470, "goto:5A")
+            act(0, 470, 402, 404, "goto:6A")
+        elif beat_id == "6C":
+            act(0, 0, 402, 874, "goto:6D")
+        elif beat_id == "6E":
+            act(0, 0, 402, 874, "goto:6F")
+        elif beat_id == "7C":
+            act(0, 0, 402, 874, "goto:12A")
+        elif beat_id == "9A":
+            act(0, 0, 402, 874, "goto:10A")
+        elif beat_id == "10A":
+            act(0, 0, 402, 874, "goto:12A")
+        elif beat_id in ("11A", "11B"):
+            act(0, 0, 402, 874, "goto:12A")
+        elif beat_id == "13A":
+            act(0, 0, 402, 260, "goto:12A")
+            act(0, 520, 402, 354, "goto:6A")
+
         # the ruler cells are filled by the script, so one markup serves both grids
         panel = (
             f'<figure data-beat="{beat_id}">'
@@ -3720,7 +3833,7 @@ def main(argv):
             + "".join(body) +
             f'</svg><div class="grid"></div>'
             f'<div class="origin" style="top:{down(0)}px"></div>'
-            + "".join(buttons) + "".join(texts) + '</div></div>'
+            + "".join(buttons) + "".join(acts) + "".join(texts) + '</div></div>'
             # the caption is the screen's name and where each part of it comes from — a copy slot or a
             # manifest element — and nothing else. The internal beat names (`premise`, `dubFirst`) and
             # the frame notes (`the star`) were invented summaries that added no fact to the drawing.
@@ -4248,6 +4361,8 @@ show(new URLSearchParams(location.search).get("s") || "0A", false);
         + MOVE_JS.replace("__HOT__", _json.dumps(hot))
     )
     (OUT.parent / "move.html").write_text(move_html)
+    # the figures for the semantic mockup generator (`scripts/mockup.py`, D-423)
+    (OUT.parent / "figures.json").write_text(json.dumps(figures))
 
     if TOKEN_FALLBACKS:
         for path in dict.fromkeys(TOKEN_FALLBACKS):
