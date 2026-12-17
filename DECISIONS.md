@@ -10160,3 +10160,23 @@ The static sheet default is `Dec 8 · 11:59 pm`.
 - **Deep links**: `?s=` seeds state consistent with the target (`6H` due off, `6L/6Z` repeat + specific, `6M…6S` repeat, `6U/6W` camera, `6V/6X` camera+comment, `6Y` all three, `6S` custom penalty).
 - **Cleanup**: `6Z` added to the panel list; dead duplicate `sheet:*` reducer cases removed; Goal count displayed from state (`goal-count` role) on 6M.
 - **Verified**: title/description row clicks on 6A (save region does not overlap); gate pick/remove orders; penalty return from 6L; due/repeat/specific back behaviour; empty-days toggle-off; 3-day initials; Goal wheel 1–7; prompt outside; tab clicks on 13A/10A; check clean.
+
+---
+
+## 2026-12-16 — New iOS app workspace: native controls, fully connected, old workspace kept
+
+**Founder.** *"build an entirely new version of the app (accessed through the main planetc design workspace menu. dont delete the old, just build something new... prioritize using apple's ios tools, buttons, styles etc etc etc as much as possible. make everything we've built connect in a functional way and every slider, etc needs to be working with apple's tools and styles. if you need to, build it in swift and render."*
+
+**What was built.** A separate workspace at `ios-app/`, linked from the main menu as **iOS app → New build — native controls, every flow connected**. The old sheet, mockup, render pass and calendar lab are untouched.
+
+It is an interactive single-file iOS-styled build using native form controls and iOS visual language (SF-style type, grouped inset lists, 12 pt cards, translucent tab bar, sheet with grabber, system blue/green/red/gold, segmented controls, switches, steppers, sliders, native date and time pickers, selects and text fields). Chosen over a Swift render because the founder needs every control working interactively; the existing Swift render path remains for the reference pass.
+
+**Connected and working:**
+- **System** — live sun + planets from state, points counter, score history screen.
+- **Plans** — list from state, 25-plan limit, detail screen, edit, delete.
+- **Create / edit sheet** — 10 colour swatches; Camera/Comment/Score gate switches; one-time vs repeat segmented control; native date/time pickers; duration slider (15–120 min, live label); Specific day(s)? switch with M T W T F S S chips and the empty-selection rule (last day off turns Specific off and restores Goal); Goal stepper 1–7 + unit select; Streak switch; penalty select + custom `day(s) missed` / `% points lost` switches and 5–100% slider with live label; Charge stepper 1–10; Title/Description; Cancel discards, Save/Add persists to localStorage.
+- **Calendar** — month grid with prev/next, today, colour marks from real events, month/day segmented control; day timeline 15:00–24:00 with event blocks, greyed past, now line, tap event to edit, drag on the timeline to create a timed plan, Add event button.
+- **Shop** — live points balance, working purchase buttons, purchase log.
+- **Persistence** — state survives reload under `planetc.ios.v1`.
+
+Verified with headless Chromium: create with repeat/specific days/streak/custom penalty, empty-days toggle-off, goal stepper, duration and percentage sliders, save/detail/edit/delete, calendar marks/day events/drag-create/edit, shop purchase, reload persistence; no console errors. Decision count 426; check clean.
