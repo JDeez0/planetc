@@ -262,7 +262,10 @@ if [ -z "$screens" ]; then pass "canvas: the page and the canvas list the same s
   bad "canvas: the two screen inventories disagree"
   printf '%s\n' "$screens" | sed 's/^/       /'; fi
 
-# --- 20. the moving view and the canvas agree (D-416) -----------------------------
+# --- 20. the legacy moving view (archived) — validated only if it is present ----------------
+if [ ! -f samples/ghost/move.html ]; then
+  echo "  note legacy moving view archived (archive/move.html); semantic mockup checked in §21"
+else
 # The prototype's hotspots are generated from the same graph; this check keeps the two from
 # drifting: every hotspot target must exist, every hotspot must be a graph edge (or one of the
 # tab bar's map entries), and every named (non-variant) edge must have a hotspot.
@@ -298,6 +301,8 @@ PY4
 if [ -z "$mv" ]; then pass "moving view: hotspots and the canvas agree"; else
   bad "moving view disagrees with the canvas"
   printf '%s\n' "$mv" | tr ';' '\n' | sed 's/^ *//;/^$/d;s/^/       /'; fi
+
+fi
 
 # --- 21. the semantic mockup: every action is known, every target exists, no coordinate map ----
 if [ -f samples/ghost/figures.json ] && [ -f samples/mockup/index.html ]; then
