@@ -1,25 +1,230 @@
 <!doctype html><meta charset="utf-8"><title>planetc — calendar lab</title>
 <meta http-equiv="cache-control" content="no-store, no-cache, must-revalidate">
 <style>
+ :root{--gline:#6FB6FF59;--glabel:#DCEBFFD9}
+ *{box-sizing:border-box}
  body{margin:0;background:#08080C;color:#C9C9D2;font:14px/1.55 -apple-system,system-ui,"Segoe UI",sans-serif;
-      padding:32px 36px 80px;min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;align-items:center}
+      padding:0 36px 80px;min-height:100vh}
  a{color:#8FB4FF;text-decoration:none}a:hover{text-decoration:underline}
- header{width:402px;display:flex;align-items:baseline;gap:12px;margin:0 0 14px;color:#6E6E7A}
- header b{color:#C9C9D2;font-weight:600}
- header a{margin-left:auto;font-size:12px}
- #stage{position:relative;width:402px;height:874px;border-radius:11px;overflow:hidden;background:#000;
-        box-shadow:0 0 0 1px #FFFFFF30,0 24px 80px #000}
- #stage .placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
-        justify-content:center;gap:10px;color:#5F5F6C;text-align:center;padding:0 48px}
- #stage .placeholder b{color:#9C9CA8;font-weight:400;font-size:22px;letter-spacing:-.1px}
- .foot{width:402px;margin-top:16px;color:#6E6E7A;font-size:12px}
+ .tools{position:sticky;top:0;z-index:8;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+   margin:0 -36px 26px;padding:12px 36px;background:#08080CF2;border-bottom:1px solid #23232E;
+   backdrop-filter:blur(8px)}
+ .tools .lbl{color:#5F5F6C;font-size:11px;letter-spacing:.8px;text-transform:uppercase;margin-right:2px}
+ .tools button{font:600 11.5px/1 -apple-system,system-ui,sans-serif;color:#9C9CA8;background:#15151C;
+   border:1px solid #2A2A36;border-radius:6px;padding:6px 9px;cursor:pointer}
+ .tools button:hover{color:#F2F2F5;border-color:#3A3A48}
+ .tools button.on{color:#0B0B10;background:#BFD9FF;border-color:#BFD9FF}
+ .tools .hint{color:#5F5F6C;font-size:11.5px;margin-left:auto}
+ .tools .hint b{color:#9C9CA8;font-weight:600}
+ .wrap{width:424px;margin:0 auto 0}
+ .head{display:flex;align-items:baseline;gap:10px;margin:0 0 14px;color:#6E6E7A;font-size:12px}
+ .head b{color:#C9C9D2;font-weight:600;font-size:14px}
+ .head a{margin-left:auto}
+
+ /* life size: 402 × 874 CSS px == 402 × 874 pt. The rulers sit outside the screen. */
+ .shot{display:grid;grid-template-columns:22px 402px;grid-template-rows:16px 874px}
+ .rt{grid-column:2;grid-row:1;position:relative}
+ .rl{grid-column:1;grid-row:2;position:relative}
+ .canvas{grid-column:2;grid-row:2;position:relative;border-radius:11px;overflow:hidden;background:#000;
+   box-shadow:0 0 0 1px #FFFFFF30,0 24px 80px #000}
+ .placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+   justify-content:center;gap:10px;color:#5F5F6C;text-align:center;padding:0 48px}
+ .placeholder b{color:#9C9CA8;font-weight:400;font-size:22px;letter-spacing:-.1px}
+
+ /* the labelled grid — D-43. Cells are 40 pt or 20 pt; lines sit over the canvas, numbers outside. */
+ .grid{position:absolute;inset:0;display:none;pointer-events:none;
+   background-image:linear-gradient(to right,var(--gline) 1px,transparent 1px),
+                    linear-gradient(to bottom,var(--gline) 1px,transparent 1px);
+   background-size:calc(var(--cell) * 1px) 100%,100% calc(var(--cell) * 1px);
+   box-shadow:inset 0 0 0 1px var(--gline)}
+ body.grid-on .grid{display:block}
+ .base{position:absolute;inset:0;display:none;pointer-events:none;
+   background:repeating-linear-gradient(to bottom,#6FB6FF12 0 1px,transparent 1px 4px)}
+ body.base-on .base{display:block}
+ .rt i,.rl i{position:absolute;font:600 8.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+   font-style:normal;color:#5A6679;letter-spacing:.2px}
+ .rt i{top:4px;transform:translateX(-50%)}
+ .rl i{right:5px;transform:translateY(-50%)}
+ body.grid-on .rt i,body.grid-on .rl i{color:#93A7C4}
+ body.no-labels .rt i,body.no-labels .rl i{visibility:hidden}
+ .rt{background:repeating-linear-gradient(to right,#39414F 0 1px,transparent 1px calc(var(--cell) * 1px));
+   opacity:0;transition:opacity .12s}
+ .rl{background:repeating-linear-gradient(to bottom,#39414F 0 1px,transparent 1px calc(var(--cell) * 1px));
+   opacity:0;transition:opacity .12s}
+ body.grid-on .rt,body.grid-on .rl{opacity:1}
+ .readout{position:absolute;right:4px;top:4px;display:none;background:#000000D9;border:1px solid #FFFFFF2E;
+   border-radius:5px;padding:2px 5px;font:600 10px/1.4 ui-monospace,Menlo,monospace;color:#fff;pointer-events:none}
+ body.grid-on .canvas:hover .readout{display:block}
+ .detail{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:7px 36px;background:#08080CF2;
+   border-top:1px solid #23232E;font:500 11.5px/1.5 ui-monospace,Menlo,monospace;color:#7F8EA8;
+   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .detail b{color:#DCEBFF;font-weight:600}
+ .detail i{font-style:normal;color:#9C9CA8}
+ .toast{position:fixed;left:50%;bottom:38px;transform:translateX(-50%);background:#1C2433;border:1px solid #6FB6FF66;
+   color:#DCEBFF;font:600 12px/1 ui-monospace,Menlo,monospace;padding:8px 12px;border-radius:7px;opacity:0;
+   transition:opacity .15s;pointer-events:none;z-index:9}
+ .toast.on{opacity:1}
+ .foot{width:402px;margin:16px auto 0;color:#6E6E7A;font-size:12px}
 </style>
-<header><b>calendar lab</b><span>new visual calendar prototypes</span>
-  <a href="../">← home</a></header>
-<div id="stage">
-  <div class="placeholder">
-    <b>calendar lab</b>
-    <span>a clean workspace for the new calendar idea — nothing here yet.</span>
+
+<header class="tools">
+  <span class="lbl">grid</span>
+  <button data-grid="off" class="on">off</button>
+  <button data-grid="40">40 pt</button>
+  <button data-grid="20">20 pt</button>
+  <span class="lbl" style="margin-left:10px">labels</span>
+  <button id="labelBtn" class="on">on</button>
+  <button id="baseBtn" title="the 4 pt lines a text baseline may sit on (D-118)">4 pt lines</button>
+  <span class="hint">press <b>G</b> to cycle · <b>L</b> labels · <b>B</b> baselines · click a cell to copy its name</span>
+</header>
+
+<div class="wrap">
+  <div class="head"><b>calendar lab</b><span>new visual calendar prototypes</span><a href="../">← home</a></div>
+  <div class="shot">
+    <div class="rt"></div>
+    <div class="rl"></div>
+    <div class="canvas" id="canvas">
+      <div class="placeholder">
+        <b>calendar lab</b>
+        <span>a clean workspace for the new calendar idea — nothing here yet.</span>
+      </div>
+      <div class="base"></div>
+      <div class="grid"></div>
+      <div class="readout"></div>
+    </div>
   </div>
+  <p class="foot">402 × 874 pt · 1206 × 2622 px at ×3 · same tokens as the app · served from the repo root</p>
 </div>
-<p class="foot">402 × 874 · same tokens as the app · served from the repo root</p>
+<div class="detail" id="detail"><i>grid off — press G, or pick a cell size above</i></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// The grid is a locator, not a design layer (D-43): it never touches the export. Cells are square
+// and sized in the app's own unit — 40 pt or 20 pt. Rulers print points: across from the left edge,
+// up from the foot band (y = 0 at the bottom of the screen).
+const CANVAS = { w: 402, h: 874, scale: 3 };
+const ORIGIN = CANVAS.h;
+const MODES = { off: 0, '40': 40, '20': 20 };
+const CYCLE = ['off', '40', '20'];
+const params = new URLSearchParams(location.search);
+
+let mode = params.get('grid') || localStorage.getItem('planetc.grid') || 'off';
+if (!CYCLE.includes(mode)) mode = 'off';
+let labels = (params.get('labels') ?? localStorage.getItem('planetc.labels') ?? '1') !== '0';
+let baselines = (params.get('baselines') ?? localStorage.getItem('planetc.baselines') ?? '0') === '1';
+
+const unit = n => String(Math.round(n * 100) / 100).replace(/\.0$/, '');
+const pt = n => Math.round(n * 10) / 10;
+const px = n => Math.round(n * CANVAS.scale);
+const shot = document.querySelector('.shot');
+const canvas = document.getElementById('canvas');
+const grid = canvas.querySelector('.grid');
+const base = canvas.querySelector('.base');
+const top = shot.querySelector('.rt');
+const left = shot.querySelector('.rl');
+const readout = canvas.querySelector('.readout');
+const detail = document.getElementById('detail');
+
+function metrics(cell) {
+  return { cols: Math.floor(CANVAS.w / cell), rows: Math.floor(CANVAS.h / cell) };
+}
+
+canvas.addEventListener('mousemove', e => {
+  const cell = MODES[mode];
+  if (!cell) return;
+  const r = canvas.getBoundingClientRect();
+  const fx = Math.min(.9999, Math.max(0, (e.clientX - r.left) / r.width));
+  const fy = Math.min(.9999, Math.max(0, (e.clientY - r.top) / r.height));
+  const { cols, rows } = metrics(cell);
+  const col = Math.min(Math.floor(fx * CANVAS.w / cell), cols - 1);
+  const row = Math.min(Math.floor(fy * CANVAS.h / cell), rows - 1);
+  const name = `${unit(col * cell)},${unit(ORIGIN - row * cell)}`;
+  readout.dataset.cell = name;
+  readout.textContent = name;
+  const x0 = col * cell, x1 = x0 + cell, y0 = row * cell, y1 = y0 + cell;
+  detail.innerHTML =
+    `<b>${name}</b> <i>·</i> ` +
+    `x ${pt(x0)}–${pt(x1)} pt (${px(x0)}–${px(x1)} px) <i>·</i> ` +
+    `y ${pt(ORIGIN - y0)}–${pt(ORIGIN - y1)} pt up from the origin (${px(y0)}–${px(y1)} px from the top) <i>·</i> ` +
+    `${pt(cell)} pt cell`;
+});
+
+canvas.addEventListener('click', () => {
+  if (!MODES[mode]) return;
+  const cell = readout.dataset.cell;
+  if (!cell) return;
+  navigator.clipboard?.writeText(cell);
+  toast(`copied ${cell}`);
+});
+
+function draw() {
+  const cell = MODES[mode] || 0;
+  shot.style.setProperty('--cell', cell || 40);
+  top.replaceChildren();
+  left.replaceChildren();
+  if (cell) {
+    const { cols, rows } = metrics(cell);
+    for (let i = 1; i <= cols; i++) {
+      const el = document.createElement('i');
+      el.style.left = `${i * cell}px`;
+      el.textContent = unit(i * cell);
+      top.append(el);
+    }
+    for (let i = 0; i <= rows; i++) {
+      const y = i * cell;
+      if (y >= CANVAS.h) break;
+      const el = document.createElement('i');
+      el.style.top = `${ORIGIN - y}px`;
+      el.textContent = unit(y);
+      left.append(el);
+    }
+  }
+  const body = document.body.classList;
+  body.toggle('grid-on', !!cell);
+  body.toggle('no-labels', !labels);
+  body.toggle('base-on', baselines);
+  document.querySelectorAll('[data-grid]').forEach(b => b.classList.toggle('on', b.dataset.grid === mode));
+  document.getElementById('labelBtn').classList.toggle('on', labels);
+  document.getElementById('baseBtn').classList.toggle('on', baselines);
+  if (!cell) detail.innerHTML = '<i>grid off — press G, or pick a cell size above</i>';
+}
+
+let toastTimer;
+function toast(text) {
+  const el = document.getElementById('toast');
+  el.textContent = text;
+  el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('on'), 1100);
+}
+
+function setMode(next) {
+  mode = next;
+  localStorage.setItem('planetc.grid', mode);
+  draw();
+}
+
+document.querySelectorAll('[data-grid]').forEach(b =>
+  b.addEventListener('click', () => setMode(b.dataset.grid)));
+
+document.getElementById('labelBtn').addEventListener('click', () => {
+  labels = !labels;
+  localStorage.setItem('planetc.labels', labels ? '1' : '0');
+  draw();
+});
+
+document.getElementById('baseBtn').addEventListener('click', () => {
+  baselines = !baselines;
+  localStorage.setItem('planetc.baselines', baselines ? '1' : '0');
+  draw();
+});
+
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'g' || e.key === 'G') setMode(CYCLE[(CYCLE.indexOf(mode) + 1) % CYCLE.length]);
+  if (e.key === 'l' || e.key === 'L') document.getElementById('labelBtn').click();
+  if (e.key === 'b' || e.key === 'B') document.getElementById('baseBtn').click();
+});
+
+draw();
+</script>
