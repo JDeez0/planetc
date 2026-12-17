@@ -10067,3 +10067,15 @@ The prototype's `.hot:hover` keeps the **faint outline only**; its `#FFFFFF0D` b
 - `7C` is drawn by the `spent` branch in its `grey` mode; `16B` keeps the dimmed-and-desaturated spent planet for the daily spent state.
 
 **Status:** decided by founder; `scripts/paper.py` (`spent` grey mode, `BEATS` 7C, prototype), `design/graph.json`, sheet and `move.html` regenerated.
+
+---
+
+## 2026-12-15 — The sheet's `Gate?` row carries the chosen gate word(s)
+
+**Decision, founder.** *"your recent changes to 6q gate screen system etc were perfect, i just need you to add the gate(s)/(word label of the gate) of whatever gates the user selects to replace the 'select' text on the right side of the "Gate?" section"*
+
+- In the prototype, choosing gates in `6R`/`6W`/`6X` replaces the right-hand value of the **`Gate?` row on the sheet (`6A…6F`)** with the chosen gate word(s) — `camera`, `comment`, `camera score`, or all three — instead of `select`; clearing/resetting the new planet restores `select`.
+- Three words drop to 17 pt so they sit inside the row's 80 pt; one or two stay at 22 pt and wrap if needed.
+- The gate screens (`6U`, `6V`, `6Y`, `6W`, `6X`) now count as part of the creation flow in the prototype, so the chosen colour and gates persist when the sheet is returned to.
+
+**Status:** decided by founder; `scripts/paper.py` (prototype), `move.html` regenerated.

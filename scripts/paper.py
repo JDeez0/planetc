@@ -3905,7 +3905,7 @@ const stage = document.getElementById("stage");
 const nameEl = document.getElementById("hname");
 const SWATCHES = ["#DBAD8B","#6196BD","#4C9690","#50976F","#88A85D","#8F75B6","#B0739E","#B9687B","#CE956C","#C38A50"];
 const SWATCH_POS = [[162,127],[194,127],[226,127],[258,127],[290,127],[146,161],[178,161],[210,161],[242,161],[274,161]];
-const PANELS = ["6G","6H","6I","6J","6K","6L","6M","6N","6O","6P","6Q","6R","6S","6T"];
+const PANELS = ["6G","6H","6I","6J","6K","6L","6M","6N","6O","6P","6Q","6R","6S","6T","6U","6V","6Y","6W","6X"];
 let stack = [];
 let choice = null;            // the chosen swatch colour, null until a swatch is picked
 let current = "0A";
@@ -3987,6 +3987,23 @@ function applyGates(){
       const w = GORDER[i];
       sp.textContent = w;
       sp.className = gates.includes(w) ? "opt-line off" : "opt-line";
+    });
+  }
+  // **the sheet's own Gate? row carries the chosen gate word(s)** (founder, 15 Dec), replacing
+  // the default `select` on the right side of the row
+  for (const sid of ["6A", "6B", "6C", "6D", "6E", "6F"]) {
+    const sc = document.querySelector(`.screen[data-id="${sid}"]`);
+    if (!sc) continue;
+    sc.querySelectorAll(".prow").forEach(row => {
+      const lab = row.querySelector(".lab");
+      if (!lab || lab.textContent.trim() !== "Gate?") return;
+      const val = row.querySelector(".muted");
+      if (val) {
+        val.textContent = gates.length ? gates.join(" ") : "select";
+        // three gate words need the smaller type to sit inside the row's 80 pt
+        val.style.fontSize = gates.length >= 3 ? "17px" : "";
+        val.style.lineHeight = gates.length >= 3 ? "23px" : "";
+      }
     });
   }
 }
