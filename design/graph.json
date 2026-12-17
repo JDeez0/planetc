@@ -182,6 +182,26 @@
       "step": 6
     },
     {
+      "id": "6X",
+      "step": 6
+    },
+    {
+      "id": "6W",
+      "step": 6
+    },
+    {
+      "id": "6Y",
+      "step": 6
+    },
+    {
+      "id": "6V",
+      "step": 6
+    },
+    {
+      "id": "6U",
+      "step": 6
+    },
+    {
       "id": "15A",
       "step": 15
     },
@@ -823,12 +843,6 @@
       "source": "assistant, 15 Dec — choosing a unit returns to the repeat panel 6M"
     },
     {
-      "from": "6R",
-      "to": "6Q",
-      "trigger": "tap an option",
-      "source": "assistant, 15 Dec — choosing a gate returns to 6Q"
-    },
-    {
       "from": "6T",
       "to": "6I",
       "trigger": "tap an option",
@@ -959,6 +973,84 @@
       "to": "6A",
       "trigger": "tap new plan",
       "source": "assistant, 15 Dec — the `new plan` capsule opens the create sheet"
+    },
+    {
+      "from": "6R",
+      "to": "6U",
+      "trigger": "tap an option",
+      "source": "founder, 15 Dec — choosing an option returns its word into the gate panel (6U)"
+    },
+    {
+      "from": "6U",
+      "to": "6W",
+      "trigger": "tap select",
+      "source": "assistant, 15 Dec — the select field reopens the menu with the chosen gate darkened (6W)"
+    },
+    {
+      "from": "6W",
+      "to": "6V",
+      "trigger": "tap an option",
+      "source": "assistant, 15 Dec — choosing another gate adds a section under the first (6V)"
+    },
+    {
+      "from": "6V",
+      "to": "6X",
+      "trigger": "tap select",
+      "source": "assistant, 15 Dec — select reopens the menu with two gates darkened (6X)"
+    },
+    {
+      "from": "6X",
+      "to": "6Y",
+      "trigger": "tap an option",
+      "source": "assistant, 15 Dec — the last remaining gate completes the three (6Y)"
+    },
+    {
+      "from": "6U",
+      "to": "6Q",
+      "trigger": "tap ✕",
+      "source": "assistant, 15 Dec — the ✕ on a set gate removes it (D-45)"
+    },
+    {
+      "from": "6V",
+      "to": "6U",
+      "trigger": "tap ✕",
+      "source": "assistant, 15 Dec — removing the second gate returns to one set (6U)"
+    },
+    {
+      "from": "6Y",
+      "to": "6V",
+      "trigger": "tap ✕",
+      "source": "assistant, 15 Dec — removing a gate returns to two set (6V)"
+    },
+    {
+      "from": "6U",
+      "to": "6A",
+      "trigger": "tap outside",
+      "source": "founder, 14 Dec — tapping outside a panel closes it back to the sheet (6A)"
+    },
+    {
+      "from": "6V",
+      "to": "6A",
+      "trigger": "tap outside",
+      "source": "founder, 14 Dec — tapping outside a panel closes it back to the sheet (6A)"
+    },
+    {
+      "from": "6Y",
+      "to": "6A",
+      "trigger": "tap outside",
+      "source": "founder, 14 Dec — tapping outside a panel closes it back to the sheet (6A)"
+    },
+    {
+      "from": "6W",
+      "to": "6A",
+      "trigger": "tap outside",
+      "source": "founder, 14 Dec — tapping outside a panel closes it back to the sheet (6A)"
+    },
+    {
+      "from": "6X",
+      "to": "6A",
+      "trigger": "tap outside",
+      "source": "founder, 14 Dec — tapping outside a panel closes it back to the sheet (6A)"
     }
   ],
   "notes": {

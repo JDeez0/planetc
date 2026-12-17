@@ -193,7 +193,8 @@ PANEL_PALETTE = {
     "gateSecond": "A", "gateOptions": "A", "timeOneOff": "A", "timeOneOn": "A",
     "datePicker": "A", "timePicker": "A", "repeatLocked": "A", "repeatUnlocked": "A",
     "punishmentOptions": "A", "punishmentCustom": "A", "goalOptions": "A", "unitsMenu": "A",
-    "charge": "A", "durationOptions": "A",
+    "charge": "A", "durationOptions": "A", "gateEmpty": "A", "gateOne": "A", "gateTwo": "A",
+    "gateThree": "A", "gateOptionsOne": "A", "gateOptionsTwo": "A",
 }
 
 
@@ -353,10 +354,10 @@ BEATS = [
                             ("marker", None, "the goal as a value wheel, its period button beside it")]),
     ("6P", "unitsMenu", [("panel", "plan.sheet", None, "unitsMenu"),
                           ("marker", None, "the goal's unit menu: four periods to commit over")]),
-    ("6Q", "gateSet", [("panel", "plan.sheet", None, "gateSecond"),
-                        ("marker", None, "one gate set, and the field below it that opens the next one")]),
+    ("6Q", "gateEmpty", [("panel", "plan.sheet", None, "gateEmpty"),
+                          ("marker", None, "the gate panel at first: only the `select` field — no gate set yet")]),
     ("6R", "gateOptions", [("panel", "plan.sheet", None, "gateOptions"),
-                            ("marker", None, "the gate menu: the three things a dub can be made to answer")]),
+                            ("marker", None, "the gate menu, first opening: camera, comment and score all available")]),
     # **the `custom` submenu** (founder, 14 Dec): opened from `custom` on `6N`, a track with its value
     # above it and `day(s) missed lost` alongside — proportion of the planet's earned points, 10–90 %.
     ("6S", "punishmentCustom", [("panel", "plan.sheet", None, "punishmentCustom"),
@@ -365,6 +366,18 @@ BEATS = [
     # from the Duration row in the time panel, default `30 min`
     ("6T", "durationOptions", [("panel", "plan.sheet", None, "durationOptions"),
                                ("marker", None, "the duration menu: 15 min, 30 min, 45 min, 1 hr, 2 hr")]),
+    # **the gate panel grows as gates are added** (founder, 15 Dec): one row per chosen gate, the
+    # `select` field moving down; a reopened menu shows the chosen gate(s) darkened.
+    ("6U", "gateOne", [("panel", "plan.sheet", None, "gateOne"),
+                       ("marker", None, "one gate set above the `select` field that adds another")]),
+    ("6V", "gateTwo", [("panel", "plan.sheet", None, "gateTwo"),
+                       ("marker", None, "two gates set, the select field moved down to make room")]),
+    ("6Y", "gateThree", [("panel", "plan.sheet", None, "gateThree"),
+                         ("marker", None, "all three gates set — camera, comment, score")]),
+    ("6W", "gateOptionsOne", [("panel", "plan.sheet", None, "gateOptionsOne"),
+                              ("marker", None, "the gate menu reopened: the chosen gate is darkened, the other two still open")]),
+    ("6X", "gateOptionsTwo", [("panel", "plan.sheet", None, "gateOptionsTwo"),
+                              ("marker", None, "the gate menu with two gates set: only the last is still open")]),
     ("7A", "planetBorn", [
         ("born", None, "the planet arriving around the sun"),
         ("counter", None),
@@ -1584,9 +1597,25 @@ def main(argv):
                 W = words
                 # (title, rows) — a row is (label, control); every word here is from the register
                 panels_spec = {
-                    "gateSecond": (W.get("C-066", "Gate?"), [
+                    # **the gate panel, from empty to full** (founder, 15 Dec): it starts with only a
+                    # `select` field; a chosen gate fills a row, and each further choice adds a row
+                    # beneath while the select field moves down. `6R` offers all three until one is set.
+                    "gateEmpty": (W.get("C-066", "Gate?"), [
+                        ("", "empty_field"),
+                    ]),
+                    "gateOne": (W.get("C-066", "Gate?"), [
                         (W.get("C-086", "camera"), "chosen"),
                         ("", "empty_field"),
+                    ]),
+                    "gateTwo": (W.get("C-066", "Gate?"), [
+                        (W.get("C-086", "camera"), "chosen"),
+                        (W.get("C-087", "comment"), "chosen"),
+                        ("", "empty_field"),
+                    ]),
+                    "gateThree": (W.get("C-066", "Gate?"), [
+                        (W.get("C-086", "camera"), "chosen"),
+                        (W.get("C-087", "comment"), "chosen"),
+                        (W.get("C-088", "score"), "chosen"),
                     ]),
                     "timeOneOff": (W.get("C-068", "Time?"), [
                         (W.get("C-074", "one time"), "segment_first"),
@@ -1620,10 +1649,20 @@ def main(argv):
                         (W.get("C-078", "Punishment:"), "punishment_menu"),
                     ]),
                     "gateOptions": (None, [
-                        # `camera` is already set on the panel above, so it is **not available again** —
-                        # the word is lightened to say so (founder, 8 Dec)
+                        # first opening: nothing chosen yet, all three available
+                        (W.get("C-086", "camera"), "option"),
+                        (W.get("C-087", "comment"), "option"),
+                        (W.get("C-088", "score"), "option"),
+                    ]),
+                    "gateOptionsOne": (None, [
+                        # reopened with one gate set: the chosen one is lightened (unavailable), the rest open
                         (W.get("C-086", "camera"), "option_used"),
                         (W.get("C-087", "comment"), "option"),
+                        (W.get("C-088", "score"), "option"),
+                    ]),
+                    "gateOptionsTwo": (None, [
+                        (W.get("C-086", "camera"), "option_used"),
+                        (W.get("C-087", "comment"), "option_used"),
                         (W.get("C-088", "score"), "option"),
                     ]),
                     "punishmentOptions": (None, [
@@ -3799,9 +3838,18 @@ def main(argv):
         "6P": [(0, 0, 402, 180, "6A"), (0, 520, 402, 354, "6A"),
                (40, 194, 322, 80, "6M"), (40, 274, 322, 80, "6M"), (40, 354, 322, 80, "6M"),
                (40, 434, 322, 80, "6M")],
-        "6Q": [(0, 0, 402, 300, "6A"), (0, 480, 402, 394, "6A"), (40, 394, 322, 80, "6R")],
+        "6Q": [(0, 0, 402, 250, "6A"), (0, 430, 402, 444, "6A"), (40, 334, 322, 80, "6R")],
         "6R": [(0, 0, 402, 230, "6A"), (0, 480, 402, 394, "6A"),
-               (40, 234, 322, 80, "6Q"), (40, 314, 322, 80, "6Q"), (40, 394, 322, 80, "6Q")],
+               (40, 234, 322, 80, "6U"), (40, 314, 322, 80, "6U"), (40, 394, 322, 80, "6U")],
+        "6U": [(0, 0, 402, 230, "6A"), (0, 480, 402, 394, "6A"), (40, 394, 322, 80, "6W"),
+               (60, 314, 240, 80, "6Q")],
+        "6V": [(0, 0, 402, 190, "6A"), (0, 520, 402, 354, "6A"), (40, 434, 322, 80, "6X"),
+               (60, 354, 240, 80, "6U")],
+        "6Y": [(0, 0, 402, 190, "6A"), (0, 520, 402, 354, "6A"), (60, 434, 240, 80, "6V")],
+        "6W": [(0, 0, 402, 230, "6A"), (0, 480, 402, 394, "6A"),
+               (40, 234, 322, 80, "6V"), (40, 314, 322, 80, "6V"), (40, 394, 322, 80, "6V")],
+        "6X": [(0, 0, 402, 230, "6A"), (0, 480, 402, 394, "6A"),
+               (40, 234, 322, 80, "6Y"), (40, 314, 322, 80, "6Y"), (40, 394, 322, 80, "6Y")],
         "6S": [(0, 0, 402, 874, "6A")],
         "6T": [(0, 0, 402, 130, "6A"), (0, 540, 402, 334, "6A"),
                (40, 134, 322, 80, "6I"), (40, 214, 322, 80, "6I"), (40, 294, 322, 80, "6I"),
@@ -3853,6 +3901,8 @@ const PANELS = ["6G","6H","6I","6J","6K","6L","6M","6N","6O","6P","6Q","6R","6S"
 let stack = [];
 let choice = null;            // the chosen swatch colour, null until a swatch is picked
 let current = "0A";
+let gates = [];               // the gates chosen so far, in order
+const GORDER = ["camera", "comment", "score"];
 
 // ---- colour: the chosen swatch replaces the orange the frame-6 drawings were made in ----
 const ORG = [0xDB, 0xAD, 0x8B];
@@ -3914,6 +3964,24 @@ function chooseColour(c){
   applyChoice();
   if (current === "6A") show("6B", true);
 }
+// the gate panel's rows take whichever gate was chosen — the same three words in any order
+function applyGates(){
+  for (const [sid, n] of [["6U", 1], ["6V", 2], ["6Y", 3]]) {
+    const sc = document.querySelector(`.screen[data-id="${sid}"]`);
+    if (!sc) continue;
+    sc.querySelectorAll(".pill.fill:not(.muted) span").forEach((sp, i) => { sp.textContent = gates[i] || GORDER[i]; });
+  }
+  for (const sid of ["6W", "6X"]) {
+    const sc = document.querySelector(`.screen[data-id="${sid}"]`);
+    if (!sc) continue;
+    const spans = [...sc.querySelectorAll(".prow span")].filter(sp => sp.className.includes("opt-line"));
+    spans.forEach((sp, i) => {
+      const w = GORDER[i];
+      sp.textContent = w;
+      sp.className = gates.includes(w) ? "opt-line off" : "opt-line";
+    });
+  }
+}
 
 function show(id, push){
   if (!document.querySelector(`.screen[data-id="${id}"]`)) return;
@@ -3922,7 +3990,7 @@ function show(id, push){
   document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.dataset.id === id));
   current = id;
   nameEl.textContent = id;
-  paintHot(id); syncBack(); applyChoice();
+  paintHot(id); syncBack(); applyChoice(); applyGates();
 }
 function paintHot(id){
   stage.querySelectorAll(".hot").forEach(h => h.remove());
@@ -3941,11 +4009,32 @@ function paintHot(id){
       // swatch is picked, closing a panel returns to 6B (the coloured sheet), never 6A
       if (choice && target === "6A" && PANELS.includes(current)) target = "6B";
       // starting afresh from outside the flow clears the choice
-      if (!PANELS.includes(current) && target === "6A" && !["6A","6B"].includes(current)) choice = null;
+      if (!PANELS.includes(current) && target === "6A" && !["6A","6B"].includes(current)) {
+        choice = null; gates = [];
+      }
       show(target, true);
     });
     sc.appendChild(d);
   });
+  // the gate options: whichever is clicked goes into the panel and is marked dark on reopening
+  const optTarget = { "6R": "6U", "6W": "6V", "6X": "6Y" }[id];
+  if (optTarget) {
+    GORDER.forEach((word, i) => {
+      if (gates.includes(word)) return;
+      const d = document.createElement("div");
+      d.className = "hot";
+      d.style.left = "40px"; d.style.top = (234 + i * 80) + "px";
+      d.style.width = "322px"; d.style.height = "80px";
+      d.title = "choose gate " + word;
+      d.addEventListener("click", ev => {
+        ev.stopPropagation();
+        gates.push(word);
+        applyGates();
+        show(optTarget, true);
+      });
+      sc.appendChild(d);
+    });
+  }
   // the ten swatch discs are selectable on 6A and 6B
   if (id === "6A" || id === "6B") {
     SWATCHES.forEach((c, i) => {

@@ -10043,3 +10043,16 @@ The prototype's `.hot:hover` keeps the **faint outline only**; its `#FFFFFF0D` b
 - In the build, `color.sheetPlan` is therefore read as *the selected swatch's colour*, derived at runtime the same way the orange token was; token values stand as the representative.
 
 **Status:** decided by founder; `scripts/paper.py` (prototype swatch hotspots, recolouring, durable sheet), `move.html` regenerated.
+
+---
+
+## 2026-12-15 — The gate panel starts empty and grows a row per chosen gate
+
+**Decision, founder.** *"also on 6q, the gate? menu should actually start only with the 'select' button to open to the 6r menu, no "camera" option already selected. and then when the user clicks on the select button to access 6r for the first time, none of the options should be blank, and the n when any of them are selected they should return their RESPECTIVE text (not only camera) to the middle section of what is currently 6q. and then the select button will still work as intended where it will bring up 6r (with the button that had already been selected darkened) but the other 2/3 buttons are available for selection and when pressed, add a new section under the first gate. the select section will move down to make room."*
+
+- **`6Q` starts empty**: title `Gate?` and only the `select` field — no gate set. `select → 6R`.
+- **`6R` offers all three** (`camera`, `comment`, `score`), none disabled on first opening. Choosing any returns **its own word** into the chosen row of `6U` — the prototype substitutes the selected word, so any of the three works, not only camera.
+- **The panel grows**: `6U` (one gate + `select`), `6V` (two gates + `select`, moved down), `6Y` (all three set). `select` reopens the menu with the chosen gate(s) darkened: `6W` (one darkened), `6X` (two darkened). New edges: `6R → 6U`, `6U → 6W`, `6W → 6V`, `6V → 6X`, `6X → 6Y`, and the ✕ removals `6U → 6Q`, `6V → 6U`, `6Y → 6V`; the stale `6R → 6Q` edge removed.
+- The prototype marks used options dark by word, and resets the gates when a new planet starts from outside the creation flow.
+
+**Status:** decided by founder; `scripts/paper.py` (panels, `BEATS`, prototype), `design/graph.json`, sheet and `move.html` regenerated, check clean.
