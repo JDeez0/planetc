@@ -391,6 +391,10 @@ BEATS = [
         ("counter", None),
         ("marker", None, "`8A` with the arc taken away: the planet, the dub and nothing to aim along"),
     ]),
+    # **7C — the System after the throw, the planet greyed out** (founder, 15 Dec): the 7A variant
+    # 8C's `continue` lands on, instead of the blank 9A.
+    ("7C", "planetGreyed", [("spent", "grey", None), ("counter", None),
+                            ("marker", None, "7A's System after the throw — the planet greyed out, its saturation gone")]),
     ("8A", "arc", [
         ("born", "lift", "the same sun, planet and oval as S6, lifted — S7 is S6 with the arc and the dub added"),
         ("arc", None, None),
@@ -3012,10 +3016,13 @@ def main(argv):
                 py = cy + ox * math.sin(tilt) + oy * math.cos(tilt)
                 uid = f"{beat_id}-spent"
                 body.append(_sun_orb(uid, planet, cx, cy, r_sun))
+                grey_only = len(item) > 1 and item[1] == "grey"
+                desat = "0" if grey_only else "0.22"
+                dim_op = "0.5" if grey_only else "0.35"
                 body.append(
                     f'<defs><filter id="spentdesat-{uid}" x="-20%" y="-20%" width="140%" height="140%">'
-                    f'<feColorMatrix type="saturate" values="0.22"/></filter></defs>'
-                    f'<g opacity="0.35" filter="url(#spentdesat-{uid})">'
+                    f'<feColorMatrix type="saturate" values="{desat}"/></filter></defs>'
+                    f'<g opacity="{dim_op}" filter="url(#spentdesat-{uid})">'
                     f'<ellipse cx="{cx}" cy="{cy:g}" rx="{orbit:g}" ry="{orbit * aspect:g}" fill="none" '
                     f'stroke="{token(tokens, "color.text.faint", "#5F5F6C")}" stroke-opacity="0.16" '
                     f'stroke-width="1" transform="rotate({math.degrees(tilt):g} {cx} {cy:g})"/>'
@@ -3026,7 +3033,7 @@ def main(argv):
                             (_side_light(f"{uid}-planet", 2), 0.18)], fast=True, ring_a=0.33,
                            rim_target="#2A0A0D", body_at=(0.34, 0.86)) +
                     '</g>')
-                notes.append("a spent planet — the orbit and the planet dimmed to 35 % and desaturated to 22 %, the sun and counter untouched")
+                notes.append("the planet spent — dimmed and desaturated (or fully greyed on 7C), the sun and counter untouched")
             elif kind == "shop":
                 # **The Shop tab** (D-68, D-24): the total points at the top, the log at the bottom,
                 # nothing in between. `17A` is populated; `17B` is the empty log.
@@ -3860,7 +3867,8 @@ def main(argv):
         "7B": [(0, 520, 402, 354, "8A"), (278, 226, 68, 68, "11A")],
         "8A": [(0, 520, 402, 354, "8B"), (278, 146, 68, 68, "11A")],
         "8B": [(0, 520, 402, 354, "8C"), (278, 146, 68, 68, "11A")],
-        "8C": [(230, 628, 132, 64, "9A"), (278, 146, 68, 68, "11A")],
+        "8C": [(230, 628, 132, 64, "7C"), (278, 146, 68, 68, "11A")],
+        "7C": [(0, 0, 402, 874, "12A")],
         "9A": [(0, 0, 402, 874, "10A")],
         "10A": [(0, 0, 402, 874, "12A")],
         "11A": [(0, 0, 402, 874, "12A")],

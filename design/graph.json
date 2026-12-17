@@ -130,6 +130,10 @@
       "step": 7
     },
     {
+      "id": "7C",
+      "step": 7
+    },
+    {
       "id": "8A",
       "step": 8
     },
@@ -332,12 +336,6 @@
       "to": "8A",
       "trigger": "swipe up · hold",
       "source": "D-95 steps 1–2"
-    },
-    {
-      "from": "8C",
-      "to": "9A",
-      "trigger": "continue",
-      "source": "Screen 8C draws C-005 (continue) — the button is on 8C, not 8A"
     },
     {
       "from": "9A",
@@ -1051,6 +1049,18 @@
       "to": "6A",
       "trigger": "tap outside",
       "source": "founder, 14 Dec — tapping outside a panel closes it back to the sheet (6A)"
+    },
+    {
+      "from": "8C",
+      "to": "7C",
+      "trigger": "continue",
+      "source": "founder, 15 Dec — after the throw the planet is spent: the continue leads to 7A's System with the planet greyed out (7C)"
+    },
+    {
+      "from": "7C",
+      "to": "12A",
+      "trigger": "tap",
+      "source": "assistant, 15 Dec (best logic) — tapping returns to the main System"
     }
   ],
   "notes": {

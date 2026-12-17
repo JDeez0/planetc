@@ -10056,3 +10056,14 @@ The prototype's `.hot:hover` keeps the **faint outline only**; its `#FFFFFF0D` b
 - The prototype marks used options dark by word, and resets the gates when a new planet starts from outside the creation flow.
 
 **Status:** decided by founder; `scripts/paper.py` (panels, `BEATS`, prototype), `design/graph.json`, sheet and `move.html` regenerated, check clean.
+
+---
+
+## 2026-12-15 — `8C`'s continue leads to `7C`, the 7A System with the planet greyed out
+
+**Decision, founder.** *"ater hitting continue on 8c it goes blank, to a 9a screen. it should go back to a variant of 7a where the planet's saturation is greyed out"*
+
+- **New screen `7C`** (frame 7, a variant of `7A`): the System after the throw — sun, counter, and the planet **greyed out** (saturation 0, opacity 0.5). `8C → 7C` is the `continue`; the old `8C → 9A` edge is removed. `7C → 12A` on a tap (best logic back to the main System).
+- `7C` is drawn by the `spent` branch in its `grey` mode; `16B` keeps the dimmed-and-desaturated spent planet for the daily spent state.
+
+**Status:** decided by founder; `scripts/paper.py` (`spent` grey mode, `BEATS` 7C, prototype), `design/graph.json`, sheet and `move.html` regenerated.
