@@ -9993,3 +9993,13 @@ Short and plain, lowercase, with full stops like the rest of the app's copy:
 **Correction, founder.** *"top left not top right"* — `‹ back` is fixed beside the frame's **top-left** corner (`right: calc(50% + 214px); top: 68px`).
 
 **Status:** decided by founder; `scripts/paper.py`, `move.html` regenerated.
+
+---
+
+## 2026-12-15 — Hovering a hotspot outlines it and changes nothing else
+
+**Decision, founder.** *"make it so that anything selectable in this doesnt change color,( the outline is good, but the buttons (including the screens where the whole screen is the button to progress) need to not change the color behind them when hovered over)"*
+
+The prototype's `.hot:hover` keeps the **faint outline only**; its `#FFFFFF0D` background wash is removed, so a button — or a whole-screen hotspot — shows its edge and never changes the colour behind the text or drawing.
+
+**Status:** decided by founder; `scripts/paper.py` (prototype CSS), `move.html` regenerated.

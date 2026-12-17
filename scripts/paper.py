@@ -3773,7 +3773,7 @@ def main(argv):
         ' .screen .panel{position:relative;width:402px;height:874px;border-radius:0;overflow:hidden;'
         'background:#000;box-shadow:none}'
         ' .hot{position:absolute;z-index:5;cursor:pointer;border-radius:8px}'
-        ' .hot:hover{background:#FFFFFF0D;outline:1px solid #FFFFFF22}'
+        ' .hot:hover{background:transparent;outline:1px solid #FFFFFF26}'
         ' </style>'
         '<div id="hud"><b id="hname">0A</b><span id="hint">click through the app · hover shows the live areas</span></div>'
         '<div id="stage">' + "".join(move_sections) + '</div>'
