@@ -351,3 +351,4 @@ outcome is a pointer to it, not a second copy of it (D-238).
 | 2026-12-15 | 8C continue leads to 7C — 7A System with the planet greyed out | D-419 | New 7C variant (saturation 0, opacity .5); edge 8C→7C replaced 8C→9A; 7C→12A tap |
 | 2026-12-15 | Sheet Gate? row shows chosen gate word(s) instead of select | D-420 | Prototype updates the 6A–6F Gate? value from the chosen gates; three words at 17 pt; gate screens in the creation flow |
 | 2026-12-15 | Penalty/goal selection functional; back chevron in every sub-menu | D-421 | 6N all lost→6M, 6S→6M custom; 6P unit→6M updates 6M/6O/6P; top-left chevron drawn on panels and wired to history back |
+| 2026-12-15 | Sub-menu choices sync through one state; goal unit fully durable | D-422 | Single `state` + `applyChoices()`; fixed 6O/6P unit, 6T duration, 6M/6L segment hit area, due/time mode and sheet Time? row, gate ✕ removal, 6S toggles; 6J/6K/6G/6S-slider listed as design decisions |

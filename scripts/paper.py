@@ -2026,7 +2026,7 @@ def main(argv):
                             f' text-align:left">{html.escape(W.get("C-098", "time per"))}</div>'
                         )
                         texts.append(row_div(y, (
-                            f'<span class="pills"><span class="muted">'
+                            f'<span class="pills"><span class="muted" data-role="goal-unit-btn">'
                             f'{esc(W.get("C-094", "day"))} ▾</span></span>')))
                     elif control == "timeframe":
                         # **the same shape as S5j's bottom row** (founder, 8 Dec): the label in the label
@@ -2103,11 +2103,11 @@ def main(argv):
                             f'<span class="lab-left">{esc(label)}</span>'
                             f'<span class="pills"><span class="muted">1x</span>'
                             f'<span class="slash">/</span>'
-                            f'<span class="muted">{esc(W.get("C-095", "week"))}</span></span>')))
+                            f'<span class="muted" data-role="goal-unit">{esc(W.get("C-095", "week"))}</span></span>')))
                     elif control == "duration_value":
                         texts.append(row_div(y, (
                             lab(label) +
-                            f'<span class="pills"><span class="pill">30 min</span></span>')))
+                            f'<span class="pills"><span class="pill" data-role="duration">30 min</span></span>')))
                     elif control == "punishment_menu":
                         texts.append(row_div(y, (
                             lab(label) +
@@ -3823,31 +3823,41 @@ def main(argv):
         # 5A: the top of Gen's screen -> the plan sheet; the bottom (the prompt) -> text entry 5B
         "5A": [(0, 0, 402, 520, "6A"), (0, 520, 402, 354, "5B")],
         "5B": [(0, 0, 402, 470, "5A"), (0, 470, 402, 404, "6A")],
+        # **the sheet's Time? row opens whichever time panel the current choice calls for**:
+        # the three entries over the same row are the one-time, due-off and repeat panels; the
+        # click handler normalises the target from the chosen mode and due toggle (a repeat goal,
+        # a due date left off), so the edge is recorded for each state (D-422).
         "6A": [(0, 650, 402, 150, "7A"), (40, 194, 322, 80, "6Q"),
-               (40, 274, 322, 80, "6I"), (40, 354, 322, 80, "6G"), (40, 450, 322, 60, "6E"),
+               (40, 274, 322, 80, "6I"), (40, 274, 322, 80, "6H"), (40, 274, 322, 80, "6M"),
+               (40, 354, 322, 80, "6G"), (40, 450, 322, 60, "6E"),
                (40, 515, 322, 70, "6C")],
         "6B": [(0, 650, 402, 150, "7A"), (40, 194, 322, 80, "6Q"),
-               (40, 274, 322, 80, "6I"), (40, 354, 322, 80, "6G"), (40, 450, 322, 60, "6E"),
+               (40, 274, 322, 80, "6I"), (40, 274, 322, 80, "6H"), (40, 274, 322, 80, "6M"),
+               (40, 354, 322, 80, "6G"), (40, 450, 322, 60, "6E"),
                (40, 515, 322, 70, "6C")],
         "6C": [(0, 0, 402, 874, "6D")],
         "6D": [(0, 650, 402, 150, "7A"), (40, 450, 322, 60, "6E")],
         "6E": [(0, 0, 402, 874, "6F")],
         "6F": [(0, 650, 402, 150, "7A")],
         "6G": [(0, 0, 402, 874, "6A")],
-        "6H": [(0, 0, 402, 130, "6A"), (0, 540, 402, 334, "6A"), (195, 214, 110, 80, "6M"),
+        "6H": [(0, 0, 402, 130, "6A"), (0, 540, 402, 334, "6A"), (200, 214, 124, 80, "6M"),
                (40, 294, 322, 80, "6T"), (60, 374, 280, 60, "6I"), (72, 434, 150, 60, "6J")],
-        "6I": [(0, 0, 402, 130, "6A"), (0, 540, 402, 334, "6A"), (195, 214, 110, 80, "6M"),
+        "6I": [(0, 0, 402, 130, "6A"), (0, 540, 402, 334, "6A"), (200, 214, 124, 80, "6M"),
                (40, 294, 322, 80, "6T"), (60, 374, 280, 60, "6H"), (72, 434, 130, 60, "6J"),
                (205, 434, 120, 60, "6K")],
         "6J": [(0, 520, 402, 354, "6A")],
         "6K": [(0, 560, 402, 314, "6A"), (0, 0, 402, 250, "6A")],
-        "6L": [(0, 0, 402, 130, "6A"), (0, 540, 402, 334, "6A"), (195, 214, 110, 80, "6I"),
+        # the one-time segment is the **left** half of the pill (one time | repeat), so its hotspot
+        # sits on the left half; the two entries record both the due-on (6I) and due-off (6H) panels
+        "6L": [(0, 0, 402, 130, "6A"), (0, 540, 402, 334, "6A"),
+               (76, 214, 124, 80, "6I"), (76, 214, 124, 80, "6H"),
                (60, 294, 280, 80, "6M")],
-        "6M": [(0, 0, 402, 130, "6A"), (0, 540, 402, 334, "6A"), (195, 214, 110, 80, "6I"),
+        "6M": [(0, 0, 402, 130, "6A"), (0, 540, 402, 334, "6A"),
+               (76, 214, 124, 80, "6I"), (76, 214, 124, 80, "6H"),
                (200, 294, 120, 80, "6L"), (60, 374, 280, 80, "6O"), (60, 454, 280, 80, "6N")],
         "6N": [(0, 0, 402, 250, "6A"), (0, 420, 402, 454, "6A"), (40, 254, 322, 80, "6M"),
                (40, 334, 322, 80, "6S")],
-        "6O": [(0, 0, 402, 330, "6A"), (0, 420, 402, 454, "6A"), (140, 350, 160, 55, "6P")],
+        "6O": [(0, 0, 402, 330, "6A"), (0, 420, 402, 454, "6A"), (225, 350, 95, 55, "6P")],
         "6P": [(0, 0, 402, 180, "6A"), (0, 520, 402, 354, "6A"),
                (40, 194, 322, 80, "6M"), (40, 274, 322, 80, "6M"), (40, 354, 322, 80, "6M"),
                (40, 434, 322, 80, "6M")],
@@ -3864,8 +3874,10 @@ def main(argv):
         "6X": [(0, 0, 402, 230, "6A"), (0, 480, 402, 394, "6A"),
                (40, 234, 322, 80, "6Y"), (40, 314, 322, 80, "6Y"), (40, 394, 322, 80, "6Y")],
         "6S": [(0, 0, 402, 874, "6M")],
+        # duration options return to the time panel they were opened from: due-off (`6H`) or
+        # due-on (`6I`); both edges are recorded and the JS chooses from the history
         "6T": [(0, 0, 402, 130, "6A"), (0, 540, 402, 334, "6A"),
-               (40, 134, 322, 80, "6I"), (40, 214, 322, 80, "6I"), (40, 294, 322, 80, "6I"),
+               (40, 134, 322, 80, "6H"), (40, 214, 322, 80, "6I"), (40, 294, 322, 80, "6I"),
                (40, 374, 322, 80, "6I"), (40, 454, 322, 80, "6I")],
         # the System screens: only a swipe up from the bottom advances; the planet opens the card;
         # the sun does nothing (D-88); the gen mark at the top opens 5A
@@ -3913,12 +3925,25 @@ const SWATCHES = ["#DBAD8B","#6196BD","#4C9690","#50976F","#88A85D","#8F75B6","#
 const SWATCH_POS = [[162,127],[194,127],[226,127],[258,127],[290,127],[146,161],[178,161],[210,161],[242,161],[274,161]];
 const PANELS = ["6G","6H","6I","6J","6K","6L","6M","6N","6O","6P","6Q","6R","6S","6T","6U","6V","6Y","6W","6X"];
 let stack = [];
-let choice = null;            // the chosen swatch colour, null until a swatch is picked
 let current = "0A";
-let gates = [];               // the gates chosen so far, in order
 const GORDER = ["camera", "comment", "score"];
-let penalty = "all lost";     // the penalty chosen on the repeat panel
-let goalUnit = "week";        // the goal's unit
+// **one declarative home for every choice the flow remembers** (D-422): the colour, gates,
+// penalty, goal unit, duration, time mode, due-date toggle and custom-penalty switches. Every
+// screen's controls are derived from this object by `applyChoices()`, so an option chosen in a
+// sub-sub-menu is shown on whichever button or section it belongs to.
+const DEFAULTS = {
+  colour: null,               // the chosen swatch colour, null until a swatch is picked
+  gates: [],                  // the gates chosen so far, in order
+  penalty: "all lost",
+  goalUnit: "week",
+  duration: "30 min",
+  timeMode: "one time",       // "one time" | "repeat"
+  dueOn: true,                // the one-time panel's due-date toggle
+  customDay: false,           // 6S: day(s) missed lost
+  customPct: true,            // 6S: % points lost
+};
+let state = {...DEFAULTS, gates: []};
+function resetChoices(){ state = {...DEFAULTS, gates: []}; }
 
 // ---- colour: the chosen swatch replaces the orange the frame-6 drawings were made in ----
 const ORG = [0xDB, 0xAD, 0x8B];
@@ -3926,8 +3951,8 @@ const TARGETS = [[0, 0, 0], [0x2A, 0x0A, 0x0D], [0x30, 0x26, 0x1F]];
 const hex2 = h => [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
 const toHex = (r,g,b) => "#" + [r,g,b].map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2,"0")).join("").toUpperCase();
 function mapColour(hex){
-  if (!choice) return hex;
-  const c = hex2(hex), ch = hex2(choice);
+  if (!state.colour) return hex;
+  const c = hex2(hex), ch = hex2(state.colour);
   const rr = [c[0]/ORG[0], c[1]/ORG[1], c[2]/ORG[2]];
   const spread = Math.max(...rr) - Math.min(...rr);
   if (spread < 0.055 && Math.max(...rr) <= 1.06) {
@@ -3964,85 +3989,101 @@ function recolourNode(el){
     el.setAttribute("style", el.getAttribute("data-orig-style").replace(/#[0-9a-fA-F]{6}/g, c => mapColour(c)));
   }
 }
-function applyChoice(){
+function chooseColour(c){
+  state.colour = c;
+  applyChoices();
+  if (current === "6A") show("6B", true);
+}
+// **the single sync**: every state value is written back to every control that displays it.
+function applyChoices(){
+  // ---- colour: the chosen swatch replaces the orange the frame-6 drawings were made in ----
   stage.querySelectorAll("svg *, .panel *").forEach(recolourNode);
   // the selection ring follows the chosen swatch on 6A and 6B
-  const idx = choice ? SWATCHES.indexOf(choice) : (current === "6A" ? 0 : 8);
+  const idx = state.colour ? SWATCHES.indexOf(state.colour) : (current === "6A" ? 0 : 8);
   for (const sid of ["6A", "6B"]) {
     const sc = document.querySelector(`.screen[data-id="${sid}"]`);
     if (!sc) continue;
     const ring = sc.querySelector('circle[r="18"]');
     if (ring && idx >= 0) { ring.setAttribute("cx", SWATCH_POS[idx][0]); ring.setAttribute("cy", SWATCH_POS[idx][1]); }
   }
-}
-function chooseColour(c){
-  choice = c;
-  applyChoice();
-  if (current === "6A") show("6B", true);
-}
-// the repeat panel's Penalty and Goal rows carry the chosen values
-function applyChoices(){
-  const sc = document.querySelector('.screen[data-id="6M"]');
-  if (sc) {
-    sc.querySelectorAll(".prow").forEach(row => {
+  // ---- repeat panel 6M: Penalty and Goal rows carry the chosen values ----
+  const s6M = document.querySelector('.screen[data-id="6M"]');
+  if (s6M) {
+    s6M.querySelectorAll(".prow").forEach(row => {
       const lab = row.querySelector(".lab, .lab-left");
       if (!lab) return;
       const t = lab.textContent.trim();
       if (t.startsWith("Penalty")) {
         const v = row.querySelector(".pills .muted");
-        if (v) v.textContent = penalty + " ▾";
+        if (v) v.textContent = state.penalty + " ▾";
       }
       if (t.startsWith("Goal")) {
-        const ms = [...row.querySelectorAll(".pills .muted")];
-        if (ms.length >= 2) ms[ms.length - 1].textContent = goalUnit;
+        const u = row.querySelector('[data-role="goal-unit"]');
+        if (u) u.textContent = state.goalUnit;
       }
     });
   }
-  const o = document.querySelector('.screen[data-id="6O"]');
-  if (o) {
-    const m = o.querySelector(".prow .muted");
-    if (m) m.textContent = goalUnit + " ▾";
+  // ---- goal panel 6O: its period button shows the chosen unit ----
+  const s6O = document.querySelector('.screen[data-id="6O"]');
+  if (s6O) {
+    const u = s6O.querySelector('[data-role="goal-unit-btn"]');
+    if (u) u.textContent = state.goalUnit + " ▾";
   }
-  const p6 = document.querySelector('.screen[data-id="6P"]');
-  if (p6) {
-    const words = ["day", "week", "month", "year"];
-    [...p6.querySelectorAll(".prow .opt-centre")].forEach((sp, i) => {
-      sp.textContent = words[i];
-      sp.classList.toggle("off", words[i] === goalUnit);
+  // ---- option menus mark the value in force dark: 6P units, 6T durations, 6N penalties ----
+  for (const [sid, chosen] of [["6P", state.goalUnit], ["6T", state.duration], ["6N", state.penalty]]) {
+    const sc = document.querySelector(`.screen[data-id="${sid}"]`);
+    if (!sc) continue;
+    sc.querySelectorAll(".prow .opt-centre").forEach(sp => {
+      sp.classList.toggle("off", sp.textContent.trim() === chosen);
     });
   }
-}
-// the gate panel's rows take whichever gate was chosen — the same three words in any order
-function applyGates(){
+  // ---- the Duration row on both time panels reflects the chosen duration ----
+  document.querySelectorAll('.screen [data-role="duration"]').forEach(sp => {
+    sp.textContent = state.duration;
+  });
+  // ---- custom penalty 6S: its two switches reflect their own state ----
+  const s6S = document.querySelector('.screen[data-id="6S"]');
+  if (s6S) {
+    const sws = [...s6S.querySelectorAll(".prow")]
+      .filter(r => r.querySelector(".lab-left") && r.querySelector(".sw"))
+      .map(r => r.querySelector(".sw"));
+    if (sws[0]) sws[0].classList.toggle("on", state.customDay);
+    if (sws[1]) sws[1].classList.toggle("on", state.customPct);
+  }
+  // ---- gate panel: chosen words on 6U/6V/6Y, darkened used options on 6R/6W/6X ----
   for (const [sid, n] of [["6U", 1], ["6V", 2], ["6Y", 3]]) {
     const sc = document.querySelector(`.screen[data-id="${sid}"]`);
     if (!sc) continue;
-    sc.querySelectorAll(".pill.fill:not(.muted) span").forEach((sp, i) => { sp.textContent = gates[i] || GORDER[i]; });
+    sc.querySelectorAll(".pill.fill:not(.muted) span").forEach((sp, i) => { sp.textContent = state.gates[i] || GORDER[i]; });
   }
-  for (const sid of ["6W", "6X"]) {
+  for (const sid of ["6R", "6W", "6X"]) {
     const sc = document.querySelector(`.screen[data-id="${sid}"]`);
     if (!sc) continue;
     const spans = [...sc.querySelectorAll(".prow span")].filter(sp => sp.className.includes("opt-line"));
     spans.forEach((sp, i) => {
       const w = GORDER[i];
       sp.textContent = w;
-      sp.className = gates.includes(w) ? "opt-line off" : "opt-line";
+      sp.className = state.gates.includes(w) ? "opt-line off" : "opt-line";
     });
   }
-  // **the sheet's own Gate? row carries the chosen gate word(s)** (founder, 15 Dec), replacing
-  // the default `select` on the right side of the row
-  for (const sid of ["6A", "6B", "6C", "6D", "6E", "6F"]) {
-    const sc = document.querySelector(`.screen[data-id="${sid}"]`);
-    if (!sc) continue;
+  // ---- the sheet itself (6A…6F) and its blurred copy behind every panel: Gate? carries the
+  // chosen gate word(s), Time? the chosen mode ----
+  for (const sc of stage.querySelectorAll(".screen")) {
     sc.querySelectorAll(".prow").forEach(row => {
       const lab = row.querySelector(".lab");
-      if (!lab || lab.textContent.trim() !== "Gate?") return;
-      const val = row.querySelector(".muted");
-      if (val) {
-        val.textContent = gates.length ? gates.join(" ") : "select";
-        // three gate words need the smaller type to sit inside the row's 80 pt
-        val.style.fontSize = gates.length >= 3 ? "17px" : "";
-        val.style.lineHeight = gates.length >= 3 ? "23px" : "";
+      if (!lab) return;
+      const t = lab.textContent.trim();
+      if (t === "Gate?") {
+        const val = row.querySelector(".muted");
+        if (val) {
+          val.textContent = state.gates.length ? state.gates.join(" ") : "select";
+          // three gate words need the smaller type to sit inside the row's 80 pt
+          val.style.fontSize = state.gates.length >= 3 ? "17px" : "";
+          val.style.lineHeight = state.gates.length >= 3 ? "23px" : "";
+        }
+      } else if (t === "Time?") {
+        const val = row.querySelector(".muted");
+        if (val) val.textContent = state.timeMode;
       }
     });
   }
@@ -4055,7 +4096,17 @@ function show(id, push){
   document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.dataset.id === id));
   current = id;
   nameEl.textContent = id;
-  paintHot(id); syncBack(); applyChoice(); applyGates(); applyChoices();
+  paintHot(id); syncBack(); applyChoices();
+}
+function hot(x, y, w, h, title, fn){
+  const sc = document.querySelector(".screen.on");
+  const d = document.createElement("div");
+  d.className = "hot";
+  d.style.left = x + "px"; d.style.top = y + "px";
+  d.style.width = w + "px"; d.style.height = h + "px";
+  d.title = title;
+  d.addEventListener("click", ev => { ev.stopPropagation(); fn(); });
+  sc.appendChild(d);
 }
 function paintHot(id){
   stage.querySelectorAll(".hot").forEach(h => h.remove());
@@ -4070,71 +4121,88 @@ function paintHot(id){
     d.addEventListener("click", ev => {
       ev.stopPropagation();
       let target = to;
-      // **the chosen colour stays durable through the creation flow** (founder, 15 Dec): once a
-      // swatch is picked, closing a panel returns to 6B (the coloured sheet), never 6A
-      if (choice && target === "6A" && PANELS.includes(current)) target = "6B";
-      // starting afresh from outside the flow clears the choice
-      if (!PANELS.includes(current) && target === "6A" && !["6A","6B"].includes(current)) {
-        choice = null; gates = []; penalty = "all lost"; goalUnit = "week";
+      // ---- the time segment, the sheet's Time? row and the due-date toggle keep state in step ----
+      // repeat half of the segment (6H/6I) sets repeat and opens the repeat panel
+      if (["6H","6I"].includes(current) && target === "6M") state.timeMode = "repeat";
+      // one-time half (6L/6M) sets one time and returns to the one-time panel
+      if (["6L","6M"].includes(current) && ["6H","6I"].includes(target)) state.timeMode = "one time";
+      // the due-date toggle flips its state
+      if (current === "6I" && target === "6H") state.dueOn = false;
+      if (current === "6H" && target === "6I") state.dueOn = true;
+      // the sheet's Time? row opens whichever time panel the remembered choices call for:
+      // repeat -> 6M, one time with due off -> 6H, one time with due on -> 6I
+      if (["6A","6B"].includes(current) && ["6H","6I","6M"].includes(target)) {
+        target = state.timeMode === "repeat" ? "6M" : (state.dueOn ? "6I" : "6H");
       }
-      if (current === "6N" && target === "6M") penalty = "all lost";
-      if (current === "6S" && target === "6M") penalty = "custom";
+      // returning from the repeat panel to one time keeps the due-date toggle as it was
+      if (["6L","6M"].includes(current) && ["6H","6I"].includes(target)) {
+        target = state.timeMode === "repeat" ? "6M" : (state.dueOn ? "6I" : "6H");
+      }
+      // **the chosen colour stays durable through the creation flow**: once a swatch is picked,
+      // closing a panel returns to 6B (the coloured sheet), never 6A
+      if (state.colour && target === "6A" && PANELS.includes(current)) target = "6B";
+      // starting afresh from outside the flow clears every choice
+      if (!PANELS.includes(current) && target === "6A" && !["6A","6B"].includes(current)) resetChoices();
+      // the ✕ on a chosen gate pill removes that gate and returns to the shorter panel
+      if ((current === "6U" && target === "6Q") || (current === "6V" && target === "6U") ||
+          (current === "6Y" && target === "6V")) {
+        state.gates.pop();
+      }
+      if (current === "6N" && target === "6M") state.penalty = "all lost";
+      if (current === "6S" && target === "6M") state.penalty = "custom";
       show(target, true);
     });
     sc.appendChild(d);
   });
-  // **the unit options on 6P** choose the goal's unit and return to 6M
+  // **the unit options on 6P** choose the goal's unit and return to 6M (all four rows, including
+  // the unit already in force, so choosing it still returns cleanly)
   if (id === "6P") {
     ["day", "week", "month", "year"].forEach((word, i) => {
-      if (word === goalUnit) return;
-      const d = document.createElement("div");
-      d.className = "hot";
-      d.style.left = "40px"; d.style.top = (194 + i * 80) + "px";
-      d.style.width = "322px"; d.style.height = "80px";
-      d.title = "choose unit " + word;
-      d.addEventListener("click", ev => { ev.stopPropagation(); goalUnit = word; show("6M", true); });
-      sc.appendChild(d);
+      hot(40, 194 + i * 80, 322, 80, "choose unit " + word, () => {
+        state.goalUnit = word; show("6M", true);
+      });
+    });
+  }
+  // **the duration options on 6T** set the Duration row and return to the panel they came from
+  if (id === "6T") {
+    const back = stack[stack.length - 1] === "6H" ? "6H" : "6I";   // 6H = due off, 6I = due on
+    ["15 min", "30 min", "45 min", "1 hr", "2 hr"].forEach((word, i) => {
+      hot(40, 134 + i * 80, 322, 80, "choose duration " + word, () => {
+        state.duration = word; show(back, true);
+      });
+    });
+  }
+  // **the custom-penalty switches on 6S flip in place** (day(s) missed, % points lost)
+  if (id === "6S") {
+    const rows = [...sc.querySelectorAll(".prow")].filter(r => r.querySelector(".lab-left") && r.querySelector(".sw"));
+    rows.forEach((row, i) => {
+      const top = parseFloat(row.style.top) || (234 + i * 80);
+      hot(40, top, 322, 80, i === 0 ? "toggle day(s) missed" : "toggle % points lost", () => {
+        if (i === 0) state.customDay = !state.customDay; else state.customPct = !state.customPct;
+        applyChoices();
+      });
     });
   }
   // **the on-screen back chevron** at the top-left of every sub-menu returns to the previous screen
   if (PANELS.includes(id)) {
-    const d = document.createElement("div");
-    d.className = "hot";
-    d.style.left = "16px"; d.style.top = "22px"; d.style.width = "36px"; d.style.height = "48px";
-    d.title = "← back";
-    d.addEventListener("click", ev => { ev.stopPropagation(); goBack(); });
-    sc.appendChild(d);
+    hot(16, 22, 36, 48, "← back", goBack);
   }
   // the gate options: whichever is clicked goes into the panel and is marked dark on reopening
   const optTarget = { "6R": "6U", "6W": "6V", "6X": "6Y" }[id];
   if (optTarget) {
     GORDER.forEach((word, i) => {
-      if (gates.includes(word)) return;
-      const d = document.createElement("div");
-      d.className = "hot";
-      d.style.left = "40px"; d.style.top = (234 + i * 80) + "px";
-      d.style.width = "322px"; d.style.height = "80px";
-      d.title = "choose gate " + word;
-      d.addEventListener("click", ev => {
-        ev.stopPropagation();
-        gates.push(word);
-        applyGates();
+      if (state.gates.includes(word)) return;
+      hot(40, 234 + i * 80, 322, 80, "choose gate " + word, () => {
+        state.gates.push(word);
         show(optTarget, true);
       });
-      sc.appendChild(d);
     });
   }
   // the ten swatch discs are selectable on 6A and 6B
   if (id === "6A" || id === "6B") {
     SWATCHES.forEach((c, i) => {
       const [cx, cy] = SWATCH_POS[i];
-      const d = document.createElement("div");
-      d.className = "hot";
-      d.style.left = (cx - 17) + "px"; d.style.top = (cy - 17) + "px";
-      d.style.width = "34px"; d.style.height = "34px"; d.style.borderRadius = "50%";
-      d.title = "choose " + c;
-      d.addEventListener("click", ev => { ev.stopPropagation(); chooseColour(c); });
-      sc.appendChild(d);
+      hot(cx - 17, cy - 17, 34, 34, "choose " + c, () => chooseColour(c));
     });
   }
 }

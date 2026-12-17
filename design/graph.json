@@ -1067,6 +1067,48 @@
       "to": "6M",
       "trigger": "tap outside",
       "source": "assistant, 15 Dec — closing the custom submenu sets the penalty to custom and returns to the repeat panel"
+    },
+    {
+      "from": "6A",
+      "to": "6M",
+      "trigger": "tap time (repeat)",
+      "source": "assistant, 15 Dec — the sheet's Time? row reopens the repeat panel when repeat is the chosen mode"
+    },
+    {
+      "from": "6B",
+      "to": "6M",
+      "trigger": "tap time (repeat)",
+      "source": "assistant, 15 Dec — the coloured sheet's Time? row reopens the repeat panel when repeat is the chosen mode"
+    },
+    {
+      "from": "6A",
+      "to": "6H",
+      "trigger": "tap time (due date off)",
+      "source": "assistant, 15 Dec — the sheet's Time? row reopens the due-off one-time panel when that toggle was left off"
+    },
+    {
+      "from": "6B",
+      "to": "6H",
+      "trigger": "tap time (due date off)",
+      "source": "assistant, 15 Dec — the coloured sheet's Time? row reopens the due-off one-time panel when that toggle was left off"
+    },
+    {
+      "from": "6M",
+      "to": "6H",
+      "trigger": "tap one time (due date off)",
+      "source": "assistant, 15 Dec — switching back to one time keeps a due date that was left off"
+    },
+    {
+      "from": "6L",
+      "to": "6H",
+      "trigger": "tap one time (due date off)",
+      "source": "assistant, 15 Dec — switching back to one time from the locked repeat panel keeps a due date that was left off"
+    },
+    {
+      "from": "6T",
+      "to": "6H",
+      "trigger": "tap an option (from due-off)",
+      "source": "assistant, 15 Dec — choosing a duration returns to the time panel it was opened from (due-off)"
     }
   ],
   "notes": {

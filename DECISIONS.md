@@ -10092,3 +10092,19 @@ The prototype's `.hot:hover` keeps the **faint outline only**; its `#FFFFFF0D` b
 - Choices reset when a new planet starts from outside the creation flow.
 
 **Status:** decided by founder; `scripts/paper.py` (panel branch chevron, prototype state/routes), `design/graph.json`, sheet and `move.html` regenerated, check clean.
+
+---
+
+## 2026-12-15 — Sub-menu choices sync through one declarative state; goal unit fully durable
+
+**Decision (assistant audit, from the founder's task).** *"fix the goal unit selection so 6P sets `day`/`week`/`month`/`year` and returns to 6M with the unit shown in the Goal row and reflected in 6O's button too… audit every other sub-menu option for a choice that fails to reflect on the button or section it belongs to."*
+
+- **One state object and one `applyChoices()` sync** in the moving-view prototype: colour, gates, penalty, goal unit, duration, time mode, due-date toggle and the custom-penalty switches all live in `state`; every screen control is derived from it. `resetChoices()` clears them when a new planet starts from outside the creation flow.
+- **Goal unit (`6M` / `6O` / `6P`)**: the `6O` unit button was being overwritten on the blurred sheet's `Gate?` row because the selector matched the background copy. It is now scoped by `data-role="goal-unit-btn"`; `6M`'s unit uses `data-role="goal-unit"`; `6P` marks the unit in force dark, and all four rows (including the current unit) set the unit and return to `6M`. The `6O` unit hotspot now covers the whole button.
+- **Duration (`6T` / `6H` / `6I`)**: choosing a duration sets `state.duration`, updates the `Duration` row on both `6H` and `6I`, marks the chosen option dark in `6T`, and returns to the time panel it was opened from (due-off `6H` or due-on `6I`).
+- **Time segment, due-date toggle and the sheet (`6H`, `6I`, `6L`, `6M`, `6A…6F`)**: the one-time hotspot on `6L`/`6M` now sits on the left half of the segment (it was over the repeat half); the repeat half opens `6M`; the due-date toggle is remembered; the sheet's `Time?` row shows `one time` or `repeat` and reopens whichever time panel the remembered choices call for. New recorded edges: `6A/6B → 6M`, `6A/6B → 6H`, `6M/6L → 6H`, `6T → 6H`.
+- **Gates**: the `✕` on a chosen gate pill in `6U`/`6V`/`6Y` now removes that gate from state as it returns to the shorter panel; reopening `6R` also darkens any gate already chosen; the sheet's (and panels' blurred) `Gate?` row follows the remaining gates.
+- **Custom penalty (`6S`)**: its two toggles are now clickable and stay on `6S`; they persist in state and reset only with a new planet. The `Penalty:` row on `6M` shows `all lost ▾` or `custom ▾`; `6N` darkens the penalty in force.
+- **Left as design decisions** (not wired): `6J`/`6K` date/time pickers have no selectable day/wheel hotspots yet; `6G` charge wheel has no selectable charge options (drawn 1/2 only); `6S`'s percentage slider has no step/range interaction and its value is not surfaced on `6M`.
+
+**Status:** decided (assistant audit); `scripts/paper.py`, `design/graph.json`, `samples/ghost/index.html` and `move.html` regenerated; `scripts/check.sh` clean.
