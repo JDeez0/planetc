@@ -535,14 +535,14 @@
     {
       "from": "6M",
       "to": "6L",
-      "trigger": "tap Streak",
-      "source": "assistant, 15 Dec (best logic) — Streak on locks the repeat panel (6L)"
+      "trigger": "tap Specific day(s)?",
+      "source": "founder, 16 Dec — Specific day(s)? switches Goal (6M) and Days (6L)"
     },
     {
       "from": "6L",
       "to": "6M",
-      "trigger": "tap Streak",
-      "source": "assistant, 15 Dec (best logic) — Streak off unlocks it (6M)"
+      "trigger": "tap Specific day(s)?",
+      "source": "founder, 16 Dec — Specific day(s)? switches Goal (6M) and Days (6L)"
     },
     {
       "from": "6M",
@@ -1125,6 +1125,36 @@
       "to": "6L",
       "trigger": "tap outside",
       "source": "assistant, 16 Dec — closing the days menu returns to the repeat panel"
+    },
+    {
+      "from": "6L",
+      "to": "6N",
+      "trigger": "tap Penalty",
+      "source": "assistant, 16 Dec — Penalty row lives on both repeat variants"
+    },
+    {
+      "from": "6N",
+      "to": "6L",
+      "trigger": "tap all lost",
+      "source": "assistant, 16 Dec — return to the repeat variant it opened from"
+    },
+    {
+      "from": "6S",
+      "to": "6L",
+      "trigger": "tap outside",
+      "source": "assistant, 16 Dec — return to the repeat variant it opened from"
+    },
+    {
+      "from": "6I",
+      "to": "6L",
+      "trigger": "tap repeat",
+      "source": "assistant, 16 Dec — repeat with Specific day(s)? already on"
+    },
+    {
+      "from": "6H",
+      "to": "6L",
+      "trigger": "tap repeat",
+      "source": "assistant, 16 Dec — repeat with Specific day(s)? already on"
     }
   ],
   "notes": {

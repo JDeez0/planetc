@@ -314,7 +314,7 @@ html = pathlib.Path("samples/mockup/index.html").read_text()
 ids = {n["id"] for n in graph.get("nodes", [])}
 tabs = set((graph.get("tabbar") or {}).keys())
 allowed = ("goto:", "tab:", "colour:", "sheet:", "gate-pick:", "gate-remove:", "duration:", "penalty:",
-           "unit:", "time-mode:", "prompt:", "day-toggle:")
+           "unit:", "time-mode:", "prompt:", "day-toggle:", "goal-count:")
 exact = {"continue", "back", "swipe-up", "save", "new-plan", "panel-outside", "gate-select",
          "open-duration", "open-penalty", "open-goal", "open-units", "toggle-due", "toggle-streak",
          "toggle-specific", "open-days", "toggle-custom-day", "toggle-custom-pct", "today", "plan-row", "details"}

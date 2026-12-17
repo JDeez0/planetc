@@ -2004,6 +2004,7 @@ def main(argv):
                             f'style="flex:0 0 {lab_w:g}px">{esc(text)}</span>')
 
                 acc = top + head
+                chosen_i = 0
                 for i, (label, control) in enumerate(rows):
                     y = acc
                     h_here = heights[i]
@@ -2037,7 +2038,8 @@ def main(argv):
                     elif control == "empty_field":
                         row_act = "gate-select"
                     elif control == "chosen":
-                        row_act = f"gate-remove:{label}"
+                        row_act = f"gate-remove:{chosen_i}"
+                        chosen_i += 1
                     elif control in ("option", "option_used", "option_c"):
                         if which.startswith("gateOptions"):
                             row_act = f"gate-pick:{label}"
@@ -2085,13 +2087,17 @@ def main(argv):
                         cy = y + h_here / 2
                         cx = rail_l
                         dy_step = (sec - line_h) / 2
-                        for v, dy, strong in (("2", -dy_step, False), ("1", 0, True)):
+                        for v, dy, strong, role in (("2", -dy_step, False, "goal-up"),
+                                                    ("1", 0, True, "goal-cur"),
+                                                    ("", dy_step, False, "goal-down")):
                             texts.append(
-                                f'<div class="copy" style="top:{cy + dy - body_size * 0.7:g}px;'
+                                f'<div class="copy" data-role="{role}" style="top:{cy + dy - body_size * 0.7:g}px;'
                                 f' left:{cx:g}px; width:{col_w:g}px; font-size:{body_size:g}px;'
                                 f' line-height:{body_size * 1.41:g}px; font-weight:400; color:{ink};'
                                 f' opacity:{1 if strong else 0.78}; text-align:center">{v}</div>'
                             )
+                        act(cx - 8, y, col_w + 16, h_here / 2, "goal-count:up")
+                        act(cx - 8, y + h_here / 2, col_w + 16, h_here / 2, "goal-count:down")
                         # **"time per" beside the middle value** (founder, 8 Dec), so the line reads
                         # `1 time per day ▾` — the number, the phrase, then the period it is per
                         texts.append(
@@ -2176,7 +2182,7 @@ def main(argv):
                         # `1x / week`, in the same three cells as the locked row
                         texts.append(row_div(y, (
                             f'<span class="lab-left">{esc(label)}</span>'
-                            f'<span class="pills"><span class="muted">1x</span>'
+                            f'<span class="pills"><span class="muted" data-role="goal-count">1x</span>'
                             f'<span class="slash">/</span>'
                             f'<span class="muted" data-role="goal-unit">{esc(W.get("C-095", "week"))}</span></span>')))
                     elif control == "days_value":
@@ -2228,6 +2234,9 @@ def main(argv):
                                      f'{esc(when)}</span>'
                                      f'<span style="color:{th["ink"]}; font-weight:500">11:59 pm</span>')
                         texts.append(row_div(y, f'<span class="pills">{inner}</span>'))
+                        # the date and time are live: the date opens 6J, the time opens 6K
+                        act(rail_r - 132, y, 58, h_here, "goto:6J")
+                        act(rail_r - 70, y, 70, h_here, "goto:6K")
                     elif control == "empty_field":
                         # the field that appears when one gate is set (B1 §3). It is never blank: it
                         # carries `select` in the muted face, and the word starts where the chosen
@@ -3117,6 +3126,9 @@ def main(argv):
                             f'stroke-width="{sep_w:g}"/>')
                     svg_bits += '</svg>'
                     texts.append(svg_bits)
+                    # an outside tap dismisses the prompt to its parent screen, blocking the dimmed
+                    # controls beneath it
+                    act(0, 0, canvas["width"], canvas["height"], "prompt:outside")
                     ctext(btop + 30, bx, bw, q, fs=size, colour=ink_theme, align="center")
                     for i, word in enumerate(("yes", "no")):
                         cx0 = bx + 24 + i * (capw + gap)
@@ -3863,6 +3875,9 @@ def main(argv):
             act(0, 0, 402, 874, "goto:10A")
         elif beat_id == "10A":
             act(0, 0, 402, 874, "goto:12A")
+            # the bar is on screen, so its five tabs are live above the whole-screen advance
+            for _i, _t in enumerate(("calendar", "plans", "system", "shop", "profile")):
+                act(402 / 5 * _i, 874 - 34 - 84, 402 / 5, 84, f"tab:{_t}")
         elif beat_id in ("11A", "11B"):
             act(0, 0, 402, 874, "goto:12A")
         elif beat_id == "13A":

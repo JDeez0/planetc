@@ -10144,3 +10144,19 @@ The static sheet default is `Dec 8 · 11:59 pm`.
 - Copy added: `C-115 anytime`, `C-116 Specific day(s)?`, `C-117 Days`.
 
 **Status:** decided by founder; `scripts/paper.py`, `scripts/mockup.js`, `design/graph.json`, `COPY.md`, sheet and mockup regenerated; check clean.
+
+---
+
+## 2026-12-16 — Menu audit: gate flow, history, prompts, days rules, and the Goal wheel wired
+
+**Founder answers.** Exactly **3 selected days** show initials (`M W F`); 1–2 show names. **No days selected is allowed** — when the last day in the Days menu is deselected, **Specific day(s)? turns off** and the repeat panel returns to Goal (6M); pressing Specific with no days opens the Days menu and the first selected day turns it back on. The **Goal count wheel on 6O is wired 1–7** (tap upper/lower number or mouse wheel; reflected on Goal row and sheet Time? value). An **outside tap on a yes/no prompt dismisses to its parent screen** (15D/15E → 15B, 15F → 15A) and blocks the dimmed controls.
+
+**Fixed from the audit:**
+- **Gate flow**: `gate-select` now opens the right menu by count (`0 → 6R`, `1 → 6W`, `2 → 6X`); picking an already-chosen option is a no-op (stays on the menu); removal acts are emitted by row index (`gate-remove:0/1/2`) so removing a gate chosen out of static order removes the right one.
+- **Repeat panel returns**: Penalty (`6N`) and custom penalty outside (`6S`) return to the repeat variant actually open (`6L` when Specific day(s)? is on, else `6M`); graph edges updated, stale `tap Streak` triggers replaced by `tap Specific day(s)?`.
+- **History cleanliness**: `time-mode`, `toggle-due`, and `toggle-specific` no longer push history (they are states of one panel, so `‹ back` no longer lands on a contradicting variant). `new-plan` clears history.
+- **Date and time rows are live**: tapping the date on `6H`/`6I` opens `6J`, tapping the time opens `6K`.
+- **Prompt scrim + layering**: prompts now have a full-screen `prompt:outside` region; action layering is explicit (base 6, tab bar 7, prompt scrim 8, prompt answer 9), so prompts block tabs/underlying controls, `13A`'s tab bar beats its whole-screen gestures, and `10A`'s visible tab bar is live.
+- **Deep links**: `?s=` seeds state consistent with the target (`6H` due off, `6L/6Z` repeat + specific, `6M…6S` repeat, `6U/6W` camera, `6V/6X` camera+comment, `6Y` all three, `6S` custom penalty).
+- **Cleanup**: `6Z` added to the panel list; dead duplicate `sheet:*` reducer cases removed; Goal count displayed from state (`goal-count` role) on 6M.
+- **Verified**: title/description row clicks on 6A (save region does not overlap); gate pick/remove orders; penalty return from 6L; due/repeat/specific back behaviour; empty-days toggle-off; 3-day initials; Goal wheel 1–7; prompt outside; tab clicks on 13A/10A; check clean.

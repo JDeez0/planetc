@@ -55,6 +55,10 @@ def main():
     .screen .copy,.screen .prow,.screen .cap,.screen svg{pointer-events:none}
     .screen .act{display:block!important;position:absolute;z-index:6;background:transparent;
                  cursor:pointer;border-radius:8px}
+    /* explicit layering for the regions that must win: the tab bar, and a prompt over its scrim */
+    .screen .act[data-act^="tab:"]{z-index:7}
+    .screen .act[data-act="prompt:outside"]{z-index:8}
+    .screen .act[data-act^="prompt:yes"],.screen .act[data-act^="prompt:no"]{z-index:9}
     .screen .act:hover{outline:1px solid #FFFFFF24}
     """
     html = (

@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   const GRAPH = /*__GRAPH__*/{ edges: [], tabbar: {} };
-  const PANELS = ["6G","6H","6I","6J","6K","6L","6M","6N","6O","6P","6Q","6R","6S","6T","6U","6V","6Y","6W","6X"];
+  const PANELS = ["6G","6H","6I","6J","6K","6L","6M","6N","6O","6P","6Q","6R","6S","6T","6U","6V","6Y","6W","6X","6Z"];
   const SHEET = ["6A","6B","6C","6D","6E","6F"];
   const GORDER = ["camera", "comment", "score"];
   const UNITS = ["day", "week", "month", "year"];
@@ -71,18 +71,18 @@
     }
   }
 
-  function dayLabel(days, detailed) {
+  function dayLabel(days) {
     const ds = [...days].sort((a, b) => a - b);
     if (!ds.length) return "—";
-    if (detailed && ds.length < 3) return ds.map(i => DAY_NAMES[i]).join(", ");
-    if (!detailed && ds.length < 3) return ds.map(i => DAY_NAMES[i]).join(", ");
+    if (ds.length < 3) return ds.map(i => DAY_NAMES[i]).join(", ");
     return ds.map(i => DAY_INITIALS[i]).join(" ");
   }
+  const repeatScreen = () => S.specificDays ? "6L" : "6M";
   function timeFieldValue() {
     let v;
     if (S.timeMode === "repeat") {
       if (!S.specificDays) v = `${S.goalCount || 1}x per ${S.goalUnit}`;
-      else v = dayLabel(S.days, false);
+      else v = dayLabel(S.days);
     } else {
       v = S.due ? "Dec 8 · 11:59 pm" : "anytime";
     }
@@ -136,12 +136,27 @@
     const m = screenEl("6M");
     if (m) {
       const goal = rowByLabel(m, "Goal");
-      if (goal) { const ms = [...goal.querySelectorAll(".pills .muted")]; if (ms.length >= 2) ms[ms.length-1].textContent = S.goalUnit; }
+      if (goal) {
+        const c = goal.querySelector('[data-role="goal-count"]');
+        if (c) c.textContent = `${S.goalCount || 1}x`;
+        const u = goal.querySelector('[data-role="goal-unit"]');
+        if (u) u.textContent = S.goalUnit;
+      }
       const pen = rowByLabel(m, "Penalty");
       if (pen) { const v = pen.querySelector(".pills .muted"); if (v) v.textContent = S.penalty + " ▾"; }
     }
     const o = screenEl("6O");
-    if (o) { const v = o.querySelector(".prow .muted"); if (v) v.textContent = S.goalUnit + " ▾"; }
+    if (o) {
+      const v = o.querySelector(".prow .muted");
+      if (v) v.textContent = S.goalUnit + " ▾";
+      const cur = S.goalCount || 1;
+      const up = o.querySelector('[data-role="goal-up"]');
+      const mid = o.querySelector('[data-role="goal-cur"]');
+      const dn = o.querySelector('[data-role="goal-down"]');
+      if (up) up.textContent = cur < 7 ? String(cur + 1) : "";
+      if (mid) mid.textContent = String(cur);
+      if (dn) dn.textContent = cur > 1 ? String(cur - 1) : "";
+    }
     const p6 = screenEl("6P");
     if (p6) {
       [...p6.querySelectorAll(".prow .opt-centre")].forEach((sp, i) => {
@@ -175,7 +190,7 @@
     const l6 = screenEl("6L");
     if (l6) {
       const daysRow = rowByLabel(l6, "Days");
-      if (daysRow) { const v = daysRow.querySelector(".pill"); if (v) v.textContent = dayLabel(S.days, true); }
+      if (daysRow) { const v = daysRow.querySelector(".pill"); if (v) v.textContent = dayLabel(S.days); }
     }
     for (const sid of ["6L", "6M"]) {
       const sc = screenEl(sid); if (!sc) continue;
@@ -251,51 +266,71 @@
         break;
       case "save": go("7A", true); break;
       case "colour":
-        S.choice = arg; go(S.screen === "6B" ? "6B" : "6B", S.screen !== "6B"); break;
-      case "new-plan": resetChoices(); go("6A", true); break;
-      case "sheet:gate": {
-        const n = S.gates.length;
-        go(n === 0 ? "6Q" : n === 1 ? "6U" : n === 2 ? "6V" : "6Y", true);
-      } break;
-      case "sheet:time": go(S.timeMode === "repeat" ? "6M" : "6I", true); break;
-      case "sheet:charge": go("6G", true); break;
-      case "sheet:description": go("6E", true); break;
-      case "sheet:title": go("6C", true); break;
+        S.choice = arg; go("6B", S.screen !== "6B"); break;
+      case "new-plan": resetChoices(); history = []; go("6A", false); break;
       case "panel-outside":
-        if (S.screen === "6S") { S.penalty = "custom"; go("6M", true); }
-        else if (S.screen === "6Z") go("6L", true);
+        if (S.screen === "6S") { S.penalty = "custom"; go(repeatScreen(), true); }
+        else if (S.screen === "6Z") go(repeatScreen(), true);
         else go(S.choice ? "6B" : "6A", true);
         break;
-      case "gate-select": go("6R", true); break;
+      case "gate-select": {
+        const n = S.gates.length;
+        go(n === 0 ? "6R" : n === 1 ? "6W" : n === 2 ? "6X" : "6Y", true);
+      } break;
       case "gate-pick": {
-        if (!S.gates.includes(arg)) S.gates.push(arg);
+        if (S.gates.includes(arg)) break;             // already chosen: nothing changes
+        S.gates.push(arg);
         const n = S.gates.length;
         go(n === 1 ? "6U" : n === 2 ? "6V" : "6Y", true);
       } break;
       case "gate-remove": {
-        S.gates = S.gates.filter(g => g !== arg);
+        const i = +arg;
+        if (Number.isInteger(i) && i >= 0 && i < S.gates.length) S.gates.splice(i, 1);
         const n = S.gates.length;
         go(n === 0 ? "6Q" : n === 1 ? "6U" : n === 2 ? "6V" : "6Y", true);
       } break;
       case "duration": S.duration = arg; go(S.durationFrom || "6I", true); break;
       case "open-duration": S.durationFrom = S.screen === "6H" ? "6H" : "6I"; go("6T", true); break;
-      case "penalty": S.penalty = arg; go(arg === "custom" ? "6S" : "6M", true); break;
+      case "penalty": S.penalty = arg; go(arg === "custom" ? "6S" : repeatScreen(), true); break;
       case "open-penalty": go("6N", true); break;
       case "open-goal": go("6O", true); break;
       case "open-units": go("6P", true); break;
       case "unit": S.goalUnit = arg; go("6M", true); break;
+      case "goal-count": {
+        const cur = S.goalCount || 1;
+        S.goalCount = arg === "up" ? Math.min(7, cur + 1) : Math.max(1, cur - 1);
+        reflect(); break;
+      }
       case "time-mode":
         S.timeMode = arg === "repeat" ? "repeat" : "one time";
-        go(S.timeMode === "repeat" ? (S.specificDays ? "6L" : "6M") : (S.due ? "6I" : "6H"), true); break;
-      case "toggle-due": S.due = !S.due; go(S.due ? "6I" : "6H", true); break;
+        go(S.timeMode === "repeat" ? repeatScreen() : (S.due ? "6I" : "6H"), false); break;
+      case "toggle-due": S.due = !S.due; go(S.due ? "6I" : "6H", false); break;
       case "toggle-specific":
-        S.specificDays = !S.specificDays;
-        go(S.specificDays ? "6L" : "6M", true); break;
+        if (S.specificDays) {
+          S.specificDays = false;
+          go("6M", false);
+        } else if (!S.days.length) {
+          // no day selected yet: open the days menu; the toggle turns on with the first day
+          S.specificDays = false;
+          go("6Z", true);
+        } else {
+          S.specificDays = true;
+          go("6L", false);
+        }
+        break;
       case "open-days": go("6Z", true); break;
       case "day-toggle": {
         const i = +arg;
         if (S.days.includes(i)) S.days = S.days.filter(x => x !== i);
         else S.days.push(i);
+        if (!S.days.length) {
+          // an empty selection turns Specific day(s)? off and the form returns to Goal
+          S.specificDays = false;
+          if (history[history.length - 1] === "6L") history.pop();
+          if (S.screen === "6Z" || S.screen === "6L") go("6M", false);
+        } else if (S.screen === "6Z") {
+          S.specificDays = true;
+        }
         reflect(); break;
       }
       case "toggle-streak": S.streak = !S.streak; reflect(); break;
@@ -321,7 +356,25 @@
   addEventListener("keydown", e => {
     if (e.key === "Escape" || e.key === "Backspace") { e.preventDefault(); goBack(); }
   });
+  function seedStateFor(id) {
+    if (id === "6H") S.due = false;
+    if (id === "6L" || id === "6Z") { S.timeMode = "repeat"; S.specificDays = true; }
+    if (["6M", "6N", "6O", "6P", "6S"].includes(id)) { S.timeMode = "repeat"; S.specificDays = false; }
+    if (id === "6S") S.penalty = "custom";
+    if (id === "6U" || id === "6W") S.gates = ["camera"];
+    if (id === "6V" || id === "6X") S.gates = ["camera", "comment"];
+    if (id === "6Y") S.gates = ["camera", "comment", "score"];
+    if (id === "6Q" || id === "6R") S.gates = [];
+  }
   S = fresh(); history = [];
   const start = new URLSearchParams(location.search).get("s") || "0A";
-  go(screenExists(start) ? start : "0A", false);
+  const validStart = screenExists(start);
+  if (validStart) seedStateFor(start);
+  go(validStart ? start : "0A", false);
+  // the Goal wheel also answers the mouse wheel
+  stage.addEventListener("wheel", ev => {
+    if (S.screen !== "6O") return;
+    ev.preventDefault();
+    doAct(ev.deltaY < 0 ? "goal-count:up" : "goal-count:down");
+  }, { passive: false });
 })();
