@@ -59,6 +59,10 @@
  .detail b{color:#DCEBFF;font-weight:600}
  .detail i{font-style:normal;color:#9C9CA8}
 
+
+ .orb-toggle{position:absolute;left:260px;top:44px;width:100px;height:40px;border-radius:20px;border:.5px solid #5F5F6C;background:rgba(255,255,255,.02);display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 10px;cursor:pointer;z-index:3}
+ .orb-toggle.on{background:rgba(255,255,255,.09)}
+ .orb-toggle svg{display:block}
  .orb-title{position:absolute;left:40px;top:62px;font:400 28px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,sans-serif;color:#C9C9D2;letter-spacing:.1px;z-index:2;pointer-events:none}
  .orb-events{position:absolute;left:40px;top:118px;height:26px;display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:#C9C9D2;font:400 20px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,sans-serif;cursor:pointer;z-index:3}
  .orb-events svg{display:block;transition:transform .18s}
@@ -187,6 +191,16 @@
         </g>
       </svg>
       <div class="orb-title">Spacetime</div>
+      <button class="orb-toggle" id="orbToggle" aria-label="switch view" aria-pressed="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10.5" fill="none" stroke="#C9C9D2" stroke-width="1"/>
+          <circle cx="12" cy="12" r="7" fill="#C9C9D2"/>
+        </svg>
+        <svg width="20" height="18" viewBox="0 0 20 18" fill="none" stroke="#C9C9D2" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <path d="M1.5 4.2 L7 1.8 L13 4.2 L18.5 1.8 L18.5 13.8 L13 16.2 L7 13.8 L1.5 16.2 Z"/>
+          <path d="M7 1.8 V13.8 M13 4.2 V16.2"/>
+        </svg>
+      </button>
       <button class="orb-events" id="eventsToggle" aria-expanded="false">
         <span>upcoming events</span>
         <svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1.5 L6 6.5 L11 1.5"/></svg>
@@ -333,6 +347,13 @@ addEventListener('keydown', e => {
   if (e.key === 'b' || e.key === 'B') document.getElementById('baseBtn').click();
 });
 
+
+
+document.getElementById("orbToggle").addEventListener("click", () => {
+  const btn = document.getElementById("orbToggle");
+  const on = btn.classList.toggle("on");
+  btn.setAttribute("aria-pressed", on ? "true" : "false");
+});
 
 document.getElementById("eventsToggle").addEventListener("click", () => {
   const btn = document.getElementById("eventsToggle");
