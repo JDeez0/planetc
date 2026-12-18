@@ -60,10 +60,10 @@
  .detail i{font-style:normal;color:#9C9CA8}
 
  .orb-title{position:absolute;left:40px;top:92px;font:400 28px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,sans-serif;color:#C9C9D2;letter-spacing:.1px;z-index:2;pointer-events:none}
- .orb-events{position:absolute;left:40px;top:136px;height:26px;display:flex;align-items:center;gap:7px;background:none;border:0;padding:0;color:#C9C9D2;font:400 17px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,sans-serif;cursor:pointer;z-index:3}
+ .orb-events{position:absolute;left:40px;top:158px;height:26px;display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;color:#C9C9D2;font:400 20px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,sans-serif;cursor:pointer;z-index:3}
  .orb-events svg{display:block;transition:transform .18s}
  .orb-events.open svg{transform:rotate(180deg)}
- .events-card{position:absolute;left:40px;top:176px;width:320px;min-height:96px;border-radius:20px;border:.5px solid #2A2A33;background:rgba(16,15,16,.94);z-index:2;display:none}
+ .events-card{position:absolute;left:40px;top:198px;width:320px;min-height:96px;border-radius:20px;border:.5px solid #2A2A33;background:rgba(16,15,16,.94);z-index:2;display:none}
  .events-card.open{display:block}
 
  .toast{position:fixed;left:50%;bottom:38px;transform:translateX(-50%);background:#1C2433;border:1px solid #6FB6FF66;
@@ -188,8 +188,8 @@
       </svg>
       <div class="orb-title">Spacetime Orb</div>
       <button class="orb-events" id="eventsToggle" aria-expanded="false">
-        <svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1.5 L6 6.5 L11 1.5"/></svg>
         <span>upcoming events</span>
+        <svg width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1.5 L6 6.5 L11 1.5"/></svg>
       </button>
       <div class="events-card" id="eventsCard"></div>
       <div class="base"></div>
